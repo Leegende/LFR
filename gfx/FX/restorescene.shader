@@ -110,6 +110,7 @@ PixelShader =
 		}
 		
 		static const float2 LevelValue = float2( 0.04f, 0.8f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
+		static const float SCENE_CONTRAST = 0.12f; // 0 = off; mild S-curve for punchier midtones
 		float4 RestoreScene( float3 inColor )
 		{
 		#ifdef COLOR_LUT
@@ -122,6 +123,7 @@ PixelShader =
 		
 			color = saturate( color * ColorBalance );
 			color = Levels( color, LevelValue.x, LevelValue.y );
+			color = lerp( color, color * color * ( 3.0f - 2.0f * color ), SCENE_CONTRAST );
 		
 			return float4( color, 1.0f );
 		#else
@@ -203,9 +205,34 @@ PixelShader =
 		#endif
 		}
 		
+		// Sharpening (contrast-limited unsharp mask) **********************
+		// SHARPEN_STRENGTH: 0.0 = off, 0.3 = subtle, 0.5 = default, 0.8+ = strong
+		// SHARPEN_OVERSHOOT: fraction of local range the result may exceed neighbourhood min/max (halo limiter)
+		static const float SHARPEN_STRENGTH = 0.5f;
+		static const float SHARPEN_OVERSHOOT = 0.15f;
+		float3 SampleSceneClamped( float2 vUV )
+		{
+			return clamp( tex2Dlod0( MainScene, vUV ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );
+		}
+		float3 SharpenScene( float3 vCenter, float2 vUV )
+		{
+			float2 vPx = InvWindowSize;
+			float3 vN = SampleSceneClamped( vUV + float2( 0.0f, -vPx.y ) );
+			float3 vS = SampleSceneClamped( vUV + float2( 0.0f, vPx.y ) );
+			float3 vE = SampleSceneClamped( vUV + float2( vPx.x, 0.0f ) );
+			float3 vW = SampleSceneClamped( vUV + float2( -vPx.x, 0.0f ) );
+			float3 vMin = min( vCenter, min( min( vN, vS ), min( vE, vW ) ) );
+			float3 vMax = max( vCenter, max( max( vN, vS ), max( vE, vW ) ) );
+			float3 vBlur = ( vN + vS + vE + vW ) * 0.25f;
+			float3 vSharp = vCenter + ( vCenter - vBlur ) * SHARPEN_STRENGTH;
+			float3 vRange = ( vMax - vMin ) * SHARPEN_OVERSHOOT;
+			return clamp( vSharp, max( vMin - vRange, vec3( 0.0f ) ), vMax + vRange );
+		}
+		
 		float4 main( VS_OUTPUT_BLOOM Input ) : PDX_COLOR
 		{
-			float3 color = clamp( tex2Dlod0( MainScene, Input.uv ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );
+			float3 color = SampleSceneClamped( Input.uv );
+			color = SharpenScene( color, Input.uv );
 			
 		#ifdef BLOOM
 			float3 bloom = clamp( tex2Dlod0( RestoreBloom, Input.uv * BloomToScreenScale ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );

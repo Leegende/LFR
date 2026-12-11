@@ -277,8 +277,11 @@ PixelShader =
             terrain_normal.xy *= 1.15f;
             float vSpec = 0.0f;
 
-            // RotateVectorByVector((0, 1, 0), terrain_normal) == terrain_normal
-            float3 normal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
+            // Relief lighting: combine the large-scale heightmap normal (map/world_normal.bmp)
+            // with the per-tile detail normal, like vanilla does.
+            float3 vHeightNormal = SafeNormalize3( tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f, float3( 0.0f, 1.0f, 0.0f ) );
+            float3 vDetailNormal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
+            float3 normal = SafeNormalize3( RotateVectorByVector( vHeightNormal, vDetailNormal ), vHeightNormal );
 
             float4 TerrainColor = tex2D( TerrainColorTint, Input.uv2 );
 
