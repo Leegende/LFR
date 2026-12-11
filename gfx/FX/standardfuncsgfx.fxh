@@ -819,7 +819,7 @@ PixelShader =
 		#else
 		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
 		CalculateSunLightDirCached(aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
-		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
+		aDiffuseLightOut = aDiffuseLightOut*0.9 + 0.12;
 		aDiffuseLightOut *= 1.3;
 		#endif
 	}
@@ -833,7 +833,7 @@ PixelShader =
 		#else
 		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
 		aDiffuseLightOut = CalculateLight(aProperties._Normal, vLightSourceDirection, sunIntensity);
-		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
+		aDiffuseLightOut = aDiffuseLightOut*0.9 + 0.12;
 		aDiffuseLightOut *= 1.3;
 		#endif
 	}
