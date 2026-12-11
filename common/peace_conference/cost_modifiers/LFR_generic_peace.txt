@@ -12,9 +12,11 @@ peace_action_modifiers = {
 
         enable = {
             FROM.FROM.FROM = { is_core_of = ROOT.FROM }
-            OR = {
-                FROM = { pc_is_puppeted = no } # Taker is free
-                FROM = { tag = ROOT } # Taker might be subject but negotiating for itself
+            FROM = {
+                OR = {
+                    pc_is_puppeted = no # Taker is free
+                    tag = ROOT # Taker might be subject but negotiating for itself
+                }
             }
         }
 
@@ -40,8 +42,10 @@ peace_action_modifiers = {
         peace_action_type = take_states
 
         enable = {
-            FROM.FROM.FROM = { is_core_of = ROOT.FROM }
-            NOT = { FROM.FROM.FROM = { is_core_of = ROOT.FROM.FROM } }
+            FROM.FROM.FROM = {
+                is_core_of = ROOT.FROM
+                NOT = { is_core_of = ROOT.FROM.FROM }
+            }
         }
 
         cost_multiplier = 0.95 # Reduced by 5%
@@ -109,16 +113,6 @@ peace_action_modifiers = {
             ROOT = { has_government = fascism }
         }
         cost_multiplier = 0.95
-    }
-
-
-    communism_take_state = {
-        category = other
-        peace_action_type = take_states
-        enable = {
-            ROOT = { has_government = communism } # should use negotiator or taker???
-        }
-        cost_multiplier = 1.0
     }
 
 
@@ -205,11 +199,11 @@ peace_action_modifiers = {
         peace_action_type = { take_states puppet force_government }
         enable = {
             any_country = {
-                NOT = { tag = ROOT.FROM }
+                is_major = yes
                 pc_is_on_same_side_as = ROOT
+                NOT = { tag = ROOT.FROM }
                 pc_is_liberated = no
                 pc_is_puppeted = no
-                is_major = yes
                 ROOT.FROM.FROM.FROM = {
                     is_core_of = PREV
                 }
