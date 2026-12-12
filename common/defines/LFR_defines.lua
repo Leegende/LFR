@@ -449,3 +449,16 @@ NDefines_Graphics.NGraphics.RAILWAY_MAP_ARROW_COLOR_HIGHLIGHTED_BOTTLENECK_MAXLE
 NDefines_Graphics.NGraphics.RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.FLOWING_RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.RAILWAY_ICON_SHIFT = { 0.0, 0.0, 0.0 }
+
+-- TEST-BLOCK (Flackern im Handelsfenster): Kartenelemente voruebergehend aus, danach wieder entfernen
+NDefines_Graphics.NGraphics.RAILWAY_CAMERA_CUTOFF = 0.0
+NDefines_Graphics.NGraphics.RAILWAY_ICON_CUTOFF = 0.0
+NDefines_Graphics.NGraphics.DRAW_COUNTRY_NAMES_CUTOFF = 0
+NDefines_Graphics.NGraphics.DRAW_MAP_OBJECTS_CUTOFF = 0.0
+NDefines_Graphics.NGraphics.RESOURCE_MAP_ICON_TEXT_CUTOFF = 0
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_TEXT_CUTOFF = { 0, 0, 0 }
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_TEXT_CUTOFF_MIN = 0.0
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_TEXT_CUTOFF_MAX = 0.0
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_DOT_CUTOFF_MIN = 0.0
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_DOT_CUTOFF_MAX = 0.0
+NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_CAPITAL_CUTOFF_MAX = 0.0
