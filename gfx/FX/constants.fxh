@@ -186,14 +186,14 @@ static const float  SHADOW_WEIGHT_TREE   		= 0.58f;
 // ------------------    GRADIENT BORDERS   ---------------------
 // --------------------------------------------------------------
 
-static const float GB_CAM_MIN = 180.0f;
+static const float GB_CAM_MIN = 160.0f;
 static const float GB_CAM_MAX = 1200.0f; // NUDGE_HACK - Make sure to set to 0 when nudging
-static const float GB_CAM_MAX_FILLING_CLAMP = 0.72f; // 0 to 1 value for clamping the fill when camera is at max distance
-static const float GB_THRESHOLD = 0.08f; // interpolation time
-static const float GB_THRESHOLD2 = 0.42f; // interpolation time
+static const float GB_CAM_MAX_FILLING_CLAMP = 0.74f; // 0 to 1 value for clamping the fill when camera is at max distance
+static const float GB_THRESHOLD = 0.14f; // interpolation time
+static const float GB_THRESHOLD2 = 0.52f; // interpolation time
 //static const float3 GB_OUTLINE_COLOR = float3( 0.0f, 0.0f, 0.0f );
 static const float GB_OUTLINE_CUTOFF_SEA = 0.990f; // Magic number to balance cutoff on edges without neighbor (over Sea)
-static const float GB_OPACITY_NEAR = 0.60f; // Transparency when camera is near
+static const float GB_OPACITY_NEAR = 0.74f; // Transparency when camera is near
 static const float GB_OPACITY_FAR = 0.94f;  // Transparency when camera is far
 static const float BORDER_NIGHT_DESATURATION_MAX = 0.2f; // how much border colors can get desaturated at night. 1.0f is full grey
 static const float BORDER_FOW_REMOVAL_FACTOR = 0.0f; // How much of the FOW that is removed from the borders. 1.0f is no FOW
