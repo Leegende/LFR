@@ -281,13 +281,13 @@ PixelShader =
             float3 normal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
 
             float4 TerrainColor = tex2D( TerrainColorTint, Input.uv2 );
-            float vWaterMask = smoothstep( WATER_HEIGHT, WATER_HEIGHT - 0.15f, Input.prepos.y );
+            float vWaterMask = smoothstep( 9.52f, 9.29f, Input.prepos.y );
 
             float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
             float vNightFactor = DayNightFactor( vGlobeNormal );
 
             float vSnowAlpha = 1.0f;
-            diffuse.rgb = GetOverlay( diffuse.rgb, TerrainColor.rgb, COLORMAP_OVERLAY_STRENGTH );
+            diffuse.rgb = GetOverlay( diffuse.rgb, float3( 0.0f, 0.0f, 0.0f ), COLORMAP_OVERLAY_STRENGTH );
 
             float4 vMudSnow = GetMudSnowColor( Input.prepos, SnowMudData );
         #ifndef PDX_OPENGL
@@ -327,8 +327,16 @@ PixelShader =
             CalculateSunLightDiffuseCached( waterFloorProps, 1.0f, vGlobeNormal, vNightFactor, waterFloorLight );
             float3 litWaterFloor = ComposeLightCached( waterFloorProps, waterFloorLight, vec3(0.0), vNightFactor );
 
-            float3 vWaterDiffuse = lerp( waterColorTint, litWaterFloor, vWaterAlpha );
-            vWaterDiffuse *= lerp( 1.0f, DEEP_SEA_DARKNESS, vDeepSea ) * 0.80f;
+            float3 vWaterEyeDir = SafeNormalize3( Input.prepos - vCamPos.xyz, float3( 0.0f, -1.0f, 0.0f ) );
+            float vWaterFresnelBias = 0.24f;
+            float vWaterFresnel = saturate( -vWaterEyeDir.y ) * 0.5f;
+            float vWaterFresnelInv = 1.0f - vWaterFresnel;
+            float vWaterFresnelInv2 = vWaterFresnelInv * vWaterFresnelInv;
+            float vWaterFresnelInv4 = vWaterFresnelInv2 * vWaterFresnelInv2;
+            vWaterFresnel = saturate( vWaterFresnelBias + ( 1.0f - vWaterFresnelBias ) * ( vWaterFresnelInv4 * vWaterFresnelInv4 * vWaterFresnelInv2 ) );
+
+            float3 vWaterDiffuse = saturate( lerp( waterColorTint, litWaterFloor, vWaterAlpha ) * lerp( 1.0f, DEEP_SEA_DARKNESS, vDeepSea ) );
+            vWaterDiffuse *= 0.80f * ( 1.0f - vWaterFresnel );
 
             diffuse.rgb = lerp( diffuse.rgb, vWaterDiffuse, vWaterMask );
             vSnowAlpha = lerp( vSnowAlpha, 0.0f, vWaterMask );
@@ -356,6 +364,12 @@ PixelShader =
             fShadowTerm = lerp( fShadowTerm, 1.0f, vWaterMask );
 
             CalculateSunLightDiffuseCached( lightingProperties, fShadowTerm, vGlobeNormal, vNightFactor, diffuseLight );
+
+            float3 vSunDirWater = CalculateSunDirectionWater( Input.prepos, vGlobeNormal );
+            float3 waterDiffuseLight = vec3(0.0);
+            float3 waterSpecularLight = vec3(0.0);
+            CalculateSunLightDirCached( lightingProperties, 1.0f, vSunDirWater, vNightFactor, waterDiffuseLight, waterSpecularLight );
+            diffuseLight = lerp( diffuseLight, waterDiffuseLight, vWaterMask );
 
             float3 vOut = ComposeLightSnowCached( lightingProperties, diffuseLight, vec3(0.0), vSnowAlpha, vNightFactor );
 
