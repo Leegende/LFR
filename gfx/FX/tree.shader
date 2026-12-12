@@ -55,15 +55,6 @@ PixelShader =
 			AddressU = "Wrap"
 			AddressV = "Wrap"
 		}
-		ColorMapSecond =
-		{
-			Index = 5
-			MagFilter = "Linear"
-			MinFilter = "Linear"
-			MipFilter = "Linear"
-			AddressU = "Wrap"
-			AddressV = "Wrap"
-		}
 		SnowMudData =
 		{
 			Index = 6
@@ -159,7 +150,7 @@ VertexStruct VS_INPUT_INSTANCE
 	float2 vUV0			: TEXCOORD2;
 	float2 vUV1			: TEXCOORD3;
 	float4 vPos_YRot   	: TEXCOORD4;
-	float3 vSlopes    	: TEXCOORD5;
+	float2 vSlopes    	: TEXCOORD5;
 };
 
 VertexStruct VS_OUTPUT
@@ -187,7 +178,6 @@ VertexStruct VS_OUTPUT_SHADOW
 ConstantBuffer( 1, 32 )
 {
 	float4x4 	ShadowMapTextureMatrix;
-	float	 	vSeasonLerp;
 	float		vSeasonColumn;
 	float		vTreeFade;
 };
@@ -350,7 +340,7 @@ PixelShader =
 			vTintGamma = saturate( vTintGamma * float3( 1.32f, 1.46f, 1.18f ) + float3( 0.03f, 0.05f, 0.02f ) );
 			float3 vColor = GetOverlay( vDiffuseColor.rgb, ToLinear( vTintGamma ), 0.48f );	
 			
-			float3 vSeasonColorMap = lerp( tex2D( ColorMap, uv), tex2D( ColorMapSecond, uv), vSeasonLerp ).rgb;	
+			float3 vSeasonColorMap = tex2D( ColorMap, uv ).rgb;	
 		
 			vColor = GetOverlay( vColor, saturate( vSeasonColorMap * 1.28f ), 0.25f );
 
