@@ -397,7 +397,6 @@ PixelShader =
 			float4 vArrowColor = lerp( ArrowColor, ArrowSecondaryColor, vTextureVariant );
 			float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
-		#if 1
 			vArrowColor.rgb = RGBtoHSV(vArrowColor.rgb);
 			vArrowColor.r = mod( vArrowColor.r, 6.0 ); //H
 			vArrowColor.g *= 1.5; //S bump up the saturation and light
@@ -407,10 +406,6 @@ PixelShader =
 			float4 vColor = saturate( vPattern * vArrowColor );
 			float3 vColor2 = CalculateLightingCached( Input.prepos, Input.vScreenCoord, vNormal, vColor, vGlobeNormal, vNightFactor );
 			vColor.rgb = lerp(vColor.rgb, vColor2, 0.5);
-		#else
-			float4 vColor = saturate( vPattern * vArrowColor );
-			vColor.rgb = CalculateLightingCached( Input.prepos, Input.vScreenCoord, vNormal, vColor, vGlobeNormal, vNightFactor );
-		#endif
 
 			vColor.rgb = DayNightWithBlendCached( vColor.rgb, vNightFactor, 0.2f );
 			return float4( vColor.rgb, vColor.a * vMaskValue );
@@ -459,20 +454,15 @@ PixelShader =
 			float4 vArrowColor = lerp( ArrowColor, ArrowSecondaryColor, vTextureVariant );
 			float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
-			#if 1
-				vArrowColor.rgb = RGBtoHSV(vArrowColor.rgb);
-				vArrowColor.r = mod( vArrowColor.r, 6.0 ); //H
-				vArrowColor.g *= 2.0; //S bump up the saturation and light
-				vArrowColor.b *= 1.5; //V
-				vArrowColor.rgb = HSVtoRGBPost(vArrowColor.rgb);
+			vArrowColor.rgb = RGBtoHSV(vArrowColor.rgb);
+			vArrowColor.r = mod( vArrowColor.r, 6.0 ); //H
+			vArrowColor.g *= 2.0; //S bump up the saturation and light
+			vArrowColor.b *= 1.5; //V
+			vArrowColor.rgb = HSVtoRGBPost(vArrowColor.rgb);
 
-				float4 vColor = saturate( vPattern * vArrowColor );
-				float3 vColor2 = CalculateLightingCached( Input.prepos, Input.vScreenCoord, vNormal, vColor, vGlobeNormal, vNightFactor );
-				vColor.rgb = lerp(vColor.rgb, vColor2, 0.5);
-			#else
-				float4 vColor = saturate( vPattern * vArrowColor );
-				vColor.rgb = CalculateLightingCached( Input.prepos, Input.vScreenCoord, vNormal, vColor, vGlobeNormal, vNightFactor );
-			#endif
+			float4 vColor = saturate( vPattern * vArrowColor );
+			float3 vColor2 = CalculateLightingCached( Input.prepos, Input.vScreenCoord, vNormal, vColor, vGlobeNormal, vNightFactor );
+			vColor.rgb = lerp(vColor.rgb, vColor2, 0.5);
 
 			vColor.rgb *= GetShadowScaled( vShadowFactor * SHADOW_WEIGHT_TERRAIN, Input.vScreenCoord, ShadowMap );
 			vColor.rgb = DayNightWithBlendCached( vColor.rgb, vNightFactor, 0.2f );

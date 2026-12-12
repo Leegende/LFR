@@ -411,7 +411,6 @@ PixelShader =
 			float vTranslucency = vCrownHeight * saturate( vNormal.y * 0.5f + 0.5f ) * ( 1.0f - vSnowAlpha ) * ( 1.0f - vNightFactor ) * fShadowTerm;
 			diffuseLight += float3( 0.14f, 0.17f, 0.05f ) * vTranslucency;
 
-		#ifndef LOW_END_GFX
 			CalculatePointLights(lightingProperties, LightDataMap, LightIndexMap, diffuseLight, specularLight);
 
 			float3 vEyeDir = -vToCamDir;
@@ -419,7 +418,6 @@ PixelShader =
 			float3 reflectiveColor = texCUBEbias( EnvironmentMap, reflection ).rgb;
 
 			diffuseLight += reflectiveColor * vSpecular;
-		#endif
 
 			vColor = ComposeLightSnowCached(lightingProperties, diffuseLight, specularLight, vSnowAlpha, vNightFactor );
 

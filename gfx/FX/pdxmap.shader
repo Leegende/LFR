@@ -310,11 +310,7 @@ PixelShader =
 
             LightingProperties lightingProperties;
             lightingProperties._WorldSpacePos = Input.prepos;
-        #if defined(PDX_DEBUG_SUN_LIGHT) || defined(PDX_DEBUG_SUN_LIGHT_WITH_SHADOW)
-            lightingProperties._ToCameraDir = SafeNormalize3( vCamPos - Input.prepos, float3( 0.0f, 1.0f, 0.0f ) );
-        #else
             lightingProperties._ToCameraDir = vec3(0.0);
-        #endif
             lightingProperties._Normal = normal;
             lightingProperties._Diffuse = diffuse.rgb;
             lightingProperties._Glossiness = 0.0f;

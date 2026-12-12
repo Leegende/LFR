@@ -130,26 +130,10 @@ PixelShader =
 		}
 		
 		// Exposure *******************************************************
-		#define ADJUSTED_EXPOSURE
-		//#define AUTO_KEY_ADJUSTED_EXPOSURE
-		//#define FIXED_EXPOSURE
 		float3 Exposure(float3 inColor)
 		{
-		#ifdef ADJUSTED_EXPOSURE
 			float AverageLuminance = max( tex2Dlod0(AverageLuminanceTexture, vec2(0.5)).r, 0.0001f );
 			return inColor * (MiddleGrey / AverageLuminance);
-		#endif
-		
-		#ifdef AUTO_KEY_ADJUSTED_EXPOSURE
-			float AverageLuminance = max( tex2Dlod0(AverageLuminanceTexture, vec2(0.5)).r, 0.0001f );
-			float AutoKey = 1.13 - (2.0 / (2.0 + log10(AverageLuminance + 1.0)));
-			return inColor * (AutoKey / AverageLuminance);
-		#endif
-		
-		#ifdef FIXED_EXPOSURE
-			float vExposure = 1.0;
-			return inColor * vExposure;
-		#endif
 		}
 		
 		// Tonemapping *****************************************************
@@ -165,42 +149,15 @@ PixelShader =
 			return ((x*(A*x+C*B)+D*E)/(x*(A*x+B)+D*F))-E/F;
 		}
 		
-		//#define REINHARD
-		//#define REINHARD_MODIFIED
-		//#define FILMIC
-		#define UNCHARTED
 		static const float UNCHARTED_INV_WHITE = 1.0f / (((11.2f*(0.22f*11.2f+0.03f)+0.002f)/(11.2f*(0.22f*11.2f+0.30f)+0.06f))-0.01f/0.30f);
 		float3 ToneMap(float3 inColor)
 		{
-		#ifdef REINHARD
-			float3 retColor = inColor / (1.0 + inColor);
-			retColor = pow( max( retColor, vec3( 0.0f ) ), vec3( 1.0 / 2.2 ) );
-			return retColor;
-		#endif
-		
-		#ifdef REINHARD_MODIFIED
-			float Luminance = dot(inColor, LUMINANCE_VECTOR);
-			float LDRLuminance = (Luminance * (1.0 + (Luminance / LumWhite2))) / (1.0 + Luminance);
-		
-			float vScale = LDRLuminance / max( Luminance, 0.0001f );
-			//return LDRLuminance.xxx;
-			return pow( max( inColor * vScale, vec3( 0.0f ) ), vec3( 1.0 / 2.2 ) );
-		#endif
-		
-		#ifdef FILMIC
-			float3 x = max(0.0, inColor - 0.004);
-			float3 retColor = (x * (6.2 * x + 0.5)) / (x * (6.2 * x + 1.7) + 0.06);
-			return retColor;
-		#endif
-		
-		#ifdef UNCHARTED	
 			float ExposureBias = 1.0f;
 			
 			float3 curr = Uncharted2Tonemap(ExposureBias * inColor);
 			float3 color = curr * UNCHARTED_INV_WHITE;
 			color = pow( max( color, vec3( 0.0f ) ), vec3( 1.0 / 2.2 ) );
 			return color;
-		#endif
 		}
 		
 		float4 main( VS_OUTPUT_BLOOM Input ) : PDX_COLOR

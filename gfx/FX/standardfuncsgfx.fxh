@@ -891,12 +891,8 @@ PixelShader =
 	float3 ComposeLightSnowCached(LightingProperties aProperties, float3 aDiffuseLight, float3 aSpecularLight, float vSnowFactor, float vDayNight )
 	{
 		float3 vAmbientColor = AmbientLight(aProperties._Normal, vDayNight);
-	#ifdef LOW_END_GFX
-		return (((vAmbientColor + aDiffuseLight) * aProperties._Diffuse) * HdrRange) + aSpecularLight;
-	#else
 		float3 SnowAmbient = CalcSnowAmbient(aDiffuseLight, vSnowFactor);
 		return (((SnowAmbient + vAmbientColor + aDiffuseLight) * aProperties._Diffuse) * HdrRange) + aSpecularLight;
-	#endif
 	}
 
 	float3 ComposeLightSnow(LightingProperties aProperties, float3 aDiffuseLight, float3 aSpecularLight, float vSnowFactor )
@@ -938,65 +934,12 @@ PixelShader =
 	}
 
 
-	//-------------------------------
-	// Debugging --------------------
-	//-------------------------------
-	//#define PDX_DEBUG_NORMAL
-	//#define PDX_DEBUG_DIFFUSE
-	//#define PDX_DEBUG_SPEC
-	//#define PDX_DEBUG_GLOSSINESS
-	//#define PDX_DEBUG_SHADOW
-	//#define PDX_DEBUG_SUN_LIGHT
-	//#define PDX_DEBUG_SUN_LIGHT_WITH_SHADOW
-	//#define PDX_DEBUG_AMBIENT
-	void DebugReturn(inout float3 aReturn, LightingProperties aProperties, float aShadowTerm)//
+	void DebugReturn(inout float3 aReturn, LightingProperties aProperties, float aShadowTerm)
 	{
-	#ifdef PDX_DEBUG_NORMAL
-		aReturn = saturate(aProperties._Normal);
-	#endif
-
-	#ifdef PDX_DEBUG_DIFFUSE
-		aReturn = aProperties._Diffuse;
-	#endif
-
-	#ifdef PDX_DEBUG_SPEC
-		aReturn = aProperties._SpecularColor;
-	#endif
-
-	#ifdef PDX_DEBUG_GLOSSINESS
-		aReturn = vec3(aProperties._Glossiness);
-	#endif
-
-	#ifdef PDX_DEBUG_SHADOW
-		aReturn = vec3(aShadowTerm);
-	#endif
-
-	#if defined(PDX_DEBUG_SUN_LIGHT) || defined (PDX_DEBUG_SUN_LIGHT_WITH_SHADOW)
-		float3 diffuseLight = vec3(0.0);
-		float3 specularLight = vec3(0.0);
-		aProperties._SpecularColor = vec3(0);
-		aProperties._Diffuse = vec3(0.5);
-		
-		#ifdef PDX_DEBUG_SUN_LIGHT_WITH_SHADOW
-			CalculateSunLight(aProperties, aShadowTerm, diffuseLight, specularLight);
-		#else
-			CalculateSunLight(aProperties, 1.0, diffuseLight, specularLight);
-		#endif
-		
-		aReturn = ComposeLight(aProperties, diffuseLight, specularLight);
-	#endif
-
-	#ifdef PDX_DEBUG_AMBIENT 
-		float vDayNight = DayNightFactor( CalcGlobeNormal( aProperties._WorldSpacePos.xz ) );
-		aReturn = AmbientLight(aProperties._Normal, vDayNight) * aProperties._Diffuse;
-	#endif
 	}
 
 	float4 gradient_border_multisample_alpha( in float4 vCh, in sampler2D TexCh, in float2 vUV )
 	{
-	#ifdef LOW_END_GFX
-		return vCh;
-	#else
 		float vOffsetX = -0.5f / MAP_SIZE_X;
 		float vOffsetY = -0.5f / MAP_SIZE_Y;
 		float4 vResult = vCh;
@@ -1006,8 +949,6 @@ PixelShader =
 		vResult += tex2D( TexCh, vUV + float2( 0, vOffsetY ) );
 		vResult /= 5;
 		return vResult;
-		//return vCh;
-	#endif
 	}
 
 	float gradient_border_camera_distance()
@@ -1103,9 +1044,6 @@ PixelShader =
 	// every tap gets the same mip level as the tex2D original.
 	float4 gradient_border_multisample_alpha_grad( in float4 vCh, in sampler2D TexCh, in float2 vUV, float2 vDX, float2 vDY )
 	{
-	#ifdef LOW_END_GFX
-		return vCh;
-	#else
 		float vOffsetX = -0.5f / MAP_SIZE_X;
 		float vOffsetY = -0.5f / MAP_SIZE_Y;
 		float4 vResult = vCh;
@@ -1114,7 +1052,6 @@ PixelShader =
 		vResult += tex2Dgrad( TexCh, vUV + float2( vOffsetX, 0 ), vDX, vDY );
 		vResult += tex2Dgrad( TexCh, vUV + float2( 0, vOffsetY ), vDX, vDY );
 		return vResult / 5.0f;
-	#endif
 	}
 
 	float gradient_border_process_channel_grad( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, float2 FX_Alpha, float vOutlineMult, float vOutlineCutoff, float vStrength, float vPulse, float2 vDX, float2 vDY )
