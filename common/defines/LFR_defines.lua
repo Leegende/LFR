@@ -392,7 +392,7 @@ NDefines_Graphics.NMapMode.SUPPLY_MAP_MODE_REACH_COLOR = {
 	0.8,   0.35, 0.50, 0.30, 1.0,
 	1.0,   0.15, 0.54, 0.15, 1.0,
 }
-NDefines_Graphics.NInterface.GRIDBOX_ELEMENTS_INTERPOLATION_SPEED = 0.35
+NDefines_Graphics.NInterface.GRIDBOX_ELEMENTS_INTERPOLATION_SPEED = 1.0
 NDefines_Graphics.NInterface.MIN_FOCUS_TREE_ZOOM = 0.15
 NDefines_Graphics.NInterface.MAX_FOCUS_TREE_ZOOM = 1.15
 NDefines_Graphics.NInterface.FOCUS_TREE_ZOOM_SPEED = 0.2
