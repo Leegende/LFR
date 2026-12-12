@@ -109,7 +109,7 @@ PixelShader =
 			return color;
 		}
 		
-		static const float2 LevelValue = float2( 0.04f, 0.8f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
+		static const float2 LevelValue = float2( 0.015f, 0.83f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
 		float4 RestoreScene( float3 inColor )
 		{
 		#ifdef COLOR_LUT

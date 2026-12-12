@@ -1060,8 +1060,8 @@ PixelShader =
 		float vFullWidth = 5.25f / 255.0f;
 		float vGradientWidth = 0.5f / 255.0f;
 
-		// Darken country colors
-		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+		// Lift country colors slightly for clearer readability
+		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
 
 		float Alpha = vGBDist.a;
 
@@ -1135,7 +1135,7 @@ PixelShader =
 		float vGradientWidth = 0.5f / 255.0f;
 
 		float4 vGBDist = gradient_border_multisample_alpha_grad( tex2Dgrad( gbTex, uv, vDX, vDY ), gbTex, uv, vDX, vDY );
-		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
 
 		float Alpha = vGBDist.a;
 		float vColorOpacity = Levels( Alpha, 0.0f, vOutlineCutoff );
@@ -1290,7 +1290,7 @@ PixelShader =
 		float4 vColorMask = tex2D( TexMaskSampler, vUV ).rgba;
 		if ( vColorMask.a > 0.0f )
 		{
-			vColorMask.rgb = pow( max( vColorMask.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+			vColorMask.rgb = pow( max( vColorMask.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
 
 			float vOccupationMask = CalculateOccupationMask( vUV ) * vColorMask.a;
 			vBloomAlpha = vBloomAlpha * ( 1.0f - vOccupationMask );
