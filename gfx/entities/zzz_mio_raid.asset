@@ -1,0 +1,721 @@
+entity = {
+	name = "bomber_1_CAS_entity"
+	pdxmesh = "bomber_1_CAS_mesh"
+	state = { name = "default" animation = "default" 
+		event = { time = 0.2 id = a_fire }
+		event = { time = 0.4 id = a_bomb }
+		event = { time = 0.41 id = a_idle }
+		event = { time = 0.55 id = a_bomb }
+		event = { time = 1 id = a_idle }
+	}
+}
+entity = {
+	name = "bomber_3_CAS_entity"
+	pdxmesh = "bomber_3_CAS_mesh"
+	state = { name = "default" animation = "default" 
+		event = { time = 0.2 id = a_1_fire }
+		event = { time = 0.4 id = a_1_bomb }
+		event = { time = 0.41 id = a_1_idle }
+		event = { time = 0.55 id = a_1_bomb }
+		event = { time = 0.6 id = a_3_fire }
+		event = { time = 0.8 id = a_3_bomb }
+		event = { time = 0.81 id = a_3_idle }
+		event = { time = 0.9 id = a_2_fire }
+		event = { time = 0.95 id = a_3_bomb }
+		event = { time = 1 id = a_1_idle }
+		event = { time = 1.1 id = a_2_bomb }
+		event = { time = 1.11 id = a_2_idle }
+		event = { time = 1.25 id = a_2_bomb }
+		event = { time = 1.3 id = a_3_idle }
+		event = { time = 1.6 id = a_2_idle }
+	}
+}
+entity = {
+	name = "bomber_1_bombing_entity"
+	pdxmesh = "lb_bomber_1_raid_mesh"
+	locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.96 id = a_bomb }
+		event = { time = 2.97 id = a_idle }
+		event = { time = 3.08 id = a_bomb }
+		event = { time = 3.09 id = a_idle }
+		event = { time = 3.32 id = a_bomb }
+		event = { time = 3.5 id = a_idle }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.18 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.42 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.96 id = a_bomb }
+		event = { time = 2.97 id = a_idle }
+		event = { time = 3.08 id = a_bomb }
+		event = { time = 3.09 id = a_idle }
+		event = { time = 3.32 id = a_bomb }
+		event = { time = 3.5 id = a_idle }
+		event = { time = 3.57 id = a_crash }
+		event = { time = 3.87 id = a_idle }
+		event = { time = 3.57 node = "bomber" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.72 id = a_crash }
+		event = { time = 6.02 id = a_idle }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.18 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.42 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "bomber_3_bombing_entity"
+	pdxmesh = "lb_bomber_3_raid_mesh"
+
+	locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.59 id = a_2_bomb }
+		event = { time = 2.6 id = a_2_idle }
+		event = { time = 2.71 id = a_2_bomb }
+		event = { time = 2.72 id = a_2_idle }
+		event = { time = 2.95 id = a_2_bomb }
+		event = { time = 2.97 id = a_2_idle }
+		event = { time = 3.26 id = a_1_bomb }
+		event = { time = 3.27 id = a_1_idle }
+		event = { time = 3.38 id = a_1_bomb }
+		event = { time = 3.39 id = a_1_idle }
+		event = { time = 3.62 id = a_1_bomb }
+		event = { time = 3.64 id = a_1_idle }
+		event = { time = 4.19 id = a_3_bomb }
+		event = { time = 4.2 id = a_3_idle }
+		event = { time = 4.31 id = a_3_bomb }
+		event = { time = 4.32 id = a_3_idle }
+		event = { time = 4.55 id = a_3_bomb }
+		event = { time = 4.57 id = a_3_idle }
+		event = { time = 3.69 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.81 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.05 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.36 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.48 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.72 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.29 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.41 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.65 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.59 id = a_2_bomb }
+		event = { time = 2.6 id = a_2_idle }
+		event = { time = 2.71 id = a_2_bomb }
+		event = { time = 2.72 id = a_2_idle }
+		event = { time = 2.95 id = a_2_bomb }
+		event = { time = 2.97 id = a_2_idle }
+		event = { time = 3.26 id = a_1_bomb }
+		event = { time = 3.27 id = a_1_idle }
+		event = { time = 3.38 id = a_1_bomb }
+		event = { time = 3.39 id = a_1_idle }
+		event = { time = 3.62 id = a_1_bomb }
+		event = { time = 3.64 id = a_1_idle }
+		event = { time = 4.19 id = a_3_bomb }
+		event = { time = 4.2 id = a_3_idle }
+		event = { time = 4.31 id = a_3_bomb }
+		event = { time = 4.32 id = a_3_idle }
+		event = { time = 4.55 id = a_3_bomb }
+		event = { time = 4.57 id = a_3_idle }
+		event = { time = 3.98 id = a_1_crash }
+		event = { time = 4.28 id = a_1_idle }
+		event = { time = 3.98 node = "bomber_1" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.93 id = a_1_crash }
+		event = { time = 6.23 id = a_1_idle }
+		event = { time = 3.69 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.81 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.05 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.36 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.48 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.72 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.29 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.41 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.65 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "bomber_1_carpetbombing_entity"
+	pdxmesh = "lb_bomber_1_raid_mesh"
+	locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lw_balloon_1"	position = { 5.5 0.0 -2.0 }	rotation = { 0 47 0 } }
+	locator = { name = "lw_balloon_2"	position = { -6.5 0.0 -3.5 }	rotation = { 0 94 0 } }
+	locator = { name = "lw_balloon_3"	position = { 3.0 0.0 7.5 }	rotation = { 0 141 0 } }
+	locator = { name = "lw_balloon_4"	position = { -2.5 0.0 6.0 }	rotation = { 0 188 0 } }
+	locator = { name = "lw_balloon_5"	position = { 9.5 0.0 4.0 }	rotation = { 0 235 0 } }
+	locator = { name = "lw_balloon_6"	position = { -10.0 0.0 1.0 }	rotation = { 0 282 0 } }
+	locator = { name = "lw_balloon_7"	position = { 6.0 0.0 -9.5 }	rotation = { 0 329 0 } }
+	locator = { name = "lw_balloon_8"	position = { -1.0 0.0 -7.0 }	rotation = { 0 16 0 } }
+	attach = { name = "lw_balloon_1"	lw_balloon_1 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_2"	lw_balloon_2 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_3"	lw_balloon_3 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_4"	lw_balloon_4 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_5"	lw_balloon_5 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_6"	lw_balloon_6 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_7"	lw_balloon_7 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_8"	lw_balloon_8 = "lw_raid_balloon_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.49 id = a_bomb }
+		event = { time = 2.5 id = a_idle }
+		event = { time = 2.65 id = a_bomb }
+		event = { time = 2.66 id = a_idle }
+		event = { time = 2.74 id = a_bomb }
+		event = { time = 2.75 id = a_idle }
+		event = { time = 2.895 id = a_bomb }
+		event = { time = 2.905 id = a_idle }
+		event = { time = 2.96 id = a_bomb }
+		event = { time = 2.97 id = a_idle }
+		event = { time = 3.1 id = a_bomb }
+		event = { time = 3.12 id = a_idle }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.75 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.49 id = a_bomb }
+		event = { time = 2.5 id = a_idle }
+		event = { time = 2.65 id = a_bomb }
+		event = { time = 2.66 id = a_idle }
+		event = { time = 2.74 id = a_bomb }
+		event = { time = 2.75 id = a_idle }
+		event = { time = 2.895 id = a_bomb }
+		event = { time = 2.905 id = a_idle }
+		event = { time = 2.96 id = a_bomb }
+		event = { time = 2.97 id = a_idle }
+		event = { time = 3.1 id = a_bomb }
+		event = { time = 3.12 id = a_idle }
+		event = { time = 3.57 id = a_crash }
+		event = { time = 3.87 id = a_idle }
+		event = { time = 3.57 node = "bomber" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.72 id = a_crash }
+		event = { time = 6.02 id = a_idle }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.75 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "bomber_3_carpetbombing_entity"
+	pdxmesh = "lb_bomber_3_raid_mesh"
+
+locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lw_balloon_1"	position = { 5.5 0.0 -2.0 }	rotation = { 0 47 0 } }
+	locator = { name = "lw_balloon_2"	position = { -6.5 0.0 -3.5 }	rotation = { 0 94 0 } }
+	locator = { name = "lw_balloon_3"	position = { 3.0 0.0 7.5 }	rotation = { 0 141 0 } }
+	locator = { name = "lw_balloon_4"	position = { -2.5 0.0 6.0 }	rotation = { 0 188 0 } }
+	locator = { name = "lw_balloon_5"	position = { 9.5 0.0 4.0 }	rotation = { 0 235 0 } }
+	locator = { name = "lw_balloon_6"	position = { -10.0 0.0 1.0 }	rotation = { 0 282 0 } }
+	locator = { name = "lw_balloon_7"	position = { 6.0 0.0 -9.5 }	rotation = { 0 329 0 } }
+	locator = { name = "lw_balloon_8"	position = { -1.0 0.0 -7.0 }	rotation = { 0 16 0 } }
+	attach = { name = "lw_balloon_1"	lw_balloon_1 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_2"	lw_balloon_2 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_3"	lw_balloon_3 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_4"	lw_balloon_4 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_5"	lw_balloon_5 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_6"	lw_balloon_6 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_7"	lw_balloon_7 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_8"	lw_balloon_8 = "lw_raid_balloon_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18 
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.49 id = a_2_bomb }
+		event = { time = 2.5 id = a_2_idle }
+		event = { time = 2.65 id = a_2_bomb }
+		event = { time = 2.66 id = a_2_idle }
+		event = { time = 2.74 id = a_2_bomb }
+		event = { time = 2.75 id = a_2_idle }
+		event = { time = 2.895 id = a_2_bomb }
+		event = { time = 2.905 id = a_2_idle }
+		event = { time = 2.96 id = a_2_bomb }
+		event = { time = 2.97 id = a_2_idle }
+		event = { time = 3.1 id = a_2_bomb }
+		event = { time = 3.12 id = a_2_idle }
+		event = { time = 3.15 id = a_1_bomb }
+		event = { time = 3.16 id = a_1_idle }
+		event = { time = 3.3 id = a_1_bomb }
+		event = { time = 3.31 id = a_1_idle }
+		event = { time = 3.375 id = a_1_bomb }
+		event = { time = 3.385 id = a_1_idle }
+		event = { time = 3.525 id = a_1_bomb }
+		event = { time = 3.535 id = a_1_idle }
+		event = { time = 3.6 id = a_1_bomb }
+		event = { time = 3.61 id = a_1_idle }
+		event = { time = 3.73 id = a_1_bomb }
+		event = { time = 3.75 id = a_1_idle }
+		event = { time = 4.13 id = a_3_bomb }
+		event = { time = 4.14 id = a_3_idle }
+		event = { time = 4.29 id = a_3_bomb }
+		event = { time = 4.3 id = a_3_idle }
+		event = { time = 4.35 id = a_3_bomb }
+		event = { time = 4.36 id = a_3_idle }
+		event = { time = 4.48 id = a_3_bomb }
+		event = { time = 4.49 id = a_3_idle }
+		event = { time = 4.55 id = a_3_bomb }
+		event = { time = 4.56 id = a_3_idle }
+		event = { time = 4.69 id = a_3_bomb }
+		event = { time = 4.78 id = a_3_idle }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.75 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.25 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.40 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.47 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.62 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.70 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.83 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.23 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.39 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.45 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.58 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.65 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.79 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3 
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.49 id = a_2_bomb }
+		event = { time = 2.5 id = a_2_idle }
+		event = { time = 2.65 id = a_2_bomb }
+		event = { time = 2.66 id = a_2_idle }
+		event = { time = 2.74 id = a_2_bomb }
+		event = { time = 2.75 id = a_2_idle }
+		event = { time = 2.895 id = a_2_bomb }
+		event = { time = 2.905 id = a_2_idle }
+		event = { time = 2.96 id = a_2_bomb }
+		event = { time = 2.97 id = a_2_idle }
+		event = { time = 3.1 id = a_2_bomb }
+		event = { time = 3.12 id = a_2_idle }
+		event = { time = 3.15 id = a_1_bomb }
+		event = { time = 3.16 id = a_1_idle }
+		event = { time = 3.3 id = a_1_bomb }
+		event = { time = 3.31 id = a_1_idle }
+		event = { time = 3.375 id = a_1_bomb }
+		event = { time = 3.385 id = a_1_idle }
+		event = { time = 3.525 id = a_1_bomb }
+		event = { time = 3.535 id = a_1_idle }
+		event = { time = 3.6 id = a_1_bomb }
+		event = { time = 3.61 id = a_1_idle }
+		event = { time = 3.73 id = a_1_bomb }
+		event = { time = 3.75 id = a_1_idle }
+		event = { time = 4.13 id = a_3_bomb }
+		event = { time = 4.14 id = a_3_idle }
+		event = { time = 4.29 id = a_3_bomb }
+		event = { time = 4.3 id = a_3_idle }
+		event = { time = 4.35 id = a_3_bomb }
+		event = { time = 4.36 id = a_3_idle }
+		event = { time = 4.48 id = a_3_bomb }
+		event = { time = 4.49 id = a_3_idle }
+		event = { time = 4.55 id = a_3_bomb }
+		event = { time = 4.56 id = a_3_idle }
+		event = { time = 4.69 id = a_3_bomb }
+		event = { time = 4.78 id = a_3_idle }
+		event = { time = 3.98 id = a_1_crash }
+		event = { time = 4.28 id = a_1_idle }
+		event = { time = 3.98 node = "bomber_1" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.93 id = a_1_crash }
+		event = { time = 6.23 id = a_1_idle }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.75 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.06 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.25 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.40 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.47 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.62 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.70 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.83 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.23 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.39 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.45 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.58 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.65 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.79 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "bomber_1_firebombing_entity"
+	pdxmesh = "lb_bomber_1_raid_mesh"
+	locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lw_balloon_1"	position = { 5.5 0.0 -2.0 }	rotation = { 0 47 0 } }
+	locator = { name = "lw_balloon_2"	position = { -6.5 0.0 -3.5 }	rotation = { 0 94 0 } }
+	locator = { name = "lw_balloon_3"	position = { 3.0 0.0 7.5 }	rotation = { 0 141 0 } }
+	locator = { name = "lw_balloon_4"	position = { -2.5 0.0 6.0 }	rotation = { 0 188 0 } }
+	locator = { name = "lw_balloon_5"	position = { 9.5 0.0 4.0 }	rotation = { 0 235 0 } }
+	locator = { name = "lw_balloon_6"	position = { -10.0 0.0 1.0 }	rotation = { 0 282 0 } }
+	locator = { name = "lw_balloon_7"	position = { 6.0 0.0 -9.5 }	rotation = { 0 329 0 } }
+	locator = { name = "lw_balloon_8"	position = { -1.0 0.0 -7.0 }	rotation = { 0 16 0 } }
+	attach = { name = "lw_balloon_1"	lw_balloon_1 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_2"	lw_balloon_2 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_3"	lw_balloon_3 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_4"	lw_balloon_4 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_5"	lw_balloon_5 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_6"	lw_balloon_6 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_7"	lw_balloon_7 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_8"	lw_balloon_8 = "lw_raid_balloon_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.33 id = a_bomb }
+		event = { time = 2.34 id = a_idle }
+		event = { time = 2.49 id = a_firebomb }
+		event = { time = 2.5 id = a_idle }
+		event = { time = 2.57 id = a_bomb }
+		event = { time = 2.58 id = a_idle }
+		event = { time = 2.74 id = a_bomb }
+		event = { time = 2.75 id = a_idle }
+		event = { time = 2.83 id = a_firebomb }
+		event = { time = 2.84 id = a_idle }
+		event = { time = 2.895 id = a_bomb }
+		event = { time = 2.905 id = a_idle }
+		event = { time = 3.03 id = a_bomb }
+		event = { time = 3.04 id = a_idle }
+		event = { time = 3.1 id = a_firebomb }
+		event = { time = 3.11 id = a_idle }
+		event = { time = 3.23 id = a_bomb }
+		event = { time = 3.3 id = a_idle }
+		event = { time = 3.43 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.67 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.93 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.13 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.33 id = a_bomb }
+		event = { time = 2.34 id = a_idle }
+		event = { time = 2.49 id = a_firebomb }
+		event = { time = 2.5 id = a_idle }
+		event = { time = 2.57 id = a_bomb }
+		event = { time = 2.58 id = a_idle }
+		event = { time = 2.74 id = a_bomb }
+		event = { time = 2.75 id = a_idle }
+		event = { time = 2.83 id = a_firebomb }
+		event = { time = 2.84 id = a_idle }
+		event = { time = 2.895 id = a_bomb }
+		event = { time = 2.905 id = a_idle }
+		event = { time = 3.03 id = a_bomb }
+		event = { time = 3.04 id = a_idle }
+		event = { time = 3.1 id = a_firebomb }
+		event = { time = 3.11 id = a_idle }
+		event = { time = 3.23 id = a_bomb }
+		event = { time = 3.3 id = a_idle }
+		event = { time = 3.57 id = a_crash }
+		event = { time = 3.87 id = a_idle }
+		event = { time = 3.57 node = "bomber" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.72 id = a_crash }
+		event = { time = 6.02 id = a_idle }
+		event = { time = 3.43 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.67 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.93 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.13 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "bomber_3_firebombing_entity"
+	pdxmesh = "lb_bomber_3_raid_mesh"
+
+	locator = { name = "lb_beam_1"	position = { -9.0 0.0 5.0 }	rotation = { 0 60 0 } }
+	locator = { name = "lb_beam_2"	position = { 8.0 0.0 -6.0 }	rotation = { 0 -120 0 } }
+	locator = { name = "lb_beam_3"	position = { 2.0 0.0 12.0 }	rotation = { 0 170 0 } }
+	locator = { name = "lb_beam_4"	position = { -4.0 0.0 -11.0 }	rotation = { 0 -10 0 } }
+	attach = { name = "lb_beam_1"	lb_beam_1 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_2"	lb_beam_2 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_3"	lb_beam_3 = "lb_searchbeam_entity" }
+	attach = { name = "lb_beam_4"	lb_beam_4 = "lb_searchbeam_entity" }
+	locator = { name = "lw_balloon_1"	position = { 5.5 0.0 -2.0 }	rotation = { 0 47 0 } }
+	locator = { name = "lw_balloon_2"	position = { -6.5 0.0 -3.5 }	rotation = { 0 94 0 } }
+	locator = { name = "lw_balloon_3"	position = { 3.0 0.0 7.5 }	rotation = { 0 141 0 } }
+	locator = { name = "lw_balloon_4"	position = { -2.5 0.0 6.0 }	rotation = { 0 188 0 } }
+	locator = { name = "lw_balloon_5"	position = { 9.5 0.0 4.0 }	rotation = { 0 235 0 } }
+	locator = { name = "lw_balloon_6"	position = { -10.0 0.0 1.0 }	rotation = { 0 282 0 } }
+	locator = { name = "lw_balloon_7"	position = { 6.0 0.0 -9.5 }	rotation = { 0 329 0 } }
+	locator = { name = "lw_balloon_8"	position = { -1.0 0.0 -7.0 }	rotation = { 0 16 0 } }
+	attach = { name = "lw_balloon_1"	lw_balloon_1 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_2"	lw_balloon_2 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_3"	lw_balloon_3 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_4"	lw_balloon_4 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_5"	lw_balloon_5 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_6"	lw_balloon_6 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_7"	lw_balloon_7 = "lw_raid_balloon_entity" }
+	attach = { name = "lw_balloon_8"	lw_balloon_8 = "lw_raid_balloon_entity" }
+	locator = { name = "lb_flak"	position = { 0.0 0.0 0.0 } }
+	state = { name = "default" animation = "default" chance = 18
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.33 id = a_2_bomb }
+		event = { time = 2.34 id = a_2_idle }
+		event = { time = 2.49 id = a_2_firebomb }
+		event = { time = 2.5 id = a_2_idle }
+		event = { time = 2.57 id = a_2_bomb }
+		event = { time = 2.58 id = a_2_idle }
+		event = { time = 2.74 id = a_2_bomb }
+		event = { time = 2.75 id = a_2_idle }
+		event = { time = 2.83 id = a_2_firebomb }
+		event = { time = 2.84 id = a_2_idle }
+		event = { time = 2.895 id = a_2_bomb }
+		event = { time = 2.905 id = a_2_idle }
+		event = { time = 3 id = a_1_bomb }
+		event = { time = 3.01 id = a_1_idle }
+		event = { time = 3.03 id = a_2_bomb }
+		event = { time = 3.04 id = a_2_idle }
+		event = { time = 3.1 id = a_2_firebomb }
+		event = { time = 3.11 id = a_2_idle }
+		event = { time = 3.15 id = a_1_firebomb }
+		event = { time = 3.16 id = a_1_idle }
+		event = { time = 3.225 id = a_1_bomb }
+		event = { time = 3.23 id = a_2_bomb }
+		event = { time = 3.235 id = a_1_idle }
+		event = { time = 3.3 id = a_2_idle }
+		event = { time = 3.375 id = a_1_bomb }
+		event = { time = 3.385 id = a_1_idle }
+		event = { time = 3.45 id = a_1_firebomb }
+		event = { time = 3.46 id = a_1_idle }
+		event = { time = 3.525 id = a_1_bomb }
+		event = { time = 3.535 id = a_1_idle }
+		event = { time = 3.665 id = a_1_bomb }
+		event = { time = 3.675 id = a_1_idle }
+		event = { time = 3.73 id = a_1_firebomb }
+		event = { time = 3.74 id = a_1_idle }
+		event = { time = 3.89 id = a_1_bomb }
+		event = { time = 3.91 id = a_1_idle }
+		event = { time = 3.93 id = a_3_bomb }
+		event = { time = 3.94 id = a_3_idle }
+		event = { time = 4.13 id = a_3_firebomb }
+		event = { time = 4.14 id = a_3_idle }
+		event = { time = 4.21 id = a_3_bomb }
+		event = { time = 4.22 id = a_3_idle }
+		event = { time = 4.35 id = a_3_bomb }
+		event = { time = 4.36 id = a_3_idle }
+		event = { time = 4.41 id = a_3_firebomb }
+		event = { time = 4.42 id = a_3_idle }
+		event = { time = 4.48 id = a_3_bomb }
+		event = { time = 4.49 id = a_3_idle }
+		event = { time = 4.62 id = a_3_bomb }
+		event = { time = 4.63 id = a_3_idle }
+		event = { time = 4.69 id = a_3_firebomb }
+		event = { time = 4.7 id = a_3_idle }
+		event = { time = 4.81 id = a_3_bomb }
+		event = { time = 4.88 id = a_3_idle }
+		event = { time = 3.43 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.67 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.93 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.10 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.13 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.25 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.47 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.55 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.62 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.77 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.83 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.99 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.03 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.23 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.31 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.45 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.51 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.58 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.72 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.79 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.91 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+	state = { name = "default" animation = "shotdown" chance = 3
+		event = { trigger_once = yes sound = { soundeffect = "lb_air_raid_siren" } }
+		event = { time = 0.8 node = "lb_flak" particle = "lb_raid_flak_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.33 id = a_2_bomb }
+		event = { time = 2.34 id = a_2_idle }
+		event = { time = 2.49 id = a_2_firebomb }
+		event = { time = 2.5 id = a_2_idle }
+		event = { time = 2.57 id = a_2_bomb }
+		event = { time = 2.58 id = a_2_idle }
+		event = { time = 2.74 id = a_2_bomb }
+		event = { time = 2.75 id = a_2_idle }
+		event = { time = 2.83 id = a_2_firebomb }
+		event = { time = 2.84 id = a_2_idle }
+		event = { time = 2.895 id = a_2_bomb }
+		event = { time = 2.905 id = a_2_idle }
+		event = { time = 3 id = a_1_bomb }
+		event = { time = 3.01 id = a_1_idle }
+		event = { time = 3.03 id = a_2_bomb }
+		event = { time = 3.04 id = a_2_idle }
+		event = { time = 3.1 id = a_2_firebomb }
+		event = { time = 3.11 id = a_2_idle }
+		event = { time = 3.15 id = a_1_firebomb }
+		event = { time = 3.16 id = a_1_idle }
+		event = { time = 3.225 id = a_1_bomb }
+		event = { time = 3.23 id = a_2_bomb }
+		event = { time = 3.235 id = a_1_idle }
+		event = { time = 3.3 id = a_2_idle }
+		event = { time = 3.375 id = a_1_bomb }
+		event = { time = 3.385 id = a_1_idle }
+		event = { time = 3.45 id = a_1_firebomb }
+		event = { time = 3.46 id = a_1_idle }
+		event = { time = 3.525 id = a_1_bomb }
+		event = { time = 3.535 id = a_1_idle }
+		event = { time = 3.665 id = a_1_bomb }
+		event = { time = 3.675 id = a_1_idle }
+		event = { time = 3.73 id = a_1_firebomb }
+		event = { time = 3.74 id = a_1_idle }
+		event = { time = 3.89 id = a_1_bomb }
+		event = { time = 3.91 id = a_1_idle }
+		event = { time = 3.93 id = a_3_bomb }
+		event = { time = 3.94 id = a_3_idle }
+		event = { time = 4.13 id = a_3_firebomb }
+		event = { time = 4.14 id = a_3_idle }
+		event = { time = 4.21 id = a_3_bomb }
+		event = { time = 4.22 id = a_3_idle }
+		event = { time = 4.35 id = a_3_bomb }
+		event = { time = 4.36 id = a_3_idle }
+		event = { time = 4.41 id = a_3_firebomb }
+		event = { time = 4.42 id = a_3_idle }
+		event = { time = 4.48 id = a_3_bomb }
+		event = { time = 4.49 id = a_3_idle }
+		event = { time = 4.62 id = a_3_bomb }
+		event = { time = 4.63 id = a_3_idle }
+		event = { time = 4.69 id = a_3_firebomb }
+		event = { time = 4.7 id = a_3_idle }
+		event = { time = 4.81 id = a_3_bomb }
+		event = { time = 4.88 id = a_3_idle }
+		event = { time = 3.98 id = a_1_crash }
+		event = { time = 4.28 id = a_1_idle }
+		event = { time = 3.98 node = "bomber_1" particle = "lb_burning_plane_particle" keep_particle = yes }
+		event = { time = 5.93 id = a_1_crash }
+		event = { time = 6.23 id = a_1_idle }
+		event = { time = 3.43 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.59 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.67 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.84 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 3.93 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.00 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.10 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.13 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.20 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.25 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.33 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.47 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.55 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.62 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.77 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.83 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 4.99 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.03 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.23 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.31 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.45 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.51 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.58 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.72 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.79 sound = { soundeffect = "lb_bomb_explosion" } }
+		event = { time = 5.91 sound = { soundeffect = "lb_bomb_explosion" } }
+	}
+}
+entity = {
+	name = "fighter_1_vs_bomber_1_entity"
+	pdxmesh = "fighter_1_vs_bomber_1_mesh"
+	state = { name = "pass" 	animation = "pass" chance = 17
+		event = { time = 2.2 id = d_bomb } 
+		event = { time = 2.5 id = d_idle }
+		event = { time = 1.9 id = a_fire } 
+		event = { time = 2.2 id = a_idle } 
+	}
+	state = { name = "pass" 	animation = "success" chance = 4
+		event = { time = 1.5 id = a_fire } 
+		event = { time = 1.8 id = a_idle }
+		
+		event = { time = 1.7 id = d_crash }
+		event = { time = 1.9 id = d_idle }
+		event = { time = 2.4 id = d_crash }
+		event = { time = 2.7 id = d_idle }
+	}
+	state = { name = "success" 	animation = "pass" chance = 10
+		event = { time = 2.2 id = d_bomb } 
+		event = { time = 2.5 id = d_idle }
+		event = { time = 1.9 id = a_fire } 
+		event = { time = 2.2 id = a_idle } 
+	}
+	state = { name = "success" 	animation = "success" chance = 6
+		event = { time = 1.5 id = a_fire } 
+		event = { time = 1.8 id = a_idle }
+		
+		event = { time = 1.7 id = d_crash }
+		event = { time = 1.9 id = d_idle }
+		event = { time = 2.4 id = d_crash }
+		event = { time = 2.7 id = d_idle }
+	}
+}
