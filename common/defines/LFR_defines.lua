@@ -276,8 +276,8 @@ NDefines_Graphics.NGraphics.RESISTANCE_MAP_ICON_DISTANCE_CUTOFF = 350
 NDefines_Graphics.NGraphics.NAVAL_MISSION_ICONS_DISTANCE_CUTOFF = 0
 NDefines_Graphics.NGraphics.RESOURCE_MAP_ICON_TEXT_CUTOFF = 350
 NDefines_Graphics.NGraphics.DIRECTION_POINTER_DRAW_DISTANCE = 350.0
-NDefines_Graphics.NGraphics.TRADE_ROUTE_MAX_NUM_CONVOYS = 1
-NDefines_Graphics.NGraphics.TRADE_ROUTE_MAX_LINES = 1
+NDefines_Graphics.NGraphics.TRADE_ROUTE_MAX_NUM_CONVOYS = 4
+NDefines_Graphics.NGraphics.TRADE_ROUTE_MAX_LINES = 2
 NDefines_Graphics.NGraphics.DIRECTION_POINTER_INTERPOLATION_SPEED = 0.28
 NDefines_Graphics.NGraphics.TUNNELBANA_TIMETABLE = { 90000, 180000 }
 NDefines_Graphics.NGraphics.ORDERS_MOUSE_INTERSECT_DISTANCE_MULT = 3.0
@@ -310,7 +310,7 @@ NDefines_Graphics.NGraphics.GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_TERRAIN = 
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 10
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_REFRESH_FREQ = 0.08
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_OPTIMIZATION_RANGE = 30.0
-NDefines_Graphics.NGraphics.TRADEROUTE_SMOOTHEN_PASSES = 0
+NDefines_Graphics.NGraphics.TRADEROUTE_SMOOTHEN_PASSES = 1
 NDefines_Graphics.NGraphics.TRADEROUTE_SMOOTHNESS = 0.75
 NDefines_Graphics.NGraphics.SUPPLYFLOW_SMOOTHEN_PASSES = 1
 NDefines_Graphics.NGraphics.SUPPLYFLOW_SMOOTHNESS = 0.50
@@ -449,8 +449,3 @@ NDefines_Graphics.NGraphics.RAILWAY_MAP_ARROW_COLOR_HIGHLIGHTED_BOTTLENECK_MAXLE
 NDefines_Graphics.NGraphics.RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.FLOWING_RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.RAILWAY_ICON_SHIFT = { 0.0, 0.0, 0.0 }
-
--- TEST-BLOCK (Flackern im Handelsfenster): Kartenelemente voruebergehend aus, danach wieder entfernen
-NDefines_Graphics.NGraphics.DRAW_COUNTRY_NAMES_CUTOFF = 0
-NDefines_Graphics.NGraphics.DRAW_MAP_OBJECTS_CUTOFF = 0.0
-NDefines_Graphics.NGraphics.RESOURCE_MAP_ICON_TEXT_CUTOFF = 0
