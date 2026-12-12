@@ -1004,11 +1004,7 @@ PixelShader =
 		vResult += tex2D( TexCh, vUV + float2( 0, -vOffsetY ) );
 		vResult += tex2D( TexCh, vUV + float2( vOffsetX, 0 ) );
 		vResult += tex2D( TexCh, vUV + float2( 0, vOffsetY ) );
-		vResult += tex2D( TexCh, vUV + float2( -vOffsetX, -vOffsetY ) );
-		vResult += tex2D( TexCh, vUV + float2(  vOffsetX, -vOffsetY ) );
-		vResult += tex2D( TexCh, vUV + float2(  vOffsetX,  vOffsetY ) );
-		vResult += tex2D( TexCh, vUV + float2( -vOffsetX,  vOffsetY ) );
-		vResult /= 9;
+		vResult /= 5;
 		return vResult;
 		//return vCh;
 	#endif
@@ -1117,11 +1113,7 @@ PixelShader =
 		vResult += tex2Dgrad( TexCh, vUV + float2( 0, -vOffsetY ), vDX, vDY );
 		vResult += tex2Dgrad( TexCh, vUV + float2( vOffsetX, 0 ), vDX, vDY );
 		vResult += tex2Dgrad( TexCh, vUV + float2( 0, vOffsetY ), vDX, vDY );
-		vResult += tex2Dgrad( TexCh, vUV + float2( -vOffsetX, -vOffsetY ), vDX, vDY );
-		vResult += tex2Dgrad( TexCh, vUV + float2(  vOffsetX, -vOffsetY ), vDX, vDY );
-		vResult += tex2Dgrad( TexCh, vUV + float2(  vOffsetX,  vOffsetY ), vDX, vDY );
-		vResult += tex2Dgrad( TexCh, vUV + float2( -vOffsetX,  vOffsetY ), vDX, vDY );
-		return vResult / 9.0f;
+		return vResult / 5.0f;
 	#endif
 	}
 

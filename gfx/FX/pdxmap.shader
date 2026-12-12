@@ -286,10 +286,22 @@ PixelShader =
             diffuse.rgb = GetOverlay( diffuse.rgb, TerrainColor.rgb, COLORMAP_OVERLAY_STRENGTH );
 
             float4 vMudSnow = GetMudSnowColor( Input.prepos, SnowMudData );
-            diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise,
-                vGlossiness, vSnowAlpha );
-            diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss,
-                MudNormalSpec );
+        #ifndef PDX_OPENGL
+            [branch]
+        #endif
+            if ( dot( vMudSnow.bg, vMudSnow.bg ) > 0.0001f )
+            {
+                diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise,
+                    vGlossiness, vSnowAlpha );
+            }
+        #ifndef PDX_OPENGL
+            [branch]
+        #endif
+            if ( dot( vMudSnow.ra, vMudSnow.ra ) > 0.0001f )
+            {
+                diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss,
+                    MudNormalSpec );
+            }
 
             float vBloomAlpha = 0.0f;
             gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );

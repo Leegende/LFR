@@ -336,6 +336,77 @@ PixelShader =
 			return float4( vOut, 1.0f - waterShore );
 		}
 	]]
+
+	MainCode PixelShaderLow
+	[[
+		float4 main( VS_OUTPUT_WATER Input ) : PDX_COLOR
+		{
+			float waterHeight = tex2D( HeightTexture, Input.uv ).x * ( 255.0f / 95.6f );
+			float waterShore = smoothstep( 0.972f, 0.996f, waterHeight );
+
+			float3 normal;
+			SampleWaterNormal( Input.uv, vTime_HalfPixelOffset.x, normal, LeanTexture2 );
+
+			float vSpecMap = tex2D( SpecularMap, Input.uv ).a;
+			normal.y += ( 1.0f - vSpecMap );
+			normal.xz *= vSpecMap;
+			normal = SafeNormalize3( normal, float3( 0.0f, 1.0f, 0.0f ) );
+
+			float3 vGlobeNormal = CalcGlobeNormal( Input.pos.xz );
+			float vNightFactor = DayNightFactor( vGlobeNormal );
+			float3 SunDirWater = CalculateSunDirectionWater( Input.pos, vGlobeNormal );
+
+			float3 vEyeDir = SafeNormalize3( Input.pos - vCamPos.xyz, float3( 0.0f, -1.0f, 0.0f ) );
+			float3 reflection = reflect( vEyeDir, normal );
+
+			float vSpecularIntensity = 0.000f;
+			float vGlossiness = 0;
+
+			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb;
+			float3 refractiveColor = float3( 0.009f, 0.026f, 0.070f );
+
+			float fresnelBias = 0.24f;
+			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
+			float fresnelInv = 1.0f - fresnel;
+			float fresnelInv2 = fresnelInv * fresnelInv;
+			float fresnelInv4 = fresnelInv2 * fresnelInv2;
+			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * ( fresnelInv4 * fresnelInv4 * fresnelInv2 ) );
+			refractiveColor = refractiveColor * ( 1.0f - fresnel ) + reflectiveColor * fresnel;
+
+			float vBloomAlpha = 0.0f;
+
+			gradient_border_apply( refractiveColor, normal,
+				Input.uv,
+				GradientBorderChannel1, GradientBorderChannel2, 0.0f,
+				vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA,
+				vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
+			secondary_color_mask( refractiveColor, normal,
+				Input.uv,
+				ProvinceSecondaryColorMap,
+				vBloomAlpha );
+
+			LightingProperties lightingProperties;
+			lightingProperties._WorldSpacePos = Input.pos;
+			lightingProperties._ToCameraDir = -vEyeDir;
+			lightingProperties._Normal = normal;
+			lightingProperties._Diffuse = refractiveColor;
+			lightingProperties._Glossiness = vGlossiness;
+			lightingProperties._SpecularColor = vec3(vSpecularIntensity);
+			lightingProperties._NonLinearGlossiness = 1.0f;
+
+			float3 diffuseLight = vec3(0.0);
+			float3 specularLight = vec3(0.0);
+
+			float fShadowTerm = 1.0f;
+
+			CalculateSunLightDirCached( lightingProperties, fShadowTerm, SunDirWater, vNightFactor, diffuseLight, specularLight );
+
+			float3 vOut = ComposeLightCached(lightingProperties, diffuseLight, specularLight, vNightFactor);
+			vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
+
+			return float4( vOut, 1.0f - waterShore );
+		}
+	]]
 }
 
 
@@ -351,13 +422,13 @@ BlendState BlendState
 Effect water_low_gfx
 {
 	VertexShader = "VertexShader"
-	PixelShader = "PixelShader"
+	PixelShader = "PixelShaderLow"
 }
 
 Effect water_no_refractions
 {
 	VertexShader = "VertexShader"
-	PixelShader = "PixelShader"
+	PixelShader = "PixelShaderLow"
 }
 
 Effect water
