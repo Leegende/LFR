@@ -23,7 +23,12 @@ on_actions = {
 			LFR_update_ai_idle = yes
 			if = {
 				limit = { tag = DMZ }
-				every_state = { LFR_update_state_vp_names = yes }
+				add_to_variable = { global.LFR_vp_refresh_counter = 1 }
+				if = {
+					limit = { check_variable = { global.LFR_vp_refresh_counter > 11 } }
+					set_variable = { global.LFR_vp_refresh_counter = 0 }
+					every_state = { LFR_update_state_vp_names = yes }
+				}
 			}
 		}
 	}
