@@ -281,6 +281,10 @@ PixelShader =
             float3 normal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
 
             float4 TerrainColor = tex2D( TerrainColorTint, Input.uv2 );
+            float vWaterMask = smoothstep( WATER_HEIGHT, WATER_HEIGHT - 0.15f, Input.prepos.y );
+
+            float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
+            float vNightFactor = DayNightFactor( vGlobeNormal );
 
             float vSnowAlpha = 1.0f;
             diffuse.rgb = GetOverlay( diffuse.rgb, TerrainColor.rgb, COLORMAP_OVERLAY_STRENGTH );
@@ -303,8 +307,36 @@ PixelShader =
                     MudNormalSpec );
             }
 
+            // Underwater bathymetry fallback so ocean renders identically when Reflections are disabled
+            normal = SafeNormalize3( lerp( normal, float3( 0.0f, 1.0f, 0.0f ), vWaterMask ), float3( 0.0f, 1.0f, 0.0f ) );
+            float3 rawWaterTint = TerrainColor.rgb;
+            float3 waterColorTint = rawWaterTint * WATER_COLOR_LIGHTNESS;
+            float vDeepSea = 1.0f - smoothstep( 0.01f, 0.22f, rawWaterTint.g );
+            float vWaterAlpha = saturate( ( Input.prepos.y - 5.3f ) / ( 13.0f - 5.3f ) );
+
+            LightingProperties waterFloorProps;
+            waterFloorProps._WorldSpacePos = Input.prepos;
+            waterFloorProps._ToCameraDir = vec3(0.0);
+            waterFloorProps._Normal = float3( 0.0f, 1.0f, 0.0f );
+            waterFloorProps._Diffuse = float3( 0.0392f, 0.3451f, 0.7137f );
+            waterFloorProps._Glossiness = 0.0f;
+            waterFloorProps._SpecularColor = vec3(0.0);
+            waterFloorProps._NonLinearGlossiness = 1.0f;
+
+            float3 waterFloorLight = vec3(0.0);
+            CalculateSunLightDiffuseCached( waterFloorProps, 1.0f, vGlobeNormal, vNightFactor, waterFloorLight );
+            float3 litWaterFloor = ComposeLightCached( waterFloorProps, waterFloorLight, vec3(0.0), vNightFactor );
+
+            float3 vWaterDiffuse = lerp( waterColorTint, litWaterFloor, vWaterAlpha );
+            vWaterDiffuse *= lerp( 1.0f, DEEP_SEA_DARKNESS, vDeepSea ) * 0.80f;
+
+            diffuse.rgb = lerp( diffuse.rgb, vWaterDiffuse, vWaterMask );
+            vSnowAlpha = lerp( vSnowAlpha, 0.0f, vWaterMask );
+
             float vBloomAlpha = 0.0f;
-            gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
+            float vOutlineMult = 1.0f - vWaterMask;
+            float2 vOutlineCutoff = lerp( vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA, vWaterMask );
+            gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, vOutlineMult, vOutlineCutoff, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 
             secondary_color_mask( diffuse.rgb, normal, Input.uv2, ProvinceSecondaryColorMap, vBloomAlpha );
 
@@ -321,25 +353,17 @@ PixelShader =
             float4 vShadowFOW = tex2Dproj( ShadowMap, Input.vScreenCoord );
             float vShadowValue = saturate( vShadowFOW.r + ( 1.0f - ShadowFadeFactor ) );
             float fShadowTerm = max( ( 1.0f - SHADOW_WEIGHT_TERRAIN ) + SHADOW_WEIGHT_TERRAIN * vShadowValue, 0.1f );
-
-            float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
-            float vNightFactor = DayNightFactor( vGlobeNormal );
+            fShadowTerm = lerp( fShadowTerm, 1.0f, vWaterMask );
 
             CalculateSunLightDiffuseCached( lightingProperties, fShadowTerm, vGlobeNormal, vNightFactor, diffuseLight );
 
             float3 vOut = ComposeLightSnowCached( lightingProperties, diffuseLight, vec3(0.0), vSnowAlpha, vNightFactor );
 
-            vOut = lerp( vOut, diffuse.rgb, BORDER_LIGHT_REMOVAL_FACTOR * ( 1.0f - vBloomAlpha ) );
+            vOut = lerp( vOut, diffuse.rgb, BORDER_LIGHT_REMOVAL_FACTOR * ( 1.0f - vBloomAlpha ) * ( 1.0f - vWaterMask ) );
 
             float3 vFOW = ApplyFOWSampled( vOut, vShadowFOW );
-            if ( BORDER_FOW_REMOVAL_FACTOR > 0.0f )
-            {
-                vOut = lerp( vFOW, vOut, BORDER_FOW_REMOVAL_FACTOR * ( 1.0f - vBloomAlpha ) );
-            }
-            else
-            {
-                vOut = vFOW;
-            }
+            float vFowRemoval = max( saturate( BORDER_FOW_REMOVAL_FACTOR ) * ( 1.0f - vBloomAlpha ), vWaterMask );
+            vOut = lerp( vFOW, vOut, vFowRemoval );
 
             vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
 
@@ -347,7 +371,7 @@ PixelShader =
 
             vOut = saturate( vOut );
 
-            return float4( vOut, vNightFactor * CITY_LIGHTS_BLOOM_FACTOR );
+            return float4( vOut, vNightFactor * CITY_LIGHTS_BLOOM_FACTOR * ( 1.0f - vWaterMask ) );
         }       
     ]]
 

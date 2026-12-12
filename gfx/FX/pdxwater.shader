@@ -249,7 +249,7 @@ PixelShader =
 			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb;
 
 			float3 refrSample = tex2D( WaterRefraction, refractiveUV.xy - vRefractionDistortion ).rgb;//underwater structure
-			float3 refractiveColor = ( dot( refrSample, refrSample ) < 0.0005f ) ? float3( 0.009f, 0.026f, 0.070f ) : ( refrSample * 0.80f );
+			float hasRefr = step( 0.0005f, dot( refrSample, refrSample ) );
 
 			float fresnelBias = 0.24f; // CUBEMAP INTENSITY
 			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
@@ -257,7 +257,7 @@ PixelShader =
 			float fresnelInv2 = fresnelInv * fresnelInv;
 			float fresnelInv4 = fresnelInv2 * fresnelInv2;
 			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * ( fresnelInv4 * fresnelInv4 * fresnelInv2 ) );
-			refractiveColor = refractiveColor * ( 1.0f - fresnel ) + reflectiveColor * fresnel;
+			float3 refractiveColor = lerp( reflectiveColor, ( refrSample * 0.80f ) * ( 1.0f - fresnel ) + reflectiveColor * fresnel, hasRefr );
 
 			float vBloomAlpha = 0.0f;
 
@@ -290,7 +290,9 @@ PixelShader =
 			float3 vOut = ComposeLightCached(lightingProperties, diffuseLight, specularLight, vNightFactor);
 			vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
 
-			return float4( vOut, 1.0f - waterShore );
+			float hasRefl = step( 0.00001f, dot( reflectiveColor, reflectiveColor ) );
+			float vWaterAlpha = lerp( fresnel * hasRefl, 1.0f, hasRefr ) * ( 1.0f - waterShore );
+			return float4( vOut, vWaterAlpha );
 		}
 	]]
 }
