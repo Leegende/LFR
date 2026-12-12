@@ -9,4 +9,4 @@
 ## Projekt-Hinweise
 - HOI4 `1.20.*` Total-Conversion-Map-Mod (**LFR**).
 - `descriptor.mod` nutzt vollständige `replace_path`-Isolation.
-- Aktueller Kartenstand: **21.671 Provinzen**, **396 States**, **102 Strategic Regions**.
+- Aktueller Kartenstand: **21.671 Provinzen**, **485 States**, **102 Strategic Regions**.
