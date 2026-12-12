@@ -1,12 +1,31 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			set_global_flag = LFR_vp_names_v3_synced
 			every_country = { LFR_update_ai_idle = yes }
 			every_state = { LFR_update_state_vp_names = yes }
 		}
 	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = DMZ
+					NOT = { has_global_flag = LFR_vp_names_v3_synced }
+				}
+				set_global_flag = LFR_vp_names_v3_synced
+				every_state = { LFR_update_state_vp_names = yes }
+			}
+		}
+	}
 	on_monthly = {
-		effect = { LFR_update_ai_idle = yes }
+		effect = {
+			LFR_update_ai_idle = yes
+			if = {
+				limit = { tag = DMZ }
+				every_state = { LFR_update_state_vp_names = yes }
+			}
+		}
 	}
 	on_state_control_changed = {
 		effect = {
