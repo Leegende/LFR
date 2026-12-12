@@ -120,6 +120,9 @@ technologies = {
 		path = {
 			leads_to_tech = amtrac_1_equipment_technology
 		}
+		path = {
+			leads_to_tech = field_workshops_technology
+		}
 		folder = {
 			name = logistics_folder
 			position = {
@@ -137,6 +140,9 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = mechanised_1_equipment_technology
+		}
+		path = {
+			leads_to_tech = field_workshops_technology
 		}
 		folder = {
 			name = logistics_folder
@@ -156,6 +162,9 @@ technologies = {
 		path = {
 			leads_to_tech = amtrac_2_equipment_technology
 		}
+		path = {
+			leads_to_tech = motor_pool_technology
+		}
 		folder = {
 			name = logistics_folder
 			position = {
@@ -173,6 +182,9 @@ technologies = {
 		}
 		path = {
 			leads_to_tech = mechanised_2_equipment_technology
+		}
+		path = {
+			leads_to_tech = motor_pool_technology
 		}
 		folder = {
 			name = logistics_folder
@@ -212,6 +224,31 @@ technologies = {
 			}
 		}
 	}
+	field_workshops_technology = {
+		truck_attrition_factor = -0.10
+		army_fuel_consumption_factor = -0.05
+		start_year = 1939
+		folder = {
+			name = logistics_folder
+			position = {
+				x = 0
+				y = @1939
+			}
+		}
+	}
+	motor_pool_technology = {
+		motorized_attack_factor = 0.05
+		mechanized_attack_factor = 0.05
+		mechanized_defence_factor = 0.05
+		start_year = 1941
+		folder = {
+			name = logistics_folder
+			position = {
+				x = 0
+				y = @1941
+			}
+		}
+	}
 	##upgrades
 	railways_technology = {
 		path = {
@@ -232,44 +269,66 @@ technologies = {
 		}
 	}
 	railways_upgrade_1_technology = {
+		production_speed_rail_way_factor = 0.10
+		repair_speed_rail_way_factor = 0.10
 		path = {
 			leads_to_tech = railways_upgrade_2_technology
 		}
+		path = {
+			leads_to_tech = rail_depot_integration_technology
+		}
+		start_year = 1938
 		folder = {
 			name = logistics_folder
 			position = {
-				x = -3
+				x = -4
 				y = @1938
 			}
 		}
 	}
 	railways_upgrade_2_technology = {
+		production_speed_rail_way_factor = 0.10
+		repair_speed_rail_way_factor = 0.10
 		path = {
 			leads_to_tech = railways_upgrade_3_technology
 		}
+		start_year = 1940
 		folder = {
 			name = logistics_folder
 			position = {
-				x = -3
+				x = -4
 				y = @1940
 			}
 		}
 	}
 	railways_upgrade_3_technology = {
+		production_speed_rail_way_factor = 0.10
+		repair_speed_rail_way_factor = 0.10
 		path = {
+			leads_to_tech = integrated_logistics_technology
 		}
+		start_year = 1942
 		folder = {
 			name = logistics_folder
 			position = {
-				x = -3
+				x = -4
 				y = @1942
 			}
 		}
 	}
 	supply_node_upgrade_1_technology = {
+		production_speed_supply_node_factor = 0.10
+		supply_node_range = 0.05
 		path = {
 			leads_to_tech = supply_node_upgrade_2_technology
 		}
+		path = {
+			leads_to_tech = rail_depot_integration_technology
+		}
+		path = {
+			leads_to_tech = truck_supply_routes_technology
+		}
+		start_year = 1938
 		folder = {
 			name = logistics_folder
 			position = {
@@ -279,9 +338,18 @@ technologies = {
 		}
 	}
 	supply_node_upgrade_2_technology = {
+		production_speed_supply_node_factor = 0.10
+		supply_node_range = 0.05
 		path = {
 			leads_to_tech = supply_node_upgrade_3_technology
 		}
+		path = {
+			leads_to_tech = central_depots_technology
+		}
+		path = {
+			leads_to_tech = forward_depots_technology
+		}
+		start_year = 1940
 		folder = {
 			name = logistics_folder
 			position = {
@@ -291,6 +359,12 @@ technologies = {
 		}
 	}
 	supply_node_upgrade_3_technology = {
+		production_speed_supply_node_factor = 0.10
+		supply_node_range = 0.05
+		path = {
+			leads_to_tech = integrated_logistics_technology
+		}
+		start_year = 1942
 		folder = {
 			name = logistics_folder
 			position = {
@@ -300,35 +374,121 @@ technologies = {
 		}
 	}
 	infrastructure_upgrade_1_technology = {
+		production_speed_infrastructure_factor = 0.10
+		repair_speed_infrastructure_factor = 0.10
 		path = {
 			leads_to_tech = infrastructure_upgrade_2_technology
 		}
+		path = {
+			leads_to_tech = truck_supply_routes_technology
+		}
+		start_year = 1938
 		folder = {
 			name = logistics_folder
 			position = {
-				x = 3
+				x = 4
 				y = @1938
 			}
 		}
 	}
 	infrastructure_upgrade_2_technology = {
+		production_speed_infrastructure_factor = 0.10
+		repair_speed_infrastructure_factor = 0.10
 		path = {
 			leads_to_tech = infrastructure_upgrade_3_technology
 		}
+		start_year = 1940
 		folder = {
 			name = logistics_folder
 			position = {
-				x = 3
+				x = 4
 				y = @1940
 			}
 		}
 	}
 	infrastructure_upgrade_3_technology = {
+		production_speed_infrastructure_factor = 0.10
+		repair_speed_infrastructure_factor = 0.10
+		path = {
+			leads_to_tech = integrated_logistics_technology
+		}
+		start_year = 1942
 		folder = {
 			name = logistics_folder
 			position = {
-				x = 3
+				x = 4
 				y = @1942
+			}
+		}
+	}
+	rail_depot_integration_technology = {
+		supply_factor = 0.05
+		repair_speed_supply_node_factor = 0.15
+		path = {
+			leads_to_tech = central_depots_technology
+		}
+		start_year = 1939
+		folder = {
+			name = logistics_folder
+			position = {
+				x = -2
+				y = @1939
+			}
+		}
+	}
+	truck_supply_routes_technology = {
+		truck_attrition_factor = -0.10
+		supply_consumption_factor = -0.03
+		path = {
+			leads_to_tech = forward_depots_technology
+		}
+		start_year = 1939
+		folder = {
+			name = logistics_folder
+			position = {
+				x = 2
+				y = @1939
+			}
+		}
+	}
+	central_depots_technology = {
+		supply_factor = 0.10
+		supply_node_range = 0.10
+		XOR = { forward_depots_technology }
+		start_year = 1941
+		folder = {
+			name = logistics_folder
+			position = {
+				x = -2
+				y = @1941
+			}
+		}
+	}
+	forward_depots_technology = {
+		supply_consumption_factor = -0.05
+		out_of_supply_factor = -0.10
+		no_supply_grace = 24
+		XOR = { central_depots_technology }
+		start_year = 1941
+		folder = {
+			name = logistics_folder
+			position = {
+				x = 2
+				y = @1941
+			}
+		}
+	}
+	integrated_logistics_technology = {
+		supply_factor = 0.05
+		supply_consumption_factor = -0.03
+		repair_speed_rail_way_factor = 0.10
+		repair_speed_infrastructure_factor = 0.10
+		start_year = 1943
+		folder = {
+			name = logistics_folder
+			position = {
+				x = 0
+				y = @1943
 			}
 		}
 	}
