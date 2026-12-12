@@ -16,7 +16,7 @@ static const float NIGHT_AMBIENT_BOOST = 3.0f; // can just be baked into the bel
 
 static const float3 DayAmbientMapPosX = float3(0.1188, 0.1188, 0.0594);  // right
 static const float3 DayAmbientMapNegX = float3(0.1782, 0.1782, 0.1782);  // left
-static const float3 DayAmbientMapPosY = float3(0.08, 0.08, 0.11);  // lifts flat map ambient
+static const float3 DayAmbientMapPosY = float3(0.045, 0.045, 0.075);  // lifts flat map ambient without washing out water
 static const float3 DayAmbientMapNegY = float3(0.0, 0.0, 0.0);  // from under
 static const float3 DayAmbientMapPosZ = float3(0.05964, 0.05967, 0.12153);  // top
 static const float3 DayAmbientMapNegZ = float3(0.03564, 0.0392, 0.0392);  // bottom
@@ -82,7 +82,7 @@ static const float 	SNOW_ICE_NOISE_TILING  		= 0.001f;
 static const float 	SNOW_FROST_MIN_EFFECT  		= 0.34f;
 static const float3 ICE_COLOR 					= float3( 0.5f, 0.6f, 0.9f );
 static const float 	ICE_NOISE_TILING  			= 0.00f; 
-static const float WATER_COLOR_LIGHTNESS = 0.50;
+static const float WATER_COLOR_LIGHTNESS = 0.28;
 static const float WATER_RIPPLE_EFFECT = 0.0525;
 
 static const float COLORMAP_OVERLAY_STRENGTH 	= 0.68f; //0.7f;
@@ -185,15 +185,15 @@ static const float  SHADOW_WEIGHT_TREE   		= 0.58f;
 // ------------------    GRADIENT BORDERS   ---------------------
 // --------------------------------------------------------------
 
-static const float GB_CAM_MIN = 0.0f;
-static const float GB_CAM_MAX = 550.0f; // NUDGE_HACK - Make sure to set to 0 when nudging
-static const float GB_CAM_MAX_FILLING_CLAMP = 0.8f; // 0 to 1 value for clamping the fill when camera is at max distance
-static const float GB_THRESHOLD = 0.05f; // interpolation time
-static const float GB_THRESHOLD2 = 0.31f; // interpolation time
+static const float GB_CAM_MIN = 180.0f;
+static const float GB_CAM_MAX = 1200.0f; // NUDGE_HACK - Make sure to set to 0 when nudging
+static const float GB_CAM_MAX_FILLING_CLAMP = 0.72f; // 0 to 1 value for clamping the fill when camera is at max distance
+static const float GB_THRESHOLD = 0.08f; // interpolation time
+static const float GB_THRESHOLD2 = 0.42f; // interpolation time
 //static const float3 GB_OUTLINE_COLOR = float3( 0.0f, 0.0f, 0.0f );
 static const float GB_OUTLINE_CUTOFF_SEA = 0.990f; // Magic number to balance cutoff on edges without neighbor (over Sea)
-static const float GB_OPACITY_NEAR = 0.9f; // Transparency when camera is near
-static const float GB_OPACITY_FAR = 1.0f;  // Transparency when camera is far
+static const float GB_OPACITY_NEAR = 0.50f; // Transparency when camera is near
+static const float GB_OPACITY_FAR = 0.86f;  // Transparency when camera is far
 static const float BORDER_NIGHT_DESATURATION_MAX = 0.2f; // how much border colors can get desaturated at night. 1.0f is full grey
 static const float BORDER_FOW_REMOVAL_FACTOR = 0.0f; // How much of the FOW that is removed from the borders. 1.0f is no FOW
 static const float BORDER_LIGHT_REMOVAL_FACTOR = 0.7f; // How much of the light calculations that are removed from the borders. 1.0f is no light
