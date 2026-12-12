@@ -449,3 +449,15 @@ NDefines_Graphics.NGraphics.RAILWAY_MAP_ARROW_COLOR_HIGHLIGHTED_BOTTLENECK_MAXLE
 NDefines_Graphics.NGraphics.RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.FLOWING_RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.RAILWAY_ICON_SHIFT = { 0.0, 0.0, 0.0 }
+
+-- Resources & Energy (FFU values, resource amounts are BFFU/FFU scale)
+NDefines.NProduction.MAX_EQUIPMENT_RESOURCES_NEED = 5
+NDefines.NProduction.PRODUCTION_RESOURCE_LACK_PENALTY = -0.01
+NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 3
+NDefines.NProduction.BASE_COUNTRY_ENERGY_PRODUCTION = 1.0
+NDefines.NProduction.BASE_ENERGY_COST = 2
+NDefines.NProduction.ENERGY_SCALING_COST_BY_FACTORY_COUNT = 0.05
+NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.06
+NDefines.NBuildings.SUPPLY_ROUTE_RESOURCE_BONUS = 0.05
+NDefines.NCountry.BASE_FUEL_GAIN_PER_OIL = 0.2
+NDefines.NCountry.FUEL_LEASE_CONVOY_RATIO = 0.00002
