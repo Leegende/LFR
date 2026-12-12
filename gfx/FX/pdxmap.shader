@@ -352,8 +352,9 @@ PixelShader =
             float3 normal = SafeNormalize3( tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f, float3( 0.0f, 1.0f, 0.0f ) );
             float3 diffuse = tex2D( TerrainDiffuse, Input.uv2 * float2(( MAP_SIZE_X / 32.0f ), ( MAP_SIZE_Y / 32.0f ) ) ).rgb;
 
-            float3 waterColorTint = tex2D( TerrainColorTint, Input.uv2 ).rgb;     
-            waterColorTint *= WATER_COLOR_LIGHTNESS;
+            float3 rawWaterTint = tex2D( TerrainColorTint, Input.uv2 ).rgb;
+            float3 waterColorTint = rawWaterTint * WATER_COLOR_LIGHTNESS;
+            float vDeepSea = 1.0f - smoothstep( 0.01f, 0.22f, rawWaterTint.g );
 
             float vMin = 5.3f;
             float vMax = 13.0f; 
@@ -381,6 +382,7 @@ PixelShader =
             float3 vOut = ComposeLightCached( lightingProperties, diffuseLight, vec3(0.0), vNightFactor );
 
             vOut = lerp( waterColorTint, vOut, vWaterAlpha );
+            vOut *= lerp( 1.0f, DEEP_SEA_DARKNESS, vDeepSea );
 
             return float4( vOut, 1.0f );
         }

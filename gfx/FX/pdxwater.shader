@@ -292,7 +292,7 @@ PixelShader =
 			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb;
 
 			float3 refrSample = tex2D( WaterRefraction, refractiveUV.xy - vRefractionDistortion ).rgb;//underwater structure
-			float3 refractiveColor = ( dot( refrSample, refrSample ) < 0.0005f ) ? float3( 0.012f, 0.036f, 0.095f ) : ( refrSample * 0.80f );
+			float3 refractiveColor = ( dot( refrSample, refrSample ) < 0.0005f ) ? float3( 0.009f, 0.026f, 0.070f ) : ( refrSample * 0.80f );
 
 			float fresnelBias = 0.24f; // CUBEMAP INTENSITY
 			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
