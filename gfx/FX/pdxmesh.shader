@@ -1046,3 +1046,107 @@ Effect PdxMeshBuildingShadow
 	VertexShader = "VertexPdxMeshStandardShadow"
 	PixelShader = "PixelPdxMeshNoShadow"
 }
+
+Effect PdxMeshGlow
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+}
+
+Effect PdxMeshGlowShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshGlowLamp
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshGlowLampShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshCityGlowSnwA
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+	Defines = { "EMISSIVE" "PDX_SNOW" "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshCityGlowSnwAShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect MioMeshSnow
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+}
+
+Effect MioMeshSnowShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect MioMeshSnowSkinned
+{
+	VertexShader = "VertexPdxMeshStandardSkinned"
+	PixelShader = "PixelPdxMeshStandard"
+	Defines = { "PDX_SNOW" }
+}
+
+Effect MioMeshSnowSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshSearchBase
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+}
+
+Effect PdxMeshSearchBaseShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshSearchHead
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+}
+
+Effect PdxMeshSearchHeadShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshSearchBeam
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshStandard"
+	BlendState = "BlendStateAlphaBlend"
+	Defines = { "EMISSIVE" }
+}
+
+Effect PdxMeshSearchBeamShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
