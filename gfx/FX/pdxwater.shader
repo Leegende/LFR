@@ -263,17 +263,35 @@ PixelShader =
 			float waterHeight = tex2D( HeightTexture, Input.uv ).x * ( 255.0f / 95.6f );
 			float waterShore = smoothstep( 0.972f, 0.996f, waterHeight );
 
+			float2 B;
+			float3 M;
 			float3 normal;
-			SampleWaterNormal( Input.uv, vTime_HalfPixelOffset.x, normal, LeanTexture2 );
+			SampleWater( Input.uv, vTime_HalfPixelOffset.x, B, M, normal, LeanTexture1, LeanTexture2 );
 
 			float vSpecMap = tex2D( SpecularMap, Input.uv ).a;
 			normal.y += ( 1.0f - vSpecMap );
 			normal.xz *= vSpecMap;
 			normal = SafeNormalize3( normal, float3( 0.0f, 1.0f, 0.0f ) );
 
+			float vFlatten = vSpecMap;
+			B *= vFlatten;
+			M *= vFlatten * vFlatten;
+
 			float3 vGlobeNormal = CalcGlobeNormal( Input.pos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
 			float3 SunDirWater = CalculateSunDirectionWater( Input.pos, vGlobeNormal );
+
+			float3 vToCamDir = SafeNormalize3( vCamPos.xyz - Input.pos, float3( 0.0f, 1.0f, 0.0f ) );
+			float3 Hraw = vToCamDir.xzy + -SunDirWater.xzy;
+			float Hlen2 = dot( Hraw, Hraw );
+			float3 H = ( Hlen2 > 1e-8f ) ? ( Hraw * rsqrt( Hlen2 ) ) : float3( 0.0f, 0.0f, 1.0f );
+			float Hz = ( abs( H.z ) > 1e-4f ) ? H.z : 1e-4f;
+			float2 HWave = H.xy / Hz - B;
+
+			float3 sigma = M - float3( B * B, B.x * B.y );
+			float det = sigma.x * sigma.y - sigma.z * sigma.z;
+			float e = HWave.x * HWave.x * sigma.y + HWave.y * HWave.y * sigma.x - 2.0f * HWave.x * HWave.y * sigma.z;
+			float spec = ( det <= 1e-6f ) ? 0.0f : min( exp( -0.5f * max( e, 0.0f ) / det ) / sqrt( det ), 6.0f );
 
 			float safeW = ( abs( Input.screen_pos.w ) > 1e-6f ) ? Input.screen_pos.w : 1e-6f;
 			float2 refractiveUV = ( Input.screen_pos.xy / safeW ) * 0.5f + 0.5f;
@@ -283,24 +301,42 @@ PixelShader =
 
 			float2 vRefractionDistortion = normal.xz * vRefractionScale * 1.80f;
 
-			float3 vEyeDir = SafeNormalize3( Input.pos - vCamPos.xyz, float3( 0.0f, -1.0f, 0.0f ) );
+			float3 vEyeDir = -vToCamDir;
 			float3 reflection = reflect( vEyeDir, normal );
 
-			float vSpecularIntensity = 0.000f;
-			float vGlossiness = 0; 
+			float vSpecularIntensity = lerp( 0.018f, 0.060f, saturate( spec * 0.35f ) ) * saturate( 1.0f - waterShore * 0.5f );
+			float vGlossiness = lerp( 14.0f, 52.0f, saturate( spec * 0.25f ) ) * ( 0.35f + 0.65f * vSpecMap );
 
-			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb;
+			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb * 1.15f;
+
+			float vShallow = smoothstep( 0.62f, 0.965f, waterHeight );
+			float3 fallbackColor = lerp( float3( 0.024f, 0.064f, 0.140f ), float3( 0.062f, 0.210f, 0.285f ), vShallow );
 
 			float3 refrSample = tex2D( WaterRefraction, refractiveUV.xy - vRefractionDistortion ).rgb;//underwater structure
-			float3 refractiveColor = ( dot( refrSample, refrSample ) < 0.0005f ) ? float3( 0.038f, 0.085f, 0.170f ) : refrSample;
+			float3 refractiveColor = ( dot( refrSample, refrSample ) < 0.0005f )
+				? fallbackColor
+				: ( refrSample * lerp( float3( 0.88f, 0.96f, 1.06f ), float3( 1.04f, 1.14f, 1.10f ), vShallow ) );
 
-			float fresnelBias = 0.5f; // CUBEMAP INTENSITY
-			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
+			float fresnelBias = 0.22f; // Balanced Fresnel so deep oceans & coastal shallows stay rich
+			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.65f;
 			float fresnelInv = 1.0f - fresnel;
 			float fresnelInv2 = fresnelInv * fresnelInv;
 			float fresnelInv4 = fresnelInv2 * fresnelInv2;
 			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * ( fresnelInv4 * fresnelInv4 * fresnelInv2 ) );
 			refractiveColor = refractiveColor * ( 1.0f - fresnel ) + reflectiveColor * fresnel;
+
+			float vIceFade = 0.0f;
+			float4 vMudSnowColor = GetMudSnowColor( Input.pos, SnowMudTexture );
+			refractiveColor = ApplyIce( refractiveColor, Input.pos.xz, normal, vMudSnowColor, Input.uv_ice, vIceFade );
+			vRefractionDistortion *= 1.0f - vIceFade;
+			vSpecularIntensity += vIceFade * 0.04f;
+			vGlossiness += vIceFade * 16.0f;
+
+			// Subtle coastal surf foam near beaches & islands
+			float vCoastBand = smoothstep( 0.950f, 0.985f, waterHeight ) * ( 1.0f - smoothstep( 0.988f, 0.998f, waterHeight ) );
+			float vFoamRipple = saturate( 0.55f + ( normal.x + normal.z ) * 1.4f );
+			float vCoastFoam = vCoastBand * vFoamRipple * ( 1.0f - vIceFade );
+			refractiveColor = lerp( refractiveColor, float3( 0.58f, 0.72f, 0.78f ), vCoastFoam * 0.35f );
 
 			float vBloomAlpha = 0.0f;
 
@@ -316,7 +352,7 @@ PixelShader =
 
 			LightingProperties lightingProperties;
 			lightingProperties._WorldSpacePos = Input.pos;
-			lightingProperties._ToCameraDir = -vEyeDir;
+			lightingProperties._ToCameraDir = vToCamDir;
 			lightingProperties._Normal = normal;
 			lightingProperties._Diffuse = refractiveColor;
 			lightingProperties._Glossiness = vGlossiness;
@@ -326,12 +362,17 @@ PixelShader =
 			float3 diffuseLight = vec3(0.0);
 			float3 specularLight = vec3(0.0);
 
-			float fShadowTerm = 1.0f;
+			float4 vShadowFOW = tex2Dproj( ShadowMap, Input.vScreenCoord );
+			float vShadowValue = saturate( vShadowFOW.r + ( 1.0f - ShadowFadeFactor ) );
+			float fShadowTerm = ( 1.0f - SHADOW_WEIGHT_WATER ) + SHADOW_WEIGHT_WATER * vShadowValue;
 
 			CalculateSunLightDirCached( lightingProperties, fShadowTerm, SunDirWater, vNightFactor, diffuseLight, specularLight );
 
 			float3 vOut = ComposeLightCached(lightingProperties, diffuseLight, specularLight, vNightFactor);
+			vOut = ApplyFOWSampled( vOut, vShadowFOW );
 			vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
+			vOut = saturate( vOut );
+			vOut = lerp( vOut, vOut * vOut * ( 3.0f - 2.0f * vOut ), 0.10f );
 
 			return float4( vOut, 1.0f - waterShore );
 		}

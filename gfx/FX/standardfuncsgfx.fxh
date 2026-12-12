@@ -357,21 +357,37 @@ PixelShader =
 					 in sampler2D SnowNoise, inout float vGlossiness, inout float vSnowAlphaOut )
 	{
 		float vIsSnow = GetSnow( vMudSnowColor );
-		// SNOW_TILING and SNOW_NOISE_TILING are both 0.00f in constants.fxh, so
-		// tex2Dlod0 matches tex2D exactly without computing screen-space gradients.
+		float2 vSnowUV = vPos.xz * SNOW_TILING;
+		float2 vSnowNoiseUV = vPos.xz * SNOW_NOISE_TILING;
 	#ifndef PDX_OPENGL
+		// Compute derivatives outside dynamic branch so tiled snow/noise mipmap cleanly without shimmering.
+		float2 vSnowDX = ddx( vSnowUV );
+		float2 vSnowDY = ddy( vSnowUV );
+		float2 vNoiseDX = ddx( vSnowNoiseUV );
+		float2 vNoiseDY = ddy( vSnowNoiseUV );
 		[branch]
-	#endif
 		if( vIsSnow > 0.0f )
 		{
-			float4 vSnowTexture = tex2Dlod0( SnowTextureSampler, vPos.xz * SNOW_TILING );
-			float vNoise = tex2Dlod0( SnowNoise, vPos.xz * SNOW_NOISE_TILING ).a;
+			float4 vSnowTexture = tex2Dgrad( SnowTextureSampler, vSnowUV, vSnowDX, vSnowDY );
+			float vNoise = tex2Dgrad( SnowNoise, vSnowNoiseUV, vNoiseDX, vNoiseDY ).a;
 			vColor = ApplySnowCore( vColor, vPos, vNormal, vIsSnow, vSnowTexture, vNoise, vGlossiness, vSnowAlphaOut );
 		}
 		else
 		{
 			vSnowAlphaOut = 0.0f;
 		}
+	#else
+		float4 vSnowTexture = tex2D( SnowTextureSampler, vSnowUV );
+		float vNoise = tex2D( SnowNoise, vSnowNoiseUV ).a;
+		if( vIsSnow > 0.0f )
+		{
+			vColor = ApplySnowCore( vColor, vPos, vNormal, vIsSnow, vSnowTexture, vNoise, vGlossiness, vSnowAlphaOut );
+		}
+		else
+		{
+			vSnowAlphaOut = 0.0f;
+		}
+	#endif
 		return vColor;
 	}
 
@@ -819,8 +835,8 @@ PixelShader =
 		#else
 		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
 		CalculateSunLightDirCached(aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
-		aDiffuseLightOut = aDiffuseLightOut*0.9 + 0.12;
-		aDiffuseLightOut *= 1.3;
+		aDiffuseLightOut = aDiffuseLightOut * 0.96f + 0.05f;
+		aDiffuseLightOut *= 1.20f;
 		#endif
 	}
 
@@ -833,8 +849,8 @@ PixelShader =
 		#else
 		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
 		aDiffuseLightOut = CalculateLight(aProperties._Normal, vLightSourceDirection, sunIntensity);
-		aDiffuseLightOut = aDiffuseLightOut*0.9 + 0.12;
-		aDiffuseLightOut *= 1.3;
+		aDiffuseLightOut = aDiffuseLightOut * 0.96f + 0.05f;
+		aDiffuseLightOut *= 1.20f;
 		#endif
 	}
 
@@ -1060,8 +1076,8 @@ PixelShader =
 		float vFullWidth = 5.25f / 255.0f;
 		float vGradientWidth = 0.5f / 255.0f;
 
-		// Darken country colors
-		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+		// Balance country colors for crisp readability without muddy darkening
+		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.12f ) ) * 0.86f;
 
 		float Alpha = vGBDist.a;
 
@@ -1135,7 +1151,7 @@ PixelShader =
 		float vGradientWidth = 0.5f / 255.0f;
 
 		float4 vGBDist = gradient_border_multisample_alpha_grad( tex2Dgrad( gbTex, uv, vDX, vDY ), gbTex, uv, vDX, vDY );
-		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.12f ) ) * 0.86f;
 
 		float Alpha = vGBDist.a;
 		float vColorOpacity = Levels( Alpha, 0.0f, vOutlineCutoff );
@@ -1290,7 +1306,7 @@ PixelShader =
 		float4 vColorMask = tex2D( TexMaskSampler, vUV ).rgba;
 		if ( vColorMask.a > 0.0f )
 		{
-			vColorMask.rgb = pow( max( vColorMask.rgb, vec3( 0.0f ) ), vec3( 1.25f ) ) * 0.76f;
+			vColorMask.rgb = pow( max( vColorMask.rgb, vec3( 0.0f ) ), vec3( 1.12f ) ) * 0.86f;
 
 			float vOccupationMask = CalculateOccupationMask( vUV ) * vColorMask.a;
 			vBloomAlpha = vBloomAlpha * ( 1.0f - vOccupationMask );

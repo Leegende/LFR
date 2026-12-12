@@ -109,8 +109,8 @@ PixelShader =
 			return color;
 		}
 		
-		static const float2 LevelValue = float2( 0.04f, 0.8f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
-		static const float SCENE_CONTRAST = 0.12f; // 0 = off; mild S-curve for punchier midtones
+		static const float2 LevelValue = float2( 0.015f, 0.94f );    // First: DARKNESS 0.0 Normal, the higher the darker   Second: Brightness, Lower = brighter
+		static const float SCENE_CONTRAST = 0.08f; // 0 = off; mild S-curve for punchier midtones
 		float4 RestoreScene( float3 inColor )
 		{
 		#ifdef COLOR_LUT
@@ -208,8 +208,8 @@ PixelShader =
 		// Sharpening (contrast-limited unsharp mask) **********************
 		// SHARPEN_STRENGTH: 0.0 = off, 0.3 = subtle, 0.5 = default, 0.8+ = strong
 		// SHARPEN_OVERSHOOT: fraction of local range the result may exceed neighbourhood min/max (halo limiter)
-		static const float SHARPEN_STRENGTH = 0.5f;
-		static const float SHARPEN_OVERSHOOT = 0.15f;
+		static const float SHARPEN_STRENGTH = 0.42f;
+		static const float SHARPEN_OVERSHOOT = 0.12f;
 		float3 SampleSceneClamped( float2 vUV )
 		{
 			return clamp( tex2Dlod0( MainScene, vUV ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );
