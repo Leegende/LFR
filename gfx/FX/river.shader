@@ -327,10 +327,10 @@ PixelShader =
 			
 			float3 vEyeDir = -vToCamDir;
 			float3 reflection = reflect( vEyeDir, normal );
-			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb * 1.2f;
+			float3 reflectiveColor = texCUBE( ReflectionCubeMap, reflection ).rgb * 1.3;
 
-			float fresnelBias = 0.28f;
-			float fresnel = saturate( dot( vToCamDir, normal ) ) * 0.65f;
+			float fresnelBias = 0.5f;
+			float fresnel = saturate( dot( vToCamDir, normal ) ) * 0.5f;
 			float fresnelInv = 1.0f - fresnel;
 			float fresnelInv2 = fresnelInv * fresnelInv;
 			float fresnelInv4 = fresnelInv2 * fresnelInv2;
@@ -339,8 +339,8 @@ PixelShader =
 
 			float3 diffuse = lerp( waterColor, diffuseColor.rgb, waterSideAlpha.x );
 			
-			float vSpecularIntensity = lerp( 0.105f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor * 0.5f );
-			float vGlossiness = lerp( clamp( spec * 6.0f + 10.0f, 8.0f, 40.0f ), 12.0f, waterSideAlpha.x );
+			float vSpecularIntensity = lerp( 0.085f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor*0.5 );
+			float vGlossiness =  lerp( spec * 2.0f, 5.0f, waterSideAlpha.x );
 			
 			LightingProperties lightingProperties;
 			lightingProperties._WorldSpacePos = Input.vPrePos_Fade.xyz;

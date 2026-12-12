@@ -236,7 +236,7 @@ PixelShader =
             float2 vTileRepeat = Input.uv2 * TERRAIN_TILE_FREQ;
             vTileRepeat.x *= MAP_SIZE_X/MAP_SIZE_Y;
             
-            float lod = clamp( mipmapLevel( vTileRepeat ) - 1.0f, 0.0f, 6.0f );
+            float lod = clamp( mipmapLevel( vTileRepeat ) - 0.85f, 0.0f, 6.0f );
             float vMipTexels = exp2( ATLAS_TEXEL_POW2_EXPONENT - lod );
 
             float4 vSampleW = sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod );
@@ -271,29 +271,19 @@ PixelShader =
                     lerp( terrain_normalRU, terrain_normalLU, vSmoothFrac.x ),
                     lerp( terrain_normalRD, terrain_normalRaw, vSmoothFrac.x ), 
                         vSmoothFrac.y );
-                vGlossiness = diffuse.a;
             }
 
             float3 terrain_normal = terrain_normalRaw.rbg - 0.5f;
-            terrain_normal.xz *= 1.35f;
-            float vSpec = terrain_normalRaw.a;
+            terrain_normal.xy *= 1.15f;
+            float vSpec = 0.0f;
 
-            // Relief lighting: combine the large-scale heightmap normal (map/world_normal.bmp)
-            // with the per-tile detail normal, accentuating XZ slope angles for richer 3D terrain.
-            float3 vHeightRaw = tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f;
-            vHeightRaw.xz *= 1.45f;
-            float3 vHeightNormal = SafeNormalize3( vHeightRaw, float3( 0.0f, 1.0f, 0.0f ) );
-            float3 vDetailNormal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
-            float3 normal = SafeNormalize3( RotateVectorByVector( vHeightNormal, vDetailNormal ), vHeightNormal );
+            // RotateVectorByVector((0, 1, 0), terrain_normal) == terrain_normal
+            float3 normal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
 
             float4 TerrainColor = tex2D( TerrainColorTint, Input.uv2 );
-            float CityLightsMask = TerrainColor.a;
 
-            float vSnowAlpha = 1.0f - vSpec;
+            float vSnowAlpha = 1.0f;
             diffuse.rgb = GetOverlay( diffuse.rgb, TerrainColor.rgb, COLORMAP_OVERLAY_STRENGTH );
-            // Subtle topographic slope shading so mountain ridges and valleys keep depth
-            float vReliefShade = lerp( 0.84f, 1.03f, smoothstep( 0.58f, 0.99f, vHeightNormal.y ) );
-            diffuse.rgb *= vReliefShade;
 
             float4 vMudSnow = GetMudSnowColor( Input.prepos, SnowMudData );
             diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise,
@@ -308,15 +298,18 @@ PixelShader =
 
             LightingProperties lightingProperties;
             lightingProperties._WorldSpacePos = Input.prepos;
+        #if defined(PDX_DEBUG_SUN_LIGHT) || defined(PDX_DEBUG_SUN_LIGHT_WITH_SHADOW)
             lightingProperties._ToCameraDir = SafeNormalize3( vCamPos - Input.prepos, float3( 0.0f, 1.0f, 0.0f ) );
+        #else
+            lightingProperties._ToCameraDir = vec3(0.0);
+        #endif
             lightingProperties._Normal = normal;
             lightingProperties._Diffuse = diffuse.rgb;
-            lightingProperties._Glossiness = lerp( 10.0f, 36.0f, saturate( vGlossiness ) );
-            lightingProperties._SpecularColor = vec3( saturate( vSpec * 0.22f + vSnowAlpha * 0.12f ) );
+            lightingProperties._Glossiness = 0.0f;
+            lightingProperties._SpecularColor = vec3(0.0);
             lightingProperties._NonLinearGlossiness = 1.0f;
 
             float3 diffuseLight = vec3(0.0);
-            float3 specularLight = vec3(0.0);
             float4 vShadowFOW = tex2Dproj( ShadowMap, Input.vScreenCoord );
             float vShadowValue = saturate( vShadowFOW.r + ( 1.0f - ShadowFadeFactor ) );
             float fShadowTerm = max( ( 1.0f - SHADOW_WEIGHT_TERRAIN ) + SHADOW_WEIGHT_TERRAIN * vShadowValue, 0.1f );
@@ -324,20 +317,11 @@ PixelShader =
             float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
             float vNightFactor = DayNightFactor( vGlobeNormal );
 
-            CalculateSunLightCached( lightingProperties, fShadowTerm, vGlobeNormal, vNightFactor, diffuseLight, specularLight );
+            CalculateSunLightDiffuseCached( lightingProperties, fShadowTerm, vGlobeNormal, vNightFactor, diffuseLight );
 
-            float3 vOut = ComposeLightSnowCached( lightingProperties, diffuseLight, specularLight, vSnowAlpha, vNightFactor );
+            float3 vOut = ComposeLightSnowCached( lightingProperties, diffuseLight, vec3(0.0), vSnowAlpha, vNightFactor );
 
             vOut = lerp( vOut, diffuse.rgb, BORDER_LIGHT_REMOVAL_FACTOR * ( 1.0f - vBloomAlpha ) );
-
-        #ifndef PDX_OPENGL
-            [branch]
-        #endif
-            if ( vNightFactor > 0.01f && CityLightsMask > 0.01f )
-            {
-                float3 CityLights = tex2Dlod0( CityLightsAndSnowNoise, Input.prepos.xz * CITY_LIGHTS_TILING ).rgb;
-                vOut += CityLights * ( CITY_LIGHTS_INTENSITY * 0.8f ) * CityLightsMask * vNightFactor;
-            }
 
             float3 vFOW = ApplyFOWSampled( vOut, vShadowFOW );
             if ( BORDER_FOW_REMOVAL_FACTOR > 0.0f )
@@ -353,17 +337,9 @@ PixelShader =
 
             DebugReturn(vOut, lightingProperties, fShadowTerm);
 
-            // Base-shader vibrance and mild filmic contrast so terrain pops even with PostFX disabled
             vOut = saturate( vOut );
-            float lum = dot( vOut, float3( 0.2126f, 0.7152f, 0.0722f ) );
-            float maxC = max( vOut.r, max( vOut.g, vOut.b ) );
-            float minC = min( vOut.r, min( vOut.g, vOut.b ) );
-            float sat = ( maxC > 1e-4f ) ? ( ( maxC - minC ) / maxC ) : 0.0f;
-            float vibBoost = 1.0f + 0.14f * ( 1.0f - sat ) * smoothstep( 0.03f, 0.20f, lum );
-            vOut = saturate( lerp( vec3( lum ), vOut, vibBoost ) );
-            vOut = lerp( vOut, vOut * vOut * ( 3.0f - 2.0f * vOut ), 0.10f );
 
-            return float4( vOut, saturate( CityLightsMask * vNightFactor * CITY_LIGHTS_BLOOM_FACTOR ) );
+            return float4( vOut, vNightFactor * CITY_LIGHTS_BLOOM_FACTOR );
         }       
     ]]
 

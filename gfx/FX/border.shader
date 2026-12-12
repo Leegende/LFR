@@ -13,7 +13,7 @@ PixelShader =
 		BorderDiffuse =
 		{
 			Index = 0
-			MipMapLodBias = -0.75
+			MipMapLodBias = -0.65
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"

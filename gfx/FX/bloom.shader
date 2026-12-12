@@ -92,10 +92,6 @@ PixelShader =
 		float4 main( VS_OUTPUT_BLOOM Input ) : PDX_COLOR
 		{
 			float3 color = clamp( tex2Dlod0( BloomSource, Input.uvBloom ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) * Weight0;
-			color += Weights[0] * ( clamp( tex2Dlod0( BloomSource, Input.uvBloom2_0.xy ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) + clamp( tex2Dlod0( BloomSource, Input.uvBloom2_0.zw ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) );
-			color += Weights[1] * ( clamp( tex2Dlod0( BloomSource, Input.uvBloom2_1.xy ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) + clamp( tex2Dlod0( BloomSource, Input.uvBloom2_1.zw ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) );
-			color += Weights[2] * ( clamp( tex2Dlod0( BloomSource, Input.uvBloom2_2.xy ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) + clamp( tex2Dlod0( BloomSource, Input.uvBloom2_2.zw ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) );
-			color += Weights[3] * ( clamp( tex2Dlod0( BloomSource, Input.uvBloom2_3.xy ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) + clamp( tex2Dlod0( BloomSource, Input.uvBloom2_3.zw ).rgb, vec3( 0.0f ), vec3( 65504.0f ) ) );
 			return float4(color, 1.0);
 		}
 	]]
@@ -104,12 +100,7 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_BLOOM Input ) : PDX_COLOR
 		{
-			float value = tex2Dlod0( BloomSource, Input.uvBloom ).a * Weight0;
-			value += Weights[0] * ( tex2Dlod0( BloomSource, Input.uvBloom2_0.xy ).a + tex2Dlod0( BloomSource, Input.uvBloom2_0.zw ).a );
-			value += Weights[1] * ( tex2Dlod0( BloomSource, Input.uvBloom2_1.xy ).a + tex2Dlod0( BloomSource, Input.uvBloom2_1.zw ).a );
-			value += Weights[2] * ( tex2Dlod0( BloomSource, Input.uvBloom2_2.xy ).a + tex2Dlod0( BloomSource, Input.uvBloom2_2.zw ).a );
-			value += Weights[3] * ( tex2Dlod0( BloomSource, Input.uvBloom2_3.xy ).a + tex2Dlod0( BloomSource, Input.uvBloom2_3.zw ).a );
-			return float4(0.0, 0.0, 0.0, value);
+			return float4(0.0, 0.0, 0.0, 0.0);
 		}
 	]]
 }
