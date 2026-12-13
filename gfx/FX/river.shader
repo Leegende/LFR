@@ -51,6 +51,7 @@ PixelShader =
 		LeanTexture1 =
 		{
 			Index = 4
+			MipMapLodBias = -0.5
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"
@@ -60,6 +61,7 @@ PixelShader =
 		LeanTexture2 =
 		{
 			Index = 5
+			MipMapLodBias = -0.5
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"
@@ -295,19 +297,17 @@ PixelShader =
 			float3 M;
 			float3 waterNormal;
 			float2 vTimeMultipliers[4];
-			float loltime = 0.4;
-			vTimeMultipliers[0] = vec2( 0.98f ) * loltime;
-			vTimeMultipliers[1] = vec2( 1.03f ) * loltime;
-			vTimeMultipliers[2] = vec2( 0.95f ) * loltime;
-			vTimeMultipliers[3] = vec2( 1.02f ) * loltime;
+			float loltime = 0.4f;
+			vTimeMultipliers[0] = float2( 0.98f,  0.35f ) * loltime;
+			vTimeMultipliers[1] = float2( 1.18f, -0.32f ) * loltime;
+			vTimeMultipliers[2] = float2( 0.92f, -0.40f ) * loltime;
+			vTimeMultipliers[3] = float2( 1.25f,  0.28f ) * loltime;
 
 			float2 vUVMultipliers[4];
-			float lol1 = 0.6f;
-			vUVMultipliers[0] = vec2( 0.4 ) * lol1;
-			vUVMultipliers[1] = vec2( 0.4 ) * lol1;
-			float lol = 0.4f;
-			vUVMultipliers[2] = float2( 1.0f * lol, -1.0f * lol);
-			vUVMultipliers[3] = float2( 1.0f * lol, -1.0f * lol);
+			vUVMultipliers[0] = float2( 0.42f,  0.42f );
+			vUVMultipliers[1] = float2( 1.05f,  0.92f );
+			vUVMultipliers[2] = float2( 0.68f, -0.64f );
+			vUVMultipliers[3] = float2( 1.55f, -1.38f );
 		
 			SampleWater( Input.vUV, vUVMultipliers, vTimeDirectionSeasonLerp.x * vTimeDirectionSeasonLerp.y * 0.05f, vTimeMultipliers, B, M, waterNormal, LeanTexture1, LeanTexture2 );
 			

@@ -292,10 +292,10 @@ NDefines_Graphics.NGraphics.COMMANDGROUP_PRESET_COLORS_HSV = { 0.0 / 360.0, 0.95
 -- Borders & Railways
 NDefines_Graphics.NGraphics.BORDER_WIDTH = 1.35
 NDefines_Graphics.NGraphics.ROOT_FRONT_OFFSET = 2
-NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_NEAR = 140
-NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_FAR = 220
-NDefines_Graphics.NGraphics.STATE_BORDER_FADE_NEAR = 300
-NDefines_Graphics.NGraphics.STATE_BORDER_FADE_FAR = 420
+NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_NEAR = 300
+NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_FAR = 450
+NDefines_Graphics.NGraphics.STATE_BORDER_FADE_NEAR = 450
+NDefines_Graphics.NGraphics.STATE_BORDER_FADE_FAR = 600
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_COUNTRY_CENTER_THICKNESS = 2.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_DIPLOMACY = 1
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_LOW = 300.0
