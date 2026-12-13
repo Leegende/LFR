@@ -1,176 +1,475 @@
 sub_units = {
-	@pack_art_need = 10
-	@art_need = 10
-	@heavy_art_need = 10
-	@super_art_need = 10
-	@rocket_art_need = 10
-	@mot_rocket_art_need = 10
-	@mech_art_need = 10
-	@amtrac_art_need = 10
-	@light_tank_need = 10
-	@medium_tank_need = 10
-	@heavy_tank_need = 10
 	pack_artillery_battalion = {
 		sprite = artillery
 		map_icon_category = infantry
-		priority = 0
+		priority = 1190
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			artillery
 		}
 		group = artillery
+		categories = {
+			category_artillery
+			category_pack
+		}
+		combat_width = 2
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.4
+		supply_consumption = 0.16
+		essential = {
+			pack_artillery_archetype
+		}
+		need = {
+			pack_artillery_archetype = 36
+		}
 	}
 	artillery_battalion = {
 		sprite = artillery
 		map_icon_category = infantry
-		priority = 0
+		priority = 1191
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			artillery
 		}
 		group = artillery
+		categories = {
+			category_artillery
+			category_medium
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.5
+		supply_consumption = 0.2
+		essential = {
+			artillery_archetype
+		}
+		need = {
+			artillery_archetype = 36
+		}
 	}
 	heavy_artillery_battalion = {
 		sprite = artillery
 		map_icon_category = infantry
-		priority = 0
+		priority = 1192
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			artillery
 		}
 		group = artillery
+		categories = {
+			category_artillery
+			category_heavy
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.7
+		supply_consumption = 0.3
+		essential = {
+			heavy_artillery_archetype
+		}
+		need = {
+			heavy_artillery_archetype = 24
+		}
 	}
 	super_heavy_artillery_battalion = {
 		sprite = artillery
 		map_icon_category = infantry
-		priority = 0
+		priority = 1193
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			artillery
 		}
 		group = artillery
+		categories = {
+			category_artillery
+			category_heavy
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 1.0
+		supply_consumption = 0.4
+		essential = {
+			super_heavy_artillery_archetype
+		}
+		need = {
+			super_heavy_artillery_archetype = 12
+		}
 	}
 	rocket_artillery_battalion = {
-		sprite = infantry
+		sprite = artillery
 		map_icon_category = infantry
-		priority = 0
+		priority = 1194
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			infantry
 			artillery
 		}
 		group = artillery
+		categories = {
+			category_artillery
+			category_rocket
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.5
+		supply_consumption = 0.24
+		essential = {
+			rocket_artillery_archetype
+		}
+		need = {
+			rocket_artillery_archetype = 36
+		}
 	}
 	motorised_rocket_artillery_battalion = {
-		sprite = mechanised
+		sprite = motorized
 		map_icon_category = infantry
-		priority = 0
+		priority = 1195
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
-			mechanized
+			motorized
 			artillery
 		}
-		group = artillery
+		group = mobile
+		categories = {
+			category_artillery
+			category_rocket
+			category_motorised
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.6
+		supply_consumption = 0.28
+		fuel_consumption = 0.4
+		transport = motorised_rocket_artillery_archetype
+		essential = {
+			motorised_rocket_artillery_archetype
+		}
+		need = {
+			motorised_rocket_artillery_archetype = 36
+		}
 	}
 	mechanised_artillery_battalion = {
-		sprite = mechanised
+		sprite = mechanized
 		map_icon_category = infantry
-		priority = 0
+		priority = 1196
 		affects_speed = yes
 		active = yes
-		type = {
-			mechanized
-		}
-		group = mobile
-	}
-	amtrac_artillery_battalion = {
-		sprite = mechanised
-		map_icon_category = infantry
-		priority = 0
-		active = yes
+		is_artillery_brigade = yes
 		type = {
 			mechanized
 			artillery
-			
 		}
 		group = mobile
+		categories = {
+			category_artillery
+			category_mechanised
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.6
+		supply_consumption = 0.28
+		fuel_consumption = 0.8
+		transport = mechanised_archetype
+		essential = {
+			mechanised_archetype
+		}
+		need = {
+			mechanised_archetype = 36
+		}
+	}
+	amtrac_artillery_battalion = {
+		sprite = amphibious_mechanized
+		map_icon_category = infantry
+		priority = 1197
+		affects_speed = yes
+		active = yes
+		is_artillery_brigade = yes
+		type = {
+			mechanized
+			artillery
+		}
+		group = mobile
+		categories = {
+			category_artillery
+			category_amtrac
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 120
+		weight = 0.6
+		supply_consumption = 0.28
+		fuel_consumption = 1.0
+		transport = amtrac_archetype
+		essential = {
+			amtrac_archetype
+		}
+		need = {
+			amtrac_archetype = 36
+		}
+		amphibious = {
+			attack = 0.15
+		}
 	}
 	light_artillery_tank_battalion = {
 		sprite = light_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1791
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = armor
+		categories = {
+			category_armor
+			category_armor_artillery
+			category_light_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.0
+		supply_consumption = 0.28
+		fuel_consumption = 1.0
+		suppression = 1.25
+		transport = light_tank_chassis_archetype
+		essential = {
+			light_tank_chassis_archetype
+		}
+		need = {
+			light_tank_chassis_archetype = 40
+		}
 	}
 	medium_artillery_tank_battalion = {
 		sprite = medium_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1792
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = armor
+		categories = {
+			category_armor
+			category_armor_artillery
+			category_medium_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.25
+		supply_consumption = 0.34
+		fuel_consumption = 1.4
+		suppression = 1.25
+		transport = medium_tank_chassis_archetype
+		essential = {
+			medium_tank_chassis_archetype
+		}
+		need = {
+			medium_tank_chassis_archetype = 36
+		}
 	}
 	heavy_artillery_tank_battalion = {
 		sprite = heavy_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1793
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = armor
+		categories = {
+			category_armor
+			category_armor_artillery
+			category_heavy_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.5
+		supply_consumption = 0.42
+		fuel_consumption = 2.0
+		suppression = 1.25
+		transport = heavy_tank_chassis_archetype
+		essential = {
+			heavy_tank_chassis_archetype
+		}
+		need = {
+			heavy_tank_chassis_archetype = 24
+		}
 	}
 	light_amphibious_artillery_tank_battalion = {
-		sprite = light_armor
+		sprite = amphibious_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1794
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = amphibious_armor
+		categories = {
+			category_armor
+			category_amphibious_armor_artillery
+			category_light_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.0
+		supply_consumption = 0.28
+		fuel_consumption = 1.0
+		suppression = 1.25
+		transport = light_tank_amphibious_chassis_archetype
+		essential = {
+			light_tank_amphibious_chassis_archetype
+		}
+		need = {
+			light_tank_amphibious_chassis_archetype = 40
+		}
+		amphibious = {
+			attack = 0.2
+		}
 	}
 	medium_amphibious_artillery_tank_battalion = {
-		sprite = medium_armor
+		sprite = amphibious_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1795
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = amphibious_armor
+		categories = {
+			category_armor
+			category_amphibious_armor_artillery
+			category_medium_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.25
+		supply_consumption = 0.34
+		fuel_consumption = 1.4
+		suppression = 1.25
+		transport = medium_tank_amphibious_chassis_archetype
+		essential = {
+			medium_tank_amphibious_chassis_archetype
+		}
+		need = {
+			medium_tank_amphibious_chassis_archetype = 36
+		}
+		amphibious = {
+			attack = 0.2
+		}
 	}
 	heavy_amphibious_artillery_tank_battalion = {
-		sprite = heavy_armor
+		sprite = amphibious_armor
 		map_icon_category = armored
-		priority = 0
+		priority = 1796
 		affects_speed = yes
 		active = yes
+		is_artillery_brigade = yes
 		type = {
 			armor
 			artillery
 		}
 		group = amphibious_armor
+		categories = {
+			category_armor
+			category_amphibious_armor_artillery
+			category_heavy_tank
+		}
+		combat_width = 3
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 500
+		training_time = 180
+		weight = 1.5
+		supply_consumption = 0.42
+		fuel_consumption = 2.0
+		suppression = 1.25
+		transport = heavy_tank_amphibious_chassis_archetype
+		essential = {
+			heavy_tank_amphibious_chassis_archetype
+		}
+		need = {
+			heavy_tank_amphibious_chassis_archetype = 24
+		}
+		amphibious = {
+			attack = 0.2
+		}
 	}
 }
