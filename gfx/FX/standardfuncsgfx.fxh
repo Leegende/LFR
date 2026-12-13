@@ -432,10 +432,8 @@ PixelShader =
 
 	float DayNightFactor( float3 vGlobeNormal, float vMin, float vMax )
 	{
-		float vDot = dot( vGlobeNormal, DayNight_Hour_SunDir.yzw );
-		float vDenom = vMax - vMin;
-		vDenom = ( abs( vDenom ) > 1e-5f ) ? vDenom : 1e-5f;
-		return saturate( ( vDot - vMin ) / vDenom ) * vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.w;
+		// Night mode disabled: always render full daylight
+		return 0.0f;
 	}
 
 
