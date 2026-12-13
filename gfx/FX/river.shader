@@ -349,11 +349,11 @@ PixelShader =
 		
 			vNewUV.y = saturate(vNewUV.y * 4 - 3);
 		
-			// colormap_water is dark grey (#28292b) over land in LFR, so build a deeper dark-blue river depth gradient
+			// colormap_water is dark grey (#28292b) over land in LFR, so match the deep dark-navy sea/lake water
 			float vBankDist = abs( Input.vUV.y - 0.5f ) * 2.0f;
 			float vShallowMask = smoothstep( 0.15f, 0.90f, vBankDist );
-			float3 riverDeepColor = float3( 0.0055f, 0.036f, 0.128f );
-			float3 riverShallowColor = float3( 0.012f, 0.066f, 0.185f );
+			float3 riverDeepColor = float3( 0.0018f, 0.012f, 0.048f );
+			float3 riverShallowColor = float3( 0.0038f, 0.022f, 0.075f );
 			float3 waterColor = lerp( riverDeepColor, riverShallowColor, vShallowMask );
 		
 			float4 diffuseColor = tex2D( Diffuse, float2( vNewUV.x, 1.0f - vNewUV.y ) );
@@ -410,16 +410,16 @@ PixelShader =
 			float3 cubemapSample = texCUBE( ReflectionCubeMap, reflection ).rgb * 0.85f;
 			float hasCubeRefl = step( 0.001f, dot( cubemapSample, cubemapSample ) );
 			// Fallback to subtle dark-blue sky reflection when ReflectionCubeMap (reflection.dds) is black
-			float3 skyReflection = float3( 0.042f, 0.105f, 0.240f );
+			float3 skyReflection = float3( 0.010f, 0.028f, 0.075f );
 			float3 reflectiveColor = lerp( skyReflection, cubemapSample, hasCubeRefl );
 
 			float NdotV = saturate( dot( vToCamDir, normal ) );
 			float invNdotV = 1.0f - NdotV;
-			float fresnel = saturate( 0.04f + 0.18f * ( invNdotV * invNdotV * invNdotV ) );
+			float fresnel = saturate( 0.02f + 0.10f * ( invNdotV * invNdotV * invNdotV ) );
 			waterColor = lerp( waterColor, reflectiveColor, fresnel );
 
-			// Fade riverbanks cleanly as the river meets the sea/lake waterline (WATER_HEIGHT = 9.5f)
-			float vShoreBankMask = smoothstep( 9.45f, 9.65f, Input.vPrePos_Fade.y );
+			// Fade riverbanks cleanly once submerged under the lake/sea waterline (WATER_HEIGHT = 9.5f)
+			float vShoreBankMask = smoothstep( 9.28f, 9.55f, Input.vPrePos_Fade.y );
 			waterSideAlpha.x *= vShoreBankMask;
 
 			// Winter river ice matching pdxwater.shader style
@@ -466,9 +466,9 @@ PixelShader =
 				diffuseColor.rgb = lerp( diffuseColor.rgb, vFrostSnow * 0.85f, vRiverIceFade * 0.55f );
 			}
 
-			float3 diffuse = lerp( waterColor, diffuseColor.rgb, waterSideAlpha.x );
+			float3 diffuse = lerp( waterColor, diffuseColor.rgb * 0.72f, waterSideAlpha.x );
 			
-			float vSpecularIntensity = lerp( lerp( 0.10f, diffuseColor.a, waterSideAlpha.x ), 0.06f, vRiverIceFade * 0.7f ) * ( 1.0f - gradientBorderFactor * 0.45f );
+			float vSpecularIntensity = lerp( lerp( 0.025f, diffuseColor.a * 0.6f, waterSideAlpha.x ), 0.04f, vRiverIceFade * 0.7f ) * ( 1.0f - gradientBorderFactor * 0.45f );
 			float vGlossiness = lerp( clamp( spec * 3.0f + 12.0f, 10.0f, 26.0f ), 6.0f, waterSideAlpha.x ) + vRiverIceFade * 8.0f;
 			
 			LightingProperties lightingProperties;
@@ -501,8 +501,8 @@ PixelShader =
 			float vDesiredFade = (lerp( vFadeValue * 2.0f, 0.0f, saturate( waterSideAlpha.x * 4.0f ) ));
 			float vAlphaMultiplier = saturate(lerp( vDesiredFade, 1.0f, vFastFade ));
 			float vEdgeFade = 1.0f - smoothstep( 0.20f, 1.0f, vNewUV.y );
-			// Smoothly fade river mouth into sea/lake water below WATER_HEIGHT (9.5f)
-			float vSeaMouthFade = smoothstep( 9.05f, 9.55f, Input.vPrePos_Fade.y );
+			// Smoothly fade river mouth only after it is submerged beneath opaque sea/lake water
+			float vSeaMouthFade = smoothstep( 8.92f, 9.32f, Input.vPrePos_Fade.y );
 			return float4( vOut, waterSideAlpha.y * vEdgeFade * vAlphaMultiplier * vSeaMouthFade * Input.vTransp );
 		}
 	]]
