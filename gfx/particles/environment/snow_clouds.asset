@@ -1,11 +1,12 @@
 particle={
 	name="snow_clouds_file"
 	subsystem={
-		name=""
-		max_amount=10
+		name="snow_deck"
+		max_amount=34
 		slave_particles=0
+		sort="depth"
 		emitter_type="sphere"
-		sphere_emitter_radius={ 22.000 20.000 }
+		sphere_emitter_radius={ 23.000 20.000 }
 		sphere_emitter_yaw={ 0.000 180.000 }
 		sphere_emitter_pitch={ 0.000 0.000 }
 		invert=no
@@ -19,54 +20,105 @@ particle={
 			shader="ParticleAlphaBlend"
 		}
 		color={
-			x=220.000
-			y=232.000
-			z=248.000
-			alpha=11.000,smoke_fade
+			x=205.000
+			y=216.000
+			z=232.000
+			alpha=64.000,cloud_fade
 		}
 		position={
 			x=0.000
-			y=25.000
-			z=6.000
+			y=24.000
+			z=5.000
 		}
 		start=0.000
 		duration=-1.000
 		emitter_yaw={ 0.000 0.000 }
 		emitter_pitch={ 0.000 0.000 }
-		velocity_pitch={ -10.000 0.000 }
-		velocity_yaw={ 90.000 0.000 }
-		velocity={ 5.000 3.000 }
-		life={ 2.000 0.600 }
-		emission=3.500
-		size={ 42.000 14.000 }
+		velocity_pitch={ -5.000 4.000 }
+		velocity_yaw={ 90.000 15.000 }
+		velocity={ 3.000 1.400 }
+		life={ 4.800 1.200 }
+		emission=9.000
+		size={ 46.000 14.000 }
 		rotation={ 0.000 180.000 }
-		force=chaos
+		rotation_speed={ 3.000 3.000 }
+		force=chaos_a
+	}
+	subsystem={
+		name="snow_wisps"
+		max_amount=20
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 23.000 20.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		texture={
+			file="gfx/particles/cloud_6.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=190.000
+			y=204.000
+			z=224.000
+			alpha=44.000,cloud_fade
+		}
+		position={
+			x=0.000
+			y=26.500
+			z=3.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ -4.000 4.000 }
+		velocity_yaw={ 90.000 15.000 }
+		velocity={ 2.600 1.200 }
+		life={ 5.200 1.400 }
+		emission=6.000
+		size={ 52.000 16.000 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ -2.500 2.500 }
+		force=chaos_b
 	}
 	animation={
-		name="smoke_fade"
+		name="cloud_fade"
 		start=0.000
 		duration=1.000
 		repeat=no
 		minValue=0.000
 		maxValue=1.000
 		curve={
-			0.000 0.000 0.250 1.000 0.800 1.000 1.000 0.000
+			0.000 0.000 0.220 0.780 0.520 1.000 0.800 0.850 1.000 0.000
 		}
 		op="MUL"
 		time="life"
 	}
 	force={
 		type="turbulence"
-		name="chaos"
-		position={
-			0.000 0.000 0.000
-		}
-		direction={
-			0.000 1.000 0.000
-		}
+		name="chaos_a"
+		position={ 0.000 0.000 0.000 }
+		direction={ 0.000 1.000 0.000 }
 		local_force=yes
 		yaw=0.000
 		division=16
-		amount=2.000
+		amount=3.500
+	}
+	force={
+		type="turbulence"
+		name="chaos_b"
+		position={ 0.000 0.000 0.000 }
+		direction={ 0.000 1.000 0.000 }
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=3.000
 	}
 }
