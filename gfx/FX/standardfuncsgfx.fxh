@@ -724,16 +724,12 @@ PixelShader =
 
 	float3 CalculateSunDirectionWater( float3 vWorldPos, float3 vGlobeNormal )
 	{
-		#ifndef PDX_OPENGL
-		return CalculateWrappedSunDirection( vWorldPos );
-		#else
-		return CalculateSunDirection( vWorldPos, vGlobeNormal, vVirtualSunPos.xwz, vSecondVirtualSunPos.xwz, vVirtualMoonPos.xwz, vSecondVirtualMoonPos.xwz );
-		#endif
+		return normalize( float3( 0.0f, -1.0f, -0.25f ) );
 	}
 
 	float3 CalculateSunDirectionWater( float3 vWorldPos )
 	{
-		return CalculateSunDirectionWater( vWorldPos, CalcGlobeNormal( vWorldPos.xz ) );
+		return normalize( float3( 0.0f, -1.0f, -0.25f ) );
 	}
 
 	//-------------------------------
@@ -764,87 +760,19 @@ PixelShader =
 		CalculateSunLightDirCached( aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
 	}
 
-	#ifndef PDX_OPENGL
-	static const int numPoints = 4;
-	static const float spacingX = MAP_SIZE_X/numPoints;
-	static const float height  = 270;
-	static const float offsetY = 400;
-	static const float3 Points[numPoints] = {
-		float3(MAP_SIZE_X-100, height, 1100+offsetY-200),
-		float3(spacingX, height, 1100-offsetY+100),
-		float3(spacingX*2-100, height, 1100+offsetY-100),
-		float3(spacingX*3+100, height, 1100-offsetY-100)
-	};
-
-	float3 CalculateWrappedSunDirection( float3 vWorldPos )
-	{
-		float wrappedX = fmod_loop( vWorldPos.x, MAP_SIZE_X );
-		int iSun = clamp( int( floor( ( wrappedX / MAP_SIZE_X ) * numPoints ) ), 0, numPoints - 1 );
-		int iSun2 = ( iSun + 1 ) % numPoints; // Will wrap around
-		float3 p1 = Points[iSun];
-		float3 p2 = Points[iSun2];
-
-		if ( wrappedX - p1.x > MAP_SIZE_X * 0.5 )
-			p1.x += MAP_SIZE_X;
-		else if ( wrappedX - p1.x < -MAP_SIZE_X * 0.5 )
-			p1.x -= MAP_SIZE_X;
-
-		if ( wrappedX - p2.x > MAP_SIZE_X * 0.5 )
-			p2.x += MAP_SIZE_X;
-		else if ( wrappedX - p2.x < -MAP_SIZE_X * 0.5 )
-			p2.x -= MAP_SIZE_X;
-
-		float segLen = max( abs( p1.x - p2.x ), 1e-4f );
-		float3 vSourcePos;
-		if(iSun < iSun2){
-			float lerpFactor = abs( wrappedX - p1.x ) / segLen;
-			lerpFactor = smoothstep(0, 1, lerpFactor);
-			vSourcePos = lerp( p1, p2, lerpFactor );
-		}else{
-			float lerpFactor = abs( wrappedX - p2.x ) / segLen;
-			lerpFactor = smoothstep(0, 1, lerpFactor);
-			vSourcePos = lerp( p2, p1, lerpFactor );
-		}
-		vSourcePos.x -= 400;
-		// Lift southern sun position smoothly across the Mediterranean so North Africa (low z)
-		// receives full daytime sunlight matching Europe (z >= 950 stays 100% unchanged).
-		float southLift = smoothstep( 950.0f, 600.0f, vWorldPos.z );
-		vSourcePos.z = lerp( vSourcePos.z, vWorldPos.z + 100.0f, southLift );
-		vSourcePos.y = lerp( vSourcePos.y, 400.0f, southLift );
-		float3 wrappedWorldPos = float3( wrappedX, vWorldPos.y, vWorldPos.z );
-		float3 delta = wrappedWorldPos - vSourcePos;
-		float len2 = dot( delta, delta );
-		return ( len2 > 1e-8f ) ? ( delta * rsqrt( len2 ) ) : float3( 0.0f, -1.0f, 0.0f );
-	}
-	#endif
-
 	void CalculateSunLightCached( LightingProperties aProperties, float aShadowTerm, float3 vGlobeNormal, float vNightFactor, out float3 aDiffuseLightOut, out float3 aSpecularLightOut )
 	{
-		#ifdef PDX_OPENGL
-		float3 vLightSourceDirection = CalculateSunDirection( aProperties._WorldSpacePos, vGlobeNormal, vVirtualSunPos.xyz, vSecondVirtualSunPos.xyz, vVirtualMoonPos.xyz, vSecondVirtualMoonPos.xyz );
-		CalculateSunLightDirCached(aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
-		#else
-		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
-		CalculateSunLightDirCached(aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
-		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
-		aDiffuseLightOut *= 1.3;
-		aDiffuseLightOut *= lerp( 1.0f, 1.35f, smoothstep( 950.0f, 600.0f, aProperties._WorldSpacePos.z ) );
-		#endif
+		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.25f ) );
+		CalculateSunLightDirCached( aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
+		aDiffuseLightOut = ( aDiffuseLightOut * 0.8 + 0.18 ) * 1.3;
 	}
 
 	void CalculateSunLightDiffuseCached( LightingProperties aProperties, float aShadowTerm, float3 vGlobeNormal, float vNightFactor, out float3 aDiffuseLightOut )
 	{
 		float3 sunIntensity = GetSunIntensityCached( aShadowTerm, vNightFactor );
-		#ifdef PDX_OPENGL
-		float3 vLightSourceDirection = CalculateSunDirection( aProperties._WorldSpacePos, vGlobeNormal, vVirtualSunPos.xyz, vSecondVirtualSunPos.xyz, vVirtualMoonPos.xyz, vSecondVirtualMoonPos.xyz );
-		aDiffuseLightOut = CalculateLight(aProperties._Normal, vLightSourceDirection, sunIntensity);
-		#else
-		float3 vLightSourceDirection = CalculateWrappedSunDirection( aProperties._WorldSpacePos );
-		aDiffuseLightOut = CalculateLight(aProperties._Normal, vLightSourceDirection, sunIntensity);
-		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
-		aDiffuseLightOut *= 1.3;
-		aDiffuseLightOut *= lerp( 1.0f, 1.35f, smoothstep( 950.0f, 600.0f, aProperties._WorldSpacePos.z ) );
-		#endif
+		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.25f ) );
+		aDiffuseLightOut = CalculateLight( aProperties._Normal, vLightSourceDirection, sunIntensity );
+		aDiffuseLightOut = ( aDiffuseLightOut * 0.8 + 0.18 ) * 1.3;
 	}
 
 	void CalculateSunLight(LightingProperties aProperties, float aShadowTerm, out float3 aDiffuseLightOut, out float3 aSpecularLightOut )
