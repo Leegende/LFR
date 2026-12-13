@@ -281,8 +281,8 @@ PixelShader =
 			// colormap_water is dark grey (#28292b) over land in LFR, so build a deeper dark-blue river depth gradient
 			float vBankDist = abs( Input.vUV.y - 0.5f ) * 2.0f;
 			float vShallowMask = smoothstep( 0.15f, 0.90f, vBankDist );
-			float3 riverDeepColor = float3( 0.008f, 0.052f, 0.185f );
-			float3 riverShallowColor = float3( 0.018f, 0.095f, 0.265f );
+			float3 riverDeepColor = float3( 0.0055f, 0.036f, 0.128f );
+			float3 riverShallowColor = float3( 0.012f, 0.066f, 0.185f );
 			float3 waterColor = lerp( riverDeepColor, riverShallowColor, vShallowMask );
 		
 			float4 diffuseColor = tex2D( Diffuse, float2( vNewUV.x, 1.0f - vNewUV.y ) );
@@ -339,7 +339,7 @@ PixelShader =
 			float3 cubemapSample = texCUBE( ReflectionCubeMap, reflection ).rgb * 0.85f;
 			float hasCubeRefl = step( 0.001f, dot( cubemapSample, cubemapSample ) );
 			// Fallback to subtle dark-blue sky reflection when ReflectionCubeMap (reflection.dds) is black
-			float3 skyReflection = float3( 0.06f, 0.15f, 0.34f );
+			float3 skyReflection = float3( 0.042f, 0.105f, 0.240f );
 			float3 reflectiveColor = lerp( skyReflection, cubemapSample, hasCubeRefl );
 
 			float NdotV = saturate( dot( vToCamDir, normal ) );
