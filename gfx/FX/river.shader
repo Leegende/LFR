@@ -276,11 +276,11 @@ PixelShader =
 		
 			vNewUV.y = saturate(vNewUV.y * 4 - 3);
 		
-			// colormap_water is dark grey (#28292b) over land in LFR, so build a balanced river depth gradient
+			// colormap_water is dark grey (#28292b) over land in LFR, so build a deeper dark-blue river depth gradient
 			float vBankDist = abs( Input.vUV.y - 0.5f ) * 2.0f;
 			float vShallowMask = smoothstep( 0.15f, 0.90f, vBankDist );
-			float3 riverDeepColor = float3( 0.022f, 0.145f, 0.32f );
-			float3 riverShallowColor = float3( 0.048f, 0.225f, 0.44f );
+			float3 riverDeepColor = float3( 0.008f, 0.052f, 0.185f );
+			float3 riverShallowColor = float3( 0.018f, 0.095f, 0.265f );
 			float3 waterColor = lerp( riverDeepColor, riverShallowColor, vShallowMask );
 		
 			float4 diffuseColor = tex2D( Diffuse, float2( vNewUV.x, 1.0f - vNewUV.y ) );
@@ -336,20 +336,20 @@ PixelShader =
 			
 			float3 vEyeDir = -vToCamDir;
 			float3 reflection = reflect( vEyeDir, normal );
-			float3 cubemapSample = texCUBE( ReflectionCubeMap, reflection ).rgb * 1.3f;
+			float3 cubemapSample = texCUBE( ReflectionCubeMap, reflection ).rgb * 0.85f;
 			float hasCubeRefl = step( 0.001f, dot( cubemapSample, cubemapSample ) );
-			// Fallback to subtle sky reflection when ReflectionCubeMap (reflection.dds) is black
-			float3 skyReflection = float3( 0.16f, 0.34f, 0.54f );
+			// Fallback to subtle dark-blue sky reflection when ReflectionCubeMap (reflection.dds) is black
+			float3 skyReflection = float3( 0.06f, 0.15f, 0.34f );
 			float3 reflectiveColor = lerp( skyReflection, cubemapSample, hasCubeRefl );
 
 			float NdotV = saturate( dot( vToCamDir, normal ) );
 			float invNdotV = 1.0f - NdotV;
-			float fresnel = saturate( 0.05f + 0.22f * ( invNdotV * invNdotV * invNdotV ) );
+			float fresnel = saturate( 0.04f + 0.18f * ( invNdotV * invNdotV * invNdotV ) );
 			waterColor = lerp( waterColor, reflectiveColor, fresnel );
 
 			float3 diffuse = lerp( waterColor, diffuseColor.rgb, waterSideAlpha.x );
 			
-			float vSpecularIntensity = lerp( 0.15f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor * 0.40f );
+			float vSpecularIntensity = lerp( 0.10f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor * 0.45f );
 			float vGlossiness = lerp( clamp( spec * 3.0f + 12.0f, 10.0f, 26.0f ), 6.0f, waterSideAlpha.x );
 			
 			LightingProperties lightingProperties;
@@ -374,7 +374,7 @@ PixelShader =
 			CalculateSunLightCached( lightingProperties, fShadowTerm, vGlobeNormal, vNightFactor, diffuseLight, specularLight );
 			float3 vOut = ComposeLightCached(lightingProperties, diffuseLight, specularLight, vNightFactor);
 			float3 vFowOut = ApplyFOWSampled( vOut, vShadowFOW );
-			vOut = lerp( vOut, vFowOut, 0.78f );
+			vOut = lerp( vOut, vFowOut, 0.85f );
 			vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
 			float vFadeValue = ( 1.0f - Input.vPrePos_Fade.w );
 			float vFastFade = vFadeValue * vFadeValue * vFadeValue * vFadeValue;
