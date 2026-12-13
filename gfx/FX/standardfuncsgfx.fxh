@@ -806,9 +806,9 @@ PixelShader =
 		vSourcePos.x -= 400;
 		// Lift southern sun position smoothly across the Mediterranean so North Africa (low z)
 		// receives full daytime sunlight matching Europe (z >= 950 stays 100% unchanged).
-		float southLift = smoothstep( 950.0f, 500.0f, vWorldPos.z );
-		vSourcePos.z = lerp( vSourcePos.z, vWorldPos.z + 150.0f, southLift );
-		vSourcePos.y = lerp( vSourcePos.y, 330.0f, southLift );
+		float southLift = smoothstep( 950.0f, 600.0f, vWorldPos.z );
+		vSourcePos.z = lerp( vSourcePos.z, vWorldPos.z + 100.0f, southLift );
+		vSourcePos.y = lerp( vSourcePos.y, 400.0f, southLift );
 		float3 wrappedWorldPos = float3( wrappedX, vWorldPos.y, vWorldPos.z );
 		float3 delta = wrappedWorldPos - vSourcePos;
 		float len2 = dot( delta, delta );
@@ -826,6 +826,7 @@ PixelShader =
 		CalculateSunLightDirCached(aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
 		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
 		aDiffuseLightOut *= 1.3;
+		aDiffuseLightOut *= lerp( 1.0f, 1.35f, smoothstep( 950.0f, 600.0f, aProperties._WorldSpacePos.z ) );
 		#endif
 	}
 
@@ -840,6 +841,7 @@ PixelShader =
 		aDiffuseLightOut = CalculateLight(aProperties._Normal, vLightSourceDirection, sunIntensity);
 		aDiffuseLightOut = aDiffuseLightOut*0.8 + 0.18;
 		aDiffuseLightOut *= 1.3;
+		aDiffuseLightOut *= lerp( 1.0f, 1.35f, smoothstep( 950.0f, 600.0f, aProperties._WorldSpacePos.z ) );
 		#endif
 	}
 
