@@ -1051,7 +1051,7 @@ Effect PdxMeshGlow
 {
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
-	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+	Defines = { "PDX_SNOW" "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
 }
 
 Effect PdxMeshGlowShadow
