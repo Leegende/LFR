@@ -804,6 +804,11 @@ PixelShader =
 			vSourcePos = lerp( p2, p1, lerpFactor );
 		}
 		vSourcePos.x -= 400;
+		// Lift southern sun position smoothly across the Mediterranean so North Africa (low z)
+		// receives full daytime sunlight matching Europe (z >= 950 stays 100% unchanged).
+		float southLift = smoothstep( 950.0f, 500.0f, vWorldPos.z );
+		vSourcePos.z = lerp( vSourcePos.z, vWorldPos.z + 150.0f, southLift );
+		vSourcePos.y = lerp( vSourcePos.y, 330.0f, southLift );
 		float3 wrappedWorldPos = float3( wrappedX, vWorldPos.y, vWorldPos.z );
 		float3 delta = wrappedWorldPos - vSourcePos;
 		float len2 = dot( delta, delta );
