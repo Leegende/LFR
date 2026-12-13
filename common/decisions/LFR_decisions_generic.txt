@@ -1,6 +1,7 @@
 political_actions = {
-	improved_worker_conditions = {
-		icon = generic_industry
+	LFR_improved_worker_conditions = {
+		icon = eng_trade_unions_support
+		priority = 100
 		allowed = {
 			always = yes
 		}
@@ -8,68 +9,43 @@ political_actions = {
 			always = yes
 		}
 		fire_only_once = no
+		cost = 0
+		days_remove = -1
 		modifier = {
 			political_power_gain = -0.5
 			stability_weekly = 0.005
 			industrial_capacity_factory = -0.1
 		}
-		days_remove = -1
-		cost = 0
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	improved_worker_conditions_cancel = {
-		icon = generic_industry
+
+	LFR_improved_worker_conditions_cancel = {
+		icon = generic_break_treaty
+		priority = 99
 		allowed = {
 			always = yes
 		}
 		visible = {
-			has_decision = improved_worker_conditions
+			has_decision = LFR_improved_worker_conditions
 		}
 		fire_only_once = no
 		cost = 0
 		complete_effect = {
-			remove_decision = improved_worker_conditions
+			remove_decision = LFR_improved_worker_conditions
+		}
+		ai_will_do = {
+			factor = 0
 		}
 	}
-	war_bonds_cancel = {
-		icon = generic_industry
+
+	LFR_anti_fascist_raids = {
+		icon = generic_police_action
+		priority = 80
 		allowed = {
+			always = yes
 		}
-		available = {
-			has_war = yes
-		}
-		visible = {
-			has_decision = war_bonds
-		}
-		fire_only_once = no
-		cost = 0
-		complete_effect = {
-			remove_decision = war_bonds
-		}
-	}
-	war_bonds = {
-		icon = generic_industry
-		allowed = {
-		}
-		available = {
-			has_war = yes
-		}
-		visible = {
-		}
-		fire_only_once = no
-		days_remove = -1
-		cost = 0
-		modifier = {
-			political_power_gain = -0.5
-			industrial_capacity_factory = 0.05
-			consumer_goods_factor = -0.05
-		}
-		remove_effect = {
-		}
-		complete_effect = {
-		}
-	}
-	anti_fascist_raids = {
-		icon = generic_civil_support
 		visible = {
 			NOT = {
 				has_government = fascism
@@ -78,18 +54,26 @@ political_actions = {
 		available = {
 			fascism > 0.1
 		}
+		cost = 50
+		days_remove = 120
 		modifier = {
 			fascism_drift = -0.05
 			stability_weekly = 0.01
 		}
-		days_remove = 120
-		cost = 50
 		complete_effect = {
 			add_stability = -0.1
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	anti_democratic_raids = {
-		icon = generic_civil_support
+
+	LFR_anti_democratic_raids = {
+		icon = generic_police_action
+		priority = 79
+		allowed = {
+			always = yes
+		}
 		visible = {
 			NOT = {
 				has_government = democratic
@@ -98,18 +82,26 @@ political_actions = {
 		available = {
 			democratic > 0.1
 		}
+		cost = 50
+		days_remove = 120
 		modifier = {
 			democratic_drift = -0.05
 			stability_weekly = 0.01
 		}
-		days_remove = 120
-		cost = 50
 		complete_effect = {
 			add_stability = -0.1
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	anti_communist_raids = {
-		icon = generic_civil_support
+
+	LFR_anti_communist_raids = {
+		icon = generic_police_action
+		priority = 78
+		allowed = {
+			always = yes
+		}
 		visible = {
 			NOT = {
 				has_government = communism
@@ -118,40 +110,53 @@ political_actions = {
 		available = {
 			communism > 0.1
 		}
+		cost = 50
+		days_remove = 120
 		modifier = {
 			communism_drift = -0.05
 			stability_weekly = 0.01
 		}
-		days_remove = 120
-		cost = 50
 		complete_effect = {
 			add_stability = -0.1
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	anti_neutrality_raids = {
-		icon = generic_civil_support
+
+	LFR_anti_neutrality_raids = {
+		icon = generic_police_action
+		priority = 77
+		allowed = {
+			always = yes
+		}
 		visible = {
 			NOT = {
-				has_government = communism
+				has_government = neutrality
 			}
 		}
 		available = {
-			communism > 0.1
+			neutrality > 0.1
 		}
+		cost = 50
+		days_remove = 120
 		modifier = {
 			neutrality_drift = -0.05
 			stability_weekly = 0.01
 		}
-		days_remove = 120
-		cost = 50
 		complete_effect = {
 			add_stability = -0.1
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	ban_fascist_party = {
-		icon = generic_civil_support
-		available = {
-			fascism < 0.2
+
+	LFR_ban_fascist_party = {
+		icon = oppression
+		priority = 60
+		allowed = {
+			always = yes
 		}
 		visible = {
 			NOT = {
@@ -159,16 +164,19 @@ political_actions = {
 			}
 			fascism > 0
 		}
+		available = {
+			fascism < 0.2
+		}
 		remove_trigger = {
 			hidden_trigger = {
 				has_government = fascism
 			}
 		}
+		cost = 100
+		days_remove = -1
 		modifier = {
 			fascism_drift = -0.02
 		}
-		days_remove = -1
-		cost = 100
 		complete_effect = {
 			hidden_effect = {
 				set_temp_variable = {
@@ -189,14 +197,19 @@ political_actions = {
 				}
 				set_country_flag = banned_fascism_flag
 			}
-			custom_effect_tooltip = ban_fascist_party_tt
+			custom_effect_tooltip = LFR_ban_fascist_party_tt
 			add_stability = ban_ideology_var
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	ban_democratic_party = {
-		icon = generic_civil_support
-		available = {
-			democratic < 0.2
+
+	LFR_ban_democratic_party = {
+		icon = oppression
+		priority = 59
+		allowed = {
+			always = yes
 		}
 		visible = {
 			NOT = {
@@ -204,16 +217,19 @@ political_actions = {
 			}
 			democratic > 0
 		}
+		available = {
+			democratic < 0.2
+		}
 		remove_trigger = {
 			hidden_trigger = {
 				has_government = democratic
 			}
 		}
+		cost = 100
+		days_remove = -1
 		modifier = {
 			democratic_drift = -0.02
 		}
-		days_remove = -1
-		cost = 100
 		complete_effect = {
 			hidden_effect = {
 				set_temp_variable = {
@@ -234,14 +250,19 @@ political_actions = {
 				}
 				set_country_flag = banned_democratic_flag
 			}
-			custom_effect_tooltip = ban_democratic_party_tt
+			custom_effect_tooltip = LFR_ban_democratic_party_tt
 			add_stability = ban_ideology_var
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	ban_communist_party = {
-		icon = generic_civil_support
-		available = {
-			communism < 0.2
+
+	LFR_ban_communist_party = {
+		icon = oppression
+		priority = 58
+		allowed = {
+			always = yes
 		}
 		visible = {
 			NOT = {
@@ -249,16 +270,19 @@ political_actions = {
 			}
 			communism > 0
 		}
+		available = {
+			communism < 0.2
+		}
 		remove_trigger = {
 			hidden_trigger = {
 				has_government = communism
 			}
 		}
+		cost = 100
+		days_remove = -1
 		modifier = {
 			communism_drift = -0.02
 		}
-		days_remove = -1
-		cost = 100
 		complete_effect = {
 			hidden_effect = {
 				set_temp_variable = {
@@ -277,15 +301,21 @@ political_actions = {
 					var = ban_ideology_var
 					value = 0.66
 				}
+				set_country_flag = banned_communism_flag
 			}
-			custom_effect_tooltip = ban_communist_party_tt
+			custom_effect_tooltip = LFR_ban_communist_party_tt
 			add_stability = ban_ideology_var
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	ban_neutral_party = {
-		icon = generic_civil_support
-		available = {
-			neutrality < 0.2
+
+	LFR_ban_neutrality_party = {
+		icon = oppression
+		priority = 57
+		allowed = {
+			always = yes
 		}
 		visible = {
 			NOT = {
@@ -293,16 +323,19 @@ political_actions = {
 			}
 			neutrality > 0
 		}
+		available = {
+			neutrality < 0.2
+		}
 		remove_trigger = {
 			hidden_trigger = {
 				has_government = neutrality
 			}
 		}
+		cost = 100
+		days_remove = -1
 		modifier = {
 			neutrality_drift = -0.02
 		}
-		days_remove = -1
-		cost = 100
 		complete_effect = {
 			hidden_effect = {
 				set_temp_variable = {
@@ -321,33 +354,144 @@ political_actions = {
 					var = ban_ideology_var
 					value = 0.66
 				}
+				set_country_flag = banned_neutrality_flag
 			}
+			custom_effect_tooltip = LFR_ban_neutrality_party_tt
 			add_stability = ban_ideology_var
-		}
-	}
-	emergency_factory_conversion = {
-		icon = generic_industry
-		available = {
-			num_of_civilian_factories > 5
-		}
-		visible = {
-			has_defensive_war = yes
-			has_offensive_war = no
-		}
-		fire_only_once = no
-		days_re_enable = 90
-		cost = 100
-		complete_effect = {
-			replace_civ_with_arms_factories = yes
 		}
 		ai_will_do = {
 			factor = 0
 		}
 	}
-	women_in_the_workforce = {
-		icon = generic_industry
+}
+
+war_measures = {
+	LFR_war_bonds = {
+		icon = generic_fundraising
+		priority = 100
 		allowed = {
 			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			has_war = yes
+		}
+		remove_trigger = {
+			has_war = no
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+		modifier = {
+			political_power_gain = -0.5
+			industrial_capacity_factory = 0.05
+			consumer_goods_factor = -0.05
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LFR_war_bonds_cancel = {
+		icon = generic_break_treaty
+		priority = 99
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_decision = LFR_war_bonds
+		}
+		fire_only_once = no
+		cost = 0
+		complete_effect = {
+			remove_decision = LFR_war_bonds
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LFR_war_propaganda = {
+		icon = eng_propaganda_campaigns
+		priority = 80
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			has_war = yes
+			has_war_support < 0.5
+		}
+		fire_only_once = no
+		cost = 150
+		days_remove = 90
+		days_re_enable = 180
+		modifier = {
+			war_support_weekly = 0.005
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LFR_war_propaganda_radio_industry = {
+		icon = hol_radio_oranje
+		priority = 79
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			has_war = yes
+			threat > 0.25
+			has_tech = radio_technology
+		}
+		fire_only_once = yes
+		cost = 75
+		complete_effect = {
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LFR_war_propaganda_film_industry = {
+		icon = generic_speech
+		priority = 78
+		allowed = {
+			always = yes
+		}
+		visible = {
+			always = yes
+		}
+		available = {
+			has_war = yes
+		}
+		fire_only_once = yes
+		cost = 100
+		complete_effect = {
+			add_war_support = 0.1
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LFR_women_in_the_workforce = {
+		icon = generic_factory
+		priority = 60
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_war = yes
 		}
 		available = {
 			has_war = yes
@@ -375,71 +519,49 @@ political_actions = {
 				}
 			}
 		}
-		visible = {
-			has_war = yes
-		}
-		cost = 100
-		days_remove = -1
 		remove_trigger = {
 			OR = {
 				has_war = no
-				not = {
+				NOT = {
 					has_idea = tot_economic_mobilisation
 				}
 			}
 		}
+		cost = 100
+		days_remove = -1
 		modifier = {
 			conscription = 0.03
 			stability_factor = -0.05
 		}
+		ai_will_do = {
+			factor = 0
+		}
 	}
-	war_propaganda = {
-		icon = generic_prepare_civil_war
-		available = {
-			has_war_support < 0.5
-			has_war = yes
+
+	LFR_emergency_factory_conversion = {
+		icon = generic_construction
+		priority = 59
+		allowed = {
+			always = yes
 		}
 		visible = {
-			always = yes
+			has_defensive_war = yes
+			has_offensive_war = no
+		}
+		available = {
+			num_of_civilian_factories > 5
 		}
 		fire_only_once = no
-		days_remove = 90
-		days_re_enable = 180
-		cost = 150
-		modifier = {
-			war_support_weekly = 0.005
-		}
-	}
-	war_propaganda_radio_industry = {
-		icon = generic_prepare_civil_war
-		available = {
-			threat > 0.25
-			has_tech = radio_technology
-			has_war = yes
-		}
-		visible = {
-			always = yes
-		}
-		fire_only_once = yes
-		cost = 75
-		complete_effect = {
-			add_war_support = 0.05
-		}
-	}
-	war_propaganda_film_industry = {
-		icon = generic_prepare_civil_war
-		available = {
-			has_war = yes
-		}
-		visible = {
-			always = yes
-		}
-		fire_only_once = yes
+		days_re_enable = 90
 		cost = 100
 		complete_effect = {
-			effect_tooltip = {
-				add_war_support = 0.1
+			custom_effect_tooltip = LFR_emergency_factory_conversion_tt
+			hidden_effect = {
+				replace_civ_with_arms_factories = yes
 			}
+		}
+		ai_will_do = {
+			factor = 0
 		}
 	}
 }
