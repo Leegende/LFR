@@ -138,6 +138,88 @@ faction_goal_LFR_industrial_juggernaut = {
 	}
 }
 
+faction_goal_LFR_air_supremacy_grid = {
+	name = faction_goal_LFR_air_supremacy_grid_name
+	description = faction_goal_LFR_air_supremacy_grid_desc
+	category = medium_term
+	group = FOCUS_FILTER_AIR_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { radar_station }
+			size > 14
+		}
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { anti_air_building }
+			size > 24
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 250
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_air_supremacy_grid } }
+				air_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_radar_shield
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
+faction_goal_LFR_mechanized_corps = {
+	name = faction_goal_LFR_mechanized_corps_name
+	description = faction_goal_LFR_mechanized_corps_desc
+	category = medium_term
+	group = FOCUS_FILTER_ARMY_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = mechanized
+			equipment_ratio = 0.80
+			size > 39
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 300
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_mechanized_corps } }
+				army_experience = 60
+				add_timed_idea = {
+					idea = LFR_faction_mechanized_wave
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
 ### AXIS UNIQUE MEDIUM-TERM CAMPAIGNS ###
 
 faction_goal_LFR_axis_fall_of_france = {
@@ -278,6 +360,84 @@ faction_goal_LFR_axis_barbarossa_gates = {
 	}
 	ai_will_do = {
 		base = 25
+	}
+}
+
+faction_goal_LFR_axis_case_blue_oil = {
+	name = faction_goal_LFR_axis_case_blue_oil_name
+	description = faction_goal_LFR_axis_case_blue_oil_desc
+	category = medium_term
+	group = resources_to_market_icon
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		221 = { is_controlled_by_ROOT_or_ally = yes } # Rostov
+		267 = { is_controlled_by_ROOT_or_ally = yes } # Krasnodar
+		532 = { is_controlled_by_ROOT_or_ally = yes } # Chechnya-Ingushetia
+		271 = { is_controlled_by_ROOT_or_ally = yes } # Stalingrad
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 400
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_case_blue_oil } }
+				army_experience = 60
+				add_timed_idea = {
+					idea = LFR_faction_caucasus_fuel
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_axis_atlantic_wall = {
+	name = faction_goal_LFR_axis_atlantic_wall_name
+	description = faction_goal_LFR_axis_atlantic_wall_desc
+	category = medium_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		342 = { is_controlled_by_ROOT_or_ally = yes } # Normandy
+		456 = { is_controlled_by_ROOT_or_ally = yes } # Brest
+		354 = { is_controlled_by_ROOT_or_ally = yes } # Aquitaine
+		317 = { is_controlled_by_ROOT_or_ally = yes } # Flanders
+		333 = { is_controlled_by_ROOT_or_ally = yes } # Holland
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { coastal_bunker }
+			size > 29
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 350
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_atlantic_wall } }
+				army_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_atlantic_wall
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
 	}
 }
 
@@ -456,6 +616,78 @@ faction_goal_LFR_allies_strategic_air_offensive = {
 	}
 }
 
+faction_goal_LFR_allies_operation_torch = {
+	name = faction_goal_LFR_allies_operation_torch_name
+	description = faction_goal_LFR_allies_operation_torch_desc
+	category = medium_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		57 = { is_controlled_by_ROOT_or_ally = yes }  # Casablanca
+		554 = { is_controlled_by_ROOT_or_ally = yes } # Oran
+		42 = { is_controlled_by_ROOT_or_ally = yes }  # Algiers
+		36 = { is_controlled_by_ROOT_or_ally = yes }  # Northern Tunisia
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 350
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_operation_torch } }
+				army_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_torch_momentum
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_allies_rhine_crossing = {
+	name = faction_goal_LFR_allies_rhine_crossing_name
+	description = faction_goal_LFR_allies_rhine_crossing_desc
+	category = medium_term
+	group = FOCUS_FILTER_WAR_SUPPORT
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	available = {
+		has_war_with = GER
+	}
+	completed = {
+		has_war_with = GER
+		189 = { is_controlled_by_ROOT_or_ally = yes } # Rhineland
+		186 = { is_controlled_by_ROOT_or_ally = yes } # Westphalia
+		298 = { is_controlled_by_ROOT_or_ally = yes } # Alsace
+		493 = { is_controlled_by_ROOT_or_ally = yes } # Hamburg
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 400
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_rhine_crossing } }
+				army_experience = 60
+				add_timed_idea = {
+					idea = LFR_faction_rhine_breakthrough
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
 ### COMINTERN UNIQUE MEDIUM-TERM CAMPAIGNS ###
 
 faction_goal_LFR_comintern_hold_the_line = {
@@ -610,6 +842,78 @@ faction_goal_LFR_comintern_tank_armies = {
 				army_experience = 60
 				add_timed_idea = {
 					idea = LFR_faction_deep_battle
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_comintern_karelian_front = {
+	name = faction_goal_LFR_comintern_karelian_front_name
+	description = faction_goal_LFR_comintern_karelian_front_desc
+	category = medium_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		2 = { is_controlled_by_ROOT_or_ally = yes }   # Southern Karelia
+		325 = { is_controlled_by_ROOT_or_ally = yes } # Central Karelia
+		472 = { is_controlled_by_ROOT_or_ally = yes } # White Sea Karelia
+		34 = { is_controlled_by_ROOT_or_ally = yes }  # Turku
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 350
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_karelian_front } }
+				army_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_northern_bastion
+					days = 365
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_comintern_danube_offensive = {
+	name = faction_goal_LFR_comintern_danube_offensive_name
+	description = faction_goal_LFR_comintern_danube_offensive_desc
+	category = medium_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	available = {
+		has_war_with = GER
+	}
+	completed = {
+		has_war_with = GER
+		157 = { is_controlled_by_ROOT_or_ally = yes } # Muntenia
+		149 = { is_controlled_by_ROOT_or_ally = yes } # Sofia
+		254 = { is_controlled_by_ROOT_or_ally = yes } # Central Hungary
+		136 = { is_controlled_by_ROOT_or_ally = yes } # Serbia
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 400
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_danube_offensive } }
+				army_experience = 60
+				add_timed_idea = {
+					idea = LFR_faction_danube_liberation
 					days = 365
 				}
 			}

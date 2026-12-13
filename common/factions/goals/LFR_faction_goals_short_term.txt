@@ -360,6 +360,77 @@ faction_goal_LFR_fortress_network = {
 	}
 }
 
+faction_goal_LFR_motorized_logistics = {
+	name = faction_goal_LFR_motorized_logistics_name
+	description = faction_goal_LFR_motorized_logistics_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = motorized
+			size > 49
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_motorized_logistics } }
+				army_experience = 35
+				add_timed_idea = {
+					idea = LFR_faction_motorized_logistics
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
+faction_goal_LFR_civilian_industry_boom = {
+	name = faction_goal_LFR_civilian_industry_boom_name
+	description = faction_goal_LFR_civilian_industry_boom_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { industrial_complex }
+			size > 149
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_civilian_industry_boom } }
+				add_timed_idea = {
+					idea = LFR_faction_civilian_boom
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
 ### AXIS UNIQUE SHORT-TERM GOALS ###
 
 faction_goal_LFR_axis_ploiesti_oil = {
@@ -479,6 +550,81 @@ faction_goal_LFR_axis_mediterranean_airbases = {
 			IF = {
 				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_mediterranean_airbases } }
 				air_experience = 40
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
+faction_goal_LFR_axis_weserubung_prep = {
+	name = faction_goal_LFR_axis_weserubung_prep_name
+	description = faction_goal_LFR_axis_weserubung_prep_desc
+	category = short_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		353 = { is_controlled_by_ROOT_or_ally = yes } # Sjaelland
+		135 = { is_controlled_by_ROOT_or_ally = yes } # Jutland
+		294 = { is_controlled_by_ROOT_or_ally = yes } # Oslo
+		27 = { is_controlled_by_ROOT_or_ally = yes }  # Oslofjord
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_weserubung_prep } }
+				army_experience = 40
+				add_timed_idea = {
+					idea = LFR_faction_northern_steel
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_axis_westwall_fortress = {
+	name = faction_goal_LFR_axis_westwall_fortress_name
+	description = faction_goal_LFR_axis_westwall_fortress_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		189 = { is_controlled_by_ROOT_or_ally = yes } # Rhineland
+		186 = { is_controlled_by_ROOT_or_ally = yes } # Westphalia
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { bunker }
+			size > 24
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_westwall_fortress } }
+				army_experience = 35
+				add_timed_idea = {
+					idea = LFR_faction_fortification_drive
+					days = 180
+				}
 			}
 		}
 	}
@@ -621,6 +767,49 @@ faction_goal_LFR_allies_channel_radar_chain = {
 	}
 }
 
+faction_goal_LFR_allies_imperial_supply_hubs = {
+	name = faction_goal_LFR_allies_imperial_supply_hubs_name
+	description = faction_goal_LFR_allies_imperial_supply_hubs_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		363 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+			air_base > 2
+		}
+		169 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+			air_base > 2
+		}
+		54 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 2
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_imperial_supply_hubs } }
+				add_timed_idea = {
+					idea = LFR_faction_mediterranean_lifeline
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
 ### COMINTERN UNIQUE SHORT-TERM GOALS ###
 
 faction_goal_LFR_comintern_baku_oil = {
@@ -744,6 +933,78 @@ faction_goal_LFR_comintern_stalin_line = {
 				army_experience = 40
 				add_timed_idea = {
 					idea = LFR_faction_fortification_drive
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_comintern_northern_convoys = {
+	name = faction_goal_LFR_comintern_northern_convoys_name
+	description = faction_goal_LFR_comintern_northern_convoys_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		160 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_northern_convoys } }
+				add_timed_idea = {
+					idea = LFR_faction_arctic_supply
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_comintern_artillery_god_of_war = {
+	name = faction_goal_LFR_comintern_artillery_god_of_war_name
+	description = faction_goal_LFR_comintern_artillery_god_of_war_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = artillery
+			size > 59
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_artillery_god_of_war } }
+				army_experience = 45
+				add_timed_idea = {
+					idea = LFR_faction_artillery_barrage
 					days = 180
 				}
 			}
