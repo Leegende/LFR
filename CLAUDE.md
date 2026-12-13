@@ -31,6 +31,7 @@
 - **Flüsse (`map/rivers.bmp`)**: Indizierte 8-Bit-BMP-Palette zwingend exakt beibehalten (sonst `MAP_ERROR: Palette in rivers.bmp is probably not correct`). Flüsse und Stauseen sauber durchverbinden (keine abgebrochenen Enden); an Flussgrenzen keine Mini-Überläufer-Provinzen hinterlassen.
 - **Terrain (`map/terrain.bmp`)**: Für Pixel-Sync immer `tools/sync_terrain_bmp.py` nutzen. Terrain-Übergänge kohärent aufbauen (`desert -> hills -> mountains`), niemals zufällig durchmischen.
 - **Ambient Objects (`map/ambient_object.txt`)**: `y`-Höhe exakt aus `map/heightmap.bmp` berechnen (sonst schweben Objekte). Keine Ambient Objects oder Gebäude in `impassable`-Regionen/States platzieren. Wetter-Effekte sind beim Nutzer oft deaktiviert → dauerhaft sichtbare Effekte (z. B. Sandstürme, Büsche) als `ambient_object` anlegen.
+- **3D-Meshes ohne Bodenplatten**: Niemals Bodenplatten (flache runde/rechteckige Sockel, Beton-/Rasen-/Sandplatten, Straßenstreifen oder Platz-Unterlagen) in 3D-Map-Objekten, Landmarks, Monumenten, Burgen oder Stadtgebäuden erstellen oder belassen – Modelle immer direkt auf dem HOI4-Terrain (`y = 0`) platzieren und bei neuen/importierten `.mesh`-Dateien eventuelle Bodenplatten immer sofort entfernen.
 
 ## Tech-Trees, Icons & Wirtschaft (Häufige Korrekturen)
 - **Bonus-/Refit-Techs**: Niemals neue Chassis oder Schein-Equipment (`*_name_marker`) anlegen – nur `enable_equipment_modules` + `GFX_<tech>_medium` auf die Modul-Grafik setzen (kleine Icon-Box).
