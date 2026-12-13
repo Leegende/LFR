@@ -498,9 +498,12 @@ PixelShader =
 			float vFadeValue = ( 1.0f - Input.vPrePos_Fade.w );
 			float vFastFade = vFadeValue * vFadeValue * vFadeValue * vFadeValue;
 			vFastFade = vFastFade * vFastFade;
-			float vDesiredFade = (lerp( vFadeValue * 2.0f, 0.0f, saturate( waterSideAlpha.x * 4.0f ) ));
-			float vAlphaMultiplier = saturate(lerp( vDesiredFade, 1.0f, vFastFade ));
-			float vEdgeFade = 1.0f - smoothstep( 0.20f, 1.0f, vNewUV.y );
+			// Reach full opacity quickly in the water core so tributary junctions merge seamlessly without gaps,
+			// while softly rounding the outer corners of the ribbon start cap
+			float vStartWaterFade = smoothstep( 0.0f, lerp( 0.08f, 0.30f, vNewUV.y ), vFadeValue );
+			float vDesiredFade = lerp( vStartWaterFade, 0.0f, saturate( waterSideAlpha.x * 4.0f ) );
+			float vAlphaMultiplier = saturate( lerp( vDesiredFade, 1.0f, vFastFade ) );
+			float vEdgeFade = 1.0f - smoothstep( 0.60f, 1.0f, vNewUV.y );
 			// Smoothly fade river mouth only after it is submerged beneath opaque sea/lake water
 			float vSeaMouthFade = smoothstep( 8.92f, 9.32f, Input.vPrePos_Fade.y );
 			return float4( vOut, waterSideAlpha.y * vEdgeFade * vAlphaMultiplier * vSeaMouthFade * Input.vTransp );
