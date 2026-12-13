@@ -32,9 +32,13 @@ faction_controlled_non_core_states = {
 ### EUROPEAN THEATER COLLECTIONS (EXCLUDING DMZ WASTELAND) ###
 
 LFR_european_playable_states = {
-	input = game:all_states
+	input = game:all_countries
 	name = COLLECTION_LFR_EUROPEAN_PLAYABLE_STATES
 	operators = {
+		limit = {
+			NOT = { tag = DMZ }
+		}
+		controlled_states
 		limit = {
 			is_on_continent = europe
 			NOT = { is_owned_by = DMZ }
@@ -56,16 +60,18 @@ LFR_faction_european_states = {
 }
 
 LFR_non_fascist_european_states = {
-	input = game:all_states
+	input = game:all_countries
 	name = COLLECTION_LFR_NON_FASCIST_EUROPEAN_STATES
 	operators = {
 		limit = {
+			NOT = { tag = DMZ }
+			NOT = { has_government = fascism }
+			NOT = { is_in_faction_with = GER }
+		}
+		controlled_states
+		limit = {
 			is_on_continent = europe
 			NOT = { is_owned_by = DMZ }
-			controller = {
-				NOT = { has_government = fascism }
-				NOT = { is_in_faction_with = GER }
-			}
 		}
 	}
 }
