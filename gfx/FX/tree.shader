@@ -337,14 +337,14 @@ PixelShader =
 			float vCrownHeight = saturate( In.vPrePos_vSeasonColumn.y / 1.65f );
 
 			float3 vTintGamma = ToGamma( max( tex2D( TintMap, In.vTexCoord0_TintUV.zw ).rgb, vec3( 0.0001f ) ) );
-			vTintGamma = saturate( vTintGamma * float3( 1.32f, 1.46f, 1.18f ) + float3( 0.03f, 0.05f, 0.02f ) );
-			float3 vColor = GetOverlay( vDiffuseColor.rgb, ToLinear( vTintGamma ), 0.48f );	
+			vTintGamma = saturate( vTintGamma * float3( 0.78f, 0.85f, 0.74f ) );
+			float3 vColor = GetOverlay( vDiffuseColor.rgb, ToLinear( vTintGamma ), 0.38f );	
 			
 			float3 vSeasonColorMap = tex2D( ColorMap, uv ).rgb;	
 		
-			vColor = GetOverlay( vColor, saturate( vSeasonColorMap * 1.28f ), 0.25f );
+			vColor = GetOverlay( vColor, saturate( vSeasonColorMap * 0.92f ), 0.25f );
 
-			vColor = pow( max( vColor, vec3( 0.0001f ) ), vec3( 0.90f ) ) * float3( 1.04f, 1.18f, 0.96f );
+			vColor = pow( max( vColor, vec3( 0.0001f ) ), vec3( 1.12f ) ) * float3( 0.72f, 0.76f, 0.70f );
 			
 			float vSeasonTreeFade = saturate( saturate( (In.vPos.z/MAP_SIZE_Y) - TREE_SEASON_MIN )*TREE_SEASON_FADE_TWEAK );
 			float3 vSeasonDelta = tex2D( SeasonMap, float2( In.vPrePos_vSeasonColumn.w, In.vTexCoord0_TintUV.w ) ).rgb - 0.5f;
@@ -353,7 +353,7 @@ PixelShader =
 			float vAutumnWarmth = saturate( ( vSeasonDelta.r - vSeasonDelta.g ) * 4.5f ) * vSeasonTreeFade;
 			vColor = lerp( vColor, vColor * float3( 1.75f, 0.84f, 0.44f ), vAutumnWarmth * 0.65f );
 
-			vColor *= lerp( 0.78f, 1.14f, vCrownHeight );
+			vColor *= lerp( 0.68f, 0.95f, vCrownHeight );
 		
 			float3 vInNormal = SafeNormalize3( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
 			float3 vNormalSample = SafeNormalize3( tex2D( NormalMap, In.vTexCoord0_TintUV.xy ).rgb - 0.5f, float3( 0.0f, 0.0f, 1.0f ) );
@@ -399,7 +399,7 @@ PixelShader =
 			CalculateSunLightCached(lightingProperties, fShadowTerm, vGlobalNormal, vNightFactor, diffuseLight, specularLight);
 
 			float vTranslucency = vCrownHeight * saturate( vNormal.y * 0.5f + 0.5f ) * ( 1.0f - vSnowAlpha ) * ( 1.0f - vNightFactor ) * fShadowTerm;
-			diffuseLight += float3( 0.14f, 0.17f, 0.05f ) * vTranslucency;
+			diffuseLight += float3( 0.03f, 0.04f, 0.015f ) * vTranslucency;
 
 			CalculatePointLights(lightingProperties, LightDataMap, LightIndexMap, diffuseLight, specularLight);
 
