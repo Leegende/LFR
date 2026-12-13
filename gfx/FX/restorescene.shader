@@ -165,8 +165,7 @@ PixelShader =
 			float3 color = clamp( tex2Dlod0( MainScene, Input.uv ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );
 			
 		#ifdef BLOOM
-			float3 bloom = clamp( tex2Dlod0( RestoreBloom, Input.uv * BloomToScreenScale ).rgb, vec3( 0.0f ), vec3( 65504.0f ) );
-			color = bloom.rgb + color; // todo * bloomscale?
+			// Bloom disabled for clean daytime rendering
 		#endif
 		
 		#ifdef HDR
