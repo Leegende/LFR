@@ -762,17 +762,15 @@ PixelShader =
 
 	void CalculateSunLightCached( LightingProperties aProperties, float aShadowTerm, float3 vGlobeNormal, float vNightFactor, out float3 aDiffuseLightOut, out float3 aSpecularLightOut )
 	{
-		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.25f ) );
+		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.15f ) );
 		CalculateSunLightDirCached( aProperties, aShadowTerm, vLightSourceDirection, vNightFactor, aDiffuseLightOut, aSpecularLightOut );
-		aDiffuseLightOut = ( aDiffuseLightOut * 0.8 + 0.18 ) * 1.3;
 	}
 
 	void CalculateSunLightDiffuseCached( LightingProperties aProperties, float aShadowTerm, float3 vGlobeNormal, float vNightFactor, out float3 aDiffuseLightOut )
 	{
 		float3 sunIntensity = GetSunIntensityCached( aShadowTerm, vNightFactor );
-		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.25f ) );
+		float3 vLightSourceDirection = normalize( float3( 0.0f, -1.0f, -0.15f ) );
 		aDiffuseLightOut = CalculateLight( aProperties._Normal, vLightSourceDirection, sunIntensity );
-		aDiffuseLightOut = ( aDiffuseLightOut * 0.8 + 0.18 ) * 1.3;
 	}
 
 	void CalculateSunLight(LightingProperties aProperties, float aShadowTerm, out float3 aDiffuseLightOut, out float3 aSpecularLightOut )
