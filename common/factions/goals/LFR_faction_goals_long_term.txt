@@ -31,6 +31,41 @@ faction_goal_LFR_initiative_41 = {
 	}
 }
 
+faction_goal_LFR_total_war_economy = {
+	name = faction_goal_LFR_total_war_economy_name
+	description = faction_goal_LFR_total_war_economy_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { arms_factory industrial_complex }
+			size > 549
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 750
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_total_war_economy } }
+				add_timed_idea = {
+					idea = LFR_faction_total_war_economy
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
 ### AXIS LONG-TERM OBJECTIVES ###
 
 faction_goal_LFR_axis_total_victory_east = {
@@ -99,6 +134,47 @@ faction_goal_LFR_axis_operation_sealion = {
 	}
 	ai_will_do = {
 		base = 25
+	}
+}
+
+faction_goal_LFR_axis_eurasian_fortress = {
+	name = faction_goal_LFR_axis_eurasian_fortress_name
+	description = faction_goal_LFR_axis_eurasian_fortress_desc
+	category = long_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		collection_size = {
+			input = {
+				input = collection:LFR_european_playable_states
+				operators = {
+					limit = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+			value > 200
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 900
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_eurasian_fortress } }
+				army_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_axis_eurasian_hegemony
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
 	}
 }
 
@@ -188,6 +264,47 @@ faction_goal_LFR_allies_arsenal_supremacy = {
 	}
 }
 
+faction_goal_LFR_allies_liberation_of_europe = {
+	name = faction_goal_LFR_allies_liberation_of_europe_name
+	description = faction_goal_LFR_allies_liberation_of_europe_desc
+	category = long_term
+	group = FOCUS_FILTER_POLITICAL
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		collection_size = {
+			input = {
+				input = collection:LFR_european_playable_states
+				operators = {
+					limit = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+			value > 190
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 900
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_liberation_of_europe } }
+				army_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_allies_european_peace
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
 ### COMINTERN LONG-TERM OBJECTIVES ###
 
 faction_goal_LFR_comintern_red_flag_over_berlin = {
@@ -257,6 +374,41 @@ faction_goal_LFR_comintern_iron_curtain = {
 				army_experience = 100
 				add_timed_idea = {
 					idea = LFR_faction_comintern_iron_curtain
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_comintern_caucasus_to_atlantic = {
+	name = faction_goal_LFR_comintern_caucasus_to_atlantic_name
+	description = faction_goal_LFR_comintern_caucasus_to_atlantic_desc
+	category = long_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		367 = { is_controlled_by_ROOT_or_ally = yes } # Brandenburg (Berlin)
+		334 = { is_controlled_by_ROOT_or_ally = yes } # Ile de France (Paris)
+		119 = { is_controlled_by_ROOT_or_ally = yes } # Bohemia
+		364 = { is_controlled_by_ROOT_or_ally = yes } # Madrid
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_caucasus_to_atlantic } }
+				army_experience = 100
+				air_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_comintern_world_revolution
 					days = 730
 				}
 			}

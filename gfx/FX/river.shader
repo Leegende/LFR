@@ -243,6 +243,77 @@ PixelShader =
 {
 	MainCode PixelShader
 	[[
+		float RiverIceHash( float2 p )
+		{
+			p = frac( p * float2( 123.34f, 456.21f ) );
+			p += dot( p, p + 45.32f );
+			return frac( p.x * p.y );
+		}
+
+		float2 RiverIceHash2( float2 p )
+		{
+			float3 p3 = frac( float3( p.xyx ) * float3( 0.1031f, 0.1030f, 0.0973f ) );
+			p3 += dot( p3, p3.yzx + 33.33f );
+			return frac( ( p3.xx + p3.yz ) * p3.zy );
+		}
+
+		float RiverIceNoise2D( float2 p )
+		{
+			float2 i = floor( p );
+			float2 f = frac( p );
+			float2 u = f * f * ( 3.0f - 2.0f * f );
+			float a = RiverIceHash( i );
+			float b = RiverIceHash( i + float2( 1.0f, 0.0f ) );
+			float c = RiverIceHash( i + float2( 0.0f, 1.0f ) );
+			float d = RiverIceHash( i + float2( 1.0f, 1.0f ) );
+			return lerp( lerp( a, b, u.x ), lerp( c, d, u.x ), u.y );
+		}
+
+		float RiverIceFBM( float2 p )
+		{
+			float v = 0.0f;
+			float a = 0.5f;
+			v += a * RiverIceNoise2D( p ); p *= 2.03f; a *= 0.5f;
+			v += a * RiverIceNoise2D( p ); p *= 2.01f; a *= 0.5f;
+			v += a * RiverIceNoise2D( p );
+			return v;
+		}
+
+		float RiverIceCracks( float2 p )
+		{
+			float2 warp = float2(
+				RiverIceFBM( p * 0.85f + float2( 3.1f, 7.4f ) ),
+				RiverIceFBM( p * 0.85f + float2( 11.7f, 2.9f ) )
+			) - 0.5f;
+			p += warp * 0.90f;
+
+			float2 n = floor( p );
+			float2 f = frac( p );
+			float md1 = 8.0f;
+			float md2 = 8.0f;
+			for ( int j = -1; j <= 1; j++ )
+			{
+				for ( int i = -1; i <= 1; i++ )
+				{
+					float2 g = float2( float( i ), float( j ) );
+					float2 o = RiverIceHash2( n + g );
+					float2 r = g + o - f;
+					float d = dot( r, r );
+					if ( d < md1 )
+					{
+						md2 = md1;
+						md1 = d;
+					}
+					else if ( d < md2 )
+					{
+						md2 = d;
+					}
+				}
+			}
+			float edgeDist = sqrt( md2 ) - sqrt( md1 );
+			return 1.0f - smoothstep( 0.015f, 0.135f, edgeDist );
+		}
+
 		float3 ApplyRiverSnow( float3 vColor, float3 vReflectColor, float3 vPos, inout float3 vNormal, float4 vMudSnowColor, in sampler2D SnowNoise, in float waterSideAlpha, out float vOutSpecGloss )
 		{
 			float vNoiseColor = tex2D( SnowNoise, vPos.xz * SNOW_ICE_NOISE_TILING ).a;
@@ -351,10 +422,54 @@ PixelShader =
 			float vShoreBankMask = smoothstep( 9.45f, 9.65f, Input.vPrePos_Fade.y );
 			waterSideAlpha.x *= vShoreBankMask;
 
+			// Winter river ice matching pdxwater.shader style
+			float3 vRiverPos = Input.vPrePos_Fade.xyz;
+			float vSnowCenter = GetSnow( GetMudSnowColor( vRiverPos, SnowMudTexture ) );
+			float vSnowRing = (
+				GetSnow( GetMudSnowColor( vRiverPos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( vRiverPos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
+			) * 0.125f;
+			float vWinter = smoothstep( 0.06f, 0.48f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
+
+			float vRiverIceFade = 0.0f;
+			if ( vWinter > 0.001f )
+			{
+				float vFbmCoarse = RiverIceFBM( vRiverPos.xz * 0.22f );
+				float vFbmFine = RiverIceFBM( vRiverPos.xz * 0.75f + float2( 17.3f, 9.1f ) );
+				float vCracksLarge = RiverIceCracks( vRiverPos.xz * 0.35f );
+				float vCracksSmall = RiverIceCracks( vRiverPos.xz * 0.85f + float2( 7.2f, 4.8f ) );
+				float vCrackMask = saturate( vCracksLarge * 0.70f + vCracksSmall * 0.35f );
+
+				float vIceThickness = saturate( 0.68f + vBankDist * 0.28f + vFbmCoarse * 0.25f - vCracksLarge * 0.22f );
+				vRiverIceFade = vWinter * vIceThickness;
+
+				// Flatten flowing river ripples into a subtle crystalline ice normal
+				float3 vIceNormal = SafeNormalize3( float3( ( vFbmFine - 0.5f ) * 0.35f, 1.0f, ( vFbmCoarse - 0.5f ) * 0.35f ), float3( 0.0f, 1.0f, 0.0f ) );
+				normal = SafeNormalize3( lerp( normal, vIceNormal, vRiverIceFade * 0.88f ), normal );
+
+				float3 vDeepIce = float3( 0.14f, 0.26f, 0.39f );
+				float3 vPlateIce = float3( 0.28f, 0.38f, 0.48f );
+				float3 vFrostSnow = float3( 0.43f, 0.49f, 0.56f );
+
+				float vFrostFactor = saturate( vFbmCoarse * 0.65f + vFbmFine * 0.45f + vBankDist * 0.25f - 0.15f );
+				float3 vRiverIceColor = lerp( vPlateIce, vFrostSnow, vFrostFactor );
+				vRiverIceColor = lerp( vRiverIceColor, vDeepIce * 0.72f, vCrackMask * 0.42f );
+
+				float vIceOpacity = saturate( vRiverIceFade * ( 0.82f + 0.18f * vFrostFactor - vCrackMask * 0.18f ) );
+				waterColor = lerp( waterColor, vRiverIceColor, vIceOpacity );
+				diffuseColor.rgb = lerp( diffuseColor.rgb, vFrostSnow * 0.85f, vRiverIceFade * 0.55f );
+			}
+
 			float3 diffuse = lerp( waterColor, diffuseColor.rgb, waterSideAlpha.x );
 			
-			float vSpecularIntensity = lerp( 0.10f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor * 0.45f );
-			float vGlossiness = lerp( clamp( spec * 3.0f + 12.0f, 10.0f, 26.0f ), 6.0f, waterSideAlpha.x );
+			float vSpecularIntensity = lerp( lerp( 0.10f, diffuseColor.a, waterSideAlpha.x ), 0.06f, vRiverIceFade * 0.7f ) * ( 1.0f - gradientBorderFactor * 0.45f );
+			float vGlossiness = lerp( clamp( spec * 3.0f + 12.0f, 10.0f, 26.0f ), 6.0f, waterSideAlpha.x ) + vRiverIceFade * 8.0f;
 			
 			LightingProperties lightingProperties;
 			lightingProperties._WorldSpacePos = Input.vPrePos_Fade.xyz;

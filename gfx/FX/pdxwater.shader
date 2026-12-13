@@ -215,6 +215,101 @@ PixelShader =
 {
 	MainCode PixelShader
 	[[
+		float IceHash( float2 p )
+		{
+			p = frac( p * float2( 123.34f, 456.21f ) );
+			p += dot( p, p + 45.32f );
+			return frac( p.x * p.y );
+		}
+
+		float2 IceHash2( float2 p )
+		{
+			float3 p3 = frac( float3( p.xyx ) * float3( 0.1031f, 0.1030f, 0.0973f ) );
+			p3 += dot( p3, p3.yzx + 33.33f );
+			return frac( ( p3.xx + p3.yz ) * p3.zy );
+		}
+
+		float IceNoise2D( float2 p )
+		{
+			float2 i = floor( p );
+			float2 f = frac( p );
+			float2 u = f * f * ( 3.0f - 2.0f * f );
+			float a = IceHash( i );
+			float b = IceHash( i + float2( 1.0f, 0.0f ) );
+			float c = IceHash( i + float2( 0.0f, 1.0f ) );
+			float d = IceHash( i + float2( 1.0f, 1.0f ) );
+			return lerp( lerp( a, b, u.x ), lerp( c, d, u.x ), u.y );
+		}
+
+		float IceFBM( float2 p )
+		{
+			float v = 0.0f;
+			float a = 0.5f;
+			v += a * IceNoise2D( p ); p *= 2.03f; a *= 0.5f;
+			v += a * IceNoise2D( p ); p *= 2.01f; a *= 0.5f;
+			v += a * IceNoise2D( p );
+			return v;
+		}
+
+		// Returns crack mask (1.0 on crack lines, 0.0 inside ice plates)
+		float IceCracks( float2 p )
+		{
+			// 2D domain warp curves straight Voronoi segments into organic ice leads
+			float2 warp = float2(
+				IceFBM( p * 0.85f + float2( 3.1f, 7.4f ) ),
+				IceFBM( p * 0.85f + float2( 11.7f, 2.9f ) )
+			) - 0.5f;
+			p += warp * 0.90f;
+
+			float2 n = floor( p );
+			float2 f = frac( p );
+			float md1 = 8.0f;
+			float md2 = 8.0f;
+			for ( int j = -1; j <= 1; j++ )
+			{
+				for ( int i = -1; i <= 1; i++ )
+				{
+					float2 g = float2( float( i ), float( j ) );
+					float2 o = IceHash2( n + g );
+					float2 r = g + o - f;
+					float d = dot( r, r );
+					if ( d < md1 )
+					{
+						md2 = md1;
+						md1 = d;
+					}
+					else if ( d < md2 )
+					{
+						md2 = d;
+					}
+				}
+			}
+			float edgeDist = sqrt( md2 ) - sqrt( md1 );
+			return 1.0f - smoothstep( 0.015f, 0.135f, edgeDist );
+		}
+
+		float SampleShoreRing( float2 uv, float2 uvTexel, float r, float hScale )
+		{
+			float d = r * 0.7071f;
+			float s = 0.0f;
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  r,  0.0f ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -r,  0.0f ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  0.0f,  r ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  0.0f, -r ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  d,  d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -d,  d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  d, -d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -d, -d ) * uvTexel ).x * hScale );
+			return s * 0.125f;
+		}
+
+		float SampleDirLand( float2 uv, float2 dir, float2 uvTexel, float hScale )
+		{
+			float hNear = tex2D( HeightTexture, uv + dir * 16.0f * uvTexel ).x * hScale;
+			float hFar  = tex2D( HeightTexture, uv + dir * 40.0f * uvTexel ).x * hScale;
+			return smoothstep( 0.935f, 0.985f, max( hNear, hFar ) );
+		}
+
 		float4 main( VS_OUTPUT_WATER Input ) : PDX_COLOR
 		{
 			float waterHeight = tex2D( HeightTexture, Input.uv ).x * ( 255.0f / 95.6f );
@@ -258,6 +353,97 @@ PixelShader =
 			float fresnelInv4 = fresnelInv2 * fresnelInv2;
 			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * ( fresnelInv4 * fresnelInv4 * fresnelInv2 ) );
 			float3 refractiveColor = lerp( reflectiveColor, ( refrSample * 0.80f ) * ( 1.0f - fresnel ) + reflectiveColor * fresnel, hasRefr );
+
+			// Winter lake whitening & detailed coastal ice (8-way radial smoothing to avoid blocky corners)
+			float vSnowCenter = GetSnow( GetMudSnowColor( Input.pos, SnowMudTexture ) );
+			float vSnowRing = (
+				GetSnow( GetMudSnowColor( Input.pos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColor( Input.pos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
+			) * 0.125f;
+			float vWinter = smoothstep( 0.06f, 0.48f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
+
+			float vIceFade = 0.0f;
+			if ( vWinter > 0.001f )
+			{
+				float2 uvTexel = float2( MAP_POW2_X / MAP_SIZE_X, MAP_POW2_Y / MAP_SIZE_Y );
+				float hScale = 255.0f / 95.6f;
+
+				// Smooth 3-ring radial coast proximity (rounds off blocky pixel corners)
+				float shoreRing1 = SampleShoreRing( Input.uv, uvTexel, 2.5f, hScale );
+				float shoreRing2 = SampleShoreRing( Input.uv, uvTexel, 6.0f, hScale );
+				float shoreRing3 = SampleShoreRing( Input.uv, uvTexel, 11.0f, hScale );
+
+				float vShoreSelf = smoothstep( 0.935f, 0.990f, waterHeight );
+				float vShoreProximity = saturate( vShoreSelf * 0.30f + shoreRing1 * 0.45f + shoreRing2 * 0.35f + shoreRing3 * 0.25f );
+
+				// Isotropic 8-direction enclosed lake detection (cardinals + diagonals)
+				float landR  = SampleDirLand( Input.uv, float2(  1.0f,   0.0f ),   uvTexel, hScale );
+				float landL  = SampleDirLand( Input.uv, float2( -1.0f,   0.0f ),   uvTexel, hScale );
+				float landU  = SampleDirLand( Input.uv, float2(  0.0f,   1.0f ),   uvTexel, hScale );
+				float landD  = SampleDirLand( Input.uv, float2(  0.0f,  -1.0f ),   uvTexel, hScale );
+				float landNE = SampleDirLand( Input.uv, float2(  0.7071f,  0.7071f ), uvTexel, hScale );
+				float landSW = SampleDirLand( Input.uv, float2( -0.7071f, -0.7071f ), uvTexel, hScale );
+				float landNW = SampleDirLand( Input.uv, float2( -0.7071f,  0.7071f ), uvTexel, hScale );
+				float landSE = SampleDirLand( Input.uv, float2(  0.7071f, -0.7071f ), uvTexel, hScale );
+
+				float vLakePairs = ( min( landL, landR ) + min( landU, landD ) + min( landNE, landSW ) + min( landNW, landSE ) ) * 0.25f;
+				float vLakeSurrounded = saturate( ( landR + landL + landU + landD + landNE + landSW + landNW + landSE - 3.5f ) * 0.35f );
+				float vLakeMask = smoothstep( 0.15f, 0.75f, max( vLakePairs * 1.4f, vLakeSurrounded ) );
+
+				// High-detail procedural ice + IceDiffuse normal map
+				float4 vIceDiffuse = tex2D( IceDiffuse, Input.uv_ice * 1.6f );
+				float vFbmCoarse = IceFBM( Input.pos.xz * 0.14f );
+				float vFbmFine = IceFBM( Input.pos.xz * 0.55f + float2( 17.3f, 9.1f ) );
+				float vCracksLarge = IceCracks( Input.pos.xz * 0.16f );
+				float vCracksSmall = IceCracks( Input.pos.xz * 0.45f + float2( 7.2f, 4.8f ) );
+				float vCrackMask = saturate( vCracksLarge * 0.75f + vCracksSmall * 0.35f );
+
+				// Organic pack-ice coast edge (broken up by multi-octave fBm & rounded by radial proximity)
+				float vCoastField = vShoreProximity - ( 1.0f - vFbmCoarse ) * 0.38f - ( 1.0f - vFbmFine ) * 0.14f;
+				float vCoastEdge = smoothstep( 0.08f, 0.48f, vCoastField ) * vWinter;
+				// Smoothly anchor near-shore band using blurred ring rather than raw heightmap texels
+				vCoastEdge = max( vCoastEdge, smoothstep( 0.35f, 0.85f, shoreRing1 * 0.75f + vShoreSelf * 0.25f ) * vWinter * 0.90f );
+
+				// Lakes freeze across their surface with subtle thin-ice / crack variation
+				float vLakeThickness = saturate( 0.65f + vFbmCoarse * 0.30f + vFbmFine * 0.15f - vCracksLarge * 0.22f );
+				float vLakeFreeze = vLakeMask * vWinter * vLakeThickness;
+
+				vIceFade = saturate( max( vCoastEdge, vLakeFreeze ) );
+
+				// Combine IceDiffuse normal map with procedural crack ridge normal
+				float3 vIceNormal = SafeNormalize3( vIceDiffuse.rbg - 0.5f, float3( 0.0f, 1.0f, 0.0f ) );
+				vIceNormal.xz *= 1.6f;
+				vIceNormal = SafeNormalize3( vIceNormal, float3( 0.0f, 1.0f, 0.0f ) );
+				normal = SafeNormalize3( lerp( normal, vIceNormal, vIceFade * 0.85f ), normal );
+
+				// HDR-calibrated ice colors (ComposeLightCached multiplies by HdrRange, so keep diffuse ~0.18..0.48)
+				float3 vDeepIce = float3( 0.14f, 0.26f, 0.39f );
+				float3 vPlateIce = float3( 0.28f, 0.38f, 0.48f );
+				float3 vFrostSnow = float3( 0.43f, 0.49f, 0.56f );
+
+				float vFrostFactor = saturate( vFbmCoarse * 0.7f + vFbmFine * 0.5f - 0.15f );
+				float3 vCoastIceColor = lerp( vDeepIce, vPlateIce, saturate( vShoreProximity * 0.7f + vFrostFactor * 0.4f ) );
+				float3 vLakeIceColor = lerp( vPlateIce, vFrostSnow, saturate( 0.35f + vFrostFactor * 0.65f ) );
+				float3 vBaseIceColor = lerp( vCoastIceColor, vLakeIceColor, vLakeMask );
+
+				// Soften crack darkening so leads blend naturally with ice plates
+				vBaseIceColor = lerp( vBaseIceColor, vDeepIce * 0.72f, vCrackMask * 0.45f );
+				float vNormalRim = saturate( dot( vIceNormal, float3( 0.4f, 0.85f, 0.3f ) ) );
+				vBaseIceColor *= lerp( 0.84f, 1.12f, vNormalRim );
+
+				// Let a hint of underlying water show through thin coastal/cracked ice
+				float vOpacity = saturate( vIceFade * ( 0.78f + 0.22f * vFrostFactor - vCrackMask * 0.20f ) );
+				refractiveColor = lerp( refractiveColor, vBaseIceColor, vOpacity );
+				vRefractionDistortion *= ( 1.0f - vIceFade );
+				vSpecularIntensity += vIceFade * ( 0.035f + 0.03f * ( 1.0f - vFrostFactor ) );
+				vGlossiness += vIceFade * 8.0f;
+			}
 
 			float vBloomAlpha = 0.0f;
 

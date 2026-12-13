@@ -598,6 +598,129 @@ PixelShader =
 		#endif
 		}
 	]]
+
+
+	MainCode PixelPdxMeshTornado
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			float2 uvBase = In.vUV0;
+			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.42f, uvBase.y + vGlobalTime * 0.24f );
+			float2 uv2 = float2( uvBase.x * 1.45f + vGlobalTime * 0.68f + 0.37f, uvBase.y * 1.25f + vGlobalTime * 0.39f + 0.19f );
+
+			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
+			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
+			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.38f );
+			float swirlDensity = saturate( vDiff1.a * 0.65f + vDiff2.a * 0.45f );
+
+			float3 vPos = In.vPos_Height.xyz;
+			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
+
+			float4 vProps1 = tex2D( SpecularMap, uv1 );
+			float4 vProps2 = tex2D( SpecularMap, uv2 );
+			float4 vProperties = lerp( vProps1, vProps2, 0.38f );
+
+			float4 vNorm1 = tex2D( NormalMap, uv1 );
+			float4 vNorm2 = tex2D( NormalMap, uv2 );
+			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.38f ), float3( 0.0f, 0.0f, 1.0f ) );
+			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.45f ) );
+
+			float3x3 TBN = Create3x3( SafeNormalize( In.vTangent, float3( 1.0f, 0.0f, 0.0f ) ), SafeNormalize( In.vBitangent, float3( 0.0f, 0.0f, 1.0f ) ), vInNormal );
+			float3 vNormal = SafeNormalize( mul( vNormalSample, TBN ), vInNormal );
+
+			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
+
+			LightingProperties lightingProperties;
+			lightingProperties._WorldSpacePos = vPos;
+			lightingProperties._ToCameraDir = vToCamDir;
+			lightingProperties._Normal = vNormal;
+			lightingProperties._Glossiness = vProperties.a;
+			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
+
+			float SpecRemapped = vProperties.g * vProperties.g * 0.4f;
+			float MetalnessRemapped = 1.0f - ( 1.0f - vProperties.b ) * ( 1.0f - vProperties.b );
+			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vColor );
+			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vColor, SpecRemapped );
+
+			float3 diffuseLight = vec3( 0.0 );
+			float3 specularLight = vec3( 0.0 );
+			float3 vGlobalNormal = CalcGlobeNormal( vPos.xz );
+			float vDayNightFactor = DayNightFactor( vGlobalNormal );
+
+			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
+			vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
+
+			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
+			float fresnelRim = pow( saturate( 1.0f - NdotV ), 2.2f );
+			vColor += float3( 1.0f, 0.88f, 0.66f ) * ( 0.28f * fresnelRim + 0.16f * vCrestHighlight ) * vDayNightFactor;
+
+			float vEdgeTop = smoothstep( 0.0f, 0.10f, uvBase.y );
+			float vEdgeBot = smoothstep( 1.0f, 0.66f, uvBase.y + ( 0.5f - swirlDensity ) * 0.16f );
+			float silhouetteSoft = smoothstep( 0.04f, 0.34f, NdotV );
+			float finalAlpha = saturate( swirlDensity * vEdgeTop * vEdgeBot * lerp( 0.72f, 1.0f, silhouetteSoft ) * 1.12f );
+
+			float FogColorFactor = 0.0f;
+			float FogAlphaFactor = 0.0f;
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
+			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
+			vColor.rgb = DayNightCached( vColor.rgb, vDayNightFactor );
+
+			return float4( vColor, finalAlpha );
+		}
+	]]
+
+
+	MainCode PixelPdxMeshTumbleweed
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			float4 vDiffuse = tex2D( DiffuseMap, In.vUV0 );
+			clip( vDiffuse.a - 0.42f );
+
+			float3 vPos = In.vPos_Height.xyz;
+			float3 vColor = vDiffuse.rgb;
+			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
+			float4 vProperties = tex2D( SpecularMap, In.vUV0 );
+			float4 vNormalMap = tex2D( NormalMap, In.vUV0 );
+			float3 vNormalSample = UnpackRRxGNormal( vNormalMap );
+
+			float3x3 TBN = Create3x3( SafeNormalize( In.vTangent, float3( 1.0f, 0.0f, 0.0f ) ), SafeNormalize( In.vBitangent, float3( 0.0f, 0.0f, 1.0f ) ), vInNormal );
+			float3 vNormal = SafeNormalize( mul( vNormalSample, TBN ), vInNormal );
+			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
+
+			LightingProperties lightingProperties;
+			lightingProperties._WorldSpacePos = vPos;
+			lightingProperties._ToCameraDir = vToCamDir;
+			lightingProperties._Normal = vNormal;
+			lightingProperties._Glossiness = vProperties.a;
+			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
+
+			float SpecRemapped = vProperties.g * vProperties.g * 0.4f;
+			float MetalnessRemapped = 1.0f - ( 1.0f - vProperties.b ) * ( 1.0f - vProperties.b );
+			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vColor );
+			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vColor, SpecRemapped );
+
+			float3 diffuseLight = vec3( 0.0 );
+			float3 specularLight = vec3( 0.0 );
+			float3 vGlobalNormal = CalcGlobeNormal( vPos.xz );
+			float vDayNightFactor = DayNightFactor( vGlobalNormal );
+
+			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
+			vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
+
+			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
+			float fresnelRim = pow( saturate( 1.0f - NdotV ), 2.4f );
+			vColor += float3( 1.0f, 0.90f, 0.72f ) * ( 0.20f * fresnelRim + 0.10f * vNormalMap.b ) * vDayNightFactor;
+
+			float FogColorFactor = 0.0f;
+			float FogAlphaFactor = 0.0f;
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
+			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
+			vColor.rgb = DayNightCached( vColor.rgb, vDayNightFactor );
+
+			return float4( vColor, 1.0f );
+		}
+	]]
 	
 	
 	MainCode PixelPdxMeshBuilding
@@ -783,6 +906,23 @@ DepthStencilState DepthStencilStateTransparencyPassthrough
 	FrontStencilFunc = "comparison_always"
 	StencilRef = 8
 	StencilWriteMask = 8
+}
+
+BlendState BlendStateTornado
+{
+	BlendEnable = yes
+	AlphaTest = no
+	SourceBlend = "SRC_ALPHA"
+	DestBlend = "INV_SRC_ALPHA"
+	WriteMask = "RED|GREEN|BLUE"
+}
+
+DepthStencilState DepthStencilStateTornado
+{
+	DepthEnable = yes
+	DepthWriteMask = "depth_write_zero"
+	DepthFunction = "comparison_less_equal"
+	StencilEnable = no
 }
 
 Effect PdxMeshStandard
@@ -1149,4 +1289,64 @@ Effect PdxMeshSearchBeamShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
 	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshTornado
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshTornado"
+	BlendState = "BlendStateTornado"
+	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTornadoSkinned
+{
+	VertexShader = "VertexPdxMeshStandardSkinned"
+	PixelShader = "PixelPdxMeshTornado"
+	BlendState = "BlendStateTornado"
+	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTornadoShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshTornadoSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshTumbleweed
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshTumbleweed"
+	BlendState = "BlendState"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTumbleweedSkinned
+{
+	VertexShader = "VertexPdxMeshStandardSkinned"
+	PixelShader = "PixelPdxMeshTumbleweed"
+	BlendState = "BlendState"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTumbleweedShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshAlphaBlendShadow"
+}
+
+Effect PdxMeshTumbleweedSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
+	PixelShader = "PixelPdxMeshAlphaBlendShadow"
 }
