@@ -393,7 +393,7 @@ PixelShader =
 	}
 
 
-	//#define NO_NIGHT
+	#define NO_NIGHT
 
 	static const float GMT_OFFSET = 2793.0f; // X position on map, of Greenwitch GMT+0
 	static const float FEATHER_MIN = -0.01f;
@@ -724,7 +724,11 @@ PixelShader =
 
 	float3 CalculateSunDirectionWater( float3 vWorldPos, float3 vGlobeNormal )
 	{
+		#ifndef PDX_OPENGL
+		return CalculateWrappedSunDirection( vWorldPos );
+		#else
 		return CalculateSunDirection( vWorldPos, vGlobeNormal, vVirtualSunPos.xwz, vSecondVirtualSunPos.xwz, vVirtualMoonPos.xwz, vSecondVirtualMoonPos.xwz );
+		#endif
 	}
 
 	float3 CalculateSunDirectionWater( float3 vWorldPos )
