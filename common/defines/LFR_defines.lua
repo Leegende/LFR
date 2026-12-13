@@ -1,5 +1,5 @@
 -- ============================================================================
--- LFR Defines (Optimized for HOI4 1.20.* & 16,773-province map)
+-- LFR Defines (Optimized for HOI4 1.20.* & 15,850-province map)
 -- ============================================================================
 
 -- Game & Multiplayer Performance
