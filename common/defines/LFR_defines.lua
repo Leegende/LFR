@@ -215,7 +215,7 @@ NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_DOT_CUTOFF_MAX = 1300.0
 NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_CAPITAL_CUTOFF_MAX = 1650.0
 NDefines_Graphics.NGraphics.CAPITAL_ICON_CUTOFF = 1800
 NDefines_Graphics.NGraphics.UNITS_DISTANCE_CUTOFF = 100
-NDefines_Graphics.NGraphics.SHIPS_DISTANCE_CUTOFF = 350
+NDefines_Graphics.NGraphics.SHIPS_DISTANCE_CUTOFF = 0
 NDefines_Graphics.NGraphics.UNIT_ARROW_DISTANCE_CUTOFF = 400
 NDefines_Graphics.NGraphics.UNITS_ICONS_DISTANCE_CUTOFF = 350
 NDefines_Graphics.NGraphics.DECISION_MAP_ICON_DISTANCE_CUTOFF = 600
@@ -452,7 +452,7 @@ NDefines_Graphics.NGraphics.RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 
 NDefines_Graphics.NGraphics.FLOWING_RIVER_SUPPLY_MAP_ARROW_COLOR = { 0.8, 0.8, 1.0, 0.8 }
 NDefines_Graphics.NGraphics.RAILWAY_ICON_SHIFT = { 0.0, 0.0, 0.0 }
 
--- Resources & Energy (FFU values, resource amounts are BFFU/FFU scale)
+-- Resources & Energy (LFR scale)
 NDefines.NProduction.MAX_EQUIPMENT_RESOURCES_NEED = 5
 NDefines.NProduction.PRODUCTION_RESOURCE_LACK_PENALTY = -0.01
 NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 3
