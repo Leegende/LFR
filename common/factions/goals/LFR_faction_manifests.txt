@@ -1,0 +1,113 @@
+########################################
+# LFR Faction Manifests
+# Dynamically calibrated to LFR's European Theater map
+########################################
+
+@manifest_fulfilled_value = 0.75
+
+# AXIS MANIFEST: Neuordnung Europas (European Hegemony)
+faction_manifest_axis_new_order = {
+	name = LFR_manifest_axis_new_order_name
+	description = LFR_manifest_axis_new_order_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = collection:LFR_european_playable_states
+		completed_amount_collection = collection:LFR_faction_european_states
+		range = {
+			min = 0.25
+			max = 0.70
+		}
+
+		scale = {
+			offensive_war_stability_factor = 0.12
+			planning_speed = 0.10
+			local_resources_factor = 0.08
+		}
+
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value
+				modifier = {
+					compliance_growth = 0.15
+					non_core_manpower = 0.03
+					army_org_regain = 0.05
+				}
+			}
+		}
+	}
+}
+
+# ALLIES MANIFEST: Bulwark of Freedom (Arsenal of Democracy)
+faction_manifest_allies_arsenal_of_freedom = {
+	name = LFR_manifest_allies_arsenal_of_freedom_name
+	description = LFR_manifest_allies_arsenal_of_freedom_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = collection:LFR_european_playable_states
+		completed_amount_collection = collection:LFR_non_fascist_european_states
+		range = {
+			min = 0.20
+			max = 0.75
+		}
+
+		scale = {
+			production_factory_max_efficiency_factor = 0.05
+			research_speed_factor = 0.04
+			trade_opinion_factor = 0.20
+		}
+
+		# Finest Hour: As Axis conquers Europe, Allied desperation defense ramps up
+		reversed = {
+			war_support_factor = 0.10
+			army_core_defence_factor = 0.08
+		}
+
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value
+				modifier = {
+					industrial_capacity_factory = 0.05
+					air_superiority_bonus_in_combat = 0.05
+				}
+			}
+		}
+	}
+}
+
+# COMINTERN MANIFEST: Bastion of the Revolution (Red Hegemony)
+faction_manifest_comintern_great_patriotic_bastion = {
+	name = LFR_manifest_comintern_bastion_name
+	description = LFR_manifest_comintern_bastion_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = collection:LFR_soviet_and_eastern_sphere_states
+		completed_amount_collection = collection:LFR_faction_soviet_and_eastern_sphere_states
+		range = {
+			min = 0.30
+			max = 0.85
+		}
+
+		scale = {
+			production_speed_arms_factory_factor = 0.08
+			conscription_factor = 0.05
+			army_org_factor = 0.04
+		}
+
+		# Not One Step Back: If invaders push deep into Soviet lands, homeland defense spikes
+		reversed = {
+			army_core_defence_factor = 0.10
+			dig_in_speed_factor = 0.15
+		}
+
+		progress_sections = {
+			manifest_fulfilled = {
+				min = @manifest_fulfilled_value
+				modifier = {
+					army_attack_factor = 0.05
+					breakthrough_factor = 0.05
+					supply_consumption_factor = -0.05
+				}
+			}
+		}
+	}
+}

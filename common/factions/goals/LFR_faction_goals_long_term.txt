@@ -1,0 +1,268 @@
+########################################
+# LFR Long-Term Faction Goals
+# Grand Strategic Victory Objectives for Axis, Allies, and Comintern
+########################################
+
+### SHARED LATE-WAR INITIATIVE MILESTONE (BFFU-INSPIRED) ###
+
+faction_goal_LFR_initiative_41 = {
+	name = faction_goal_LFR_initiative_41_name
+	description = faction_goal_LFR_initiative_41_desc
+	category = long_term
+	group = FOCUS_FILTER_POLITICAL
+	available = {
+		date > 1940.1.1
+	}
+	completed = {
+		date > 1941.1.1
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 350
+		every_faction_member = {
+			limit = {
+				NOT = { is_faction_leader = yes }
+			}
+			add_faction_initiative = 1
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+### AXIS LONG-TERM OBJECTIVES ###
+
+faction_goal_LFR_axis_total_victory_east = {
+	name = faction_goal_LFR_axis_total_victory_east_name
+	description = faction_goal_LFR_axis_total_victory_east_desc
+	category = long_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		55 = { is_controlled_by_ROOT_or_ally = yes }  # Leningrad
+		209 = { is_controlled_by_ROOT_or_ally = yes } # Moscow
+		271 = { is_controlled_by_ROOT_or_ally = yes } # Stalingrad
+		15 = { is_controlled_by_ROOT_or_ally = yes }  # Azerbaijan (Baku)
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_total_victory_east } }
+				army_experience = 100
+				air_experience = 75
+				add_timed_idea = {
+					idea = LFR_faction_axis_triumph_east
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_axis_operation_sealion = {
+	name = faction_goal_LFR_axis_operation_sealion_name
+	description = faction_goal_LFR_axis_operation_sealion_desc
+	category = long_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		324 = { is_controlled_by_ROOT_or_ally = yes } # Greater London Area
+		327 = { is_controlled_by_ROOT_or_ally = yes } # West Midlands
+		296 = { is_controlled_by_ROOT_or_ally = yes } # Yorkshire
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_operation_sealion } }
+				army_experience = 100
+				air_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_axis_sealion_triumph
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 25
+	}
+}
+
+### ALLIES LONG-TERM OBJECTIVES ###
+
+faction_goal_LFR_allies_unconditional_surrender = {
+	name = faction_goal_LFR_allies_unconditional_surrender_name
+	description = faction_goal_LFR_allies_unconditional_surrender_desc
+	category = long_term
+	group = FOCUS_FILTER_WAR_SUPPORT
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		367 = { is_controlled_by_ROOT_or_ally = yes } # Brandenburg (Berlin)
+		189 = { is_controlled_by_ROOT_or_ally = yes } # Rhineland
+		111 = { is_controlled_by_ROOT_or_ally = yes } # Lazio (Rome)
+		334 = { is_controlled_by_ROOT_or_ally = yes } # Ile de France (Paris)
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_unconditional_surrender } }
+				army_experience = 100
+				air_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_allies_ve_day
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_allies_arsenal_supremacy = {
+	name = faction_goal_LFR_allies_arsenal_supremacy_name
+	description = faction_goal_LFR_allies_arsenal_supremacy_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { arms_factory industrial_complex }
+			size > 449
+		}
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = fighter
+			size > 3999
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 750
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_arsenal_supremacy } }
+				air_experience = 100
+				army_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_allies_arsenal
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+### COMINTERN LONG-TERM OBJECTIVES ###
+
+faction_goal_LFR_comintern_red_flag_over_berlin = {
+	name = faction_goal_LFR_comintern_red_flag_over_berlin_name
+	description = faction_goal_LFR_comintern_red_flag_over_berlin_desc
+	category = long_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		367 = { is_controlled_by_ROOT_or_ally = yes } # Brandenburg (Berlin)
+		215 = { is_controlled_by_ROOT_or_ally = yes } # Warsaw
+		254 = { is_controlled_by_ROOT_or_ally = yes } # Central Hungary
+		157 = { is_controlled_by_ROOT_or_ally = yes } # Muntenia
+		149 = { is_controlled_by_ROOT_or_ally = yes } # Sofia
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 1000
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_red_flag_over_berlin } }
+				army_experience = 100
+				air_experience = 75
+				add_timed_idea = {
+					idea = LFR_faction_comintern_red_banner
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_comintern_iron_curtain = {
+	name = faction_goal_LFR_comintern_iron_curtain_name
+	description = faction_goal_LFR_comintern_iron_curtain_desc
+	category = long_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		collection_size = {
+			input = {
+				input = collection:LFR_european_playable_states
+				operators = {
+					limit = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+			value > 180
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 3
+		add_faction_power_projection = 800
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_iron_curtain } }
+				army_experience = 100
+				add_timed_idea = {
+					idea = LFR_faction_comintern_iron_curtain
+					days = 730
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}

@@ -1,0 +1,184 @@
+########################################
+# LFR Faction Collections
+# Tailored to LFR's 544-state European / Mediterranean / Atlantic map
+########################################
+
+### CORE / CONQUEST STATE COLLECTIONS ###
+
+faction_owned_core_states = {
+	input = game:scope
+	operators = {
+		faction_members
+		owned_states
+		limit = {
+			is_core_of = PREV
+		}
+	}
+	name = COLLECTION_FACTION_OWNED_CORE_STATES
+}
+
+faction_controlled_non_core_states = {
+	input = game:scope
+	operators = {
+		faction_members
+		controlled_states
+		limit = {
+			NOT = { is_core_of = PREV }
+		}
+	}
+	name = COLLECTION_FACTION_CONTROLLED_NON_CORE_STATES
+}
+
+### EUROPEAN THEATER COLLECTIONS (EXCLUDING DMZ WASTELAND) ###
+
+LFR_european_playable_states = {
+	input = game:all_states
+	name = COLLECTION_LFR_EUROPEAN_PLAYABLE_STATES
+	operators = {
+		limit = {
+			is_on_continent = europe
+			NOT = { is_owned_by = DMZ }
+		}
+	}
+}
+
+LFR_faction_european_states = {
+	input = game:scope
+	name = COLLECTION_LFR_FACTION_EUROPEAN_STATES
+	operators = {
+		faction_members
+		controlled_states
+		limit = {
+			is_on_continent = europe
+			NOT = { is_owned_by = DMZ }
+		}
+	}
+}
+
+LFR_non_fascist_european_states = {
+	input = game:all_states
+	name = COLLECTION_LFR_NON_FASCIST_EUROPEAN_STATES
+	operators = {
+		limit = {
+			is_on_continent = europe
+			NOT = { is_owned_by = DMZ }
+			controller = {
+				NOT = { has_government = fascism }
+				NOT = { is_in_faction_with = GER }
+			}
+		}
+	}
+}
+
+### EASTERN FRONT & SOVIET SPHERE COLLECTIONS ###
+
+LFR_soviet_and_eastern_sphere_states = {
+	input = game:all_states
+	name = COLLECTION_LFR_SOVIET_EASTERN_SPHERE_STATES
+	operators = {
+		limit = {
+			OR = {
+				is_core_of = SOV
+				is_core_of = POL
+				is_core_of = ROM
+				is_core_of = HUN
+				is_core_of = BUL
+				is_core_of = FIN
+			}
+		}
+	}
+}
+
+LFR_faction_soviet_and_eastern_sphere_states = {
+	input = game:scope
+	name = COLLECTION_LFR_FACTION_SOVIET_EASTERN_SPHERE_STATES
+	operators = {
+		faction_members
+		controlled_states
+		limit = {
+			OR = {
+				is_core_of = SOV
+				is_core_of = POL
+				is_core_of = ROM
+				is_core_of = HUN
+				is_core_of = BUL
+				is_core_of = FIN
+			}
+		}
+	}
+}
+
+### MEDITERRANEAN & NORTH AFRICA STRATEGIC HUBS ###
+
+LFR_mediterranean_key_states = {
+	input = game:all_states
+	name = COLLECTION_LFR_MEDITERRANEAN_KEY_STATES
+	operators = {
+		limit = {
+			OR = {
+				state = 363 # Gibraltar
+				state = 169 # Malta
+				state = 54  # Cyprus
+				state = 53  # Crete
+				state = 12  # Attica
+				state = 87  # Suez
+				state = 72  # Alexandria
+				state = 69  # Cairo
+				state = 396 # Tobruk
+				state = 91  # Tripolitania
+				state = 36  # Northern Tunisia
+				state = 29  # Western Sicily
+				state = 505 # Eastern Sicily
+				state = 111 # Lazio
+			}
+		}
+	}
+}
+
+LFR_faction_mediterranean_key_states = {
+	input = game:scope
+	name = COLLECTION_LFR_FACTION_MEDITERRANEAN_KEY_STATES
+	operators = {
+		faction_members
+		controlled_states
+		limit = {
+			OR = {
+				state = 363 # Gibraltar
+				state = 169 # Malta
+				state = 54  # Cyprus
+				state = 53  # Crete
+				state = 12  # Attica
+				state = 87  # Suez
+				state = 72  # Alexandria
+				state = 69  # Cairo
+				state = 396 # Tobruk
+				state = 91  # Tripolitania
+				state = 36  # Northern Tunisia
+				state = 29  # Western Sicily
+				state = 505 # Eastern Sicily
+				state = 111 # Lazio
+			}
+		}
+	}
+}
+
+### FACTION MEMBERS ###
+
+LFR_faction_members_all = {
+	input = game:scope
+	name = COLLECTION_LFR_FACTION_MEMBERS_ALL
+	operators = {
+		faction_members
+	}
+}
+
+LFR_uncapitulated_faction_members = {
+	input = game:scope
+	name = COLLECTION_LFR_UNCAPITULATED_FACTION_MEMBERS
+	operators = {
+		faction_members
+		limit = {
+			has_capitulated = no
+		}
+	}
+}

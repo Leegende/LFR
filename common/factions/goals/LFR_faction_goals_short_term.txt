@@ -1,0 +1,755 @@
+########################################
+# LFR Short-Term Faction Goals
+# Inspired by BFFU 2, TFB, and HOI4 1.20
+########################################
+
+### CORE FACTION UNLOCK GOALS ###
+
+faction_goal_unlock_research = {
+	name = faction_goal_unlock_research_name
+	description = faction_goal_unlock_research_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	visible = {
+		FROM = { has_faction_research_unlocked = no }
+	}
+	available = {
+		always = yes
+	}
+	completed = {
+		date > 1936.5.1
+	}
+	complete_effect = {
+		set_faction_research_unlocked = yes
+		add_faction_initiative = 1
+		add_faction_power_projection = 100
+	}
+	ai_will_do = {
+		base = 1000
+	}
+}
+
+faction_goal_unlock_military = {
+	name = faction_goal_unlock_military_name
+	description = faction_goal_unlock_military_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	visible = {
+		FROM = { has_faction_military_unlocked = no }
+	}
+	available = {
+		always = yes
+	}
+	completed = {
+		date > 1936.9.1
+	}
+	complete_effect = {
+		set_faction_military_unlocked = yes
+		add_faction_initiative = 1
+		add_faction_power_projection = 100
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_unlock_military } }
+				army_experience = 25
+			}
+		}
+	}
+	ai_will_do = {
+		base = 900
+	}
+}
+
+### BFFU-INSPIRED TIMED INITIATIVE MILESTONES ###
+
+faction_goal_LFR_initiative_37 = {
+	name = faction_goal_LFR_initiative_37_name
+	description = faction_goal_LFR_initiative_37_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL
+	completed = {
+		date > 1937.1.1
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 100
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_initiative_37 } }
+				add_political_power = 25
+			}
+		}
+	}
+	ai_will_do = {
+		base = 50
+	}
+}
+
+faction_goal_LFR_initiative_38 = {
+	name = faction_goal_LFR_initiative_38_name
+	description = faction_goal_LFR_initiative_38_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL
+	available = {
+		date > 1937.1.1
+	}
+	completed = {
+		date > 1938.1.1
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		every_faction_member = {
+			limit = {
+				NOT = { is_faction_leader = yes }
+			}
+			add_faction_initiative = 1
+		}
+	}
+	ai_will_do = {
+		base = 50
+	}
+}
+
+### SHARED BUILDUP & ARMS GOALS ###
+
+faction_goal_LFR_industrial_rearmament = {
+	name = faction_goal_LFR_industrial_rearmament_name
+	description = faction_goal_LFR_industrial_rearmament_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { arms_factory }
+			size > 119
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_industrial_rearmament } }
+				add_timed_idea = {
+					idea = LFR_faction_rearmament_boost
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_armored_spearhead = {
+	name = faction_goal_LFR_armored_spearhead_name
+	description = faction_goal_LFR_armored_spearhead_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = armor
+			equipment_ratio = 0.85
+			size > 39
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_armored_spearhead } }
+				army_experience = 50
+				random_character = {
+					tooltip = ONE_PANZER_GENERAL
+					visible_when_empty = yes
+					limit = {
+						is_unit_leader = yes
+						OR = {
+							has_trait = armor_officer
+							has_trait = panzer_leader
+						}
+					}
+					gain_xp = 400
+					add_attack = 1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_infantry_backbone = {
+	name = faction_goal_LFR_infantry_backbone_name
+	description = faction_goal_LFR_infantry_backbone_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = infantry
+			size > 199
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_infantry_backbone } }
+				army_experience = 40
+				random_character = {
+					tooltip = ONE_INFANTRY_GENERAL
+					visible_when_empty = yes
+					limit = {
+						is_unit_leader = yes
+						OR = {
+							has_trait = infantry_officer
+							has_trait = infantry_leader
+						}
+					}
+					gain_xp = 400
+					add_logistics = 1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
+faction_goal_LFR_air_armada = {
+	name = faction_goal_LFR_air_armada_name
+	description = faction_goal_LFR_air_armada_desc
+	category = short_term
+	group = FOCUS_FILTER_AIR_XP
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			unit = fighter
+			size > 1499
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_air_armada } }
+				air_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_air_doctrine_boost
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+faction_goal_LFR_synthetic_fuel_program = {
+	name = faction_goal_LFR_synthetic_fuel_program_name
+	description = faction_goal_LFR_synthetic_fuel_program_desc
+	category = short_term
+	group = resources_to_market_icon
+	completed = {
+		OR = {
+			count_in_collection = {
+				collection = {
+					input = game:scope
+					operators = { faction_members }
+					name = FACTION
+				}
+				buildings = { synthetic_refinery }
+				size > 14
+			}
+			count_in_collection = {
+				collection = {
+					input = game:scope
+					operators = { faction_members }
+					name = FACTION
+				}
+				buildings = { steel_refinery }
+				size > 14
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_synthetic_fuel_program } }
+				add_tech_bonus = {
+					name = faction_goal_LFR_synthetic_fuel_program_name
+					bonus = 0.50
+					uses = 1
+					category = industry
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 10
+	}
+}
+
+faction_goal_LFR_fortress_network = {
+	name = faction_goal_LFR_fortress_network_name
+	description = faction_goal_LFR_fortress_network_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { bunker coastal_bunker }
+			size > 39
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_fortress_network } }
+				army_experience = 35
+				add_timed_idea = {
+					idea = LFR_faction_fortification_drive
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 10
+	}
+}
+
+### AXIS UNIQUE SHORT-TERM GOALS ###
+
+faction_goal_LFR_axis_ploiesti_oil = {
+	name = faction_goal_LFR_axis_ploiesti_oil_name
+	description = faction_goal_LFR_axis_ploiesti_oil_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = {
+		OR = {
+			has_faction_template = faction_template_axis
+			157 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+	}
+	available = {
+		157 = { is_controlled_by_ROOT_or_ally = yes }
+	}
+	completed = {
+		157 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+			CONTROLLER = {
+				has_tech = excavation_2_technology
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		IF = {
+			limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_ploiesti_oil } }
+			157 = {
+				add_resource = {
+					type = oil
+					amount = 60
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_axis_balkan_bauxite = {
+	name = faction_goal_LFR_axis_balkan_bauxite_name
+	description = faction_goal_LFR_axis_balkan_bauxite_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	available = {
+		254 = { is_controlled_by_ROOT_or_ally = yes }
+		149 = { is_controlled_by_ROOT_or_ally = yes }
+	}
+	completed = {
+		254 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+		149 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		IF = {
+			limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_balkan_bauxite } }
+			254 = {
+				add_resource = {
+					type = aluminium
+					amount = 40
+				}
+			}
+			149 = {
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 25
+	}
+}
+
+faction_goal_LFR_axis_mediterranean_airbases = {
+	name = faction_goal_LFR_axis_mediterranean_airbases_name
+	description = faction_goal_LFR_axis_mediterranean_airbases_desc
+	category = short_term
+	group = FOCUS_FILTER_AIR_XP
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		111 = {
+			is_controlled_by_ROOT_or_ally = yes
+			air_base > 4
+		}
+		29 = {
+			is_controlled_by_ROOT_or_ally = yes
+			air_base > 3
+		}
+		91 = {
+			is_controlled_by_ROOT_or_ally = yes
+			air_base > 3
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_mediterranean_airbases } }
+				air_experience = 40
+			}
+		}
+	}
+	ai_will_do = {
+		base = 15
+	}
+}
+
+### ALLIES UNIQUE SHORT-TERM GOALS ###
+
+faction_goal_LFR_allies_atlantic_bridge = {
+	name = faction_goal_LFR_allies_atlantic_bridge_name
+	description = faction_goal_LFR_allies_atlantic_bridge_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		324 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+		158 = {
+			is_controlled_by_ROOT_or_ally = yes
+			air_base > 1
+		}
+		351 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 2
+		}
+		1 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_atlantic_bridge } }
+				add_timed_idea = {
+					idea = LFR_faction_atlantic_lifeline
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_allies_middle_east_oil = {
+	name = faction_goal_LFR_allies_middle_east_oil_name
+	description = faction_goal_LFR_allies_middle_east_oil_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = {
+		OR = {
+			has_faction_template = faction_template_allies
+			64 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+	}
+	available = {
+		64 = { is_controlled_by_ROOT_or_ally = yes }
+		69 = { is_controlled_by_ROOT_or_ally = yes }
+	}
+	completed = {
+		64 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+			CONTROLLER = {
+				has_tech = excavation_2_technology
+			}
+		}
+		69 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		IF = {
+			limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_middle_east_oil } }
+			64 = {
+				add_resource = {
+					type = oil
+					amount = 60
+				}
+			}
+			69 = {
+				add_resource = {
+					type = oil
+					amount = 30
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 25
+	}
+}
+
+faction_goal_LFR_allies_channel_radar_chain = {
+	name = faction_goal_LFR_allies_channel_radar_chain_name
+	description = faction_goal_LFR_allies_channel_radar_chain_desc
+	category = short_term
+	group = FOCUS_FILTER_AIR_XP
+	visible = {
+		has_faction_template = faction_template_allies
+	}
+	completed = {
+		324 = {
+			is_controlled_by_ROOT_or_ally = yes
+			radar_station > 2
+			anti_air_building > 2
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_allies_channel_radar_chain } }
+				air_experience = 50
+				add_timed_idea = {
+					idea = LFR_faction_radar_shield
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
+
+### COMINTERN UNIQUE SHORT-TERM GOALS ###
+
+faction_goal_LFR_comintern_baku_oil = {
+	name = faction_goal_LFR_comintern_baku_oil_name
+	description = faction_goal_LFR_comintern_baku_oil_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = {
+		OR = {
+			has_faction_template = faction_template_comintern
+			15 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+	}
+	available = {
+		15 = { is_controlled_by_ROOT_or_ally = yes }
+	}
+	completed = {
+		15 = {
+			is_controlled_by_ROOT_or_ally = yes
+			infrastructure > 3
+			CONTROLLER = {
+				has_tech = excavation_2_technology
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		IF = {
+			limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_baku_oil } }
+			15 = {
+				add_resource = {
+					type = oil
+					amount = 80
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}
+
+faction_goal_LFR_comintern_five_year_arms = {
+	name = faction_goal_LFR_comintern_five_year_arms_name
+	description = faction_goal_LFR_comintern_five_year_arms_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { arms_factory }
+			size > 99
+		}
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { industrial_complex }
+			size > 79
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_five_year_arms } }
+				add_timed_idea = {
+					idea = LFR_faction_five_year_surge
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 25
+	}
+}
+
+faction_goal_LFR_comintern_stalin_line = {
+	name = faction_goal_LFR_comintern_stalin_line_name
+	description = faction_goal_LFR_comintern_stalin_line_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		has_faction_template = faction_template_comintern
+	}
+	completed = {
+		55 = { is_controlled_by_ROOT_or_ally = yes }
+		242 = { is_controlled_by_ROOT_or_ally = yes }
+		219 = { is_controlled_by_ROOT_or_ally = yes }
+		243 = { is_controlled_by_ROOT_or_ally = yes }
+		count_in_collection = {
+			collection = {
+				input = game:scope
+				operators = { faction_members }
+				name = FACTION
+			}
+			buildings = { bunker }
+			size > 19
+		}
+	}
+	complete_effect = {
+		add_faction_initiative = 1
+		add_faction_power_projection = 150
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_comintern_stalin_line } }
+				army_experience = 40
+				add_timed_idea = {
+					idea = LFR_faction_fortification_drive
+					days = 180
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 20
+	}
+}
