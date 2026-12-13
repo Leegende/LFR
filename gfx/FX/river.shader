@@ -347,6 +347,10 @@ PixelShader =
 			float fresnel = saturate( 0.04f + 0.18f * ( invNdotV * invNdotV * invNdotV ) );
 			waterColor = lerp( waterColor, reflectiveColor, fresnel );
 
+			// Fade riverbanks cleanly as the river meets the sea/lake waterline (WATER_HEIGHT = 9.5f)
+			float vShoreBankMask = smoothstep( 9.45f, 9.65f, Input.vPrePos_Fade.y );
+			waterSideAlpha.x *= vShoreBankMask;
+
 			float3 diffuse = lerp( waterColor, diffuseColor.rgb, waterSideAlpha.x );
 			
 			float vSpecularIntensity = lerp( 0.10f, diffuseColor.a, waterSideAlpha.x ) * ( 1.0f - gradientBorderFactor * 0.45f );
@@ -382,7 +386,9 @@ PixelShader =
 			float vDesiredFade = (lerp( vFadeValue * 2.0f, 0.0f, saturate( waterSideAlpha.x * 4.0f ) ));
 			float vAlphaMultiplier = saturate(lerp( vDesiredFade, 1.0f, vFastFade ));
 			float vEdgeFade = 1.0f - smoothstep( 0.20f, 1.0f, vNewUV.y );
-			return float4( vOut, waterSideAlpha.y * vEdgeFade * vAlphaMultiplier * Input.vTransp );
+			// Smoothly fade river mouth into sea/lake water below WATER_HEIGHT (9.5f)
+			float vSeaMouthFade = smoothstep( 9.05f, 9.55f, Input.vPrePos_Fade.y );
+			return float4( vOut, waterSideAlpha.y * vEdgeFade * vAlphaMultiplier * vSeaMouthFade * Input.vTransp );
 		}
 	]]
 }
