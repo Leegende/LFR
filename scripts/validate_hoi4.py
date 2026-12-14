@@ -894,9 +894,9 @@ def validate_ger_systems_and_sprites(
             if om not in valid_ops:
                 errors.append(f"LFR_focus_GER.txt: unknown opinion modifier '{om}'")
     if dm_file.exists() and foc_file.exists():
-        dm_vars = set(re.findall(r"\b(GER_(?:wehrmacht|mefo_bills|luftwaffe)_[A-Za-z0-9_]+)\b", dm_file.read_text(encoding="utf-8", errors="replace")))
+        dm_vars = set(re.findall(r"\b(GER_(?:wehrmacht|mefo_bills|luftwaffe|barb)_[A-Za-z0-9_]+)\b", dm_file.read_text(encoding="utf-8", errors="replace")))
         foc_txt = strip_comments_and_strings(foc_file.read_text(encoding="utf-8", errors="replace"))
-        for fv in sorted(set(re.findall(r"add_to_variable\s*=\s*\{\s*(GER_(?:wehrmacht|mefo_bills|luftwaffe)_[A-Za-z0-9_]+)", foc_txt))):
+        for fv in sorted(set(re.findall(r"add_to_variable\s*=\s*\{\s*(GER_(?:wehrmacht|mefo_bills|luftwaffe|barb)_[A-Za-z0-9_]+)", foc_txt))):
             if fv not in dm_vars:
                 errors.append(f"LFR_focus_GER.txt: unknown dynamic modifier variable '{fv}'")
 

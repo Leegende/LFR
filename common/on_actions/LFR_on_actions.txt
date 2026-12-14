@@ -141,6 +141,66 @@ on_actions = {
 				set_country_flag = GER_t34_shock_fired
 				country_event = { id = lfr_ger.17 days = 5 }
 			}
+			# Heldenplatz & Austrian Cadres after Anschluss
+			if = {
+				limit = {
+					has_completed_focus = GER_anschluss
+					NOT = { has_country_flag = GER_heldenplatz_fired }
+				}
+				set_country_flag = GER_heldenplatz_fired
+				country_event = { id = lfr_ger.19 days = 7 }
+			}
+			# Fall of Warsaw
+			if = {
+				limit = {
+					215 = { is_controlled_by_ROOT_or_ally = yes }
+					NOT = { has_country_flag = GER_warsaw_fallen_fired }
+				}
+				set_country_flag = GER_warsaw_fallen_fired
+				country_event = { id = lfr_ger.21 days = 2 }
+			}
+			# Sedan Sichelschnitt
+			if = {
+				limit = {
+					has_war_with = FRA
+					334 = { is_controlled_by_ROOT_or_ally = yes }
+					NOT = { has_country_flag = GER_sedan_event_fired }
+				}
+				set_country_flag = GER_sedan_event_fired
+				country_event = { id = lfr_ger.22 days = 1 }
+			}
+			# Hold Order Before Moscow (Dec 1941)
+			if = {
+				limit = {
+					has_war_with = SOV
+					date > 1941.12.1
+					NOT = { 209 = { is_controlled_by_ROOT_or_ally = yes } }
+					NOT = { has_country_flag = GER_hold_moscow_fired }
+				}
+				set_country_flag = GER_hold_moscow_fired
+				country_event = { id = lfr_ger.26 days = 3 }
+			}
+			# Operation Walkure Crisis (Late War)
+			if = {
+				limit = {
+					has_war = yes
+					date > 1944.6.1
+					surrender_progress > 0.15
+					NOT = { has_country_flag = GER_walkure_fired }
+				}
+				set_country_flag = GER_walkure_fired
+				country_event = { id = lfr_ger.29 days = 5 }
+			}
+			# Fall of Moscow Triumph
+			if = {
+				limit = {
+					has_war_with = SOV
+					209 = { is_controlled_by_ROOT_or_ally = yes }
+					NOT = { has_country_flag = GER_moscow_captured_event_fired }
+				}
+				set_country_flag = GER_moscow_captured_event_fired
+				country_event = { id = lfr_ger.30 days = 1 }
+			}
 		}
 	}
 	on_daily_GER = {

@@ -294,6 +294,49 @@ GER_plunder_economy_category = {
 		ai_will_do = { base = 0 }
 	}
 
+	GER_french_reparations_increase = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		visible = {
+			FRA = { has_capitulated = yes }
+			has_country_flag = GER_french_reparations_unlocked
+		}
+		cost = 35
+		days_re_enable = 180
+		complete_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.04 }
+			every_controlled_state = {
+				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
+				add_compliance = -12
+				add_resistance = 8
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	GER_french_reparations_ease = {
+		icon = GFX_decision_eng_trade_unions_support
+		allowed = { original_tag = GER }
+		visible = {
+			FRA = { has_capitulated = yes }
+			has_country_flag = GER_french_reparations_unlocked
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.03 }
+			every_controlled_state = {
+				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
+				add_compliance = 15
+				add_resistance = -10
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
 	GER_plunder_of_poland = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
@@ -1318,5 +1361,178 @@ GER_autarky_category = {
 			}
 		}
 		days_remove = 100
+	}
+}
+
+GER_propaganda_campaigns_category = {
+	GER_prop_winterhilfswerk = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		allowed = { original_tag = GER }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			stability_factor = 0.08
+			consumer_goods_factor = -0.04
+			political_power_gain = 0.10
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	GER_prop_raeder_muessen_rollen = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 40
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			supply_factor = 0.10
+			production_speed_rail_way_factor = 0.25
+			winter_attrition_factor = -0.10
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	GER_prop_kohlenklau_sparen = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 40
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			fuel_gain_factor = 0.15
+			industrial_capacity_factory = 0.06
+			stability_factor = -0.03
+		}
+		ai_will_do = { base = 7 }
+	}
+
+	GER_prop_totaler_krieg_rally = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		allowed = { original_tag = GER }
+		visible = { has_completed_focus = GER_totaler_krieg }
+		cost = 50
+		days_remove = 180
+		days_re_enable = 300
+		modifier = {
+			war_support_factor = 0.10
+			industrial_capacity_factory = 0.08
+			mobilization_speed = 0.25
+			consumer_goods_factor = -0.05
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	GER_prop_anti_bolshevik_crusade = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		cost = 45
+		days_remove = 180
+		days_re_enable = 300
+		complete_effect = {
+			add_timed_idea = { idea = GER_prop_anti_bolshevik_idea days = 180 }
+		}
+		ai_will_do = { base = 10 }
+	}
+}
+
+GER_axis_coordination_category = {
+	GER_axis_tank_shipments_ita = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		visible = { ITA = { is_in_faction_with = GER } }
+		available = { has_equipment = { medium_tank_chassis > 149 } }
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			send_equipment = { equipment = medium_tank_chassis amount = 150 target = ITA }
+			army_experience = 15
+			ITA = { add_war_support = 0.04 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	GER_axis_tank_shipments_hun = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		visible = { HUN = { is_in_faction_with = GER } }
+		available = { has_equipment = { light_tank_chassis > 99 } }
+		cost = 20
+		days_re_enable = 180
+		complete_effect = {
+			send_equipment = { equipment = light_tank_chassis amount = 100 target = HUN }
+			army_experience = 10
+			HUN = { add_war_support = 0.04 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	GER_axis_tank_shipments_rom = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		visible = { ROM = { is_in_faction_with = GER } }
+		available = { has_equipment = { light_tank_chassis > 99 } }
+		cost = 20
+		days_re_enable = 180
+		complete_effect = {
+			send_equipment = { equipment = light_tank_chassis amount = 100 target = ROM }
+			army_experience = 10
+			ROM = { add_war_support = 0.04 }
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	GER_convert_french_captured_guns = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		visible = { FRA = { has_capitulated = yes } }
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 600 producer = GER }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 20000 producer = GER }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = GER }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	GER_finnish_winter_advisors = {
+		icon = GFX_decision_eng_trade_unions_support
+		allowed = { original_tag = GER }
+		visible = {
+			FIN = { exists = yes NOT = { has_war_with = GER } }
+			has_war_with = SOV
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_winter_attrition_factor = -0.10 }
+			add_to_variable = { GER_wehrmacht_acclimatization_cold_climate_gain_factor = 0.15 }
+			FIN = {
+				add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = GER }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	GER_axis_joint_staff_drills = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 40
+		days_remove = 120
+		days_re_enable = 240
+		complete_effect = {
+			add_timed_idea = { idea = GER_axis_joint_staff_idea days = 120 }
+			every_other_country = {
+				limit = { is_in_faction_with = GER }
+				add_timed_idea = { idea = GER_axis_joint_staff_idea days = 120 }
+			}
+		}
+		ai_will_do = { base = 6 }
 	}
 }
