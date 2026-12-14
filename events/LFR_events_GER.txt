@@ -702,3 +702,143 @@ country_event = {
 		GER_bop_shift_wehrmacht_small = yes
 	}
 }
+
+# Integration of Skoda & CKD Armaments Works
+country_event = {
+	id = lfr_ger.14
+	title = lfr_ger.14.t
+	desc = lfr_ger.14.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.14.a
+		army_experience = 25
+		mio:GER_alkett_organization = { add_mio_funds = 400 }
+		add_equipment_to_stockpile = {
+			type = motorised_archetype
+			amount = 350
+			producer = GER
+		}
+		GER_bop_shift_wehrmacht_small = yes
+	}
+
+	option = {
+		name = lfr_ger.14.b
+		add_political_power = 35
+		add_offsite_building = { type = arms_factory level = 1 }
+		GER_bop_shift_party_small = yes
+	}
+}
+
+# German-Soviet Economic & Credit Agreement
+country_event = {
+	id = lfr_ger.15
+	title = lfr_ger.15.t
+	desc = lfr_ger.15.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.15.a
+		add_timed_idea = {
+			idea = GER_soviet_trade_deliveries_idea
+			days = 365
+		}
+		add_fuel = 80000
+		SOV = {
+			if = {
+				limit = { exists = yes }
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = lfr_ger.15.b
+		add_fuel = 30000
+		add_political_power = 25
+	}
+}
+
+# Barbarossa Strategic Priority: Moscow vs Ukraine & Caucasus
+country_event = {
+	id = lfr_ger.16
+	title = lfr_ger.16.t
+	desc = lfr_ger.16.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.16.a
+		GER_bop_shift_wehrmacht_medium = yes
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_attack_factor = 0.04 tooltip = army_attack_factor_tt }
+		add_to_variable = { GER_barb_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
+	}
+
+	option = {
+		name = lfr_ger.16.b
+		GER_bop_shift_party_small = yes
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_speed_factor = 0.05 tooltip = army_speed_factor_tt }
+		add_to_variable = { GER_barb_fuel_consumption_factor = -0.08 tooltip = army_fuel_consumption_factor_tt }
+	}
+}
+
+# T-34 Shock & Emergency Panzerkommission
+country_event = {
+	id = lfr_ger.17
+	title = lfr_ger.17.t
+	desc = lfr_ger.17.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.17.a
+		add_tech_bonus = {
+			name = lfr_ger.17
+			bonus = 0.75
+			uses = 1
+			category = cat_medium_armor
+		}
+		mio:GER_man_organization = { add_mio_funds = 500 }
+		GER_bop_shift_wehrmacht_small = yes
+	}
+
+	option = {
+		name = lfr_ger.17.b
+		add_tech_bonus = {
+			name = lfr_ger.17
+			bonus = 0.75
+			uses = 1
+			category = cat_heavy_armor
+		}
+		mio:GER_henschel_organization = { add_mio_funds = 500 }
+		GER_bop_shift_party_small = yes
+	}
+}
+
+# Sportpalast Totaler Krieg Address
+country_event = {
+	id = lfr_ger.18
+	title = lfr_ger.18.t
+	desc = lfr_ger.18.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.18.a
+		add_manpower = 120000
+		add_stability = -0.04
+		GER_bop_shift_party_medium = yes
+	}
+
+	option = {
+		name = lfr_ger.18.b
+		add_political_power = 40
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.04 tooltip = industrial_capacity_factory_tt }
+		GER_bop_shift_wehrmacht_small = yes
+	}
+}

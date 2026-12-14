@@ -6363,4 +6363,647 @@ focus_tree = {
 		}
 	}
 
+	########################################
+	# FLAGSHIP EXPANSION & COUNTER-SOV MECHANICS (y = 14..19, 25 focuses -> 216 total)
+	########################################
+
+	### ZONE 1A: CZECH ARSENALS, ENIGMA & PANZER DOCTRINE TRADE-OFFS
+	focus = {
+		id = GER_skoda_ckd_arsenals
+		icon = GFX_focus_generic_tank_production
+		x = -6
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = GER_heeresversuchsanstalt_kummersdorf
+		}
+		available = {
+			OR = {
+				119 = { is_controlled_by_ROOT_or_ally = yes }
+				has_completed_focus = GER_end_of_czechoslovakia
+			}
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			119 = {
+				if = {
+					limit = { is_controlled_by_ROOT_or_ally = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			mio:GER_porsche_organization = { add_mio_funds = 600 }
+			mio:GER_alkett_organization = { add_mio_funds = 600 }
+			country_event = { id = lfr_ger.14 hours = 6 }
+		}
+	}
+
+	focus = {
+		id = GER_enigma_funkaufklaerung
+		icon = GFX_goal_generic_radar
+		x = -4
+		y = 14
+		cost = 4
+		prerequisite = {
+			focus = GER_heeresversuchsanstalt_kummersdorf
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_recon_factor = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { GER_wehrmacht_initiative_factor = 0.06 tooltip = initiative_factor_tt }
+			add_to_variable = { GER_wehrmacht_coordination_bonus = 0.04 tooltip = coordination_bonus_tt }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = GER_sturmgeschuetz_massenfertigung
+		icon = GFX_goal_generic_army_artillery2
+		x = -5
+		y = 15
+		cost = 5
+		prerequisite = {
+			focus = GER_skoda_ckd_arsenals
+		}
+		prerequisite = {
+			focus = GER_enigma_funkaufklaerung
+		}
+		mutually_exclusive = {
+			focus = GER_schwerpunkt_panzer_doktrin
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = GER_stug_rationalization_idea
+			mio:GER_alkett_organization = { add_mio_funds = 800 }
+			mio:GER_krupp_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = GER_schwerpunkt_panzer_doktrin
+		icon = GFX_goal_generic_army_tanks
+		x = -3
+		y = 15
+		cost = 5
+		prerequisite = {
+			focus = GER_skoda_ckd_arsenals
+		}
+		prerequisite = {
+			focus = GER_enigma_funkaufklaerung
+		}
+		mutually_exclusive = {
+			focus = GER_sturmgeschuetz_massenfertigung
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = GER_schwerpunkt_panzer_idea
+			mio:GER_henschel_organization = { add_mio_funds = 800 }
+			mio:GER_man_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	### ZONE 1B: URAL-BOMBER VS SCHLACHTFLIEGER OST & SOVIET ECONOMIC PACT
+	focus = {
+		id = GER_ural_bomber_programm
+		icon = GFX_goal_generic_air_bomber
+		x = 9
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = GER_herresversuchsanstalt_peenemuende
+		}
+		mutually_exclusive = {
+			focus = GER_schlachtflieger_ostfront
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.20 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { GER_luftwaffe_range_factor = 0.15 tooltip = air_range_factor_tt }
+			mio:GER_heinkel_organization = { add_mio_funds = 700 }
+			add_tech_bonus = {
+				name = GER_ural_bomber_programm
+				bonus = 1.0
+				uses = 1
+				category = cat_strategic_bomber
+			}
+			custom_effect_tooltip = GER_ural_bomber_unlock_tt
+		}
+	}
+
+	focus = {
+		id = GER_schlachtflieger_ostfront
+		icon = GFX_goal_generic_CAS
+		x = 11
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = GER_herresversuchsanstalt_peenemuende
+		}
+		mutually_exclusive = {
+			focus = GER_ural_bomber_programm
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_cas_eff = 0.15 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { GER_luftwaffe_ground_attack = 0.12 tooltip = ground_attack_factor_tt }
+			mio:GER_junkers_organization = { add_mio_funds = 600 }
+			mio:GER_focke_wulf_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = GER_schlachtflieger_ostfront
+				bonus = 1.0
+				uses = 1
+				category = cas_bomber
+			}
+		}
+	}
+
+	focus = {
+		id = GER_soviet_economic_agreement
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 8
+		y = 15
+		cost = 4
+		prerequisite = {
+			focus = GER_develop_romania
+		}
+		available = {
+			NOT = { has_war_with = SOV }
+			has_completed_focus = GER_molotov_ribbentrop_pact
+			country_exists = SOV
+		}
+		mutually_exclusive = {
+			focus = GER_autarkic_oil_stockpiling
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			country_event = { id = lfr_ger.15 hours = 4 }
+		}
+	}
+
+	focus = {
+		id = GER_autarkic_oil_stockpiling
+		icon = GFX_goal_generic_oil_refinery
+		x = 10
+		y = 15
+		cost = 5
+		prerequisite = {
+			focus = GER_develop_romania
+		}
+		mutually_exclusive = {
+			focus = GER_soviet_economic_agreement
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			186 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_max_fuel_factor = 0.20 tooltip = max_fuel_factor_tt }
+			add_to_variable = { GER_mefo_bills_fuel_gain_factor = 0.10 tooltip = fuel_gain_factor_tt }
+			add_fuel = 60000
+		}
+	}
+
+	### ZONE 2A: PLOIESTI FLAK SHIELD & FREMDE HEERE OST
+	focus = {
+		id = GER_ploiesti_flak_shield
+		icon = GFX_goal_generic_fortify_city
+		x = 24
+		y = 15
+		cost = 4
+		prerequisite = {
+			focus = GER_balkan_directive
+		}
+		available = {
+			157 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			157 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = radar_station
+					level = 1
+					instant_build = yes
+				}
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_fuel_gain_factor_from_states = 0.10 tooltip = fuel_gain_factor_from_states_tt }
+		}
+	}
+
+	focus = {
+		id = GER_abteilung_fremde_heere_ost
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 26
+		y = 15
+		cost = 4
+		prerequisite = {
+			focus = GER_balkan_directive
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_recon_factor = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { GER_wehrmacht_planning_speed = 0.10 tooltip = planning_speed_tt }
+			custom_effect_tooltip = GER_brandenburger_ost_unlock_tt
+		}
+	}
+
+	### ZONE 2B: OSTFRONT BARBAROSSA COUNTER-SOV CAMPAIGN & WINTER CRISIS
+	focus = {
+		id = GER_reichsbahn_breitspur_umbau
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 15
+		y = 17
+		cost = 4
+		prerequisite = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = {
+			has_war_with = SOV
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_supply_node_range = 0.15 tooltip = supply_node_range_tt }
+			add_to_variable = { GER_barb_supply_factor = 0.10 tooltip = supply_factor_tt }
+			add_to_variable = { GER_barb_out_of_supply_factor = -0.15 tooltip = out_of_supply_factor_tt }
+			add_equipment_to_stockpile = {
+				type = train_1_equipment
+				amount = 150
+				producer = GER
+			}
+		}
+	}
+
+	focus = {
+		id = GER_beutewirtschaft_westrussland
+		icon = GFX_goal_generic_production2
+		x = 17
+		y = 17
+		cost = 4
+		prerequisite = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = {
+			has_war_with = SOV
+		}
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = {
+					242 = {
+						is_controlled_by_ROOT_or_ally = yes
+						NOT = { has_state_flag = sov_larp_evacuated }
+					}
+				}
+				242 = { set_state_flag = sov_larp_evacuated }
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+			custom_effect_tooltip = GER_counter_ural_evac_tt
+		}
+	}
+
+	focus = {
+		id = GER_schwerpunkt_moskau_taifun
+		icon = GFX_goal_generic_major_war
+		x = 19
+		y = 17
+		cost = 4
+		prerequisite = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = {
+			has_war_with = SOV
+		}
+		mutually_exclusive = {
+			focus = GER_schwerpunkt_kaukasus_fall_blau
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_attack_factor = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_barb_breakthrough_factor = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_barb_planning_speed = 0.15 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = GER_schwerpunkt_kaukasus_fall_blau
+		icon = GFX_goal_generic_position_armies
+		x = 21
+		y = 17
+		cost = 4
+		prerequisite = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = {
+			has_war_with = SOV
+		}
+		mutually_exclusive = {
+			focus = GER_schwerpunkt_moskau_taifun
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			GER_bop_shift_party_small = yes
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_speed_factor = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { GER_barb_fuel_consumption_factor = -0.12 tooltip = army_fuel_consumption_factor_tt }
+			custom_effect_tooltip = GER_fall_blau_unlock_tt
+		}
+	}
+
+	focus = {
+		id = GER_bandenbekaempfung_rueckwaertig
+		icon = GFX_goal_generic_political_pressure
+		x = 23
+		y = 17
+		cost = 4
+		prerequisite = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = {
+			has_war_with = SOV
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_resistance_damage_to_garrison = -0.25 tooltip = resistance_damage_to_garrison_tt }
+			add_to_variable = { GER_barb_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_resistance_target = -0.08 tooltip = resistance_target_tt }
+		}
+	}
+
+	focus = {
+		id = GER_winterkrise_elastische_verteidigung
+		icon = GFX_goal_generic_army_doctrines
+		x = 17
+		y = 18
+		cost = 5
+		prerequisite = {
+			focus = GER_reichsbahn_breitspur_umbau
+			focus = GER_schwerpunkt_moskau_taifun
+			focus = GER_schwerpunkt_kaukasus_fall_blau
+		}
+		available = {
+			has_war_with = SOV
+		}
+		mutually_exclusive = {
+			focus = GER_winterkrise_fester_platz_haltebefehl
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_org_loss_when_moving = -0.15 tooltip = org_loss_when_moving_tt }
+			add_to_variable = { GER_barb_winter_attrition_factor = -0.20 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { GER_barb_coordination_bonus = 0.06 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = GER_winterkrise_fester_platz_haltebefehl
+		icon = GFX_goal_generic_defence
+		x = 21
+		y = 18
+		cost = 5
+		prerequisite = {
+			focus = GER_reichsbahn_breitspur_umbau
+			focus = GER_schwerpunkt_moskau_taifun
+			focus = GER_schwerpunkt_kaukasus_fall_blau
+		}
+		available = {
+			has_war_with = SOV
+		}
+		mutually_exclusive = {
+			focus = GER_winterkrise_elastische_verteidigung
+		}
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_max_dig_in = 8 tooltip = max_dig_in_tt }
+			add_to_variable = { GER_barb_attrition = 0.04 tooltip = attrition_tt }
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_defence_factor = 0.10 tooltip = army_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_org_factor = 0.08 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_panther_wotan_stellung
+		icon = GFX_goal_generic_construct_military
+		x = 19
+		y = 19
+		cost = 5
+		prerequisite = {
+			focus = GER_winterkrise_elastische_verteidigung
+			focus = GER_winterkrise_fester_platz_haltebefehl
+		}
+		available = {
+			has_war_with = SOV
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_speed_bunker_factor = 0.30 tooltip = production_speed_bunker_factor_tt }
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_artillery_defence_factor = 0.10 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_max_dig_in = 4 tooltip = max_dig_in_tt }
+		}
+	}
+
+	### ZONE 3: TOTALER KRIEG, RATIONALISIERUNG & REICHSVERTEIDIGUNG
+	focus = {
+		id = GER_mittelwerk_dora
+		icon = GFX_goal_generic_secret_weapon
+		x = 28
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = GER_rocket_production
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			367 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_industry_air_damage_factor = -0.20 tooltip = industry_air_damage_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_jaegernotprogramm
+		icon = GFX_goal_generic_air_fighter2
+		x = 30
+		y = 14
+		cost = 4
+		prerequisite = {
+			focus = GER_experiments_with_turbojet_engines
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_intercept_eff = 0.20 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { GER_luftwaffe_agility = 0.08 tooltip = air_agility_factor_tt }
+			mio:GER_messerschmitt_organization = { add_mio_funds = 800 }
+			add_tech_bonus = {
+				name = GER_jaegernotprogramm
+				bonus = 1.0
+				uses = 1
+				category = jet_technology
+			}
+		}
+	}
+
+	focus = {
+		id = GER_rationalisierung_typenbeschraenkung
+		icon = GFX_goal_generic_production
+		x = 39
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = GER_zimmerit_paste
+		}
+		prerequisite = {
+			focus = GER_wunderwaffe
+		}
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_factory_max_efficiency_factor = 0.10 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_factory_efficiency_gain_factor = 0.12 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { GER_mefo_bills_line_change_production_efficiency_factor = 0.20 tooltip = line_change_production_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_sportpalast_total_mobilization
+		icon = GFX_goal_generic_propaganda
+		x = 41
+		y = 14
+		cost = 4
+		prerequisite = {
+			focus = GER_wunderwaffe
+		}
+		available = {
+			OR = {
+				has_war_with = SOV
+				surrender_progress > 0.05
+			}
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = lfr_ger.18 hours = 6 }
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.10 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = GER_flaktuerme_reichsverteidigung
+		icon = GFX_goal_generic_construct_military
+		x = 30
+		y = 16
+		cost = 4
+		prerequisite = {
+			focus = GER_jaegernotprogramm
+		}
+		prerequisite = {
+			focus = GER_volkssturm_directive
+		}
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			367 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			186 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			189 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_aa_speed = 0.25 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_panzerfaust_massenausgabe
+		icon = GFX_goal_generic_small_arms
+		x = 34
+		y = 16
+		cost = 4
+		prerequisite = {
+			focus = GER_volkssturm_directive
+		}
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			add_ideas = GER_panzerfaust_mass_issue_idea
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_archetype
+				amount = 5000
+				producer = GER
+			}
+		}
+	}
+
+	focus = {
+		id = GER_letztes_aufgebot_endsieg
+		icon = GFX_goal_generic_demand_territory
+		x = 38
+		y = 16
+		cost = 5
+		prerequisite = {
+			focus = GER_endsieg_wunderwaffen
+		}
+		prerequisite = {
+			focus = GER_rationalisierung_typenbeschraenkung
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_core_attack_factor = 0.12 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_core_defence_factor = 0.15 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_conscription = 0.02 tooltip = conscription_tt }
+		}
+	}
+
 }
