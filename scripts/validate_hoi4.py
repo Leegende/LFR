@@ -192,7 +192,7 @@ def load_sprites() -> Tuple[Set[str], List[str]]:
         gfx_files.extend((VANILLA_ROOT / "interface").rglob("*.gfx"))
     gfx_files.extend((MOD_ROOT / "interface").rglob("*.gfx"))
 
-    name_pat = re.compile(r'\bname\s*=\s*"([^"]+)"', re.I)
+    name_pat = re.compile(r'\bname\s*=\s*"?([A-Za-z0-9_.:-]+)"?', re.I)
     tex_pat = re.compile(r'\btexturefile\s*=\s*"([^"]+)"', re.I)
 
     for gf in gfx_files:
