@@ -201,6 +201,59 @@ on_actions = {
 				set_country_flag = GER_moscow_captured_event_fired
 				country_event = { id = lfr_ger.30 days = 1 }
 			}
+			# Fall of Kiev Encirclement
+			if = {
+				limit = {
+					has_war_with = SOV
+					219 = { is_controlled_by_ROOT_or_ally = yes }
+					NOT = { has_country_flag = GER_kiev_captured_event_fired }
+				}
+				set_country_flag = GER_kiev_captured_event_fired
+				country_event = { id = lfr_ger.41 days = 2 }
+			}
+			# The 1942 Fuel Crisis
+			if = {
+				limit = {
+					has_war_with = SOV
+					date > 1942.3.1
+					NOT = { 15 = { is_controlled_by_ROOT_or_ally = yes } }
+					NOT = { has_country_flag = GER_1942_fuel_crisis_fired }
+				}
+				set_country_flag = GER_1942_fuel_crisis_fired
+				country_event = { id = lfr_ger.34 days = 6 }
+			}
+			# Allied Bombing of the Ruhr
+			if = {
+				limit = {
+					has_war_with = ENG
+					date > 1942.6.1
+					NOT = { has_country_flag = GER_ruhr_bombing_event_fired }
+				}
+				set_country_flag = GER_ruhr_bombing_event_fired
+				country_event = { id = lfr_ger.35 days = 8 }
+			}
+			# Partisan Rail Sabotage in the East
+			if = {
+				limit = {
+					has_war_with = SOV
+					date > 1942.1.1
+					242 = { is_controlled_by_ROOT_or_ally = yes }
+					NOT = { has_country_flag = GER_partisan_rail_sabotage_fired }
+				}
+				set_country_flag = GER_partisan_rail_sabotage_fired
+				country_event = { id = lfr_ger.36 days = 10 }
+			}
+			# Crisis on the Volga (Late 1942+)
+			if = {
+				limit = {
+					has_war_with = SOV
+					date > 1942.10.1
+					NOT = { 271 = { is_controlled_by_ROOT_or_ally = yes } }
+					NOT = { has_country_flag = GER_volga_crisis_fired }
+				}
+				set_country_flag = GER_volga_crisis_fired
+				country_event = { id = lfr_ger.38 days = 5 }
+			}
 		}
 	}
 	on_daily_GER = {

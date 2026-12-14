@@ -187,10 +187,16 @@ def parse_top_blocks(text: str) -> List[Tuple[str, str]]:
 def load_sprites() -> Tuple[Set[str], List[str]]:
     sprites: Set[str] = set()
     tex_errors: List[str] = []
+    mod_iface = MOD_ROOT / "interface"
+    van_iface = VANILLA_ROOT / "interface"
+    strict_overridden = {"goals.gfx", "goals_shine.gfx", "decisions.gfx"}
     gfx_files: List[pathlib.Path] = []
-    if (VANILLA_ROOT / "interface").exists():
-        gfx_files.extend((VANILLA_ROOT / "interface").rglob("*.gfx"))
-    gfx_files.extend((MOD_ROOT / "interface").rglob("*.gfx"))
+    if van_iface.exists():
+        for gf in van_iface.rglob("*.gfx"):
+            if gf.relative_to(van_iface).as_posix().lower() in strict_overridden and (mod_iface / gf.name).exists():
+                continue  # focus & decision files are strictly replaced by LFR interface/*.gfx
+            gfx_files.append(gf)
+    gfx_files.extend(mod_iface.rglob("*.gfx"))
 
     name_pat = re.compile(r'\bname\s*=\s*"?([A-Za-z0-9_.:-]+)"?', re.I)
     tex_pat = re.compile(r'\btexturefile\s*=\s*"([^"]+)"', re.I)
@@ -893,12 +899,75 @@ def validate_ger_systems_and_sprites(
         for om in sorted(set(re.findall(r"add_opinion_modifier\s*=\s*\{[^}]*\bmodifier\s*=\s*([A-Za-z0-9_]+)", ftxt, re.S))):
             if om not in valid_ops:
                 errors.append(f"LFR_focus_GER.txt: unknown opinion modifier '{om}'")
-    if dm_file.exists() and foc_file.exists():
-        dm_vars = set(re.findall(r"\b(GER_(?:wehrmacht|mefo_bills|luftwaffe|barb)_[A-Za-z0-9_]+)\b", dm_file.read_text(encoding="utf-8", errors="replace")))
-        foc_txt = strip_comments_and_strings(foc_file.read_text(encoding="utf-8", errors="replace"))
-        for fv in sorted(set(re.findall(r"add_to_variable\s*=\s*\{\s*(GER_(?:wehrmacht|mefo_bills|luftwaffe|barb)_[A-Za-z0-9_]+)", foc_txt))):
-            if fv not in dm_vars:
-                errors.append(f"LFR_focus_GER.txt: unknown dynamic modifier variable '{fv}'")
+    # Map every GER dynamic modifier variable -> expected <modifier>_tt key and verify all 5 GER script files
+    dm_var_to_tt: Dict[str, str] = {}
+    if dm_file.exists():
+        dm_raw = strip_comments_and_strings(dm_file.read_text(encoding="utf-8", errors="replace"))
+        for dk, db in parse_top_blocks(dm_raw):
+            if dk.startswith("GER_"):
+                for mod_name, var_name in re.findall(r"^\s*([a-z][a-z0-9_]+)\s*=\s*(GER_[A-Za-z0-9_]+)\s*$", db, re.M):
+                    if var_name.startswith("GER_"):
+                        dm_var_to_tt[var_name] = f"{mod_name}_tt"
+
+    dm_script_files = [
+        "common/national_focus/LFR_focus_GER.txt",
+        "common/decisions/LFR_decisions_GER.txt",
+        "events/LFR_events_GER.txt",
+        "common/scripted_guis/LFR_GER_okw_scripted_gui.txt",
+        "common/scripted_effects/LFR_scripted_effects_GER.txt",
+    ]
+    used_dm_tt_keys: Set[str] = set()
+    for rel in dm_script_files:
+        sp_path = MOD_ROOT / rel
+        if not sp_path.exists():
+            continue
+        stxt = strip_comments_and_strings(sp_path.read_text(encoding="utf-8", errors="replace"))
+        missing_tt_vars: List[str] = []
+        for bm in re.finditer(r"add_to_variable\s*=\s*\{([^{}]*)\}", stxt, re.S):
+            body = bm.group(1)
+            vm = re.search(r"\b(GER_(?:wehrmacht|mefo_bills|luftwaffe|barb|failed_reform)[A-Za-z0-9_]*)\b", body)
+            if not vm:
+                continue
+            vname = vm.group(1)
+            if vname in {"GER_mefo_bills_tier", "GER_french_reparations_level"}:
+                continue
+            if vname not in dm_var_to_tt:
+                errors.append(f"{rel}: unknown dynamic modifier variable '{vname}'")
+                continue
+            ttm = re.search(r"\btooltip\s*=\s*([A-Za-z0-9_]+)", body)
+            if not ttm:
+                missing_tt_vars.append(vname)
+            else:
+                used_dm_tt_keys.add(ttm.group(1))
+        if missing_tt_vars:
+            errors.append(
+                f"{rel}: {len(missing_tt_vars)} add_to_variable call(s) on GER dynamic modifier vars missing 'tooltip = <mod>_tt' (sample: {missing_tt_vars[:6]})"
+            )
+
+    # Verify add_tech_bonus categories in LFR_focus_GER.txt against LFR technology_tags
+    valid_tech_cats: Set[str] = set()
+    ttag_dir = MOD_ROOT / "common/technology_tags"
+    if ttag_dir.exists():
+        for tf in ttag_dir.glob("*.txt"):
+            ttxt = strip_comments_and_strings(tf.read_text(encoding="utf-8", errors="replace"))
+            for tk, tb in parse_top_blocks(ttxt):
+                if tk == "technology_categories":
+                    valid_tech_cats.update(re.findall(r"\b([A-Za-z0-9_]+)\b", tb))
+    if foc_file.exists() and valid_tech_cats:
+        ftxt = strip_comments_and_strings(foc_file.read_text(encoding="utf-8", errors="replace"))
+        for tb in re.findall(r"add_tech_bonus\s*=\s*\{([^}]*)\}", ftxt, re.S):
+            for cat in re.findall(r"\bcategory\s*=\s*([A-Za-z0-9_]+)", tb):
+                if cat not in valid_tech_cats:
+                    errors.append(f"LFR_focus_GER.txt: unknown add_tech_bonus category '{cat}'")
+
+    # Verify equipment_bonus types in LFR_ideas_GER.txt against script_enums.txt
+    valid_eq_bonus_types: Set[str] = set()
+    se_path = MOD_ROOT / "common/script_enums.txt"
+    if se_path.exists():
+        setxt = strip_comments_and_strings(se_path.read_text(encoding="utf-8", errors="replace"))
+        for sek, seb in parse_top_blocks(setxt):
+            if sek == "script_enum_equipment_bonus_type":
+                valid_eq_bonus_types.update(re.findall(r"\b([A-Za-z0-9_]+)\b", seb))
 
     # Check sprites across GER files
     sprite_check_files = [
@@ -949,6 +1018,10 @@ def validate_ger_systems_and_sprites(
                                 for mname in re.findall(r"^\s*([a-z][a-z0-9_]+)\s*=\s*[-0-9.]", mb, re.M):
                                     if mname not in country_mods:
                                         errors.append(f"LFR_ideas_GER.txt ({ik}): unknown modifier '{mname}'")
+                            elif mk == "equipment_bonus" and valid_eq_bonus_types:
+                                for ebk, _ in parse_top_blocks(mb):
+                                    if ebk not in valid_eq_bonus_types:
+                                        errors.append(f"LFR_ideas_GER.txt ({ik}): invalid equipment_bonus type '{ebk}'")
 
     # Dynamic Modifiers (GER blocks only)
     dm_p = MOD_ROOT / "common/dynamic_modifiers/0_dynamic_modifiers.txt"
@@ -1009,19 +1082,19 @@ def validate_ger_systems_and_sprites(
                         if nm:
                             event_loc_keys.add(nm.group(1))
 
-    return errors, decision_ids, category_ids, idea_ids, dyn_mod_ids, bop_keys, event_loc_keys
+    return errors, decision_ids, category_ids, idea_ids, dyn_mod_ids, bop_keys, event_loc_keys | used_dm_tt_keys
 
 
-def load_loc_keys(lang: str) -> Tuple[Set[str], List[str]]:
+def load_loc_keys(lang: str, base_dir: pathlib.Path = MOD_ROOT) -> Tuple[Set[str], List[str]]:
     keys: Set[str] = set()
     errs: List[str] = []
-    ldir = MOD_ROOT / "localisation" / lang
+    ldir = base_dir / "localisation" / lang
     if not ldir.exists():
         return keys, [f"Missing localisation/{lang} directory"]
     expected_hdr = f"l_{lang}:"
     for yml in ldir.rglob("*.yml"):
         raw = yml.read_bytes()
-        is_managed = any(k in yml.name.lower() for k in ("ger", "tech_inf_support", "decisions"))
+        is_managed = base_dir == MOD_ROOT and any(k in yml.name.lower() for k in ("ger", "tech_inf_support", "decisions"))
         if is_managed and not raw.startswith(b"\xef\xbb\xbf"):
             errs.append(f"{yml.relative_to(MOD_ROOT)}: missing UTF-8 BOM")
         text = raw.decode("utf-8-sig", errors="replace")
@@ -1048,8 +1121,32 @@ def validate_localisation(
     errors: List[str] = []
     en_keys, en_errs = load_loc_keys("english")
     de_keys, de_errs = load_loc_keys("german")
+    van_en_keys: Set[str] = set()
+    van_de_keys: Set[str] = set()
+    if (VANILLA_ROOT / "localisation/english").exists():
+        van_en_keys, _ = load_loc_keys("english", VANILLA_ROOT)
+    if (VANILLA_ROOT / "localisation/german").exists():
+        van_de_keys, _ = load_loc_keys("german", VANILLA_ROOT)
     errors.extend(en_errs)
     errors.extend(de_errs)
+
+    ger_ov_en = MOD_ROOT / "localisation/english/LFR_GER_overhaul_l_english.yml"
+    if ger_ov_en.exists() and van_en_keys:
+        ov_keys = set(
+            re.findall(
+                r"^\s*([A-Za-z0-9_.:@-]+):\d*\s+\"",
+                ger_ov_en.read_text(encoding="utf-8-sig", errors="replace"),
+                re.M,
+            )
+        )
+        collisions = sorted(ov_keys & van_en_keys)
+        if collisions:
+            errors.append(
+                f"LFR_GER_overhaul_l_english.yml collides with {len(collisions)} Vanilla loc key(s) (move to replace/): {collisions[:10]}"
+            )
+
+    all_en = en_keys | van_en_keys
+    all_de = de_keys | van_de_keys
 
     required_keys: Set[str] = set()
     for tid in tech_ids:
@@ -1076,8 +1173,8 @@ def validate_localisation(
             t = strip_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
             required_keys.update(re.findall(r"\b(?:custom_effect_tooltip|pdx_tooltip)\s*=\s*(GER_[A-Za-z0-9_]+)", t))
 
-    missing_en = sorted(k for k in required_keys if k not in en_keys)
-    missing_de = sorted(k for k in required_keys if k not in de_keys)
+    missing_en = sorted(k for k in required_keys if k not in all_en)
+    missing_de = sorted(k for k in required_keys if k not in all_de)
     if missing_en:
         errors.append(f"l_english missing {len(missing_en)} keys (sample: {missing_en[:12]})")
     if missing_de:
