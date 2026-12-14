@@ -224,6 +224,89 @@ PixelShader =
 {   
     MainCode PixelShaderTerrain
     [[      
+        float MarshIceHash( float2 p )
+        {
+            p = frac( p * float2( 123.34f, 456.21f ) );
+            p += dot( p, p + 45.32f );
+            return frac( p.x * p.y );
+        }
+
+        float2 MarshIceHash2( float2 p )
+        {
+            float3 p3 = frac( float3( p.xyx ) * float3( 0.1031f, 0.1030f, 0.0973f ) );
+            p3 += dot( p3, p3.yzx + 33.33f );
+            return frac( ( p3.xx + p3.yz ) * p3.zy );
+        }
+
+        float MarshIceNoise2D( float2 p )
+        {
+            float2 i = floor( p );
+            float2 f = frac( p );
+            float2 u = f * f * ( 3.0f - 2.0f * f );
+            float a = MarshIceHash( i );
+            float b = MarshIceHash( i + float2( 1.0f, 0.0f ) );
+            float c = MarshIceHash( i + float2( 0.0f, 1.0f ) );
+            float d = MarshIceHash( i + float2( 1.0f, 1.0f ) );
+            return lerp( lerp( a, b, u.x ), lerp( c, d, u.x ), u.y );
+        }
+
+        float MarshIceFBM( float2 p )
+        {
+            float v = 0.0f;
+            float a = 0.5f;
+            v += a * MarshIceNoise2D( p ); p *= 2.03f; a *= 0.5f;
+            v += a * MarshIceNoise2D( p ); p *= 2.01f; a *= 0.5f;
+            v += a * MarshIceNoise2D( p );
+            return v;
+        }
+
+        float MarshIceCracks( float2 p )
+        {
+            float2 warp = float2(
+                MarshIceFBM( p * 0.85f + float2( 3.1f, 7.4f ) ),
+                MarshIceFBM( p * 0.85f + float2( 11.7f, 2.9f ) )
+            ) - 0.5f;
+            p += warp * 0.90f;
+
+            float2 n = floor( p );
+            float2 f = frac( p );
+            float md1 = 8.0f;
+            float md2 = 8.0f;
+            for ( int j = -1; j <= 1; j++ )
+            {
+                for ( int i = -1; i <= 1; i++ )
+                {
+                    float2 g = float2( float( i ), float( j ) );
+                    float2 o = MarshIceHash2( n + g );
+                    float2 r = g + o - f;
+                    float d = dot( r, r );
+                    if ( d < md1 )
+                    {
+                        md2 = md1;
+                        md1 = d;
+                    }
+                    else if ( d < md2 )
+                    {
+                        md2 = d;
+                    }
+                }
+            }
+            float edgeDist = sqrt( md2 ) - sqrt( md1 );
+            return 1.0f - smoothstep( 0.015f, 0.135f, edgeDist );
+        }
+
+        float IsMarshTile( float u, float v )
+        {
+            // Terrain texture 6 (marsh) maps to atlas tile (IndexU = 2, IndexV = 1)
+            return step( abs( u - 2.0f ) + abs( v - 1.0f ), 0.1f );
+        }
+
+        float IsUrbanTile( float u, float v )
+        {
+            // Terrain texture 10 (urban_terrain) maps to atlas tile (IndexU = 2, IndexV = 2)
+            return step( abs( u - 2.0f ) + abs( v - 2.0f ), 0.1f );
+        }
+
         float4 main( VS_OUTPUT_TERRAIN Input ) : PDX_COLOR
         {
             float2 vOffsets = float2( -0.5f / MAP_SIZE_X, -0.5f / MAP_SIZE_Y );
@@ -238,18 +321,25 @@ PixelShader =
             
             float lod = clamp( mipmapLevel( vTileRepeat ) - 0.85f, 0.0f, 6.0f );
             float vMipTexels = exp2( ATLAS_TEXEL_POW2_EXPONENT - lod );
+            float vUrbanLod = clamp( lod + 0.80f, 0.0f, 6.0f );
+            float vUrbanMipTexels = exp2( ATLAS_TEXEL_POW2_EXPONENT - vUrbanLod );
 
-            float4 vSampleW = sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod );
+            float vUrbanW = IsUrbanTile( IndexU.w, IndexV.w );
+            float4 vSampleW = sample_terrain( IndexU.w, IndexV.w, vTileRepeat, lerp( vMipTexels, vUrbanMipTexels, vUrbanW ), lerp( lod, vUrbanLod, vUrbanW ) );
             float4 diffuse = tex2Dlod( TerrainDiffuse, vSampleW ).rgba;
             float vGlossiness = diffuse.a;
 
             float4 terrain_normalRaw = tex2Dlod( TerrainNormal, vSampleW );
+            float vMarshWeight = IsMarshTile( IndexU.w, IndexV.w );
 
             if ( vAllSame < 1.0f )
             {
-                float4 vSampleRD = sample_terrain( IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod );
-                float4 vSampleLU = sample_terrain( IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod );
-                float4 vSampleRU = sample_terrain( IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod );
+                float vUrbanRD = IsUrbanTile( IndexU.x, IndexV.x );
+                float vUrbanLU = IsUrbanTile( IndexU.y, IndexV.y );
+                float vUrbanRU = IsUrbanTile( IndexU.z, IndexV.z );
+                float4 vSampleRD = sample_terrain( IndexU.x, IndexV.x, vTileRepeat, lerp( vMipTexels, vUrbanMipTexels, vUrbanRD ), lerp( lod, vUrbanLod, vUrbanRD ) );
+                float4 vSampleLU = sample_terrain( IndexU.y, IndexV.y, vTileRepeat, lerp( vMipTexels, vUrbanMipTexels, vUrbanLU ), lerp( lod, vUrbanLod, vUrbanLU ) );
+                float4 vSampleRU = sample_terrain( IndexU.z, IndexV.z, vTileRepeat, lerp( vMipTexels, vUrbanMipTexels, vUrbanRU ), lerp( lod, vUrbanLod, vUrbanRU ) );
 
                 float4 ColorRD = tex2Dlod( TerrainDiffuse, vSampleRD ).rgba;
                 float4 ColorLU = tex2Dlod( TerrainDiffuse, vSampleLU ).rgba;
@@ -271,7 +361,18 @@ PixelShader =
                     lerp( terrain_normalRU, terrain_normalLU, vSmoothFrac.x ),
                     lerp( terrain_normalRD, terrain_normalRaw, vSmoothFrac.x ), 
                         vSmoothFrac.y );
+
+                float vMarshRD = IsMarshTile( IndexU.x, IndexV.x );
+                float vMarshLU = IsMarshTile( IndexU.y, IndexV.y );
+                float vMarshRU = IsMarshTile( IndexU.z, IndexV.z );
+                vMarshWeight = lerp(
+                    lerp( vMarshRU, vMarshLU, vSmoothFrac.x ),
+                    lerp( vMarshRD, vMarshWeight, vSmoothFrac.x ),
+                        vSmoothFrac.y );
             }
+
+            // Detect blue-dominant water pools inside marsh tile 6 before GetOverlay darkens diffuse
+            float vMarshLakeMask = vMarshWeight * smoothstep( 0.006f, 0.038f, diffuse.b - max( diffuse.r, diffuse.g ) );
 
             float3 terrain_normal = terrain_normalRaw.rbg - 0.5f;
             terrain_normal.xy *= 1.15f;
@@ -305,6 +406,41 @@ PixelShader =
             {
                 diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss,
                     MudNormalSpec );
+            }
+
+            // Winter marsh lake ice matching river.shader / pdxwater.shader style
+        #ifndef PDX_OPENGL
+            [branch]
+        #endif
+            if ( vMarshLakeMask > 0.001f && vWaterMask < 0.99f )
+            {
+                float vMarshWinter = smoothstep( 0.06f, 0.48f, GetSnow( vMudSnow ) );
+                if ( vMarshWinter > 0.001f )
+                {
+                    float2 vMarshPos = Input.prepos.xz;
+                    float vFbmCoarse = MarshIceFBM( vMarshPos * 0.25f );
+                    float vFbmFine = MarshIceFBM( vMarshPos * 0.85f + float2( 17.3f, 9.1f ) );
+                    float vCracksLarge = MarshIceCracks( vMarshPos * 0.48f );
+                    float vCracksSmall = MarshIceCracks( vMarshPos * 1.10f + float2( 7.2f, 4.8f ) );
+                    float vCrackMask = saturate( vCracksLarge * 0.70f + vCracksSmall * 0.35f );
+
+                    float vIceThickness = saturate( 0.72f + ( 1.0f - vMarshLakeMask ) * 0.22f + vFbmCoarse * 0.22f - vCracksLarge * 0.20f );
+                    float vMarshIceFade = vMarshWinter * vIceThickness * vMarshLakeMask;
+
+                    float3 vIceNormal = SafeNormalize3( float3( ( vFbmFine - 0.5f ) * 0.35f, 1.0f, ( vFbmCoarse - 0.5f ) * 0.35f ), float3( 0.0f, 1.0f, 0.0f ) );
+                    normal = SafeNormalize3( lerp( normal, vIceNormal, vMarshIceFade * 0.88f ), normal );
+
+                    float3 vDeepIce = float3( 0.14f, 0.26f, 0.39f );
+                    float3 vPlateIce = float3( 0.28f, 0.38f, 0.48f );
+                    float3 vFrostSnow = float3( 0.43f, 0.49f, 0.56f );
+
+                    float vFrostFactor = saturate( vFbmCoarse * 0.65f + vFbmFine * 0.45f + ( 1.0f - vMarshLakeMask ) * 0.20f - 0.15f );
+                    float3 vMarshIceColor = lerp( vPlateIce, vFrostSnow, vFrostFactor );
+                    vMarshIceColor = lerp( vMarshIceColor, vDeepIce * 0.72f, vCrackMask * 0.42f );
+
+                    float vIceOpacity = saturate( vMarshIceFade * ( 0.84f + 0.16f * vFrostFactor - vCrackMask * 0.18f ) );
+                    diffuse.rgb = lerp( diffuse.rgb, vMarshIceColor, vIceOpacity );
+                }
             }
 
             // Underwater bathymetry fallback so ocean renders identically when Reflections are disabled

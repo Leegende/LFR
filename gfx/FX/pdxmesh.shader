@@ -13,7 +13,6 @@ PixelShader =
 		DiffuseMap =
 		{
 			Index = 0
-			MipMapLodBias = -0.5
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"
@@ -32,7 +31,6 @@ PixelShader =
 		NormalMap =
 		{
 			Index = 2
-			MipMapLodBias = -0.35
 			MagFilter = "Linear"
 			MinFilter = "Linear"
 			MipFilter = "Linear"
@@ -465,6 +463,8 @@ PixelShader =
 		
 		#ifdef ATLAS
 			float4 vDiffuse = tex2D( DiffuseMap, (vUV0 + AtlasCoordinate.xy) / max( AtlasCoordinate.zw, vec2( 1e-5f ) ) );
+		#elif defined(CITY_ANTI_FLICKER)
+			float4 vDiffuse = tex2Dbias( DiffuseMap, float4( vUV0, 0.0f, 0.45f ) );
 		#else
 			float4 vDiffuse = tex2D( DiffuseMap, vUV0 );
 		#endif	
@@ -477,12 +477,20 @@ PixelShader =
 		
 			float3 vColor = vDiffuse.rgb;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
+		#ifdef CITY_ANTI_FLICKER
+			float4 vProperties = tex2Dbias( SpecularMap, float4( vUV0, 0.0f, 0.75f ) );
+		#else
 			float4 vProperties = tex2D( SpecularMap, vUV0 );
+		#endif
 			
 			LightingProperties lightingProperties;
 			
 		#ifdef PDX_IMPROVED_BLINN_PHONG
+		#ifdef CITY_ANTI_FLICKER
+			float4 vNormalMap = tex2Dbias( NormalMap, float4( vUV0, 0.0f, 0.75f ) );
+		#else
 			float4 vNormalMap = tex2D( NormalMap, vUV0 );
+		#endif
 			
 			#ifdef EMISSIVE
 				float vEmissive = vNormalMap.b;
@@ -490,6 +498,9 @@ PixelShader =
 			float3 vNormalSample =  UnpackRRxGNormal(vNormalMap);
 			
 			lightingProperties._Glossiness = vProperties.a;
+		#ifdef CITY_ANTI_FLICKER
+			lightingProperties._Glossiness = min( lightingProperties._Glossiness, 0.22f );
+		#endif
 			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness(lightingProperties._Glossiness);
 		#else
 			#ifdef EMISSIVE
@@ -537,6 +548,9 @@ PixelShader =
 
 		#ifdef PDX_IMPROVED_BLINN_PHONG
 			float SpecRemapped = vProperties.g * vProperties.g * 0.4;
+		#ifdef CITY_ANTI_FLICKER
+			SpecRemapped *= 0.35f;
+		#endif
 			float MetalnessRemapped = 1.0 - (1.0 - vProperties.b) * (1.0 - vProperties.b);
 			lightingProperties._Diffuse = MetalnessToDiffuse(MetalnessRemapped, vColor);
 			lightingProperties._SpecularColor = MetalnessToSpec(MetalnessRemapped, vColor, SpecRemapped);
@@ -557,6 +571,9 @@ PixelShader =
 			float MipmapIndex = GetEnvmapMipLevel(lightingProperties._Glossiness); 
 			
 			float3 reflectiveColor = texCUBElod( EnvironmentMap, float4(reflection, MipmapIndex) ).rgb * CubemapIntensity;
+		#ifdef CITY_ANTI_FLICKER
+			reflectiveColor *= 0.25f;
+		#endif
 			specularLight += reflectiveColor * FresnelGlossy(lightingProperties._SpecularColor, -vEyeDir, lightingProperties._Normal, lightingProperties._Glossiness);
 		#endif
 		
@@ -1217,7 +1234,7 @@ Effect PdxMeshCityGlowSnwA
 {
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
-	Defines = { "EMISSIVE" "PDX_SNOW" "PDX_IMPROVED_BLINN_PHONG" }
+	Defines = { "EMISSIVE" "PDX_SNOW" "PDX_IMPROVED_BLINN_PHONG" "CITY_ANTI_FLICKER" }
 }
 
 Effect PdxMeshCityGlowSnwAShadow
