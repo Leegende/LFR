@@ -1,0 +1,395 @@
+########################################
+# LFR Historical Eastern Front Strongpoints (Kursk, Stalingrad, Crimea)
+########################################
+
+LFR_historical_sites_category = {
+
+	# === CRIMEA / SEVASTOPOL ===
+	LFR_SOV_fortify_sevastopol_maxim_gorky = {
+		icon = GFX_decision_generic_fortification
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = { state = 232 }
+		}
+		visible = {
+			232 = { is_controlled_by = SOV }
+		}
+		available = {
+			232 = { is_controlled_by = SOV }
+			OR = {
+				has_war_with = GER
+				date > 1941.1.1
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 30
+
+		remove_effect = {
+			232 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 3523
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = 3523
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 14148
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 1
+					instant_build = yes
+					province = 14325
+				}
+			}
+			army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = {
+				factor = 4
+				has_war_with = GER
+			}
+		}
+	}
+
+	LFR_GER_deploy_schwerer_gustav_sevastopol = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		highlight_states = {
+			highlight_state_targets = { state = 232 }
+		}
+		visible = {
+			has_war_with = SOV
+			232 = { is_controlled_by = SOV }
+		}
+		available = {
+			has_war_with = SOV
+			OR = {
+				controls_province = 14148
+				controls_province = 14133
+				238 = { is_controlled_by_ROOT_or_ally = yes }
+				232 = {
+					any_neighbor_state = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 21
+
+		remove_effect = {
+			232 = {
+				damage_building = {
+					type = bunker
+					damage = 2
+				}
+				damage_building = {
+					type = coastal_bunker
+					damage = 2
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 2
+				}
+				add_dynamic_modifier = {
+					modifier = LFR_sevastopol_battered_batteries_modifier
+					days = 60
+				}
+			}
+			GER = { country_event = { id = lfr_hist.7 days = 1 } }
+			SOV = { country_event = { id = lfr_hist.7 days = 1 } }
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
+
+	LFR_kerch_strait_amphibious_crossing = {
+		icon = GFX_decision_generic_tank
+		allowed = {
+			OR = {
+				original_tag = GER
+				original_tag = SOV
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 232 state = 536 }
+		}
+		visible = {
+			OR = {
+				AND = {
+					original_tag = GER
+					has_war_with = SOV
+					OR = {
+						AND = {
+							232 = { is_controlled_by_ROOT_or_ally = yes }
+							536 = { is_controlled_by = SOV }
+						}
+						AND = {
+							536 = { is_controlled_by_ROOT_or_ally = yes }
+							232 = { is_controlled_by = SOV }
+						}
+					}
+				}
+				AND = {
+					original_tag = SOV
+					has_war_with = GER
+					OR = {
+						AND = {
+							536 = { is_controlled_by_ROOT_or_ally = yes }
+							232 = { NOT = { is_controlled_by = SOV } }
+						}
+						AND = {
+							232 = { is_controlled_by_ROOT_or_ally = yes }
+							536 = { NOT = { is_controlled_by = SOV } }
+						}
+					}
+				}
+			}
+		}
+		available = {
+			OR = {
+				has_war_with = SOV
+				has_war_with = GER
+			}
+		}
+		cost = 35
+		fire_only_once = yes
+		days_remove = 30
+
+		modifier = {
+			amphibious_invasion = 0.15
+			naval_invasion_penalty = -0.15
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+	}
+
+	# === STALINGRAD ===
+	LFR_SOV_stalingrad_tractor_works_militias = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = { state = 271 }
+		}
+		visible = {
+			has_war_with = GER
+			271 = { is_controlled_by = SOV }
+		}
+		available = {
+			271 = { is_controlled_by = SOV }
+			OR = {
+				223 = { NOT = { is_controlled_by = SOV } }
+				221 = { NOT = { is_controlled_by = SOV } }
+				531 = { NOT = { is_controlled_by = SOV } }
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 20
+
+		remove_effect = {
+			271 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 13216
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 4516
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 4118
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = SOV
+			}
+			add_war_support = 0.03
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
+
+	LFR_GER_storm_mamayev_kurgan = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		highlight_states = {
+			highlight_state_targets = { state = 271 }
+		}
+		visible = {
+			has_war_with = SOV
+			271 = { is_controlled_by = SOV }
+		}
+		available = {
+			has_war_with = SOV
+			OR = {
+				controls_province = 13180
+				531 = { is_controlled_by_ROOT_or_ally = yes }
+				271 = {
+					any_neighbor_state = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 45
+
+		modifier = {
+			breakthrough_factor = 0.08
+			army_attack_factor = 0.05
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	# === KURSK SALIENT ===
+	LFR_SOV_kursk_defensive_belts = {
+		icon = GFX_decision_generic_fortification
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = { state = 274 state = 273 }
+		}
+		visible = {
+			has_war_with = GER
+			274 = { is_controlled_by = SOV }
+		}
+		available = {
+			274 = { is_controlled_by = SOV }
+			OR = {
+				219 = { NOT = { is_controlled_by = SOV } }
+				223 = { NOT = { is_controlled_by = SOV } }
+				293 = { NOT = { is_controlled_by = SOV } }
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 25
+
+		remove_effect = {
+			274 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 11857
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 12180
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 11941
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_kursk_salient_fortified_belt_modifier } } }
+					add_dynamic_modifier = {
+						modifier = LFR_kursk_salient_fortified_belt_modifier
+						days = 180
+					}
+				}
+			}
+			if = {
+				limit = { 273 = { is_controlled_by = SOV } }
+				273 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 5781
+					}
+				}
+			}
+			army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
+
+	LFR_GER_operation_citadel_kursk = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = GER }
+		highlight_states = {
+			highlight_state_targets = { state = 274 state = 273 }
+		}
+		visible = {
+			has_war_with = SOV
+			274 = { is_controlled_by = SOV }
+		}
+		available = {
+			has_war_with = SOV
+			OR = {
+				293 = { is_controlled_by_ROOT_or_ally = yes }
+				223 = { is_controlled_by_ROOT_or_ally = yes }
+				225 = { is_controlled_by_ROOT_or_ally = yes }
+				273 = { is_controlled_by_ROOT_or_ally = yes }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 45
+
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = LFR_kursk_citadel_event_fired } }
+				set_global_flag = LFR_kursk_citadel_event_fired
+				GER = { country_event = { id = lfr_hist.8 days = 1 } }
+				SOV = { country_event = { id = lfr_hist.9 days = 1 } }
+			}
+		}
+
+		modifier = {
+			army_armor_attack_factor = 0.12
+			breakthrough_factor = 0.08
+			planning_speed = 0.15
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

@@ -1,0 +1,85 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			232 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_sevastopol_fortress_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_sevastopol_fortress_modifier }
+				}
+			}
+			271 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_stalingrad_volga_bastion_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_stalingrad_volga_bastion_modifier }
+				}
+			}
+			274 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_kursk_chernozem_heartland_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_kursk_chernozem_heartland_modifier }
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			# Crimea / Sevastopol falls or is contested
+			if = {
+				limit = {
+					FROM.FROM = { state = 232 }
+					ROOT = {
+						OR = {
+							original_tag = GER
+							is_in_faction_with = GER
+						}
+						has_war_with = SOV
+					}
+					NOT = { has_global_flag = LFR_crimea_captured_event_fired }
+				}
+				set_global_flag = LFR_crimea_captured_event_fired
+				GER = { country_event = { id = lfr_hist.1 days = 1 } }
+				SOV = { country_event = { id = lfr_hist.2 days = 1 } }
+			}
+			# Stalingrad falls or is contested
+			if = {
+				limit = {
+					FROM.FROM = { state = 271 }
+					ROOT = {
+						OR = {
+							original_tag = GER
+							is_in_faction_with = GER
+						}
+						has_war_with = SOV
+					}
+					NOT = { has_global_flag = LFR_stalingrad_captured_event_fired }
+				}
+				set_global_flag = LFR_stalingrad_captured_event_fired
+				GER = { country_event = { id = lfr_hist.3 days = 1 } }
+				SOV = { country_event = { id = lfr_hist.4 days = 1 } }
+			}
+			# Kursk Salient clash
+			if = {
+				limit = {
+					FROM.FROM = {
+						OR = {
+							state = 274
+							state = 273
+						}
+					}
+					ROOT = {
+						OR = {
+							original_tag = GER
+							is_in_faction_with = GER
+						}
+						has_war_with = SOV
+					}
+					NOT = { has_global_flag = LFR_kursk_clash_event_fired }
+				}
+				set_global_flag = LFR_kursk_clash_event_fired
+				GER = { country_event = { id = lfr_hist.5 days = 1 } }
+				SOV = { country_event = { id = lfr_hist.6 days = 1 } }
+			}
+		}
+	}
+}
