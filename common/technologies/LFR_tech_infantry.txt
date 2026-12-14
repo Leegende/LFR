@@ -8,7 +8,16 @@
 @1943 = 14
 @1944 = 16
 @1945 = 18
+
 technologies = {
+
+	############################################################################
+	# PILLAR 1: LINE & ASSAULT INFANTRY (infantry_weapon_1_equipment_technology)
+	# Columns: x = -2 (Assault / Mortars / Breakthrough)
+	#          x =  0 (Core Infantry Weapons I-V + Industrial Standardization)
+	#          x = +2 (Anti-Armor / Marksmen / Shaped Charges / Night Combat)
+	############################################################################
+
 	infantry_weapon_1_equipment_technology = {
 		enable_equipments = {
 			infantry_weapon_1_equipment
@@ -25,7 +34,7 @@ technologies = {
 			leads_to_tech = hard_attack_infantry_weapon_1_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 2.0
+		research_cost = 1.5
 		start_year = 1936
 		folder = {
 			name = infantry_folder
@@ -38,9 +47,10 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
 	}
+
 	infantry_weapon_2_equipment_technology = {
 		enable_equipments = {
 			infantry_weapon_2_equipment
@@ -101,11 +111,12 @@ technologies = {
 			armored_car_open_top_turret_module
 			armored_car_oscillating_turret_module
 		}
+		equipment_conversion_speed = 0.05
 		path = {
 			leads_to_tech = infantry_weapon_3_equipment_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 2.0
+		research_cost = 1.5
 		start_year = 1938
 		folder = {
 			name = infantry_folder
@@ -118,18 +129,20 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
 	}
+
 	infantry_weapon_3_equipment_technology = {
 		enable_equipments = {
 			infantry_weapon_3_equipment
 		}
+		line_change_production_efficiency_factor = 0.05
 		path = {
 			leads_to_tech = infantry_weapon_4_equipment_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 2.0
+		research_cost = 1.5
 		start_year = 1940
 		folder = {
 			name = infantry_folder
@@ -142,18 +155,20 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
 	}
+
 	infantry_weapon_4_equipment_technology = {
 		enable_equipments = {
 			infantry_weapon_4_equipment
 		}
+		production_factory_max_efficiency_factor = 0.03
 		path = {
 			leads_to_tech = infantry_weapon_5_equipment_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 2.0
+		research_cost = 1.5
 		start_year = 1942
 		folder = {
 			name = infantry_folder
@@ -166,14 +181,16 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
 	}
+
 	infantry_weapon_5_equipment_technology = {
 		enable_equipments = {
 			infantry_weapon_5_equipment
 		}
-		research_cost = 2.0
+		coordination_bonus = 0.03
+		research_cost = 1.5
 		start_year = 1944
 		folder = {
 			name = infantry_folder
@@ -186,223 +203,62 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
 	}
+
+	# --- Left Assault / Firepower Spine (x = -2) ---
+
 	soft_attack_infantry_weapon_1_technology = {
 		force_use_small_tech_layout = yes
-
-		category_infantry = { soft_attack = 0.04 }
-		path = {
-			leads_to_tech = soft_attack_infantry_weapon_2_technology
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = sniper_training_1_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1937
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -2
-				y = @1937
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	hard_attack_infantry_weapon_1_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { hard_attack = 0.08 ap_attack = 0.05 }
-		path = {
-			leads_to_tech = hard_attack_infantry_weapon_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1937
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1937
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	soft_attack_infantry_weapon_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { soft_attack = 0.04 }
-		path = {
-			leads_to_tech = soft_attack_infantry_weapon_3_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -2
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	hard_attack_infantry_weapon_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { hard_attack = 0.08 ap_attack = 0.05 }
-		path = {
-			leads_to_tech = hard_attack_infantry_weapon_3_technology
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = shaped_charge_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	soft_attack_infantry_weapon_3_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { soft_attack = 0.04 }
-		path = {
-			leads_to_tech = soft_attack_infantry_weapon_4_technology
-			research_cost_coeff = 1
+		land_reinforce_rate = 0.01
+		category_infantry = {
+			soft_attack = 0.05
+			breakthrough = 0.03
 		}
 		path = {
 			leads_to_tech = infantry_mortar_1_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
-		start_year = 1941
+		research_cost = 0.75
+		start_year = 1937
 		folder = {
 			name = infantry_folder
 			position = {
 				x = -2
-				y = @1941
+				y = @1937
 			}
 		}
 		categories = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
-	hard_attack_infantry_weapon_3_technology = {
-		force_use_small_tech_layout = yes
 
-		category_infantry = { hard_attack = 0.08 ap_attack = 0.05 }
+	infantry_mortar_1_technology = {
+		force_use_small_tech_layout = yes
+		category_infantry = {
+			soft_attack = 0.04
+			breakthrough = 0.04
+		}
+		artillery_battalion = {
+			soft_attack = 0.03
+		}
+		pack_artillery_battalion = {
+			soft_attack = 0.04
+		}
 		path = {
-			leads_to_tech = hard_attack_infantry_weapon_4_technology
+			leads_to_tech = soft_attack_infantry_weapon_2_technology
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = night_vision_1_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1941
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1941
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	soft_attack_infantry_weapon_4_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { soft_attack = 0.04 }
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -2
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	hard_attack_infantry_weapon_4_technology = {
-		force_use_small_tech_layout = yes
-
-		category_infantry = { hard_attack = 0.08 ap_attack = 0.05 }
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	sniper_training_1_technology = {
-		force_use_small_tech_layout = yes
-		initiative_factor = 0.02
-		category_infantry = { soft_attack = 0.02 }
-		path = {
-			leads_to_tech = sniper_training_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
+		research_cost = 0.75
 		start_year = 1938
 		folder = {
 			name = infantry_folder
 			position = {
-				x = -3
+				x = -2
 				y = @1938
 			}
 		}
@@ -410,80 +266,61 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
-	sniper_training_2_technology = {
+
+	soft_attack_infantry_weapon_2_technology = {
 		force_use_small_tech_layout = yes
-		initiative_factor = 0.03
-		category_infantry = { defense = 0.02 }
-		research_cost = 1.0
-		start_year = 1940
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -3
-				y = @1940
-			}
+		org_loss_when_moving = -0.05
+		category_infantry = {
+			soft_attack = 0.05
+			breakthrough = 0.04
+			max_organisation = 2
 		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	infantry_mortar_1_technology = {
-		force_use_small_tech_layout = yes
-		category_infantry = { soft_attack = 0.03 breakthrough = 0.02 }
 		path = {
 			leads_to_tech = infantry_mortar_2_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
-		start_year = 1942
+		research_cost = 0.75
+		start_year = 1939
 		folder = {
 			name = infantry_folder
 			position = {
-				x = -3
-				y = @1942
+				x = -2
+				y = @1939
 			}
 		}
 		categories = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
+
 	infantry_mortar_2_technology = {
 		force_use_small_tech_layout = yes
-		category_infantry = { soft_attack = 0.03 breakthrough = 0.03 }
-		research_cost = 1.0
-		start_year = 1944
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -3
-				y = @1944
+		category_infantry = {
+			soft_attack = 0.04
+			breakthrough = 0.05
+			fort = {
+				attack = 0.05
 			}
 		}
-		categories = {
-			infantry_weapons
+		category_artillery = {
+			breakthrough = 0.04
 		}
-		ai_will_do = {
-			factor = 1
+		path = {
+			leads_to_tech = soft_attack_infantry_weapon_3_technology
+			research_cost_coeff = 1
 		}
-	}
-	shaped_charge_technology = {
-		force_use_small_tech_layout = yes
-		category_infantry = { ap_attack = 0.1 hard_attack = 0.05 }
-		research_cost = 1.0
+		research_cost = 0.85
 		start_year = 1940
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 3
+				x = -2
 				y = @1940
 			}
 		}
@@ -491,23 +328,236 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
-	night_vision_1_technology = {
-		force_use_small_tech_layout = yes
 
-		land_night_attack = 0.05
+	soft_attack_infantry_weapon_3_technology = {
+		force_use_small_tech_layout = yes
+		land_reinforce_rate = 0.02
+		category_infantry = {
+			soft_attack = 0.06
+			default_morale = 0.04
+		}
 		path = {
-			leads_to_tech = night_vision_2_technology
+			leads_to_tech = soft_attack_infantry_weapon_4_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.85
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1941
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	soft_attack_infantry_weapon_4_technology = {
+		force_use_small_tech_layout = yes
+		org_loss_when_moving = -0.05
+		category_infantry = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+			max_organisation = 2
+		}
+		research_cost = 0.85
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1943
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	# --- Right Anti-Armor, Marksman & Night Combat Spine (x = +2) ---
+
+	hard_attack_infantry_weapon_1_technology = {
+		force_use_small_tech_layout = yes
+		category_infantry = {
+			hard_attack = 0.10
+			ap_attack = 0.15
+		}
+		category_anti_tank = {
+			ap_attack = 0.05
+		}
+		path = {
+			leads_to_tech = sniper_training_1_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1937
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1937
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	sniper_training_1_technology = {
+		force_use_small_tech_layout = yes
+		recon_factor = 0.05
+		suppression_factor = 0.05
+		category_infantry = {
+			soft_attack = 0.03
+			defense = 0.03
+		}
+		path = {
+			leads_to_tech = hard_attack_infantry_weapon_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	hard_attack_infantry_weapon_2_technology = {
+		force_use_small_tech_layout = yes
+		equipment_capture_factor = 0.03
+		category_infantry = {
+			hard_attack = 0.10
+			ap_attack = 0.15
+			defense = 0.03
+		}
+		path = {
+			leads_to_tech = shaped_charge_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1939
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	shaped_charge_technology = {
+		force_use_small_tech_layout = yes
+		category_infantry = {
+			hard_attack = 0.15
+			ap_attack = 0.25
+			fort = {
+				attack = 0.05
+			}
+		}
+		assault_engineers_support = {
+			hard_attack = 0.10
+			fort = {
+				attack = 0.05
+			}
+		}
+		path = {
+			leads_to_tech = hard_attack_infantry_weapon_3_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	hard_attack_infantry_weapon_3_technology = {
+		force_use_small_tech_layout = yes
+		category_infantry = {
+			hard_attack = 0.15
+			ap_attack = 0.25
+		}
+		category_anti_tank = {
+			hard_attack = 0.05
+		}
+		path = {
+			leads_to_tech = night_vision_1_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1941
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	night_vision_1_technology = {
+		force_use_small_tech_layout = yes
+		land_night_attack = 0.08
+		recon_factor = 0.05
+		category_infantry = {
+			breakthrough = 0.03
+		}
+		path = {
+			leads_to_tech = hard_attack_infantry_weapon_4_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
 		start_year = 1942
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 3
+				x = 2
 				y = @1942
 			}
 		}
@@ -515,19 +565,54 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
+
+	hard_attack_infantry_weapon_4_technology = {
+		force_use_small_tech_layout = yes
+		category_infantry = {
+			hard_attack = 0.15
+			ap_attack = 0.30
+		}
+		category_anti_tank = {
+			ap_attack = 0.08
+		}
+		path = {
+			leads_to_tech = night_vision_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1943
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1943
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
 	night_vision_2_technology = {
 		force_use_small_tech_layout = yes
-
-		land_night_attack = 0.08
-		research_cost = 1.0
+		land_night_attack = 0.12
+		coordination_bonus = 0.04
+		category_infantry = {
+			breakthrough = 0.04
+			soft_attack = 0.03
+		}
+		research_cost = 0.85
 		start_year = 1944
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 3
+				x = 2
 				y = @1944
 			}
 		}
@@ -535,25 +620,38 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
+
+	############################################################################
+	# PILLAR 2: HOLDING, DEFENSE & TERRAIN WARFARE (field_equipment_technology)
+	# Columns: x = -2 (Winter / Mud / Forest / Survival Endurance)
+	#          x =  0 (Entrenchment / Camouflage / Defensive Marksmen / Urban)
+	#          x = +2 (Heat / Desert / Marsh / Jungle / River Crossing)
+	############################################################################
+
 	field_equipment_technology = {
 		force_use_small_tech_layout = yes
-		category_infantry = { max_organisation = 1 }
-		path = {
-			leads_to_tech = winter_equipment_technology
-			research_cost_coeff = 1
+		dig_in_speed_factor = 0.08
+		max_dig_in = 1
+		category_infantry = {
+			max_organisation = 2
+			defense = 0.03
 		}
 		path = {
-			leads_to_tech = desert_equipment_technology
+			leads_to_tech = winter_equipment_technology
 			research_cost_coeff = 1
 		}
 		path = {
 			leads_to_tech = field_uniforms_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		path = {
+			leads_to_tech = desert_equipment_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
 		start_year = 1936
 		folder = {
 			name = infantry_folder
@@ -566,23 +664,31 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
+
 	winter_equipment_technology = {
 		force_use_small_tech_layout = yes
-		winter_attrition_factor = -0.1
-		acclimatization_cold_climate_gain_factor = 0.1
+		winter_attrition_factor = -0.15
+		acclimatization_cold_climate_gain_factor = 0.15
+		category_infantry = {
+			defense = 0.03
+			forest = {
+				defence = 0.05
+				movement = 0.05
+			}
+		}
 		path = {
 			leads_to_tech = arctic_equipment_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.75
 		start_year = 1937
 		folder = {
 			name = infantry_folder
 			position = {
-				x = -1
+				x = -2
 				y = @1937
 			}
 		}
@@ -590,66 +696,62 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
+
 	arctic_equipment_technology = {
 		force_use_small_tech_layout = yes
 		winter_attrition_factor = -0.15
 		acclimatization_cold_climate_gain_factor = 0.15
-		research_cost = 1.0
-		start_year = 1940
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -1
-				y = @1940
+		attrition = -0.04
+		category_infantry = {
+			defense = 0.03
+			forest = {
+				defence = 0.05
+				attack = 0.04
+			}
+			marsh = {
+				defence = 0.08
+				movement = 0.06
 			}
 		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	desert_equipment_technology = {
-		force_use_small_tech_layout = yes
-		heat_attrition_factor = -0.1
-		acclimatization_hot_climate_gain_factor = 0.1
-		path = {
-			leads_to_tech = jungle_equipment_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1938
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1938
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	jungle_equipment_technology = {
-		force_use_small_tech_layout = yes
-		category_infantry = { jungle = { attack = 0.05 movement = 0.05 } marsh = { movement = 0.05 } }
 		path = {
 			leads_to_tech = survival_training_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.85
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1939
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	survival_training_technology = {
+		force_use_small_tech_layout = yes
+		attrition = -0.06
+		experience_loss_factor = -0.05
+		no_supply_grace = 24
+		category_infantry = {
+			max_organisation = 2
+			default_morale = 0.05
+		}
+		research_cost = 0.85
 		start_year = 1941
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 1
+				x = -2
 				y = @1941
 			}
 		}
@@ -657,277 +759,92 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
+
 	field_uniforms_technology = {
 		force_use_small_tech_layout = yes
-		category_infantry = { defense = 0.02 max_organisation = 1 }
+		dig_in_speed_factor = 0.10
+		max_dig_in = 2
+		category_infantry = {
+			defense = 0.05
+			max_organisation = 2
+		}
+		engineers_support = {
+			entrenchment = 1
+		}
+		path = {
+			leads_to_tech = sniper_training_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	sniper_training_2_technology = {
+		force_use_small_tech_layout = yes
+		recon_factor = 0.05
+		max_dig_in_factor = 0.05
+		category_infantry = {
+			defense = 0.05
+			forest = {
+				defence = 0.05
+			}
+			hills = {
+				defence = 0.05
+			}
+		}
 		path = {
 			leads_to_tech = urban_equipment_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
-		start_year = 1939
+		research_cost = 0.85
+		start_year = 1940
 		folder = {
 			name = infantry_folder
 			position = {
 				x = 0
-				y = @1939
+				y = @1940
 			}
 		}
 		categories = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
+
 	urban_equipment_technology = {
 		force_use_small_tech_layout = yes
-		category_infantry = { urban_terrain = { attack = 0.08 defence = 0.05 } }
-		research_cost = 1.0
-		start_year = 1942
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1942
+		suppression_factor = 0.08
+		category_infantry = {
+			defense = 0.04
+			breakthrough = 0.04
+			urban_terrain = {
+				attack = 0.10
+				defence = 0.10
+				movement = 0.05
+			}
+			fort = {
+				defence = 0.06
 			}
 		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	survival_training_technology = {
-		force_use_small_tech_layout = yes
-		attrition = -0.05
-		experience_loss_factor = -0.03
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	special_forces_equipment_technology = {
-		enable_equipments = {
-			special_forces_equipment
-		}
-		path = {
-			leads_to_tech = less_special_forces_technology
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = more_special_forces_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 2.0
-		start_year = 1937
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1937
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	less_special_forces_technology = {
-		force_use_small_tech_layout = yes
-		xor = {
-			more_special_forces_technology
-		}
-		special_forces_training_time_factor = -0.1
-		special_forces_attack_factor = 0.05
-		path = {
-			leads_to_tech = defense_special_forces_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	more_special_forces_technology = {
-		force_use_small_tech_layout = yes
-		xor = {
-			less_special_forces_technology
-		}
-		special_forces_cap = 0.03
-		path = {
-			leads_to_tech = attack_special_forces_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -1
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	defense_special_forces_technology = {
-		force_use_small_tech_layout = yes
-
-		special_forces_defence_factor = 0.08
-		path = {
-			leads_to_tech = organisation_special_forces_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1941
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1941
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	attack_special_forces_technology = {
-		force_use_small_tech_layout = yes
-
-		special_forces_attack_factor = 0.08
-		path = {
-			leads_to_tech = organisation_special_forces_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1941
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -1
-				y = @1941
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	organisation_special_forces_technology = {
-		force_use_small_tech_layout = yes
-
-		category_special_forces = { max_organisation = 5 }
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	marines_upgrade_1_technology = {
-		force_use_small_tech_layout = yes
-
-		category_marine = { soft_attack = 0.05 defense = 0.03 }
-		path = {
-			leads_to_tech = marines_upgrade_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1937
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1937
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	marines_upgrade_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_marine = { soft_attack = 0.05 defense = 0.03 }
-		path = {
-			leads_to_tech = marines_upgrade_3_technology
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = landing_drill_1_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	marines_upgrade_3_technology = {
-		force_use_small_tech_layout = yes
-
-		category_marine = { soft_attack = 0.05 defense = 0.03 }
-		research_cost = 1.0
+		research_cost = 0.85
 		start_year = 1941
 		folder = {
 			name = infantry_folder
@@ -940,51 +857,32 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 	}
-	mountaineers_upgrade_1_technology = {
-		force_use_small_tech_layout = yes
 
-		category_mountaineer = { soft_attack = 0.05 defense = 0.03 }
-		path = {
-			leads_to_tech = mountaineers_upgrade_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1936
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1936
+	desert_equipment_technology = {
+		force_use_small_tech_layout = yes
+		heat_attrition_factor = -0.15
+		acclimatization_hot_climate_gain_factor = 0.15
+		supply_consumption_factor = -0.02
+		category_infantry = {
+			max_organisation = 1
+			desert = {
+				movement = 0.08
+				defence = 0.05
 			}
 		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	mountaineers_upgrade_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_mountaineer = { soft_attack = 0.05 defense = 0.03 }
 		path = {
-			leads_to_tech = mountaineers_upgrade_3_technology
+			leads_to_tech = jungle_equipment_technology
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = mountain_train_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
+		research_cost = 0.75
 		start_year = 1938
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 0
+				x = 2
 				y = @1938
 			}
 		}
@@ -995,64 +893,31 @@ technologies = {
 			factor = 1
 		}
 	}
-	mountaineers_upgrade_3_technology = {
-		force_use_small_tech_layout = yes
 
-		category_mountaineer = { soft_attack = 0.05 defense = 0.03 }
-		research_cost = 1.0
-		start_year = 1941
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1941
+	jungle_equipment_technology = {
+		force_use_small_tech_layout = yes
+		out_of_supply_factor = -0.05
+		category_infantry = {
+			max_organisation = 1
+			jungle = {
+				attack = 0.08
+				movement = 0.08
+			}
+			marsh = {
+				attack = 0.06
+				movement = 0.08
+			}
+			river = {
+				attack = 0.05
+				movement = 0.05
 			}
 		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	ranger_upgrade_1_technology = {
-		force_use_small_tech_layout = yes
-
-		category_ranger = { breakthrough = 0.05 max_organisation = 2 }
-		path = {
-			leads_to_tech = ranger_upgrade_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1938
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1938
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	ranger_upgrade_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_ranger = { breakthrough = 0.05 max_organisation = 2 }
-		path = {
-			leads_to_tech = ranger_upgrade_3_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
+		research_cost = 0.85
 		start_year = 1940
 		folder = {
 			name = infantry_folder
 			position = {
-				x = 0
+				x = 2
 				y = @1940
 			}
 		}
@@ -1063,196 +928,122 @@ technologies = {
 			factor = 1
 		}
 	}
-	ranger_upgrade_3_technology = {
-		force_use_small_tech_layout = yes
 
-		category_ranger = { breakthrough = 0.05 max_organisation = 2 }
-		research_cost = 1.0
-		start_year = 1942
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1942
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	shocktroops_upgrade_1_technology = {
-		force_use_small_tech_layout = yes
+	############################################################################
+	# PILLAR 3: LOGISTICS, STAFF & FIELD SUPPORT (headquarter_technology)
+	# Columns: x = -2 (Equipment Efficiency / Conversion / Field Supply & Medics)
+	#          x =  0 (Combined Arms Staff / Artillery, Recon & Signal Synergies)
+	#          x = +2 (Field Engineers / Entrenchment Depth / Rear Suppression)
+	############################################################################
 
-		category_shocktrooper = { soft_attack = 0.05 breakthrough = 0.05 }
-		path = {
-			leads_to_tech = shocktroops_upgrade_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1937
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1937
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	shocktroops_upgrade_2_technology = {
-		force_use_small_tech_layout = yes
-
-		category_shocktrooper = { soft_attack = 0.05 breakthrough = 0.05 }
-		path = {
-			leads_to_tech = shocktroops_upgrade_3_technology
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = flame_assault_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	shocktroops_upgrade_3_technology = {
-		force_use_small_tech_layout = yes
-
-		category_shocktrooper = { soft_attack = 0.05 breakthrough = 0.05 }
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	landing_drill_1_technology = {
-		force_use_small_tech_layout = yes
-		amphibious_invasion = 0.05
-		path = {
-			leads_to_tech = landing_drill_2_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1940
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1940
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	landing_drill_2_technology = {
-		force_use_small_tech_layout = yes
-		invasion_preparation = -0.1
-		amphibious_invasion = 0.05
-		research_cost = 1.0
-		start_year = 1943
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1943
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	mountain_train_technology = {
-		force_use_small_tech_layout = yes
-		category_mountaineer = { mountain = { movement = 0.1 attack = 0.05 } hills = { movement = 0.05 } }
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	flame_assault_technology = {
-		force_use_small_tech_layout = yes
-		category_shocktrooper = { urban_terrain = { attack = 0.1 } fort = { attack = 0.1 } }
-		research_cost = 1.0
-		start_year = 1940
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 1
-				y = @1940
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
 	headquarter_technology = {
 		force_use_small_tech_layout = yes
-
-		max_command_power = 5
-		path = {
-			leads_to_tech = headquarter_infantry_technology
-			research_cost_coeff = 1
+		max_command_power = 10
+		supply_consumption_factor = -0.03
+		logistics_company_support = {
+			supply_consumption_factor = -0.03
 		}
 		path = {
 			leads_to_tech = headquarter_organisation_1_technology
 			research_cost_coeff = 1
 		}
 		path = {
+			leads_to_tech = headquarter_infantry_technology
+			research_cost_coeff = 1
+		}
+		path = {
 			leads_to_tech = headquarter_defense_1_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.75
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1936
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	headquarter_organisation_1_technology = {
+		force_use_small_tech_layout = yes
+		production_factory_max_efficiency_factor = 0.03
+		equipment_conversion_speed = 0.10
+		category_infantry = {
+			max_organisation = 2
+		}
+		path = {
+			leads_to_tech = headquarter_organisation_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	headquarter_organisation_2_technology = {
+		force_use_small_tech_layout = yes
+		supply_consumption_factor = -0.04
+		attrition = -0.04
+		field_hospital_support = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.05
+		}
+		category_infantry = {
+			default_morale = 0.04
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	headquarter_infantry_technology = {
+		force_use_small_tech_layout = yes
+		planning_speed = 0.05
+		category_infantry = {
+			soft_attack = 0.03
+			defense = 0.03
+		}
+		category_artillery = {
+			soft_attack = 0.04
+			max_organisation = 2
+		}
+		path = {
+			leads_to_tech = headquarter_motorised_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
 		start_year = 1938
 		folder = {
 			name = infantry_folder
@@ -1265,91 +1056,25 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
-	headquarter_infantry_technology = {
-		force_use_small_tech_layout = yes
 
-		army_infantry_attack_factor = 0.02
-		army_infantry_defence_factor = 0.02
-		path = {
-			leads_to_tech = headquarter_motorised_technology
-			research_cost_coeff = 1
-		}
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 0
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	headquarter_organisation_1_technology = {
-		force_use_small_tech_layout = yes
-
-		army_org_factor = 0.02
-		research_cost = 1.0
-		start_year = 1939
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -2
-				y = @1939
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	headquarter_defense_1_technology = {
-		force_use_small_tech_layout = yes
-
-		army_defence_factor = 0.02
-		research_cost = 1.0
-		start_year = 1940
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1940
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
 	headquarter_motorised_technology = {
 		force_use_small_tech_layout = yes
-
-		planning_speed = 0.05
-		path = {
-			leads_to_tech = headquarter_organisation_2_technology
-			research_cost_coeff = 1
+		planning_speed = 0.08
+		recon_factor = 0.08
+		recon_support = {
+			recon = 0.5
 		}
-		path = {
-			leads_to_tech = headquarter_defense_2_technology
-			research_cost_coeff = 1
+		signal_company_support = {
+			initiative = 0.04
 		}
 		path = {
 			leads_to_tech = headquarter_armored_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.85
 		start_year = 1940
 		folder = {
 			name = infantry_folder
@@ -1362,58 +1087,24 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
-	headquarter_organisation_2_technology = {
-		force_use_small_tech_layout = yes
 
-		army_org_factor = 0.03
-		research_cost = 1.0
-		start_year = 1941
-		folder = {
-			name = infantry_folder
-			position = {
-				x = -2
-				y = @1941
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	headquarter_defense_2_technology = {
-		force_use_small_tech_layout = yes
-
-		army_defence_factor = 0.03
-		research_cost = 1.0
-		start_year = 1942
-		folder = {
-			name = infantry_folder
-			position = {
-				x = 2
-				y = @1942
-			}
-		}
-		categories = {
-			infantry_weapons
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
 	headquarter_armored_technology = {
 		force_use_small_tech_layout = yes
-
-		max_planning = 0.03
+		max_planning = 0.05
+		coordination_bonus = 0.05
+		production_factory_efficiency_gain_factor = 0.05
+		category_infantry = {
+			breakthrough = 0.04
+			max_organisation = 2
+		}
 		path = {
 			leads_to_tech = general_staff_technology
 			research_cost_coeff = 1
 		}
-		research_cost = 1.0
+		research_cost = 0.85
 		start_year = 1942
 		folder = {
 			name = infantry_folder
@@ -1426,13 +1117,20 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
 	}
+
 	general_staff_technology = {
 		force_use_small_tech_layout = yes
-		coordination_bonus = 0.05
-		command_power_gain_mult = 0.1
+		coordination_bonus = 0.06
+		command_power_gain_mult = 0.15
+		max_planning = 0.05
+		supply_consumption_factor = -0.03
+		category_infantry = {
+			max_organisation = 3
+			default_morale = 0.05
+		}
 		research_cost = 1.0
 		start_year = 1944
 		folder = {
@@ -1446,7 +1144,780 @@ technologies = {
 			infantry_weapons
 		}
 		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	headquarter_defense_1_technology = {
+		force_use_small_tech_layout = yes
+		dig_in_speed_factor = 0.08
+		suppression_factor = 0.10
+		engineers_support = {
+			entrenchment = 1
+			defense = 0.05
+		}
+		path = {
+			leads_to_tech = headquarter_defense_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	headquarter_defense_2_technology = {
+		force_use_small_tech_layout = yes
+		max_dig_in = 2
+		max_dig_in_factor = 0.05
+		suppression_factor = 0.10
+		engineers_support = {
+			entrenchment = 1
+			fort = {
+				defence = 0.08
+			}
+		}
+		category_infantry = {
+			defense = 0.04
+		}
+		research_cost = 0.85
+		start_year = 1941
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1941
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	############################################################################
+	# PILLAR 4: SPECIAL FORCES DOCTRINE (special_forces_equipment_technology)
+	# Columns: x = -2 (Expanded Elite Cadres / Shock Special Forces)
+	#          x =  0 (Core SF Equipment + Combined Special Operations Capstone)
+	#          x = +2 (Elite Commando Quality / Stalwart Special Forces)
+	############################################################################
+
+	special_forces_equipment_technology = {
+		enable_equipments = {
+			special_forces_equipment
+		}
+		path = {
+			leads_to_tech = more_special_forces_technology
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = less_special_forces_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1936
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	more_special_forces_technology = {
+		force_use_small_tech_layout = yes
+		xor = {
+			less_special_forces_technology
+		}
+		special_forces_cap = 0.05
+		special_forces_training_time_factor = -0.10
+		category_special_forces = {
+			max_organisation = 2
+		}
+		path = {
+			leads_to_tech = attack_special_forces_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	less_special_forces_technology = {
+		force_use_small_tech_layout = yes
+		xor = {
+			more_special_forces_technology
+		}
+		special_forces_no_supply_grace = 48
+		special_forces_out_of_supply_factor = -0.15
+		category_special_forces = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+		path = {
+			leads_to_tech = defense_special_forces_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	attack_special_forces_technology = {
+		force_use_small_tech_layout = yes
+		org_loss_when_moving = -0.05
+		category_special_forces = {
+			soft_attack = 0.06
+			breakthrough = 0.08
+		}
+		path = {
+			leads_to_tech = organisation_special_forces_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = -2
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	defense_special_forces_technology = {
+		force_use_small_tech_layout = yes
+		max_dig_in = 1
+		category_special_forces = {
+			defense = 0.08
+			max_organisation = 3
+		}
+		path = {
+			leads_to_tech = organisation_special_forces_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 2
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	organisation_special_forces_technology = {
+		force_use_small_tech_layout = yes
+		special_forces_no_supply_grace = 24
+		acclimatization_cold_climate_gain_factor = 0.10
+		acclimatization_hot_climate_gain_factor = 0.10
+		category_special_forces = {
+			max_organisation = 5
+			default_morale = 0.06
+		}
+		research_cost = 0.85
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1942
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	############################################################################
+	# PILLAR 5: SPECIALIST BATTALION CORPS (Single Vertical Spines, x = 0)
+	# - Marines & Amphibious Assault
+	# - Mountaineers & Alpine Logistics
+	# - Rangers & Forest Reconnaissance
+	# - Shocktroopers & Flame / Fort Breaching
+	############################################################################
+
+	# --- Marines Spine ---
+
+	marines_upgrade_1_technology = {
+		force_use_small_tech_layout = yes
+		amphibious_invasion = 0.05
+		marine_battalion = {
+			soft_attack = 0.05
+			defense = 0.04
+			amphibious = {
+				attack = 0.06
+			}
+		}
+		path = {
+			leads_to_tech = landing_drill_1_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1936
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
 			factor = 1
+		}
+	}
+
+	landing_drill_1_technology = {
+		force_use_small_tech_layout = yes
+		amphibious_invasion = 0.08
+		invasion_preparation = -0.10
+		marine_battalion = {
+			max_organisation = 2
+			river = {
+				attack = 0.06
+				movement = 0.05
+			}
+		}
+		path = {
+			leads_to_tech = marines_upgrade_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	marines_upgrade_2_technology = {
+		force_use_small_tech_layout = yes
+		special_forces_no_supply_grace = 24
+		marine_battalion = {
+			soft_attack = 0.06
+			breakthrough = 0.05
+			amphibious = {
+				attack = 0.08
+			}
+		}
+		path = {
+			leads_to_tech = landing_drill_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	landing_drill_2_technology = {
+		force_use_small_tech_layout = yes
+		amphibious_invasion = 0.10
+		invasion_preparation = -0.15
+		marine_battalion = {
+			max_organisation = 3
+			marsh = {
+				attack = 0.08
+				movement = 0.08
+			}
+		}
+		path = {
+			leads_to_tech = marines_upgrade_3_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1942
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	marines_upgrade_3_technology = {
+		force_use_small_tech_layout = yes
+		marine_battalion = {
+			soft_attack = 0.06
+			defense = 0.05
+			breakthrough = 0.06
+			amphibious = {
+				attack = 0.10
+			}
+		}
+		research_cost = 0.85
+		start_year = 1944
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1944
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# --- Mountaineers Spine ---
+
+	mountaineers_upgrade_1_technology = {
+		force_use_small_tech_layout = yes
+		mountaineer_battalion = {
+			soft_attack = 0.05
+			defense = 0.05
+			mountain = {
+				attack = 0.06
+				defence = 0.06
+			}
+		}
+		path = {
+			leads_to_tech = mountain_train_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1936
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mountain_train_technology = {
+		force_use_small_tech_layout = yes
+		winter_attrition_factor = -0.05
+		supply_consumption_factor = -0.02
+		mountaineer_battalion = {
+			mountain = {
+				movement = 0.10
+				attack = 0.05
+			}
+			hills = {
+				movement = 0.08
+				defence = 0.05
+			}
+		}
+		path = {
+			leads_to_tech = mountaineers_upgrade_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mountaineers_upgrade_2_technology = {
+		force_use_small_tech_layout = yes
+		acclimatization_cold_climate_gain_factor = 0.10
+		mountaineer_battalion = {
+			soft_attack = 0.06
+			defense = 0.05
+			max_organisation = 3
+			hills = {
+				attack = 0.06
+			}
+		}
+		path = {
+			leads_to_tech = mountaineers_upgrade_3_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mountaineers_upgrade_3_technology = {
+		force_use_small_tech_layout = yes
+		max_dig_in = 1
+		mountaineer_battalion = {
+			soft_attack = 0.06
+			defense = 0.06
+			mountain = {
+				attack = 0.08
+				defence = 0.08
+				movement = 0.05
+			}
+		}
+		research_cost = 0.85
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1942
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# --- Rangers Spine ---
+
+	ranger_upgrade_1_technology = {
+		force_use_small_tech_layout = yes
+		recon_factor = 0.04
+		ranger_battalion = {
+			breakthrough = 0.05
+			max_organisation = 3
+			forest = {
+				attack = 0.06
+				movement = 0.08
+			}
+		}
+		path = {
+			leads_to_tech = ranger_upgrade_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1937
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1937
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ranger_upgrade_2_technology = {
+		force_use_small_tech_layout = yes
+		ranger_battalion = {
+			breakthrough = 0.06
+			defense = 0.04
+			hills = {
+				attack = 0.06
+				movement = 0.08
+			}
+		}
+		rangers_support = {
+			recon = 0.5
+		}
+		path = {
+			leads_to_tech = ranger_upgrade_3_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1939
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1939
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ranger_upgrade_3_technology = {
+		force_use_small_tech_layout = yes
+		attrition = -0.04
+		ranger_battalion = {
+			breakthrough = 0.06
+			soft_attack = 0.05
+			max_organisation = 3
+			forest = {
+				defence = 0.08
+			}
+		}
+		research_cost = 0.85
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1942
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# --- Shocktroopers & Sturmtruppen Spine ---
+
+	shocktroops_upgrade_1_technology = {
+		force_use_small_tech_layout = yes
+		shocktrooper_battalion = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+		}
+		sturmtruppe_battalion = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+		}
+		path = {
+			leads_to_tech = shocktroops_upgrade_2_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.75
+		start_year = 1936
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1936
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	shocktroops_upgrade_2_technology = {
+		force_use_small_tech_layout = yes
+		shocktrooper_battalion = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+			max_organisation = 2
+		}
+		sturmtruppe_battalion = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+			max_organisation = 2
+		}
+		path = {
+			leads_to_tech = flame_assault_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1938
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1938
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	flame_assault_technology = {
+		force_use_small_tech_layout = yes
+		shocktrooper_battalion = {
+			breakthrough = 0.05
+			urban_terrain = {
+				attack = 0.12
+			}
+			fort = {
+				attack = 0.12
+			}
+		}
+		sturmtruppe_battalion = {
+			breakthrough = 0.05
+			urban_terrain = {
+				attack = 0.12
+			}
+			fort = {
+				attack = 0.12
+			}
+		}
+		assault_engineers_support = {
+			urban_terrain = {
+				attack = 0.08
+			}
+			fort = {
+				attack = 0.08
+			}
+		}
+		path = {
+			leads_to_tech = shocktroops_upgrade_3_technology
+			research_cost_coeff = 1
+		}
+		research_cost = 0.85
+		start_year = 1940
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1940
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	shocktroops_upgrade_3_technology = {
+		force_use_small_tech_layout = yes
+		shocktrooper_battalion = {
+			soft_attack = 0.08
+			breakthrough = 0.08
+			default_morale = 0.05
+		}
+		sturmtruppe_battalion = {
+			soft_attack = 0.08
+			breakthrough = 0.08
+			default_morale = 0.05
+		}
+		research_cost = 0.85
+		start_year = 1942
+		folder = {
+			name = infantry_folder
+			position = {
+				x = 0
+				y = @1942
+			}
+		}
+		categories = {
+			infantry_weapons
+		}
+		ai_will_do = {
+			factor = 2
 		}
 	}
 }
