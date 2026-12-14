@@ -1,4 +1,4 @@
-sp_lfr_reward_scientist_xp = {
+sp_lfr_reward_scientist_xp_land = {
 	fire_only_once = yes
 	threshold = { min = 0 max = 100 }
 	weight = { base = 2 }
@@ -6,8 +6,67 @@ sp_lfr_reward_scientist_xp = {
 		token = sp_lfr_reward_option_scientist_xp
 		iteration_output = {
 			scientist_effects = {
-				add_scientist_xp = {
-					experience = sp_scientist_xp_gain.medium
+				if = {
+					limit = {
+						has_scientist_level = {
+							level < 5
+							specialization = specialization_land
+						}
+					}
+					add_scientist_xp = {
+						experience = constant:sp_scientist_xp_gain.medium
+						specialization = specialization_land
+					}
+				}
+			}
+		}
+	}
+}
+
+sp_lfr_reward_scientist_xp_air = {
+	fire_only_once = yes
+	threshold = { min = 0 max = 100 }
+	weight = { base = 2 }
+	option = {
+		token = sp_lfr_reward_option_scientist_xp
+		iteration_output = {
+			scientist_effects = {
+				if = {
+					limit = {
+						has_scientist_level = {
+							level < 5
+							specialization = specialization_air
+						}
+					}
+					add_scientist_xp = {
+						experience = constant:sp_scientist_xp_gain.medium
+						specialization = specialization_air
+					}
+				}
+			}
+		}
+	}
+}
+
+sp_lfr_reward_scientist_xp_nuclear = {
+	fire_only_once = yes
+	threshold = { min = 0 max = 100 }
+	weight = { base = 2 }
+	option = {
+		token = sp_lfr_reward_option_scientist_xp
+		iteration_output = {
+			scientist_effects = {
+				if = {
+					limit = {
+						has_scientist_level = {
+							level < 5
+							specialization = specialization_nuclear
+						}
+					}
+					add_scientist_xp = {
+						experience = constant:sp_scientist_xp_gain.medium
+						specialization = specialization_nuclear
+					}
 				}
 			}
 		}
@@ -21,8 +80,10 @@ sp_lfr_reward_major_progress = {
 	option = {
 		token = sp_lfr_reward_option_progress
 		iteration_output = {
-			project_effects = {
-				add_project_progress_ratio = sp_progress.gain.medium
+			country_effects = {
+				FROM = {
+					add_project_progress_ratio = constant:sp_progress.gain.medium
+				}
 			}
 		}
 	}
@@ -63,8 +124,10 @@ sp_lfr_reward_test_setback = {
 	option = {
 		token = sp_lfr_reward_option_accept_delay
 		iteration_output = {
-			project_effects = {
-				add_project_progress_ratio = sp_progress.loss.low
+			country_effects = {
+				FROM = {
+					add_project_progress_ratio = constant:sp_progress.loss.low
+				}
 			}
 		}
 	}
@@ -73,9 +136,9 @@ sp_lfr_reward_test_setback = {
 		iteration_output = {
 			country_effects = {
 				add_political_power = -35
-			}
-			project_effects = {
-				add_project_progress_ratio = sp_progress.gain.low
+				FROM = {
+					add_project_progress_ratio = constant:sp_progress.gain.low
+				}
 			}
 		}
 	}

@@ -4,7 +4,7 @@
 
 GER_balance_of_power_category = {
 	GER_bop_empower_general_staff = {
-		icon = GFX_decision_generic_army_support
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		cost = 50
 		days_re_enable = 120
@@ -33,7 +33,7 @@ GER_balance_of_power_category = {
 	}
 
 	GER_bop_expand_ss_privileges = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		cost = 50
 		days_re_enable = 120
@@ -63,7 +63,7 @@ GER_balance_of_power_category = {
 	}
 
 	GER_bop_resolve_failed_okw_reform = {
-		icon = GFX_decision_generic_army_support
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = {
 			has_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
@@ -221,6 +221,45 @@ GER_mefo_bills_category = {
 			custom_effect_tooltip = GER_mefo_stops_escalation_tt
 		}
 		ai_will_do = { base = 0 }
+	}
+
+	GER_issue_reichsbank_war_bonds = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		cost = 50
+		days_remove = 90
+		days_re_enable = 180
+		complete_effect = {
+			add_stability = -0.03
+		}
+		modifier = {
+			consumer_goods_factor = -0.05
+			production_speed_arms_factory_factor = 0.08
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	GER_audit_four_year_plan_spending = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		cost = 40
+		days_remove = 60
+		days_re_enable = 180
+		complete_effect = {
+			GER_bop_shift_wehrmacht_small = yes
+		}
+		modifier = {
+			industrial_capacity_factory = -0.04
+			consumer_goods_factor = -0.04
+			political_power_gain = 0.15
+		}
+		ai_will_do = { base = 1 }
 	}
 }
 
@@ -423,7 +462,7 @@ GER_plunder_economy_category = {
 
 GER_operational_planning_category = {
 	GER_mission_fall_weiss = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 75
@@ -446,7 +485,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_mission_fall_gelb = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 90
@@ -471,7 +510,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_barbarossa_mission_riga = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 60
@@ -494,7 +533,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_barbarossa_mission_minsk = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 60
@@ -517,7 +556,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_barbarossa_mission_kiev = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 95
@@ -541,7 +580,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_barbarossa_mission_moscow = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 160
@@ -563,7 +602,7 @@ GER_operational_planning_category = {
 			if = {
 				limit = { NOT = { has_country_flag = GER_barbarossa_winter_shock_fired } }
 				set_country_flag = GER_barbarossa_winter_shock_fired
-				country_event = { id = germany.204 hours = 2 }
+				country_event = { id = lfr_ger.5 hours = 2 }
 			}
 		}
 	}
@@ -644,7 +683,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_recruit_waffen_ss_nord = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = { has_country_flag = GER_ss_recruitment_unlocked }
 		available = {
@@ -662,7 +701,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_recruit_waffen_ss_west = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = { has_country_flag = GER_ss_recruitment_unlocked }
 		available = {
@@ -680,7 +719,7 @@ GER_operational_planning_category = {
 	}
 
 	GER_recruit_waffen_ss_ost = {
-		icon = GFX_decision_generic_military
+		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = { has_country_flag = GER_ss_recruitment_unlocked }
 		available = {
@@ -695,6 +734,113 @@ GER_operational_planning_category = {
 			army_experience = 20
 		}
 		ai_will_do = { base = 5 }
+	}
+
+	GER_panzer_maneuvers_grafenwoehr = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		visible = { has_war = no }
+		available = { has_manpower > 10000 }
+		cost = 40
+		days_remove = 60
+		days_re_enable = 180
+		modifier = {
+			army_armor_speed_factor = 0.05
+			org_loss_when_moving = -0.05
+		}
+		remove_effect = {
+			army_experience = 25
+			GER_bop_shift_wehrmacht_small = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_luftwaffe_trials_rechlin = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		allowed = { original_tag = GER }
+		visible = { has_war = no }
+		cost = 40
+		days_remove = 60
+		days_re_enable = 180
+		remove_effect = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = GER_luftwaffe_trials_rechlin
+				bonus = 0.50
+				uses = 1
+				category = light_fighter
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_westwall_construction_drive = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		visible = {
+			controls_state = 189
+			controls_state = 190
+		}
+		available = { has_war = no }
+		cost = 60
+		days_remove = 90
+		fire_only_once = yes
+		modifier = {
+			production_speed_bunker_factor = 0.25
+		}
+		remove_effect = {
+			189 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+			190 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+			402 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+			498 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 3 }
 	}
 }
 
