@@ -22,8 +22,12 @@ from typing import Callable
 import numpy as np
 from PIL import Image
 
+LAKE_SENTINEL = 254
+
 # Kanonisches Mapping von definition.csv-Terrain-Namen auf terrain.bmp-Palettenindizes
-# (abgeleitet aus common/terrain/00_terrain.txt und dem bestehenden terrain.bmp)
+# (abgeleitet aus common/terrain/00_terrain.txt und dem bestehenden terrain.bmp).
+# Seen ("lakes") erhalten keinen eigenen Index 14 (texture = 255 deaktiviert Interpolation),
+# sondern werden aus dem naechstgelegenen natuerlichen Land-Terrain befuellt.
 TERRAIN_TO_INDEX: dict[str, int] = {
     "plains": 0,
     "forest": 1,
@@ -37,7 +41,7 @@ TERRAIN_TO_INDEX: dict[str, int] = {
     "town": 13,
     "urban_terrain": 13,
     "metropolis": 13,
-    "lakes": 14,
+    "lakes": LAKE_SENTINEL,
     "ocean": 15,
     "jungle": 21,
 }
@@ -52,10 +56,55 @@ INDEX_TO_NAME: dict[int, str] = {
     11: "mountain",
     12: "deep_desert",
     13: "urban/town/metropolis",
-    14: "lakes",
+    14: "lakes (legacy)",
     15: "ocean",
     21: "jungle",
 }
+
+
+def fill_lakes_from_nearest_land(expected_terr: np.ndarray) -> np.ndarray:
+    """Ersetzt LAKE_SENTINEL-Pixel durch den Index des naechstgelegenen natuerlichen Land-Terrains."""
+    lake_mask = expected_terr == LAKE_SENTINEL
+    if not np.any(lake_mask):
+        return expected_terr
+
+    natural_land = (
+        (expected_terr != 13)
+        & (expected_terr != 14)
+        & (expected_terr != 15)
+        & (expected_terr != LAKE_SENTINEL)
+        & (expected_terr != 255)
+    )
+    if not np.any(natural_land):
+        return np.where(lake_mask, np.uint8(0), expected_terr)
+
+    try:
+        from scipy.ndimage import distance_transform_edt
+
+        iy, ix = distance_transform_edt(
+            ~natural_land, return_distances=False, return_indices=True
+        )
+        filled = expected_terr[iy, ix]
+        return np.where(lake_mask, filled, expected_terr)
+    except ImportError:
+        # Pure-NumPy 4-Nachbar-Dilatation als Fallback ohne SciPy
+        filled = np.where(natural_land, expected_terr, np.uint8(255))
+        remaining = lake_mask.copy()
+        while np.any(remaining):
+            prev_remaining = int(np.sum(remaining))
+            up = np.pad(filled[:-1, :], ((1, 0), (0, 0)), constant_values=255)
+            dn = np.pad(filled[1:, :], ((0, 1), (0, 0)), constant_values=255)
+            lt = np.pad(filled[:, :-1], ((0, 0), (1, 0)), constant_values=255)
+            rt = np.pad(filled[:, 1:], ((0, 0), (0, 1)), constant_values=255)
+            for nb in (up, dn, lt, rt):
+                take = (filled == 255) & (nb != 255)
+                if np.any(take):
+                    filled[take] = nb[take]
+            remaining = lake_mask & (filled == 255)
+            if int(np.sum(remaining)) == prev_remaining:
+                break
+        out = np.where(lake_mask, filled, expected_terr)
+        return np.where(out == 255, np.uint8(0), out)
 
 
 def find_mod_root() -> Path:
@@ -127,6 +176,8 @@ def sync_terrain(
     if unmapped_count > 0:
         log(f"WARNUNG: {unmapped_count} Pixel haben keine gültige Zuordnung und behalten ihren alten Wert.")
         expected_terr = np.where(unmapped_mask, curr_terr, expected_terr)
+
+    expected_terr = fill_lakes_from_nearest_land(expected_terr)
 
     diff_mask = curr_terr != expected_terr
     changed_pixels = int(np.sum(diff_mask))
