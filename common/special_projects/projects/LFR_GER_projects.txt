@@ -1,0 +1,429 @@
+########################################
+# LFR Germany Special Projects (Land, Air, Rocket & Nuclear - NO Naval)
+########################################
+
+sp_ger_e_series_tank = {
+	specialization = specialization_land
+	icon = GFX_sp_land_land_cruiser
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_e_series
+				has_completed_focus = GER_koenigstiger
+				has_completed_focus = GER_wunderwaffe
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ger_e_series_tank
+				bonus = 2.0
+				ahead_reduction = 2.0
+				uses = 2
+				technology = ger_medium_tank_e50_chassis_technology
+				technology = ger_heavy_tank_e100_chassis_technology
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_armor_defence_factor = 0.08 tooltip = army_armor_defence_factor_tt }
+			mio:GER_henschel_organization = { add_mio_funds = 500 }
+			mio:GER_porsche_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_infrared_vampir = {
+	specialization = specialization_land
+	icon = GFX_sp_artillery_aerial_infrared_night_vision_medium
+	project_tags = { sp_tag_tank sp_tag_radar }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_night_vision
+				has_tech = night_vision_1_technology
+				date > 1942.6.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			set_technology = { night_vision_2_technology = 1 }
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_land_night_attack = 0.20 tooltip = land_night_attack_tt }
+			add_to_variable = { GER_wehrmacht_recon_factor = 0.12 tooltip = recon_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_super_heavy_artillery = {
+	specialization = specialization_land
+	icon = GFX_sp_land_large_caliber_kinetic_energy_sabot
+	project_tags = { sp_tag_artillery }
+
+	ai_will_do = { base = 3 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_bigger_means_better
+				has_completed_focus = GER_artillery_bombardment
+				date > 1940.6.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_artillery_attack_factor = 0.10 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.06 tooltip = breakthrough_factor_tt }
+			mio:GER_krupp_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_turbojet_me262 = {
+	specialization = specialization_air
+	icon = GFX_sp_air_axial_jet_engine
+	project_tags = { sp_tag_aircraft sp_tag_jet }
+
+	ai_will_do = { base = 6 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_experiments_with_turbojet_engines
+				has_completed_focus = GER_gen_3_fighter
+				date > 1942.1.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ger_turbojet_me262
+				bonus = 2.0
+				ahead_reduction = 2.0
+				uses = 2
+				technology = ger_jet_fighter_1_technology
+				technology = ger_jet_fighter_2_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_agility = 0.10 }
+			add_to_variable = { GER_luftwaffe_attack = 0.10 }
+			mio:GER_messerschmitt_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_fritz_x_glide_bomb = {
+	specialization = specialization_air
+	icon = GFX_sp_air_earthshaker_bomb
+	project_tags = { sp_tag_guided_bomb sp_tag_bomb }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_fritz_x
+				has_completed_focus = GER_big_machines
+				date > 1941.6.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_ground_attack = 0.10 }
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.12 }
+			mio:GER_dornier_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_v2_aggregat_4 = {
+	specialization = specialization_air
+	icon = GFX_sp_air_jet_engine
+	project_tags = { sp_tag_rocket }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_rocket_production
+				has_completed_focus = GER_herresversuchsanstalt_peenemuende
+				date > 1942.6.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			172 = {
+				add_building_construction = { type = rocket_site level = 2 instant_build = yes }
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.18 }
+			add_war_support = 0.05
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_amerikabomber_jet = {
+	specialization = specialization_air
+	icon = GFX_sp_air_intercontinental_bomber
+	project_tags = { sp_tag_aircraft sp_tag_jet }
+
+	ai_will_do = { base = 3 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_arado_ar_234
+				has_completed_focus = GER_flaechenbombardement
+				date > 1943.1.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ger_amerikabomber_jet
+				bonus = 2.0
+				ahead_reduction = 2.0
+				uses = 1
+				technology = ger_jet_tac_bomber_1_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_range_factor = 0.15 }
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.15 }
+			mio:GER_heinkel_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_heavy_water_uranverein = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_commercial_nuclear_reactor
+	project_tags = { sp_tag_nuclear_power }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = GER_wunderwaffe
+				date > 1941.6.1
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_research_speed_factor = 0.08 tooltip = research_speed_factor_tt }
+			add_to_variable = { GER_mefo_bills_factory_energy_consumption = -0.15 tooltip = factory_energy_consumption_tt }
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.5 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_ger_nuclear_bomb = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_commercial_nuclear_reactor
+	project_tags = { sp_tag_nuclear_warfare }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = GER
+	}
+
+	available = {
+		FROM = {
+			is_special_project_completed = sp:sp_ger_heavy_water_uranverein
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 3
+	}
+
+	prototype_time = sp_time.prototype.very_long
+	complexity = sp_complexity.insane
+
+	project_output = {
+		country_effects = {
+			175 = {
+				add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+			}
+			add_war_support = 0.15
+			add_political_power = 150
+			set_country_flag = early_nuclear_raid_unlock
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}

@@ -5,35 +5,35 @@ scripted_gui = {
 		effects = {
 			GER_weisung_nr_1_button_click = {
 				set_global_flag = GER_weisung_nr_1
+				declare_war_on = {
+					target = POL
+					type = annex_everything
+				}
+				activate_mission = GER_mission_fall_weiss
+				add_timed_idea = {
+					idea = GER_fall_weiss_blitz
+					days = 60
+				}
 			}
 			GER_weisung_nr_10a_button_click = {
 				every_state = {
 					limit = {
 						is_owned_by = DMZ
 						OR = {
-							state = 135
-							state = 174
-							state = 353
-							state = 417
-							state = 418
-							state = 27
-							state = 38
-							state = 294
-							state = 347
-							state = 419
-							state = 420
-							state = 421
-							state = 422
-							state = 486
-							state = 487
-							state = 488
-							state = 489
-							state = 490
-							state = 491
-							state = 492
+							state = 135 state = 174 state = 353 state = 417 state = 418
+							state = 27 state = 38 state = 294 state = 347
+							state = 419 state = 420 state = 421 state = 422
+							state = 486 state = 487 state = 488 state = 489
+							state = 490 state = 491 state = 492
 						}
 					}
 					transfer_state_to = GER
+					set_compliance = 40
+					set_resistance = 10
+				}
+				add_timed_idea = {
+					idea = GER_weseruebung_momentum
+					days = 90
 				}
 				set_global_flag = GER_weisung_nr_10a
 			}
@@ -42,168 +42,168 @@ scripted_gui = {
 					limit = {
 						is_owned_by = DMZ
 						OR = {
-							state = 93
-							state = 211
-							state = 259
-							state = 317
-							state = 333
-							state = 338
-							state = 414
-							state = 415
-							state = 416
+							state = 93 state = 211 state = 259 state = 317
+							state = 333 state = 338 state = 414 state = 415 state = 416
 						}
 					}
 					transfer_state_to = GER
+					set_compliance = 35
+					set_resistance = 12
+				}
+				if = {
+					limit = { NOT = { has_war_with = FRA } }
+					declare_war_on = {
+						target = FRA
+						type = annex_everything
+					}
+				}
+				activate_mission = GER_mission_fall_gelb
+				add_timed_idea = {
+					idea = GER_fall_gelb_sichelschnitt
+					days = 75
 				}
 				set_global_flag = GER_weisung_nr_11
 			}
 			GER_weisung_nr_31_button_click = {
 				set_global_flag = GER_weisung_nr_31
+				add_ideas = GER_mediterranean_supremacy
+				ITA = {
+					add_ideas = GER_mediterranean_supremacy
+					add_political_power = 100
+				}
+				add_fuel = 200000
 			}
 			GER_weisung_nr_17_button_click = {
 				set_global_flag = GER_weisung_nr_17
+				add_timed_idea = {
+					idea = GER_adlertag_offensive
+					days = 150
+				}
+				GER_luftwaffe_dynamic_modifier_tt = yes
+				add_to_variable = { GER_luftwaffe_air_sup_eff = 0.05 }
+				add_to_variable = { GER_luftwaffe_strat_bombing = 0.08 }
 			}
 			GER_weisung_nr_19b_button_click = {
 				set_global_flag = GER_weisung_nr_19b
+				add_political_power = 75
+				GER_economy_dynamic_modifier_tt = yes
+				add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+				every_controlled_state = {
+					limit = { is_core_of = FRA NOT = { is_core_of = GER } }
+					add_compliance = 15
+				}
 			}
 			GER_weisung_nr_20_button_click = {
 				set_global_flag = GER_weisung_nr_20
+				declare_war_on = {
+					target = GRE
+					type = annex_everything
+				}
 			}
 			GER_weisung_nr_21_button_click = {
 				set_global_flag = GER_weisung_nr_21
+				declare_war_on = {
+					target = SOV
+					type = annex_everything
+				}
+				GER_initialize_barbarossa_campaign = yes
 			}
 			GER_weisung_nr_22b_button_click = {
 				set_global_flag = GER_weisung_nr_22b
+				ITA = {
+					if = {
+						limit = { GER = { has_war_with = FRA } NOT = { has_war_with = FRA } }
+						add_to_war = { targeted_alliance = GER enemy = FRA }
+					}
+					if = {
+						limit = { GER = { has_war_with = ENG } NOT = { has_war_with = ENG } }
+						add_to_war = { targeted_alliance = GER enemy = ENG }
+					}
+					add_war_support = 0.08
+				}
+				add_political_power = 50
 			}
 			GER_weisung_nr_26_button_click = {
 				set_global_flag = GER_weisung_nr_26
+				declare_war_on = {
+					target = YUG
+					type = annex_everything
+				}
 			}
 			GER_weisung_nr_28_button_click = {
 				set_global_flag = GER_weisung_nr_28
+				add_ideas = GER_merkur_gruene_teufel
+				ITA = { add_ideas = GER_merkur_gruene_teufel }
 			}
 			GER_weisung_nr_35a_button_click = {
 				set_global_flag = GER_weisung_nr_35a
+				add_ideas = GER_taifun_triumph
+				add_war_support = 0.10
+				add_stability = 0.10
 			}
 			GER_weisung_nr_40_button_click = {
 				set_global_flag = GER_weisung_nr_40
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 97 state = 342 state = 501 state = 354
+							state = 317 state = 333 state = 93 state = 184
+							state = 181 state = 182 state = 135 state = 27
+							state = 38 state = 422
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = GER_atlantikwall_state_modifier
+						scope = GER
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_coastal = yes }
+					}
+				}
 			}
 			GER_weisung_nr_63_button_click = {
 				set_global_flag = GER_weisung_nr_63
+				add_ideas = GER_volkssturm_mobilization
+				add_manpower = 350000
+				add_equipment_to_stockpile = {
+					type = infantry_weapon_archetype
+					amount = 25000
+					producer = GER
+				}
 			}
 		}
 		triggers = {
-			GER_weisung_nr_1_button_click_enabled = {
-				GER_weisung_nr_1_trigger = yes
-			}
-			GER_weisung_nr_1_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_1
-				}
-			}
-			GER_weisung_nr_10a_button_click_enabled = {
-				GER_weisung_nr_10a_trigger = yes
-			}
-			GER_weisung_nr_10a_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_10a
-				}
-			}
-			GER_weisung_nr_11_button_click_enabled = {
-				GER_weisung_nr_11_trigger = yes
-			}
-			GER_weisung_nr_11_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_11
-				}
-			}
-			GER_weisung_nr_31_button_click_enabled = {
-				GER_weisung_nr_31_trigger = yes
-			}
-			GER_weisung_nr_31_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_31
-				}
-			}
-			GER_weisung_nr_17_button_click_enabled = {
-				GER_weisung_nr_17_trigger = yes
-			}
-			GER_weisung_nr_17_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_17
-				}
-			}
-			GER_weisung_nr_19b_button_click_enabled = {
-				GER_weisung_nr_19b_trigger = yes
-			}
-			GER_weisung_nr_19b_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_19b
-				}
-			}
-			GER_weisung_nr_20_button_click_enabled = {
-				GER_weisung_nr_20_trigger = yes
-			}
-			GER_weisung_nr_20_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_20
-				}
-			}
-			GER_weisung_nr_21_button_click_enabled = {
-				GER_weisung_nr_21_trigger = yes
-			}
-			GER_weisung_nr_21_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_21
-				}
-			}
-			GER_weisung_nr_22b_button_click_enabled = {
-				GER_weisung_nr_22b_trigger = yes
-			}
-			GER_weisung_nr_22b_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_22b
-				}
-			}
-			GER_weisung_nr_26_button_click_enabled = {
-				GER_weisung_nr_26_trigger = yes
-			}
-			GER_weisung_nr_26_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_26
-				}
-			}
-			GER_weisung_nr_28_button_click_enabled = {
-				GER_weisung_nr_28_trigger = yes
-			}
-			GER_weisung_nr_28_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_28
-				}
-			}
-			GER_weisung_nr_35a_button_click_enabled = {
-				GER_weisung_nr_35a_trigger = yes
-			}
-			GER_weisung_nr_35a_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_35a
-				}
-			}
-			GER_weisung_nr_40_button_click_enabled = {
-				GER_weisung_nr_40_trigger = yes
-			}
-			GER_weisung_nr_40_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_40
-				}
-			}
-			GER_weisung_nr_63_button_click_enabled = {
-				GER_weisung_nr_63_trigger = yes
-			}
-			GER_weisung_nr_63_button_visible = {
-				NOT = {
-					has_global_flag = GER_weisung_nr_63
-				}
-			}
+			GER_weisung_nr_1_button_click_enabled = { GER_weisung_nr_1_trigger = yes }
+			GER_weisung_nr_1_button_visible = { NOT = { has_global_flag = GER_weisung_nr_1 } }
+			GER_weisung_nr_10a_button_click_enabled = { GER_weisung_nr_10a_trigger = yes }
+			GER_weisung_nr_10a_button_visible = { NOT = { has_global_flag = GER_weisung_nr_10a } }
+			GER_weisung_nr_11_button_click_enabled = { GER_weisung_nr_11_trigger = yes }
+			GER_weisung_nr_11_button_visible = { NOT = { has_global_flag = GER_weisung_nr_11 } }
+			GER_weisung_nr_31_button_click_enabled = { GER_weisung_nr_31_trigger = yes }
+			GER_weisung_nr_31_button_visible = { NOT = { has_global_flag = GER_weisung_nr_31 } }
+			GER_weisung_nr_17_button_click_enabled = { GER_weisung_nr_17_trigger = yes }
+			GER_weisung_nr_17_button_visible = { NOT = { has_global_flag = GER_weisung_nr_17 } }
+			GER_weisung_nr_19b_button_click_enabled = { GER_weisung_nr_19b_trigger = yes }
+			GER_weisung_nr_19b_button_visible = { NOT = { has_global_flag = GER_weisung_nr_19b } }
+			GER_weisung_nr_20_button_click_enabled = { GER_weisung_nr_20_trigger = yes }
+			GER_weisung_nr_20_button_visible = { NOT = { has_global_flag = GER_weisung_nr_20 } }
+			GER_weisung_nr_21_button_click_enabled = { GER_weisung_nr_21_trigger = yes }
+			GER_weisung_nr_21_button_visible = { NOT = { has_global_flag = GER_weisung_nr_21 } }
+			GER_weisung_nr_22b_button_click_enabled = { GER_weisung_nr_22b_trigger = yes }
+			GER_weisung_nr_22b_button_visible = { NOT = { has_global_flag = GER_weisung_nr_22b } }
+			GER_weisung_nr_26_button_click_enabled = { GER_weisung_nr_26_trigger = yes }
+			GER_weisung_nr_26_button_visible = { NOT = { has_global_flag = GER_weisung_nr_26 } }
+			GER_weisung_nr_28_button_click_enabled = { GER_weisung_nr_28_trigger = yes }
+			GER_weisung_nr_28_button_visible = { NOT = { has_global_flag = GER_weisung_nr_28 } }
+			GER_weisung_nr_35a_button_click_enabled = { GER_weisung_nr_35a_trigger = yes }
+			GER_weisung_nr_35a_button_visible = { NOT = { has_global_flag = GER_weisung_nr_35a } }
+			GER_weisung_nr_40_button_click_enabled = { GER_weisung_nr_40_trigger = yes }
+			GER_weisung_nr_40_button_visible = { NOT = { has_global_flag = GER_weisung_nr_40 } }
+			GER_weisung_nr_63_button_click_enabled = { GER_weisung_nr_63_trigger = yes }
+			GER_weisung_nr_63_button_visible = { NOT = { has_global_flag = GER_weisung_nr_63 } }
 		}
 	}
 }

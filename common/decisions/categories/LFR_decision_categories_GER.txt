@@ -1,6 +1,6 @@
 GER_reform_the_okw = {
 	icon = GFX_reform_the_okw
-	priority = 2
+	priority = 12
 	visible_when_empty = yes
 	scripted_gui = GER_okw_scripted_decision_ui
 	allowed = {
@@ -11,9 +11,63 @@ GER_reform_the_okw = {
 	}
 }
 
+GER_balance_of_power_category = {
+	icon = GFX_decision_category_power_struggle
+	priority = 11
+	allowed = {
+		original_tag = GER
+	}
+	visible = {
+		has_power_balance = { id = GER_power_balance }
+	}
+}
+
+GER_mefo_bills_category = {
+	icon = GFX_decision_category_generic_economy
+	priority = 10
+	allowed = {
+		original_tag = GER
+	}
+	visible = {
+		always = yes
+	}
+}
+
+GER_operational_planning_category = {
+	icon = GFX_decision_category_military_operation
+	priority = 9
+	allowed = {
+		original_tag = GER
+	}
+	visible = {
+		OR = {
+			has_completed_focus = GER_fall_weiss
+			has_completed_focus = GER_prepare_the_final_blow
+			has_completed_focus = GER_expand_the_ss
+			has_war = yes
+		}
+	}
+}
+
+GER_plunder_economy_category = {
+	icon = GFX_decision_category_generic_industry
+	priority = 8
+	allowed = {
+		original_tag = GER
+	}
+	visible = {
+		OR = {
+			has_war = yes
+			has_country_flag = GER_mefo_rollover_active
+			has_completed_focus = GER_exploit_foreign_workers
+			has_completed_focus = GER_generalplan_ost
+		}
+	}
+}
+
 GER_autarky_category = {
 	icon = GFX_decision_category_generic_industry
-	priority = 1
+	priority = 7
 	visible_when_empty = yes
 	allowed = {
 		original_tag = GER

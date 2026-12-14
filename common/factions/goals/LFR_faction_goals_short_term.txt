@@ -1014,3 +1014,33 @@ faction_goal_LFR_comintern_artillery_god_of_war = {
 		base = 20
 	}
 }
+
+faction_goal_LFR_axis_grossdeutschland = {
+	name = faction_goal_LFR_axis_grossdeutschland_name
+	description = faction_goal_LFR_axis_grossdeutschland_desc
+	category = short_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = {
+		has_faction_template = faction_template_axis
+	}
+	completed = {
+		199 = { is_controlled_by_ROOT_or_ally = yes } # Vienna
+		119 = { is_controlled_by_ROOT_or_ally = yes } # Prague
+		305 = { is_controlled_by_ROOT_or_ally = yes } # Danzig
+	}
+	complete_effect = {
+		add_faction_initiative = 2
+		add_faction_power_projection = 250
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_LFR_axis_grossdeutschland } }
+				army_experience = 35
+				add_political_power = 50
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+	}
+}

@@ -1,36 +1,13 @@
+########################################
+# LFR Germany Characters: Leaders, Advisors, Field Marshals, Generals, High Command & Scientists (NO Naval)
+########################################
+
 characters = {
-	GER_wilhelm_pieck = {
-		name = GER_wilhelm_pieck
-		portraits = {
-			civilian = {
-				large = GFX_portrait_GER_wilhelm_pieck
-			}
-		}
-		country_leader = {
-			ideology = stalinism
-			expire = "1965.1.1.1"
-			id = -1
-		}
-	}
-	GER_konrad_adenauer = {
-		name = GER_konrad_adenauer
-		portraits = {
-			civilian = {
-				large = GFX_portrait_GER_konrad_adenauer
-			}
-		}
-		country_leader = {
-			ideology = conservatism
-			expire = "1965.1.1.1"
-			id = -1
-		}
-	}
+	### Country Leaders
 	GER_adolf_hitler = {
 		name = GER_adolf_hitler
 		portraits = {
-			civilian = {
-				large = GFX_portrait_GER_adolf_hitler
-			}
+			civilian = { large = GFX_portrait_GER_adolf_hitler }
 		}
 		country_leader = {
 			ideology = nazism
@@ -38,34 +15,89 @@ characters = {
 			id = -1
 		}
 	}
+	GER_konrad_adenauer = {
+		name = GER_konrad_adenauer
+		portraits = {
+			civilian = { large = GFX_portrait_GER_konrad_adenauer }
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	GER_wilhelm_pieck = {
+		name = GER_wilhelm_pieck
+		portraits = {
+			civilian = { large = GFX_portrait_GER_wilhelm_pieck }
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### Political Advisors
 	GER_hjalmar_schacht = {
 		name = GER_hjalmar_schacht
+		portraits = {
+			civilian = { small = GFX_idea_hjalmar_schacht }
+		}
 		advisor = {
 			slot = political_advisor
 			idea_token = GER_hjalmar_schacht
 			cost = 75
-			allowed = {
-				original_tag = GER
-			}
+			allowed = { original_tag = GER }
 			available = {
 				has_completed_focus = GER_four_year_plan
+				NOT = { has_country_flag = GER_schacht_retired }
 			}
-			visible = {
-				always = yes
-			}
-			traits = {
-				GER_mefo_bills_architect_trait
-			}
+			traits = { GER_mefo_bills_architect_trait }
 		}
+	}
+	GER_hermann_goring = {
+		name = GER_hermann_goring
 		portraits = {
 			civilian = {
-				large = GFX_portrait_unknown
-				small = "gfx/interface/ideas/idea_hjalmar_schacht.dds"
+				large = GFX_portrait_GER_hermann_goring
+				small = GFX_portrait_GER_hermann_goring_civilian_small
 			}
 			army = {
-				large = GFX_portrait_unknown
-				small = "gfx/interface/ideas/idea_hjalmar_schacht.dds"
+				large = GFX_portrait_GER_hermann_goring
+				small = GFX_portrait_GER_hermann_goring_small
 			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = goring
+			cost = 125
+			allowed = { original_tag = GER }
+			available = { has_completed_focus = GER_four_year_plan }
+			traits = { GER_vierjahresplan_beauftragter }
+		}
+	}
+	GER_fritz_todt = {
+		name = GER_fritz_todt
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_fritz_todt
+				small = GFX_portrait_GER_fritz_todt_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = todt
+			cost = 125
+			allowed = { original_tag = GER }
+			available = {
+				OR = {
+					has_completed_focus = GER_reichsautobahn
+					has_completed_focus = GER_organization_todt
+					date > 1938.1.1
+				}
+			}
+			traits = { GER_organisation_todt_chief }
 		}
 	}
 	GER_albert_speer = {
@@ -75,26 +107,334 @@ characters = {
 				large = GFX_portrait_GER_albert_speer
 				small = GFX_portrait_GER_albert_speer_small
 			}
-			army = {
-				large = GFX_portrait_GER_albert_speer
-				small = GFX_portrait_GER_albert_speer_small
-			}
 		}
 		advisor = {
 			slot = political_advisor
 			idea_token = speer
-			allowed = {
-				original_tag = GER
+			cost = 100
+			allowed = { original_tag = GER }
+			available = { has_completed_focus = GER_appoint_speer }
+			traits = { GER_armament_genius }
+		}
+	}
+	GER_heinrich_himmler = {
+		name = GER_heinrich_himmler
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_heinrich_himmler
+				small = GFX_portrait_GER_heinrich_himmler_small
 			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = himmler
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_reichsfuehrer_ss_trait }
+		}
+	}
+	GER_joseph_goebbels = {
+		name = GER_joseph_goebbels
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_joseph_goebbels
+				small = GFX_portrait_GER_joseph_goebbels_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = goebbels
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_propaganda_master_trait }
+		}
+	}
+	GER_martin_bormann = {
+		name = GER_martin_bormann
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_martin_bormann
+				small = GFX_portrait_GER_martin_bormann_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = bormann
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_party_chancellor_trait }
+		}
+	}
+	GER_walther_funk = {
+		name = GER_walther_funk
+		portraits = {
+			civilian = { small = GFX_idea_walther_funk }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = funk
+			cost = 125
+			allowed = { original_tag = GER }
 			available = {
-				has_completed_focus = GER_appoint_speer
+				OR = {
+					has_completed_focus = GER_war_economy
+					has_completed_focus = GER_schlattmann_programm
+				}
 			}
-			visible = {
-				always = yes
+			traits = { GER_war_economist_trait }
+		}
+	}
+	GER_wilhelm_canaris = {
+		name = GER_wilhelm_canaris
+		portraits = {
+			army = { small = GFX_idea_ger_wilhelm_canaris }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = canaris
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_abwehr_chief_trait }
+		}
+	}
+	GER_ludwig_beck = {
+		name = GER_ludwig_beck
+		portraits = {
+			army = { small = GFX_idea_ludwig_beck }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ludwig_beck
+			cost = 100
+			allowed = { original_tag = GER }
+			available = { NOT = { has_country_flag = GER_beck_retired } }
+			traits = { GER_generalstab_chief_trait }
+		}
+	}
+
+	### Field Marshals
+	GER_gerd_von_rundstedt = {
+		name = GER_gerd_von_rundstedt
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gerd_von_rundstedt
+				small = GFX_idea_GER_gerd_von_rundstedt
 			}
-			traits = {
-				GER_armament_genius
+		}
+		field_marshal = {
+			traits = { old_guard defensive_doctrine thorough_planner urban_assault_specialist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	GER_fedor_von_bock = {
+		name = GER_fedor_von_bock
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_fedor_von_bock
+				small = GFX_idea_GER_fedor_von_bock
 			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine harsh_leader fast_planner trait_reckless }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	GER_erich_von_manstein = {
+		name = GER_erich_von_manstein
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erich_von_manstein
+				small = GFX_idea_GER_erich_von_manstein
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist armor_officer panzer_leader trickster skilled_staffer }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = theorist
+			idea_token = manstein_theorist
+			cost = 150
+			allowed = { original_tag = GER }
+			traits = { GER_theorist_blitzkrieg }
+		}
+	}
+	GER_gunther_von_kluge = {
+		name = GER_gunther_von_kluge
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gunther_von_kluge
+				small = GFX_portrait_GER_gunther_von_kluge_small
+			}
+		}
+		field_marshal = {
+			traits = { career_officer offensive_doctrine armor_officer infantry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = kluge_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_infantry_trait }
+		}
+	}
+	GER_walter_model = {
+		name = GER_walter_model
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_walter_model
+				small = GFX_portrait_GER_walter_model_small
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist defensive_doctrine unyielding_defender organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = model_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_defense_trait }
+		}
+	}
+	GER_albert_kesselring = {
+		name = GER_albert_kesselring
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_albert_kesselring
+				small = GFX_idea_GER_albert_kesselring
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist defensive_doctrine organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = kesselring_air
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_air_chief_all_weather_trait }
+		}
+	}
+
+	### Corps Commanders
+	GER_heinz_guderian = {
+		name = GER_heinz_guderian
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_heinz_guderian
+				small = GFX_idea_heinz_guderian
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist armor_officer panzer_leader panzer_expert trickster }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = guderian_hc
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_hc_panzer_trait }
+		}
+	}
+	GER_erwin_rommel = {
+		name = GER_erwin_rommel
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erwin_rommel
+				small = GFX_idea_GER_erwin_rommel
+			}
+		}
+		corps_commander = {
+			traits = { media_personality armor_officer panzer_leader desert_fox trickster trait_reckless }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	GER_hermann_hoth = {
+		name = GER_hermann_hoth
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hermann_hoth
+				small = GFX_idea_GER_herman_hoth
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader winter_specialist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+	GER_ewald_von_kleist = {
+		name = GER_ewald_von_kleist
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_ewald_von_kleist
+				small = GFX_idea_GER_ewald_von_kleist
+			}
+		}
+		corps_commander = {
+			traits = { career_officer armor_officer panzer_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	GER_friedrich_paulus = {
+		name = GER_friedrich_paulus
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_friedrich_paulus
+				small = GFX_idea_GER_friedrich_paulus
+			}
+		}
+		corps_commander = {
+			traits = { career_officer organizer urban_assault_specialist trait_cautious }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
 		}
 	}
 	GER_sepp_dietrich = {
@@ -106,74 +446,211 @@ characters = {
 			}
 		}
 		corps_commander = {
-			skill = 1
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-
-			visible = {
-				always = yes
-			}
+			traits = { politically_connected armor_officer panzer_leader harsh_leader aggressive_assaulter }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = dietrich_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_ss_armor_trait }
 		}
 	}
-	GER_heinz_guderian = {
-		name = GER_heinz_guderian
+	GER_paul_hausser = {
+		name = GER_paul_hausser
 		portraits = {
 			army = {
-				large = GFX_portrait_GER_heinz_guderian
-				small = GFX_idea_heinz_guderian
+				large = GFX_portrait_GER_paul_hausser
+				small = GFX_idea_GER_paul_hausser
 			}
 		}
 		corps_commander = {
-			skill = 1
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-
-			visible = {
-				always = yes
-			}
+			traits = { armor_officer panzer_leader urban_assault_specialist organizer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
 		}
 	}
-	GER_walter_model = {
-		name = GER_walter_model
+	GER_kurt_student = {
+		name = GER_kurt_student
 		portraits = {
 			army = {
-				large = GFX_portrait_GER_walter_model
-				small = GFX_portrait_GER_walter_model_small
+				large = GFX_portrait_GER_kurt_student
+				small = GFX_idea_GER_kurt_student
 			}
 		}
-		corps_commander = { 
-			skill = 1
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-			visible = {
-				always = yes
-			}
+		corps_commander = {
+			traits = { commando infantry_officer trait_reckless }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
 		}
-	}
-	GER_gunther_von_kluge = {
-		name = GER_gunther_von_kluge
-		portraits = {
-			army = {
-				large = GFX_portrait_GER_gunther_von_kluge
-				small = GFX_portrait_GER_gunther_von_kluge_small
-			}
-		}
-		corps_commander = { 
-			skill = 1
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-			visible = {
-				always = yes
-			}
+		advisor = {
+			slot = high_command
+			idea_token = student_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_commando_trait }
 		}
 	}
 
+	### Military Staff, Chiefs & Theorists (No Naval)
+	GER_erhard_milch = {
+		name = GER_erhard_milch
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erhard_milch
+				small = GFX_idea_GER_erhard_milch
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = milch_air
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_air_chief_production_trait }
+		}
+	}
+	GER_franz_halder = {
+		name = GER_franz_halder
+		portraits = {
+			army = { small = GFX_idea_franz_halder }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = franz_halder
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_generalstab_chief_trait }
+		}
+	}
+	GER_walther_von_brauchitsch = {
+		name = GER_walther_von_brauchitsch
+		portraits = {
+			army = { small = GFX_idea_walther_von_brauchitsch }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = brauchitsch
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_army_chief_maneuver_trait }
+		}
+	}
+	GER_wilhelm_keitel = {
+		name = GER_wilhelm_keitel
+		portraits = {
+			army = { small = GFX_idea_wilhelm_keitel }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = keitel_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_okw_chief_trait }
+		}
+	}
+	GER_wolfram_von_richthofen = {
+		name = GER_wolfram_von_richthofen
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_wolfram_von_richthofen
+				small = GFX_idea_GER_wolfram_freiherr_von_richthofen
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = richthofen_theorist
+			cost = 125
+			allowed = { original_tag = GER }
+			traits = { GER_theorist_air_warfare }
+		}
+	}
+	GER_hugo_sperrle = {
+		name = GER_hugo_sperrle
+		portraits = {
+			army = { small = GFX_idea_hugo_sperrle }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sperrle_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_bomber_trait }
+		}
+	}
+	GER_adolf_galland = {
+		name = GER_adolf_galland
+		portraits = {
+			army = { small = GFX_idea_GER_albert_kesselring }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = galland_hc
+			cost = 100
+			allowed = { original_tag = GER }
+			traits = { GER_hc_air_superiority_trait }
+		}
+	}
+
+	### Scientists (Land, Air & Nuclear Special Projects - NO Naval)
+	GER_ferdinand_porsche = {
+		name = GER_ferdinand_porsche
+		portraits = {
+			army = { large = GFX_portrait_GER_ferdinand_porsche }
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = { specialization_land = 2 }
+		}
+	}
+	GER_erwin_aders = {
+		name = GER_erwin_aders
+		portraits = {
+			army = { large = GFX_portrait_GER_erwin_aders }
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_fast_learner }
+			skills = { specialization_land = 2 }
+		}
+	}
+	GER_wernher_von_braun = {
+		name = GER_wernher_von_braun
+		portraits = {
+			army = { large = GFX_portrait_GER_wernher_von_braun }
+		}
+		scientist = {
+			traits = { scientist_trait_rocketry_specialist scientist_trait_genius }
+			skills = { specialization_air = 3 }
+		}
+	}
+	GER_kurt_tank = {
+		name = GER_kurt_tank
+		portraits = {
+			army = { large = GFX_portrait_GER_kurt_tank }
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_jet_expert }
+			skills = { specialization_air = 2 }
+		}
+	}
+	GER_werner_heisenberg = {
+		name = GER_werner_heisenberg
+		portraits = {
+			army = { large = GFX_portrait_GER_werner_heisenberg }
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = { specialization_nuclear = 3 }
+		}
+	}
 }

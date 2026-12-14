@@ -58,6 +58,7 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_anschluss
 		icon = GFX_anschluss
@@ -69,7 +70,7 @@ focus_tree = {
 		}
 		relative_position_id = GER_rhineland
 		available = {
-			date > 1937.1.1
+			date > 1937.5.1
 		}
 		ai_will_do = {
 			factor = 10
@@ -94,14 +95,14 @@ focus_tree = {
 			add_political_power = 75
 			add_war_support = 0.05
 			add_threat = 5
+			set_country_flag = GER_austrian_gold_available
+			custom_effect_tooltip = GER_unlock_gold_seizure_austria_tt
 			hidden_effect = {
-				news_event = {
-					hours = 0
-					id = news.2
-				}
+				news_event = { hours = 0 id = news.2 }
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_demand_sudetenland
 		icon = GFX_demand_sudetenland
@@ -114,6 +115,7 @@ focus_tree = {
 		relative_position_id = GER_rhineland
 		available = {
 			has_completed_focus = GER_anschluss
+			date > 1938.2.1
 		}
 		ai_will_do = {
 			factor = 10
@@ -141,12 +143,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_demand_memel
 		icon = GFX_demand_memel
 		x = -1
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = {
 			focus = GER_rhineland
 		}
@@ -173,12 +176,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_first_vienna_award
 		icon = GFX_first_vienna_award
 		x = 1
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = {
 			focus = GER_rhineland
 		}
@@ -204,6 +208,7 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_end_of_czechoslovakia
 		icon = GFX_end_of_czechoslovakia
@@ -231,17 +236,22 @@ focus_tree = {
 				}
 				transfer_state_to = GER
 				hidden_effect = {
-					set_compliance = 100
-					set_resistance = 0
+					set_compliance = 85
+					set_resistance = 5
 				}
 			}
 			add_political_power = 50
 			add_war_support = 0.05
+			set_country_flag = GER_czech_gold_available
+			custom_effect_tooltip = GER_unlock_gold_seizure_czech_tt
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_archetype
+				amount = 4500
+				producer = GER
+			}
 			HUN = {
 				every_state = {
-					limit = {
-						has_state_flag = SLOVAKIA
-					}
+					limit = { has_state_flag = SLOVAKIA }
 					transfer_state_to = HUN
 					hidden_effect = {
 						set_compliance = 100
@@ -253,19 +263,17 @@ focus_tree = {
 			}
 			add_threat = 5
 			hidden_effect = {
-				news_event = {
-					hours = 0
-					id = news.6
-				}
+				news_event = { hours = 0 id = news.6 }
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_second_vienna_award
 		icon = GFX_second_vienna_award
 		x = 5
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = {
 			focus = GER_rhineland
 		}
@@ -300,12 +308,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_molotov_ribbentrop_pact
 		icon = GFX_molotov_ribbentrop_pact
 		x = 0
 		y = 2.3
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_anschluss
 		}
@@ -355,12 +364,13 @@ focus_tree = {
 			custom_effect_tooltip = GER_second_world_war_category_tooltip
 		}
 	}
+	
 	focus = {
 		id = GER_fall_weiss
 		icon = GFX_fall_weiss
 		x = 0
 		y = 1.5
-		cost = 1
+		cost = 2
 		prerequisite = {
 			focus = GER_molotov_ribbentrop_pact
 		}
@@ -375,12 +385,13 @@ focus_tree = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
 		}
 	}
+	
 	focus = {
 		id = GER_fall_gelb
 		icon = GFX_fall_gelb
 		x = -2
 		y = 1
-		cost = 1
+		cost = 2
 		prerequisite = {
 			focus = GER_fall_weiss
 		}
@@ -395,32 +406,54 @@ focus_tree = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
 		}
 	}
+	
 	focus = {
 		id = GER_italian_savoy
 		icon = GFX_italian_savoy
 		x = 0
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_fall_gelb
 		}
 		relative_position_id = GER_fall_gelb
 		available = {
-			always = yes
+			OR = {
+				FRA = { has_capitulated = yes }
+				166 = { is_controlled_by_ROOT_or_ally = yes }
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
-			custom_effect_tooltip = "italian trade for savoy"
+			166 = {
+				if = {
+					limit = { is_controlled_by_ROOT_or_ally = yes }
+					transfer_state_to = ITA
+					add_compliance = 35
+				}
+			}
+			ITA = {
+				add_political_power = 75
+				add_war_support = 0.05
+				add_ideas = GER_axis_alpine_accord
+			}
+			add_political_power = 50
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.03
+				tooltip = local_resources_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_operation_weseruebung
 		icon = GFX_weseruebung
 		x = 2
 		y = 1
-		cost = 1
+		cost = 2
 		prerequisite = {
 			focus = GER_fall_weiss
 		}
@@ -435,31 +468,58 @@ focus_tree = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
 		}
 	}
+	
 	focus = {
 		id = GER_secure_swedish_trade
 		icon = GFX_swedish_trade
 		x = 0
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_operation_weseruebung
 		}
 		relative_position_id = GER_operation_weseruebung
 		available = {
-			always = yes
+			OR = {
+				347 = { is_controlled_by_ROOT_or_ally = yes }
+				294 = { is_controlled_by_ROOT_or_ally = yes }
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.08
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_steel_refinery_factor = 0.15
+				tooltip = production_speed_steel_refinery_factor_tt
+			}
+			add_resource = {
+				type = steel
+				amount = 350
+				state = 347
+			}
+			172 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = steel_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_expand_the_ss
 		icon = GFX_expand_the_ss
 		x = -4
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_fall_weiss
 		}
@@ -471,14 +531,31 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_special_forces_cap = 0.08
+				tooltip = special_forces_cap_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_conscription = 0.005
+				tooltip = conscription_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_supply_consumption_factor = 0.03
+				tooltip = supply_consumption_factor_tt
+			}
+			set_country_flag = GER_ss_recruitment_unlocked
+			custom_effect_tooltip = GER_unlock_ss_recruitment_decisions_tt
 		}
 	}
+	
 	focus = {
 		id = GER_exploit_foreign_workers
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_factories_for_resources
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_expand_the_ss
 		}
@@ -490,20 +567,41 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.08
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_arms_factory_factor = 0.08
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = 0.08
+				tooltip = resistance_target_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_stability_factor = -0.05
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = { GER_days_till_plunder = -10 }
+			custom_effect_tooltip = GER_plunder_speed_boost_tt
 		}
 	}
+	
 	focus = {
 		id = GER_integrate_poland
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_danzig_or_war
 		x = 4
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_fall_weiss
 		}
 		relative_position_id = GER_fall_weiss
 		available = {
-			always = yes
+			215 = { is_controlled_by_ROOT_or_ally = yes }
 		}
 		ai_will_do = {
 			factor = 10
@@ -527,12 +625,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_strike_the_rebellion
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_expand_ss_security_duties
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_integrate_poland
 		}
@@ -564,12 +663,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_prepare_the_final_blow
 		icon = GFX_prepare_the_final_blow
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_fall_weiss
 		}
@@ -587,12 +687,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_unternehmen_barbarossa
 		icon = GFX_unternehmen_barbarossa
 		x = 0
 		y = 1
-		cost = 1
+		cost = 2
 		prerequisite = {
 			focus = GER_prepare_the_final_blow
 		}
@@ -607,51 +708,97 @@ focus_tree = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
 		}
 	}
+	
 	focus = {
 		id = GER_ostwall
 		icon = GFX_ostwall
-		x = -1.5
+		x = -2
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_unternehmen_barbarossa
 		}
 		relative_position_id = GER_unternehmen_barbarossa
 		available = {
-			always = yes
+			has_war_with = SOV
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
-			custom_effect_tooltip = "decision to build oder-neisse, weichsel or dnejpr line"
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_max_dig_in = 3
+				tooltip = max_dig_in_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_dig_in_speed_factor = 0.12
+				tooltip = dig_in_speed_factor_tt
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_bunker_factor = 0.25
+				tooltip = production_speed_bunker_factor_tt
+			}
+			set_country_flag = GER_ostwall_decisions_unlocked
+			custom_effect_tooltip = GER_ostwall_decisions_tt
 		}
 	}
+	
 	focus = {
 		id = GER_osttruppen
 		icon = GFX_osttruppen
-		x = 1.5
+		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_unternehmen_barbarossa
 		}
 		relative_position_id = GER_unternehmen_barbarossa
+		mutually_exclusive = {
+			focus = GER_generalplan_ost
+		}
 		available = {
-			always = yes
+			has_war_with = SOV
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
-			custom_effect_tooltip = "spawn in divs"
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_non_core_manpower = 0.06
+				tooltip = non_core_manpower_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_resistance_target = -0.10
+				tooltip = resistance_target_tt
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_compliance_growth = 0.12
+				tooltip = compliance_growth_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = -0.08
+				tooltip = resistance_target_tt
+			}
+			every_controlled_state = {
+				limit = {
+					is_core_of = SOV
+					NOT = { is_core_of = GER }
+				}
+				add_dynamic_modifier = {
+					modifier = GER_occupation_collaboration_state_modifier
+					scope = GER
+				}
+			}
+			add_manpower = 120000
+			custom_effect_tooltip = GER_osttruppen_collab_tt
 		}
 	}
-	###############################################################################
-	###############################################################################
-	###############################################################################
-	#Industry
-	focus = {
+		focus = {
 		id = GER_four_year_plan
 		icon = GFX_four_year_olan
 		x = 2
@@ -684,9 +831,7 @@ focus_tree = {
 			}
 		}
 	}
-	###################################################################################
-	#Short Term
-	focus = {
+		focus = {
 		id = GER_short_term
 		icon = GFX_short_term
 		x = -6
@@ -706,85 +851,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_small = yes
 			GER_economy_dynamic_modifier_tt = yes
 			add_to_variable = {
 				GER_mefo_bills_production_factory_max_efficiency_factor = -0.05
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
 			add_to_variable = {
-				GER_mefo_bills_production_factory_start_efficiency_factor = 0.05
+				GER_mefo_bills_production_factory_start_efficiency_factor = 0.08
 				tooltip = production_factory_start_efficiency_factor_tt
 			}
 			add_to_variable = {
-				GER_mefo_bills_production_factory_efficiency_gain_factor = 0.2
-				tooltip = production_factory_efficiency_gain_factor_tt
-			}
-			add_to_variable = {
-				GER_mefo_bills_line_change_production_efficiency_factor = 0.1
-				tooltip = line_change_production_efficiency_factor_tt
-			}
-			add_to_variable = {
-				GER_mefo_bills_industrial_capacity_factory = 0.1
-				tooltip = industrial_capacity_factory_tt
-			}
-			add_to_variable = {
-				GER_mefo_bills_production_speed_arms_factory_factor = 0.1
+				GER_mefo_bills_production_speed_arms_factory_factor = 0.12
 				tooltip = production_speed_arms_factory_factor_tt
 			}
-			add_tech_bonus = {
-				name = GER_short_term
-				bonus = 1.5
-				uses = 2
-				technology = tools_3_technology
-				technology = tools_4_technology
-				technology = tools_5_technology
-				technology = concentrated_industry_3_technology
-				technology = concentrated_industry_4_technology
-				technology = concentrated_industry_5_technology
-				technology = dispersed_industry_3_technology
-				technology = dispersed_industry_4_technology
-				technology = dispersed_industry_5_technology
-			}
-			196 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-			195 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-			193 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-			192 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_industrial_complex_factor = -0.05
+				tooltip = production_speed_industrial_complex_factor_tt
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_war_economy
 		icon = GFX_war_economy
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_short_term
 		}
@@ -812,12 +905,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_autarky
 		icon = GFX_autarky
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_war_economy
 		}
@@ -838,12 +932,13 @@ focus_tree = {
 			add_ideas = autarkic_economy
 		}
 	}
+	
 	focus = {
 		id = GER_deutscher_stahl
 		icon = GFX_deutscher_stahl
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_autarky
 		}
@@ -863,12 +958,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_rheinmetall_merger
 		icon = GFX_rheinmetall_merger
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_war_economy
 		}
@@ -906,12 +1002,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_expand_mefo_bills
 		icon = GFX_expand_mefo_bills
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_rheinmetall_merger
 		}
@@ -923,38 +1020,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_small = yes
 			177 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
 			176 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
-			170 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
+			GER_mefo_escalate_effect = yes
 		}
 	}
+	
 	focus = {
 		id = GER_reichsarbeiterdienst
 		icon = GFX_reichsarbeiterdienst
 		x = 0
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_expand_mefo_bills
 		}
@@ -980,12 +1064,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_heeresversuchsanstalt_kummersdorf
 		icon = GFX_heeresversuchsanstalt_kummersdorf
 		x = 0
 		y = 1
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_reichsarbeiterdienst
 		}
@@ -999,14 +1084,27 @@ focus_tree = {
 		completion_reward = {
 			add_research_slot = 1
 			add_ideas = specialized_research
+			367 = {
+				add_building_construction = {
+					type = land_facility
+					level = 1
+					instant_build = yes
+					province = 11711
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_coal_liquidization
 		icon = GFX_coal_liquidization
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_short_term
 			focus = GER_long_term
@@ -1028,12 +1126,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_ig_farben
 		icon = GFX_ig_farben
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_coal_liquidization
 		}
@@ -1049,12 +1148,13 @@ focus_tree = {
 			show_ideas_tooltip = ig_farben_idea
 		}
 	}
+	
 	focus = {
 		id = GER_secure_the_lifeline
 		icon = GFX_secure_the_lifeline
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_ig_farben
 		}
@@ -1073,12 +1173,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_kickstart_rubber_production
 		icon = GFX_kickstart_rubber_production
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_ig_farben
 		}
@@ -1108,12 +1209,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_improved_refinerys
 		icon = GFX_improved_refinerys
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_secure_the_lifeline
 			focus = GER_kickstart_rubber_production
@@ -1155,12 +1257,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_economical_integration
 		icon = GFX_economical_integration
 		x = 3
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_long_term
 			focus = GER_short_term
@@ -1202,12 +1305,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_substitute_trade
 		icon = GFX_substitute_trade
 		x = 1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_economical_integration
 		}
@@ -1245,12 +1349,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_develop_hungary
 		icon = GFX_develop_hungary
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_substitute_trade
 		}
@@ -1285,12 +1390,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_develop_romania
 		icon = GFX_develop_romania
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_substitute_trade
 		}
@@ -1305,32 +1411,25 @@ focus_tree = {
 			add_resource = {
 				type = oil
 				amount = 200
-				state = 254
+				state = 157
 			}
 			157 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			ROM = {
 				add_ideas = german_economical_integration
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_develop_bulgaria
 		icon = GFX_develop_bulgaria
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_substitute_trade
 		}
@@ -1345,42 +1444,26 @@ focus_tree = {
 			150 = {
 				owner = {
 					if = {
-						limit = {
-							NOT = {
-								tag = GER
-							}
-						}
-						give_resource_rights = {
-							receiver = GER
-							state = 150
-						}
+						limit = { NOT = { tag = GER } }
+						give_resource_rights = { receiver = GER state = 150 }
 					}
 				}
-			}
-			150 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
-			ITA = {
+			BUL = {
 				add_ideas = german_economical_integration
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_economical_dependency
 		icon = GFX_economical_dependency
 		x = -3
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_short_term
 			focus = GER_long_term
@@ -1416,12 +1499,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_trade_deal
 		icon = GFX_trade_deal
 		x = -1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_economical_dependency
 		}
@@ -1436,12 +1520,13 @@ focus_tree = {
 			add_ideas = german_trade_deal
 		}
 	}
+	
 	focus = {
 		id = GER_hungarian_aluminium
 		icon = GFX_hungarian_aluminium
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_trade_deal
 		}
@@ -1461,12 +1546,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_romanian_oil
 		icon = GFX_romanian_oil
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_trade_deal
 		}
@@ -1486,12 +1572,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_bulgarian_chromium
 		icon = GFX_bulgarian_chromium
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_trade_deal
 		}
@@ -1511,12 +1598,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_long_term
 		icon = GFX_long_term
 		x = 6
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_four_year_plan
 		}
@@ -1531,62 +1619,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
 			GER_economy_dynamic_modifier_tt = yes
 			add_to_variable = {
-				GER_mefo_bills_production_factory_max_efficiency_factor = 0.1
+				GER_mefo_bills_production_factory_max_efficiency_factor = 0.10
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
 			add_to_variable = {
-				GER_mefo_bills_production_factory_efficiency_gain_factor = -0.5
+				GER_mefo_bills_production_factory_efficiency_gain_factor = -0.10
 				tooltip = production_factory_efficiency_gain_factor_tt
 			}
 			add_to_variable = {
-				GER_mefo_bills_production_factory_start_efficiency_factor = -0.099
-				tooltip = production_factory_start_efficiency_factor_tt
+				GER_mefo_bills_production_speed_industrial_complex_factor = 0.12
+				tooltip = production_speed_industrial_complex_factor_tt
 			}
 			add_to_variable = {
-				GER_mefo_bills_conversion_cost_civ_to_mil_factor = 0.2
-				tooltip = conversion_cost_civ_to_mil_factor_tt
-			}
-			add_to_variable = {
-				GER_mefo_bills_conversion_cost_mil_to_civ_factor = -0.1
-				tooltip = conversion_cost_mil_to_civ_factor_tt
-			}
-			add_tech_bonus = {
-				name = GER_short_term
-				bonus = 1
-				uses = 2
-				technology = tools_4_technology
-				technology = tools_5_technology
-				technology = concentrated_industry_4_technology
-				technology = concentrated_industry_5_technology
-				technology = dispersed_industry_4_technology
-				technology = dispersed_industry_5_technology
-			}
-			170 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
-				}
-			}
-			172 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
-				}
+				GER_mefo_bills_production_speed_arms_factory_factor = -0.05
+				tooltip = production_speed_arms_factory_factor_tt
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_reichsautobahn
 		icon = GFX_reichsautobahn
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_long_term
 		}
@@ -1635,12 +1694,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_kdf_wagen
 		icon = GFX_kdf_wagen
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_reichsautobahn
 		}
@@ -1670,12 +1730,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_hermann_goring_werke
 		icon = GFX_hermann_goring_werke
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_kdf_wagen
 		}
@@ -1705,12 +1766,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_schlattmann_programm
 		icon = GFX_schlattmann_programm
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_reichsautobahn
 		}
@@ -1736,12 +1798,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_economic_investments
 		icon = GFX_economic_investments
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_schlattmann_programm
 		}
@@ -1774,12 +1837,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_deutsche_arbeitsfront
 		icon = GFX_deutsche_arbeitsfront
 		x = 0
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_hermann_goring_werke
 		}
@@ -1817,12 +1881,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_herresversuchsanstalt_peenemuende
 		icon = GFX_heeresversuchsanstalt_peenemuende
 		x = 0
 		y = 1
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_deutsche_arbeitsfront
 		}
@@ -1837,33 +1902,54 @@ focus_tree = {
 			add_research_slot = 1
 			GER_economy_dynamic_modifier_tt = yes
 			add_to_variable = {
-				GER_mefo_bills_research_speed_factor = 0.1
+				GER_mefo_bills_research_speed_factor = 0.08
 				tooltip = research_speed_factor_tt
+			}
+			172 = {
+				add_building_construction = {
+					type = air_facility
+					level = 1
+					instant_build = yes
+					province = 11257
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_totaler_krieg
 		icon = GFX_total_war
 		x = 34
 		y = 7
-		cost = 1
+		cost = 5
 		available = {
-			has_war_with_major = yes
+			OR = {
+				has_war_with = SOV
+				date > 1941.10.1
+				surrender_progress > 0.05
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
 			add_ideas = totaler_krieg_economy
+			add_war_support = 0.10
+			GER_bop_shift_party_small = yes
+			country_event = { id = germany.205 hours = 6 }
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_speer
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_ascension_of_speer
 		x = 6
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_totaler_krieg
 		}
@@ -1878,14 +1964,27 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = speer
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_factory_efficiency_gain_factor = 0.08
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_the_new_berlin
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_civ_factory
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_speer
 		}
@@ -1897,14 +1996,22 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 75
+			367 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_zentrale_planung
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_production
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_the_new_berlin
 		}
@@ -1916,14 +2023,30 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.10
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_factory_energy_consumption = -0.10
+				tooltip = factory_energy_consumption_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_arms_factory_factor = 0.08
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			mio:GER_krupp_organization = { add_mio_funds = 500 }
+			mio:GER_rheinmetall_organization = { add_mio_funds = 500 }
 		}
 	}
+	
 	focus = {
 		id = GER_ruestungsstab
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_mil_factory
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_zentrale_planung
 		}
@@ -1935,14 +2058,28 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_line_change_production_efficiency_factor = 0.15
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_factory_efficiency_gain_factor = 0.10
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_conversion_cost_civ_to_mil_factor = -0.25
+				tooltip = conversion_cost_civ_to_mil_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_optimize_reich_labour_service
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construction
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_the_new_berlin
 		}
@@ -1954,14 +2091,29 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_buildings_factor = 0.08
+				tooltip = production_speed_buildings_factor_tt
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_conscription = 0.01
+				tooltip = conscription_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_mobilization_speed = 0.15
+				tooltip = mobilization_speed_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_organization_todt
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_form_organization_todt
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_optimize_reich_labour_service
 		}
@@ -1973,14 +2125,32 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_bunker_factor = 0.25
+				tooltip = production_speed_bunker_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_coastal_bunker_factor = 0.25
+				tooltip = production_speed_coastal_bunker_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_rail_way_factor = 0.25
+				tooltip = production_speed_rail_way_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_supply_node_factor = 0.25
+				tooltip = production_speed_supply_node_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_ministry_of_armaments_and_war_production
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_all_for_the_front
 		x = 0
 		y = 3
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_organization_todt
 		}
@@ -1995,14 +2165,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.10
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_factory_max_efficiency_factor = 0.10
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			186 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_wunderwaffe
-		icon = GFX_goal_unknown
+		icon = GFX_focus_wonderweapons
 		x = 0
 		y = 1
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_ministry_of_armaments_and_war_production
 		}
@@ -2014,14 +2203,31 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			175 = {
+				add_building_construction = {
+					type = nuclear_facility
+					level = 1
+					instant_build = yes
+					province = 12268
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.75 }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_research_speed_factor = 0.08
+				tooltip = research_speed_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_eastern_infrastructre
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_speer
 			focus = GER_himmlers_shadow_economy
@@ -2034,14 +2240,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_rail_way_factor = 0.15
+				tooltip = production_speed_rail_way_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_supply_node_factor = 0.15
+				tooltip = production_speed_supply_node_factor_tt
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			every_owned_state = {
+				limit = { OR = { state = 165 state = 176 state = 177 state = 398 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_balkan_railway_integration
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_eastern_infrastructre
 		}
@@ -2053,14 +2278,31 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_fuel_gain_factor = 0.12
+				tooltip = fuel_gain_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_max_fuel_factor = 0.15
+				tooltip = max_fuel_factor_tt
+			}
+			157 = {
+				if = {
+					limit = { is_controlled_by_ROOT_or_ally = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_kriegslokomotiven
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_balkan_railway_integration
 		}
@@ -2072,14 +2314,29 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_1_equipment
+				amount = 150
+				producer = GER
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_out_of_supply_factor = -0.10
+				tooltip = out_of_supply_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_supply_factor = 0.08
+				tooltip = supply_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_improve_the_logistics_system
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_motorized
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_balkan_railway_integration
 		}
@@ -2091,14 +2348,34 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_winter_attrition_factor = -0.15
+				tooltip = winter_attrition_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_attrition = -0.08
+				tooltip = attrition_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_supply_node_range = 0.10
+				tooltip = supply_node_range_tt
+			}
+			add_tech_bonus = {
+				name = GER_improve_the_logistics_system
+				bonus = 1.0
+				uses = 1
+				technology = winter_equipment_technology
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_impregnable_rails
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_fortify_city
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_improve_the_logistics_system
 			focus = GER_kriegslokomotiven
@@ -2111,14 +2388,35 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industry_air_damage_factor = -0.15
+				tooltip = industry_air_damage_factor_tt
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_supply_factor = 0.10
+				tooltip = supply_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_army_fuel_consumption_factor = -0.08
+				tooltip = army_fuel_consumption_factor_tt
+			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = GER_barbarossa_campaign_modifier } }
+				GER_barbarossa_dynamic_modifier_tt = yes
+				add_to_variable = { GER_barb_supply_consumption_factor = -0.08 }
+				add_to_variable = { GER_barb_winter_attrition_factor = -0.10 }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_counter_soviet_armor
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_adopt_new_panzer_doctrine_historical
 		x = 3
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_speer
 			focus = GER_himmlers_shadow_economy
@@ -2134,14 +2432,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_army_armor_attack_factor = 0.08
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_tech_bonus = {
+				name = GER_counter_soviet_armor
+				bonus = 1.0
+				uses = 2
+				category = cat_medium_armor
+				category = cat_heavy_armor
+			}
+			mio:GER_henschel_organization = { add_mio_funds = 400 }
+			mio:GER_man_organization = { add_mio_funds = 400 }
 		}
 	}
+	
 	focus = {
 		id = GER_e_series
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_tanks
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_counter_soviet_armor
 		}
@@ -2153,14 +2470,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_e_series
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = ger_medium_tank_e50_chassis_technology
+				technology = ger_heavy_tank_e100_chassis_technology
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.6 }
 		}
 	}
+	
 	focus = {
 		id = GER_zimmerit_paste
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_defence
 		x = 0
 		y = 2
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_e_series
 		}
@@ -2172,14 +2499,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_army_armor_defence_factor = 0.10
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_attrition = -0.05
+				tooltip = attrition_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_schmallturm
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_tank
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_e_series
 		}
@@ -2191,14 +2528,23 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_schmallturm
+				bonus = 1.5
+				uses = 2
+				technology = ger_p4_turret_refit_technology
+				technology = ger_tiger_turret_refit_technology
+			}
+			add_ideas = GER_schmalturm_production_idea
 		}
 	}
+	
 	focus = {
 		id = GER_night_vision
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_radar
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_e_series
 		}
@@ -2210,14 +2556,32 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_night_vision
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = night_vision_1_technology
+				technology = night_vision_2_technology
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_land_night_attack = 0.15
+				tooltip = land_night_attack_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_recon_factor = 0.10
+				tooltip = recon_factor_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_goering_programm
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_ascension_of_goring
 		x = -3
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_speer
 			focus = GER_himmlers_shadow_economy
@@ -2233,14 +2597,22 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_small = yes
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.08 }
+			add_to_variable = { GER_luftwaffe_intercept_eff = 0.10 }
+			add_to_variable = { GER_luftwaffe_aa_speed = 0.20 }
+			mio:GER_messerschmitt_organization = { add_mio_funds = 400 }
+			mio:GER_focke_wulf_organization = { add_mio_funds = 400 }
 		}
 	}
+	
 	focus = {
 		id = GER_stuka_tabletten
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_CAS
 		x = -1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_goering_programm
 		}
@@ -2252,14 +2624,20 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_mission_eff = 0.10 }
+			add_to_variable = { GER_luftwaffe_ace_gen = 0.15 }
+			add_to_variable = { GER_luftwaffe_night_penalty = -0.10 }
+			add_stability = -0.05
 		}
 	}
+	
 	focus = {
 		id = GER_underground_production
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_production
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_stuka_tabletten
 		}
@@ -2271,14 +2649,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industry_air_damage_factor = -0.25
+				tooltip = industry_air_damage_factor_tt
+			}
+			179 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_scraping_aluminium
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter
 		x = 1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_stuka_tabletten
 		}
@@ -2290,14 +2678,18 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_resource = { type = aluminium amount = 250 state = 186 }
+			add_resource = { type = aluminium amount = 200 state = 196 }
+			add_ideas = GER_emergency_fighter_program
 		}
 	}
+	
 	focus = {
 		id = GER_experiments_with_turbojet_engines
-		icon = GFX_goal_unknown
+		icon = GFX_focus_rocketry
 		x = 0
 		y = 2
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_stuka_tabletten
 		}
@@ -2309,14 +2701,26 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_experiments_with_turbojet_engines
+				bonus = 1.5
+				ahead_reduction = 1.5
+				uses = 2
+				technology = ger_jet_fighter_1_technology
+				technology = ger_jet_fighter_2_technology
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_agility = 0.08 }
 		}
 	}
+	
 	focus = {
 		id = GER_himmlers_shadow_economy
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_ascension_of_himmler
 		x = -6
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_totaler_krieg
 		}
@@ -2331,14 +2735,33 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_large = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.08
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.08
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_stability_factor = -0.06
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = 0.08
+				tooltip = resistance_target_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_open_the_wvha
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_expand_gestapo
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_himmlers_shadow_economy
 		}
@@ -2350,14 +2773,29 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.12
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = 0.06
+				tooltip = resistance_target_tt
+			}
+			175 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_forced_labor
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_construct_mil_factory
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_open_the_wvha
 		}
@@ -2369,14 +2807,35 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_small = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_arms_factory_factor = 0.12
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.08
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_stability_factor = -0.08
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = 0.10
+				tooltip = resistance_target_tt
+			}
+			add_to_variable = { GER_days_till_plunder = -15 }
+			custom_effect_tooltip = GER_plunder_speed_boost_tt
 		}
 	}
+	
 	focus = {
 		id = GER_underground_factories
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_fortify_city
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_forced_labor
 		}
@@ -2388,14 +2847,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industry_air_damage_factor = -0.35
+				tooltip = industry_air_damage_factor_tt
+			}
+			173 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_integrate_eastern_territories
-		icon = GFX_goal_unknown
+		icon = GFX_focus_ger_reichskommisariats
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_open_the_wvha
 		}
@@ -2407,14 +2876,29 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.10
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_fuel_gain_factor_from_states = 0.15
+				tooltip = fuel_gain_factor_from_states_tt
+			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_non_core_manpower = 0.03
+				tooltip = non_core_manpower_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_quantity_over_quality
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_production
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_integrate_eastern_territories
 		}
@@ -2426,14 +2910,21 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_ideas = GER_ss_mass_production_idea
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.08
+				tooltip = industrial_capacity_factory_tt
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_production_outsourcing
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_factories_for_resources
 		x = 0
 		y = 3
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_underground_factories
 		}
@@ -2448,14 +2939,31 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_factory_start_efficiency_factor = 0.10
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_speed_industrial_complex_factor = 0.10
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			119 = {
+				if = {
+					limit = { is_controlled_by = GER }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_rocket_production
-		icon = GFX_goal_unknown
+		icon = GFX_focus_rocketry
 		x = 0
 		y = 1
-		cost = 1
+		cost = 10
 		prerequisite = {
 			focus = GER_production_outsourcing
 		}
@@ -2467,14 +2975,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			172 = {
+				add_building_construction = { type = rocket_site level = 2 instant_build = yes }
+			}
+			189 = {
+				add_building_construction = { type = rocket_site level = 2 instant_build = yes }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.15 }
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_the_okw
 		icon = GFX_appoint_the_okw
 		x = 18
 		y = 0
-		cost = 14.3
+		cost = 5
 		available = {
 			always = yes
 		}
@@ -2485,37 +3003,35 @@ focus_tree = {
 			custom_effect_tooltip = GER_appoint_okw_tooltip
 			GER_wehrmacht_dynamic_modifier_tt = yes
 			add_to_variable = {
-				GER_wehrmacht_army_infantry_attack_factor = 0.075
+				GER_wehrmacht_army_infantry_attack_factor = 0.05
 				tooltip = army_infantry_attack_factor_tt
 			}
 			add_to_variable = {
-				GER_wehrmacht_command_power_gain_mult = 0.1
+				GER_wehrmacht_command_power_gain_mult = 0.10
 				tooltip = max_command_power_mult_tt
 			}
 			add_to_variable = {
-				GER_wehrmacht_org_loss_when_moving = -0.1
+				GER_wehrmacht_org_loss_when_moving = -0.08
 				tooltip = org_loss_when_moving_tt
 			}
 			add_to_variable = {
-				GER_wehrmacht_experience_gain_army_factor = 0.1
+				GER_wehrmacht_experience_gain_army_factor = 0.10
 				tooltip = experience_gain_army_factor_tt
 			}
 			clr_country_flag = GER_general_appointment_pending
 			set_country_flag = GER_general_appointment_available
-			set_variable = {
-				GER_appointment_remaining_days = 0
-			}
-			set_variable = {
-				GER_appointed_generals = 0
-			}
+			set_variable = { GER_appointment_remaining_days = 0 }
+			set_variable = { GER_appointed_generals = 0 }
+			country_event = { id = germany.200 days = 3 }
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_sepp_dietrich
 		icon = GFX_josef_dietrich
 		x = -20
 		y = 1
-		cost = 14
+		cost = 2
 		text_icon = GER_inner_circle_focus_style
 		prerequisite = {
 			focus = GER_appoint_the_okw
@@ -2525,7 +3041,7 @@ focus_tree = {
 			hidden_trigger = {
 				has_country_flag = GER_general_appointment_available
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				NOT = {
 					has_country_flag = GER_dietrich_selected
@@ -2552,54 +3068,24 @@ focus_tree = {
 				set_country_flag = GER_dietrich_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_bop_shift_party_medium = yes
 			GER_wehrmacht_dynamic_modifier_tt = yes
-			
-			add_to_variable = {
-				GER_wehrmacht_army_org_factor = 0.1
-				tooltip = army_org_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_army_defence_factor = 0.2
-				tooltip = army_defence_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_supply_consumption_factor  = 0.1
-				tooltip = supply_consumption_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_attrition  = 0.1
-				tooltip = attrition_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_army_infantry_attack_factor = -0.1
-				tooltip = army_infantry_attack_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_army_artillery_attack_factor = -0.1
-				tooltip = army_artillery_attack_factor_tt
-			}
-			add_to_variable = {
-				GER_werhmacht_training_time_factor = 0.5
-				tooltip = training_time_factor_tt
-			}
-
-
-			
+			add_to_variable = { GER_wehrmacht_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.06 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = 0.04 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { GER_wehrmacht_training_time_factor = 0.10 tooltip = training_time_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_schwere_panzer_abteilung
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_tanks
 		x = -3
 		y = 1
-		cost = 35
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_sepp_dietrich
 		}
@@ -2619,12 +3105,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_bigger_means_better
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_artillery2
 		x = -1
 		y = 1
-		cost = 35
+		cost = 5
 		prerequisite = {
 			focus = GER_schwere_panzer_abteilung
 		}
@@ -2644,12 +3131,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_porschemotoren
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_tank
 		x = 1
 		y = 1
-		cost = 35
+		cost = 5
 		prerequisite = {
 			focus = GER_schwere_panzer_abteilung
 		}
@@ -2664,12 +3152,13 @@ focus_tree = {
 			add_ideas = porsche_motors
 		}
 	}
+	
 	focus = {
 		id = GER_ss_uebermenschen
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_expand_ss_security_duties
 		x = 0
 		y = 2
-		cost = 35
+		cost = 5
 		prerequisite = {
 			focus = GER_bigger_means_better
 			focus = GER_porschemotoren
@@ -2774,13 +3263,14 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_gehaerteter_panzerstahl
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_defence
 		text = "Gehaerteter Panzerstahl"
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_ss_uebermenschen
 		}
@@ -2795,12 +3285,13 @@ focus_tree = {
 			add_ideas = gehaerteter_panzerstahl
 		}
 	}
+	
 	focus = {
 		id = GER_koenigstiger
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_tanks
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_ss_uebermenschen
 		}
@@ -2821,12 +3312,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_mechanised_support
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_motorized
 		x = 3
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_sepp_dietrich
 			focus = GER_appoint_heinz_guderian
@@ -2847,12 +3339,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_german_kwks
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_artillery
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_mechanised_support
 		}
@@ -2872,12 +3365,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_support_tanks
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_tank
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_german_kwks
 		}
@@ -2892,12 +3386,13 @@ focus_tree = {
 			add_ideas = support_tank
 		}
 	}
+	
 	focus = {
 		id = GER_der_luchs
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_tanks
 		x = 0
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_support_tanks
 		}
@@ -2918,12 +3413,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_specialized_tank_variants
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_tank
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_german_kwks
 		}
@@ -2938,12 +3434,13 @@ focus_tree = {
 			add_ideas = specialized_tank_variants
 		}
 	}
+	
 	focus = {
 		id = GER_heat_or_ap
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_artillery2
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_specialized_tank_variants
 		}
@@ -2955,23 +3452,23 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			country_event = { id = germany.220 hours = 2 }
+			custom_effect_tooltip = GER_heat_or_ap_choice_tt
 		}
 	}
+	
 	focus = {
 		id = GER_dietrich_1
 		icon = GFX_josef_dietrich1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 750
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_sepp_dietrich
 		}
 		relative_position_id = GER_appoint_sepp_dietrich
 		available = {
-			set_temp_variable = {
-				level_one_days = 750
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -2985,52 +3482,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = {
-				GER_mefo_bills_political_power_gain = 0.05
-				tooltip = political_power_gain_tt
-			}
+			GER_bop_shift_party_small = yes
 			GER_wehrmacht_dynamic_modifier_tt = yes
-			
-			add_to_variable = {
-				GER_wehrmacht_experience_loss_factor = -0.1
-				tooltip = experience_loss_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_experience_gain_army = 0.25
-				tooltip = experience_gain_army_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_mobilization_speed = -0.5
-				tooltip = mobilization_speed_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_conscription_factor = -0.15
-				tooltip = conscription_factor_tt
-			}
-
-
-
-
-
+			add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.04 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_experience_loss_factor = -0.10 tooltip = experience_loss_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_dietrich_2
 		icon = GFX_josef_dietrich2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 250
+		cost = 120
 		prerequisite = {
 			focus = GER_dietrich_1
 		}
 		relative_position_id = GER_dietrich_1
 		available = {
-			set_temp_variable = {
-				level_one_days = 250
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3044,43 +3514,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = {
-				GER_mefo_bills_political_power_gain = 0.15
-				tooltip = political_power_gain_tt
-			}
+			GER_bop_shift_party_small = yes
 			GER_wehrmacht_dynamic_modifier_tt = yes
-			
-			add_to_variable = {
-				GER_wehrmacht_army_speed_factor = 0.15
-				tooltip = army_speed_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_army_fuel_consumption_factor = -0.15
-				tooltip = army_fuel_consumption_factor_tt
-			}
-
-			custom_effect_tooltip = GER_ss_heavy_tank_technology_tt
-			set_technology = {
-				ss_heavy_tank_technology = 1
-			}
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_dietrich_3
 		icon = GFX_josef_dietrich3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 500
+		cost = 150
 		prerequisite = {
 			focus = GER_dietrich_2
 		}
 		relative_position_id = GER_dietrich_2
 		available = {
-			set_temp_variable = {
-				level_one_days = 500
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3094,45 +3546,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = {
-				GER_mefo_bills_political_power_gain = -0.2
-				tooltip = political_power_gain_tt
-			}
-			add_to_variable = {
-				GER_mefo_bills_industrial_capacity_factory = 0.05
-				tooltip = industrial_capacity_factory_tt
-			}
+			GER_bop_shift_party_small = yes
 			GER_wehrmacht_dynamic_modifier_tt = yes
-			add_to_variable = {
-				GER_wehrmacht_army_org_factor = 0.05
-				tooltip = army_org_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_max_planning_factor = 0.1
-				tooltip = max_planning_factor_tt
-			}
-
-			add_ideas = ss_uebermenschentum
-
-			
+			add_to_variable = { GER_wehrmacht_army_armor_defence_factor = 0.06 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_conscription = 0.005 tooltip = conscription_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_dietrich_4
 		icon = GFX_josef_dietrich4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 500
+		cost = 180
 		prerequisite = {
 			focus = GER_dietrich_3
 		}
 		relative_position_id = GER_dietrich_3
 		available = {
-			set_temp_variable = {
-				level_one_days = 500
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3146,16 +3578,21 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			
+			GER_bop_shift_party_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.06 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = 0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_heinz_guderian
 		icon = GFX_heinz_guderian
 		text_icon = GER_inner_circle_focus_style
 		x = -14
 		y = 1
-		cost = 14
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -3166,7 +3603,7 @@ focus_tree = {
 			}
 			hidden_trigger = {
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				has_country_flag = GER_general_appointment_available
 				NOT = {
@@ -3191,47 +3628,29 @@ focus_tree = {
 				set_country_flag = GER_guderian_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_bop_shift_wehrmacht_medium = yes
 			GER_wehrmacht_dynamic_modifier_tt = yes
-			add_to_variable = {
-				GER_wehrmacht_army_armor_attack_factor = 0.025
-				tooltip = army_armor_attack_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_army_armor_speed_factor = 0.1
-				tooltip = army_armor_speed_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_supply_consumption_factor  = 0.05
-				tooltip = supply_consumption_factor_tt
-			}
-			add_to_variable = {
-				GER_wehrmacht_supply_factor = -0.1
-				tooltip = supply_factor_tt
-			}
+			add_to_variable = { GER_wehrmacht_army_armor_speed_factor = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_fuel_consumption_factor = 0.04 tooltip = army_fuel_consumption_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_guderian_1
 		icon = GFX_heinz_guderian1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 750
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_heinz_guderian
 		}
 		relative_position_id = GER_appoint_heinz_guderian
 		available = {
-			set_temp_variable = {
-				level_one_days = 750
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3245,23 +3664,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_org_loss_when_moving = -0.06 tooltip = org_loss_when_moving_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_guderian_2
 		icon = GFX_heinz_guderian2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 500
+		cost = 120
 		prerequisite = {
 			focus = GER_guderian_1
 		}
 		relative_position_id = GER_guderian_1
 		available = {
-			set_temp_variable = {
-				level_one_days = 500
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3275,23 +3696,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_planning_speed = 0.08 tooltip = planning_speed_tt }
+			add_to_variable = { GER_wehrmacht_motorized_attack_factor = 0.06 tooltip = motorized_attack_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_guderian_3
 		icon = GFX_heinz_guderian3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 250
+		cost = 150
 		prerequisite = {
 			focus = GER_guderian_2
 		}
 		relative_position_id = GER_guderian_2
 		available = {
-			set_temp_variable = {
-				level_one_days = 250
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3305,23 +3728,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_mechanized_attack_factor = 0.08 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_guderian_4
 		icon = GFX_heinz_guderian4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 250
+		cost = 180
 		prerequisite = {
 			focus = GER_guderian_3
 		}
 		relative_position_id = GER_guderian_3
 		available = {
-			set_temp_variable = {
-				level_one_days = 250
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3335,14 +3760,20 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_armor_speed_factor = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_initiative_factor = 0.10 tooltip = initiative_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_balance_of_tank_trinity
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_adopt_new_panzer_doctrine_historical
 		x = 4
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_heinz_guderian
 			focus = GER_appoint_walter_model
@@ -3363,12 +3794,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_tank_quality
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_tank
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_balance_of_tank_trinity
 		}
@@ -3386,12 +3818,13 @@ focus_tree = {
 			add_ideas = tank_quality
 		}
 	}
+	
 	focus = {
 		id = GER_tank_quantity
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_production
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_balance_of_tank_trinity
 		}
@@ -3409,12 +3842,13 @@ focus_tree = {
 			add_ideas = tank_quantity
 		}
 	}
+	
 	focus = {
 		id = GER_mobile_infantry
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_motorized
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_tank_quality
 			focus = GER_tank_quantity
@@ -3436,12 +3870,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_beyond_obstacles
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_tanks
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_tank_quality
 		}
@@ -3456,12 +3891,13 @@ focus_tree = {
 			add_ideas = beyond_obstacles
 		}
 	}
+	
 	focus = {
 		id = GER_camouflage_mastery
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_defence
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_tank_quality
 		}
@@ -3476,12 +3912,13 @@ focus_tree = {
 			add_ideas = camouflage_mastery
 		}
 	}
+	
 	focus = {
 		id = GER_rasputiza
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_motorized
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_tank_quantity
 		}
@@ -3496,12 +3933,13 @@ focus_tree = {
 			add_ideas = rasputiza
 		}
 	}
+	
 	focus = {
 		id = GER_nebelwand
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_doctrines
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_tank_quantity
 		}
@@ -3516,13 +3954,14 @@ focus_tree = {
 			add_ideas = nebelwand
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_guenther_von_kluge
 		icon = GFX_guenther_kluge
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 0
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -3531,7 +3970,7 @@ focus_tree = {
 			hidden_trigger = {
 				has_country_flag = GER_general_appointment_available
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				NOT = {
 					has_country_flag = GER_kluge_selected
@@ -3558,30 +3997,29 @@ focus_tree = {
 				set_country_flag = GER_kluge_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_max_planning_factor = 0.08 tooltip = max_planning_factor_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_kluge_1
 		icon = GFX_guenther_kluge1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 107.2
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_guenther_von_kluge
 		}
 		relative_position_id = GER_appoint_guenther_von_kluge
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -3595,74 +4033,116 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_infantry_attack_factor = 0.04 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_infantry_defence_factor = 0.04 tooltip = army_infantry_defence_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_kluge_2
 		icon = GFX_guenther_kluge2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 4.3
+		cost = 120
 		prerequisite = {
 			focus = GER_kluge_1
 		}
 		relative_position_id = GER_kluge_1
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Guenther von Kluge"
+					FLAG_DAYS = [?GER_kluge_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_artillery_attack_factor = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_max_planning_factor = 0.06 tooltip = max_planning_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_kluge_3
 		icon = GFX_guenther_kluge3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 8.3
+		cost = 150
 		prerequisite = {
 			focus = GER_kluge_2
 		}
 		relative_position_id = GER_kluge_2
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Guenther von Kluge"
+					FLAG_DAYS = [?GER_kluge_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_supply_factor = 0.06 tooltip = supply_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_morale_factor = 0.06 tooltip = army_morale_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_kluge_4
 		icon = GFX_guenther_kluge4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 12.9
+		cost = 180
 		prerequisite = {
 			focus = GER_kluge_3
 		}
 		relative_position_id = GER_kluge_3
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Guenther von Kluge"
+					FLAG_DAYS = [?GER_kluge_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_infantry_attack_factor = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_artillery_attack_factor = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_org_factor = 0.05 tooltip = army_org_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_the_prussian_legacy
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_army
 		x = 2
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_guenther_von_kluge
 			focus = GER_appoint_kurt_student
@@ -3678,12 +4158,13 @@ focus_tree = {
 			add_ideas = the_prussian_legacy
 		}
 	}
+	
 	focus = {
 		id = GER_artillery_bombardment
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_artillery2
 		x = 4
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_guenther_von_kluge
 			focus = GER_appoint_kurt_student
@@ -3699,12 +4180,13 @@ focus_tree = {
 			add_ideas = artillery_bombardment
 		}
 	}
+	
 	focus = {
 		id = GER_lessons_of_the_great_war
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_doctrines
 		x = 3
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_artillery_bombardment
 		}
@@ -3722,12 +4204,13 @@ focus_tree = {
 			add_ideas = lessons_of_the_great_war
 		}
 	}
+	
 	focus = {
 		id = GER_stormtroopers
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_special_forces
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_lessons_of_the_great_war
 		}
@@ -3744,12 +4227,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_guns_for_everyone
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_small_arms
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_stormtroopers
 		}
@@ -3764,12 +4248,13 @@ focus_tree = {
 			add_ideas = guns_for_everyone
 		}
 	}
+	
 	focus = {
 		id = GER_panzerbuechse
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_army_artillery
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_stormtroopers
 		}
@@ -3784,13 +4269,14 @@ focus_tree = {
 			add_ideas = panzerbuechse
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_kurt_student
 		icon = GFX_kurt_student
 		text_icon = GER_inner_circle_focus_style
 		x = 6
 		y = 1
-		cost = 0
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -3804,7 +4290,7 @@ focus_tree = {
 					has_country_flag = GER_student_selected
 				}
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				has_country_flag = GER_general_appointment_available
 			}
@@ -3826,21 +4312,22 @@ focus_tree = {
 				set_country_flag = GER_student_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_special_forces_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { GER_wehrmacht_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
+			add_to_variable = { GER_wehrmacht_ground_attack_factor = 0.05 tooltip = ground_attack_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_combined_arms
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_combined_arms_historical
 		x = 4
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_kurt_student
 			focus = GER_appoint_albert_kesselring
@@ -3856,12 +4343,13 @@ focus_tree = {
 			add_ideas = combined_arms
 		}
 	}
+	
 	focus = {
 		id = GER_stukageschwader
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_CAS
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_combined_arms
 		}
@@ -3886,12 +4374,13 @@ focus_tree = {
 			add_ideas = stukageschader
 		}
 	}
+	
 	focus = {
 		id = GER_flying_artillery
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_bomber
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_combined_arms
 		}
@@ -3916,12 +4405,13 @@ focus_tree = {
 			add_ideas = flying_artillery
 		}
 	}
+	
 	focus = {
 		id = GER_leuna_benzin
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_oil_refinery
 		x = 1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_flying_artillery
 		}
@@ -3936,12 +4426,13 @@ focus_tree = {
 			add_ideas = leuna_benzin
 		}
 	}
+	
 	focus = {
 		id = GER_junkers_ju_87_d
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_CAS
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_stukageschwader
 		}
@@ -3953,14 +4444,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_junkers_ju_87_d
+				bonus = 1.5
+				uses = 1
+				technology = ger_cas_3_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_ground_attack = 0.08 }
+			mio:GER_junkers_organization = { add_mio_funds = 450 }
 		}
 	}
+	
 	focus = {
 		id = GER_flak_vierling
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_fortify_city
 		x = -1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_stukageschwader
 		}
@@ -3975,12 +4476,13 @@ focus_tree = {
 			add_ideas = flak_vierling
 		}
 	}
+	
 	focus = {
 		id = GER_bf_110
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter2
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_flying_artillery
 		}
@@ -3992,14 +4494,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_bf_110
+				bonus = 1.5
+				uses = 2
+				technology = ger_heavy_fighter_1_technology
+				technology = ger_heavy_fighter_2_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_range_factor = 0.10 }
+			mio:GER_messerschmitt_organization = { add_mio_funds = 450 }
 		}
 	}
+	
 	focus = {
 		id = GER_improved_coordination
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_airforce
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_stukageschwader
 			focus = GER_flying_artillery
@@ -4018,25 +4531,23 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_student_1
 		icon = GFX_kurt_student1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 107.2
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_kurt_student
 		}
 		relative_position_id = GER_appoint_kurt_student
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
-					CHARACTER = "Guenther von Kluge"
+					CHARACTER = "Kurt Student"
 					FLAG_DAYS = [?GER_student_days]
 				}
 				always = no
@@ -4046,75 +4557,114 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_special_forces_cap = 0.06 tooltip = special_forces_cap_tt }
+			add_to_variable = { GER_wehrmacht_special_forces_attack_factor = 0.06 tooltip = special_forces_attack_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_student_2
 		icon = GFX_kurt_student2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 4.3
+		cost = 120
 		prerequisite = {
 			focus = GER_student_1
 		}
 		relative_position_id = GER_student_1
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Kurt Student"
+					FLAG_DAYS = [?GER_student_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_special_forces_defence_factor = 0.06 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_student_3
 		icon = GFX_kurt_student3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 8.6
+		cost = 150
 		prerequisite = {
 			focus = GER_student_2
 		}
 		relative_position_id = GER_student_2
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Kurt Student"
+					FLAG_DAYS = [?GER_student_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_land_night_attack = 0.08 tooltip = land_night_attack_tt }
+			add_to_variable = { GER_wehrmacht_ground_attack_factor = 0.06 tooltip = ground_attack_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_student_4
 		icon = GFX_kurt_student4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 12.9
+		cost = 180
 		prerequisite = {
 			focus = GER_student_3
 		}
 		relative_position_id = GER_student_3
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Kurt Student"
+					FLAG_DAYS = [?GER_student_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_special_forces_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { GER_wehrmacht_special_forces_attack_factor = 0.08 tooltip = special_forces_attack_factor_tt }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_cas_eff = 0.08 }
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_walter_model
 		icon = GFX_walter_model
 		text_icon = GER_inner_circle_focus_style
 		x = -6
 		y = 1
-		cost = 0
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -4125,7 +4675,7 @@ focus_tree = {
 			}
 			hidden_trigger = {
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				NOT = {
 					has_country_flag = GER_model_selected
@@ -4150,30 +4700,29 @@ focus_tree = {
 				set_country_flag = GER_model_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_defence_factor = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_dig_in_speed_factor = 0.10 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_speed_factor = -0.03 tooltip = army_speed_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_model_1
 		icon = GFX_walter_model1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 107.2
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_walter_model
 		}
 		relative_position_id = GER_appoint_walter_model
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4187,23 +4736,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_defence_factor = 0.04 tooltip = army_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_dig_in_speed_factor = 0.08 tooltip = dig_in_speed_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_model_2
 		icon = GFX_walter_model2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 4.3
+		cost = 120
 		prerequisite = {
 			focus = GER_model_1
 		}
 		relative_position_id = GER_model_1
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4217,23 +4768,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { GER_wehrmacht_max_dig_in = 2 tooltip = max_dig_in_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_model_3
 		icon = GFX_walter_model3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 8.6
+		cost = 150
 		prerequisite = {
 			focus = GER_model_2
 		}
 		relative_position_id = GER_model_2
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4247,23 +4800,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_winter_attrition_factor = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { GER_wehrmacht_land_reinforce_rate = 0.02 tooltip = land_reinforce_rate_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_model_4
 		icon = GFX_walter_model4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 12.9
+		cost = 180
 		prerequisite = {
 			focus = GER_model_3
 		}
 		relative_position_id = GER_model_3
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4277,14 +4832,20 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_defence_factor = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_core_defence_factor = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
+	
 	focus = {
 		id = GER_3_7_cm_pak
 		icon = GFX_3_7_cm_pak
 		x = 2
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_appoint_walter_model
 			focus = GER_appoint_guenther_von_kluge
@@ -4307,12 +4868,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_mp_40
 		icon = GFX_mp_40
 		x = 4
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_appoint_walter_model
 			focus = GER_appoint_guenther_von_kluge
@@ -4333,12 +4895,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_quantity_has_its_own_quality
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_production
 		x = 3
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_3_7_cm_pak
 		}
@@ -4356,12 +4919,13 @@ focus_tree = {
 			add_ideas = quantity_has_its_own_quality
 		}
 	}
+	
 	focus = {
 		id = GER_7_5_cm_KwK_40
 		icon = GFX_7_5_cm_KwK_40
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_3_7_cm_pak
 		}
@@ -4386,12 +4950,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_conversion_programm
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_production
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_7_5_cm_KwK_40
 		}
@@ -4406,12 +4971,13 @@ focus_tree = {
 			add_ideas = conversion_programm
 		}
 	}
+	
 	focus = {
 		id = GER_army_cohesion
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_appease_the_wehrmacht
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_7_5_cm_KwK_40
 		}
@@ -4426,13 +4992,14 @@ focus_tree = {
 			add_ideas = army_cohesion
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_albert_kesselring
 		icon = GFX_albert_kesselring
 		text_icon = GER_inner_circle_focus_style
 		x = 14
 		y = 1
-		cost = 0
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -4441,7 +5008,7 @@ focus_tree = {
 			hidden_trigger = {
 				has_country_flag = GER_general_appointment_available
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				NOT = {
 					has_country_flag = GER_kesselring_selected
@@ -4468,30 +5035,28 @@ focus_tree = {
 				set_country_flag = GER_kesselring_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.06 }
+			add_to_variable = { GER_luftwaffe_intercept_eff = 0.06 }
+			add_to_variable = { GER_luftwaffe_air_base_speed = 0.15 }
 		}
 	}
+	
 	focus = {
 		id = GER_kesselring_1
 		icon = GFX_albert_kesselring1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 107.2
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_albert_kesselring
 		}
 		relative_position_id = GER_appoint_albert_kesselring
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4505,74 +5070,112 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.06 }
+			add_to_variable = { GER_luftwaffe_air_base_speed = 0.15 }
 		}
 	}
+	
 	focus = {
 		id = GER_kesselring_2
 		icon = GFX_albert_kesselring2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 4.3
+		cost = 120
 		prerequisite = {
 			focus = GER_kesselring_1
 		}
 		relative_position_id = GER_kesselring_1
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Albert Kesselring"
+					FLAG_DAYS = [?GER_kesselring_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_agility = 0.05 }
+			add_to_variable = { GER_luftwaffe_intercept_eff = 0.08 }
 		}
 	}
+	
 	focus = {
 		id = GER_kesselring_3
 		icon = GFX_albert_kesselring3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 8.6
+		cost = 150
 		prerequisite = {
 			focus = GER_kesselring_2
 		}
 		relative_position_id = GER_kesselring_2
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Albert Kesselring"
+					FLAG_DAYS = [?GER_kesselring_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_defence = 0.06 }
+			add_to_variable = { GER_luftwaffe_radar_speed = 0.20 }
 		}
 	}
+	
 	focus = {
 		id = GER_kesselring_4
 		icon = GFX_albert_kesselring4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 12.9
+		cost = 180
 		prerequisite = {
 			focus = GER_kesselring_3
 		}
 		relative_position_id = GER_kesselring_3
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Albert Kesselring"
+					FLAG_DAYS = [?GER_kesselring_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.08 }
+			add_to_variable = { GER_luftwaffe_attack = 0.06 }
+			add_to_variable = { GER_luftwaffe_ace_eff = 0.12 }
 		}
 	}
+	
 	focus = {
 		id = GER_gen_2_fighter
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter
 		x = 3
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_albert_kesselring
 			focus = GER_appoint_erhard_milch
@@ -4593,12 +5196,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_gen_3_fighter
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter2
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_gen_2_fighter
 		}
@@ -4618,12 +5222,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_NSFK
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_build_airforce
 		x = 1
 		y = 1
-		cost = 1
+		cost = 4
 		prerequisite = {
 			focus = GER_gen_3_fighter
 		}
@@ -4668,12 +5273,13 @@ focus_tree = {
 			add_ideas = nsfk
 		}
 	}
+	
 	focus = {
 		id = GER_learn_from_the_best
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_doctrine
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_NSFK
 		}
@@ -4721,12 +5327,13 @@ focus_tree = {
 			}
 		}
 	}
+	
 	focus = {
 		id = GER_decisive_battle
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter2
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_gen_3_fighter
 		}
@@ -4738,14 +5345,19 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_attack = 0.08 }
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.08 }
+			add_to_variable = { GER_luftwaffe_range_factor = -0.05 }
 		}
 	}
+	
 	focus = {
 		id = GER_kammhuber_Linie
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_radar
 		x = 0
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_decisive_battle
 		}
@@ -4757,15 +5369,31 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_kammhuber_Linie
+				bonus = 1.5
+				uses = 2
+				technology = radar_2_technology
+				technology = radar_3_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_intercept_eff = 0.15 }
+			add_to_variable = { GER_luftwaffe_night_penalty = -0.15 }
+			every_owned_state = {
+				limit = { OR = { state = 186 state = 189 state = 493 state = 367 } }
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_appoint_erhard_milch
 		icon = GFX_erhard_milch
 		x = 20
 		text_icon = GER_inner_circle_focus_style
 		y = 1
-		cost = 0
+		cost = 2
 		prerequisite = {
 			focus = GER_appoint_the_okw
 		}
@@ -4774,7 +5402,7 @@ focus_tree = {
 			hidden_trigger = {
 				has_country_flag = GER_general_appointment_available
 				check_variable = {
-					GER_appointed_generals < 3
+					GER_appointed_generals < GER_okw_max_generals
 				}
 				NOT = {
 					has_country_flag = GER_milch_selected
@@ -4801,30 +5429,29 @@ focus_tree = {
 				set_country_flag = GER_milch_selected
 				clr_country_flag = GER_general_appointment_available
 				set_country_flag = GER_general_appointment_pending
-				set_variable = {
-					GER_appointment_remaining_days = 90
-				}
-				add_to_variable = {
-					GER_appointed_generals = 1
-				}
+				set_variable = { GER_appointment_remaining_days = 90 }
+				add_to_variable = { GER_appointed_generals = 1 }
 			}
+			GER_bop_shift_party_small = yes
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_mission_eff = 0.06 }
+			add_to_variable = { GER_luftwaffe_range_factor = 0.06 }
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.06 }
 		}
 	}
+	
 	focus = {
 		id = GER_milch_1
 		icon = GFX_erhard_milch1
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 107.2
+		cost = 90
 		prerequisite = {
 			focus = GER_appoint_erhard_milch
 		}
 		relative_position_id = GER_appoint_erhard_milch
 		available = {
-			set_temp_variable = {
-				level_one_days = 90
-			}
 			custom_override_tooltip = {
 				tooltip = {
 					localization_key = GER_inner_circle_focus_in_progress_tt
@@ -4838,74 +5465,113 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_bop_shift_party_small = yes
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_mission_eff = 0.06 }
+			add_to_variable = { GER_luftwaffe_xp_gain_factor = 0.10 }
 		}
 	}
+	
 	focus = {
 		id = GER_milch_2
 		icon = GFX_erhard_milch2
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 4.3
+		cost = 120
 		prerequisite = {
 			focus = GER_milch_1
 		}
 		relative_position_id = GER_milch_1
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Erhard Milch"
+					FLAG_DAYS = [?GER_milch_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_range_factor = 0.08 }
+			add_to_variable = { GER_luftwaffe_fuel_consumption = -0.06 }
 		}
 	}
+	
 	focus = {
 		id = GER_milch_3
 		icon = GFX_erhard_milch3
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 8.6
+		cost = 150
 		prerequisite = {
 			focus = GER_milch_2
 		}
 		relative_position_id = GER_milch_2
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Erhard Milch"
+					FLAG_DAYS = [?GER_milch_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.10 }
+			add_to_variable = { GER_luftwaffe_weather_penalty = -0.10 }
 		}
 	}
+	
 	focus = {
 		id = GER_milch_4
 		icon = GFX_erhard_milch4
 		text_icon = GER_inner_circle_focus_style
 		x = 0
 		y = 1
-		cost = 12.9
+		cost = 180
 		prerequisite = {
 			focus = GER_milch_3
 		}
 		relative_position_id = GER_milch_3
 		available = {
-			always = yes
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = GER_inner_circle_focus_in_progress_tt
+					CHARACTER = "Erhard Milch"
+					FLAG_DAYS = [?GER_milch_days]
+				}
+				always = no
+			}
 		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_mission_eff = 0.08 }
+			add_to_variable = { GER_luftwaffe_range_factor = 0.10 }
+			add_to_variable = { GER_luftwaffe_fuel_consumption = -0.08 }
 		}
 	}
+	
 	focus = {
 		id = GER_big_machines
-		icon = GFX_goal_unknown
+		icon = GFX_focus_GER_amerikabomber
 		x = 3
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_appoint_erhard_milch
 		}
@@ -4917,14 +5583,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_big_machines
+				bonus = 1.25
+				uses = 2
+				category = tactical_bomber
+				category = cat_strategic_bomber
+			}
+			mio:GER_heinkel_organization = { add_mio_funds = 450 }
+			mio:GER_dornier_organization = { add_mio_funds = 450 }
 		}
 	}
+	
 	focus = {
 		id = GER_flaechenbombardement
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_bomber
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_big_machines
 		}
@@ -4936,14 +5612,25 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.15 }
+			add_to_variable = { GER_luftwaffe_fuel_consumption = 0.05 }
+			add_tech_bonus = {
+				name = GER_flaechenbombardement
+				bonus = 1.5
+				uses = 1
+				technology = ger_strat_bomber_1_technology
+				technology = ger_strat_bomber_2_technology
+			}
 		}
 	}
+	
 	focus = {
 		id = GER_do_217
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_bomber
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_big_machines
 		}
@@ -4955,14 +5642,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_do_217
+				bonus = 1.5
+				uses = 2
+				technology = ger_tac_bomber_2_technology
+				technology = ger_tac_bomber_3_technology
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_ground_attack = 0.06 }
 		}
 	}
+	
 	focus = {
 		id = GER_heavy_escorts
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_fighter2
 		x = 0
 		y = 2
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_do_217
 		}
@@ -4977,14 +5674,24 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_heavy_escorts
+				bonus = 1.25
+				uses = 2
+				category = cat_heavy_fighter
+			}
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_range_factor = 0.10 }
+			add_to_variable = { GER_luftwaffe_defence = 0.06 }
 		}
 	}
+	
 	focus = {
 		id = GER_fritz_x
-		icon = GFX_goal_unknown
+		icon = GFX_focus_rocketry
 		x = 1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_heavy_escorts
 		}
@@ -4996,14 +5703,19 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_air value = 0.65 }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_attack = 0.08 }
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.08 }
 		}
 	}
+	
 	focus = {
 		id = GER_arado_ar_234
-		icon = GFX_goal_unknown
+		icon = GFX_goal_generic_air_bomber
 		x = -1
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = GER_heavy_escorts
 		}
@@ -5015,6 +5727,640 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = GER_arado_ar_234
+				bonus = 1.5
+				ahead_reduction = 1.5
+				uses = 1
+				technology = ger_jet_tac_bomber_1_technology
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.65 }
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_agility = 0.05 }
 		}
 	}
+
+	############################################################################################################################
+	# MEFO RECKONING & AUTARKY EXPANSION (Below Four Year Plan, y = 14..15, x = -6..10)
+	############################################################################################################################
+	focus = {
+		id = GER_redeem_mefo_bills
+		icon = GFX_focus_GER_appease_the_wehrmacht
+		x = -3
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = GER_reichsarbeiterdienst
+			focus = GER_deutsche_arbeitsfront
+			focus = GER_ig_farben
+		}
+		relative_position_id = GER_four_year_plan
+		mutually_exclusive = {
+			focus = GER_roll_over_mefo_bills
+		}
+		available = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			set_country_flag = GER_mefo_redeemed
+			GER_bop_shift_wehrmacht_medium = yes
+			add_timed_idea = {
+				idea = GER_mefo_redemption_austerity
+				days = 180
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_political_power_cost = -0.15
+				tooltip = political_power_cost_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_stability_factor = 0.08
+				tooltip = stability_factor_tt
+			}
+			custom_effect_tooltip = GER_mefo_stops_escalation_tt
+		}
+	}
+
+	focus = {
+		id = GER_roll_over_mefo_bills
+		icon = GFX_expand_mefo_bills
+		x = 1
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = GER_reichsarbeiterdienst
+			focus = GER_deutsche_arbeitsfront
+			focus = GER_ig_farben
+		}
+		relative_position_id = GER_four_year_plan
+		mutually_exclusive = {
+			focus = GER_redeem_mefo_bills
+		}
+		available = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = GER_mefo_rollover_active
+			GER_bop_shift_party_medium = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_arms_factory_factor = 0.12
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.08
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_political_power_cost = 0.10
+				tooltip = political_power_cost_tt
+			}
+			custom_effect_tooltip = GER_mefo_rollover_plunder_tt
+		}
+	}
+
+	focus = {
+		id = GER_price_controls_focus
+		icon = GFX_goal_generic_consumer_goods
+		x = 5
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = GER_deutsche_arbeitsfront
+			focus = GER_improved_refinerys
+		}
+		relative_position_id = GER_four_year_plan
+		available = {
+			always = yes
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			set_country_flag = GER_price_controls_unlocked
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_stability_factor = 0.05
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_production_factory_efficiency_gain_factor = -0.04
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			custom_effect_tooltip = GER_unlock_price_controls_decisions_tt
+		}
+	}
+
+	focus = {
+		id = GER_steel_autarky_drive
+		icon = GFX_deutscher_stahl
+		x = -1
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = GER_redeem_mefo_bills
+			focus = GER_roll_over_mefo_bills
+		}
+		relative_position_id = GER_four_year_plan
+		available = {
+			always = yes
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			186 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 2 instant_build = yes }
+			}
+			177 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 2 instant_build = yes }
+			}
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_production_speed_steel_refinery_factor = 0.20
+				tooltip = production_speed_steel_refinery_factor_tt
+			}
+			mio:GER_krupp_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	############################################################################################################################
+	# LARP GEOPOLITICS, ALPINE/WEST/BALKAN/EAST DECISIONS & DOCTRINE TRADE-OFFS (y = 14..16, x = 13..25)
+	############################################################################################################################
+	focus = {
+		id = GER_operation_tannenbaum
+		icon = GFX_goal_generic_occupy_start_war
+		x = -6
+		y = 8
+		cost = 4
+		prerequisite = {
+			focus = GER_italian_savoy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_the_swiss_gold
+		}
+		available = {
+			FRA = { has_capitulated = yes }
+			126 = { is_owned_by = DMZ }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			126 = {
+				transfer_state_to = GER
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				set_compliance = 20
+				set_resistance = 25
+			}
+			add_threat = 6
+			add_stability = -0.04
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.06
+				tooltip = consumer_goods_factor_tt
+			}
+			custom_effect_tooltip = GER_tannenbaum_loot_tt
+		}
+	}
+
+	focus = {
+		id = GER_the_swiss_gold
+		icon = GFX_goal_generic_positive_trade_relations
+		x = -4
+		y = 8
+		cost = 4
+		prerequisite = {
+			focus = GER_italian_savoy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_operation_tannenbaum
+		}
+		available = {
+			FRA = { has_capitulated = yes }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			GER_bop_shift_wehrmacht_small = yes
+			add_political_power = 75
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_consumer_goods_factor = -0.08
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.04
+				tooltip = local_resources_factor_tt
+			}
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = GER_adlerangriff
+		icon = GFX_focus_GER_airforce
+		x = -5
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = GER_operation_tannenbaum
+			focus = GER_the_swiss_gold
+		}
+		relative_position_id = GER_rhineland
+		available = {
+			FRA = { has_capitulated = yes }
+			has_war_with = ENG
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			GER_luftwaffe_dynamic_modifier_tt = yes
+			add_to_variable = { GER_luftwaffe_air_sup_eff = 0.08 }
+			add_to_variable = { GER_luftwaffe_strat_bombing = 0.12 }
+			add_to_variable = { GER_luftwaffe_range_factor = 0.08 }
+			97 = {
+				if = {
+					limit = { is_controlled_by_ROOT_or_ally = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			set_country_flag = GER_adlerangriff_unlocked
+			custom_effect_tooltip = GER_adlerangriff_raids_tt
+		}
+	}
+
+	focus = {
+		id = GER_generalplan_ost
+		icon = GFX_focus_ger_reichskommisariats
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = GER_unternehmen_barbarossa
+		}
+		relative_position_id = GER_unternehmen_barbarossa
+		mutually_exclusive = {
+			focus = GER_osttruppen
+		}
+		available = {
+			has_war_with = SOV
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			GER_bop_shift_party_large = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_mefo_bills_local_resources_factor = 0.12
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.06
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				GER_mefo_bills_resistance_target = 0.12
+				tooltip = resistance_target_tt
+			}
+			add_to_variable = { GER_days_till_plunder = -15 }
+			every_controlled_state = {
+				limit = {
+					is_core_of = SOV
+					NOT = { is_core_of = GER }
+				}
+				add_dynamic_modifier = {
+					modifier = GER_occupation_exploitation_state_modifier
+					scope = GER
+				}
+			}
+			custom_effect_tooltip = GER_generalplan_ost_exploit_tt
+		}
+	}
+
+	focus = {
+		id = GER_balkan_directive
+		icon = GFX_focus_GER_fate_of_yugoslavia
+		x = 6
+		y = 7
+		cost = 4
+		prerequisite = {
+			focus = GER_secure_swedish_trade
+			focus = GER_fall_gelb
+		}
+		relative_position_id = GER_rhineland
+		available = {
+			date > 1940.6.1
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			set_country_flag = GER_balkan_directive_ready
+			add_war_support = 0.05
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = {
+				GER_wehrmacht_acclimatization_hot_climate_gain_factor = 0.15
+				tooltip = acclimatization_hot_climate_gain_factor_tt
+			}
+			add_to_variable = {
+				GER_wehrmacht_supply_factor = 0.05
+				tooltip = supply_factor_tt
+			}
+			custom_effect_tooltip = GER_balkan_weisungen_tt
+		}
+	}
+
+	focus = {
+		id = GER_heer_primacy
+		icon = GFX_focus_GER_army
+		x = -1
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = GER_ostwall
+			focus = GER_osttruppen
+			focus = GER_generalplan_ost
+			focus = GER_balkan_directive
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_waffen_ss_primacy
+		}
+		available = {
+			always = yes
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			GER_bop_shift_wehrmacht_large = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_org_factor = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { GER_wehrmacht_max_planning_factor = 0.08 tooltip = max_planning_factor_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_leader_cost_factor = -0.20 tooltip = army_leader_cost_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_waffen_ss_primacy
+		icon = GFX_focus_GER_expand_ss_security_duties
+		x = 3
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = GER_ostwall
+			focus = GER_osttruppen
+			focus = GER_generalplan_ost
+			focus = GER_balkan_directive
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_heer_primacy
+		}
+		available = {
+			always = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			GER_bop_shift_party_large = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_special_forces_cap = 0.12 tooltip = special_forces_cap_tt }
+			add_to_variable = { GER_wehrmacht_conscription = 0.015 tooltip = conscription_tt }
+			add_to_variable = { GER_wehrmacht_supply_consumption_factor = 0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_doctrine_bewegungskrieg
+		icon = GFX_goal_generic_army_motorized
+		x = -2
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = GER_heer_primacy
+			focus = GER_waffen_ss_primacy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = { always = yes }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_speed_factor = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_armor_speed_factor = 0.08 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_org_loss_when_moving = -0.12 tooltip = org_loss_when_moving_tt }
+			add_to_variable = { GER_wehrmacht_army_fuel_consumption_factor = 0.06 tooltip = army_fuel_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_doctrine_schwerpunkt
+		icon = GFX_goal_generic_army_tanks
+		x = 0
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = GER_heer_primacy
+			focus = GER_waffen_ss_primacy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_vernichtungsgedanke
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = { always = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.10 tooltip = breakthrough_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_ground_attack_factor = 0.08 tooltip = ground_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_defence_factor = -0.04 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GER_doctrine_vernichtungsgedanke
+		icon = GFX_focus_GER_combined_arms_historical
+		x = 2
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = GER_heer_primacy
+			focus = GER_waffen_ss_primacy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_stellungskrieg
+		}
+		available = { always = yes }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_attack_factor = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_planning_speed = 0.15 tooltip = planning_speed_tt }
+			add_to_variable = { GER_wehrmacht_initiative_factor = 0.12 tooltip = initiative_factor_tt }
+			add_to_variable = { GER_wehrmacht_attrition = 0.05 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = GER_doctrine_stellungskrieg
+		icon = GFX_goal_generic_fortify_city
+		x = 4
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = GER_heer_primacy
+			focus = GER_waffen_ss_primacy
+		}
+		relative_position_id = GER_rhineland
+		mutually_exclusive = {
+			focus = GER_doctrine_bewegungskrieg
+			focus = GER_doctrine_schwerpunkt
+			focus = GER_doctrine_vernichtungsgedanke
+		}
+		available = { always = yes }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_defence_factor = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_artillery_defence_factor = 0.10 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_max_dig_in = 4 tooltip = max_dig_in_tt }
+			add_to_variable = { GER_wehrmacht_winter_attrition_factor = -0.12 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_speed_factor = -0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	############################################################################################################################
+	# LATE-WAR TOTALER KRIEG CAPSTONES (y = 14..15, x = 27..42)
+	############################################################################################################################
+	focus = {
+		id = GER_expand_okw_council
+		icon = GFX_appoint_the_okw
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = GER_impregnable_rails
+			focus = GER_ministry_of_armaments_and_war_production
+			focus = GER_production_outsourcing
+		}
+		relative_position_id = GER_totaler_krieg
+		available = {
+			has_completed_focus = GER_appoint_the_okw
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = { GER_okw_max_generals = 4 }
+			set_country_flag = GER_general_appointment_available
+			clr_country_flag = GER_general_appointment_pending
+			set_variable = { GER_appointment_remaining_days = 0 }
+			add_political_power = -75
+			custom_effect_tooltip = GER_expand_okw_council_tt
+		}
+	}
+
+	focus = {
+		id = GER_volkssturm_directive
+		icon = GFX_focus_GER_all_for_the_front
+		x = -2
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = GER_expand_okw_council
+		}
+		relative_position_id = GER_totaler_krieg
+		available = {
+			OR = {
+				surrender_progress > 0.05
+				date > 1943.6.1
+				NOT = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			GER_bop_shift_party_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_conscription = 0.025 tooltip = conscription_tt }
+			add_to_variable = { GER_wehrmacht_army_core_defence_factor = 0.12 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_core_attack_factor = 0.08 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { GER_wehrmacht_training_time_factor = -0.20 tooltip = training_time_factor_tt }
+			add_to_variable = { GER_wehrmacht_army_org_factor = -0.05 tooltip = army_org_factor_tt }
+			set_country_flag = GER_volkssturm_unlocked
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_wunderwaffen
+		icon = GFX_focus_wonderweapons
+		x = 2
+		y = 8
+		cost = 10
+		prerequisite = {
+			focus = GER_expand_okw_council
+		}
+		relative_position_id = GER_totaler_krieg
+		available = {
+			OR = {
+				has_completed_focus = GER_wunderwaffe
+				has_completed_focus = GER_rocket_production
+				has_completed_focus = GER_e_series
+				has_completed_focus = GER_experiments_with_turbojet_engines
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_land value = 0.8 }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.8 }
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.8 }
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_research_speed_factor = 0.10 tooltip = research_speed_factor_tt }
+			add_war_support = 0.08
+		}
+	}
+
 }

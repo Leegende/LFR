@@ -267,3 +267,324 @@ country_event = {
 		activate_shine_on_focus = GER_milch_4
 	}
 }
+
+########################################
+# LFR Germany Historical LARP Events
+########################################
+
+# Blomberg-Fritsch Crisis & Founding of the OKW
+country_event = {
+	id = germany.200
+	title = germany.200.t
+	desc = germany.200.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.200.a
+		GER_bop_shift_party_large = yes
+		set_country_flag = GER_beck_retired
+		add_political_power = 100
+		add_war_support = 0.08
+		add_dynamic_modifier = {
+			modifier = GER_failed_reform_the_okw
+		}
+		custom_effect_tooltip = GER_blomberg_purge_tt
+	}
+
+	option = {
+		name = germany.200.b
+		GER_bop_shift_wehrmacht_small = yes
+		add_political_power = -50
+		army_experience = 25
+		add_stability = 0.04
+	}
+
+	option = {
+		name = germany.200.c
+		GER_bop_shift_wehrmacht_large = yes
+		add_war_support = -0.05
+		army_experience = 40
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+		add_to_variable = { GER_wehrmacht_max_planning_factor = 0.05 tooltip = max_planning_factor_tt }
+	}
+}
+
+# Reichskanzlei / Hossbach Conference (Late 1937)
+country_event = {
+	id = germany.201
+	title = germany.201.t
+	desc = germany.201.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.201.a
+		GER_bop_shift_party_small = yes
+		army_experience = 35
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.03 tooltip = consumer_goods_factor_tt }
+	}
+
+	option = {
+		name = germany.201.b
+		GER_bop_shift_wehrmacht_small = yes
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+		add_to_variable = { GER_mefo_bills_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+	}
+
+	option = {
+		name = germany.201.c
+		air_experience = 35
+		GER_luftwaffe_dynamic_modifier_tt = yes
+		add_to_variable = { GER_luftwaffe_air_sup_eff = 0.05 }
+		add_to_variable = { GER_luftwaffe_cas_eff = 0.05 }
+	}
+}
+
+# MEFO Solvency Crisis (Reichsbank Warning)
+country_event = {
+	id = germany.202
+	title = germany.202.t
+	desc = germany.202.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.202.a
+		GER_bop_shift_party_medium = yes
+		set_country_flag = GER_schacht_retired
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+		add_to_variable = { GER_mefo_bills_political_power_cost = 0.08 tooltip = political_power_cost_tt }
+	}
+
+	option = {
+		name = germany.202.b
+		add_stability = -0.08
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+	}
+
+	option = {
+		name = germany.202.c
+		GER_bop_shift_wehrmacht_small = yes
+		add_political_power = -100
+		add_timed_idea = {
+			idea = GER_mefo_redemption_austerity
+			days = 90
+		}
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_political_power_cost = -0.10 tooltip = political_power_cost_tt }
+	}
+}
+
+# Armaments Priority Rivalry: Army vs. Luftwaffe vs. Todt Logistics
+country_event = {
+	id = germany.203
+	title = germany.203.t
+	desc = germany.203.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.203.a
+		GER_bop_shift_wehrmacht_small = yes
+		mio:GER_henschel_organization = { add_mio_funds = 500 }
+		mio:GER_man_organization = { add_mio_funds = 500 }
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_army_armor_attack_factor = 0.05 tooltip = army_armor_attack_factor_tt }
+	}
+
+	option = {
+		name = germany.203.b
+		GER_bop_shift_party_small = yes
+		mio:GER_messerschmitt_organization = { add_mio_funds = 500 }
+		mio:GER_junkers_organization = { add_mio_funds = 500 }
+		GER_luftwaffe_dynamic_modifier_tt = yes
+		add_to_variable = { GER_luftwaffe_mission_eff = 0.05 }
+	}
+
+	option = {
+		name = germany.203.c
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_production_speed_rail_way_factor = 0.12 tooltip = production_speed_rail_way_factor_tt }
+		add_to_variable = { GER_mefo_bills_production_speed_supply_node_factor = 0.12 tooltip = production_speed_supply_node_factor_tt }
+	}
+}
+
+# General Winter 1941/42 on the Eastern Front
+country_event = {
+	id = germany.204
+	title = germany.204.t
+	desc = germany.204.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	immediate = {
+		GER_barbarossa_winter_shock_effect = yes
+	}
+
+	option = {
+		name = germany.204.a
+		GER_bop_shift_party_medium = yes
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_army_defence_factor = 0.06 tooltip = army_defence_factor_tt }
+		add_to_variable = { GER_wehrmacht_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		add_to_variable = { GER_wehrmacht_attrition = 0.06 tooltip = attrition_tt }
+	}
+
+	option = {
+		name = germany.204.b
+		GER_bop_shift_wehrmacht_medium = yes
+		add_war_support = -0.05
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_winter_attrition_factor = -0.12 }
+		add_to_variable = { GER_barb_supply_consumption_factor = -0.08 }
+	}
+
+	option = {
+		name = germany.204.c
+		add_political_power = -75
+		add_timed_idea = {
+			idea = GER_mefo_redemption_austerity
+			days = 75
+		}
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_winter_attrition_factor = -0.15 }
+		add_to_variable = { GER_barb_attrition = -0.06 }
+	}
+}
+
+# Sportpalast Speech: Totaler Krieg
+country_event = {
+	id = germany.205
+	title = germany.205.t
+	desc = germany.205.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.205.a
+		GER_bop_shift_party_small = yes
+		add_war_support = 0.10
+		add_political_power = 100
+		add_stability = -0.05
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_conscription = 0.01 tooltip = conscription_tt }
+	}
+
+	option = {
+		name = germany.205.b
+		GER_bop_shift_wehrmacht_small = yes
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.06 tooltip = industrial_capacity_factory_tt }
+		add_to_variable = { GER_mefo_bills_production_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+	}
+}
+
+# Occupation Dilemma in the East
+country_event = {
+	id = germany.206
+	title = germany.206.t
+	desc = germany.206.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.206.a
+		GER_bop_shift_wehrmacht_medium = yes
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_resistance_target = -0.08 tooltip = resistance_target_tt }
+		add_to_variable = { GER_mefo_bills_compliance_growth = 0.10 tooltip = compliance_growth_tt }
+	}
+
+	option = {
+		name = germany.206.b
+		GER_bop_shift_party_medium = yes
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_local_resources_factor = 0.08 tooltip = local_resources_factor_tt }
+		add_to_variable = { GER_mefo_bills_resistance_target = 0.10 tooltip = resistance_target_tt }
+		set_country_flag = GER_plunder_enabled
+	}
+}
+
+# Balance of Power Threshold: OKW Autonomy Demands
+country_event = {
+	id = germany.210
+	title = germany.210.t
+	desc = germany.210.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.210.a
+		add_political_power = -75
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_max_planning_factor = 0.06 tooltip = max_planning_factor_tt }
+		add_to_variable = { GER_wehrmacht_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
+	}
+
+	option = {
+		name = germany.210.b
+		GER_bop_shift_party_large = yes
+		add_political_power = 50
+	}
+}
+
+# Balance of Power Threshold: SS Shadow State
+country_event = {
+	id = germany.211
+	title = germany.211.t
+	desc = germany.211.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.211.a
+		add_stability = -0.06
+		add_manpower = 100000
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+	}
+
+	option = {
+		name = germany.211.b
+		GER_bop_shift_wehrmacht_large = yes
+		add_stability = 0.05
+	}
+}
+
+# Ammunition Doctrine Choice: HEAT (Hohlladung) vs. APCR (Panzergranate 40)
+country_event = {
+	id = germany.220
+	title = germany.220.t
+	desc = germany.220.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = germany.220.a
+		add_ideas = GER_heat_shells_idea
+		add_tech_bonus = {
+			name = GER_heat_or_ap
+			bonus = 1.0
+			uses = 1
+			technology = shaped_charge_technology
+		}
+	}
+
+	option = {
+		name = germany.220.b
+		add_ideas = GER_apcr_shells_idea
+		add_tech_bonus = {
+			name = GER_heat_or_ap
+			bonus = 1.0
+			uses = 1
+			category = cat_anti_tank
+		}
+	}
+}

@@ -1,0 +1,184 @@
+########################################
+# LFR Germany Balance of Power
+# Wehrmacht / OKW (left) vs. Parteiapparat / SS (right)
+########################################
+
+GER_power_balance = {
+	initial_value = 0.0
+	left_side = GER_bop_wehrmacht_side
+	right_side = GER_bop_party_ss_side
+	decision_category = GER_balance_of_power_category
+
+	### Equilibrium
+	range = {
+		id = GER_bop_balanced_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.05
+			stability_factor = 0.03
+			command_power_gain_mult = 0.05
+		}
+		on_activate = {
+		}
+		on_deactivate = {
+		}
+	}
+
+	### Left Side: Wehrmacht / OKW Professionalism
+	side = {
+		id = GER_bop_wehrmacht_side
+		icon = GFX_bop_GER_wehrmacht_side
+
+		range = {
+			id = GER_bop_wehrmacht_low
+			min = -0.40
+			max = -0.15
+			modifier = {
+				max_planning_factor = 0.05
+				planning_speed = 0.08
+				army_org_factor = 0.03
+				army_leader_cost_factor = -0.10
+				consumer_goods_factor = 0.02
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+
+		range = {
+			id = GER_bop_wehrmacht_medium
+			min = -0.75
+			max = -0.40
+			modifier = {
+				max_planning_factor = 0.10
+				planning_speed = 0.15
+				army_org_factor = 0.06
+				supply_consumption_factor = -0.05
+				experience_gain_army_factor = 0.10
+				army_leader_cost_factor = -0.20
+				resistance_growth = -0.10
+				consumer_goods_factor = 0.05
+				war_support_factor = -0.05
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+
+		range = {
+			id = GER_bop_wehrmacht_high
+			min = -1.00
+			max = -0.75
+			modifier = {
+				max_planning_factor = 0.15
+				planning_speed = 0.20
+				army_org_factor = 0.09
+				coordination_bonus = 0.08
+				supply_consumption_factor = -0.08
+				experience_gain_army_factor = 0.15
+				army_leader_cost_factor = -0.30
+				resistance_growth = -0.15
+				consumer_goods_factor = 0.08
+				political_power_factor = -0.10
+				war_support_factor = -0.08
+				conscription_factor = -0.05
+			}
+			on_activate = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_bop_okw_autonomy_warned }
+						date > 1937.6.1
+					}
+					set_country_flag = GER_bop_okw_autonomy_warned
+					country_event = { id = germany.210 days = 5 }
+				}
+			}
+			on_deactivate = {
+			}
+		}
+	}
+
+	### Right Side: Parteiapparat / SS Mobilization
+	side = {
+		id = GER_bop_party_ss_side
+		icon = GFX_bop_GER_party_ss_side
+
+		range = {
+			id = GER_bop_party_ss_low
+			min = 0.15
+			max = 0.40
+			modifier = {
+				political_power_factor = 0.06
+				war_support_factor = 0.04
+				consumer_goods_factor = -0.03
+				conscription = 0.005
+				planning_speed = -0.05
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+
+		range = {
+			id = GER_bop_party_ss_medium
+			min = 0.40
+			max = 0.75
+			modifier = {
+				political_power_factor = 0.12
+				war_support_factor = 0.08
+				consumer_goods_factor = -0.06
+				conscription = 0.01
+				special_forces_cap = 0.08
+				industrial_capacity_factory = 0.05
+				resistance_damage_to_garrison = -0.15
+				planning_speed = -0.10
+				max_planning_factor = -0.06
+				army_leader_cost_factor = 0.20
+				stability_factor = -0.05
+				resistance_target = 0.06
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+
+		range = {
+			id = GER_bop_party_ss_high
+			min = 0.75
+			max = 1.00
+			modifier = {
+				political_power_factor = 0.18
+				war_support_factor = 0.12
+				consumer_goods_factor = -0.10
+				conscription = 0.02
+				special_forces_cap = 0.15
+				industrial_capacity_factory = 0.08
+				production_speed_arms_factory_factor = 0.08
+				resistance_damage_to_garrison = -0.25
+				planning_speed = -0.15
+				max_planning_factor = -0.12
+				supply_consumption_factor = 0.06
+				army_leader_cost_factor = 0.35
+				stability_factor = -0.10
+				resistance_target = 0.12
+			}
+			on_activate = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_bop_ss_primacy_warned }
+						date > 1938.1.1
+					}
+					set_country_flag = GER_bop_ss_primacy_warned
+					country_event = { id = germany.211 days = 5 }
+				}
+			}
+			on_deactivate = {
+			}
+		}
+	}
+}
