@@ -1,0 +1,2231 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) Fokusbaum - "sov_larp"
+# Zweige: Politik & Saeuberung | Industrie & Fuenfjahresplaene | Rote Armee |
+#         WWS | Ruestung & Projekte | Aussenpolitik & Pufferzonen | Grosser Vaterlaendischer Krieg
+# Pacing: Aufbau-Fokusse 35 Tage (cost 5), Schluessel- und Kriegsvorbereitungs-Fokusse 70 Tage (cost 10)
+# Generiert - Struktur bitte ueber das Generator-Skript aendern.
+###########################################################################
+focus_tree = {
+	id = sov_larp_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SOV
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 50
+		y = 1250
+	}
+	focus = {
+		id = sov_larp_stalin_constitution
+		icon = GFX_sov_larp_focus_stalin_constitution
+		x = 4
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.05 tooltip_side = sov_larp_bop_party_side }
+			set_country_flag = sov_larp_politburo_unlocked
+			custom_effect_tooltip = sov_larp_unlock_politburo_decisions_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_show_trials
+		icon = GFX_sov_larp_focus_show_trials
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_stalin_constitution }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = { sov_larp_purge_stage = 1 }
+			custom_effect_tooltip = sov_larp_purge_stage_1_tt
+			add_political_power = 100
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
+			set_country_flag = sov_larp_show_trials_started
+			sov_larp_paranoia_up_10_effect = yes
+			hidden_effect = { country_event = { id = sov_larp.1 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = sov_larp_cult_of_personality
+		icon = GFX_sov_larp_focus_cult
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_stalin_constitution }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.03
+			sov_larp_paranoia_up_5_effect = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_stability = 0.03 tooltip = stability_factor_tt }
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.05 tooltip_side = sov_larp_bop_party_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_yezhovshchina
+		icon = GFX_sov_larp_focus_nkvd
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_show_trials }
+		mutually_exclusive = { focus = sov_larp_limit_the_purge }
+		available = {
+			date > 1936.9.25
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = { sov_larp_purge_stage = 2 }
+			custom_effect_tooltip = sov_larp_purge_stage_2_tt
+			add_stability = 0.05
+			add_political_power = 50
+			add_power_balance_modifier = { id = sov_larp_power_balance modifier = sov_larp_bop_terror_drift }
+			custom_effect_tooltip = sov_larp_terror_drift_tt
+			sov_larp_army_purge_wave_effect = yes
+			sov_larp_paranoia_up_20_effect = yes
+			custom_effect_tooltip = sov_larp_unlock_purge_decisions_tt
+			hidden_effect = { country_event = { id = sov_larp.3 days = 60 } }
+		}
+	}
+
+	focus = {
+		id = sov_larp_limit_the_purge
+		icon = GFX_sov_larp_focus_limit_purge
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_show_trials }
+		mutually_exclusive = { focus = sov_larp_yezhovshchina }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			set_variable = { sov_larp_purge_stage = 4 }
+			custom_effect_tooltip = sov_larp_purge_contained_tt
+			add_stability = -0.05
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.15 tooltip_side = sov_larp_bop_stavka_side }
+			set_country_flag = sov_larp_purge_contained
+			sov_larp_paranoia_down_10_effect = yes
+			recruit_character = sov_larp_konstantin_rokossovsky
+			recruit_character = sov_larp_aleksandr_gorbatov
+		}
+	}
+
+	focus = {
+		id = sov_larp_purge_the_red_army
+		icon = GFX_sov_larp_focus_military_purge
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = sov_larp_yezhovshchina }
+		available = {
+			date > 1937.5.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = { sov_larp_purge_stage = 3 }
+			custom_effect_tooltip = sov_larp_purge_stage_3_tt
+			sov_larp_purge_the_marshals_effect = yes
+			sov_larp_army_purge_wave_effect = yes
+			sov_larp_army_purge_wave_effect = yes
+			add_stability = 0.10
+			add_political_power = 100
+			set_country_flag = sov_larp_tupolev_arrested
+			sov_larp_paranoia_up_10_effect = yes
+			custom_effect_tooltip = sov_larp_tupolev_arrested_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_professional_officer_corps
+		icon = GFX_sov_larp_focus_officer_corps
+		x = 3
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_limit_the_purge }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.05 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { sov_larp_ra_leader_cost = -0.10 tooltip = army_leader_cost_factor_tt }
+			army_experience = 25
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.05 tooltip_side = sov_larp_bop_stavka_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_end_the_yezhovshchina
+		icon = GFX_sov_larp_focus_end_terror
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_purge_the_red_army }
+		available = {
+			date > 1938.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = { sov_larp_purge_stage = 4 }
+			custom_effect_tooltip = sov_larp_purge_ended_tt
+			remove_power_balance_modifier = { id = sov_larp_power_balance modifier = sov_larp_bop_terror_drift }
+			hidden_effect = {
+				if = {
+					limit = { has_character = sov_larp_nikolai_yezhov }
+					retire_character = sov_larp_nikolai_yezhov
+				}
+			}
+			custom_effect_tooltip = sov_larp_yezhov_falls_tt
+			sov_larp_paranoia_down_20_effect = yes
+			add_stability = 0.05
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.10 tooltip_side = sov_larp_bop_stavka_side }
+			custom_effect_tooltip = sov_larp_unlock_rehabilitation_tt
+			hidden_effect = { country_event = { id = sov_larp.4 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = sov_larp_restrain_the_nkvd
+		icon = GFX_sov_larp_focus_restrain_nkvd
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_professional_officer_corps }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_stability = 0.03
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_leader_cost = -0.05 tooltip = army_leader_cost_factor_tt }
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.05 tooltip_side = sov_larp_bop_stavka_side }
+			set_country_flag = sov_larp_nkvd_restrained
+			sov_larp_paranoia_down_10_effect = yes
+		}
+	}
+
+	focus = {
+		id = sov_larp_rebuild_the_officer_corps
+		icon = GFX_sov_larp_focus_rehabilitated_military
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = sov_larp_end_the_yezhovshchina focus = sov_larp_restrain_the_nkvd }
+		available = {
+			date > 1939.1.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_xp = 0.05 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { sov_larp_ra_training = -0.05 tooltip = sov_larp_training_time_army_factor_tt }
+			army_experience = 50
+			if = {
+				limit = { check_variable = { sov_larp_officers_purged > 0 } }
+				sov_larp_rehabilitation_step_effect = yes
+			}
+			recruit_character = sov_larp_ivan_chernyakhovsky
+			sov_larp_paranoia_down_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = sov_larp_new_soviet_patriotism
+		icon = GFX_sov_larp_focus_positive_heroism
+		x = 6
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_cult_of_personality }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_political_commissars
+		icon = GFX_sov_larp_focus_commissars
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_new_soviet_patriotism }
+		mutually_exclusive = { focus = sov_larp_unity_of_command }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.05 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = -0.05 tooltip = sov_larp_planning_speed_tt }
+			add_stability = 0.03
+			add_power_balance_modifier = { id = sov_larp_power_balance modifier = sov_larp_bop_commissar_drift }
+			custom_effect_tooltip = sov_larp_commissar_drift_tt
+			sov_larp_paranoia_up_5_effect = yes
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_unity_of_command
+		icon = GFX_sov_larp_focus_unity_of_command
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_new_soviet_patriotism }
+		mutually_exclusive = { focus = sov_larp_political_commissars }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { sov_larp_ra_morale = -0.02 tooltip = army_morale_factor_tt }
+			add_power_balance_modifier = { id = sov_larp_power_balance modifier = sov_larp_bop_unity_of_command_drift }
+			custom_effect_tooltip = sov_larp_unity_drift_tt
+			sov_larp_paranoia_down_5_effect = yes
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.10 tooltip_side = sov_larp_bop_stavka_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_second_five_year_plan
+		icon = GFX_sov_larp_focus_finish_fyp
+		x = 15
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_second_five_year_plan
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_western_industrial_drive
+		icon = GFX_sov_larp_focus_industrial_modernization
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_second_five_year_plan }
+		mutually_exclusive = { focus = sov_larp_urals_relocation }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			set_variable = { sov_larp_evac_efficiency = 0.55 }
+			custom_effect_tooltip = sov_larp_evac_west_tt
+			set_country_flag = sov_larp_west_path
+			223 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			220 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_urals_relocation
+		icon = GFX_sov_larp_focus_move_industry_urals
+		x = 18
+		y = 1
+		cost = 10
+		prerequisite = { focus = sov_larp_second_five_year_plan }
+		mutually_exclusive = { focus = sov_larp_western_industrial_drive }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
+			set_variable = { sov_larp_evac_efficiency = 0.85 }
+			custom_effect_tooltip = sov_larp_evac_east_tt
+			set_country_flag = sov_larp_evacuation_plans_prepared
+			set_country_flag = sov_larp_east_path
+			custom_effect_tooltip = sov_larp_evac_plans_tt
+			188 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			263 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_donbas_coal_and_steel
+		icon = GFX_sov_larp_focus_steel_casting
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_western_industrial_drive }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			220 = { add_resource = { type = steel amount = 6 } }
+			237 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_leningrad_industrial_hub
+		icon = GFX_sov_larp_focus_leningrad_polytechnic
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_western_industrial_drive }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 250 }
+		}
+	}
+
+	focus = {
+		id = sov_larp_magnitogorsk_kombinat
+		icon = GFX_sov_larp_focus_heavy_industry
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_urals_relocation }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			530 = { add_resource = { type = steel amount = 8 } }
+			530 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_volga_industrial_belt
+		icon = GFX_sov_larp_focus_develop_urals
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_urals_relocation }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			300 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			217 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_kharkov_tank_works
+		icon = GFX_sov_larp_focus_merge_plants
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_donbas_coal_and_steel focus = sov_larp_leningrad_industrial_hub }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			223 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = sov_larp_tankograd
+		icon = GFX_sov_larp_focus_tankograd
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = sov_larp_magnitogorsk_kombinat focus = sov_larp_volga_industrial_belt }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			188 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = sov_larp_tankograd_mio_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_evacuation_council
+		icon = GFX_sov_larp_focus_state_reserves
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_western_industrial_drive focus = sov_larp_urals_relocation }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_evacuation_plans_prepared
+			custom_effect_tooltip = sov_larp_evac_plans_tt
+			add_to_variable = { sov_larp_evac_efficiency = 0.10 }
+			clamp_variable = { var = sov_larp_evac_efficiency max = 0.95 }
+			custom_effect_tooltip = sov_larp_evac_efficiency_up_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_third_five_year_plan
+		icon = GFX_sov_larp_focus_third_fyp
+		x = 15
+		y = 4
+		cost = 10
+		prerequisite = { focus = sov_larp_donbas_coal_and_steel focus = sov_larp_leningrad_industrial_hub focus = sov_larp_magnitogorsk_kombinat focus = sov_larp_volga_industrial_belt }
+		available = {
+			date > 1937.12.31
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_tech_bonus = {
+				name = sov_larp_third_five_year_plan
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_third_plan_military
+		icon = GFX_sov_larp_focus_armaments_production
+		x = 14
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_third_five_year_plan }
+		mutually_exclusive = { focus = sov_larp_third_plan_balanced }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_conversion = -0.25 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { sov_larp_plan_stability = -0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_third_plan_balanced
+		icon = GFX_sov_larp_focus_paced_industrialization
+		x = 16
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_third_five_year_plan }
+		mutually_exclusive = { focus = sov_larp_third_plan_military }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_civ_speed = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_stability = 0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_stakhanovite_movement
+		icon = GFX_sov_larp_focus_stakhanovite
+		x = 13
+		y = 6
+		cost = 5
+		prerequisite = { focus = sov_larp_third_plan_military focus = sov_larp_third_plan_balanced }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_gain = 0.10 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_stability = -0.02 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_railway_expansion
+		icon = GFX_sov_larp_focus_infrastructure
+		x = 17
+		y = 6
+		cost = 5
+		prerequisite = { focus = sov_larp_third_plan_military focus = sov_larp_third_plan_balanced }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
+			263 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			188 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			300 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			217 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_synthetic_rubber
+		icon = GFX_sov_larp_focus_synthetic_rubber
+		x = 12
+		y = 7
+		cost = 5
+		prerequisite = { focus = sov_larp_stakhanovite_movement }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			336 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			272 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			217 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_baku_oil
+		icon = GFX_sov_larp_focus_oil_production
+		x = 15
+		y = 7
+		cost = 5
+		prerequisite = { focus = sov_larp_stakhanovite_movement focus = sov_larp_railway_expansion }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			15 = { add_resource = { type = oil amount = 8 } }
+			532 = { add_resource = { type = oil amount = 4 } }
+			341 = { add_resource = { type = oil amount = 2 } }
+		}
+	}
+
+	focus = {
+		id = sov_larp_second_baku
+		icon = GFX_sov_larp_focus_eastern_development
+		x = 18
+		y = 7
+		cost = 10
+		prerequisite = { focus = sov_larp_railway_expansion }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			475 = { add_resource = { type = oil amount = 6 } }
+			300 = { add_resource = { type = oil amount = 4 } }
+			if = {
+				limit = { has_completed_focus = sov_larp_urals_relocation }
+				218 = { add_resource = { type = oil amount = 2 } }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_red_army_reform
+		icon = GFX_sov_larp_focus_glory_red_army
+		x = 27
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.05 tooltip = experience_gain_army_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_red_army_reform
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_deep_battle
+		icon = GFX_sov_larp_focus_glory_red_army_alt
+		x = 24
+		y = 1
+		cost = 10
+		prerequisite = { focus = sov_larp_red_army_reform }
+		mutually_exclusive = { focus = sov_larp_armored_spearheads }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = sov_larp_marshals_purged } }
+				custom_effect_tooltip = sov_larp_red_army_change_tt
+				add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+				add_to_variable = { sov_larp_ra_max_planning = 0.10 tooltip = sov_larp_max_planning_tt }
+				add_to_variable = { sov_larp_ra_conscription = 0.05 tooltip = conscription_factor_tt }
+			}
+			else = {
+				custom_effect_tooltip = sov_larp_deep_battle_without_creator_tt
+				custom_effect_tooltip = sov_larp_red_army_change_tt
+				add_to_variable = { sov_larp_ra_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+				add_to_variable = { sov_larp_ra_max_planning = 0.05 tooltip = sov_larp_max_planning_tt }
+				add_to_variable = { sov_larp_ra_conscription = 0.05 tooltip = conscription_factor_tt }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_armored_spearheads
+		icon = GFX_sov_larp_focus_superior_war_machines
+		x = 30
+		y = 1
+		cost = 10
+		prerequisite = { focus = sov_larp_red_army_reform }
+		mutually_exclusive = { focus = sov_larp_deep_battle }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_defence = 0.05 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_conscription = -0.03 tooltip = conscription_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_armored_spearheads
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 250 }
+		}
+	}
+
+	focus = {
+		id = sov_larp_mass_mobilisation
+		icon = GFX_sov_larp_focus_mobilization_plan
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_deep_battle }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_conscription = 0.05 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_training = 0.05 tooltip = sov_larp_training_time_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_god_of_war
+		icon = GFX_sov_larp_focus_soviet_artillery
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_deep_battle }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_god_of_war
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+			mio:sov_larp_grabin_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = sov_larp_lessons_of_spain
+		icon = GFX_sov_larp_focus_lessons_of_war
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_deep_battle focus = sov_larp_armored_spearheads }
+		available = {
+			date > 1937.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			army_experience = 25
+			air_experience = 25
+			if = {
+				limit = { has_completed_focus = sov_larp_armored_spearheads }
+				custom_effect_tooltip = sov_larp_pavlov_report_tt
+				hidden_effect = { country_event = { id = sov_larp.15 days = 2 } }
+			}
+			else = {
+				custom_effect_tooltip = sov_larp_red_army_change_tt
+				add_to_variable = { sov_larp_ra_inf_defence = 0.03 tooltip = army_infantry_defence_factor_tt }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_mechanised_corps
+		icon = GFX_sov_larp_focus_mechanical_engineering
+		x = 30
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_armored_spearheads }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_mechanised_corps
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_lessons_of_the_winter_war
+		icon = GFX_sov_larp_focus_beaten_not_defeated
+		x = 27
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_lessons_of_spain }
+		available = {
+			OR = {
+				has_country_flag = sov_larp_winter_war_fought
+				date > 1940.6.1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_winter = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.05 tooltip = experience_loss_factor_tt }
+			army_experience = 50
+			set_country_flag = sov_larp_winter_war_lessons
+			set_country_flag = sov_larp_voroshilov_dismissed
+			custom_effect_tooltip = sov_larp_voroshilov_replaced_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_tank_armies
+		icon = GFX_sov_larp_focus_means_to_wage_war
+		x = 31
+		y = 3
+		cost = 10
+		prerequisite = { focus = sov_larp_mechanised_corps }
+		available = {
+			OR = {
+				sov_larp_at_war_with_germany = yes
+				date > 1941.6.1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = sov_larp_fortified_regions
+		icon = GFX_sov_larp_focus_stalin_line
+		x = 23
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_mass_mobilisation focus = sov_larp_god_of_war }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_stalin_line_unlocked
+			custom_effect_tooltip = sov_larp_unlock_stalin_line_tt
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_molotov_line
+		icon = GFX_sov_larp_focus_molotov_line
+		x = 23
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_fortified_regions }
+		available = {
+			any_owned_state = {
+				OR = {
+					state = 89
+					state = 455
+					state = 456
+					state = 24
+					state = 21
+					state = 63
+					state = 46
+					state = 101
+					state = 185
+					state = 98
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_molotov_line_unlocked
+			custom_effect_tooltip = sov_larp_unlock_molotov_line_tt
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_defence = 0.02 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_winter_warfare
+		icon = GFX_sov_larp_focus_camouflage
+		x = 26
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_lessons_of_the_winter_war }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_winter = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_reintroduce_general_ranks
+		icon = GFX_sov_larp_focus_great_commander
+		x = 28
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_lessons_of_the_winter_war }
+		available = {
+			date > 1940.5.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.05 tooltip_side = sov_larp_bop_stavka_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_guards_units
+		icon = GFX_sov_larp_focus_war_heroes
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_winter_warfare focus = sov_larp_reintroduce_general_ranks }
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.05 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.10 tooltip = experience_loss_factor_tt }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = sov_larp_order_227
+		icon = GFX_sov_larp_focus_barrier_troops
+		x = 26
+		y = 6
+		cost = 5
+		prerequisite = { focus = sov_larp_guards_units }
+		mutually_exclusive = { focus = sov_larp_elastic_defence }
+		available = {
+			sov_larp_at_war_with_germany = yes
+		}
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.05 tooltip = army_defence_factor_tt }
+			add_war_support = 0.05
+			add_stability = -0.03
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_elastic_defence
+		icon = GFX_sov_larp_focus_adaptable_army
+		x = 28
+		y = 6
+		cost = 5
+		prerequisite = { focus = sov_larp_guards_units }
+		mutually_exclusive = { focus = sov_larp_order_227 }
+		available = {
+			sov_larp_at_war_with_germany = yes
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.10 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.02 tooltip = land_reinforce_rate_tt }
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.10 tooltip_side = sov_larp_bop_stavka_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_vvs_reorganisation
+		icon = GFX_sov_larp_focus_modern_war_skies
+		x = 38
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_accidents = -0.05 tooltip = air_accidents_factor_tt }
+			add_to_variable = { sov_larp_vvs_training_xp = 0.05 tooltip = air_training_xp_gain_factor_tt }
+			air_experience = 25
+			add_tech_bonus = {
+				name = sov_larp_vvs_reorganisation
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_frontal_aviation
+		icon = GFX_sov_larp_focus_ground_support
+		x = 36
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_vvs_reorganisation }
+		mutually_exclusive = { focus = sov_larp_pvo_fighter_defence }
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_mission = 0.03 tooltip = air_mission_efficiency_tt }
+			add_tech_bonus = {
+				name = sov_larp_frontal_aviation
+				bonus = 1.0
+				uses = 1
+				category = cas_bomber
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_pvo_fighter_defence
+		icon = GFX_sov_larp_focus_fighters
+		x = 40
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_vvs_reorganisation }
+		mutually_exclusive = { focus = sov_larp_frontal_aviation }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_defence = 0.03 tooltip = air_defence_factor_tt }
+			add_tech_bonus = {
+				name = sov_larp_pvo_fighter_defence
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_ilyushin_bureau
+		icon = GFX_sov_larp_focus_aircraft_industry
+		x = 35
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_frontal_aviation }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = sov_larp_ilyushin_bureau
+				bonus = 0.5
+				uses = 1
+				category = tactical_bomber
+			}
+			custom_effect_tooltip = sov_larp_unlock_project_il2_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_flying_clubs
+		icon = GFX_sov_larp_focus_flying_clubs
+		x = 38
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_frontal_aviation focus = sov_larp_pvo_fighter_defence }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_training_xp = 0.10 tooltip = air_training_xp_gain_factor_tt }
+			add_to_variable = { sov_larp_vvs_xp = 0.05 tooltip = experience_gain_air_factor_tt }
+			add_to_variable = { sov_larp_vvs_accidents = -0.05 tooltip = air_accidents_factor_tt }
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = sov_larp_mig_bureau
+		icon = GFX_sov_larp_focus_aircraft_facilities
+		x = 41
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_pvo_fighter_defence }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			mio:sov_larp_mig_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = sov_larp_mig_bureau
+				bonus = 0.5
+				uses = 1
+				category = cat_heavy_fighter
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_tsagi_institute
+		icon = GFX_sov_larp_focus_aviation_institutes
+		x = 38
+		y = 3
+		cost = 10
+		prerequisite = { focus = sov_larp_flying_clubs }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = sov_larp_urals_relocation
+					has_full_control_of_state = 217
+				}
+				217 = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 48 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 209 }
+				209 = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 874 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 217 }
+				217 = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 48 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			custom_effect_tooltip = sov_larp_facility_location_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_sharashka_system
+		icon = GFX_sov_larp_focus_pcdi
+		x = 36
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_tsagi_institute }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_sharashka_unlocked
+			custom_effect_tooltip = sov_larp_unlock_sharashka_tt
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.05 tooltip_side = sov_larp_bop_party_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_redut_radar
+		icon = GFX_sov_larp_focus_academy_of_sciences
+		x = 40
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_tsagi_institute }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_redut_radar
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			custom_effect_tooltip = sov_larp_unlock_project_radar_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_tupolev_sharashka
+		icon = GFX_sov_larp_focus_long_range_aircraft
+		x = 35
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_sharashka_system }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = sov_larp_tupolev_arrested }
+				set_country_flag = sov_larp_sharashka_established
+				custom_effect_tooltip = sov_larp_tupolev_sharashka_tt
+			}
+			mio:sov_larp_tupolev_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = sov_larp_tupolev_sharashka
+				bonus = 1.0
+				uses = 1
+				category = tactical_bomber
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_rnii_rocketry
+		icon = GFX_sov_larp_focus_jet_institute
+		x = 37
+		y = 5
+		cost = 10
+		prerequisite = { focus = sov_larp_sharashka_system }
+		available = {
+			date > 1940.1.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_rnii_rocketry
+				bonus = 1.0
+				uses = 1
+				category = jet_technology
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			custom_effect_tooltip = sov_larp_unlock_project_rocket_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_armaments_commissariat
+		icon = GFX_sov_larp_focus_pc_heavy_industry
+		x = 44
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_armaments_commissariat_a
+				bonus = 0.5
+				uses = 1
+				category = support_tech
+			}
+			add_tech_bonus = {
+				name = sov_larp_armaments_commissariat_b
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_tula_izhevsk_arsenals
+		icon = GFX_sov_larp_focus_small_arms
+		x = 43
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_armaments_commissariat }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 500 }
+			313 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			168 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_t34_program
+		icon = GFX_sov_larp_focus_main_battle_tank
+		x = 45
+		y = 1
+		cost = 10
+		prerequisite = { focus = sov_larp_armaments_commissariat }
+		available = {
+			date > 1937.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = sov_larp_urals_relocation
+					has_full_control_of_state = 188
+				}
+				188 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 266 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 223 }
+				223 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 520 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 188 }
+				188 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 266 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 250 }
+			custom_effect_tooltip = sov_larp_facility_location_tt
+			custom_effect_tooltip = sov_larp_unlock_project_t34_tt
+			hidden_effect = { country_event = { id = sov_larp.70 days = 45 } }
+		}
+	}
+
+	focus = {
+		id = sov_larp_katyusha
+		icon = GFX_sov_larp_focus_mortar_armament
+		x = 43
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_tula_izhevsk_arsenals }
+		available = {
+			date > 1938.1.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_katyusha
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+			custom_effect_tooltip = sov_larp_unlock_project_katyusha_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_kv_program
+		icon = GFX_sov_larp_focus_pc_mechanical_engineering
+		x = 45
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_t34_program }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = sov_larp_kv_program
+				bonus = 1.0
+				uses = 1
+				category = cat_heavy_armor
+			}
+			custom_effect_tooltip = sov_larp_unlock_project_kv_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_laboratory_no_2
+		icon = GFX_sov_larp_focus_atomic_bomb
+		x = 44
+		y = 3
+		cost = 10
+		prerequisite = { focus = sov_larp_kv_program focus = sov_larp_katyusha }
+		available = {
+			date > 1941.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = sov_larp_urals_relocation
+					has_full_control_of_state = 217
+				}
+				217 = {
+					add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 2125 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 209 }
+				209 = {
+					add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 1420 }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 217 }
+				217 = {
+					add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 2125 }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.5 }
+			custom_effect_tooltip = sov_larp_facility_location_tt
+			custom_effect_tooltip = sov_larp_unlock_project_atomic_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_narkomindel
+		icon = GFX_sov_larp_focus_soviet_politics
+		x = 52
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = sov_larp_foreign_choice_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_collective_security
+		icon = GFX_sov_larp_focus_collective_security
+		x = 49
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_narkomindel }
+		mutually_exclusive = { focus = sov_larp_realpolitik }
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_collective_security_path
+			add_political_power = 50
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = FRA
+						tag = POL
+						tag = YUG
+						tag = GRE
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = sov_larp_collective_security_opinion } }
+			}
+			custom_effect_tooltip = sov_larp_collective_security_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_realpolitik
+		icon = GFX_sov_larp_focus_individual_security
+		x = 55
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_narkomindel }
+		mutually_exclusive = { focus = sov_larp_collective_security }
+		available = {
+			date > 1938.9.30
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_litvinov_dismissed
+			hidden_effect = {
+				if = {
+					limit = { has_character = sov_larp_maksim_litvinov }
+					retire_character = sov_larp_maksim_litvinov
+				}
+			}
+			custom_effect_tooltip = sov_larp_litvinov_dismissed_tt
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = sov_larp_franco_soviet_pact
+		icon = GFX_sov_larp_focus_triple_entente
+		x = 48
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_collective_security }
+		available = {
+			country_exists = FRA
+			NOT = { has_war_with = FRA }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_war_support = 0.02
+			add_political_power = 25
+			FRA = {
+				add_opinion_modifier = { target = ROOT modifier = sov_larp_trade_partner }
+			}
+			add_opinion_modifier = { target = FRA modifier = sov_larp_trade_partner }
+		}
+	}
+
+	focus = {
+		id = sov_larp_eastern_pact_guarantees
+		icon = GFX_sov_larp_focus_guarantees
+		x = 50
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_collective_security }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = POL
+					NOT = { POL = { is_in_faction_with = GER } }
+					NOT = { has_war_with = POL }
+				}
+				give_guarantee = POL
+			}
+			if = {
+				limit = {
+					country_exists = YUG
+					NOT = { YUG = { is_in_faction_with = GER } }
+					NOT = { has_war_with = YUG }
+				}
+				give_guarantee = YUG
+			}
+			if = {
+				limit = {
+					country_exists = GRE
+					NOT = { GRE = { is_in_faction_with = GER } }
+					NOT = { has_war_with = GRE }
+				}
+				give_guarantee = GRE
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = sov_larp_tripartite_talks
+		icon = GFX_sov_larp_focus_triple_entente_talks
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_franco_soviet_pact focus = sov_larp_eastern_pact_guarantees }
+		available = {
+			date > 1939.3.1
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			ENG = { country_event = { id = sov_larp.40 days = 1 } }
+			custom_effect_tooltip = sov_larp_tripartite_talks_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_honor_the_guarantees
+		icon = GFX_sov_larp_focus_old_enemy
+		x = 49
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_tripartite_talks }
+		will_lead_to_war_with = GER
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			GER = {
+				OR = {
+					has_war_with = POL
+					has_war_with = ENG
+					has_war_with = FRA
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			create_wargoal = { type = topple_government target = GER }
+			add_war_support = 0.05
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			custom_effect_tooltip = sov_larp_premature_war_warning_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_ger_sov_trade_agreement
+		icon = GFX_sov_larp_focus_ger_sov_treaty
+		x = 55
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_realpolitik }
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_ger_sov_trade_agreement
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			sov_larp_add_pact_trust_effect = yes
+			GER = {
+				add_opinion_modifier = { target = ROOT modifier = sov_larp_trade_partner }
+			}
+			add_opinion_modifier = { target = GER modifier = sov_larp_trade_partner }
+		}
+	}
+
+	focus = {
+		id = sov_larp_molotov_ribbentrop_pact
+		icon = GFX_sov_larp_focus_ger_sov_defence_treaty
+		x = 55
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_ger_sov_trade_agreement }
+		available = {
+			date > 1939.4.1
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			if = {
+				limit = { GER = { has_completed_focus = GER_molotov_ribbentrop_pact } }
+				sov_larp_sign_pact_effect = yes
+			}
+			else = {
+				GER = { country_event = { id = sov_larp.30 days = 1 } }
+				custom_effect_tooltip = sov_larp_pact_offer_tt
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_secret_protocol
+		icon = GFX_sov_larp_focus_berlin_moscow_axis
+		x = 55
+		y = 4
+		cost = 5
+		prerequisite = { focus = sov_larp_molotov_ribbentrop_pact }
+		available = {
+			OR = {
+				has_global_flag = sov_larp_mr_pact_signed
+				has_country_flag = sov_larp_unilateral_sphere
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_secret_protocol_tt
+			hidden_effect = {
+				if = { limit = { 3 = { is_owned_by = POL } } 3 = { add_claim_by = SOV } }
+				if = { limit = { 21 = { is_owned_by = POL } } 21 = { add_claim_by = SOV } }
+				if = { limit = { 24 = { is_owned_by = POL } } 24 = { add_claim_by = SOV } }
+				if = { limit = { 45 = { is_owned_by = POL } } 45 = { add_claim_by = SOV } }
+				if = { limit = { 46 = { is_owned_by = POL } } 46 = { add_claim_by = SOV } }
+				if = { limit = { 48 = { is_owned_by = POL } } 48 = { add_claim_by = SOV } }
+				if = { limit = { 63 = { is_owned_by = POL } } 63 = { add_claim_by = SOV } }
+				if = { limit = { 89 = { is_owned_by = POL } } 89 = { add_claim_by = SOV } }
+				if = { limit = { 454 = { is_owned_by = POL } } 454 = { add_claim_by = SOV } }
+				if = { limit = { 455 = { is_owned_by = POL } } 455 = { add_claim_by = SOV } }
+				if = { limit = { 456 = { is_owned_by = POL } } 456 = { add_claim_by = SOV } }
+				if = { limit = { 98 = { is_owned_by = DMZ } } 98 = { add_claim_by = SOV } }
+				if = { limit = { 102 = { is_owned_by = DMZ } } 102 = { add_claim_by = SOV } }
+				if = { limit = { 148 = { is_owned_by = DMZ } } 148 = { add_claim_by = SOV } }
+				if = { limit = { 125 = { is_owned_by = DMZ } } 125 = { add_claim_by = SOV } }
+				if = { limit = { 127 = { is_owned_by = DMZ } } 127 = { add_claim_by = SOV } }
+				if = { limit = { 185 = { is_owned_by = DMZ } } 185 = { add_claim_by = SOV } }
+				if = { limit = { 41 = { is_owned_by = DMZ } } 41 = { add_claim_by = SOV } }
+				if = { limit = { 103 = { is_owned_by = DMZ } } 103 = { add_claim_by = SOV } }
+				if = { limit = { 104 = { is_owned_by = DMZ } } 104 = { add_claim_by = SOV } }
+				if = { limit = { 105 = { is_owned_by = DMZ } } 105 = { add_claim_by = SOV } }
+				if = { limit = { 101 = { is_owned_by = DMZ } } 101 = { add_claim_by = SOV } }
+				if = { limit = { 10 = { is_owned_by = DMZ } } 10 = { add_claim_by = SOV } }
+				if = { limit = { 83 = { is_owned_by = DMZ } } 83 = { add_claim_by = SOV } }
+				if = { limit = { 37 = { is_owned_by = DMZ } } 37 = { add_claim_by = SOV } }
+				if = { limit = { 162 = { is_owned_by = ROM } } 162 = { add_claim_by = SOV } }
+				if = { limit = { 161 = { is_owned_by = ROM } } 161 = { add_claim_by = SOV } }
+				if = { limit = { 2 = { is_owned_by = FIN } } 2 = { add_claim_by = SOV } }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_western_belarus_ukraine
+		icon = GFX_sov_larp_focus_claims_poland
+		x = 52
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_secret_protocol }
+		will_lead_to_war_with = POL
+		available = {
+			country_exists = POL
+			POL = { has_war_with = GER }
+			NOT = { has_war_with = POL }
+		}
+		bypass = {
+			NOT = { country_exists = POL }
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			create_wargoal = {
+				type = take_state_focus
+				target = POL
+				generator = { 3 21 24 45 46 48 63 89 454 455 456 }
+			}
+			custom_effect_tooltip = sov_larp_poland_invasion_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_baltic_bases
+		icon = GFX_sov_larp_focus_claims_baltic
+		x = 54
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_secret_protocol }
+		available = {
+			date > 1939.9.15
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			if = {
+				limit = { 127 = { is_owned_by = DMZ } }
+				127 = { transfer_state_to = SOV }
+			}
+			if = {
+				limit = { 103 = { is_owned_by = DMZ } }
+				103 = { transfer_state_to = SOV }
+			}
+			add_named_threat = { threat = 2 name = sov_larp_baltic_bases }
+			custom_effect_tooltip = sov_larp_baltic_bases_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_finnish_demands
+		icon = GFX_sov_larp_focus_secure_finland
+		x = 56
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_secret_protocol }
+		available = {
+			date > 1939.10.1
+			country_exists = FIN
+			NOT = { has_war_with = FIN }
+			2 = { is_owned_by = FIN }
+		}
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			FIN = { country_event = { id = sov_larp.20 days = 1 } }
+			custom_effect_tooltip = sov_larp_finnish_demands_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_baltic_annexation
+		icon = GFX_sov_larp_focus_secure_baltics
+		x = 54
+		y = 6
+		cost = 10
+		prerequisite = { focus = sov_larp_baltic_bases }
+		available = {
+			date > 1940.6.1
+			any_state = {
+				is_owned_by = DMZ
+				OR = {
+					state = 98
+					state = 185
+					state = 101
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			country_event = { id = sov_larp.37 days = 1 }
+		}
+	}
+
+	focus = {
+		id = sov_larp_bessarabian_question
+		icon = GFX_sov_larp_focus_fate_of_romania
+		x = 58
+		y = 5
+		cost = 5
+		prerequisite = { focus = sov_larp_secret_protocol }
+		available = {
+			date > 1940.6.1
+			country_exists = ROM
+			NOT = { has_war_with = ROM }
+			162 = { is_owned_by = ROM }
+		}
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			ROM = { country_event = { id = sov_larp.35 days = 1 } }
+			custom_effect_tooltip = sov_larp_bessarabia_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_comintern_network
+		icon = GFX_sov_larp_focus_global_class_struggle
+		x = 52
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_collective_security focus = sov_larp_realpolitik }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 25
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = POL
+						tag = ROM
+						tag = FIN
+						tag = BUL
+						tag = YUG
+						tag = GRE
+						tag = HUN
+					}
+					is_faction_leader = no
+				}
+				add_popularity = { ideology = communism popularity = 0.03 }
+			}
+		}
+	}
+
+	focus = {
+		id = sov_larp_strategic_depth
+		icon = GFX_sov_larp_focus_iron_wall
+		x = 52
+		y = 7
+		cost = 10
+		prerequisite = { focus = sov_larp_honor_the_guarantees focus = sov_larp_baltic_annexation focus = sov_larp_western_belarus_ukraine }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_war_support = 0.05
+			sov_larp_raise_readiness_effect = yes
+		}
+	}
+
+	focus = {
+		id = sov_larp_great_patriotic_war
+		icon = GFX_sov_larp_focus_glory_motherland
+		x = 62
+		y = 0
+		cost = 5
+		available = {
+			sov_larp_at_war_with_germany = yes
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.10
+			add_power_balance_modifier = { id = sov_larp_power_balance modifier = sov_larp_bop_war_drift }
+			custom_effect_tooltip = sov_larp_war_drift_tt
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			set_country_flag = sov_larp_gpw_declared
+			sov_larp_paranoia_down_10_effect = yes
+			custom_effect_tooltip = sov_larp_unlock_gpw_missions_tt
+		}
+	}
+
+	focus = {
+		id = sov_larp_stavka_supreme_command
+		icon = GFX_sov_larp_focus_organization_discipline
+		x = 60
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_great_patriotic_war }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.10 tooltip_side = sov_larp_bop_stavka_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_state_defence_committee
+		icon = GFX_sov_larp_focus_war_economy
+		x = 64
+		y = 1
+		cost = 5
+		prerequisite = { focus = sov_larp_great_patriotic_war }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_conversion = -0.25 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_stability = 0.05
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.05 tooltip_side = sov_larp_bop_party_side }
+		}
+	}
+
+	focus = {
+		id = sov_larp_scorched_earth
+		icon = GFX_sov_larp_focus_desperate_measures
+		x = 59
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_stavka_supreme_command }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = sov_larp_scorched_earth_unlocked
+			custom_effect_tooltip = sov_larp_unlock_scorched_earth_tt
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = sov_larp_partisan_movement
+		icon = GFX_sov_larp_focus_uprisings
+		x = 61
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_stavka_supreme_command }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_dynamic_modifier = { modifier = sov_larp_partisan_movement }
+		}
+	}
+
+	focus = {
+		id = sov_larp_everything_for_the_front
+		icon = GFX_sov_larp_focus_funds_for_the_cause
+		x = 64
+		y = 2
+		cost = 5
+		prerequisite = { focus = sov_larp_state_defence_committee }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_stability = -0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_defence_of_moscow
+		icon = GFX_sov_larp_focus_defense_of_moscow
+		x = 60
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_scorched_earth focus = sov_larp_partisan_movement }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			209 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = sov_larp_siberian_reserves
+		icon = GFX_sov_larp_focus_eastern_expansion
+		x = 62
+		y = 3
+		cost = 5
+		prerequisite = { focus = sov_larp_stavka_supreme_command }
+		available = {
+			date > 1941.9.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_manpower = 150000
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_winter = -0.10 tooltip = winter_attrition_factor_tt }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = sov_larp_operation_uranus
+		icon = GFX_sov_larp_focus_will_know_fear
+		x = 61
+		y = 4
+		cost = 10
+		prerequisite = { focus = sov_larp_defence_of_moscow focus = sov_larp_siberian_reserves }
+		available = {
+			date > 1942.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = sov_larp_operation_bagration
+		icon = GFX_sov_larp_focus_westward_bound
+		x = 61
+		y = 5
+		cost = 10
+		prerequisite = { focus = sov_larp_operation_uranus }
+		available = {
+			date > 1943.6.1
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.10 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.10 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = sov_larp_road_to_berlin
+		icon = GFX_sov_larp_focus_no_time_for_peace
+		x = 61
+		y = 6
+		cost = 10
+		prerequisite = { focus = sov_larp_operation_bagration }
+		available = {
+			date > 1944.1.1
+			has_war_with = GER
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = sov_larp_road_to_berlin_tt
+			hidden_effect = {
+				GER = {
+					every_owned_state = {
+						limit = { is_core_of = GER }
+						add_claim_by = SOV
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_war_support = 0.05
+		}
+	}
+}

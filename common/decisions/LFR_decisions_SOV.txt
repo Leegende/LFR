@@ -1,0 +1,1796 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) - Entscheidungen & Missionen
+###########################################################################
+
+sov_larp_politburo_category = {
+	sov_larp_strengthen_party_control = {
+		icon = sov_larp_party
+		cost = 50
+		days_re_enable = 90
+		allowed = { original_tag = SOV }
+		available = {
+			power_balance_value = { id = sov_larp_power_balance value > -0.9 }
+		}
+		complete_effect = {
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
+			add_stability = 0.02
+			sov_larp_paranoia_up_5_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				power_balance_value = { id = sov_larp_power_balance value < -0.5 }
+			}
+		}
+	}
+
+	sov_larp_empower_the_stavka = {
+		icon = sov_larp_stavka
+		cost = 50
+		days_re_enable = 90
+		allowed = { original_tag = SOV }
+		available = {
+			power_balance_value = { id = sov_larp_power_balance value < 0.9 }
+		}
+		complete_effect = {
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.10 tooltip_side = sov_larp_bop_stavka_side }
+			army_experience = 10
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				has_war = yes
+				power_balance_value = { id = sov_larp_power_balance value < 0 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = sov_larp_power_balance value > 0.4 }
+			}
+		}
+	}
+
+	sov_larp_collective_leadership = {
+		icon = sov_larp_collective
+		cost = 25
+		days_re_enable = 120
+		allowed = { original_tag = SOV }
+		available = {
+			OR = {
+				power_balance_value = { id = sov_larp_power_balance value < -0.1 }
+				power_balance_value = { id = sov_larp_power_balance value > 0.1 }
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { power_balance_value = { id = sov_larp_power_balance value < 0 } }
+				add_power_balance_value = { id = sov_larp_power_balance value = 0.05 tooltip_side = sov_larp_bop_stavka_side }
+			}
+			else = {
+				add_power_balance_value = { id = sov_larp_power_balance value = -0.05 tooltip_side = sov_larp_bop_party_side }
+			}
+			add_stability = 0.02
+			sov_larp_paranoia_down_5_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+
+sov_larp_purge_category = {
+	sov_larp_nkvd_quotas = {
+		icon = sov_larp_purge
+		cost = 0
+		days_re_enable = 60
+		allowed = { original_tag = SOV }
+		visible = {
+			sov_larp_terror_is_active = yes
+		}
+		available = {
+			sov_larp_terror_is_active = yes
+			check_variable = { sov_larp_officers_purged < 6 }
+			check_variable = { sov_larp_paranoia > 49 }
+		}
+		complete_effect = {
+			add_political_power = 60
+			add_stability = 0.02
+			sov_larp_army_purge_wave_effect = yes
+			sov_larp_paranoia_up_5_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { sov_larp_officers_purged > 3 }
+			}
+		}
+	}
+
+	sov_larp_trial_of_the_bloc = {
+		icon = sov_larp_trial
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		visible = {
+			check_variable = { sov_larp_purge_stage > 1 }
+		}
+		available = {
+			date > 1938.3.1
+			sov_larp_terror_is_active = yes
+		}
+		complete_effect = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.02
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
+			sov_larp_paranoia_up_10_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sov_larp_rehabilitate_officers = {
+		icon = sov_larp_rehabilitate
+		cost = 50
+		days_re_enable = 60
+		allowed = { original_tag = SOV }
+		visible = {
+			sov_larp_purge_has_ended = yes
+			check_variable = { sov_larp_officers_purged > 0 }
+		}
+		available = {
+			sov_larp_purge_has_ended = yes
+			check_variable = { sov_larp_officers_purged > 0 }
+			check_variable = { sov_larp_paranoia < 70 }
+		}
+		complete_effect = {
+			sov_larp_rehabilitation_step_effect = yes
+			add_stability = -0.01
+			sov_larp_paranoia_down_5_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sov_larp_release_rokossovsky = {
+		icon = sov_larp_release
+		cost = 75
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		visible = {
+			NOT = { has_character = sov_larp_konstantin_rokossovsky }
+			OR = {
+				sov_larp_purge_has_ended = yes
+				date > 1940.3.1
+			}
+		}
+		available = {
+			check_variable = { sov_larp_paranoia < 70 }
+		}
+		complete_effect = {
+			recruit_character = sov_larp_konstantin_rokossovsky
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.03 tooltip_side = sov_larp_bop_stavka_side }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_release_gorbatov = {
+		icon = sov_larp_release
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		visible = {
+			NOT = { has_character = sov_larp_aleksandr_gorbatov }
+			OR = {
+				sov_larp_purge_has_ended = yes
+				date > 1941.3.1
+			}
+		}
+		available = {
+			check_variable = { sov_larp_paranoia < 70 }
+		}
+		complete_effect = {
+			recruit_character = sov_larp_aleksandr_gorbatov
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.02 tooltip_side = sov_larp_bop_stavka_side }
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}
+
+
+sov_larp_design_bureaus_category = {
+	sov_larp_sharashka_korolev = {
+		icon = sov_larp_sharashka
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		available = {
+			has_country_flag = sov_larp_sharashka_unlocked
+		}
+		complete_effect = {
+			recruit_character = sov_larp_sergei_korolev
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.02 tooltip_side = sov_larp_bop_party_side }
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sov_larp_sharashka_stechkin = {
+		icon = sov_larp_sharashka
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		available = {
+			has_country_flag = sov_larp_sharashka_unlocked
+		}
+		complete_effect = {
+			recruit_character = sov_larp_boris_stechkin
+			add_power_balance_value = { id = sov_larp_power_balance value = -0.02 tooltip_side = sov_larp_bop_party_side }
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sov_larp_rehabilitate_tupolev = {
+		icon = sov_larp_rehabilitate
+		cost = 75
+		fire_only_once = yes
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_tupolev_arrested
+		}
+		available = {
+			has_country_flag = sov_larp_sharashka_established
+			date > 1941.7.1
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_tupolev_rehabilitated
+			custom_effect_tooltip = sov_larp_tupolev_rehabilitated_tt
+			mio:sov_larp_tupolev_organization = { add_mio_funds = 250 }
+			add_power_balance_value = { id = sov_larp_power_balance value = 0.03 tooltip_side = sov_larp_bop_stavka_side }
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}
+
+
+sov_larp_defence_category = {
+	sov_larp_build_stalin_line = {
+		icon = sov_larp_fortification
+		cost = 75
+		fire_only_once = yes
+		days_remove = 90
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_stalin_line_unlocked
+		}
+		available = {
+			NOT = { has_country_flag = sov_larp_molotov_line_started }
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_stalin_line_started
+			custom_effect_tooltip = sov_larp_stalin_line_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 138 = { is_owned_and_controlled_by = ROOT } }
+				138 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 246 = { is_owned_and_controlled_by = ROOT } }
+				246 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 244 = { is_owned_and_controlled_by = ROOT } }
+				244 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 242 = { is_owned_and_controlled_by = ROOT } }
+				242 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 330 = { is_owned_and_controlled_by = ROOT } }
+				330 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 241 = { is_owned_and_controlled_by = ROOT } }
+				241 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 230 = { is_owned_and_controlled_by = ROOT } }
+				230 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 228 = { is_owned_and_controlled_by = ROOT } }
+				228 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 234 = { is_owned_and_controlled_by = ROOT } }
+				234 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 227 = { is_owned_and_controlled_by = ROOT } }
+				227 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 233 = { is_owned_and_controlled_by = ROOT } }
+				233 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	sov_larp_build_molotov_line = {
+		icon = sov_larp_fortification
+		cost = 100
+		fire_only_once = yes
+		days_remove = 120
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_molotov_line_unlocked
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_molotov_line_started
+			custom_effect_tooltip = sov_larp_molotov_line_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 89 = { is_owned_and_controlled_by = ROOT } }
+				89 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 455 = { is_owned_and_controlled_by = ROOT } }
+				455 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 456 = { is_owned_and_controlled_by = ROOT } }
+				456 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 24 = { is_owned_and_controlled_by = ROOT } }
+				24 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 21 = { is_owned_and_controlled_by = ROOT } }
+				21 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 63 = { is_owned_and_controlled_by = ROOT } }
+				63 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 46 = { is_owned_and_controlled_by = ROOT } }
+				46 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 3 = { is_owned_and_controlled_by = ROOT } }
+				3 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 45 = { is_owned_and_controlled_by = ROOT } }
+				45 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 48 = { is_owned_and_controlled_by = ROOT } }
+				48 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 454 = { is_owned_and_controlled_by = ROOT } }
+				454 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 101 = { is_owned_and_controlled_by = ROOT } }
+				101 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 10 = { is_owned_and_controlled_by = ROOT } }
+				10 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 83 = { is_owned_and_controlled_by = ROOT } }
+				83 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 37 = { is_owned_and_controlled_by = ROOT } }
+				37 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 185 = { is_owned_and_controlled_by = ROOT } }
+				185 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 41 = { is_owned_and_controlled_by = ROOT } }
+				41 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 103 = { is_owned_and_controlled_by = ROOT } }
+				103 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 104 = { is_owned_and_controlled_by = ROOT } }
+				104 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 105 = { is_owned_and_controlled_by = ROOT } }
+				105 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 98 = { is_owned_and_controlled_by = ROOT } }
+				98 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 102 = { is_owned_and_controlled_by = ROOT } }
+				102 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 148 = { is_owned_and_controlled_by = ROOT } }
+				148 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 125 = { is_owned_and_controlled_by = ROOT } }
+				125 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 127 = { is_owned_and_controlled_by = ROOT } }
+				127 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 162 = { is_owned_and_controlled_by = ROOT } }
+				162 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+			if = {
+				limit = { 161 = { is_owned_and_controlled_by = ROOT } }
+				161 = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = { all_provinces = yes limit_to_border = yes }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	sov_larp_raise_readiness = {
+		icon = sov_larp_readiness
+		cost = 75
+		days_re_enable = 60
+		allowed = { original_tag = SOV }
+		visible = {
+			NOT = { sov_larp_at_war_with_germany = yes }
+			date > 1939.9.1
+		}
+		available = {
+			check_variable = { sov_larp_readiness < 3 }
+			if = {
+				limit = { check_variable = { sov_larp_readiness > 0 } }
+				date > 1941.1.1
+			}
+			if = {
+				limit = { check_variable = { sov_larp_readiness > 1 } }
+				date > 1941.4.1
+			}
+		}
+		complete_effect = {
+			sov_larp_raise_readiness_effect = yes
+			if = {
+				limit = { check_variable = { sov_larp_pact_trust > 0 } }
+				sov_larp_reduce_pact_trust_effect = yes
+			}
+			custom_effect_tooltip = sov_larp_readiness_explained_tt
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 3
+				date > 1941.1.1
+			}
+		}
+	}
+}
+
+
+sov_larp_evacuation_category = {
+	sov_larp_evacuate_55 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			55 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			55 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			55 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 188 = { sov_larp_safe_evac_target = yes } }
+				55 = {
+					188 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				55 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_223 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			223 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			223 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			223 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 263 = { sov_larp_safe_evac_target = yes } }
+				223 = {
+					263 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				223 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_219 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			219 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			219 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			219 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 218 = { sov_larp_safe_evac_target = yes } }
+				219 = {
+					218 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				219 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_220 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			220 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			220 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			220 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 530 = { sov_larp_safe_evac_target = yes } }
+				220 = {
+					530 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				220 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_237 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			237 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			237 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			237 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 300 = { sov_larp_safe_evac_target = yes } }
+				237 = {
+					300 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				237 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_231 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			231 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			231 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			231 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 217 = { sov_larp_safe_evac_target = yes } }
+				231 = {
+					217 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				231 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_242 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			242 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			242 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			242 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 168 = { sov_larp_safe_evac_target = yes } }
+				242 = {
+					168 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				242 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_209 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			209 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			209 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			209 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 300 = { sov_larp_safe_evac_target = yes } }
+				209 = {
+					300 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				209 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_221 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			221 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			221 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			221 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 276 = { sov_larp_safe_evac_target = yes } }
+				221 = {
+					276 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				221 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_313 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			313 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			313 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			313 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 264 = { sov_larp_safe_evac_target = yes } }
+				313 = {
+					264 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				313 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sov_larp_evacuate_480 = {
+		icon = sov_larp_evacuation
+		custom_cost_trigger = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				has_political_power > 24.99
+			}
+			else = {
+				has_political_power > 49.99
+			}
+		}
+		custom_cost_text = sov_larp_evac_cost_text
+		fire_only_once = yes
+		days_remove = 75
+		allowed = { original_tag = SOV }
+		visible = {
+			480 = {
+				is_owned_by = ROOT
+				NOT = { has_state_flag = sov_larp_evacuated }
+				OR = {
+					arms_factory > 0
+					industrial_complex > 0
+				}
+			}
+		}
+		available = {
+			480 = { sov_larp_can_evacuate_state = yes }
+		}
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = sov_larp_east_path }
+				add_political_power = -25
+			}
+			else = {
+				add_political_power = -50
+			}
+			480 = { sov_larp_evac_dismantle_effect = yes }
+			sov_larp_evac_malus_effect = yes
+			custom_effect_tooltip = sov_larp_evac_dismantle_tt
+		}
+		remove_effect = {
+			if = {
+				limit = { 31 = { sov_larp_safe_evac_target = yes } }
+				480 = {
+					31 = { sov_larp_evac_build_from_prev = yes }
+				}
+			}
+			else = {
+				480 = {
+					ROOT = {
+						random_owned_controlled_state = {
+							limit = { sov_larp_safe_evac_target = yes }
+							prioritize = { 188 263 218 300 217 530 475 264 }
+							sov_larp_evac_build_from_prevprev = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = sov_larp_evac_rebuild_tt
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+}
+
+
+sov_larp_winter_war_category = {
+	sov_larp_mission_winter_war = {
+		icon = sov_larp_winter_war
+		allowed = { original_tag = SOV }
+		activation = {
+			has_war_with = FIN
+		}
+		available = {
+			2 = { is_controlled_by = ROOT }
+		}
+		is_good = no
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 105
+		cancel_trigger = {
+			NOT = { has_war_with = FIN }
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_winter_war_fought
+			set_country_flag = sov_larp_winter_war_won
+			army_experience = 25
+			add_war_support = 0.03
+			custom_effect_tooltip = sov_larp_winter_war_peace_offer_tt
+			FIN = { country_event = { id = sov_larp.24 days = 1 } }
+		}
+		timeout_effect = {
+			set_country_flag = sov_larp_winter_war_fought
+			country_event = { id = sov_larp.25 days = 1 }
+		}
+		cancel_effect = {
+			set_country_flag = sov_larp_winter_war_fought
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+
+sov_larp_gpw_category = {
+	sov_larp_mission_hold_moscow = {
+		icon = sov_larp_defend
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			209 = { is_controlled_by = ROOT }
+			243 = { controller = { has_war_with = ROOT } }
+		}
+		available = {
+			always = no
+		}
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 150
+		cancel_trigger = {
+			OR = {
+				NOT = { 209 = { is_controlled_by = ROOT } }
+				NOT = { sov_larp_at_war_with_germany = yes }
+			}
+		}
+		timeout_effect = {
+			add_war_support = 0.10
+			army_experience = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			set_country_flag = sov_larp_moscow_held
+			country_event = { id = sov_larp.65 days = 1 }
+		}
+		cancel_effect = {
+			if = {
+				limit = { sov_larp_at_war_with_germany = yes }
+				add_stability = -0.10
+				add_war_support = -0.05
+				set_country_flag = sov_larp_moscow_lost
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_mission_hold_leningrad = {
+		icon = sov_larp_defend
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			55 = { is_controlled_by = ROOT }
+			55 = { sov_larp_frontline_state = yes }
+		}
+		available = {
+			always = no
+		}
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 270
+		cancel_trigger = {
+			OR = {
+				NOT = { 55 = { is_controlled_by = ROOT } }
+				NOT = { sov_larp_at_war_with_germany = yes }
+			}
+		}
+		timeout_effect = {
+			add_war_support = 0.05
+			army_experience = 25
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			set_country_flag = sov_larp_leningrad_held
+			country_event = { id = sov_larp.64 days = 1 }
+		}
+		cancel_effect = {
+			if = {
+				limit = { sov_larp_at_war_with_germany = yes }
+				add_stability = -0.05
+				add_war_support = -0.05
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_mission_hold_stalingrad = {
+		icon = sov_larp_defend
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			271 = { is_controlled_by = ROOT }
+			OR = {
+				271 = { sov_larp_frontline_state = yes }
+				221 = { controller = { has_war_with = ROOT } }
+			}
+		}
+		available = {
+			always = no
+		}
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 120
+		cancel_trigger = {
+			OR = {
+				NOT = { 271 = { is_controlled_by = ROOT } }
+				NOT = { sov_larp_at_war_with_germany = yes }
+			}
+		}
+		timeout_effect = {
+			army_experience = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+			set_country_flag = sov_larp_stalingrad_held
+			country_event = { id = sov_larp.66 days = 1 }
+		}
+		cancel_effect = {
+			if = {
+				limit = { sov_larp_at_war_with_germany = yes }
+				add_stability = -0.05
+				add_war_support = -0.05
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_mission_caucasus_oil = {
+		icon = sov_larp_defend
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			15 = { is_controlled_by = ROOT }
+			221 = { controller = { has_war_with = ROOT } }
+			532 = { is_controlled_by = ROOT }
+		}
+		available = {
+			always = no
+		}
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 180
+		cancel_trigger = {
+			OR = {
+				NOT = { 15 = { is_controlled_by = ROOT } }
+				NOT = { sov_larp_at_war_with_germany = yes }
+			}
+		}
+		timeout_effect = {
+			add_war_support = 0.05
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
+		}
+		cancel_effect = {
+			if = {
+				limit = { sov_larp_at_war_with_germany = yes }
+				add_stability = -0.05
+				add_war_support = -0.05
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_mission_liberate_kiev = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			219 = { controller = { has_war_with = ROOT } }
+			OR = {
+				has_completed_focus = sov_larp_operation_uranus
+				date > 1943.6.1
+			}
+		}
+		available = {
+			219 = { is_controlled_by = ROOT }
+		}
+		is_good = no
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 365
+		cancel_trigger = {
+			NOT = { sov_larp_at_war_with_germany = yes }
+		}
+		complete_effect = {
+			add_war_support = 0.05
+			army_experience = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+		}
+		timeout_effect = {
+			add_war_support = -0.03
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_mission_liberate_minsk = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		activation = {
+			sov_larp_at_war_with_germany = yes
+			242 = { controller = { has_war_with = ROOT } }
+			OR = {
+				has_completed_focus = sov_larp_operation_bagration
+				date > 1944.3.1
+			}
+		}
+		available = {
+			242 = { is_controlled_by = ROOT }
+		}
+		is_good = no
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 300
+		cancel_trigger = {
+			NOT = { sov_larp_at_war_with_germany = yes }
+		}
+		complete_effect = {
+			add_war_support = 0.05
+			army_experience = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+		}
+		timeout_effect = {
+			add_war_support = -0.03
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_scorched_earth_decision = {
+		icon = sov_larp_scorched_earth
+		cost = 25
+		state_target = yes
+		targets = { 3 21 24 45 46 48 63 89 454 455 456 98 102 148 125 127 185 41 103 104 105 101 10 83 37 162 161 2 14 55 80 138 144 160 207 209 219 220 221 222 223 224 225 226 227 228 230 231 232 233 234 235 236 237 238 240 241 242 243 244 245 246 265 266 267 268 270 271 272 273 274 277 279 288 293 313 323 325 330 341 468 474 480 526 528 531 532 536 537 538 539 540 }
+		on_map_mode = map_and_decisions_view
+		allowed = { original_tag = SOV }
+		target_root_trigger = {
+			has_country_flag = sov_larp_scorched_earth_unlocked
+		}
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				sov_larp_frontline_state = yes
+				NOT = { has_state_flag = sov_larp_scorched }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				remove_building = { type = infrastructure level = 2 }
+				set_state_flag = sov_larp_scorched
+			}
+			add_stability = -0.01
+			custom_effect_tooltip = sov_larp_scorched_earth_tt
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

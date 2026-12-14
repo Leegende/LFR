@@ -1,0 +1,340 @@
+########################################
+# LFR Sowjetunion - Spezialprojekte (Land, Luft, Nuklear - KEINE Marine)
+# Voraussetzung: passende Facility (land_facility / air_facility / nuclear_facility) aus dem Fokusbaum.
+########################################
+
+sp_sov_larp_t34_program = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 6 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_t34_program
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_t34_program
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = sov_medium_tank_t34_57_chassis_technology
+				technology = sov_t34_turret_refit_technology
+				technology = sov_t34_armor_refit_technology
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_defence = 0.05 tooltip = army_armor_defence_factor_tt }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_kv_is_heavy_tanks = {
+	specialization = specialization_land
+	icon = GFX_sp_land_multi_charge_large_caliber_gun
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_kv_program
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_kv_is_heavy_tanks
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = sov_heavy_tank_kv1_chassis_technology
+				technology = sov_heavy_tank_kv2_chassis_technology
+				technology = sov_heavy_tank_is2_chassis_technology
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_katyusha_bm13 = {
+	specialization = specialization_land
+	icon = GFX_sp_artillery_rocket_assisted_projectiles_tech_medium
+	project_tags = { sp_tag_artillery sp_tag_rocket }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_katyusha
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_katyusha_bm13
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_il2_flying_tank = {
+	specialization = specialization_air
+	icon = GFX_sp_rockets_improved_rocket_bomber_medium
+	project_tags = { sp_tag_aircraft }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_ilyushin_bureau
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_il2_flying_tank
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = cas_bomber
+			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_rnii_rocket_interceptor = {
+	specialization = specialization_air
+	icon = GFX_sp_rockets_rocket_interceptor
+	project_tags = { sp_tag_rocket sp_tag_jet }
+
+	ai_will_do = { base = 3 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_rnii_rocketry
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_rnii_rocket_interceptor
+				bonus = 1.0
+				ahead_reduction = 1.0
+				uses = 2
+				category = jet_technology
+			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_superiority = 0.05 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_agility = 0.05 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_redut_radar = {
+	specialization = specialization_air
+	icon = GFX_sp_nuclear_centimetric_radar
+	project_tags = { sp_tag_radar }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_redut_radar
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_sov_larp_redut_radar
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_superiority = 0.05 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_defence = 0.05 tooltip = air_defence_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_sov_larp_atomic_project = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_nuclear_bomb
+	project_tags = { sp_tag_nuclear_warfare }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = sov_larp_laboratory_no_2
+			date > 1943.1.1
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+	}
+
+	prototype_time = sp_time.prototype.very_long
+	complexity = sp_complexity.insane
+
+	project_output = {
+		country_effects = {
+			if = {
+				limit = { has_full_control_of_state = 209 }
+				209 = {
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 217 }
+				217 = {
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			add_war_support = 0.10
+			add_political_power = 100
+			set_country_flag = sov_larp_atomic_program_complete
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_nuclear
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}

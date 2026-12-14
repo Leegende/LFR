@@ -1,0 +1,68 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) Ueberarbeitung - Scripted Triggers
+###########################################################################
+
+# State-Scope: sicherer Zielort im Hinterland (kein Feind in Nachbar-States)
+sov_larp_safe_evac_target = {
+	is_owned_by = ROOT
+	is_fully_controlled_by = ROOT
+	NOT = {
+		any_neighbor_state = {
+			controller = { has_war_with = ROOT }
+		}
+	}
+}
+
+# State-Scope: die Front grenzt direkt an
+sov_larp_frontline_state = {
+	any_neighbor_state = {
+		controller = { has_war_with = ROOT }
+	}
+}
+
+# State-Scope: die Front ist hoechstens zwei States entfernt
+sov_larp_near_front_state = {
+	any_neighbor_state = {
+		OR = {
+			controller = { has_war_with = ROOT }
+			any_neighbor_state = {
+				controller = { has_war_with = ROOT }
+			}
+		}
+	}
+}
+
+# State-Scope: Evakuierung grundsaetzlich moeglich
+sov_larp_can_evacuate_state = {
+	is_owned_by = ROOT
+	is_controlled_by = ROOT
+	NOT = { has_state_flag = sov_larp_evacuated }
+	OR = {
+		arms_factory > 0
+		industrial_complex > 0
+	}
+	OR = {
+		sov_larp_frontline_state = yes
+		AND = {
+			ROOT = { has_country_flag = sov_larp_evacuation_plans_prepared }
+			sov_larp_near_front_state = yes
+		}
+	}
+}
+
+# Country-Scope: Krieg mit Deutschland
+sov_larp_at_war_with_germany = {
+	country_exists = GER
+	has_war_with = GER
+}
+
+# Country-Scope: Saeuberungen beendet (Rehabilitierung moeglich)
+sov_larp_purge_has_ended = {
+	check_variable = { sov_larp_purge_stage > 3 }
+}
+
+# Country-Scope: Terror laeuft (Saeuberungs-Entscheidungen erlaubt)
+sov_larp_terror_is_active = {
+	check_variable = { sov_larp_purge_stage > 1 }
+	check_variable = { sov_larp_purge_stage < 4 }
+}

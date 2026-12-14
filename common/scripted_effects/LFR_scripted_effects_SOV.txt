@@ -1,0 +1,379 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) Ueberarbeitung - Scripted Effects
+# Praefix aller IDs: sov_larp_
+#
+# Dynamic Modifiers (siehe common/dynamic_modifiers/LFR_SOV_dynamic_modifiers.txt):
+#   sov_larp_gosplan        - Wirtschaft / Fuenfjahresplaene
+#   sov_larp_red_army       - Landstreitkraefte inkl. Offizierskorps
+#   sov_larp_vvs            - Luftstreitkraefte
+#   sov_larp_politburo      - Politbuero & Politische Paranoia (0-100)
+#   sov_larp_evacuation     - temporaer: Industrieevakuierung
+#   sov_larp_invasion_shock - temporaer: Schock des Ueberfalls (skaliert)
+###########################################################################
+
+###########################################################################
+# Spielstart (on_startup, siehe common/on_actions/LFR_SOV_on_actions.txt)
+###########################################################################
+sov_larp_setup_effect = {
+	set_country_flag = sov_larp_setup_done
+
+	### Balance of Power: Parteiapparat <-> Stawka
+	set_power_balance = {
+		id = sov_larp_power_balance
+		left_side = sov_larp_bop_party_side
+		right_side = sov_larp_bop_stavka_side
+		set_value = -0.3
+	}
+
+	### Gosplan (Zweiter Fuenfjahresplan laeuft)
+	set_variable = { sov_larp_plan_civ_speed = 0.05 }
+	set_variable = { sov_larp_plan_mil_speed = 0 }
+	set_variable = { sov_larp_plan_infra_speed = 0.05 }
+	set_variable = { sov_larp_plan_eff_cap = -0.05 }
+	set_variable = { sov_larp_plan_eff_gain = -0.1 }
+	set_variable = { sov_larp_plan_output = 0 }
+	set_variable = { sov_larp_plan_consumer = 0.05 }
+	set_variable = { sov_larp_plan_resources = 0 }
+	set_variable = { sov_larp_plan_conversion = 0 }
+	set_variable = { sov_larp_plan_research = 0 }
+	set_variable = { sov_larp_plan_stability = 0 }
+	add_dynamic_modifier = { modifier = sov_larp_gosplan }
+
+	### Rote Armee (Start-Mali der Vorkriegsarmee, werden ueber Reformen abgebaut)
+	set_variable = { sov_larp_ra_org = -0.05 }
+	set_variable = { sov_larp_ra_attack = 0 }
+	set_variable = { sov_larp_ra_defence = 0 }
+	set_variable = { sov_larp_ra_inf_attack = 0 }
+	set_variable = { sov_larp_ra_inf_defence = 0 }
+	set_variable = { sov_larp_ra_art_attack = 0 }
+	set_variable = { sov_larp_ra_armor_attack = 0 }
+	set_variable = { sov_larp_ra_armor_defence = 0 }
+	set_variable = { sov_larp_ra_breakthrough = 0 }
+	set_variable = { sov_larp_ra_planning = 0 }
+	set_variable = { sov_larp_ra_max_planning = 0 }
+	set_variable = { sov_larp_ra_conscription = 0 }
+	set_variable = { sov_larp_ra_training = 0 }
+	set_variable = { sov_larp_ra_reinforce = 0 }
+	set_variable = { sov_larp_ra_supply = 0 }
+	set_variable = { sov_larp_ra_winter = 0 }
+	set_variable = { sov_larp_ra_morale = 0 }
+	set_variable = { sov_larp_ra_core_defence = 0 }
+	set_variable = { sov_larp_ra_cp = 0 }
+	set_variable = { sov_larp_ra_xp = -0.10 }
+	set_variable = { sov_larp_ra_leader_cost = 0 }
+	set_variable = { sov_larp_ra_vet_losses = 0.15 }
+	add_dynamic_modifier = { modifier = sov_larp_red_army }
+
+	### Luftstreitkraefte (WWS)
+	set_variable = { sov_larp_vvs_superiority = 0 }
+	set_variable = { sov_larp_vvs_cas = 0 }
+	set_variable = { sov_larp_vvs_mission = 0 }
+	set_variable = { sov_larp_vvs_training_xp = 0 }
+	set_variable = { sov_larp_vvs_accidents = 0.1 }
+	set_variable = { sov_larp_vvs_agility = 0 }
+	set_variable = { sov_larp_vvs_defence = 0 }
+	set_variable = { sov_larp_vvs_attack = 0 }
+	set_variable = { sov_larp_vvs_airbase_speed = 0 }
+	set_variable = { sov_larp_vvs_xp = 0 }
+	add_dynamic_modifier = { modifier = sov_larp_vvs }
+
+	### Politbuero & Politische Paranoia (nach dem Kirow-Mord bereits erhoeht)
+	set_variable = { sov_larp_paranoia = 40 }
+	sov_larp_update_politburo_effect = yes
+	add_dynamic_modifier = { modifier = sov_larp_politburo }
+
+	### Interne Zaehler
+	set_variable = { sov_larp_purge_stage = 0 }
+	set_variable = { sov_larp_show_trials = 0 }
+	set_variable = { sov_larp_officers_purged = 0 }
+	set_variable = { sov_larp_evac_efficiency = 0.7 }
+	set_variable = { sov_larp_readiness = 0 }
+	set_variable = { sov_larp_pact_trust = 0 }
+	set_variable = { sov_larp_evacuations_done = 0 }
+}
+
+###########################################################################
+# Politische Paranoia (0-100) -> Dynamic Modifier sov_larp_politburo
+# Hohe Paranoia: mehr politische Macht, Stabilitaet und Abwehr,
+# aber langsamere Forschung, schlechteres Effizienzwachstum und ab 70
+# monatliche Denunziationen (on_monthly_SOV, Event sov_larp.5).
+###########################################################################
+sov_larp_update_politburo_effect = {
+	set_variable = { sov_larp_pb_pp = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_pp = 0.002 }
+	set_variable = { sov_larp_pb_stability = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_stability = 0.001 }
+	set_variable = { sov_larp_pb_drift = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_drift = 0.003 }
+	set_variable = { sov_larp_pb_counterintel = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_counterintel = -0.004 }
+	set_variable = { sov_larp_pb_research = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_research = -0.0008 }
+	set_variable = { sov_larp_pb_eff_gain = sov_larp_paranoia }
+	multiply_variable = { sov_larp_pb_eff_gain = -0.0005 }
+	force_update_dynamic_modifier = yes
+}
+
+sov_larp_clamp_paranoia_effect = {
+	clamp_variable = { var = sov_larp_paranoia min = 0 max = 100 }
+	sov_larp_update_politburo_effect = yes
+}
+
+sov_larp_paranoia_up_5_effect = {
+	add_to_variable = { sov_larp_paranoia = 5 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_up_10_effect = {
+	add_to_variable = { sov_larp_paranoia = 10 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_up_20_effect = {
+	add_to_variable = { sov_larp_paranoia = 20 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_down_5_effect = {
+	add_to_variable = { sov_larp_paranoia = -5 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_down_10_effect = {
+	add_to_variable = { sov_larp_paranoia = -10 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_down_20_effect = {
+	add_to_variable = { sov_larp_paranoia = -20 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+###########################################################################
+# Saeuberungen (Grosser Terror)
+###########################################################################
+
+# Eine Saeuberungswelle in der Armee: harter, aber begrenzter Schaden
+sov_larp_army_purge_wave_effect = {
+	custom_effect_tooltip = sov_larp_red_army_change_tt
+	add_to_variable = { sov_larp_ra_org = -0.03 tooltip = army_org_factor_tt }
+	add_to_variable = { sov_larp_ra_planning = -0.05 tooltip = sov_larp_planning_speed_tt }
+	add_to_variable = { sov_larp_ra_xp = -0.05 tooltip = experience_gain_army_factor_tt }
+	add_to_variable = { sov_larp_ra_leader_cost = 0.1 tooltip = army_leader_cost_factor_tt }
+	add_to_variable = { sov_larp_ra_vet_losses = 0.03 tooltip = experience_loss_factor_tt }
+	add_to_variable = { sov_larp_officers_purged = 1 }
+	custom_effect_tooltip = sov_larp_officers_purged_tt
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = -0.1
+		tooltip_side = sov_larp_bop_party_side
+	}
+}
+
+# Ein Rehabilitierungsschritt: macht genau eine Saeuberungswelle rueckgaengig
+sov_larp_rehabilitation_step_effect = {
+	custom_effect_tooltip = sov_larp_red_army_change_tt
+	add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
+	add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+	add_to_variable = { sov_larp_ra_xp = 0.05 tooltip = experience_gain_army_factor_tt }
+	add_to_variable = { sov_larp_ra_leader_cost = -0.1 tooltip = army_leader_cost_factor_tt }
+	add_to_variable = { sov_larp_ra_vet_losses = -0.03 tooltip = experience_loss_factor_tt }
+	subtract_from_variable = { sov_larp_officers_purged = 1 }
+	clamp_variable = { var = sov_larp_officers_purged min = 0 }
+	custom_effect_tooltip = sov_larp_officers_rehabilitated_tt
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = 0.04
+		tooltip_side = sov_larp_bop_stavka_side
+	}
+}
+
+# Entfernt die 1937/38 historisch hingerichteten Marschaelle
+sov_larp_purge_the_marshals_effect = {
+	custom_effect_tooltip = sov_larp_marshals_purged_tt
+	hidden_effect = {
+		if = {
+			limit = { has_character = sov_larp_mikhail_tukhachevsky }
+			retire_character = sov_larp_mikhail_tukhachevsky
+		}
+		if = {
+			limit = { has_character = sov_larp_aleksandr_yegorov }
+			retire_character = sov_larp_aleksandr_yegorov
+		}
+		if = {
+			limit = { has_character = sov_larp_vasily_blyukher }
+			retire_character = sov_larp_vasily_blyukher
+		}
+		if = {
+			limit = { has_character = sov_larp_aleksandr_svechin }
+			retire_character = sov_larp_aleksandr_svechin
+		}
+		set_country_flag = sov_larp_marshals_purged
+	}
+}
+
+###########################################################################
+# Industrieevakuierung
+# Ablauf: Entscheidung baut im Quell-State ab (Variablen am State),
+# Mission (Zugtransport) baut nach Ablauf im Ziel-State wieder auf.
+###########################################################################
+
+# THIS = Quell-State, ROOT = SOV
+sov_larp_evac_dismantle_effect = {
+	set_variable = { sov_larp_evac_mil = arms_factory_level }
+	clamp_variable = { var = sov_larp_evac_mil max = 6 }
+	set_variable = { sov_larp_evac_civ = industrial_complex_level }
+	clamp_variable = { var = sov_larp_evac_civ max = 3 }
+	if = {
+		limit = { check_variable = { sov_larp_evac_mil > 0 } }
+		remove_building = { type = arms_factory level = sov_larp_evac_mil }
+	}
+	if = {
+		limit = { check_variable = { sov_larp_evac_civ > 0 } }
+		remove_building = { type = industrial_complex level = sov_larp_evac_civ }
+	}
+	# Transportverluste
+	set_variable = { sov_larp_evac_mil_arrive = sov_larp_evac_mil }
+	multiply_variable = { sov_larp_evac_mil_arrive = ROOT.sov_larp_evac_efficiency }
+	round_variable = sov_larp_evac_mil_arrive
+	set_variable = { sov_larp_evac_civ_arrive = sov_larp_evac_civ }
+	multiply_variable = { sov_larp_evac_civ_arrive = ROOT.sov_larp_evac_efficiency }
+	round_variable = sov_larp_evac_civ_arrive
+	set_state_flag = sov_larp_evacuated
+}
+
+# THIS = Ziel-State, PREV = Quell-State
+sov_larp_evac_build_from_prev = {
+	if = {
+		limit = { check_variable = { PREV.sov_larp_evac_mil_arrive > 0 } }
+		add_extra_state_shared_building_slots = PREV.sov_larp_evac_mil_arrive
+		add_building_construction = {
+			type = arms_factory
+			level = PREV.sov_larp_evac_mil_arrive
+			instant_build = yes
+		}
+	}
+	if = {
+		limit = { check_variable = { PREV.sov_larp_evac_civ_arrive > 0 } }
+		add_extra_state_shared_building_slots = PREV.sov_larp_evac_civ_arrive
+		add_building_construction = {
+			type = industrial_complex
+			level = PREV.sov_larp_evac_civ_arrive
+			instant_build = yes
+		}
+	}
+	set_state_flag = sov_larp_evacuation_target
+}
+
+# THIS = Ziel-State, PREV = SOV, PREV.PREV = Quell-State
+sov_larp_evac_build_from_prevprev = {
+	if = {
+		limit = { check_variable = { PREV.PREV.sov_larp_evac_mil_arrive > 0 } }
+		add_extra_state_shared_building_slots = PREV.PREV.sov_larp_evac_mil_arrive
+		add_building_construction = {
+			type = arms_factory
+			level = PREV.PREV.sov_larp_evac_mil_arrive
+			instant_build = yes
+		}
+	}
+	if = {
+		limit = { check_variable = { PREV.PREV.sov_larp_evac_civ_arrive > 0 } }
+		add_extra_state_shared_building_slots = PREV.PREV.sov_larp_evac_civ_arrive
+		add_building_construction = {
+			type = industrial_complex
+			level = PREV.PREV.sov_larp_evac_civ_arrive
+			instant_build = yes
+		}
+	}
+	set_state_flag = sov_larp_evacuation_target
+}
+
+# Temporaere Malus-Phase waehrend Demontage und Wiederaufbau (wird bei jeder Evakuierung erneuert)
+sov_larp_evac_malus_effect = {
+	add_dynamic_modifier = {
+		modifier = sov_larp_evacuation
+		days = 120
+	}
+	add_to_variable = { sov_larp_evacuations_done = 1 }
+}
+
+###########################################################################
+# Schock des Ueberfalls (on_war_relation_added: GER greift SOV an)
+# Staerke haengt von Bereitschaftsstufe (0-3) und Pakt-Vertrauen (0-2) ab.
+###########################################################################
+sov_larp_apply_invasion_shock_effect = {
+	set_temp_variable = { sov_larp_shock_mult = 1 }
+	set_temp_variable = { sov_larp_t_ready = sov_larp_readiness }
+	multiply_temp_variable = { sov_larp_t_ready = 0.25 }
+	subtract_from_temp_variable = { sov_larp_shock_mult = sov_larp_t_ready }
+	set_temp_variable = { sov_larp_t_trust = sov_larp_pact_trust }
+	multiply_temp_variable = { sov_larp_t_trust = 0.15 }
+	add_to_temp_variable = { sov_larp_shock_mult = sov_larp_t_trust }
+	clamp_temp_variable = { var = sov_larp_shock_mult min = 0.2 max = 1.3 }
+
+	set_variable = { sov_larp_shock_org = -0.2 }
+	multiply_variable = { sov_larp_shock_org = sov_larp_shock_mult }
+	set_variable = { sov_larp_shock_defence = -0.15 }
+	multiply_variable = { sov_larp_shock_defence = sov_larp_shock_mult }
+	set_variable = { sov_larp_shock_planning = -0.5 }
+	multiply_variable = { sov_larp_shock_planning = sov_larp_shock_mult }
+	set_variable = { sov_larp_shock_cp = -0.3 }
+	multiply_variable = { sov_larp_shock_cp = sov_larp_shock_mult }
+	set_variable = { sov_larp_shock_air = -0.2 }
+	multiply_variable = { sov_larp_shock_air = sov_larp_shock_mult }
+
+	if = {
+		limit = { check_variable = { sov_larp_readiness > 2 } }
+		add_dynamic_modifier = { modifier = sov_larp_invasion_shock days = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { sov_larp_readiness > 0 } }
+		add_dynamic_modifier = { modifier = sov_larp_invasion_shock days = 75 }
+	}
+	else = {
+		add_dynamic_modifier = { modifier = sov_larp_invasion_shock days = 100 }
+	}
+}
+
+###########################################################################
+# Pakt-Vertrauen
+###########################################################################
+sov_larp_add_pact_trust_effect = {
+	add_to_variable = { sov_larp_pact_trust = 1 }
+	clamp_variable = { var = sov_larp_pact_trust min = 0 max = 2 }
+	custom_effect_tooltip = sov_larp_pact_trust_up_tt
+}
+
+sov_larp_reduce_pact_trust_effect = {
+	subtract_from_variable = { sov_larp_pact_trust = 1 }
+	clamp_variable = { var = sov_larp_pact_trust min = 0 max = 2 }
+	custom_effect_tooltip = sov_larp_pact_trust_down_tt
+}
+
+###########################################################################
+# Einheitliche Tooltips fuer Bereitschaft
+###########################################################################
+sov_larp_raise_readiness_effect = {
+	add_to_variable = { sov_larp_readiness = 1 }
+	clamp_variable = { var = sov_larp_readiness min = 0 max = 3 }
+	custom_effect_tooltip = sov_larp_readiness_up_tt
+}
+
+###########################################################################
+# Molotow-Ribbentrop-Pakt (Country-Scope SOV)
+###########################################################################
+sov_larp_sign_pact_effect = {
+	diplomatic_relation = {
+		country = GER
+		relation = non_aggression_pact
+		active = yes
+	}
+	set_global_flag = sov_larp_mr_pact_signed
+	custom_effect_tooltip = sov_larp_mr_pact_signed_tt
+	sov_larp_add_pact_trust_effect = yes
+	add_opinion_modifier = { target = GER modifier = sov_larp_mr_pact_opinion }
+	GER = { add_opinion_modifier = { target = SOV modifier = sov_larp_mr_pact_opinion } }
+	hidden_effect = {
+		news_event = { id = sov_larp.33 hours = 12 }
+	}
+}

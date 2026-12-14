@@ -1,4 +1,11 @@
+########################################
+# LFR Sowjetunion - Charaktere
+# Staatsfuehrer, Politbuero-Berater, Theoretiker, Stawka, WWS, Oberkommando,
+# Marschaelle, Generale und Wissenschaftler (Spezialprojekte - keine Marine)
+########################################
+
 characters = {
+	### Staatsfuehrer
 	SOV_iosif_stalin = {
 		name = SOV_iosif_stalin
 		portraits = {
@@ -62,6 +69,813 @@ characters = {
 			ideology = despotism
 			expire = "1953.3.1.1"
 			id = -1
+		}
+	}
+
+	### Politbuero & Volkskommissare (politische Berater)
+	sov_larp_vyacheslav_molotov = {
+		name = sov_larp_vyacheslav_molotov
+		portraits = {
+			civilian = { small = GFX_sov_larp_small_vyacheslav_molotov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_molotov
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_completed_focus = sov_larp_realpolitik
+					has_country_flag = sov_larp_litvinov_dismissed
+				}
+			}
+			traits = { sov_larp_mr_nyet_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_maksim_litvinov = {
+		name = sov_larp_maksim_litvinov
+		portraits = {
+			civilian = { small = GFX_sov_larp_small_maksim_litvinov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_litvinov
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				NOT = { has_country_flag = sov_larp_litvinov_dismissed }
+			}
+			traits = { sov_larp_collective_security_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_lavrentiy_beria = {
+		name = sov_larp_lavrentiy_beria
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SOV/portrait_SOV_lavrenty_beriya.dds"
+				small = GFX_sov_larp_small_lavrentiy_beria
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_beria
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				sov_larp_purge_has_ended = yes
+			}
+			traits = { sov_larp_nkvd_beria_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_nikolai_yezhov = {
+		name = sov_larp_nikolai_yezhov
+		portraits = {
+			civilian = { small = GFX_sov_larp_small_nikolai_yezhov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_yezhov
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				sov_larp_terror_is_active = yes
+			}
+			traits = { sov_larp_yezhovshchina_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_lazar_kaganovich = {
+		name = sov_larp_lazar_kaganovich
+		portraits = {
+			civilian = { small = GFX_sov_larp_small_lazar_kaganovich }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_kaganovich
+			cost = 150
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_iron_lazar_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_nikolai_voznesensky = {
+		name = sov_larp_nikolai_voznesensky
+		portraits = {
+			civilian = { small = GFX_sov_larp_small_nikolai_voznesensky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_voznesensky
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_completed_focus = sov_larp_third_five_year_plan
+					date > 1938.1.1
+				}
+			}
+			traits = { sov_larp_gosplan_chairman_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_filipp_golikov = {
+		name = sov_larp_filipp_golikov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Filipp_Golikov.dds"
+				small = GFX_sov_larp_small_filipp_golikov
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = sov_larp_golikov
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				date > 1940.1.1
+			}
+			traits = { sov_larp_gru_chief_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	### Theoretiker
+	sov_larp_aleksandr_svechin = {
+		name = sov_larp_aleksandr_svechin
+		portraits = {
+			army = { small = GFX_sov_larp_small_aleksandr_svechin }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = sov_larp_svechin
+			cost = 100
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_attrition_strategy_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	### Marschaelle der Sowjetunion (Feldmarschaelle)
+	sov_larp_kliment_voroshilov = {
+		name = sov_larp_kliment_voroshilov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Kliment_Voroshilov.dds"
+				small = GFX_sov_larp_small_kliment_voroshilov
+			}
+		}
+		field_marshal = {
+			traits = { old_guard politically_connected inflexible_strategist cavalry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = sov_larp_voroshilov_chief
+			cost = 50
+			allowed = { original_tag = SOV }
+			available = {
+				NOT = { has_country_flag = sov_larp_voroshilov_dismissed }
+			}
+			traits = { sov_larp_cavalry_clique_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_semyon_budyonny = {
+		name = sov_larp_semyon_budyonny
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Semyon_Budyonny.dds"
+				small = GFX_sov_larp_small_semyon_budyonny
+			}
+		}
+		field_marshal = {
+			traits = { old_guard politically_connected cavalry_officer inspirational_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_budyonny_hc
+			cost = 75
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_hc_cavalry_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_mikhail_tukhachevsky = {
+		name = sov_larp_mikhail_tukhachevsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Mikhail_Tukhachevsky.dds"
+				small = GFX_sov_larp_small_mikhail_tukhachevsky
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist armor_officer offensive_doctrine }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = sov_larp_tukhachevsky_theorist
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				NOT = { has_country_flag = sov_larp_marshals_purged }
+			}
+			traits = { sov_larp_deep_battle_theorist_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_aleksandr_yegorov = {
+		name = sov_larp_aleksandr_yegorov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/portrait_SOV_aleksandr_yegorov.dds"
+			}
+		}
+		field_marshal = {
+			traits = { career_officer old_guard thorough_planner }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	sov_larp_vasily_blyukher = {
+		name = sov_larp_vasily_blyukher
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/portrait_SOV_blyukher.dds"
+				small = GFX_sov_larp_small_vasily_blyukher
+			}
+		}
+		field_marshal = {
+			traits = { war_hero old_guard unyielding_defender }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	sov_larp_boris_shaposhnikov = {
+		name = sov_larp_boris_shaposhnikov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Boris_Shaposhnikov.dds"
+				small = GFX_sov_larp_small_boris_shaposhnikov
+			}
+		}
+		field_marshal = {
+			traits = { career_officer thorough_planner expert_delegator }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = theorist
+			idea_token = sov_larp_shaposhnikov_theorist
+			cost = 125
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_brain_of_the_army_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	### Stawka-Generale & Kommandeure
+	sov_larp_semyon_timoshenko = {
+		name = sov_larp_semyon_timoshenko
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Semyon_Timoshenko.dds"
+				small = GFX_sov_larp_small_semyon_timoshenko
+			}
+		}
+		corps_commander = {
+			traits = { career_officer harsh_leader infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = sov_larp_timoshenko_chief
+			cost = 125
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_country_flag = sov_larp_winter_war_fought
+					has_completed_focus = sov_larp_lessons_of_the_winter_war
+					date > 1940.6.1
+				}
+			}
+			traits = { sov_larp_timoshenko_reforms_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_georgy_zhukov = {
+		name = sov_larp_georgy_zhukov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Gregory_Zhukov.dds"
+				small = GFX_sov_larp_small_georgy_zhukov
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader brilliant_strategist organizer }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = sov_larp_zhukov_chief
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_completed_focus = sov_larp_professional_officer_corps
+					date > 1941.1.1
+				}
+			}
+			traits = { sov_larp_stavka_representative_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_aleksandr_vasilevsky = {
+		name = sov_larp_aleksandr_vasilevsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Aleksandr_Vasilevsky.dds"
+				small = GFX_sov_larp_small_aleksandr_vasilevsky
+			}
+		}
+		corps_commander = {
+			traits = { career_officer skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = sov_larp_vasilevsky_chief
+			cost = 150
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_completed_focus = sov_larp_stavka_supreme_command
+					date > 1942.6.1
+				}
+			}
+			traits = { sov_larp_general_staff_planner_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_grigory_kulik = {
+		name = sov_larp_grigory_kulik
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Grigory_Kulik.dds"
+				small = GFX_sov_larp_small_grigory_kulik
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected inflexible_strategist bearer_of_artillery }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_kulik_hc
+			cost = 50
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_hc_artillery_conservative_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_kirill_meretskov = {
+		name = sov_larp_kirill_meretskov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Kirill_Meretskov.dds"
+				small = GFX_sov_larp_small_kirill_meretskov
+			}
+		}
+		corps_commander = {
+			traits = { career_officer winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_meretskov_hc
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_country_flag = sov_larp_winter_war_fought
+					date > 1940.1.1
+				}
+			}
+			traits = { sov_larp_hc_winter_assault_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_konstantin_rokossovsky = {
+		name = sov_larp_konstantin_rokossovsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Konstantin_Rokossovsky.dds"
+				small = GFX_sov_larp_small_konstantin_rokossovsky
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist cavalry_officer infantry_leader organizer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_rokossovsky_hc
+			cost = 125
+			allowed = { original_tag = SOV }
+			traits = { sov_larp_hc_defensive_mastery_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_ivan_konev = {
+		name = sov_larp_ivan_konev
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Ivan_Konev.dds"
+				small = GFX_sov_larp_small_ivan_konev
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader infantry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_konev_hc
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					sov_larp_at_war_with_germany = yes
+					date > 1941.1.1
+				}
+			}
+			traits = { sov_larp_hc_assault_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_pavel_rybalko = {
+		name = sov_larp_pavel_rybalko
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/portrait_SOV_pavel_rybalko.dds"
+				small = GFX_sov_larp_small_pavel_rybalko
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_rybalko_hc
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					has_completed_focus = sov_larp_tank_armies
+					date > 1942.6.1
+				}
+			}
+			traits = { sov_larp_hc_tank_army_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_leonid_govorov = {
+		name = sov_larp_leonid_govorov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Leonid_Govorov.dds"
+				small = GFX_sov_larp_small_leonid_govorov
+			}
+		}
+		corps_commander = {
+			traits = { career_officer bearer_of_artillery }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_govorov_hc
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				date > 1941.6.1
+			}
+			traits = { sov_larp_hc_artillery_offensive_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_nikolai_vatutin = {
+		name = sov_larp_nikolai_vatutin
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Nikolai_Fyodorovich_Vatutin.dds"
+				small = GFX_sov_larp_small_nikolai_vatutin
+			}
+		}
+		corps_commander = {
+			traits = { career_officer skilled_staffer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = sov_larp_vatutin_hc
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				date > 1940.1.1
+			}
+			traits = { sov_larp_hc_operational_planner_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_dmitry_pavlov = {
+		name = sov_larp_dmitry_pavlov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Generic_land_1.dds"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader trait_reckless }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	sov_larp_rodion_malinovsky = {
+		name = sov_larp_rodion_malinovsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Rodion_Malinovsky.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	sov_larp_vasily_chuikov = {
+		name = sov_larp_vasily_chuikov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Vasily_Chuykov.dds"
+			}
+		}
+		corps_commander = {
+			traits = { brave harsh_leader urban_assault_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	sov_larp_andrey_yeryomenko = {
+		name = sov_larp_andrey_yeryomenko
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Andrey_Yeryomenko.dds"
+			}
+		}
+		corps_commander = {
+			traits = { brave cavalry_officer infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	sov_larp_dmitri_lelyushenko = {
+		name = sov_larp_dmitri_lelyushenko
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Dmitri_Danilovich_Lelyushenko.dds"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	sov_larp_aleksandr_gorbatov = {
+		name = sov_larp_aleksandr_gorbatov
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Aleksandr_Gorbatov.dds"
+			}
+		}
+		corps_commander = {
+			traits = { brave cavalry_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	sov_larp_ivan_chernyakhovsky = {
+		name = sov_larp_ivan_chernyakhovsky
+		portraits = {
+			army = {
+				large = "gfx/leaders/SOV/Portrait_Soviet_Ivan_Chernyakhovsky.dds"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	### WWS-Fuehrung (Luftwaffenchefs)
+	sov_larp_yakov_smushkevich = {
+		name = sov_larp_yakov_smushkevich
+		portraits = {
+			army = { small = GFX_sov_larp_small_yakov_smushkevich }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = sov_larp_smushkevich_chief
+			cost = 100
+			allowed = { original_tag = SOV }
+			available = {
+				NOT = { has_country_flag = sov_larp_aviators_arrested }
+			}
+			traits = { sov_larp_spanish_air_veteran_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	sov_larp_alexander_novikov = {
+		name = sov_larp_alexander_novikov
+		portraits = {
+			army = { small = GFX_sov_larp_small_alexander_novikov }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = sov_larp_novikov_chief
+			cost = 125
+			allowed = { original_tag = SOV }
+			available = {
+				OR = {
+					sov_larp_at_war_with_germany = yes
+					has_completed_focus = sov_larp_frontal_aviation
+					date > 1942.1.1
+				}
+			}
+			traits = { sov_larp_vvs_reorganizer_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	### Wissenschaftler (Spezialprojekte: Land, Luft, Nuklear)
+	sov_larp_igor_kurchatov = {
+		name = sov_larp_igor_kurchatov
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_igor_kurchatov }
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = { specialization_nuclear = 3 }
+		}
+	}
+	sov_larp_abram_ioffe = {
+		name = sov_larp_abram_ioffe
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_abram_ioffe }
+		}
+		scientist = {
+			traits = { scientist_trait_brilliant_theorist scientist_trait_gifted_engineer }
+			skills = { specialization_nuclear = 2 }
+		}
+	}
+	sov_larp_vladimir_kotelnikov = {
+		name = sov_larp_vladimir_kotelnikov
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_vladimir_kotelnikov }
+		}
+		scientist = {
+			traits = { scientist_trait_fast_learner scientist_trait_gifted_engineer }
+			skills = { specialization_air = 1 }
+		}
+	}
+	sov_larp_mikhail_koshkin = {
+		name = sov_larp_mikhail_koshkin
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_mikhail_koshkin }
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = { specialization_land = 2 }
+		}
+	}
+	sov_larp_zhozef_kotin = {
+		name = sov_larp_zhozef_kotin
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_zhozef_kotin }
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_fast_learner }
+			skills = { specialization_land = 2 }
+		}
+	}
+	# Nur ueber die Scharaschka (Entscheidung) rekrutierbar
+	sov_larp_sergei_korolev = {
+		name = sov_larp_sergei_korolev
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_sergei_korolev }
+		}
+		scientist = {
+			traits = { scientist_trait_rocketry_specialist scientist_trait_gifted_engineer }
+			skills = { specialization_air = 2 }
+		}
+	}
+	sov_larp_boris_stechkin = {
+		name = sov_larp_boris_stechkin
+		portraits = {
+			army = { large = GFX_sov_larp_portrait_boris_stechkin }
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_jet_expert }
+			skills = { specialization_air = 2 }
 		}
 	}
 }

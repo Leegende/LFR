@@ -1,0 +1,120 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) - on_actions
+# Ergaenzt common/on_actions/LFR_on_actions.txt (HOI4 fuehrt alle Dateien aus).
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				if = {
+					limit = { NOT = { has_country_flag = sov_larp_setup_done } }
+					sov_larp_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	# ROOT = Angreifer, FROM = Verteidiger
+	on_war_relation_added = {
+		effect = {
+			# SOV greift ein Achsenmitglied an (z. B. Finnland): ein Folgekrieg mit Deutschland ist kein Ueberfall
+			if = {
+				limit = {
+					original_tag = SOV
+					country_exists = GER
+					FROM = { is_in_faction_with = GER }
+				}
+				set_country_flag = { flag = sov_larp_attacked_axis_member days = 30 value = 1 }
+			}
+			# Deutschland greift die Sowjetunion an
+			if = {
+				limit = {
+					tag = GER
+					FROM = { original_tag = SOV }
+				}
+				FROM = {
+					if = {
+						limit = {
+							NOT = { has_country_flag = sov_larp_barbarossa_started }
+							NOT = { has_country_flag = sov_larp_preemptive_strike }
+							NOT = { has_country_flag = sov_larp_attacked_axis_member }
+						}
+						set_country_flag = sov_larp_barbarossa_started
+						sov_larp_apply_invasion_shock_effect = yes
+						country_event = { id = sov_larp.60 }
+						country_event = { id = sov_larp.61 days = 30 }
+					}
+					else_if = {
+						limit = {
+							has_country_flag = sov_larp_attacked_axis_member
+							NOT = { has_country_flag = sov_larp_preemptive_strike }
+						}
+						set_country_flag = sov_larp_preemptive_strike
+						country_event = { id = sov_larp.58 }
+					}
+				}
+			}
+			# Die Sowjetunion greift Deutschland an (kein Ueberfall-Schock; Malus nur ohne eingeloeste Garantien)
+			if = {
+				limit = {
+					original_tag = SOV
+					FROM = { tag = GER }
+					NOT = { has_country_flag = sov_larp_barbarossa_started }
+					NOT = { has_country_flag = sov_larp_preemptive_strike }
+				}
+				set_country_flag = sov_larp_preemptive_strike
+				if = {
+					limit = { NOT = { has_completed_focus = sov_larp_honor_the_guarantees } }
+					country_event = { id = sov_larp.58 }
+				}
+			}
+		}
+	}
+
+	on_monthly_SOV = {
+		effect = {
+			# Politische Paranoia ab 70: Denunziationen (hoechstens alle 90 Tage)
+			if = {
+				limit = {
+					has_country_flag = sov_larp_setup_done
+					check_variable = { sov_larp_paranoia > 69 }
+					NOT = { has_country_flag = sov_larp_denunciation_cooldown }
+				}
+				random = {
+					chance = 35
+					set_country_flag = { flag = sov_larp_denunciation_cooldown days = 90 value = 1 }
+					country_event = { id = sov_larp.5 days = 2 }
+				}
+			}
+			# Sorges Warnung (einmalig ab April 1941, solange Frieden mit Deutschland)
+			if = {
+				limit = {
+					date > 1941.4.1
+					country_exists = GER
+					NOT = { has_war_with = GER }
+					NOT = { has_country_flag = sov_larp_sorge_fired }
+				}
+				set_country_flag = sov_larp_sorge_fired
+				country_event = { id = sov_larp.50 days = 7 }
+			}
+		}
+	}
+
+	on_weekly_SOV = {
+		effect = {
+			# Streit um Kiew, sobald die Front die Stadt erreicht
+			if = {
+				limit = {
+					sov_larp_at_war_with_germany = yes
+					NOT = { has_country_flag = sov_larp_kiev_event_fired }
+					219 = {
+						is_controlled_by = ROOT
+						sov_larp_frontline_state = yes
+					}
+				}
+				set_country_flag = sov_larp_kiev_event_fired
+				country_event = { id = sov_larp.13 days = 1 }
+			}
+		}
+	}
+}

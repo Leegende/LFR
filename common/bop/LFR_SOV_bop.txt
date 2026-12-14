@@ -1,0 +1,174 @@
+###########################################################################
+# LFR - Sowjetunion (SOV) - Balance of Power
+# Links:  Parteiapparat & NKWD (Zentrale Plankontrolle)
+# Rechts: Stawka & Generalstab (Operative Militaerfuehrung, Industrie-Pragmatismus)
+# Gestartet in sov_larp_setup_effect (on_startup).
+###########################################################################
+sov_larp_power_balance = {
+	initial_value = -0.3
+	left_side = sov_larp_bop_party_side
+	right_side = sov_larp_bop_stavka_side
+	decision_category = sov_larp_politburo_category
+
+	### Mitte: Kollektive Fuehrung
+	range = {
+		id = sov_larp_bop_collective_range
+		min = -0.1
+		max = 0.1
+		modifier = {
+			political_power_factor = 0.05
+			command_power_gain_mult = 0.05
+			stability_factor = 0.03
+		}
+		on_activate = {
+		}
+		on_deactivate = {
+		}
+	}
+
+	### Parteiapparat & NKWD
+	side = {
+		id = sov_larp_bop_party_side
+		icon = GFX_bop_ETH_centralisation_side
+
+		range = {
+			id = sov_larp_bop_party_low_range
+			min = -0.4
+			max = -0.1
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				command_power_gain_mult = -0.05
+				army_leader_cost_factor = 0.1
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = sov_larp_bop_party_medium_range
+			min = -0.7
+			max = -0.4
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.1
+				production_speed_buildings_factor = 0.08
+				consumer_goods_factor = -0.02
+				line_change_production_efficiency_factor = -0.05
+				command_power_gain_mult = -0.15
+				army_leader_cost_factor = 0.25
+				experience_gain_army_factor = -0.1
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = sov_larp_bop_party_high_range
+			min = -1
+			max = -0.7
+			modifier = {
+				political_power_factor = 0.2
+				stability_factor = 0.15
+				production_speed_buildings_factor = 0.1
+				consumer_goods_factor = -0.03
+				line_change_production_efficiency_factor = -0.1
+				command_power_gain_mult = -0.3
+				army_org_factor = -0.05
+				planning_speed = -0.15
+				army_leader_cost_factor = 0.5
+				experience_gain_army_factor = -0.2
+				research_speed_factor = -0.05
+				power_balance_daily = 0.002
+			}
+			on_activate = {
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_country_flag = sov_larp_terror_event_cooldown }
+						}
+						set_country_flag = { flag = sov_larp_terror_event_cooldown days = 365 value = 1 }
+						country_event = { id = sov_larp.12 days = 5 }
+					}
+				}
+			}
+			on_deactivate = {
+			}
+		}
+	}
+
+	### Stawka & Generalstab
+	side = {
+		id = sov_larp_bop_stavka_side
+		icon = GFX_bop_ETH_decentralisation_side
+
+		range = {
+			id = sov_larp_bop_stavka_low_range
+			min = 0.1
+			max = 0.4
+			modifier = {
+				command_power_gain_mult = 0.1
+				planning_speed = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				political_power_factor = -0.05
+				stability_factor = -0.03
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = sov_larp_bop_stavka_medium_range
+			min = 0.4
+			max = 0.7
+			modifier = {
+				command_power_gain_mult = 0.2
+				max_command_power = 20
+				planning_speed = 0.1
+				max_planning = 0.05
+				production_factory_efficiency_gain_factor = 0.1
+				political_power_factor = -0.1
+				stability_factor = -0.05
+				consumer_goods_factor = 0.02
+			}
+			on_activate = {
+			}
+			on_deactivate = {
+			}
+		}
+		range = {
+			id = sov_larp_bop_stavka_high_range
+			min = 0.7
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.3
+				max_command_power = 40
+				planning_speed = 0.15
+				max_planning = 0.1
+				army_org_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.1
+				political_power_factor = -0.2
+				stability_factor = -0.1
+				consumer_goods_factor = 0.03
+				power_balance_daily = -0.002
+			}
+			on_activate = {
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_country_flag = sov_larp_bonapartism_event_cooldown }
+						}
+						set_country_flag = { flag = sov_larp_bonapartism_event_cooldown days = 365 value = 1 }
+						country_event = { id = sov_larp.11 days = 5 }
+					}
+				}
+			}
+			on_deactivate = {
+			}
+		}
+	}
+}
