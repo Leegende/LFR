@@ -1,13 +1,25 @@
 # LFR Elite Focus Tank Variants (NSB Tank Designer)
-# Each helper creates a high-performance prototype/elite tank variant with partially
-# unresearched late-war & country-refit modules (incl. Rocket Rails) and delivers a batch
-# directly into the national stockpile.
+# Variants are ONLY granted once the country has unlocked the corresponding tank chassis
+# technology. If the focus is completed before the chassis is researched, a pending flag
+# is set and the variant + stockpile batch are automatically granted via on_research_complete
+# as soon as the chassis technology finishes researching.
 
 ###############################################################################
 # GERMANY (GER)
 ###############################################################################
 
 lfr_ger_spawn_pz4_sturm_variant = {
+	if = {
+		limit = { has_tech = ger_medium_tank_panzer_4_ausf_j_chassis_technology }
+		lfr_ger_grant_pz4_sturm_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ger_pz4_sturm
+		custom_effect_tooltip = lfr_pending_ger_pz4_sturm_tt
+	}
+}
+
+lfr_ger_grant_pz4_sturm_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ger_pz4_sturm } }
 		set_country_flag = lfr_var_ger_pz4_sturm
@@ -39,6 +51,17 @@ lfr_ger_spawn_pz4_sturm_variant = {
 
 lfr_ger_spawn_panther_wurfrahmen_variant = {
 	if = {
+		limit = { has_tech = ger_medium_tank_panzer_5_ausf_a_chassis_technology }
+		lfr_ger_grant_panther_wurfrahmen_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ger_panther_wurfrahmen
+		custom_effect_tooltip = lfr_pending_ger_panther_wurfrahmen_tt
+	}
+}
+
+lfr_ger_grant_panther_wurfrahmen_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ger_panther_wurfrahmen } }
 		set_country_flag = lfr_var_ger_panther_wurfrahmen
 		create_equipment_variant = {
@@ -68,6 +91,17 @@ lfr_ger_spawn_panther_wurfrahmen_variant = {
 }
 
 lfr_ger_spawn_tiger1_elite_variant = {
+	if = {
+		limit = { has_tech = ger_heavy_tank_tiger_1_chassis_technology }
+		lfr_ger_grant_tiger1_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ger_tiger1_elite
+		custom_effect_tooltip = lfr_pending_ger_tiger1_elite_tt
+	}
+}
+
+lfr_ger_grant_tiger1_elite_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ger_tiger1_elite } }
 		set_country_flag = lfr_var_ger_tiger1_elite
@@ -99,6 +133,17 @@ lfr_ger_spawn_tiger1_elite_variant = {
 }
 
 lfr_ger_spawn_tiger2_elite_variant = {
+	if = {
+		limit = { has_tech = ger_heavy_tank_tiger_2_chassis_technology }
+		lfr_ger_grant_tiger2_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ger_tiger2_elite
+		custom_effect_tooltip = lfr_pending_ger_tiger2_elite_tt
+	}
+}
+
+lfr_ger_grant_tiger2_elite_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ger_tiger2_elite } }
 		set_country_flag = lfr_var_ger_tiger2_elite
@@ -135,6 +180,17 @@ lfr_ger_spawn_tiger2_elite_variant = {
 
 lfr_eng_spawn_firefly_tulip_variant = {
 	if = {
+		limit = { has_tech = eng_medium_tank_sherman_chassis_technology }
+		lfr_eng_grant_firefly_tulip_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_eng_firefly_tulip
+		custom_effect_tooltip = lfr_pending_eng_firefly_tulip_tt
+	}
+}
+
+lfr_eng_grant_firefly_tulip_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_eng_firefly_tulip } }
 		set_country_flag = lfr_var_eng_firefly_tulip
 		create_equipment_variant = {
@@ -164,6 +220,17 @@ lfr_eng_spawn_firefly_tulip_variant = {
 }
 
 lfr_eng_spawn_cromwell_tulip_variant = {
+	if = {
+		limit = { has_tech = eng_medium_tank_cromwell_chassis_technology }
+		lfr_eng_grant_cromwell_tulip_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_eng_cromwell_tulip
+		custom_effect_tooltip = lfr_pending_eng_cromwell_tulip_tt
+	}
+}
+
+lfr_eng_grant_cromwell_tulip_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_eng_cromwell_tulip } }
 		set_country_flag = lfr_var_eng_cromwell_tulip
@@ -195,6 +262,17 @@ lfr_eng_spawn_cromwell_tulip_variant = {
 
 lfr_eng_spawn_churchill_assault_variant = {
 	if = {
+		limit = { has_tech = eng_heavy_tank_churchill_chassis_technology }
+		lfr_eng_grant_churchill_assault_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_eng_churchill_assault
+		custom_effect_tooltip = lfr_pending_eng_churchill_assault_tt
+	}
+}
+
+lfr_eng_grant_churchill_assault_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_eng_churchill_assault } }
 		set_country_flag = lfr_var_eng_churchill_assault
 		create_equipment_variant = {
@@ -225,6 +303,17 @@ lfr_eng_spawn_churchill_assault_variant = {
 }
 
 lfr_eng_spawn_centurion_elite_variant = {
+	if = {
+		limit = { has_tech = eng_medium_tank_centurion_chassis_technology }
+		lfr_eng_grant_centurion_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_eng_centurion_elite
+		custom_effect_tooltip = lfr_pending_eng_centurion_elite_tt
+	}
+}
+
+lfr_eng_grant_centurion_elite_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_eng_centurion_elite } }
 		set_country_flag = lfr_var_eng_centurion_elite
@@ -261,6 +350,17 @@ lfr_eng_spawn_centurion_elite_variant = {
 
 lfr_sov_spawn_t34_guards_variant = {
 	if = {
+		limit = { has_tech = sov_medium_tank_t34_57_chassis_technology }
+		lfr_sov_grant_t34_guards_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_t34_guards
+		custom_effect_tooltip = lfr_pending_sov_t34_guards_tt
+	}
+}
+
+lfr_sov_grant_t34_guards_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_t34_guards } }
 		set_country_flag = lfr_var_sov_t34_guards
 		create_equipment_variant = {
@@ -289,6 +389,17 @@ lfr_sov_spawn_t34_guards_variant = {
 }
 
 lfr_sov_spawn_kv1s_breakthrough_variant = {
+	if = {
+		limit = { has_tech = sov_heavy_tank_kv1_chassis_technology }
+		lfr_sov_grant_kv1s_breakthrough_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_kv1s_breakthrough
+		custom_effect_tooltip = lfr_pending_sov_kv1s_breakthrough_tt
+	}
+}
+
+lfr_sov_grant_kv1s_breakthrough_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_kv1s_breakthrough } }
 		set_country_flag = lfr_var_sov_kv1s_breakthrough
@@ -320,6 +431,17 @@ lfr_sov_spawn_kv1s_breakthrough_variant = {
 
 lfr_sov_spawn_t34_85_katyusha_variant = {
 	if = {
+		limit = { has_tech = sov_medium_tank_t35_85_chassis_technology }
+		lfr_sov_grant_t34_85_katyusha_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_t34_85_katyusha
+		custom_effect_tooltip = lfr_pending_sov_t34_85_katyusha_tt
+	}
+}
+
+lfr_sov_grant_t34_85_katyusha_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_t34_85_katyusha } }
 		set_country_flag = lfr_var_sov_t34_85_katyusha
 		create_equipment_variant = {
@@ -349,6 +471,17 @@ lfr_sov_spawn_t34_85_katyusha_variant = {
 }
 
 lfr_sov_spawn_is2_guards_variant = {
+	if = {
+		limit = { has_tech = sov_heavy_tank_is2_chassis_technology }
+		lfr_sov_grant_is2_guards_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_is2_guards
+		custom_effect_tooltip = lfr_pending_sov_is2_guards_tt
+	}
+}
+
+lfr_sov_grant_is2_guards_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_is2_guards } }
 		set_country_flag = lfr_var_sov_is2_guards
@@ -381,6 +514,17 @@ lfr_sov_spawn_is2_guards_variant = {
 
 lfr_sov_spawn_t44_shock_variant = {
 	if = {
+		limit = { has_tech = sov_medium_tank_t44_chassis_technology }
+		lfr_sov_grant_t44_shock_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_t44_shock
+		custom_effect_tooltip = lfr_pending_sov_t44_shock_tt
+	}
+}
+
+lfr_sov_grant_t44_shock_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_t44_shock } }
 		set_country_flag = lfr_var_sov_t44_shock
 		create_equipment_variant = {
@@ -411,6 +555,17 @@ lfr_sov_spawn_t44_shock_variant = {
 }
 
 lfr_sov_spawn_is3_pike_variant = {
+	if = {
+		limit = { has_tech = sov_heavy_tank_is3_chassis_technology }
+		lfr_sov_grant_is3_pike_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_sov_is3_pike
+		custom_effect_tooltip = lfr_pending_sov_is3_pike_tt
+	}
+}
+
+lfr_sov_grant_is3_pike_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_sov_is3_pike } }
 		set_country_flag = lfr_var_sov_is3_pike
@@ -447,6 +602,17 @@ lfr_sov_spawn_is3_pike_variant = {
 
 lfr_fra_spawn_somua_s40_elite_variant = {
 	if = {
+		limit = { has_tech = fra_medium_tank_somua_s40_chassis_technology }
+		lfr_fra_grant_somua_s40_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_fra_somua_s40_elite
+		custom_effect_tooltip = lfr_pending_fra_somua_s40_elite_tt
+	}
+}
+
+lfr_fra_grant_somua_s40_elite_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_fra_somua_s40_elite } }
 		set_country_flag = lfr_var_fra_somua_s40_elite
 		create_equipment_variant = {
@@ -476,6 +642,17 @@ lfr_fra_spawn_somua_s40_elite_variant = {
 }
 
 lfr_fra_spawn_arl44_elite_variant = {
+	if = {
+		limit = { has_tech = fra_heavy_tank_arl_44_chassis_technology }
+		lfr_fra_grant_arl44_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_fra_arl44_elite
+		custom_effect_tooltip = lfr_pending_fra_arl44_elite_tt
+	}
+}
+
+lfr_fra_grant_arl44_elite_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_fra_arl44_elite } }
 		set_country_flag = lfr_var_fra_arl44_elite
@@ -507,6 +684,17 @@ lfr_fra_spawn_arl44_elite_variant = {
 
 lfr_fra_spawn_sarl42_elite_variant = {
 	if = {
+		limit = { has_tech = fra_medium_tank_sarl_42_chassis_technology }
+		lfr_fra_grant_sarl42_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_fra_sarl42_elite
+		custom_effect_tooltip = lfr_pending_fra_sarl42_elite_tt
+	}
+}
+
+lfr_fra_grant_sarl42_elite_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_fra_sarl42_elite } }
 		set_country_flag = lfr_var_fra_sarl42_elite
 		create_equipment_variant = {
@@ -536,6 +724,17 @@ lfr_fra_spawn_sarl42_elite_variant = {
 }
 
 lfr_fra_spawn_amx50_elite_variant = {
+	if = {
+		limit = { has_tech = fra_heavy_tank_amx_50_chassis_technology }
+		lfr_fra_grant_amx50_elite_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_fra_amx50_elite
+		custom_effect_tooltip = lfr_pending_fra_amx50_elite_tt
+	}
+}
+
+lfr_fra_grant_amx50_elite_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_fra_amx50_elite } }
 		set_country_flag = lfr_var_fra_amx50_elite
@@ -567,6 +766,17 @@ lfr_fra_spawn_amx50_elite_variant = {
 }
 
 lfr_fra_spawn_lorraine_leclerc_variant = {
+	if = {
+		limit = { has_tech = fra_medium_tank_lorraine_40t_chassis_technology }
+		lfr_fra_grant_lorraine_leclerc_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_fra_lorraine_leclerc
+		custom_effect_tooltip = lfr_pending_fra_lorraine_leclerc_tt
+	}
+}
+
+lfr_fra_grant_lorraine_leclerc_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_fra_lorraine_leclerc } }
 		set_country_flag = lfr_var_fra_lorraine_leclerc
@@ -603,6 +813,17 @@ lfr_fra_spawn_lorraine_leclerc_variant = {
 
 lfr_ita_spawn_m13_ariete_variant = {
 	if = {
+		limit = { has_tech = ita_medium_tank_m13_40_chassis_technology }
+		lfr_ita_grant_m13_ariete_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ita_m13_ariete
+		custom_effect_tooltip = lfr_pending_ita_m13_ariete_tt
+	}
+}
+
+lfr_ita_grant_m13_ariete_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ita_m13_ariete } }
 		set_country_flag = lfr_var_ita_m13_ariete
 		create_equipment_variant = {
@@ -631,6 +852,17 @@ lfr_ita_spawn_m13_ariete_variant = {
 }
 
 lfr_ita_spawn_m15_centauro_variant = {
+	if = {
+		limit = { has_tech = ita_medium_tank_m15_42_chassis_technology }
+		lfr_ita_grant_m15_centauro_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ita_m15_centauro
+		custom_effect_tooltip = lfr_pending_ita_m15_centauro_tt
+	}
+}
+
+lfr_ita_grant_m15_centauro_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ita_m15_centauro } }
 		set_country_flag = lfr_var_ita_m15_centauro
@@ -662,6 +894,17 @@ lfr_ita_spawn_m15_centauro_variant = {
 
 lfr_ita_spawn_p43_leone_variant = {
 	if = {
+		limit = { has_tech = ita_heavy_tank_p43_chassis_technology }
+		lfr_ita_grant_p43_leone_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ita_p43_leone
+		custom_effect_tooltip = lfr_pending_ita_p43_leone_tt
+	}
+}
+
+lfr_ita_grant_p43_leone_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ita_p43_leone } }
 		set_country_flag = lfr_var_ita_p43_leone
 		create_equipment_variant = {
@@ -691,6 +934,17 @@ lfr_ita_spawn_p43_leone_variant = {
 }
 
 lfr_ita_spawn_tiger_oto_variant = {
+	if = {
+		limit = { has_tech = ita_heavy_tank_tiger_1_chassis_technology }
+		lfr_ita_grant_tiger_oto_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_ita_tiger_oto
+		custom_effect_tooltip = lfr_pending_ita_tiger_oto_tt
+	}
+}
+
+lfr_ita_grant_tiger_oto_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_ita_tiger_oto } }
 		set_country_flag = lfr_var_ita_tiger_oto
@@ -727,6 +981,17 @@ lfr_ita_spawn_tiger_oto_variant = {
 
 lfr_can_spawn_ram_tulip_variant = {
 	if = {
+		limit = { has_tech = can_medium_tank_ram_chassis_technology }
+		lfr_can_grant_ram_tulip_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_can_ram_tulip
+		custom_effect_tooltip = lfr_pending_can_ram_tulip_tt
+	}
+}
+
+lfr_can_grant_ram_tulip_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_can_ram_tulip } }
 		set_country_flag = lfr_var_can_ram_tulip
 		create_equipment_variant = {
@@ -756,6 +1021,17 @@ lfr_can_spawn_ram_tulip_variant = {
 }
 
 lfr_can_spawn_grizzly_firefly_variant = {
+	if = {
+		limit = { has_tech = can_medium_tank_grizzly_firefly_chassis_technology }
+		lfr_can_grant_grizzly_firefly_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_can_grizzly_firefly
+		custom_effect_tooltip = lfr_pending_can_grizzly_firefly_tt
+	}
+}
+
+lfr_can_grant_grizzly_firefly_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_can_grizzly_firefly } }
 		set_country_flag = lfr_var_can_grizzly_firefly
@@ -787,6 +1063,17 @@ lfr_can_spawn_grizzly_firefly_variant = {
 }
 
 lfr_can_spawn_churchill_angus_variant = {
+	if = {
+		limit = { has_tech = can_heavy_tank_churchill_chassis_technology }
+		lfr_can_grant_churchill_angus_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_can_churchill_angus
+		custom_effect_tooltip = lfr_pending_can_churchill_angus_tt
+	}
+}
+
+lfr_can_grant_churchill_angus_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_can_churchill_angus } }
 		set_country_flag = lfr_var_can_churchill_angus
@@ -823,6 +1110,17 @@ lfr_can_spawn_churchill_angus_variant = {
 
 lfr_spr_spawn_verdeja_cohete_variant = {
 	if = {
+		limit = { has_tech = spr_medium_tank_verdeja_2_chassis_technology }
+		lfr_spr_grant_verdeja_cohete_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_verdeja_cohete
+		custom_effect_tooltip = lfr_pending_spr_verdeja_cohete_tt
+	}
+}
+
+lfr_spr_grant_verdeja_cohete_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_verdeja_cohete } }
 		set_country_flag = lfr_var_spr_verdeja_cohete
 		create_equipment_variant = {
@@ -852,6 +1150,17 @@ lfr_spr_spawn_verdeja_cohete_variant = {
 }
 
 lfr_spr_spawn_tigre_iberico_variant = {
+	if = {
+		limit = { has_tech = spr_heavy_tank_tiger_1_chassis_technology }
+		lfr_spr_grant_tigre_iberico_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_tigre_iberico
+		custom_effect_tooltip = lfr_pending_spr_tigre_iberico_tt
+	}
+}
+
+lfr_spr_grant_tigre_iberico_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_tigre_iberico } }
 		set_country_flag = lfr_var_spr_tigre_iberico
