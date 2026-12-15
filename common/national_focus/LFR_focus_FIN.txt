@@ -1,0 +1,2769 @@
+###########################################################################
+# LFR - Finland (FIN) Flagship Focus Tree — The Northern Bastion: Sisu & Päämaja
+# 129 High-Impact Focuses | Organic 5 Pillars (x=0..65, y=0..9) | 0% Navy | FOCUS_POINT_DAYS = 1
+# Features: 9 FFU-Style Rigid Path Choices, Päämaja Mikkeli 3-Sector Inlay,
+# 12-Button Päämaja Operations Board, Forgiving Dual-Positive BoP, 6 MIOs,
+# 6 Special Projects, 6 Non-Naval Raids, 3 NSB Elite Tank Variants & 20 Events.
+###########################################################################
+focus_tree = {
+	id = FIN_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FIN
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1280
+	}
+	inlay_window = {
+		id = fin_paamaja_inlay_window
+		position = {
+			x = 6784
+			y = 160
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 1: POLITICS, CONSTITUTION & HOME FRONT (x = 0..12, y = 0..9)
+	# =========================================================================
+	focus = {
+		id = FIN_spirit_of_1918
+		icon = GFX_focus_FIN_finnish_neutrality
+		x = 6
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = fin_lfr.1 days = 1 }
+			custom_effect_tooltip = fin_lfr_1_event_tt
+			add_political_power = 45
+			add_stability = 0.05
+			fin_lfr_sisu_up_5_effect = yes
+			custom_effect_tooltip = FIN_unlock_ernst_von_born_tt
+		}
+	}
+
+	focus = {
+		id = FIN_red_earth_coalition
+		icon = GFX_focus_FIN_socialist_welfare
+		x = 3
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_spirit_of_1918 }
+		mutually_exclusive = { focus = FIN_national_defence_cabinet }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 40
+			add_ideas = fin_lfr_red_earth_coalition_idea
+			fin_lfr_bop_shift_eduskunta_medium = yes
+			custom_effect_tooltip = FIN_unlock_vaino_tanner_tt
+		}
+	}
+
+	focus = {
+		id = FIN_national_defence_cabinet
+		icon = GFX_focus_FIN_right_wing_policies
+		x = 9
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_spirit_of_1918 }
+		mutually_exclusive = { focus = FIN_red_earth_coalition }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 30
+			add_ideas = fin_lfr_national_defence_cabinet_idea
+			fin_lfr_bop_shift_paamaja_medium = yes
+			custom_effect_tooltip = FIN_unlock_urho_kekkonen_tt
+		}
+	}
+
+	focus = {
+		id = FIN_agrarian_credit_act
+		icon = GFX_focus_SWE_hygienic_housing
+		x = 1
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_red_earth_coalition }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { controls_state = 350 }
+				350 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_social_harmony_accord
+		icon = GFX_focus_FIN_finnish_federation_of_trade_unions
+		x = 4
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_red_earth_coalition }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			fin_lfr_sisu_up_5_effect = yes
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { fin_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_suojeluskunta_mobilization
+		icon = GFX_focus_FIN_take_over_the_suojeluskunta
+		x = 8
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_national_defence_cabinet }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_suojeluskunta_idea
+			add_manpower = 25000
+			fin_lfr_add_sisu_reserve_1 = yes
+			custom_effect_tooltip = FIN_unlock_lauri_malmberg_tt
+		}
+	}
+
+	focus = {
+		id = FIN_civil_guard_officer_schools
+		icon = GFX_focus_generic_military_academy
+		x = 11
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_national_defence_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_training = -0.08 tooltip = fin_lfr_training_time_tt }
+			add_to_variable = { fin_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_lotta_svard_corps
+		icon = GFX_focus_FIN_social_democratic_womens_association
+		x = 2
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_agrarian_credit_act }
+		prerequisite = { focus = FIN_social_harmony_accord }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_lotta_svard_idea
+			add_manpower = 18000
+			fin_lfr_sisu_up_5_effect = yes
+			custom_effect_tooltip = FIN_unlock_fanni_luukkonen_tt
+		}
+	}
+
+	focus = {
+		id = FIN_president_risto_ryti
+		icon = GFX_focus_FIN_a_new_course_for_kokoomus
+		x = 6
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = FIN_social_harmony_accord focus = FIN_suojeluskunta_mobilization }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = fin_lfr.3 days = 1 }
+			custom_effect_tooltip = fin_lfr_3_event_tt
+			add_political_power = 45
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { fin_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_mannerheim_supreme_commander
+		icon = GFX_focus_FIN_strengthen_military_administration
+		x = 10
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_suojeluskunta_mobilization }
+		prerequisite = { focus = FIN_civil_guard_officer_schools }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_command_power = 30
+			army_experience = 30
+			fin_lfr_bop_shift_paamaja_small = yes
+			custom_effect_tooltip = FIN_unlock_mannerheim_chief_tt
+		}
+	}
+
+	focus = {
+		id = FIN_womens_auxiliary_logistics
+		icon = GFX_focus_generic_manpower
+		x = 0
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_lotta_svard_corps }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			add_manpower = 20000
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { fin_army_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_wartime_food_rationing
+		icon = GFX_focus_FIN_oy_alkoholiliike
+		x = 3
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_lotta_svard_corps focus = FIN_president_risto_ryti }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { fin_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_valtion_tiedotuslaitos
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 6
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_president_risto_ryti }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = fin_lfr_tiedotuslaitos_idea
+			add_political_power = 35
+			custom_effect_tooltip = FIN_unlock_esko_riekki_tt
+		}
+	}
+
+	focus = {
+		id = FIN_mikkeli_headquarters
+		icon = GFX_focus_FIN_northern_defense_front
+		x = 9
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_president_risto_ryti focus = FIN_mannerheim_supreme_commander }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = fin_lfr.4 days = 1 }
+			custom_effect_tooltip = fin_lfr_4_event_tt
+			custom_effect_tooltip = FIN_unlock_paamaja_inlay_tt
+			hidden_effect = {
+				set_country_flag = fin_desk_kannas_unlocked
+				set_country_flag = fin_desk_aunus_unlocked
+				set_country_flag = fin_desk_lappi_unlocked
+				set_country_flag = fin_paamaja_directives_unlocked
+				fin_desk_apply_kannas_fort = yes
+				fin_desk_apply_aunus_sissi = yes
+				fin_desk_apply_lappi_supply = yes
+			}
+			custom_effect_tooltip = FIN_unlock_aksel_airo_tt
+		}
+	}
+
+	focus = {
+		id = FIN_marshal_staff_corps
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_mannerheim_supreme_commander }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_planning = 0.10 tooltip = planning_speed_tt }
+			add_to_variable = { fin_army_max_planning = 0.08 tooltip = fin_lfr_max_planning_tt }
+			add_to_variable = { fin_army_cp = 0.12 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_kalevala_defense_loans
+		icon = GFX_focus_FIN_funds_from_kalevala_koru_oy
+		x = 2
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_wartime_food_rationing }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			fin_lfr_add_sisu_reserve_1 = yes
+			if = {
+				limit = { controls_state = 47 }
+				47 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_home_front_sisu
+		icon = GFX_focus_FIN_union_of_finnish_borthers_in_arms
+		x = 5
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_wartime_food_rationing }
+		prerequisite = { focus = FIN_valtion_tiedotuslaitos }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_home_front_sisu_idea
+			fin_lfr_sisu_up_10_effect = yes
+		}
+	}
+
+	focus = {
+		id = FIN_paamaja_sector_commands
+		icon = GFX_focus_FIN_increase_military_budget
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_valtion_tiedotuslaitos }
+		prerequisite = { focus = FIN_mikkeli_headquarters }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 30
+			fin_lfr_add_sisu_reserve_2 = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_reinforce = 0.04 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { fin_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_karelian_evacuee_resettlement
+		icon = GFX_goal_generic_national_unity
+		x = 11
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_mikkeli_headquarters }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 30000
+			if = {
+				limit = { controls_state = 357 }
+				357 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_ryti_parliamentary_war_cabinet
+		icon = GFX_focus_FIN_keepers_of_the_north
+		x = 3
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_kalevala_defense_loans }
+		prerequisite = { focus = FIN_home_front_sisu }
+		mutually_exclusive = { focus = FIN_paamaja_military_directorate }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_ryti_war_cabinet_idea
+			add_political_power = 40
+			fin_lfr_bop_shift_eduskunta_medium = yes
+		}
+	}
+
+	focus = {
+		id = FIN_paamaja_military_directorate
+		icon = GFX_focus_FIN_national_fanatism
+		x = 9
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_paamaja_sector_commands }
+		prerequisite = { focus = FIN_karelian_evacuee_resettlement }
+		mutually_exclusive = { focus = FIN_ryti_parliamentary_war_cabinet }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_paamaja_directorate_idea
+			add_command_power = 35
+			fin_lfr_bop_shift_paamaja_medium = yes
+		}
+	}
+
+	focus = {
+		id = FIN_eduskunta_emergency_powers
+		icon = GFX_focus_generic_concessions
+		x = 1
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = FIN_ryti_parliamentary_war_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { fin_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_nordic_democratic_resilience
+		icon = GFX_focus_FIN_united_under_the_north_star
+		x = 4
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_ryti_parliamentary_war_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.08
+			fin_lfr_sisu_up_10_effect = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_total_national_callup
+		icon = GFX_focus_generic_manpower
+		x = 8
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_paamaja_military_directorate }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_conscription = 0.12 tooltip = conscription_factor_tt }
+			add_to_variable = { fin_army_training = -0.08 tooltip = fin_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_field_chaplains_and_morale
+		icon = GFX_focus_FIN_chaplains
+		x = 11
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_paamaja_military_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_morale = 0.08 tooltip = army_morale_factor_tt }
+			add_to_variable = { fin_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_unbreakable_republic
+		icon = GFX_focus_FIN_finnish_supremacy_in_the_north
+		x = 6
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_nordic_democratic_resilience focus = FIN_total_national_callup }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.08
+			fin_lfr_sisu_up_10_effect = yes
+			fin_lfr_add_sisu_reserve_2 = yes
+		}
+	}
+
+	focus = {
+		id = FIN_legacy_of_the_republic
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 4
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_unbreakable_republic }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 45
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { fin_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_marshal_of_finland_legacy
+		icon = GFX_focus_FIN_strengthen_military_administration
+		x = 8
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_unbreakable_republic }
+		available = { OR = { has_war = yes date > 1942.1.1 } }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = fin_lfr.19 days = 1 }
+			custom_effect_tooltip = fin_lfr_19_event_tt
+			army_experience = 40
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { fin_army_core_attack = 0.06 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 2: WAR ECONOMY & NORDIC INDUSTRY (x = 14..25, y = 0..9)
+	# =========================================================================
+	focus = {
+		id = FIN_bank_of_finland_industrial_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 20
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = fin_lfr.5 days = 1 }
+			custom_effect_tooltip = fin_lfr_5_event_tt
+			if = {
+				limit = { controls_state = 47 }
+				47 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_ralf_torngren_tt
+		}
+	}
+
+	focus = {
+		id = FIN_forestry_and_export_boom
+		icon = GFX_focus_generic_industry_2
+		x = 17
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_bank_of_finland_industrial_plan }
+		mutually_exclusive = { focus = FIN_valtion_aselaitos_rearmament }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = fin_lfr_forestry_export_idea
+			if = {
+				limit = { controls_state = 49 }
+				49 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_karl_fagerholm_tt
+		}
+	}
+
+	focus = {
+		id = FIN_valtion_aselaitos_rearmament
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 23
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_bank_of_finland_industrial_plan }
+		mutually_exclusive = { focus = FIN_forestry_and_export_boom }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = fin_lfr_state_arsenals_idea
+			if = {
+				limit = { controls_state = 20 }
+				20 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_outokumpu_copper_and_steel
+		icon = GFX_focus_generic_steel
+		x = 15
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_forestry_and_export_boom }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 352 }
+				352 = {
+					add_resource = { type = steel amount = 60 }
+					add_resource = { type = tungsten amount = 35 }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_outokumpu_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_pohjolan_voima_hydro
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 18
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_forestry_and_export_boom }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 340 }
+				340 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { energy_infrastructure < 1 }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_pohjolan_voima_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_vkt_tourula_rifle_works
+		icon = GFX_goal_generic_small_arms
+		x = 22
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_valtion_aselaitos_rearmament }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 520 }
+				520 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			mio:fin_vkt_infantry_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = FIN_vkt_tourula_rifle_works
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_tampella_ordnance_tampere
+		icon = GFX_goal_generic_army_artillery
+		x = 25
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_valtion_aselaitos_rearmament }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 20 }
+				20 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			mio:fin_tampella_artillery_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = FIN_unlock_tampella_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_petsamo_kolosjoki_nickel
+		icon = GFX_focus_generic_tungsten
+		x = 14
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_outokumpu_copper_and_steel }
+		available = { controls_state = 180 }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			country_event = { id = fin_lfr.6 days = 1 }
+			custom_effect_tooltip = fin_lfr_6_event_tt
+			180 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_valtionrautatiet_karelian_rail
+		icon = GFX_focus_generic_railroad
+		x = 17
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_outokumpu_copper_and_steel }
+		prerequisite = { focus = FIN_pohjolan_voima_hydro }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_rail_speed = 0.20 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { fin_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = FIN }
+			custom_effect_tooltip = FIN_unlock_vr_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_sisu_auto_truck_lines
+		icon = GFX_goal_generic_army_motorized
+		x = 21
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_pohjolan_voima_hydro focus = FIN_vkt_tourula_rifle_works }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 47 }
+				47 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = FIN }
+			mio:fin_sisu_auto_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = FIN_wartsila_heavy_machinery
+		icon = GFX_focus_FIN_wartsila_engine_production
+		x = 24
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_vkt_tourula_rifle_works }
+		prerequisite = { focus = FIN_tampella_ordnance_tampere }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 34 }
+				34 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_turku_vaasa_machine_shops
+		icon = GFX_goal_generic_production2
+		x = 16
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_valtionrautatiet_karelian_rail }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 350 }
+				350 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = FIN_turku_vaasa_machine_shops
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_synthetic_wood_gas_and_fuel
+		icon = GFX_goal_generic_oil_refinery
+		x = 20
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_valtionrautatiet_karelian_rail focus = FIN_sisu_auto_truck_lines }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_ideas = fin_lfr_puukaasu_economy_idea
+			if = {
+				limit = { controls_state = 34 }
+				34 = {
+					if = {
+						limit = { synthetic_refinery < 2 }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { synthetic_refinery < 3 }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = FIN_synthetic_wood_gas_and_fuel
+				bonus = 1.0
+				uses = 2
+				technology = rubber_processing_1_technology
+				technology = rubber_processing_2_technology
+				technology = rubber_processing_3_technology
+			}
+			custom_effect_tooltip = FIN_unlock_nokia_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_tikkakoski_munitions_complex
+		icon = GFX_goal_generic_construction2
+		x = 24
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_sisu_auto_truck_lines focus = FIN_wartsila_heavy_machinery }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 520 }
+				520 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			mio:fin_tikkakoski_support_organization = { add_mio_funds = 500 }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = FIN }
+		}
+	}
+
+	focus = {
+		id = FIN_tampere_jyvaskyla_arsenal_core
+		icon = GFX_focus_generic_industry_3
+		x = 17
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_turku_vaasa_machine_shops }
+		prerequisite = { focus = FIN_synthetic_wood_gas_and_fuel }
+		mutually_exclusive = { focus = FIN_dispersed_forest_workshops }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 20 }
+				20 = { add_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } }
+			}
+			if = {
+				limit = { controls_state = 520 }
+				520 = { add_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } }
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { fin_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { fin_eco_repair = -0.08 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_dispersed_forest_workshops
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 23
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_synthetic_wood_gas_and_fuel }
+		prerequisite = { focus = FIN_tikkakoski_munitions_complex }
+		mutually_exclusive = { focus = FIN_tampere_jyvaskyla_arsenal_core }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_line_change = 0.18 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { fin_eco_eff_start = 0.12 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { fin_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
+			add_to_variable = { fin_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+			add_to_variable = { fin_eco_output = -0.02 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_heavy_arms_standardization
+		icon = GFX_goal_generic_army_artillery2
+		x = 15
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_tampere_jyvaskyla_arsenal_core }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 20 }
+				20 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_conversion = -0.20 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { fin_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_national_research_board
+		icon = GFX_focus_research
+		x = 20
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_tampere_jyvaskyla_arsenal_core focus = FIN_dispersed_forest_workshops }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			if = {
+				limit = {
+					controls_state = 20
+					20 = { land_facility < 1 }
+				}
+				20 = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes province = 9865 }
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 47
+					47 = { air_facility < 1 }
+				}
+				47 = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 9966 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_underground_ammunition_depots
+		icon = GFX_goal_generic_fortify_city
+		x = 25
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_dispersed_forest_workshops }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 352 }
+				352 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 140 producer = FIN }
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 2500 producer = FIN }
+		}
+	}
+
+	focus = {
+		id = FIN_arctic_rail_and_oulu_hub
+		icon = GFX_focus_generic_railroad
+		x = 16
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_heavy_arms_standardization focus = FIN_national_research_board }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 340 }
+				340 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 113 }
+				113 = {
+					add_resource = { type = steel amount = 50 }
+					add_resource = { type = chromium amount = 40 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_helsinki_technical_university
+		icon = GFX_goal_generic_scientific_exchange
+		x = 20
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_national_research_board }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_helsinki_technical_university
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_research = 0.06 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_kuopio_steel_smelters
+		icon = GFX_focus_generic_steel
+		x = 24
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_national_research_board focus = FIN_underground_ammunition_depots }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 352 }
+				352 = {
+					add_resource = { type = steel amount = 70 }
+					if = {
+						limit = { steel_refinery < 1 }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_resources = 0.12 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_lapua_cartridge_expansion
+		icon = GFX_goal_generic_small_arms
+		x = 18
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_arctic_rail_and_oulu_hub }
+		prerequisite = { focus = FIN_helsinki_technical_university }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 350 }
+				350 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			mio:fin_vkt_infantry_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = FIN_industrial_air_raid_shelters
+		icon = GFX_focus_generic_air_defense
+		x = 22
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_helsinki_technical_university }
+		prerequisite = { focus = FIN_kuopio_steel_smelters }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 47 47 = { anti_air_building < 4 } }
+				47 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 20 20 = { anti_air_building < 4 } }
+				20 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_repair = 0.12 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_wartime_sotatalous_total_effort
+		icon = GFX_focus_research2
+		x = 20
+		y = 9
+		cost = 35
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_lapua_cartridge_expansion }
+		prerequisite = { focus = FIN_industrial_air_raid_shelters }
+		available = { OR = { has_war = yes num_of_factories > 44 } }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = fin_lfr_sotatalous_total_idea
+			fin_lfr_add_sisu_reserve_2 = yes
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 3: SUOMEN MAAVOIMAT & INTEGRATED ILMAVOIMAT (x = 28..42, y = 0..8)
+	# =========================================================================
+	focus = {
+		id = FIN_reform_suomen_maavoimat
+		icon = GFX_focus_FIN_suomen_maavoimat
+		x = 34
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { fin_army_xp = 0.10 tooltip = experience_gain_army_factor_tt }
+			custom_effect_tooltip = FIN_unlock_heinrichs_nenonen_tt
+		}
+	}
+
+	focus = {
+		id = FIN_motti_forest_annihilation
+		icon = GFX_focus_FIN_motti_tactics
+		x = 30
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_reform_suomen_maavoimat }
+		mutually_exclusive = { focus = FIN_nenonen_artillery_and_assault }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = fin_lfr.7 days = 1 }
+			custom_effect_tooltip = fin_lfr_7_event_tt
+			add_ideas = fin_lfr_motti_doctrine_idea
+			custom_effect_tooltip = FIN_unlock_siilasvuo_sp_motti_tt
+		}
+	}
+
+	focus = {
+		id = FIN_nenonen_artillery_and_assault
+		icon = GFX_goal_generic_army_artillery
+		x = 36
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_reform_suomen_maavoimat }
+		mutually_exclusive = { focus = FIN_motti_forest_annihilation }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = fin_lfr_nenonen_fire_doctrine_idea
+			add_tech_bonus = {
+				name = FIN_nenonen_artillery_and_assault
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = FIN_unlock_nenonen_hc_sp_tt
+		}
+	}
+
+	focus = {
+		id = FIN_suomen_ilmavoimat_command
+		icon = GFX_focus_FIN_suomen_ilmavoimat
+		x = 41
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_reform_suomen_maavoimat }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { fin_air_training_xp = 0.12 tooltip = air_training_xp_gain_factor_tt }
+			custom_effect_tooltip = FIN_unlock_lundqvist_air_tt
+		}
+	}
+
+	focus = {
+		id = FIN_jaeger_ski_battalions
+		icon = GFX_focus_FIN_jaeger_movement
+		x = 28
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_motti_forest_annihilation }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_jaeger_ski_battalions
+				bonus = 1.25
+				uses = 2
+				technology = ranger_upgrade_1_technology
+				technology = ranger_upgrade_2_technology
+				technology = arctic_equipment_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { fin_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_sissi_forest_recon
+		icon = GFX_focus_FIN_sissi
+		x = 31
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_motti_forest_annihilation }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_sissi_forest_recon
+				bonus = 1.0
+				uses = 2
+				technology = recon_company_1_technology
+				technology = recon_company_2_technology
+				technology = recon_company_3_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_recon = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { fin_army_org_loss_move = -0.10 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_nenonen_fire_correction_tables
+		icon = GFX_goal_generic_army_artillery2
+		x = 34
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_nenonen_artillery_and_assault }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_nenonen_fire_correction_tables
+				bonus = 1.25
+				uses = 2
+				technology = fire_control_1_technology
+				technology = fire_control_2_technology
+				technology = radio_artillery_1_technology
+				technology = radio_artillery_2_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { fin_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_tampella_heavy_mortar_batteries
+		icon = GFX_focus_generic_combined_arms
+		x = 37
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_nenonen_artillery_and_assault }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_tampella_heavy_mortar_batteries
+				bonus = 1.25
+				uses = 2
+				technology = infantry_mortar_1_technology
+				technology = infantry_mortar_2_technology
+				technology = heavy_artillery_1_equipment_technology
+				technology = heavy_artillery_2_equipment_technology
+			}
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 90 producer = FIN }
+			mio:fin_tampella_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = FIN_kauhava_flight_academy
+		icon = GFX_focus_FIN_expand_air_force_academy
+		x = 41
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_suomen_ilmavoimat_command }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = {
+				name = FIN_kauhava_flight_academy
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+			}
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_accidents = -0.15 tooltip = air_accidents_factor_tt }
+			add_to_variable = { fin_air_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_sniper_corps_white_death
+		icon = GFX_focus_FIN_the_cold_front
+		x = 28
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_jaeger_ski_battalions }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = fin_lfr.8 days = 1 }
+			custom_effect_tooltip = fin_lfr_8_event_tt
+			add_ideas = fin_lfr_sniper_white_death_idea
+			add_tech_bonus = {
+				name = FIN_sniper_corps_white_death
+				bonus = 1.5
+				uses = 2
+				technology = sniper_training_1_technology
+				technology = sniper_training_2_technology
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_kaukopartio_long_range_patrols
+		icon = GFX_focus_FIN_sissi
+		x = 31
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_jaeger_ski_battalions }
+		prerequisite = { focus = FIN_sissi_forest_recon }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = FIN_unlock_kaukopartio_system_tt
+			hidden_effect = {
+				set_country_flag = fin_kaukopartio_unlocked
+				add_to_variable = { fin_kaukopartio_readiness = 30 }
+				clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+			}
+			add_equipment_to_stockpile = { type = special_forces_equipment amount = 450 producer = FIN }
+			custom_effect_tooltip = FIN_unlock_tuompo_hc_tt
+		}
+	}
+
+	focus = {
+		id = FIN_lahti_anti_tank_rifles
+		icon = GFX_goal_generic_small_arms
+		x = 34
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_sissi_forest_recon focus = FIN_nenonen_fire_correction_tables }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = fin_lfr_lahti_at_doctrine_idea
+			add_tech_bonus = {
+				name = FIN_lahti_anti_tank_rifles
+				bonus = 1.25
+				uses = 2
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 140 producer = FIN }
+			custom_effect_tooltip = FIN_unlock_lahti_sp_concern_tt
+		}
+	}
+
+	focus = {
+		id = FIN_salvaged_and_retooled
+		icon = GFX_focus_FIN_salvaged_and_retooled
+		x = 37
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_nenonen_fire_correction_tables focus = FIN_tampella_heavy_mortar_batteries }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = fin_lfr.9 days = 1 }
+			custom_effect_tooltip = fin_lfr_9_event_tt
+			add_ideas = fin_lfr_salvaged_armor_idea
+			custom_effect_tooltip = FIN_unlock_bt42_sp_tt
+		}
+	}
+
+	focus = {
+		id = FIN_brewster_and_myrsky_aces
+		icon = GFX_goal_generic_air_fighter2
+		x = 40
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_kauhava_flight_academy }
+		mutually_exclusive = { focus = FIN_lentorykmentti_4_bombers }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 45 producer = FIN }
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_agility = 0.10 tooltip = air_agility_factor_tt }
+			add_to_variable = { fin_air_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { fin_air_cas = -0.05 tooltip = air_cas_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_lentorykmentti_4_bombers
+		icon = GFX_goal_generic_CAS
+		x = 42
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_kauhava_flight_academy }
+		mutually_exclusive = { focus = FIN_brewster_and_myrsky_aces }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_lentorykmentti_4_bombers
+				bonus = 1.0
+				uses = 2
+				category = cas_bomber
+				category = tactical_bomber
+			}
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_cas = 0.12 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { fin_air_cas_present = 0.08 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { fin_air_agility = -0.04 tooltip = air_agility_factor_tt }
+			custom_effect_tooltip = FIN_unlock_leningrad_air_raid_tt
+		}
+	}
+
+	focus = {
+		id = FIN_molotov_cocktail_tactics
+		icon = GFX_focus_generic_winter_warfare
+		x = 28
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_sniper_corps_white_death }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_molotov_cocktail_tactics
+				bonus = 1.25
+				uses = 2
+				technology = hard_attack_infantry_weapon_1_technology
+				technology = hard_attack_infantry_weapon_2_technology
+				technology = shaped_charge_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { fin_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_hallamaa_radio_intelligence
+		icon = GFX_goal_generic_radar
+		x = 31
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_kaukopartio_long_range_patrols }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_ideas = fin_lfr_hallamaa_sigint_idea
+			add_tech_bonus = {
+				name = FIN_hallamaa_radio_intelligence
+				bonus = 1.25
+				uses = 2
+				technology = signal_company_1_technology
+				technology = signal_company_2_technology
+				technology = radio_technology
+			}
+			custom_effect_tooltip = FIN_unlock_hallamaa_hc_tt
+		}
+	}
+
+	focus = {
+		id = FIN_suomi_kp31_assault_squads
+		icon = GFX_goal_generic_small_arms
+		x = 34
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_lahti_anti_tank_rifles }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = fin_lfr_suomi_smg_production_idea
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 3000 producer = FIN }
+			mio:fin_vkt_infantry_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = FIN_bt42_captured_armor_corps
+		icon = GFX_focus_generic_tank_production
+		x = 36
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_salvaged_and_retooled }
+		mutually_exclusive = { focus = FIN_german_sturmi_battalions }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			fin_ensure_bt42_variant = yes
+			add_equipment_to_stockpile = {
+				type = light_tank_bt7_chassis
+				variant_name = "BT-42 Rynnäkkötykki"
+				amount = 90
+				producer = FIN
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_armor_speed = 0.08 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { fin_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			mio:fin_valtion_panssaritehdas_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = FIN_german_sturmi_battalions
+		icon = GFX_goal_generic_army_tanks
+		x = 38
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_salvaged_and_retooled }
+		mutually_exclusive = { focus = FIN_bt42_captured_armor_corps }
+		available = { NOT = { has_war_with = GER } NOT = { has_completed_focus = FIN_the_lone_wolf_doctrine } }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			fin_ensure_sturmi_variant = yes
+			add_equipment_to_stockpile = {
+				type = medium_tank_panzer_3_ausf_f_chassis
+				variant_name = "StuG III Ausf. G Sturmi"
+				amount = 75
+				producer = GER
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_armor_attack = 0.10 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { fin_army_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+			mio:fin_valtion_panssaritehdas_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = FIN_vl_myrsky_interceptor
+		icon = GFX_focus_generic_aircraft_production
+		x = 41
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_brewster_and_myrsky_aces focus = FIN_lentorykmentti_4_bombers }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			mio:fin_vl_aircraft_organization = { add_mio_funds = 500 }
+			add_tech_bonus = {
+				name = FIN_vl_myrsky_interceptor
+				bonus = 1.25
+				ahead_reduction = 0.5
+				uses = 2
+				category = light_fighter
+			}
+			custom_effect_tooltip = FIN_unlock_vl_pyorremyrsky_sp_tt
+		}
+	}
+
+	focus = {
+		id = FIN_sami_arctic_pathfinders
+		icon = GFX_focus_FIN_utilize_the_sami
+		x = 29
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_molotov_cocktail_tactics }
+		prerequisite = { focus = FIN_hallamaa_radio_intelligence }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_winter = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { fin_army_cold_acclim = 0.20 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { fin_army_out_of_supply = -0.12 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_parmis_devils_assault_unit
+		icon = GFX_focus_FIN_parmis_devils
+		x = 32
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_hallamaa_radio_intelligence }
+		prerequisite = { focus = FIN_suomi_kp31_assault_squads }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_parmis_devils_assault_unit
+				bonus = 1.25
+				uses = 2
+				technology = shocktroops_upgrade_1_technology
+				technology = shocktroops_upgrade_2_technology
+				technology = flame_assault_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { fin_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_panssaridivisioona_lagus
+		icon = GFX_goal_generic_army_tanks
+		x = 37
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_bt42_captured_armor_corps focus = FIN_german_sturmi_battalions }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			fin_ensure_panzer4_fin_variant = yes
+			add_equipment_to_stockpile = {
+				type = medium_tank_panzer_4_ausf_j_chassis
+				variant_name = "Panzer IV Ausf. J"
+				amount = 55
+				producer = FIN
+			}
+			fin_spawn_panssaridivisioona_effect = yes
+			custom_effect_tooltip = FIN_unlock_ruben_lagus_hc_tt
+		}
+	}
+
+	focus = {
+		id = FIN_lentorykmentti_24_aces
+		icon = GFX_goal_generic_air_fighter
+		x = 40
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_vl_myrsky_interceptor }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_attack = 0.10 tooltip = air_attack_factor_tt }
+			add_to_variable = { fin_air_defence = 0.08 tooltip = air_defence_factor_tt }
+			add_to_variable = { fin_air_aces = 0.20 tooltip = air_ace_generation_chance_factor_tt }
+			custom_effect_tooltip = FIN_unlock_magnusson_hc_tt
+		}
+	}
+
+	focus = {
+		id = FIN_helsinki_flak_shield
+		icon = GFX_focus_FIN_foreign_anti_air
+		x = 42
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_vl_myrsky_interceptor }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = FIN }
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_static_aa = 0.18 tooltip = static_anti_air_hit_chance_factor_tt }
+			custom_effect_tooltip = FIN_unlock_helminen_air_tt
+		}
+	}
+
+	focus = {
+		id = FIN_arctic_supply_sled_trains
+		icon = GFX_goal_generic_army_motorized
+		x = 28
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_sami_arctic_pathfinders }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_arctic_supply_sled_trains
+				bonus = 1.25
+				uses = 2
+				technology = logistics_company_1_technology
+				technology = logistics_company_2_technology
+				technology = pack_transport_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_winter_pioneer_engineers
+		icon = GFX_goal_generic_construction2
+		x = 31
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_sami_arctic_pathfinders }
+		prerequisite = { focus = FIN_parmis_devils_assault_unit }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_winter_pioneer_engineers
+				bonus = 1.25
+				uses = 2
+				technology = engineering_company_1_technology
+				technology = engineering_company_2_technology
+				technology = bridging_columns_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_river = -0.10 tooltip = fin_lfr_river_crossing_tt }
+			add_to_variable = { fin_army_dig_in_speed = 0.15 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_motorized_jaeger_brigades
+		icon = GFX_focus_generic_combined_arms
+		x = 35
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_parmis_devils_assault_unit focus = FIN_panssaridivisioona_lagus }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_motorized_jaeger_brigades
+				bonus = 1.25
+				uses = 2
+				category = cat_mechanized_equipment
+				category = motorized_equipment
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_speed = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { fin_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_tali_concentrated_barrage
+		icon = GFX_goal_generic_army_artillery2
+		x = 38
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_panssaridivisioona_lagus }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_2_equipment amount = 150 producer = FIN }
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { fin_army_art_defence = 0.08 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_dispersed_forest_airfields
+		icon = GFX_focus_generic_armored_air_support
+		x = 41
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_lentorykmentti_24_aces }
+		prerequisite = { focus = FIN_helsinki_flak_shield }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 357 357 = { air_base < 18 } }
+				357 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 520 520 = { air_base < 18 } }
+				520 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { fin_air_weather = -0.10 tooltip = air_weather_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_deep_taiga_encirclement
+		icon = GFX_focus_FIN_motti_tactics
+		x = 30
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_arctic_supply_sled_trains }
+		prerequisite = { focus = FIN_winter_pioneer_engineers }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { fin_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { fin_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_combined_arms_motti
+		icon = GFX_focus_generic_combined_arms
+		x = 34
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_winter_pioneer_engineers }
+		prerequisite = { focus = FIN_motorized_jaeger_brigades }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { fin_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_panzerfaust_tank_hunters
+		icon = GFX_goal_generic_defence
+		x = 38
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_motorized_jaeger_brigades }
+		prerequisite = { focus = FIN_tali_concentrated_barrage }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_panzerfaust_tank_hunters
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = hard_attack_infantry_weapon_3_technology
+				technology = hard_attack_infantry_weapon_4_technology
+				technology = anti_tank_2_equipment_technology
+				technology = anti_tank_3_equipment_technology
+			}
+			add_equipment_to_stockpile = { type = anti_tank_2_equipment amount = 160 producer = FIN }
+		}
+	}
+
+	focus = {
+		id = FIN_radar_early_warning_net
+		icon = GFX_goal_generic_radar
+		x = 41
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_dispersed_forest_airfields }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = FIN_radar_early_warning_net
+				bonus = 1.25
+				uses = 2
+				technology = radar_1_technology
+				technology = radar_2_technology
+				technology = radar_3_technology
+			}
+			if = {
+				limit = { controls_state = 47 47 = { radar_station < 4 } }
+				47 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_masters_of_the_northern_war
+		icon = GFX_focus_FIN_suomen_maavoimat
+		x = 34
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_deep_taiga_encirclement }
+		prerequisite = { focus = FIN_combined_arms_motti }
+		prerequisite = { focus = FIN_panzerfaust_tank_hunters }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { fin_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { fin_army_defence = 0.06 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_guardians_of_the_finnish_sky
+		icon = GFX_focus_FIN_suomen_ilmavoimat
+		x = 41
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_radar_early_warning_net }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			air_experience = 50
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_superiority = 0.10 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { fin_air_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { fin_air_range = 0.10 tooltip = air_range_factor_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 4: FORTIFICATIONS & THE WINTER WAR (x = 45..54, y = 0..8)
+	# =========================================================================
+	focus = {
+		id = FIN_fortify_the_karelian_isthmus
+		icon = GFX_goal_generic_fortify_city
+		x = 49
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 2 }
+				2 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 10950 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 2342 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 9404 }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+			custom_effect_tooltip = FIN_unlock_cajander_oesch_ohquist_tt
+		}
+	}
+
+	focus = {
+		id = FIN_expand_mannerheim_line
+		icon = GFX_focus_FIN_northern_defense_front
+		x = 46
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_fortify_the_karelian_isthmus }
+		mutually_exclusive = { focus = FIN_construct_salpa_line }
+		available = { controls_state = 2 }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_ideas = fin_lfr_mannerheim_fortress_idea
+			2 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 10950 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 9949 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 3546 }
+				if = {
+					limit = { anti_air_building < 4 }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_salpa_sp_tt
+		}
+	}
+
+	focus = {
+		id = FIN_construct_salpa_line
+		icon = GFX_goal_generic_defence
+		x = 52
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_fortify_the_karelian_isthmus }
+		mutually_exclusive = { focus = FIN_expand_mannerheim_line }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_ideas = fin_lfr_salpa_depth_idea
+			if = {
+				limit = { controls_state = 49 }
+				49 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 11033 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 11153 }
+				}
+			}
+			if = {
+				limit = { controls_state = 522 }
+				522 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 10987 }
+				}
+			}
+			custom_effect_tooltip = FIN_unlock_salpa_sp_tt
+		}
+	}
+
+	focus = {
+		id = FIN_viipuri_anti_tank_belts
+		icon = GFX_goal_generic_fortify_city
+		x = 45
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_expand_mannerheim_line }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 2 }
+				2 = {
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 4451 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FIN }
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_aland_fortification_question
+		icon = GFX_focus_FIN_coastal_defense
+		x = 49
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = FIN_expand_mannerheim_line focus = FIN_construct_salpa_line }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			country_event = { id = fin_lfr.11 days = 1 }
+			custom_effect_tooltip = fin_lfr_11_event_tt
+			add_political_power = 25
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = FIN_kymi_mikkeli_concrete_wall
+		icon = GFX_goal_generic_defence
+		x = 53
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_construct_salpa_line }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 357 }
+				357 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 3262 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7929 }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_swedish_volunteers_sfk
+		icon = GFX_focus_FIN_a_cry_for_help
+		x = 46
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_viipuri_anti_tank_belts focus = FIN_aland_fortification_question }
+		available = { OR = { has_war = yes threat > 0.25 } }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = fin_lfr.12 days = 1 }
+			custom_effect_tooltip = fin_lfr_12_event_tt
+			add_ideas = fin_lfr_swedish_volunteers_idea
+		}
+	}
+
+	focus = {
+		id = FIN_stand_at_summa_and_taipale
+		icon = GFX_focus_FIN_the_cold_front
+		x = 50
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_aland_fortification_question focus = FIN_kymi_mikkeli_concrete_wall }
+		available = { OR = { has_war = yes threat > 0.30 } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			fin_lfr_sisu_up_5_effect = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { fin_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_kainuu_border_strongpoints
+		icon = GFX_focus_generic_winter_warfare
+		x = 54
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_kymi_mikkeli_concrete_wall }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 521 }
+				521 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 9511 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4788 }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_winter = -0.10 tooltip = winter_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_foreign_volunteer_legions
+		icon = GFX_focus_FIN_a_cry_for_help_2
+		x = 45
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_swedish_volunteers_sfk }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_manpower = 15000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2200 producer = FIN }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 80 producer = FIN }
+			fin_lfr_add_sisu_reserve_1 = yes
+		}
+	}
+
+	focus = {
+		id = FIN_kollaa_will_hold
+		icon = GFX_focus_FIN_the_lone_wolf
+		x = 49
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_swedish_volunteers_sfk }
+		prerequisite = { focus = FIN_stand_at_summa_and_taipale }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_war_support = 0.08
+			fin_lfr_sisu_up_10_effect = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { fin_army_morale = 0.08 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_battle_of_raate_road
+		icon = GFX_focus_FIN_motti_tactics
+		x = 53
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_stand_at_summa_and_taipale }
+		prerequisite = { focus = FIN_kainuu_border_strongpoints }
+		available = { OR = { has_war_with = SOV has_country_flag = fin_lfr_winter_war_started date > 1940.1.1 } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = fin_lfr.20 days = 1 }
+			custom_effect_tooltip = fin_lfr_20_event_tt
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_talvisota_miracle
+		icon = GFX_focus_FIN_union_of_finnish_borthers_in_arms
+		x = 49
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_kollaa_will_hold }
+		prerequisite = { focus = FIN_battle_of_raate_road }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_ideas = fin_lfr_talvisota_miracle_idea
+			army_experience = 40
+			fin_lfr_add_sisu_reserve_2 = yes
+		}
+	}
+
+	focus = {
+		id = FIN_interim_peace_rearmament
+		icon = GFX_focus_FIN_increase_military_budget
+		x = 46
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_talvisota_miracle }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 20 }
+				20 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 150 producer = FIN }
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 3000 producer = FIN }
+		}
+	}
+
+	focus = {
+		id = FIN_vkt_line_deep_defenses
+		icon = GFX_goal_generic_fortify_city
+		x = 50
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_talvisota_miracle }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 49 }
+				49 = { add_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } }
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { fin_army_defence = 0.06 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_veteran_training_cadres
+		icon = GFX_focus_generic_military_academy
+		x = 54
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_talvisota_miracle }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_vet_losses = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { fin_army_xp = 0.15 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_karelian_fortress_command
+		icon = GFX_goal_generic_defence
+		x = 48
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_interim_peace_rearmament }
+		prerequisite = { focus = FIN_vkt_line_deep_defenses }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 30
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { fin_army_art_defence = 0.08 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_arctic_defense_of_lapland
+		icon = GFX_focus_FIN_utilize_the_sami
+		x = 52
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_vkt_line_deep_defenses }
+		prerequisite = { focus = FIN_veteran_training_cadres }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 113 }
+				113 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 310 }
+				310 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 71 } }
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_cold_acclim = 0.15 tooltip = acclimatization_cold_climate_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_impenetrable_northern_wall
+		icon = GFX_focus_FIN_northern_defense_front
+		x = 50
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_karelian_fortress_command }
+		prerequisite = { focus = FIN_arctic_defense_of_lapland }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_war_support = 0.06
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { fin_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 5: FOREIGN POLICY, WAFFENBRÜDERSCHAFT & CONTINUATION WAR (x = 56..65, y = 0..8)
+	# =========================================================================
+	focus = {
+		id = FIN_nordic_security_dilemma
+		icon = GFX_focus_FIN_finnish_neutrality
+		x = 60
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_political_power = 40
+			add_war_support = 0.05
+			if = {
+				limit = { country_exists = SWE NOT = { has_war_with = SWE } }
+				add_opinion_modifier = { target = SWE modifier = fin_lfr_nordic_solidarity_op }
+			}
+			custom_effect_tooltip = FIN_unlock_antti_hackzell_tt
+		}
+	}
+
+	focus = {
+		id = FIN_german_waffenbruderschaft
+		icon = GFX_focus_chi_mission_to_germany
+		x = 57
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_nordic_security_dilemma }
+		mutually_exclusive = { focus = FIN_the_lone_wolf_doctrine }
+		available = { country_exists = GER NOT = { has_war_with = GER } }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = fin_lfr.13 days = 1 }
+			custom_effect_tooltip = fin_lfr_13_event_tt
+			add_ideas = fin_lfr_waffenbruderschaft_idea
+			fin_lfr_bop_shift_paamaja_small = yes
+		}
+	}
+
+	focus = {
+		id = FIN_the_lone_wolf_doctrine
+		icon = GFX_focus_FIN_the_lone_wolf
+		x = 63
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_nordic_security_dilemma }
+		mutually_exclusive = { focus = FIN_german_waffenbruderschaft }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = fin_lfr.16 days = 1 }
+			custom_effect_tooltip = fin_lfr_16_event_tt
+			add_ideas = fin_lfr_lone_wolf_sovereignty_idea
+			fin_lfr_bop_shift_eduskunta_small = yes
+		}
+	}
+
+	focus = {
+		id = FIN_lapland_transit_accord
+		icon = GFX_focus_generic_german_trade
+		x = 56
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = FIN_german_waffenbruderschaft }
+		available = { country_exists = GER NOT = { has_war_with = GER } }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 113 }
+				113 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			add_fuel = 40000
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 250 producer = GER }
+		}
+	}
+
+	focus = {
+		id = FIN_german_arms_shipments
+		icon = GFX_focus_generic_license_production
+		x = 59
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_german_waffenbruderschaft }
+		available = { country_exists = GER NOT = { has_war_with = GER } OR = { has_war = yes date > 1940.6.1 } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = fin_lfr.15 days = 1 }
+			custom_effect_tooltip = fin_lfr_15_event_tt
+			custom_effect_tooltip = FIN_unlock_sturmi_replenishment_tt
+		}
+	}
+
+	focus = {
+		id = FIN_nordic_trade_lifeline
+		icon = GFX_focus_FIN_keepers_of_the_north
+		x = 62
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_the_lone_wolf_doctrine }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 34 }
+				34 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_fuel = 35000
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_armed_neutrality_reserves
+		icon = GFX_focus_FIN_take_over_the_suojeluskunta
+		x = 65
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = FIN_the_lone_wolf_doctrine }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 2500 producer = FIN }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FIN }
+			fin_lfr_add_sisu_reserve_2 = yes
+		}
+	}
+
+	focus = {
+		id = FIN_joint_arctic_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 57
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_lapland_transit_accord }
+		prerequisite = { focus = FIN_german_arms_shipments }
+		available = { country_exists = GER NOT = { has_war_with = GER } }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_planning = 0.12 tooltip = planning_speed_tt }
+			add_to_variable = { fin_army_attack = 0.06 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_german_grain_and_fuel
+		icon = GFX_focus_generic_german_trade
+		x = 60
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_german_arms_shipments }
+		available = { country_exists = GER NOT = { has_war_with = GER } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_fuel = 65000
+			add_stability = 0.05
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { fin_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_sovereign_war_production
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 63
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_nordic_trade_lifeline }
+		prerequisite = { focus = FIN_armed_neutrality_reserves }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 47 }
+				47 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_output = 0.07 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_liberate_karelian_isthmus
+		icon = GFX_focus_FIN_antagonize_the_soviets
+		x = 60
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = FIN_joint_arctic_staff focus = FIN_german_grain_and_fuel focus = FIN_sovereign_war_production }
+		available = {
+			country_exists = SOV
+			OR = {
+				has_war_with = SOV
+				AND = {
+					GER = { has_war_with = SOV }
+					OR = {
+						2 = { is_owned_by = SOV }
+						has_completed_focus = FIN_german_waffenbruderschaft
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = fin_lfr.14 days = 1 }
+			custom_effect_tooltip = fin_lfr_14_event_tt
+			if = {
+				limit = { NOT = { has_war_with = SOV } }
+				create_wargoal = {
+					type = take_state_focus
+					target = SOV
+					generator = { 2 265 325 }
+				}
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_core_attack = 0.10 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_reclaim_viipuri_bastion
+		icon = GFX_focus_FIN_greater_finland
+		x = 57
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = FIN_liberate_karelian_isthmus }
+		available = { controls_state = 2 }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = fin_lfr.17 days = 1 }
+			custom_effect_tooltip = fin_lfr_17_event_tt
+			2 = {
+				add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = FIN_army_of_karelia_east_offensive
+		icon = GFX_focus_FIN_academic_karelian_society
+		x = 61
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_liberate_karelian_isthmus }
+		available = { OR = { has_war_with = SOV controls_state = 265 } }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			265 = { add_claim_by = FIN }
+			325 = { add_claim_by = FIN }
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { fin_army_speed = 0.06 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_salla_and_petsamo_security
+		icon = GFX_focus_FIN_the_cold_front
+		x = 64
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_liberate_karelian_isthmus }
+		available = { controls_state = 180 }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			180 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 2375 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_three_isthmuses_line
+		icon = GFX_focus_FIN_integrate_kola_and_karelia
+		x = 58
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = FIN_reclaim_viipuri_bastion }
+		prerequisite = { focus = FIN_army_of_karelia_east_offensive }
+		available = { OR = { controls_state = 265 controls_state = 325 } }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 265 }
+				265 = { add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } }
+			}
+			if = {
+				limit = { controls_state = 325 }
+				325 = { add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } }
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_cut_the_murmansk_railway
+		icon = GFX_focus_FIN_finnish_supremacy_in_the_north
+		x = 62
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = FIN_army_of_karelia_east_offensive }
+		prerequisite = { focus = FIN_salla_and_petsamo_security }
+		available = { has_war_with = SOV }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			472 = { add_claim_by = FIN }
+			160 = { add_claim_by = FIN }
+			army_experience = 30
+			air_experience = 25
+			custom_effect_tooltip = FIN_unlock_murmansk_air_raid_tt
+		}
+	}
+
+	focus = {
+		id = FIN_east_karelian_administration
+		icon = GFX_focus_FIN_greater_finland
+		x = 57
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_three_isthmuses_line }
+		available = { controls_state = 265 controls_state = 325 }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			265 = { add_compliance = 25 }
+			325 = { add_compliance = 25 }
+			add_political_power = 35
+			fin_lfr_sisu_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = FIN_tali_ihantala_defensive_miracle
+		icon = GFX_focus_FIN_northern_defense_front
+		x = 60
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_three_isthmuses_line focus = FIN_cut_the_murmansk_railway }
+		available = { has_war = yes }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = fin_lfr.18 days = 1 }
+			custom_effect_tooltip = fin_lfr_18_event_tt
+			add_ideas = fin_lfr_tali_ihantala_wall_idea
+		}
+	}
+
+	focus = {
+		id = FIN_ilomantsi_counter_encirclement
+		icon = GFX_focus_FIN_motti_tactics
+		x = 63
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = FIN_cut_the_murmansk_railway }
+		available = { has_war = yes }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			army_experience = 40
+			fin_lfr_sisu_up_5_effect = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_attack = 0.08 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { fin_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = FIN_secure_the_finnish_future
+		icon = GFX_focus_FIN_united_under_the_north_star
+		x = 60
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = FIN_tali_ihantala_defensive_miracle }
+		prerequisite = { focus = FIN_east_karelian_administration focus = FIN_ilomantsi_counter_encirclement }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			fin_lfr_sisu_up_10_effect = yes
+			fin_lfr_add_sisu_reserve_2 = yes
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { fin_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+		}
+	}
+}

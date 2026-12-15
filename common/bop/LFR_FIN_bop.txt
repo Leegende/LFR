@@ -1,0 +1,124 @@
+###########################################################################
+# LFR - Finland (FIN) - Forgiving Dual-Positive Balance of Power
+# Left:  Eduskunta & Parliamentary Republic (Stability, PP, CIV, Consumer Goods)
+# Right: Päämaja & Marshal Mannerheim (Command Power, MIL, Org, Winter Defense)
+###########################################################################
+fin_lfr_power_balance = {
+	initial_value = -0.15
+	left_side = fin_lfr_bop_eduskunta_side
+	right_side = fin_lfr_bop_paamaja_side
+	decision_category = fin_lfr_eduskunta_category
+
+	### Center: Spirit of the Winter War (National Consensus)
+	range = {
+		id = fin_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.06
+			army_core_defence_factor = 0.05
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Eduskunta & Parliamentary Republic
+	side = {
+		id = fin_lfr_bop_eduskunta_side
+		icon = GFX_bop_FIN_kallio_good_side
+
+		range = {
+			id = fin_lfr_bop_eduskunta_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = fin_lfr_bop_eduskunta_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.14
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = fin_lfr_bop_eduskunta_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.18
+				stability_factor = 0.14
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Päämaja & Marshal Mannerheim
+	side = {
+		id = fin_lfr_bop_paamaja_side
+		icon = GFX_bop_FIN_mannerheim_good_side
+
+		range = {
+			id = fin_lfr_bop_paamaja_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.10
+				production_speed_arms_factory_factor = 0.06
+				army_core_defence_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = fin_lfr_bop_paamaja_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				army_core_defence_factor = 0.08
+				army_org_factor = 0.04
+				winter_attrition_factor = -0.10
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = fin_lfr_bop_paamaja_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.28
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				industrial_capacity_factory = 0.06
+				army_core_defence_factor = 0.12
+				army_org_factor = 0.06
+				winter_attrition_factor = -0.15
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

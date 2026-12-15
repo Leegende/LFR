@@ -1,0 +1,151 @@
+###########################################################################
+# LFR - Finland (FIN) - on_actions
+# Lightweight startup, war-entry & monthly/weekly Päämaja Mikkeli heartbeat.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			FIN = {
+				if = {
+					limit = { NOT = { has_country_flag = fin_lfr_setup_done } }
+					fin_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = { original_tag = FIN FROM = { original_tag = SOV } }
+						AND = { original_tag = SOV FROM = { original_tag = FIN } }
+					}
+				}
+				FIN = {
+					if = {
+						limit = { NOT = { has_country_flag = fin_lfr_winter_war_started } }
+						set_country_flag = fin_lfr_winter_war_started
+						country_event = { id = fin_lfr.10 days = 1 }
+					}
+					else_if = {
+						limit = {
+							has_country_flag = fin_lfr_winter_war_started
+							NOT = { has_country_flag = fin_lfr_continuation_war_started }
+							date > 1941.1.1
+						}
+						set_country_flag = fin_lfr_continuation_war_started
+						country_event = { id = fin_lfr.14 days = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_FIN = {
+		effect = {
+			# Päämaja 3-Sector Readiness Meters (Charge faster in Active Offense/Fire Stance)
+			if = {
+				limit = { has_country_flag = fin_desk_kannas_unlocked }
+				if = {
+					limit = { check_variable = { fin_kannas_stance = 2 } }
+					add_to_variable = { fin_kannas_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { fin_kannas_stance = 1 } }
+					add_to_variable = { fin_kannas_meter = 7 }
+				}
+				clamp_variable = { var = fin_kannas_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = fin_desk_aunus_unlocked }
+				if = {
+					limit = { check_variable = { fin_aunus_stance = 2 } }
+					add_to_variable = { fin_aunus_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { fin_aunus_stance = 1 } }
+					add_to_variable = { fin_aunus_meter = 7 }
+				}
+				clamp_variable = { var = fin_aunus_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = fin_desk_lappi_unlocked }
+				if = {
+					limit = { check_variable = { fin_lappi_stance = 2 } }
+					add_to_variable = { fin_lappi_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { fin_lappi_stance = 1 } }
+					add_to_variable = { fin_lappi_meter = 7 }
+				}
+				clamp_variable = { var = fin_lappi_meter min = 0 max = 100 }
+			}
+
+			# Sisu Reserve Pool passive wartime replenishment (+1 every 2 months at war)
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { fin_sisu_quarter_counter = 1 }
+				if = {
+					limit = { check_variable = { fin_sisu_quarter_counter > 1 } }
+					set_variable = { fin_sisu_quarter_counter = 0 }
+					add_to_variable = { fin_sisu_reserve_pool = 1 }
+					clamp_variable = { var = fin_sisu_reserve_pool min = 0 max = fin_sisu_reserve_max }
+				}
+			}
+
+			# Kaukopartio Patrol Readiness passive growth during war
+			if = {
+				limit = { has_war = yes }
+				if = {
+					limit = { has_country_flag = fin_kaukopartio_unlocked }
+					add_to_variable = { fin_kaukopartio_readiness = 14 }
+				}
+				else = {
+					add_to_variable = { fin_kaukopartio_readiness = 6 }
+				}
+				clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+			}
+
+			# Historical 1937 Presidential Transition Event (Svinhufvud -> Kallio)
+			if = {
+				limit = {
+					NOT = { has_country_flag = fin_1937_election_fired }
+					date > 1937.2.15
+				}
+				set_country_flag = fin_1937_election_fired
+				country_event = { id = fin_lfr.2 days = 3 }
+			}
+		}
+	}
+
+	on_weekly_FIN = {
+		effect = {
+			# Cleanly restore default ongoing Stance 1 when a 60d Sector Surge expires
+			if = {
+				limit = {
+					check_variable = { fin_kannas_stance = 3 }
+					NOT = { has_country_flag = fin_kannas_surge_active }
+				}
+				fin_desk_apply_kannas_fort = yes
+			}
+			if = {
+				limit = {
+					check_variable = { fin_aunus_stance = 3 }
+					NOT = { has_country_flag = fin_aunus_surge_active }
+				}
+				fin_desk_apply_aunus_sissi = yes
+			}
+			if = {
+				limit = {
+					check_variable = { fin_lappi_stance = 3 }
+					NOT = { has_country_flag = fin_lappi_surge_active }
+				}
+				fin_desk_apply_lappi_supply = yes
+			}
+		}
+	}
+}

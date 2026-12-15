@@ -1,0 +1,227 @@
+###########################################################################
+# LFR - Finland (FIN) Flagship Overhaul - Decisions
+# Clean, non-exploitable decisions for Eduskunta/Päämaja BoP, Sotatalous,
+# Kaukopartio Reconnaissance, and Continuation War Co-Belligerence.
+###########################################################################
+
+fin_lfr_eduskunta_category = {
+	fin_dec_eduskunta_national_unity_speech = {
+		icon = fin_dec_eduskunta
+		cost = 35
+		days_re_enable = 180
+		available = { always = yes }
+		complete_effect = {
+			add_stability = 0.04
+			fin_lfr_sisu_up_5_effect = yes
+			fin_lfr_bop_shift_eduskunta_small = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	fin_dec_paamaja_field_inspection = {
+		icon = fin_dec_motti
+		cost = 35
+		days_re_enable = 180
+		available = { always = yes }
+		complete_effect = {
+			add_command_power = 20
+			army_experience = 15
+			fin_lfr_bop_shift_paamaja_small = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	fin_dec_national_defense_bonds = {
+		icon = fin_dec_caches
+		cost = 40
+		days_re_enable = 180
+		available = {
+			NOT = { has_idea = fin_lfr_war_bonds_idea }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = fin_lfr_war_bonds_idea days = 120 }
+			fin_lfr_add_sisu_reserve_1 = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	fin_dec_join_german_continuation_war = {
+		icon = fin_dec_eduskunta
+		fire_only_once = yes
+		cost = 15
+		visible = {
+			has_completed_focus = FIN_german_waffenbruderschaft
+			country_exists = GER
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			NOT = { has_war_with = GER }
+		}
+		available = {
+			GER = { has_war_with = SOV }
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					NOT = { is_in_faction_with = GER }
+					GER = { is_faction_leader = yes }
+				}
+				GER = { add_to_faction = FIN }
+			}
+			declare_war_on = {
+				target = SOV
+				type = take_state_focus
+				generator = { 2 265 325 }
+			}
+			add_war_support = 0.08
+			fin_lfr_sisu_up_10_effect = yes
+		}
+		ai_will_do = { factor = 25 }
+	}
+}
+
+fin_lfr_sotatalous_category = {
+	fin_dec_emergency_weapon_caches = {
+		icon = fin_dec_caches
+		cost = 30
+		days_re_enable = 150
+		available = {
+			has_war = yes
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1200 producer = FIN }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 150 producer = FIN }
+			fin_lfr_add_sisu_reserve_1 = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	fin_dec_salvage_soviet_armor_depots = {
+		icon = fin_dec_caches
+		cost = 35
+		days_re_enable = 180
+		available = {
+			has_war_with = SOV
+			has_completed_focus = FIN_salvaged_and_retooled
+		}
+		complete_effect = {
+			fin_ensure_bt42_variant = yes
+			add_equipment_to_stockpile = {
+				type = light_tank_bt7_chassis
+				variant_name = "BT-42 Rynnäkkötykki"
+				amount = 30
+				producer = FIN
+			}
+			army_experience = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	fin_dec_german_sturmi_replenishment = {
+		icon = fin_dec_caches
+		cost = 40
+		days_re_enable = 180
+		visible = {
+			has_completed_focus = FIN_german_waffenbruderschaft
+		}
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			has_war_with = SOV
+			has_completed_focus = FIN_german_arms_shipments
+		}
+		complete_effect = {
+			fin_ensure_sturmi_variant = yes
+			add_equipment_to_stockpile = {
+				type = medium_tank_panzer_3_ausf_f_chassis
+				variant_name = "StuG III Ausf. G Sturmi"
+				amount = 25
+				producer = GER
+			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = GER }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	fin_dec_fortify_salpa_frontier = {
+		icon = fin_dec_eduskunta
+		cost = 40
+		fire_only_once = yes
+		available = {
+			has_completed_focus = FIN_construct_salpa_line
+			controls_state = 49
+			controls_state = 357
+			controls_state = 522
+		}
+		complete_effect = {
+			49 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } } }
+					add_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state }
+				}
+			}
+			357 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } } }
+					add_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state }
+				}
+			}
+			522 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } } }
+					add_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state }
+				}
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+}
+
+fin_lfr_kaukopartio_category = {
+	fin_dec_kaukopartio_train_patrols = {
+		icon = fin_dec_motti
+		cost = 25
+		days_re_enable = 90
+		available = { always = yes }
+		complete_effect = {
+			custom_effect_tooltip = fin_lfr_kaukopartio_up_25_tt
+			hidden_effect = {
+				add_to_variable = { fin_kaukopartio_readiness = 25 }
+				clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+			}
+			army_experience = 15
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	fin_dec_kaukopartio_motti_ambush = {
+		icon = fin_dec_motti
+		cost = 30
+		days_re_enable = 120
+		available = {
+			has_war = yes
+			check_variable = { fin_kaukopartio_readiness > 29 }
+		}
+		complete_effect = {
+			custom_effect_tooltip = fin_lfr_kaukopartio_motti_ambush_tt
+			hidden_effect = {
+				subtract_from_variable = { fin_kaukopartio_readiness = 30 }
+				clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+			}
+			every_enemy_country = {
+				limit = {
+					any_controlled_state = {
+						any_neighbor_state = { is_controlled_by = FIN }
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						any_neighbor_state = { is_controlled_by = FIN }
+						NOT = { has_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone } }
+					}
+					add_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone days = 45 }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

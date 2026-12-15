@@ -1,0 +1,173 @@
+###########################################################################
+# LFR - Finland (FIN) Flagship Overhaul - Dynamic Modifiers
+# 4 Consolidated Core Modifiers (War Economy, Maavoimat, Ilmavoimat, Sisu)
+# + 5 State & Operational Modifiers (0% Navy).
+###########################################################################
+
+### Finnish War Economy (Sotatalous & Bank of Finland)
+fin_lfr_war_economy = {
+	icon = GFX_idea_FIN_outokumpu
+	enable = { always = yes }
+
+	production_speed_buildings_factor = fin_eco_buildings_speed
+	production_speed_industrial_complex_factor = fin_eco_civ_speed
+	production_speed_arms_factory_factor = fin_eco_mil_speed
+	production_speed_infrastructure_factor = fin_eco_infra_speed
+	production_speed_rail_way_factor = fin_eco_rail_speed
+	production_speed_supply_node_factor = fin_eco_supply_node_speed
+	production_speed_bunker_factor = fin_eco_bunker_speed
+	production_speed_synthetic_refinery_factor = fin_eco_synth_speed
+	production_speed_anti_air_building_factor = fin_eco_aa_speed
+	production_factory_max_efficiency_factor = fin_eco_eff_cap
+	production_factory_efficiency_gain_factor = fin_eco_eff_gain
+	production_factory_start_efficiency_factor = fin_eco_eff_start
+	line_change_production_efficiency_factor = fin_eco_line_change
+	equipment_conversion_speed = fin_eco_equip_conv
+	industrial_capacity_factory = fin_eco_output
+	industry_repair_factor = fin_eco_repair
+	consumer_goods_factor = fin_eco_consumer
+	local_resources_factor = fin_eco_resources
+	conversion_cost_civ_to_mil_factor = fin_eco_conversion
+	research_speed_factor = fin_eco_research
+	stability_factor = fin_eco_stability
+	political_power_factor = fin_eco_pp
+}
+
+### Suomen Maavoimat (Finnish Land Forces: Motti, Artillery & Armoured Corps)
+fin_lfr_maavoimat = {
+	icon = GFX_idea_FIN_finnish_army
+	enable = { always = yes }
+
+	army_org_factor = fin_army_org
+	army_org_regain = fin_army_org_regain
+	army_attack_factor = fin_army_attack
+	army_defence_factor = fin_army_defence
+	army_core_attack_factor = fin_army_core_attack
+	army_core_defence_factor = fin_army_core_defence
+	army_infantry_attack_factor = fin_army_inf_attack
+	army_infantry_defence_factor = fin_army_inf_defence
+	army_artillery_attack_factor = fin_army_art_attack
+	army_artillery_defence_factor = fin_army_art_defence
+	army_armor_attack_factor = fin_army_armor_attack
+	army_armor_defence_factor = fin_army_armor_defence
+	army_armor_speed_factor = fin_army_armor_speed
+	army_speed_factor = fin_army_speed
+	breakthrough_factor = fin_army_breakthrough
+	coordination_bonus = fin_army_coordination
+	recon_factor = fin_army_recon
+	org_loss_when_moving = fin_army_org_loss_move
+	planning_speed = fin_army_planning
+	max_planning = fin_army_max_planning
+	max_dig_in_factor = fin_army_dig_in
+	dig_in_speed_factor = fin_army_dig_in_speed
+	conscription_factor = fin_army_conscription
+	training_time_army_factor = fin_army_training
+	land_reinforce_rate = fin_army_reinforce
+	supply_consumption_factor = fin_army_supply
+	out_of_supply_factor = fin_army_out_of_supply
+	winter_attrition_factor = fin_army_winter
+	acclimatization_cold_climate_gain_factor = fin_army_cold_acclim
+	army_morale_factor = fin_army_morale
+	special_forces_cap = fin_army_sf_cap
+	special_forces_attack_factor = fin_army_sf_attack
+	special_forces_defence_factor = fin_army_sf_defence
+	river_crossing_factor = fin_army_river
+	command_power_gain_mult = fin_army_cp
+	experience_gain_army_factor = fin_army_xp
+	experience_loss_factor = fin_army_vet_losses
+}
+
+### Suomen Ilmavoimat (Finnish Air Force: Fighter Aces & Home Air Defence)
+fin_lfr_ilmavoimat = {
+	icon = GFX_idea_FIN_finnish_airforce
+	enable = { always = yes }
+
+	air_superiority_efficiency = fin_air_superiority
+	air_cas_efficiency = fin_air_cas
+	air_cas_present_factor = fin_air_cas_present
+	air_intercept_efficiency = fin_air_intercept
+	air_mission_efficiency = fin_air_mission
+	air_training_xp_gain_factor = fin_air_training_xp
+	air_accidents_factor = fin_air_accidents
+	air_agility_factor = fin_air_agility
+	air_defence_factor = fin_air_defence
+	air_attack_factor = fin_air_attack
+	air_range_factor = fin_air_range
+	air_ace_generation_chance_factor = fin_air_aces
+	air_night_penalty = fin_air_night
+	air_weather_penalty = fin_air_weather
+	production_speed_air_base_factor = fin_air_base_speed
+	static_anti_air_hit_chance_factor = fin_air_static_aa
+	experience_gain_air_factor = fin_air_xp
+}
+
+### Sisu & Republic Cohesion (Driven dynamically by fin_sisu 0..100)
+fin_lfr_sisu_republic = {
+	icon = GFX_idea_FIN_lone_wolf
+	enable = { always = yes }
+
+	political_power_factor = fin_rep_pp
+	stability_factor = fin_rep_stability
+	war_support_factor = fin_rep_ws
+	army_core_defence_factor = fin_rep_core_def
+	army_morale_factor = fin_rep_morale
+	conscription_factor = fin_rep_conscription
+	industrial_capacity_factory = fin_rep_output
+	research_speed_factor = fin_rep_research
+}
+
+### State Modifier: Finnish Arsenal Hub (Tampere / Jyväskylä / Helsinki)
+fin_lfr_arsenal_hub = {
+	icon = GFX_idea_FIN_tampella
+	enable = { is_controlled_by = FIN }
+
+	local_building_slots_factor = 0.20
+	local_factories = 0.15
+	local_resources_factor = 0.20
+	state_production_speed_arms_factory_factor = 0.15
+}
+
+### State Modifier: Salpa Line Strategic Fortress Sector
+fin_lfr_salpa_fortress_state = {
+	icon = GFX_modifiers_FIN_motti_tactics_modifier
+	enable = { is_controlled_by = FIN }
+
+	local_org_regain = 0.18
+	army_defence_factor = 0.12
+	max_dig_in_factor = 0.18
+	local_supplies = 0.15
+	state_production_speed_bunker_factor = 0.25
+}
+
+### State Modifier: Karelian & East Karelian Shield Sector
+fin_lfr_karelian_shield_state = {
+	icon = GFX_modifiers_FIN_weapon_caches
+	enable = { is_controlled_by = FIN }
+
+	local_org_regain = 0.12
+	attrition = -0.15
+	local_supplies = 0.12
+	compliance_growth = 0.10
+}
+
+### Operational State Modifier: Kaukopartio Long-Range Patrol Chaos (Enemy Rear)
+fin_lfr_kaukopartio_chaos = {
+	icon = GFX_modifiers_FIN_motti_tactics_modifier
+	enable = { always = yes }
+
+	local_org_regain = -0.22
+	attrition = 0.18
+	local_supplies = -0.25
+	army_speed_factor = -0.15
+}
+
+### Operational State Modifier: Motti Forest Encirclement Zone (Enemy Assault Disruption)
+fin_lfr_motti_encirclement_zone = {
+	icon = GFX_modifiers_FIN_motti_tactics_modifier
+	enable = { always = yes }
+
+	local_org_regain = -0.25
+	attrition = 0.22
+	army_speed_factor = -0.20
+	local_supplies = -0.20
+}

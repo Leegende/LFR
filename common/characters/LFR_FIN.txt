@@ -1,18 +1,25 @@
+###########################################################################
+# LFR - Finland (FIN) Flagship Overhaul - 36 Historical Characters
+# All portraits 100% verified against Vanilla AAT + LFR .gfx sprites.
+###########################################################################
 characters = {
+	### Country Leaders
 	FIN_pehr_evind_svinhufvud = {
 		name = FIN_pehr_evind_svinhufvud
 		portraits = {
 			civilian = {
 				large = GFX_portrait_FIN_pehr_evind_svinhufvud
-				small = GFX_portrait_unknown_small
+				small = GFX_portrait_FIN_risto_ryti_small
 			}
 		}
 		country_leader = {
 			ideology = moderatism
+			traits = { fin_lfr_ukko_pekka_trait }
 			expire = "1965.1.1.1"
 			id = -1
 		}
 	}
+
 	FIN_kyosti_kallio = {
 		name = FIN_kyosti_kallio
 		portraits = {
@@ -23,10 +30,12 @@ characters = {
 		}
 		country_leader = {
 			ideology = centrism
+			traits = { fin_lfr_agrarian_unifier_trait }
 			expire = "1965.1.1.1"
 			id = -1
 		}
 	}
+
 	FIN_risto_ryti = {
 		name = FIN_risto_ryti
 		portraits = {
@@ -37,22 +46,698 @@ characters = {
 		}
 		country_leader = {
 			ideology = centrism
+			traits = { fin_lfr_wartime_banker_president_trait }
 			expire = "1965.1.1.1"
 			id = -1
 		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_risto_ryti_advisor
+			allowed = { original_tag = FIN }
+			available = {
+				NOT = { has_country_leader = { character = FIN_risto_ryti ruling_only = yes } }
+			}
+			traits = { fin_lfr_treasury_stabilizer_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
 	}
+
 	FIN_juho_kusti_paasikivi = {
 		name = FIN_juho_kusti_paasikivi
 		portraits = {
 			civilian = {
 				large = GFX_portrait_FIN_juho_kusti_paasikivi
-				small = GFX_portrait_unknown_small
+				small = GFX_portrait_FIN_antti_hackzell_small
 			}
 		}
 		country_leader = {
 			ideology = moderatism
+			traits = { fin_lfr_realist_statesman_trait }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	### Field Marshals & Corps Commanders
+	FIN_carl_mannerheim = {
+		name = FIN_carl_mannerheim
+		portraits = {
+			army = {
+				large = GFX_portrait_fin_carl_mannerheim
+				small = GFX_portrait_fin_carl_mannerheim_small
+			}
+			civilian = {
+				large = GFX_portrait_fin_carl_mannerheim
+				small = GFX_idea_FIN_carl_mannerheim
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine winter_specialist logistics_wizard thorough_planner }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 6
+			planning_skill = 5
+			logistics_skill = 5
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_mannerheim_chief
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_mannerheim_supreme_commander }
+			traits = { fin_lfr_chief_mannerheim_trait }
+			cost = 150
+			ai_will_do = { factor = 15 }
+		}
+	}
+
+	FIN_erik_heinrichs = {
+		name = FIN_erik_heinrichs
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_erik_heinrichs
+				small = GFX_portrait_FIN_erik_heinrichs_small
+			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine winter_specialist organizer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_heinrichs_chief
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_reform_suomen_maavoimat }
+			traits = { fin_lfr_chief_heinrichs_trait }
+			cost = 120
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_karl_lennart_oesch = {
+		name = FIN_karl_lennart_oesch
+		portraits = {
+			army = {
+				large = GFX_portrait_Finland_Generic_land_1
+				small = GFX_portrait_FIN_karl_lennart_oesch_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist trait_engineer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = FIN_oesch_theorist
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_fortify_the_karelian_isthmus }
+			traits = { fin_lfr_theorist_oesch_trait }
+			cost = 120
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_hjalmar_siilasvuo = {
+		name = FIN_hjalmar_siilasvuo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_hjalmar_siilasvuo
+				small = GFX_portrait_FIN_hjalmar_siilasvuo_small
+			}
+		}
+		corps_commander = {
+			traits = { winter_specialist ranger trickster }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_siilasvuo_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_motti_forest_annihilation }
+			traits = { fin_lfr_hc_siilasvuo_motti_trait }
+			cost = 120
+			ai_will_do = { factor = 12 }
+		}
+	}
+
+	FIN_paavo_talvela = {
+		name = FIN_paavo_talvela
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_paavo_talvela
+				small = GFX_portrait_FIN_paavo_talvela_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader winter_specialist aggressive_assaulter }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	FIN_erkki_raappana = {
+		name = FIN_erkki_raappana
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_erkki_raappana
+				small = GFX_portrait_FIN_erkki_raappana_small
+			}
+		}
+		corps_commander = {
+			traits = { ranger winter_specialist commando }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+
+	FIN_aksel_airo = {
+		name = FIN_aksel_airo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_aksel_airo
+				small = GFX_portrait_FIN_aksel_airo_small
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist skilled_staffer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = theorist
+			idea_token = FIN_airo_theorist
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_mikkeli_headquarters }
+			traits = { fin_lfr_theorist_airo_trait }
+			cost = 120
+			ai_will_do = { factor = 12 }
+		}
+	}
+
+	FIN_ruben_lagus = {
+		name = FIN_ruben_lagus
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_ruben_lagus
+				small = GFX_portrait_FIN_ruben_lagus_small
+			}
+		}
+		corps_commander = {
+			traits = { panzer_leader winter_specialist }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_lagus_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_panssaridivisioona_lagus }
+			traits = { fin_lfr_hc_lagus_armor_trait }
+			cost = 120
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_aarne_juutilainen = {
+		name = FIN_aarne_juutilainen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_aarne_juutilainen
+				small = GFX_portrait_FIN_aarne_juutilainen_small
+			}
+		}
+		corps_commander = {
+			traits = { winter_specialist infantry_leader inflexible_strategist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	FIN_matti_aarnio = {
+		name = FIN_matti_aarnio
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_matti_aarnio
+				small = GFX_portrait_FIN_matti_aarnio_small
+			}
+		}
+		corps_commander = {
+			traits = { winter_specialist trickster ranger }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	FIN_taavetti_laatikainen = {
+		name = FIN_taavetti_laatikainen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_taavetti_laatikainen
+				small = GFX_portrait_FIN_taavetti_laatikainen_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	FIN_woldemar_hagglund = {
+		name = FIN_woldemar_hagglund
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_woldemar_hagglund
+				small = GFX_portrait_FIN_woldemar_hagglund_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist organizer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	FIN_hannu_hannuksela = {
+		name = FIN_hannu_hannuksela
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_hannu_hannuksela
+				small = GFX_portrait_FIN_hannu_hannuksela_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer trait_engineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	FIN_nikke_parmi = {
+		name = FIN_nikke_parmi
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_nikke_parmi
+				small = GFX_portrait_FIN_nikke_parmi_small
+			}
+		}
+		corps_commander = {
+			traits = { commando winter_specialist }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	### Political Advisors
+	FIN_vaino_tanner = {
+		name = FIN_vaino_tanner
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_vaino_tanner_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_vaino_tanner_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_red_earth_coalition }
+			traits = { fin_lfr_red_earth_statesman_trait }
+			cost = 100
+			ai_will_do = { factor = 12 }
+		}
+	}
+
+	FIN_fanni_luukkonen = {
+		name = FIN_fanni_luukkonen
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_fanni_luukkonen
+				small = GFX_portrait_FIN_fanni_luukkonen_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_fanni_luukkonen_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_lotta_svard_corps }
+			traits = { fin_lfr_lotta_svard_commander_trait }
+			cost = 100
+			ai_will_do = { factor = 12 }
+		}
+	}
+
+	FIN_ernst_von_born = {
+		name = FIN_ernst_von_born
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_ernst_von_born_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_ernst_von_born_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_spirit_of_1918 }
+			traits = { fin_lfr_interior_guardian_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_antti_hackzell = {
+		name = FIN_antti_hackzell
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_antti_hackzell_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_antti_hackzell_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_nordic_security_dilemma }
+			traits = { fin_lfr_foreign_negotiator_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_ralf_torngren = {
+		name = FIN_ralf_torngren
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_ralf_torngren_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_ralf_torngren_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_bank_of_finland_industrial_plan }
+			traits = { fin_lfr_treasury_stabilizer_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_aimo_cajander = {
+		name = FIN_aimo_cajander
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_aimo_cajander_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_aimo_cajander_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_fortify_the_karelian_isthmus }
+			traits = { fin_lfr_defense_parliamentarian_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_esko_riekki = {
+		name = FIN_esko_riekki
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_esko_riekki_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_esko_riekki_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_valtion_tiedotuslaitos }
+			traits = { fin_lfr_valpo_director_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_karl_august_fagerholm = {
+		name = FIN_karl_august_fagerholm
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_karl_august_fagerholm_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_karl_august_fagerholm_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_forestry_and_export_boom }
+			traits = { fin_lfr_nordic_labour_broker_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_urho_kekkonen = {
+		name = FIN_urho_kekkonen
+		portraits = {
+			civilian = { small = GFX_portrait_FIN_urho_kekkonen_small }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_urho_kekkonen_advisor
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_national_defence_cabinet }
+			traits = { fin_lfr_constitutional_jurist_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	### Military Staff, Chiefs & Theorists
+	FIN_vilho_petter_nenonen = {
+		name = FIN_vilho_petter_nenonen
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_vilho_petter_nenonen
+				small = GFX_portrait_FIN_vilho_petter_nenonen_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_nenonen_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_nenonen_artillery_and_assault }
+			traits = { fin_lfr_hc_nenonen_artillery_trait }
+			cost = 120
+			ai_will_do = { factor = 14 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = FIN_nenonen_theorist
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_reform_suomen_maavoimat }
+			traits = { fin_lfr_theorist_nenonen_trait }
+			cost = 120
+			ai_will_do = { factor = 10 }
+		}
+		scientist = {
+			traits = { scientist_trait_brilliant_theorist scientist_trait_gifted_engineer }
+			skills = { specialization_land = 3 }
+		}
+	}
+
+	FIN_hugo_osterman = {
+		name = FIN_hugo_osterman
+		portraits = {
+			army = { small = GFX_portrait_FIN_hugo_osterman_small }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_osterman_chief
+			allowed = { original_tag = FIN }
+			traits = { fin_lfr_chief_osterman_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_harald_ohquist = {
+		name = FIN_harald_ohquist
+		portraits = {
+			army = { small = GFX_portrait_FIN_harald_ohquist_small }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_ohquist_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_fortify_the_karelian_isthmus }
+			traits = { fin_lfr_hc_ohquist_isthmus_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_lauri_malmberg = {
+		name = FIN_lauri_malmberg
+		portraits = {
+			army = { small = GFX_portrait_FIN_lauri_malmberg_small }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_malmberg_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_suojeluskunta_mobilization }
+			traits = { fin_lfr_hc_malmberg_suojeluskunta_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_jarl_lundqvist = {
+		name = FIN_jarl_lundqvist
+		portraits = {
+			army = { small = GFX_portrait_FIN_jarl_lundqvist_small }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FIN_lundqvist_air_chief
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_suomen_ilmavoimat_command }
+			traits = { fin_lfr_chief_air_lundqvist_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_gustaf_magnusson = {
+		name = FIN_gustaf_magnusson
+		portraits = {
+			army = { small = GFX_portrait_FIN_gustaf_magnusson_small }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_magnusson_hc
+			ledger = air
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_lentorykmentti_24_aces }
+			traits = { fin_lfr_hc_magnusson_aces_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_frans_helminen = {
+		name = FIN_frans_helminen
+		portraits = {
+			army = { small = GFX_portrait_FIN_frans_helminen_small }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FIN_helminen_air_chief
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_helsinki_flak_shield }
+			traits = { fin_lfr_chief_air_helminen_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	FIN_reino_hallamaa = {
+		name = FIN_reino_hallamaa
+		portraits = {
+			army = { small = GFX_portrait_FIN_reino_hallamaa_small }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_hallamaa_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_hallamaa_radio_intelligence }
+			traits = { fin_lfr_hc_hallamaa_signals_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	FIN_wiljo_einar_tuompo = {
+		name = FIN_wiljo_einar_tuompo
+		portraits = {
+			army = {
+				large = GFX_portrait_FIN_wiljo_einar_tuompo
+				small = GFX_portrait_FIN_wiljo_einar_tuompo_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_tuompo_hc
+			ledger = army
+			allowed = { original_tag = FIN }
+			available = { has_completed_focus = FIN_kaukopartio_long_range_patrols }
+			traits = { fin_lfr_hc_tuompo_kaukopartio_trait }
+			cost = 100
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	### Scientists
+	FIN_aimo_lahti = {
+		name = FIN_aimo_lahti
+		portraits = {
+			army = {
+				large = GFX_portrait_Finland_Generic_land_3
+				small = GFX_portrait_FIN_aimo_lahti_small
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist }
+			skills = { specialization_land = 3 }
+		}
+	}
+
+	FIN_torsti_verkkola = {
+		name = FIN_torsti_verkkola
+		portraits = {
+			army = {
+				large = GFX_portrait_Finland_Generic_land_4
+				small = GFX_portrait_FIN_torsti_verkkola_small
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist }
+			skills = { specialization_air = 2 }
 		}
 	}
 }

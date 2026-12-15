@@ -1,0 +1,506 @@
+###########################################################################
+# LFR - Finland (FIN) - 6 Historical Non-Naval Kaukopartio & Ilmavoimat Raids
+# Mirrors LFR_CAN_raids.txt & LFR_SOV_raids.txt (HOI4 1.20 verified).
+# All target states & VP provinces verified on LFR map!
+###########################################################################
+
+types = {
+	### 1. Kaukopartio Detachment Marttina — Murmansk Railway Sabotage (White Sea Karelia: 472 / Prov 11201)
+	FIN_kaukopartio_murmansk_rail_raid = {
+		days_to_prepare = 18
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			472 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_kaukopartio_long_range_patrols
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 11201 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				ranger_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 30 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 45 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. Kaukopartio Petrovsky Jam — Olonets Supply Depot Strike (Olonets: 265 / Prov 11172)
+	FIN_kaukopartio_petrozavodsk_depot_raid = {
+		days_to_prepare = 18
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			265 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_kaukopartio_long_range_patrols
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 11172 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				ranger_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 30 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 45 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 3. Kaukopartio Maaselkä — Central Karelia Rail Demolition (Central Karelia: 325 / Prov 1307)
+	FIN_kaukopartio_maaselka_rail_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			325 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_kaukopartio_long_range_patrols
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 1307 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				ranger_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 70 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 4. Lentorykmentti 4 — Leningrad Airfield Strike (Leningrad: 55 / Prov 9985)
+	FIN_ilmavoimat_leningrad_airfield_raid = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			55 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_lentorykmentti_4_bombers
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 9985 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber cas }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 25 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 3 }
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 5. Arctic Air Strike — Murmansk Railhead & Supply Raid (Murmansk: 160 / Prov 11146)
+	FIN_ilmavoimat_murmansk_port_raid = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			160 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_cut_the_murmansk_railway
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 11146 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber cas }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 25 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+						damage_building = { type = industrial_complex damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = industrial_complex damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 6. Deep Winter Patrol — Onega Rear Logistics Strike (Onega: 529 / Prov 1923)
+	FIN_kaukopartio_onega_logistics_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = FIN }
+		fire_only_once = yes
+
+		show_target = {
+			529 = { controller = { has_war_with = FIN } }
+		}
+		available = {
+			has_completed_focus = FIN_kaukopartio_long_range_patrols
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 1923 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				ranger_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 30 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 45 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = fin_lfr_motti_encirclement_zone days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+}

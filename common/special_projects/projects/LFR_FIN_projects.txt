@@ -1,0 +1,267 @@
+###########################################################################
+# LFR - Finland (FIN) - 6 Historical Special Projects (Land & Air, 0% Navy)
+# Unlocked via Focuses + Matching Facility in Häme (Tampere) / Uusimaa (Helsinki).
+###########################################################################
+
+### 1. Nenonen Fire-Control & Artillery Correction Tables
+sp_fin_nenonen_fire_correction = {
+	specialization = specialization_land
+	icon = GFX_sp_artillery_rocket_assisted_projectiles_tech_medium
+	project_tags = { sp_tag_artillery }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = { has_completed_focus = FIN_nenonen_artillery_and_assault }
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_fin_nenonen_fire_correction
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_art_attack = 0.10 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { fin_army_art_defence = 0.10 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { fin_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+			mio:fin_tampella_artillery_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 2. BT-42 114mm Assault Gun & Sturmi Armor Refit Program
+sp_fin_bt42_assault_gun = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = FIN_salvaged_and_retooled
+				has_completed_focus = FIN_panssaridivisioona_lagus
+			}
+		}
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			fin_ensure_bt42_variant = yes
+			add_equipment_to_stockpile = {
+				type = light_tank_bt7_chassis
+				variant_name = "BT-42 Rynnäkkötykki"
+				amount = 75
+				producer = FIN
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { fin_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			mio:fin_valtion_panssaritehdas_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 3. Aimo Lahti Weapons Program (Suomi KP/-31 & L-39 20mm Anti-Tank Rifle)
+sp_fin_suomi_lahti_weapons = {
+	specialization = specialization_land
+	icon = GFX_sp_land_land_cruiser
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = { has_completed_focus = FIN_lahti_anti_tank_rifles }
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_fin_suomi_lahti_weapons
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = sp_fin_suomi_lahti_weapons
+				bonus = 1.5
+				uses = 1
+				category = cat_anti_tank
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { fin_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			mio:fin_vkt_infantry_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 4. Arctic Motti & Ski Jaeger Warfare System
+sp_fin_motti_arctic_warfare = {
+	specialization = specialization_land
+	icon = GFX_sp_land_flamethrower_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 5 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = { has_completed_focus = FIN_motti_forest_annihilation }
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_fin_motti_arctic_warfare
+				bonus = 1.5
+				uses = 2
+				technology = arctic_equipment_technology
+				technology = ranger_upgrade_1_technology
+				technology = ranger_upgrade_2_technology
+				technology = ranger_upgrade_3_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_winter = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { fin_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { fin_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			mio:fin_tikkakoski_support_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 5. VL Myrsky & VL Pyörremyrsky Indigenous Fighter Program
+sp_fin_vl_pyorremyrsky_fighter = {
+	specialization = specialization_air
+	icon = GFX_sp_air_jet_engine
+	project_tags = { sp_tag_aircraft }
+
+	ai_will_do = { base = 5 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = { has_completed_focus = FIN_vl_myrsky_interceptor }
+	}
+
+	breakthrough_cost = { specialization_air = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_fin_vl_pyorremyrsky_fighter
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = light_fighter
+			}
+			custom_effect_tooltip = fin_lfr_air_change_tt
+			add_to_variable = { fin_air_agility = 0.08 tooltip = air_agility_factor_tt }
+			add_to_variable = { fin_air_attack = 0.08 tooltip = air_attack_factor_tt }
+			add_to_variable = { fin_air_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+			mio:fin_vl_aircraft_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 6. Salpa Line Reinforced Steel-Concrete Bunker Engineering
+sp_fin_salpa_reinforced_bunkers = {
+	specialization = specialization_land
+	icon = GFX_sp_land_stronghold_network
+	project_tags = { sp_tag_artillery }
+
+	ai_will_do = { base = 5 }
+	allowed = { original_tag = FIN }
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = FIN_construct_salpa_line
+				has_completed_focus = FIN_expand_mannerheim_line
+			}
+		}
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_fin_salpa_reinforced_bunkers
+				bonus = 1.5
+				uses = 2
+				technology = land_fort_1_technology
+				technology = land_fort_2_technology
+				technology = field_fortifications_technology
+			}
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_dig_in = 0.12 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { fin_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}

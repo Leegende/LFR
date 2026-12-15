@@ -1,0 +1,385 @@
+###########################################################################
+# LFR - Finland (FIN) - Päämaja Mikkeli & 3-Sector Front Command Desk
+# HOI4 1.20 Focus-Tree Inlay Window (scripted_buttons + scripted_progressbars)
+# Original Finnish Operational System: Kannas / Aunus / Lappi + Sisu Reserves!
+###########################################################################
+fin_paamaja_inlay_window = {
+	window_name = fin_paamaja_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		fin_kannas_meter_bar = { progress = fin_kannas_meter }
+		fin_aunus_meter_bar = { progress = fin_aunus_meter }
+		fin_lappi_meter_bar = { progress = fin_lappi_meter }
+		fin_kaukopartio_meter_bar = { progress = fin_kaukopartio_readiness }
+	}
+
+	scripted_images = {
+		mannerheim_portrait = {
+			GFX_fin_inlay_portrait_mannerheim = yes
+		}
+
+		# Sector 1: Karelian Isthmus (Kannas) Pips
+		fin_kannas_fort_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_kannas_unlocked
+				check_variable = { fin_kannas_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_kannas_barrage_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_kannas_unlocked
+				check_variable = { fin_kannas_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_kannas_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_kannas_unlocked
+				check_variable = { fin_kannas_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Sector 2: Ladoga & East Karelia (Aunus) Pips
+		fin_aunus_sissi_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_aunus_unlocked
+				check_variable = { fin_aunus_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_aunus_motti_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_aunus_unlocked
+				check_variable = { fin_aunus_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_aunus_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_aunus_unlocked
+				check_variable = { fin_aunus_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Sector 3: Lapland & Arctic (Lappi) Pips
+		fin_lappi_supply_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_lappi_unlocked
+				check_variable = { fin_lappi_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_lappi_jaeger_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_lappi_unlocked
+				check_variable = { fin_lappi_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		fin_lappi_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = fin_desk_lappi_unlocked
+				check_variable = { fin_lappi_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### SECTOR 1: KARELIAN ISTHMUS (KANNAS)
+		fin_kannas_fort_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_unlocked_tt
+					has_country_flag = fin_desk_kannas_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_fort_tt
+					NOT = { check_variable = { fin_kannas_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_kannas_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_not_cd_tt
+					NOT = { has_country_flag = fin_kannas_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_kannas_fort = yes
+				hidden_effect = { set_country_flag = { flag = fin_kannas_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_kannas_barrage_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_unlocked_tt
+					has_country_flag = fin_desk_kannas_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_barrage_tt
+					NOT = { check_variable = { fin_kannas_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_kannas_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_not_cd_tt
+					NOT = { has_country_flag = fin_kannas_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_kannas_barrage = yes
+				hidden_effect = { set_country_flag = { flag = fin_kannas_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_kannas_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_unlocked_tt
+					has_country_flag = fin_desk_kannas_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kannas_meter_40_tt
+					check_variable = { fin_kannas_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_kannas_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_can_launch_surge_tt
+					fin_lfr_can_launch_sector_surge = yes
+				}
+			}
+			click_effect = {
+				fin_desk_apply_kannas_surge = yes
+			}
+		}
+
+		### SECTOR 2: LADOGA & EAST KARELIA (AUNUS)
+		fin_aunus_sissi_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_unlocked_tt
+					has_country_flag = fin_desk_aunus_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_sissi_tt
+					NOT = { check_variable = { fin_aunus_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_aunus_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_not_cd_tt
+					NOT = { has_country_flag = fin_aunus_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_aunus_sissi = yes
+				hidden_effect = { set_country_flag = { flag = fin_aunus_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_aunus_motti_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_unlocked_tt
+					has_country_flag = fin_desk_aunus_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_motti_tt
+					NOT = { check_variable = { fin_aunus_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_aunus_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_not_cd_tt
+					NOT = { has_country_flag = fin_aunus_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_aunus_motti = yes
+				hidden_effect = { set_country_flag = { flag = fin_aunus_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_aunus_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_unlocked_tt
+					has_country_flag = fin_desk_aunus_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_aunus_meter_40_tt
+					check_variable = { fin_aunus_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_aunus_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_can_launch_surge_tt
+					fin_lfr_can_launch_sector_surge = yes
+				}
+			}
+			click_effect = {
+				fin_desk_apply_aunus_surge = yes
+			}
+		}
+
+		### SECTOR 3: LAPLAND & ARCTIC (LAPPI)
+		fin_lappi_supply_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_unlocked_tt
+					has_country_flag = fin_desk_lappi_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_supply_tt
+					NOT = { check_variable = { fin_lappi_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_lappi_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_not_cd_tt
+					NOT = { has_country_flag = fin_lappi_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_lappi_supply = yes
+				hidden_effect = { set_country_flag = { flag = fin_lappi_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_lappi_jaeger_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_unlocked_tt
+					has_country_flag = fin_desk_lappi_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_jaeger_tt
+					NOT = { check_variable = { fin_lappi_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_lappi_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_not_cd_tt
+					NOT = { has_country_flag = fin_lappi_stance_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_apply_lappi_jaeger = yes
+				hidden_effect = { set_country_flag = { flag = fin_lappi_stance_cd days = 45 value = 1 } }
+			}
+		}
+		fin_lappi_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_unlocked_tt
+					has_country_flag = fin_desk_lappi_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_lappi_meter_40_tt
+					check_variable = { fin_lappi_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_not_already_surge_tt
+					NOT = { check_variable = { fin_lappi_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_can_launch_surge_tt
+					fin_lfr_can_launch_sector_surge = yes
+				}
+			}
+			click_effect = {
+				fin_desk_apply_lappi_surge = yes
+			}
+		}
+
+		### PÄÄMAJA EMERGENCY DIRECTIVES
+		fin_dir_jaeger_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_paamaja_dir_unlocked_tt
+					has_country_flag = fin_paamaja_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_sisu_reserve_2_tt
+					check_variable = { fin_sisu_reserve_pool > 1 }
+				}
+				has_manpower > 10000
+				any_controlled_state = { is_owned_by = ROOT }
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_dir_jaeger_ready_tt
+					NOT = { has_country_flag = fin_dir_jaeger_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { fin_sisu_reserve_pool = 2 }
+				fin_spawn_suojeluskunta_brigade_effect = yes
+				hidden_effect = { set_country_flag = { flag = fin_dir_jaeger_cd days = 150 value = 1 } }
+			}
+		}
+
+		fin_dir_sotatalous_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_paamaja_dir_unlocked_tt
+					has_country_flag = fin_paamaja_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_sisu_reserve_2_tt
+					check_variable = { fin_sisu_reserve_pool > 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_dir_sotatalous_ready_tt
+					NOT = { has_country_flag = fin_dir_sotatalous_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { fin_sisu_reserve_pool = 2 }
+				add_timed_idea = {
+					idea = fin_lfr_sotatalous_surge_idea
+					days = 60
+				}
+				hidden_effect = { set_country_flag = { flag = fin_dir_sotatalous_cd days = 150 value = 1 } }
+			}
+		}
+
+		fin_dir_kaukopartio_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kaukopartio_unlocked_tt
+					has_country_flag = fin_kaukopartio_unlocked
+				}
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_kaukopartio_60_tt
+					check_variable = { fin_kaukopartio_readiness > 59 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FIN_trig_dir_kaukopartio_ready_tt
+					NOT = { has_country_flag = fin_dir_kaukopartio_cd }
+				}
+			}
+			click_effect = {
+				fin_desk_detonate_kaukopartio_effect = yes
+				hidden_effect = { set_country_flag = { flag = fin_dir_kaukopartio_cd days = 120 value = 1 } }
+			}
+		}
+	}
+}

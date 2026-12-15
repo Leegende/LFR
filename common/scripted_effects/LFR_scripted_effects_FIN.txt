@@ -1,0 +1,523 @@
+###########################################################################
+# LFR - Finland (FIN) Flagship Overhaul - Scripted Effects
+# Setup, Sisu Cohesion Sync, BoP Helpers, Päämaja 3-Sector Inlay Stances,
+# NSB Elite Tank Variants (BT-42 / StuG III G Sturmi / Panzer IV J),
+# and Historical Division Spawners.
+###########################################################################
+
+fin_lfr_setup_effect = {
+	set_country_flag = fin_lfr_setup_done
+
+	# Core Sisu & Päämaja State Variables
+	set_variable = { fin_sisu = 65 }
+	set_variable = { fin_sisu_reserve_pool = 3 }
+	set_variable = { fin_sisu_reserve_max = 10 }
+	set_variable = { fin_sisu_quarter_counter = 0 }
+	set_variable = { fin_kaukopartio_readiness = 15 }
+
+	# 3-Sector Päämaja Readiness Meters & Stances (0=Locked, 1=Stance A, 2=Stance B, 3=Surge)
+	set_variable = { fin_kannas_meter = 15 }
+	set_variable = { fin_aunus_meter = 10 }
+	set_variable = { fin_lappi_meter = 10 }
+	set_variable = { fin_kannas_stance = 0 }
+	set_variable = { fin_aunus_stance = 0 }
+	set_variable = { fin_lappi_stance = 0 }
+
+	# Initialize War Economy Dynamic Modifier Variables
+	set_variable = { fin_eco_buildings_speed = 0.04 }
+	set_variable = { fin_eco_civ_speed = 0 }
+	set_variable = { fin_eco_mil_speed = 0 }
+	set_variable = { fin_eco_infra_speed = 0.05 }
+	set_variable = { fin_eco_rail_speed = 0 }
+	set_variable = { fin_eco_supply_node_speed = 0 }
+	set_variable = { fin_eco_bunker_speed = 0.05 }
+	set_variable = { fin_eco_synth_speed = 0 }
+	set_variable = { fin_eco_aa_speed = 0 }
+	set_variable = { fin_eco_eff_cap = 0 }
+	set_variable = { fin_eco_eff_gain = 0 }
+	set_variable = { fin_eco_eff_start = 0 }
+	set_variable = { fin_eco_line_change = 0 }
+	set_variable = { fin_eco_equip_conv = 0 }
+	set_variable = { fin_eco_output = 0 }
+	set_variable = { fin_eco_repair = 0.05 }
+	set_variable = { fin_eco_consumer = 0 }
+	set_variable = { fin_eco_resources = 0.05 }
+	set_variable = { fin_eco_conversion = 0 }
+	set_variable = { fin_eco_research = 0 }
+	set_variable = { fin_eco_stability = 0 }
+	set_variable = { fin_eco_pp = 0 }
+
+	# Initialize Suomen Maavoimat Dynamic Modifier Variables
+	set_variable = { fin_army_org = 0.04 }
+	set_variable = { fin_army_org_regain = 0.05 }
+	set_variable = { fin_army_attack = 0 }
+	set_variable = { fin_army_defence = 0.04 }
+	set_variable = { fin_army_core_attack = 0 }
+	set_variable = { fin_army_core_defence = 0.08 }
+	set_variable = { fin_army_inf_attack = 0 }
+	set_variable = { fin_army_inf_defence = 0.04 }
+	set_variable = { fin_army_art_attack = 0 }
+	set_variable = { fin_army_art_defence = 0 }
+	set_variable = { fin_army_armor_attack = 0 }
+	set_variable = { fin_army_armor_defence = 0 }
+	set_variable = { fin_army_armor_speed = 0 }
+	set_variable = { fin_army_speed = 0 }
+	set_variable = { fin_army_breakthrough = 0 }
+	set_variable = { fin_army_coordination = 0 }
+	set_variable = { fin_army_recon = 0.05 }
+	set_variable = { fin_army_org_loss_move = 0 }
+	set_variable = { fin_army_planning = 0 }
+	set_variable = { fin_army_max_planning = 0 }
+	set_variable = { fin_army_dig_in = 0.05 }
+	set_variable = { fin_army_dig_in_speed = 0 }
+	set_variable = { fin_army_conscription = 0 }
+	set_variable = { fin_army_training = 0 }
+	set_variable = { fin_army_reinforce = 0 }
+	set_variable = { fin_army_supply = -0.04 }
+	set_variable = { fin_army_out_of_supply = -0.08 }
+	set_variable = { fin_army_winter = -0.20 }
+	set_variable = { fin_army_cold_acclim = 0.15 }
+	set_variable = { fin_army_morale = 0.05 }
+	set_variable = { fin_army_sf_cap = 0.05 }
+	set_variable = { fin_army_sf_attack = 0 }
+	set_variable = { fin_army_sf_defence = 0 }
+	set_variable = { fin_army_river = 0 }
+	set_variable = { fin_army_cp = 0 }
+	set_variable = { fin_army_xp = 0 }
+	set_variable = { fin_army_vet_losses = 0 }
+
+	# Initialize Suomen Ilmavoimat Dynamic Modifier Variables
+	set_variable = { fin_air_superiority = 0.04 }
+	set_variable = { fin_air_cas = 0 }
+	set_variable = { fin_air_cas_present = 0 }
+	set_variable = { fin_air_intercept = 0.05 }
+	set_variable = { fin_air_mission = 0 }
+	set_variable = { fin_air_training_xp = 0.05 }
+	set_variable = { fin_air_accidents = 0 }
+	set_variable = { fin_air_agility = 0.04 }
+	set_variable = { fin_air_defence = 0 }
+	set_variable = { fin_air_attack = 0 }
+	set_variable = { fin_air_range = 0 }
+	set_variable = { fin_air_aces = 0.15 }
+	set_variable = { fin_air_night = 0 }
+	set_variable = { fin_air_weather = -0.10 }
+	set_variable = { fin_air_base_speed = 0 }
+	set_variable = { fin_air_static_aa = 0 }
+	set_variable = { fin_air_xp = 0 }
+
+	# Attach Core Dynamic Modifiers & Sync Sisu
+	add_dynamic_modifier = { modifier = fin_lfr_war_economy }
+	add_dynamic_modifier = { modifier = fin_lfr_maavoimat }
+	add_dynamic_modifier = { modifier = fin_lfr_ilmavoimat }
+	add_dynamic_modifier = { modifier = fin_lfr_sisu_republic }
+	fin_lfr_sync_sisu_modifier = yes
+
+	# Activate Dual-Positive Balance of Power
+	set_power_balance = {
+		id = fin_lfr_power_balance
+		left_side = fin_lfr_bop_eduskunta_side
+		right_side = fin_lfr_bop_paamaja_side
+		set_default = yes
+	}
+}
+
+### Dynamic Sisu Cohesion Synchronization (0..100 -> 4 positive tiers)
+fin_lfr_sync_sisu_modifier = {
+	clamp_variable = { var = fin_sisu min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { fin_sisu > 84 } }
+		set_variable = { fin_rep_pp = 0.12 }
+		set_variable = { fin_rep_stability = 0.10 }
+		set_variable = { fin_rep_ws = 0.12 }
+		set_variable = { fin_rep_core_def = 0.10 }
+		set_variable = { fin_rep_morale = 0.10 }
+		set_variable = { fin_rep_conscription = 0.10 }
+		set_variable = { fin_rep_output = 0.06 }
+		set_variable = { fin_rep_research = 0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { fin_sisu > 64 } }
+		set_variable = { fin_rep_pp = 0.08 }
+		set_variable = { fin_rep_stability = 0.07 }
+		set_variable = { fin_rep_ws = 0.08 }
+		set_variable = { fin_rep_core_def = 0.06 }
+		set_variable = { fin_rep_morale = 0.06 }
+		set_variable = { fin_rep_conscription = 0.06 }
+		set_variable = { fin_rep_output = 0.04 }
+		set_variable = { fin_rep_research = 0.02 }
+	}
+	else_if = {
+		limit = { check_variable = { fin_sisu > 39 } }
+		set_variable = { fin_rep_pp = 0.04 }
+		set_variable = { fin_rep_stability = 0.04 }
+		set_variable = { fin_rep_ws = 0.04 }
+		set_variable = { fin_rep_core_def = 0.03 }
+		set_variable = { fin_rep_morale = 0.03 }
+		set_variable = { fin_rep_conscription = 0.02 }
+		set_variable = { fin_rep_output = 0.02 }
+		set_variable = { fin_rep_research = 0 }
+	}
+	else = {
+		set_variable = { fin_rep_pp = 0 }
+		set_variable = { fin_rep_stability = 0 }
+		set_variable = { fin_rep_ws = 0 }
+		set_variable = { fin_rep_core_def = 0 }
+		set_variable = { fin_rep_morale = 0 }
+		set_variable = { fin_rep_conscription = 0 }
+		set_variable = { fin_rep_output = 0 }
+		set_variable = { fin_rep_research = 0 }
+	}
+}
+
+fin_lfr_sisu_up_5_effect = {
+	custom_effect_tooltip = fin_lfr_sisu_up_5_tt
+	hidden_effect = {
+		add_to_variable = { fin_sisu = 5 }
+		fin_lfr_sync_sisu_modifier = yes
+	}
+}
+
+fin_lfr_sisu_up_10_effect = {
+	custom_effect_tooltip = fin_lfr_sisu_up_10_tt
+	hidden_effect = {
+		add_to_variable = { fin_sisu = 10 }
+		fin_lfr_sync_sisu_modifier = yes
+	}
+}
+
+fin_lfr_sisu_down_5_effect = {
+	custom_effect_tooltip = fin_lfr_sisu_down_5_tt
+	hidden_effect = {
+		subtract_from_variable = { fin_sisu = 5 }
+		fin_lfr_sync_sisu_modifier = yes
+	}
+}
+
+fin_lfr_add_sisu_reserve_1 = {
+	custom_effect_tooltip = fin_lfr_sisu_reserve_1_tt
+	hidden_effect = {
+		add_to_variable = { fin_sisu_reserve_pool = 1 }
+		clamp_variable = { var = fin_sisu_reserve_pool min = 0 max = fin_sisu_reserve_max }
+	}
+}
+
+fin_lfr_add_sisu_reserve_2 = {
+	custom_effect_tooltip = fin_lfr_sisu_reserve_2_tt
+	hidden_effect = {
+		add_to_variable = { fin_sisu_reserve_pool = 2 }
+		clamp_variable = { var = fin_sisu_reserve_pool min = 0 max = fin_sisu_reserve_max }
+	}
+}
+
+### Balance of Power Shift Helpers
+fin_lfr_bop_shift_eduskunta_small = {
+	add_power_balance_value = {
+		id = fin_lfr_power_balance
+		value = -0.08
+		tooltip_side = fin_lfr_bop_eduskunta_side
+	}
+}
+
+fin_lfr_bop_shift_eduskunta_medium = {
+	add_power_balance_value = {
+		id = fin_lfr_power_balance
+		value = -0.15
+		tooltip_side = fin_lfr_bop_eduskunta_side
+	}
+}
+
+fin_lfr_bop_shift_paamaja_small = {
+	add_power_balance_value = {
+		id = fin_lfr_power_balance
+		value = 0.08
+		tooltip_side = fin_lfr_bop_paamaja_side
+	}
+}
+
+fin_lfr_bop_shift_paamaja_medium = {
+	add_power_balance_value = {
+		id = fin_lfr_power_balance
+		value = 0.15
+		tooltip_side = fin_lfr_bop_paamaja_side
+	}
+}
+
+### Päämaja 3-Sector Inlay Stance & Surge Effects
+fin_desk_clear_kannas_stances = {
+	hidden_effect = {
+		remove_ideas = fin_stance_kannas_fort_idea
+		remove_ideas = fin_stance_kannas_barrage_idea
+	}
+}
+
+fin_desk_apply_kannas_fort = {
+	fin_desk_clear_kannas_stances = yes
+	add_ideas = fin_stance_kannas_fort_idea
+	set_variable = { fin_kannas_stance = 1 }
+}
+
+fin_desk_apply_kannas_barrage = {
+	fin_desk_clear_kannas_stances = yes
+	add_ideas = fin_stance_kannas_barrage_idea
+	set_variable = { fin_kannas_stance = 2 }
+}
+
+fin_desk_apply_kannas_surge = {
+	fin_desk_clear_kannas_stances = yes
+	subtract_from_variable = { fin_kannas_meter = 40 }
+	clamp_variable = { var = fin_kannas_meter min = 0 max = 100 }
+	set_variable = { fin_kannas_stance = 3 }
+	set_country_flag = { flag = fin_kannas_surge_active days = 60 value = 1 }
+	add_timed_idea = { idea = fin_surge_kannas_tali_idea days = 60 }
+	add_command_power = 15
+}
+
+fin_desk_clear_aunus_stances = {
+	hidden_effect = {
+		remove_ideas = fin_stance_aunus_sissi_idea
+		remove_ideas = fin_stance_aunus_motti_idea
+	}
+}
+
+fin_desk_apply_aunus_sissi = {
+	fin_desk_clear_aunus_stances = yes
+	add_ideas = fin_stance_aunus_sissi_idea
+	set_variable = { fin_aunus_stance = 1 }
+}
+
+fin_desk_apply_aunus_motti = {
+	fin_desk_clear_aunus_stances = yes
+	add_ideas = fin_stance_aunus_motti_idea
+	set_variable = { fin_aunus_stance = 2 }
+}
+
+fin_desk_apply_aunus_surge = {
+	fin_desk_clear_aunus_stances = yes
+	subtract_from_variable = { fin_aunus_meter = 40 }
+	clamp_variable = { var = fin_aunus_meter min = 0 max = 100 }
+	set_variable = { fin_aunus_stance = 3 }
+	set_country_flag = { flag = fin_aunus_surge_active days = 60 value = 1 }
+	add_timed_idea = { idea = fin_surge_aunus_motti_idea days = 60 }
+	army_experience = 15
+}
+
+fin_desk_clear_lappi_stances = {
+	hidden_effect = {
+		remove_ideas = fin_stance_lappi_supply_idea
+		remove_ideas = fin_stance_lappi_jaeger_idea
+	}
+}
+
+fin_desk_apply_lappi_supply = {
+	fin_desk_clear_lappi_stances = yes
+	add_ideas = fin_stance_lappi_supply_idea
+	set_variable = { fin_lappi_stance = 1 }
+}
+
+fin_desk_apply_lappi_jaeger = {
+	fin_desk_clear_lappi_stances = yes
+	add_ideas = fin_stance_lappi_jaeger_idea
+	set_variable = { fin_lappi_stance = 2 }
+}
+
+fin_desk_apply_lappi_surge = {
+	fin_desk_clear_lappi_stances = yes
+	subtract_from_variable = { fin_lappi_meter = 40 }
+	clamp_variable = { var = fin_lappi_meter min = 0 max = 100 }
+	set_variable = { fin_lappi_stance = 3 }
+	set_country_flag = { flag = fin_lappi_surge_active days = 60 value = 1 }
+	add_timed_idea = { idea = fin_surge_lappi_arctic_idea days = 60 }
+	army_experience = 15
+}
+
+### Päämaja Inlay Bottom Directive: Kaukopartio Deep Sabotage Detonation
+fin_desk_detonate_kaukopartio_effect = {
+	subtract_from_variable = { fin_kaukopartio_readiness = 60 }
+	clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+	army_experience = 25
+	add_command_power = 20
+	every_enemy_country = {
+		limit = {
+			any_controlled_state = {
+				any_neighbor_state = { is_controlled_by = FIN }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				any_neighbor_state = { is_controlled_by = FIN }
+				NOT = { has_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos } }
+			}
+			add_dynamic_modifier = { modifier = fin_lfr_kaukopartio_chaos days = 60 }
+		}
+	}
+}
+
+### Päämaja Inlay Bottom Directive: Spawn Suojeluskunta Jaeger Brigade
+fin_spawn_suojeluskunta_brigade_effect = {
+	if = {
+		limit = { NOT = { has_template = "Jääkäriprikaati" } }
+		division_template = {
+			name = "Jääkäriprikaati"
+			regiments = {
+				ranger_battalion = { x = 0 y = 0 }
+				ranger_battalion = { x = 0 y = 1 }
+				ranger_battalion = { x = 0 y = 2 }
+				infantry_battalion = { x = 1 y = 0 }
+				infantry_battalion = { x = 1 y = 1 }
+				infantry_battalion = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+				artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 47 }
+		47 = {
+			create_unit = {
+				division = "name = \"Suojeluskunta Jääkäriprikaati\" division_template = \"Jääkäriprikaati\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = FIN
+			}
+		}
+	}
+	else = {
+		random_controlled_state = {
+			limit = { is_owned_by = FIN }
+			create_unit = {
+				division = "name = \"Suojeluskunta Jääkäriprikaati\" division_template = \"Jääkäriprikaati\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = FIN
+			}
+		}
+	}
+}
+
+### NSB Elite Tank Variants (Early/Advanced Modules — Verified LFR Chassis & Slots!)
+fin_ensure_bt42_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = fin_bt42_variant_created } }
+		set_country_flag = fin_bt42_variant_created
+		if = {
+			limit = { NOT = { has_tech = sov_light_tank_bt7_chassis_technology } }
+			set_technology = { sov_light_tank_bt7_chassis_technology = 1 popup = no }
+		}
+		create_equipment_variant = {
+			name = "BT-42 Rynnäkkötykki"
+			type = light_tank_bt7_chassis
+			parent_version = 0
+			modules = {
+				turret_type_slot = light_superstructure_module
+				main_armament_slot = light_soft_cannon_3_module
+				suspension_type_slot = christie_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = gasoline_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = extra_ammo_storage_module
+				special_type_slot_3 = easy_maintenance_module
+				special_type_slot_4 = smoke_launchers_module
+			}
+		}
+	}
+}
+
+fin_ensure_sturmi_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = fin_sturmi_variant_created } }
+		set_country_flag = fin_sturmi_variant_created
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_3_ausf_f_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_3_ausf_f_chassis_technology = 1 popup = no }
+		}
+		create_equipment_variant = {
+			name = "StuG III Ausf. G Sturmi"
+			type = medium_tank_panzer_3_ausf_f_chassis
+			parent_version = 0
+			modules = {
+				turret_type_slot = medium_superstructure_module
+				main_armament_slot = medium_hard_cannon_3_module
+				suspension_type_slot = torsion_bar_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = gasoline_engine_module
+				special_type_slot_1 = tank_radio_3_module
+				special_type_slot_2 = sloped_armor_module
+				special_type_slot_3 = armor_skirts_module
+				special_type_slot_4 = panzergranate_module
+			}
+		}
+	}
+}
+
+fin_ensure_panzer4_fin_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = fin_panzer4_variant_created } }
+		set_country_flag = fin_panzer4_variant_created
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_4_ausf_j_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_4_ausf_j_chassis_technology = 1 popup = no }
+		}
+		create_equipment_variant = {
+			name = "Panzer IV Ausf. J"
+			type = medium_tank_panzer_4_ausf_j_chassis
+			parent_version = 0
+			modules = {
+				turret_type_slot = medium_turret_2_module
+				main_armament_slot = medium_hard_cannon_2_module
+				suspension_type_slot = bogie_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = gasoline_engine_module
+				special_type_slot_1 = tank_radio_3_module
+				special_type_slot_2 = stabilizer_module
+				special_type_slot_3 = armor_skirts_module
+				special_type_slot_4 = apcr_round_module
+			}
+		}
+	}
+}
+
+### Lagus Armoured Division Spawner (Panssaridivisioona)
+fin_spawn_panssaridivisioona_effect = {
+	fin_ensure_sturmi_variant = yes
+	if = {
+		limit = { NOT = { has_template = "Panssaridivisioona" } }
+		division_template = {
+			name = "Panssaridivisioona"
+			regiments = {
+				medium_tank_battalion = { x = 0 y = 0 }
+				medium_tank_battalion = { x = 0 y = 1 }
+				medium_tank_battalion = { x = 0 y = 2 }
+				light_tank_battalion = { x = 0 y = 3 }
+				motorised = { x = 1 y = 0 }
+				motorised = { x = 1 y = 1 }
+				motorised = { x = 1 y = 2 }
+				motorised = { x = 1 y = 3 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+				maintenance_company_support = { x = 0 y = 2 }
+				logistics_company_support = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 20 }
+		20 = {
+			create_unit = {
+				division = "name = \"Panssaridivisioona Lagus\" division_template = \"Panssaridivisioona\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = FIN
+			}
+		}
+	}
+	else = {
+		random_controlled_state = {
+			limit = { is_owned_by = FIN }
+			create_unit = {
+				division = "name = \"Panssaridivisioona Lagus\" division_template = \"Panssaridivisioona\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = FIN
+			}
+		}
+	}
+}

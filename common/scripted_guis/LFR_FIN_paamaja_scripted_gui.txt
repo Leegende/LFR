@@ -1,0 +1,173 @@
+###########################################################################
+# LFR - Finland (FIN) - Päämaja Tactical Operations 12-Button Board
+# Mirrors LFR_CAN_cmhq_scripted_gui.txt & LFR_SOV_stavka_scripted_gui.txt
+###########################################################################
+scripted_gui = {
+	FIN_paamaja_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "FIN_paamaja_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			FIN_op_1_summa_btn_click = {
+				set_country_flag = fin_op_1_done
+				add_timed_idea = { idea = fin_op_1_summa_idea days = 120 }
+				add_command_power = 20
+				army_experience = 25
+				fin_lfr_bop_shift_paamaja_small = yes
+			}
+			FIN_op_2_tolvajarvi_btn_click = {
+				set_country_flag = fin_op_2_done
+				add_timed_idea = { idea = fin_op_2_tolvajarvi_idea days = 120 }
+				army_experience = 30
+				add_war_support = 0.04
+			}
+			FIN_op_3_raate_road_btn_click = {
+				set_country_flag = fin_op_3_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_3_raate_road_idea days = 120 }
+				add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1800 producer = SOV }
+				army_experience = 35
+			}
+			FIN_op_4_kollaa_holds_btn_click = {
+				set_country_flag = fin_op_4_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_4_kollaa_holds_idea days = 120 }
+				fin_lfr_sisu_up_5_effect = yes
+				add_command_power = 25
+			}
+			FIN_op_5_kuhmo_mottis_btn_click = {
+				set_country_flag = fin_op_5_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_5_kuhmo_mottis_idea days = 120 }
+				army_experience = 30
+				custom_effect_tooltip = fin_lfr_army_change_tt
+				add_to_variable = { fin_army_winter = -0.05 tooltip = winter_attrition_factor_tt }
+			}
+			FIN_op_6_salpa_fortress_btn_click = {
+				set_country_flag = fin_op_6_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_6_salpa_fortress_idea days = 120 }
+				custom_effect_tooltip = fin_lfr_army_change_tt
+				add_to_variable = { fin_army_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			}
+			FIN_op_7_viipuri_liberation_btn_click = {
+				set_country_flag = fin_op_7_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_7_viipuri_liberation_idea days = 120 }
+				army_experience = 35
+				fin_lfr_bop_shift_paamaja_medium = yes
+			}
+			FIN_op_8_petrozavodsk_btn_click = {
+				set_country_flag = fin_op_8_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_8_petrozavodsk_idea days = 120 }
+				custom_effect_tooltip = fin_lfr_army_change_tt
+				add_to_variable = { fin_army_breakthrough = 0.04 tooltip = breakthrough_factor_tt }
+			}
+			FIN_op_9_syvari_line_btn_click = {
+				set_country_flag = fin_op_9_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_9_syvari_line_idea days = 120 }
+				add_command_power = 30
+				army_experience = 25
+			}
+			FIN_op_10_belomorsk_raid_btn_click = {
+				set_country_flag = fin_op_10_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_10_belomorsk_raid_idea days = 120 }
+				air_experience = 35
+				army_experience = 25
+			}
+			FIN_op_11_tali_ihantala_btn_click = {
+				set_country_flag = fin_op_11_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_11_tali_ihantala_idea days = 120 }
+				custom_effect_tooltip = fin_lfr_army_change_tt
+				add_to_variable = { fin_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+			}
+			FIN_op_12_ilomantsi_motti_btn_click = {
+				set_country_flag = fin_op_12_done
+				set_country_flag = { flag = fin_paamaja_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fin_op_12_ilomantsi_motti_idea days = 120 }
+				fin_lfr_sisu_up_10_effect = yes
+				add_war_support = 0.06
+			}
+		}
+
+		triggers = {
+			FIN_op_1_summa_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_1_done }
+				has_war = yes
+				has_completed_focus = FIN_stand_at_summa_and_taipale
+			}
+			FIN_op_2_tolvajarvi_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_2_done }
+				has_war = yes
+				has_completed_focus = FIN_motti_forest_annihilation
+			}
+			FIN_op_3_raate_road_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_3_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_battle_of_raate_road
+			}
+			FIN_op_4_kollaa_holds_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_4_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_stand_at_summa_and_taipale
+			}
+			FIN_op_5_kuhmo_mottis_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_5_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_battle_of_raate_road
+			}
+			FIN_op_6_salpa_fortress_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_6_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				OR = {
+					has_completed_focus = FIN_construct_salpa_line
+					has_completed_focus = FIN_interim_peace_rearmament
+				}
+			}
+			FIN_op_7_viipuri_liberation_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_7_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_liberate_karelian_isthmus
+			}
+			FIN_op_8_petrozavodsk_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_8_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_army_of_karelia_east_offensive
+			}
+			FIN_op_9_syvari_line_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_9_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_three_isthmuses_line
+			}
+			FIN_op_10_belomorsk_raid_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_10_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_cut_the_murmansk_railway
+			}
+			FIN_op_11_tali_ihantala_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_11_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_tali_ihantala_defensive_miracle
+			}
+			FIN_op_12_ilomantsi_motti_btn_click_enabled = {
+				NOT = { has_country_flag = fin_op_12_done }
+				NOT = { has_country_flag = fin_paamaja_op_cooldown }
+				has_war = yes
+				has_completed_focus = FIN_tali_ihantala_defensive_miracle
+			}
+		}
+	}
+}

@@ -1,0 +1,679 @@
+###########################################################################
+# LFR - Finland (FIN) - 6 Authentic Military Industrial Organizations (0% Navy)
+# Each MIO features 2 mutually-exclusive Quality vs. Mass engineering forks.
+# 1. Valtion Kivääritehdas (VKT) — Infantry Weapons (Suomi KP/-31, m/39)
+# 2. Tampella & Valtion Tykkitehdas — Artillery, Mortars, AT & AA
+# 3. Valtion Panssaritehdas — Captured Armor Conversions (BT-42 & Sturmi)
+# 4. Oy Suomen Autoteollisuus (Sisu Auto) — Trucks, Armored Cars & Logistics
+# 5. Valtion Lentokonetehdas (VL) — Fighters & Tactical Aviation (VL Myrsky)
+# 6. Tikkakoski Oy — Support Equipment, Special Forces & Winter Gear
+###########################################################################
+
+### 1. Valtion Kivääritehdas (VKT) — Infantry Weapons
+fin_vkt_infantry_organization = {
+	icon = GFX_idea_FIN_valtion_kivaaritehdas
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		infantry_weapon_archetype
+		special_forces_equipment_archetype
+	}
+	initial_trait = {
+		name = fin_vkt_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = fin_vkt_m39_ukko_pekka
+		name = fin_vkt_m39_ukko_pekka
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			defense = 0.08
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = fin_vkt_sniper_barrels
+		name = fin_vkt_sniper_barrels
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_vkt_m39_ukko_pekka
+		all_parents = { fin_vkt_m39_ukko_pekka }
+		mutually_exclusive = { fin_vkt_stamped_mass_rifles }
+		equipment_bonus = {
+			soft_attack = 0.10
+			defense = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = fin_vkt_stamped_mass_rifles
+		name = fin_vkt_stamped_mass_rifles
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vkt_m39_ukko_pekka
+		all_parents = { fin_vkt_m39_ukko_pekka }
+		mutually_exclusive = { fin_vkt_sniper_barrels }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_vkt_subzero_lubricants
+		name = fin_vkt_subzero_lubricants
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vkt_sniper_barrels
+		any_parent = { fin_vkt_sniper_barrels fin_vkt_stamped_mass_rifles }
+		equipment_bonus = {
+			reliability = 0.10
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = fin_vkt_suomi_drum_magazines
+		name = fin_vkt_suomi_drum_magazines
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			breakthrough = 0.08
+			soft_attack = 0.06
+		}
+	}
+	trait = {
+		token = fin_vkt_lahti_saloranta_lmg
+		name = fin_vkt_lahti_saloranta_lmg
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_vkt_suomi_drum_magazines
+		all_parents = { fin_vkt_suomi_drum_magazines }
+		mutually_exclusive = { fin_vkt_kp31_mass_assembly }
+		equipment_bonus = {
+			soft_attack = 0.08
+			hard_attack = 0.10
+			ap_attack = 0.10
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = fin_vkt_kp31_mass_assembly
+		name = fin_vkt_kp31_mass_assembly
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vkt_suomi_drum_magazines
+		all_parents = { fin_vkt_suomi_drum_magazines }
+		mutually_exclusive = { fin_vkt_lahti_saloranta_lmg }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_vkt_tourula_masterwork
+		name = fin_vkt_tourula_masterwork
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vkt_lahti_saloranta_lmg
+		any_parent = { fin_vkt_lahti_saloranta_lmg fin_vkt_kp31_mass_assembly }
+		available = {
+			FROM = { has_completed_focus = FIN_vkt_tourula_rifle_works }
+		}
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.08
+		}
+		production_bonus = {
+			production_capacity_factor = 0.06
+		}
+	}
+}
+
+### 2. Tampella & Valtion Tykkitehdas — Artillery, Mortars, AT & AA
+fin_tampella_artillery_organization = {
+	icon = GFX_idea_FIN_tampella
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		artillery_archetype
+		heavy_artillery_archetype
+		pack_artillery_archetype
+		anti_tank_archetype
+		heavy_anti_tank_archetype
+		pack_anti_tank_archetype
+		anti_air_archetype
+		heavy_anti_air_archetype
+		pack_anti_air_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = fin_tampella_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = fin_tampella_heavy_mortars
+		name = fin_tampella_heavy_mortars
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = fin_tampella_nenonen_optics
+		name = fin_tampella_nenonen_optics
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_tampella_heavy_mortars
+		all_parents = { fin_tampella_heavy_mortars }
+		mutually_exclusive = { fin_tampella_standardized_carriages }
+		equipment_bonus = {
+			soft_attack = 0.10
+			defense = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = fin_tampella_standardized_carriages
+		name = fin_tampella_standardized_carriages
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tampella_heavy_mortars
+		all_parents = { fin_tampella_heavy_mortars }
+		mutually_exclusive = { fin_tampella_nenonen_optics }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_tampella_winter_recoil_buffers
+		name = fin_tampella_winter_recoil_buffers
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tampella_nenonen_optics
+		any_parent = { fin_tampella_nenonen_optics fin_tampella_standardized_carriages }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = fin_tampella_high_velocity_at
+		name = fin_tampella_high_velocity_at
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			hard_attack = 0.10
+			ap_attack = 0.10
+		}
+	}
+	trait = {
+		token = fin_tampella_bofors_aa_barrels
+		name = fin_tampella_bofors_aa_barrels
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_tampella_high_velocity_at
+		all_parents = { fin_tampella_high_velocity_at }
+		mutually_exclusive = { fin_tampella_rapid_shell_forges }
+		equipment_bonus = {
+			air_attack = 0.12
+			hard_attack = 0.08
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = fin_tampella_rapid_shell_forges
+		name = fin_tampella_rapid_shell_forges
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tampella_high_velocity_at
+		all_parents = { fin_tampella_high_velocity_at }
+		mutually_exclusive = { fin_tampella_bofors_aa_barrels }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_tampella_tali_ihantala_crown
+		name = fin_tampella_tali_ihantala_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tampella_bofors_aa_barrels
+		any_parent = { fin_tampella_bofors_aa_barrels fin_tampella_rapid_shell_forges }
+		available = {
+			FROM = { has_completed_focus = FIN_tampella_ordnance_tampere }
+		}
+		equipment_bonus = {
+			soft_attack = 0.08
+			hard_attack = 0.08
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 3. Valtion Panssaritehdas — Captured & Assault Armor (BT-42 & Sturmi)
+fin_valtion_panssaritehdas_organization = {
+	icon = GFX_idea_FIN_valtion_panssaritehdas
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		light_tank_chassis_archetype
+		medium_tank_chassis_archetype
+		heavy_tank_chassis_archetype
+	}
+	initial_trait = {
+		name = fin_panssari_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			hard_attack = 0.05
+		}
+	}
+	trait = {
+		token = fin_panssari_bt42_casemates
+		name = fin_panssari_bt42_casemates
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = fin_panssari_concrete_log_armor
+		name = fin_panssari_concrete_log_armor
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_panssari_bt42_casemates
+		all_parents = { fin_panssari_bt42_casemates }
+		mutually_exclusive = { fin_panssari_field_salvage_kits }
+		equipment_bonus = {
+			armor_value = 0.10
+			defense = 0.08
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = fin_panssari_field_salvage_kits
+		name = fin_panssari_field_salvage_kits
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_panssari_bt42_casemates
+		all_parents = { fin_panssari_bt42_casemates }
+		mutually_exclusive = { fin_panssari_concrete_log_armor }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+			reliability = 0.04
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_panssari_winter_grousers
+		name = fin_panssari_winter_grousers
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_panssari_concrete_log_armor
+		any_parent = { fin_panssari_concrete_log_armor fin_panssari_field_salvage_kits }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = fin_panssari_sturmi_optics
+		name = fin_panssari_sturmi_optics
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			hard_attack = 0.10
+			ap_attack = 0.10
+		}
+	}
+	trait = {
+		token = fin_panssari_lagus_assault_guns
+		name = fin_panssari_lagus_assault_guns
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_panssari_sturmi_optics
+		all_parents = { fin_panssari_sturmi_optics }
+		mutually_exclusive = { fin_panssari_rapid_refit_depots }
+		equipment_bonus = {
+			hard_attack = 0.10
+			breakthrough = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = fin_panssari_rapid_refit_depots
+		name = fin_panssari_rapid_refit_depots
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_panssari_sturmi_optics
+		all_parents = { fin_panssari_sturmi_optics }
+		mutually_exclusive = { fin_panssari_lagus_assault_guns }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_panssari_parola_crown
+		name = fin_panssari_parola_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_panssari_lagus_assault_guns
+		any_parent = { fin_panssari_lagus_assault_guns fin_panssari_rapid_refit_depots }
+		available = {
+			FROM = { has_completed_focus = FIN_panssaridivisioona_lagus }
+		}
+		equipment_bonus = {
+			hard_attack = 0.08
+			breakthrough = 0.08
+			reliability = 0.06
+		}
+	}
+}
+
+### 4. Oy Suomen Autoteollisuus (Sisu Auto) — Trucks, Mechanized & Armored Cars
+fin_sisu_auto_organization = {
+	icon = GFX_idea_FIN_sisu_auto
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		motorised_archetype
+		mechanised_archetype
+		amtrac_archetype
+		armored_car_archetype
+		motorbike_equipment_archetype
+		armored_support_vehicle_chassis_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = fin_sisu_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.06
+		}
+	}
+	trait = {
+		token = fin_sisu_wood_gas_generators
+		name = fin_sisu_wood_gas_generators
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			fuel_consumption = -0.14
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = fin_sisu_armored_cabs
+		name = fin_sisu_armored_cabs
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_sisu_wood_gas_generators
+		all_parents = { fin_sisu_wood_gas_generators }
+		mutually_exclusive = { fin_sisu_modular_chassis }
+		equipment_bonus = {
+			armor_value = 0.10
+			defense = 0.08
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = fin_sisu_modular_chassis
+		name = fin_sisu_modular_chassis
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_sisu_wood_gas_generators
+		all_parents = { fin_sisu_wood_gas_generators }
+		mutually_exclusive = { fin_sisu_armored_cabs }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_sisu_snow_chain_axles
+		name = fin_sisu_snow_chain_axles
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_sisu_armored_cabs
+		any_parent = { fin_sisu_armored_cabs fin_sisu_modular_chassis }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.08
+		}
+	}
+	trait = {
+		token = fin_sisu_arctic_supply_trains
+		name = fin_sisu_arctic_supply_trains
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 3 y = 1 }
+		relative_position_id = fin_sisu_snow_chain_axles
+		all_parents = { fin_sisu_snow_chain_axles }
+		available = {
+			FROM = { has_completed_focus = FIN_synthetic_wood_gas_and_fuel }
+		}
+		production_bonus = {
+			production_capacity_factor = 0.10
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+}
+
+### 5. Valtion Lentokonetehdas (VL) — Fighters, CAS & Tactical Aviation
+fin_vl_aircraft_organization = {
+	icon = GFX_idea_FIN_valtion_lentokonetehdas
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		fighter_equipment
+		cas_equipment
+		fighter_bomber_equipment
+		heavy_fighter_equipment
+		jet_fighter_equipment
+		tac_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = fin_vl_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_agility = 0.06
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = fin_vl_birch_plywood_airframes
+		name = fin_vl_birch_plywood_airframes
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			build_cost_ic = -0.06
+			air_agility = 0.05
+		}
+	}
+	trait = {
+		token = fin_vl_myrsky_heavy_mg
+		name = fin_vl_myrsky_heavy_mg
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_vl_birch_plywood_airframes
+		all_parents = { fin_vl_birch_plywood_airframes }
+		mutually_exclusive = { fin_vl_streamlined_airframes }
+		equipment_bonus = {
+			air_attack = 0.10
+			air_defence = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = fin_vl_streamlined_airframes
+		name = fin_vl_streamlined_airframes
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vl_birch_plywood_airframes
+		all_parents = { fin_vl_birch_plywood_airframes }
+		mutually_exclusive = { fin_vl_myrsky_heavy_mg }
+		equipment_bonus = {
+			air_agility = 0.10
+			maximum_speed = 0.06
+		}
+	}
+	trait = {
+		token = fin_vl_winter_ski_undercarriage
+		name = fin_vl_winter_ski_undercarriage
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_vl_myrsky_heavy_mg
+		any_parent = { fin_vl_myrsky_heavy_mg fin_vl_streamlined_airframes }
+		equipment_bonus = {
+			reliability = 0.10
+			air_range = 0.08
+		}
+	}
+	trait = {
+		token = fin_vl_tampere_engine_overhaul
+		name = fin_vl_tampere_engine_overhaul
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 5 y = 0 }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = fin_vl_pyorremyrsky_crown
+		name = fin_vl_pyorremyrsky_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 0 y = 1 }
+		relative_position_id = fin_vl_tampere_engine_overhaul
+		all_parents = { fin_vl_tampere_engine_overhaul }
+		available = {
+			FROM = { has_completed_focus = FIN_vl_myrsky_interceptor }
+		}
+		equipment_bonus = {
+			air_agility = 0.08
+			air_attack = 0.08
+			maximum_speed = 0.06
+		}
+	}
+}
+
+### 6. Tikkakoski Oy — Support Equipment & Winter Special Gear
+fin_tikkakoski_support_organization = {
+	icon = GFX_idea_FIN_valtion_tykkitehdas
+	allowed = { original_tag = FIN }
+	visible = { FROM = { original_tag = FIN } }
+	equipment_type = {
+		support_equipment_archetype
+	}
+	initial_trait = {
+		name = fin_tikkakoski_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = fin_tikkakoski_winter_field_kits
+		name = fin_tikkakoski_winter_field_kits
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			reliability = 0.08
+			build_cost_ic = -0.05
+		}
+	}
+	trait = {
+		token = fin_tikkakoski_precision_sights
+		name = fin_tikkakoski_precision_sights
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = fin_tikkakoski_winter_field_kits
+		all_parents = { fin_tikkakoski_winter_field_kits }
+		mutually_exclusive = { fin_tikkakoski_mass_field_gear }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.10
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+	trait = {
+		token = fin_tikkakoski_mass_field_gear
+		name = fin_tikkakoski_mass_field_gear
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tikkakoski_winter_field_kits
+		all_parents = { fin_tikkakoski_winter_field_kits }
+		mutually_exclusive = { fin_tikkakoski_precision_sights }
+		equipment_bonus = {
+			build_cost_ic = -0.10
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+	trait = {
+		token = fin_tikkakoski_sissi_logistics
+		name = fin_tikkakoski_sissi_logistics
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = fin_tikkakoski_precision_sights
+		any_parent = { fin_tikkakoski_precision_sights fin_tikkakoski_mass_field_gear }
+		available = {
+			FROM = { has_completed_focus = FIN_kaukopartio_long_range_patrols }
+		}
+		production_bonus = {
+			production_capacity_factor = 0.10
+		}
+		equipment_bonus = {
+			build_cost_ic = -0.06
+		}
+	}
+}
