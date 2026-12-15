@@ -260,11 +260,11 @@ PixelShader =
             return v;
         }
 
-        float MarshIceCracks( float2 p )
+        float VoronoiCrackEdgeDist( float2 p, float2 vWarpOffset )
         {
             float2 warp = float2(
-                MarshIceFBM( p * 0.85f + float2( 3.1f, 7.4f ) ),
-                MarshIceFBM( p * 0.85f + float2( 11.7f, 2.9f ) )
+                MarshIceFBM( p * 0.85f + float2( 3.1f, 7.4f ) + vWarpOffset ),
+                MarshIceFBM( p * 0.85f + float2( 11.7f, 2.9f ) - vWarpOffset * 0.85f )
             ) - 0.5f;
             p += warp * 0.90f;
 
@@ -291,8 +291,12 @@ PixelShader =
                     }
                 }
             }
-            float edgeDist = sqrt( md2 ) - sqrt( md1 );
-            return 1.0f - smoothstep( 0.015f, 0.135f, edgeDist );
+            return sqrt( md2 ) - sqrt( md1 );
+        }
+
+        float MarshIceCracks( float2 p )
+        {
+            return 1.0f - smoothstep( 0.015f, 0.135f, VoronoiCrackEdgeDist( p, float2( 0.0f, 0.0f ) ) );
         }
 
         float IsMarshTile( float u, float v )
@@ -457,20 +461,50 @@ PixelShader =
                 float3 vVolcTint = lerp( vAshTint, vBasaltTint, saturate( vLavaMask * 0.85f + ( 1.0f - vRockFbm ) * 0.30f ) );
                 vVolcTint = lerp( vVolcTint, vScoriaTint, vScoriaMask * 0.45f );
                 vVolcTint = lerp( vVolcTint, vCraterTint, vCraterMask * 0.88f );
+                vVolcTint = lerp( vVolcTint, float3( 0.140f, 0.125f, 0.120f ), vVentCoreMask * 0.55f );
                 vVolcTint *= ( 0.80f + 0.32f * vRelief );
 
                 diffuse.rgb = lerp( diffuse.rgb, vDesatRock * vVolcTint, vConeMask * 0.85f );
                 vSnowAlpha = lerp( vSnowAlpha, 0.0f, saturate( vCraterMask + vConeMask * 0.55f ) );
 
-                float vCracks = MarshIceCracks( Input.prepos.xz * 2.25f + float2( 0.3f, 0.7f ) );
-                float vPulse = 0.82f + 0.18f * sin( vGlobalTime * 1.25f + vFineFbm * 4.0f );
-                float vMagmaIntensity = saturate( vVentCoreMask * ( 0.35f + 0.85f * vCracks ) ) * vPulse;
+                // Coherent volcanic magma pulsation: breathing swell + outward radial heat wave + flexing fissures
+                float vMagmaTime = vGlobalTime + ( bInEtna ? 0.0f : 2.1f );
+                float vWaveMain = 0.5f + 0.5f * sin( vMagmaTime * 1.75f );
+                float vWaveSub = 0.5f + 0.5f * sin( vMagmaTime * 3.10f + 1.1f );
+                float vBreath = saturate( vWaveMain * 0.80f + vWaveSub * 0.20f );
+                float vRadialWave = 0.5f + 0.5f * sin( vMagmaTime * 1.75f - vVesuvDist * 1.35f - ( vFineFbm - 0.5f ) * 0.55f );
+                float vPulseWave = saturate( vBreath * 0.55f + vRadialWave * 0.45f );
+                float vPulseSurge = vPulseWave * vPulseWave * ( 3.0f - 2.0f * vPulseWave );
 
-                float3 vEmberCrimson = float3( 0.85f, 0.16f, 0.02f );
-                float3 vMoltenGold = float3( 1.00f, 0.48f, 0.07f );
-                float vHotFactor = saturate( vVentCoreMask * 0.70f + vCracks * 0.55f );
-                vVesuviusEmissive = lerp( vEmberCrimson, vMoltenGold, vHotFactor ) * vMagmaIntensity;
-                vVesuviusBloom = vMagmaIntensity;
+                float2 vMagmaWarp = float2( sin( vMagmaTime * 0.45f ), cos( vMagmaTime * 0.37f ) ) * 0.12f;
+                float vEdgeDist = VoronoiCrackEdgeDist( Input.prepos.xz * 2.25f + float2( 0.3f, 0.7f ), vMagmaWarp );
+
+                float vCrackOuter = lerp( 0.090f, 0.170f, vPulseSurge );
+                float vCrackCore = 1.0f - smoothstep( 0.012f, vCrackOuter, vEdgeDist );
+                float vHaloOuter = lerp( 0.170f, 0.340f, vPulseSurge );
+                float vCrackHalo = 1.0f - smoothstep( 0.030f, vHaloOuter, vEdgeDist );
+
+                float vPulseAmp = lerp( 0.32f, 1.08f, vPulseSurge );
+                float vCrustGlow = lerp( 0.04f, 0.18f, vPulseSurge );
+                float vMagmaCore = vVentCoreMask * ( vCrustGlow + vCrackHalo * 0.24f + vCrackCore * 0.78f ) * vPulseAmp;
+
+                float vRimMask = saturate( vCraterMask - vVentCoreMask * 0.80f );
+                float vRimBounce = vRimMask * lerp( 0.02f, 0.22f, vPulseSurge );
+
+                float vHeat = saturate(
+                    vVentCoreMask * ( 0.12f + 0.24f * vPulseSurge )
+                    + vCrackHalo * ( 0.08f + 0.16f * vPulseSurge )
+                    + vCrackCore * ( 0.20f + 0.48f * vPulseSurge )
+                );
+                float3 vCoolEmber = float3( 0.68f, 0.06f, 0.006f );
+                float3 vMoltenOrange = float3( 1.00f, 0.32f, 0.025f );
+                float3 vIncandescent = float3( 1.00f, 0.72f, 0.18f );
+                float3 vMagmaColor = lerp( vCoolEmber, vMoltenOrange, smoothstep( 0.10f, 0.58f, vHeat ) );
+                vMagmaColor = lerp( vMagmaColor, vIncandescent, smoothstep( 0.58f, 0.98f, vHeat ) );
+                float3 vRimColor = float3( 0.85f, 0.18f, 0.02f );
+
+                vVesuviusEmissive = vMagmaColor * vMagmaCore + vRimColor * vRimBounce;
+                vVesuviusBloom = saturate( vMagmaCore + vRimBounce );
             }
 
             // Winter marsh lake ice matching river.shader / pdxwater.shader style
@@ -584,8 +618,8 @@ PixelShader =
 
             if ( vVesuviusBloom > 0.001f )
             {
-                float vMagmaFow = lerp( 0.40f, 1.0f, vShadowValue );
-                float vMagmaTimeBoost = lerp( 0.60f, 1.30f, vNightFactor );
+                float vMagmaFow = lerp( 1.0f, 0.45f, saturate( vShadowFOW.z ) );
+                float vMagmaTimeBoost = lerp( 0.80f, 1.08f, vNightFactor );
                 vOut += vVesuviusEmissive * ( vMagmaFow * vMagmaTimeBoost );
             }
 
@@ -593,7 +627,7 @@ PixelShader =
 
             vOut = saturate( vOut );
 
-            return float4( vOut, max( vNightFactor * CITY_LIGHTS_BLOOM_FACTOR * ( 1.0f - vWaterMask ), vVesuviusBloom * 0.32f ) );
+            return float4( vOut, max( vNightFactor * CITY_LIGHTS_BLOOM_FACTOR * ( 1.0f - vWaterMask ), vVesuviusBloom * 0.38f ) );
         }       
     ]]
 
