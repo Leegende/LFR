@@ -324,18 +324,19 @@ NDefines_Graphics.NGraphics.BORDER_COLOR_SELECTION_PROVINCE_A = 1.0
 NDefines_Graphics.NGraphics.ROOT_FRONT_OFFSET = 2
 NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_NEAR = 300
 NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_FAR = 450
-NDefines_Graphics.NGraphics.STATE_BORDER_FADE_NEAR = 450
-NDefines_Graphics.NGraphics.STATE_BORDER_FADE_FAR = 600
+NDefines_Graphics.NGraphics.STATE_BORDER_FADE_NEAR = 950
+NDefines_Graphics.NGraphics.STATE_BORDER_FADE_FAR = 1450
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_COUNTRY_CENTER_THICKNESS = 2.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_DIPLOMACY = 1
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_LOW = 300.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_HIGH = 9000.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_LOW = 5.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_HIGH = 25.0
-NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_STATE = 1.0
+NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_STATE = 25.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_OUTLINE_CUTOFF_COUNTRY = 0.973
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_OUTLINE_CUTOFF_STATE = 0.973
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_OUTLINE_CUTOFF_DIPLOMACY = 0.98
+NDefines_Graphics.NGraphics.GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_STATE = 0.4
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_TERRAIN = 0.39
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 10
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_REFRESH_FREQ = 0.08
@@ -460,6 +461,24 @@ NDefines_Graphics.NMapMode.CONSTRUCTION_MAP_MODE_BUILDING_LEVEL_LOW_COLOR = { 0.
 NDefines_Graphics.NMapMode.CONSTRUCTION_MAP_MODE_BUILDING_LEVEL_HI_COLOR = { 0.45, 0.98, 0.0, 0.9 }
 NDefines_Graphics.NMapMode.CONSTRUCTION_MAP_MODE_BUILDING_MAX_AMOUNT_QUEUED_COLOR = { 0.0, 0.0, 1.0  }
 NDefines_Graphics.NMapMode.CONSTRUCTION_MAP_MODE_BUILDING_QUEUED_COLOR = { 1.0, 0.85, 0.0  }
+NDefines_Graphics.NMapMode.CONSTRUCTION_MAP_MODE_TRANSPARENCY_OVERRIDE = 228
+NDefines_Graphics.NGraphics.BORDER_COLOR_CUSTOM_HIGHLIGHTS = {
+	0.0, 0.61, 0.75, 1.0, -- 0: mouse hover
+	1.0, 0.06, 0.0, 1.0,  -- 1: bad, while active
+	0.1, 0.6, 0.2, 1.0,   -- 2: good, while active
+	0.8, 0.3, 0.0, 1.0,   -- 3: bad, while passive
+	0.0, 0.4, 0.8, 1.0,   -- 4: good, while passive
+	0.3, 0.9, 0.3, 0.8,   -- 5: controlled, neutral positive
+	0.7, 0.7, 0.0, 1.0,   -- 6: not ours, neutral negative
+	1.0, 1.0, 1.0, 1.0,   -- 7: construction: valid primary build target
+	1.0, 0.12, 0.06, 1.0, -- 8: construction: invalid primary build target
+	0.35, 0.95, 0.35, 0.95, -- 9: construction: foreign primary build target
+	0.2, 0.75, 1.0, 1.0,  -- 10: construction: valid secondary build target
+	1.0, 0.38, 0.05, 1.0, -- 11: construction: invalid secondary build target
+	0.95, 0.9, 0.2, 1.0,  -- 12: construction: foreign secondary build target
+	0.2, 0.61, 0.75, 1.0, -- 13: FACTION_THEATER_COLOR_INDEX
+	0.2, 0.61, 0.75, 1.0, -- 14: FACTION_THEATER_HIGHLIGHT_COLOR_INDEX
+}
 NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_ENTITY = "bridge_railway_entity"
 NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_LARGE_ENTITY = "bridge_railway_large_entity"
 NDefines_Graphics.NGraphics.MAP_BUILDINGS_SHRINK_DISTANCE = 180
