@@ -301,6 +301,14 @@ ideas = {
 		gre_concern_bauxite_parnassos = {
 			picture = gre_dep
 			allowed = { original_tag = GRE }
+			visible = {
+				NOT = {
+					OR = {
+						has_completed_focus = GRE_parnassos_bauxite_mines
+						has_completed_focus = GRE_epirus_steel_smelters
+					}
+				}
+			}
 			available = { has_completed_focus = GRE_bauxite_and_chrome_charter }
 			research_bonus = { industry = 0.15 }
 			traits = { gre_lfr_concern_bauxite_trait }
@@ -310,13 +318,51 @@ ideas = {
 			cost = 120
 			ai_will_do = { factor = 12 }
 		}
+		gre_concern_bauxite_parnassos_upgraded = {
+			name = gre_concern_bauxite_parnassos
+			picture = gre_dep
+			allowed = { original_tag = GRE }
+			visible = {
+				OR = {
+					has_completed_focus = GRE_parnassos_bauxite_mines
+					has_completed_focus = GRE_epirus_steel_smelters
+				}
+			}
+			available = { has_completed_focus = GRE_bauxite_and_chrome_charter }
+			research_bonus = { industry = 0.18 }
+			traits = { gre_lfr_concern_bauxite_trait }
+			modifier = {
+				local_resources_factor = 0.08
+				production_speed_industrial_complex_factor = 0.06
+				industrial_concern_cost_factor = -0.75
+			}
+			cost = 120
+			ai_will_do = { factor = 12 }
+		}
 		gre_concern_aete_hydro = {
 			picture = gre_aete
 			allowed = { original_tag = GRE }
+			visible = { NOT = { has_completed_focus = GRE_aete_mountain_hydro_dams } }
 			available = { has_completed_focus = GRE_dispersed_mountain_arsenals }
 			research_bonus = { industry = 0.12 electronics = 0.10 }
 			traits = { gre_lfr_concern_aete_power_trait }
 			modifier = {
+				industrial_concern_cost_factor = -0.75
+			}
+			cost = 120
+			ai_will_do = { factor = 10 }
+		}
+		gre_concern_aete_hydro_upgraded = {
+			name = gre_concern_aete_hydro
+			picture = gre_aete
+			allowed = { original_tag = GRE }
+			visible = { has_completed_focus = GRE_aete_mountain_hydro_dams }
+			available = { has_completed_focus = GRE_dispersed_mountain_arsenals }
+			research_bonus = { industry = 0.15 electronics = 0.12 }
+			traits = { gre_lfr_concern_aete_power_trait }
+			modifier = {
+				energy_gain_factor = 0.12
+				production_speed_energy_infrastructure_factor = 0.15
 				industrial_concern_cost_factor = -0.75
 			}
 			cost = 120
