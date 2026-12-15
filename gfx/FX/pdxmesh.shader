@@ -301,7 +301,48 @@ VertexShader =
 			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
 
 			Out.vUV0 = v.vUV0;
-			Out.vUV1 = v.vUV0;
+			Out.vUV1 = float2( 1.0f, 1.0f );
+
+			return Out;
+		}
+	]]
+
+	MainCode VertexPdxMeshSearchBeamSkinned
+	[[
+		VS_OUTPUT_PDXMESHSTANDARD main( const VS_INPUT_PDXMESHSTANDARD_SKINNED v )
+		{
+			VS_OUTPUT_PDXMESHSTANDARD Out;
+
+			float4 vPosition = float4( v.vPosition.xyz, 1.0f );
+			int nIndex = clamp( int( v.vBoneIndex[0] ), 0, 49 );
+			float4x4 mat = matBones[nIndex];
+
+			float fScale = length( mul( CastTo3x3( mat ), float3( 1.0f, 0.0f, 0.0f ) ) );
+			float fBeamPower = smoothstep( 0.05f, 0.98f, fScale );
+
+			float3 vBoneOrigin = mul( mat, float4( 0.0f, 0.0f, 0.0f, 1.0f ) ).xyz;
+			float3 vSkinnedPosRaw = mul( mat, vPosition ).xyz;
+			float3 vSkinnedPos = ( fBeamPower > 0.002f )
+				? ( vBoneOrigin + ( vSkinnedPosRaw - vBoneOrigin ) / max( fScale, 0.01f ) )
+				: vBoneOrigin;
+
+			float3 vSkinnedNormal = mul( CastTo3x3( mat ), v.vNormal );
+			float3 vSkinnedTangent = mul( CastTo3x3( mat ), v.vTangent.xyz );
+			float3 vSkinnedAxis = mul( CastTo3x3( mat ), float3( 0.0f, 0.888f, 0.460f ) );
+
+			Out.vNormal = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedNormal, float3( 0.0f, 1.0f, 0.0f ) ) ), float3( 0.0f, 1.0f, 0.0f ) );
+			Out.vTangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedTangent, float3( 1.0f, 0.0f, 0.0f ) ) ), float3( 1.0f, 0.0f, 0.0f ) );
+			Out.vBitangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedAxis, float3( 0.0f, 1.0f, 0.0f ) ) ), float3( 0.0f, 1.0f, 0.0f ) );
+
+			Out.vPosition = mul( WorldMatrix, float4( vSkinnedPos, 1.0f ) );
+			Out.vPos_Height.xyz = Out.vPosition.xyz;
+			Out.vPos_Height.w = vSkinnedPos.y;
+			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
+			Out.vPos_Height /= wScale;
+			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
+
+			Out.vUV0 = v.vUV0;
+			Out.vUV1 = float2( fBeamPower, 1.0f );
 
 			return Out;
 		}
@@ -670,7 +711,7 @@ PixelShader =
 
 			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
 			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
-			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.38f );
+			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.30f );
 			float swirlDensity = saturate( vDiff1.a * 0.65f + vDiff2.a * 0.45f );
 
 			float3 vPos = In.vPos_Height.xyz;
@@ -712,12 +753,12 @@ PixelShader =
 
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float fresnelRim = pow( saturate( 1.0f - NdotV ), 2.2f );
-			vColor += float3( 1.0f, 0.88f, 0.66f ) * ( 0.28f * fresnelRim + 0.16f * vCrestHighlight ) * vDayNightFactor;
+			vColor += float3( 1.0f, 0.91f, 0.68f ) * ( 0.34f * fresnelRim + 0.24f * vCrestHighlight ) * vDayNightFactor;
 
-			float vEdgeTop = smoothstep( 0.0f, 0.10f, uvBase.y );
+			float vEdgeTop = smoothstep( 0.0f, 0.24f, uvBase.y + ( 0.5f - swirlDensity ) * 0.08f );
 			float vEdgeBot = smoothstep( 1.0f, 0.66f, uvBase.y + ( 0.5f - swirlDensity ) * 0.16f );
 			float silhouetteSoft = smoothstep( 0.04f, 0.34f, NdotV );
-			float finalAlpha = saturate( swirlDensity * vEdgeTop * vEdgeBot * lerp( 0.72f, 1.0f, silhouetteSoft ) * 1.12f );
+			float finalAlpha = saturate( swirlDensity * vEdgeTop * vEdgeBot * lerp( 0.72f, 1.0f, silhouetteSoft ) * 1.18f );
 
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
@@ -770,7 +811,7 @@ PixelShader =
 
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float fresnelRim = pow( saturate( 1.0f - NdotV ), 2.4f );
-			vColor += float3( 1.0f, 0.90f, 0.72f ) * ( 0.20f * fresnelRim + 0.10f * vNormalMap.b ) * vDayNightFactor;
+			vColor += float3( 1.0f, 0.93f, 0.74f ) * ( 0.26f * fresnelRim + 0.16f * vNormalMap.b ) * vDayNightFactor;
 
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
@@ -884,6 +925,9 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
+			float fBeamPower = saturate( In.vUV1.x );
+			clip( fBeamPower - 0.002f );
+
 			float2 uv = In.vUV0;
 			float t = saturate( uv.y );
 
@@ -929,7 +973,7 @@ PixelShader =
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
 			float fowAtten = 1.0f - 0.65f * min( FogAlphaFactor, NegFogMultiplier );
 
-			float finalAlpha = saturate( beamIntensity * 0.26f * fowAtten );
+			float finalAlpha = saturate( beamIntensity * 0.26f * fowAtten * fBeamPower );
 			return float4( vColor, finalAlpha );
 		}
 	]]
@@ -1436,6 +1480,20 @@ Effect PdxMeshSearchBeam
 Effect PdxMeshSearchBeamShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshSearchBeamSkinned
+{
+	VertexShader = "VertexPdxMeshSearchBeamSkinned"
+	PixelShader = "PixelPdxMeshSearchBeam"
+	BlendState = "BlendStateSearchBeam"
+	DepthStencilState = "DepthStencilStateTornado"
+}
+
+Effect PdxMeshSearchBeamSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
 	PixelShader = "PixelPdxMeshNoShadow"
 }
 
