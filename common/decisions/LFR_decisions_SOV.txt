@@ -268,6 +268,58 @@ sov_larp_design_bureaus_category = {
 			factor = 5
 		}
 	}
+
+	### Late-War Doctrine Respec (unlocked by Reassess Armor Doctrine)
+	sov_larp_respec_deep_ops = {
+		icon = sov_larp_stavka
+		cost = 25
+		days_re_enable = 180
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_doctrine_respec_unlocked
+			NOT = { has_idea = sov_larp_doc_deep_operation_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_doc_artillery_offensive_idea } remove_ideas = sov_larp_doc_artillery_offensive_idea }
+			if = { limit = { has_idea = sov_larp_doc_shock_armies_idea } remove_ideas = sov_larp_doc_shock_armies_idea }
+			add_ideas = sov_larp_doc_deep_operation_idea
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sov_larp_respec_artillery = {
+		icon = sov_larp_stavka
+		cost = 25
+		days_re_enable = 180
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_doctrine_respec_unlocked
+			NOT = { has_idea = sov_larp_doc_artillery_offensive_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_doc_deep_operation_idea } remove_ideas = sov_larp_doc_deep_operation_idea }
+			if = { limit = { has_idea = sov_larp_doc_shock_armies_idea } remove_ideas = sov_larp_doc_shock_armies_idea }
+			add_ideas = sov_larp_doc_artillery_offensive_idea
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sov_larp_respec_shock_armies = {
+		icon = sov_larp_stavka
+		cost = 25
+		days_re_enable = 180
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_doctrine_respec_unlocked
+			NOT = { has_idea = sov_larp_doc_shock_armies_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_doc_deep_operation_idea } remove_ideas = sov_larp_doc_deep_operation_idea }
+			if = { limit = { has_idea = sov_larp_doc_artillery_offensive_idea } remove_ideas = sov_larp_doc_artillery_offensive_idea }
+			add_ideas = sov_larp_doc_shock_armies_idea
+		}
+		ai_will_do = { factor = 0 }
+	}
 }
 
 
@@ -773,6 +825,93 @@ sov_larp_defence_category = {
 
 
 sov_larp_evacuation_category = {
+	### Trans-Ural Rail Lift Macro-Evacuations (One-Click Regional Rail Lifts!)
+	sov_larp_rail_lift_ukraine = {
+		icon = sov_larp_evacuation
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_trans_ural_lift_unlocked
+			has_war = yes
+		}
+		available = {
+			OR = {
+				219 = { is_controlled_by = ROOT }
+				223 = { is_controlled_by = ROOT }
+				220 = { is_controlled_by = ROOT }
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = SOV }
+			custom_effect_tooltip = sov_rail_lift_ukraine_tt
+		}
+		remove_effect = {
+			218 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+			}
+			sov_trans_ural_rail_upgrade_effect = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	sov_larp_rail_lift_belarus = {
+		icon = sov_larp_evacuation
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_trans_ural_lift_unlocked
+			has_war = yes
+		}
+		available = {
+			OR = {
+				242 = { is_controlled_by = ROOT }
+				243 = { is_controlled_by = ROOT }
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = SOV }
+			custom_effect_tooltip = sov_rail_lift_belarus_tt
+		}
+		remove_effect = {
+			263 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	sov_larp_rail_lift_leningrad = {
+		icon = sov_larp_evacuation
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_trans_ural_lift_unlocked
+			has_war = yes
+		}
+		available = {
+			55 = { is_controlled_by = ROOT }
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = SOV }
+			custom_effect_tooltip = sov_rail_lift_leningrad_tt
+		}
+		remove_effect = {
+			217 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
 	sov_larp_evacuate_55 = {
 		icon = sov_larp_evacuation
 		custom_cost_trigger = {
@@ -1804,34 +1943,83 @@ sov_larp_gpw_category = {
 }
 
 ###########################################################################
-# Gosplan Five-Year Plan Quotas (Auto-Activated Timed Industrial Races)
+# Gosplan Wartime Assembly Switch & Forgiving Five-Year Plan Quotas
 ###########################################################################
 sov_larp_gosplan_quotas_category = {
+	sov_larp_switch_asm_peace = {
+		icon = sov_larp_evacuation
+		cost = 0
+		days_re_enable = 90
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_assembly_mode_unlocked
+			NOT = { has_idea = sov_larp_asm_peace_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_asm_mass_idea } remove_ideas = sov_larp_asm_mass_idea }
+			if = { limit = { has_idea = sov_larp_asm_heavy_idea } remove_ideas = sov_larp_asm_heavy_idea }
+			add_ideas = sov_larp_asm_peace_idea
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sov_larp_switch_asm_mass = {
+		icon = sov_larp_evacuation
+		cost = 0
+		days_re_enable = 90
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_assembly_mode_unlocked
+			NOT = { has_idea = sov_larp_asm_mass_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_asm_peace_idea } remove_ideas = sov_larp_asm_peace_idea }
+			if = { limit = { has_idea = sov_larp_asm_heavy_idea } remove_ideas = sov_larp_asm_heavy_idea }
+			add_ideas = sov_larp_asm_mass_idea
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	sov_larp_switch_asm_heavy = {
+		icon = sov_larp_evacuation
+		cost = 0
+		days_re_enable = 90
+		allowed = { original_tag = SOV }
+		visible = {
+			has_country_flag = sov_larp_assembly_mode_unlocked
+			NOT = { has_idea = sov_larp_asm_heavy_idea }
+		}
+		complete_effect = {
+			if = { limit = { has_idea = sov_larp_asm_peace_idea } remove_ideas = sov_larp_asm_peace_idea }
+			if = { limit = { has_idea = sov_larp_asm_mass_idea } remove_ideas = sov_larp_asm_mass_idea }
+			add_ideas = sov_larp_asm_heavy_idea
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	sov_larp_mission_quota_civ = {
 		icon = sov_larp_evacuation
 		allowed = { original_tag = SOV }
 		activation = { always = no }
 		available = {
-			num_of_civilian_factories > 159
+			num_of_civilian_factories > 149
 		}
 		selectable_mission = no
 		fire_only_once = yes
-		days_mission_timeout = 365
+		days_mission_timeout = 420
 		is_good = no
 		complete_effect = {
 			add_to_variable = { sov_larp_gosplan_quotas_fulfilled = 1 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_civ_speed = 0.03 tooltip = production_speed_industrial_complex_factor_tt }
-			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
-			add_political_power = 50
+			add_to_variable = { sov_larp_plan_civ_speed = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.03 tooltip = industrial_capacity_factory_tt }
+			add_political_power = 60
 			sov_larp_paranoia_down_5_effect = yes
 			country_event = { id = sov_larp.95 hours = 6 }
 			custom_effect_tooltip = sov_larp_95_event_tt
 		}
 		timeout_effect = {
-			add_stability = -0.03
-			sov_larp_paranoia_up_10_effect = yes
-			sov_larp_bop_shift_party_small = yes
+			add_stability = -0.01
 		}
 	}
 
@@ -1840,26 +2028,24 @@ sov_larp_gosplan_quotas_category = {
 		allowed = { original_tag = SOV }
 		activation = { always = no }
 		available = {
-			num_of_military_factories > 119
+			num_of_military_factories > 109
 		}
 		selectable_mission = no
 		fire_only_once = yes
-		days_mission_timeout = 420
+		days_mission_timeout = 450
 		is_good = no
 		complete_effect = {
 			add_to_variable = { sov_larp_gosplan_quotas_fulfilled = 1 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_mil_speed = 0.03 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 			add_political_power = 60
 			sov_larp_paranoia_down_5_effect = yes
 			country_event = { id = sov_larp.95 hours = 6 }
 			custom_effect_tooltip = sov_larp_95_event_tt
 		}
 		timeout_effect = {
-			add_stability = -0.04
-			sov_larp_paranoia_up_10_effect = yes
-			sov_larp_bop_shift_party_small = yes
+			add_stability = -0.01
 		}
 	}
 
@@ -1868,24 +2054,23 @@ sov_larp_gosplan_quotas_category = {
 		allowed = { original_tag = SOV }
 		activation = { always = no }
 		available = {
-			num_of_factories > 319
+			num_of_factories > 299
 		}
 		selectable_mission = no
 		fire_only_once = yes
-		days_mission_timeout = 420
+		days_mission_timeout = 450
 		is_good = no
 		complete_effect = {
 			add_to_variable = { sov_larp_gosplan_quotas_fulfilled = 1 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_resources = 0.04 tooltip = local_resources_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
 			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
 			add_political_power = 75
 			country_event = { id = sov_larp.95 hours = 6 }
 			custom_effect_tooltip = sov_larp_95_event_tt
 		}
 		timeout_effect = {
-			add_stability = -0.03
-			sov_larp_paranoia_up_10_effect = yes
+			add_stability = -0.01
 		}
 	}
 
@@ -1894,48 +2079,95 @@ sov_larp_gosplan_quotas_category = {
 		allowed = { original_tag = SOV }
 		activation = { always = no }
 		available = {
-			num_of_military_factories > 179
+			num_of_military_factories > 169
 		}
 		selectable_mission = no
 		fire_only_once = yes
-		days_mission_timeout = 420
+		days_mission_timeout = 450
 		is_good = no
 		complete_effect = {
 			add_to_variable = { sov_larp_gosplan_quotas_fulfilled = 1 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.03 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 			add_political_power = 80
 			country_event = { id = sov_larp.95 hours = 6 }
 			custom_effect_tooltip = sov_larp_95_event_tt
 		}
 		timeout_effect = {
-			add_war_support = -0.04
-			sov_larp_paranoia_up_10_effect = yes
+			add_war_support = -0.01
 		}
 	}
 }
 
 ###########################################################################
-# Soviet Propaganda Poster Campaigns (Max 1 Active at a Time, 150d Duration)
+# STAVKA Operations & Partisan Airdrop Companion Decisions
+###########################################################################
+sov_larp_stavka_directives_category = {
+	sov_larp_partisan_airdrop_supply = {
+		icon = sov_larp_stavka
+		cost = 15
+		days_re_enable = 60
+		allowed = { original_tag = SOV }
+		visible = {
+			has_war = yes
+			OR = {
+				has_country_flag = sov_larp_partisans_active
+				has_country_flag = sov_stavka_partisan_detonator_unlocked
+			}
+		}
+		available = {
+			check_variable = { sov_partisan_readiness < 100 }
+		}
+		complete_effect = {
+			add_to_variable = { sov_partisan_readiness = 20 tooltip = sov_partisan_readiness_tt }
+			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	sov_larp_detonate_rail_war_decision = {
+		icon = sov_larp_liberate
+		cost = 0
+		days_re_enable = 150
+		allowed = { original_tag = SOV }
+		visible = {
+			has_war = yes
+			OR = {
+				has_country_flag = sov_larp_partisans_active
+				has_country_flag = sov_stavka_partisan_detonator_unlocked
+			}
+		}
+		available = {
+			check_variable = { sov_partisan_readiness > 59 }
+			NOT = { has_country_flag = sov_phone_railwar_cd }
+		}
+		complete_effect = {
+			sov_stavka_detonate_rail_war_effect = yes
+			set_country_flag = { flag = sov_phone_railwar_cd days = 150 value = 1 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+}
+
+###########################################################################
+# TASS 3-Slot Propaganda Corkboard (9 Real Vanilla NSB Posters, 0 new .dds!)
+# Pin up to 3 simultaneous posters -> every 3 completed upgrades Stalin!
 ###########################################################################
 sov_larp_propaganda_category = {
 	sov_larp_prop_motherland_calls = {
 		icon = sov_larp_party
-		cost = 35
-		days_re_enable = 240
+		cost = 25
+		days_re_enable = 210
 		allowed = { original_tag = SOV }
 		available = {
 			has_war = yes
-			NOT = { has_country_flag = sov_larp_propaganda_active }
 			NOT = { has_idea = sov_larp_prop_motherland_calls_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_motherland_calls_idea
-				days = 150
-			}
+			set_temp_variable = { sov_new_poster_frame = 2 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_motherland_calls_idea days = 150 }
 			add_war_support = 0.04
 			sov_larp_bop_shift_party_small = yes
 		}
@@ -1944,44 +2176,34 @@ sov_larp_propaganda_category = {
 
 	sov_larp_prop_everything_front = {
 		icon = sov_larp_evacuation
-		cost = 40
-		days_re_enable = 240
+		cost = 25
+		days_re_enable = 210
 		allowed = { original_tag = SOV }
 		available = {
-			OR = {
-				has_war = yes
-				has_completed_focus = sov_larp_third_five_year_plan
-			}
-			NOT = { has_country_flag = sov_larp_propaganda_active }
+			OR = { has_war = yes has_completed_focus = sov_larp_third_five_year_plan }
 			NOT = { has_idea = sov_larp_prop_everything_front_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_everything_front_idea
-				days = 150
-			}
-			add_stability = -0.02
+			set_temp_variable = { sov_new_poster_frame = 5 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_everything_front_idea days = 150 }
 		}
 		ai_will_do = { factor = 5 }
 	}
 
 	sov_larp_prop_overfulfill_plan = {
 		icon = sov_larp_collective
-		cost = 35
-		days_re_enable = 240
+		cost = 25
+		days_re_enable = 210
 		allowed = { original_tag = SOV }
 		available = {
 			has_completed_focus = sov_larp_second_five_year_plan
-			NOT = { has_country_flag = sov_larp_propaganda_active }
 			NOT = { has_idea = sov_larp_prop_overfulfill_plan_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_overfulfill_plan_idea
-				days = 150
-			}
+			set_temp_variable = { sov_new_poster_frame = 9 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_overfulfill_plan_idea days = 150 }
 			sov_larp_paranoia_down_5_effect = yes
 		}
 		ai_will_do = { factor = 4 }
@@ -1989,20 +2211,17 @@ sov_larp_propaganda_category = {
 
 	sov_larp_prop_death_invader = {
 		icon = sov_larp_stavka
-		cost = 40
-		days_re_enable = 240
+		cost = 30
+		days_re_enable = 210
 		allowed = { original_tag = SOV }
 		available = {
 			sov_larp_at_war_with_germany = yes
-			NOT = { has_country_flag = sov_larp_propaganda_active }
 			NOT = { has_idea = sov_larp_prop_death_invader_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_death_invader_idea
-				days = 150
-			}
+			set_temp_variable = { sov_new_poster_frame = 12 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_death_invader_idea days = 150 }
 			army_experience = 15
 			sov_larp_bop_shift_stavka_small = yes
 		}
@@ -2011,8 +2230,8 @@ sov_larp_propaganda_category = {
 
 	sov_larp_prop_hero_cities = {
 		icon = sov_larp_defend
-		cost = 35
-		days_re_enable = 240
+		cost = 25
+		days_re_enable = 210
 		allowed = { original_tag = SOV }
 		available = {
 			sov_larp_at_war_with_germany = yes
@@ -2021,15 +2240,12 @@ sov_larp_propaganda_category = {
 				has_completed_focus = sov_larp_defence_of_moscow
 				has_completed_focus = sov_larp_defence_of_stalingrad
 			}
-			NOT = { has_country_flag = sov_larp_propaganda_active }
 			NOT = { has_idea = sov_larp_prop_hero_cities_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_hero_cities_idea
-				days = 150
-			}
+			set_temp_variable = { sov_new_poster_frame = 15 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_hero_cities_idea days = 150 }
 			add_stability = 0.03
 		}
 		ai_will_do = { factor = 4 }
@@ -2037,8 +2253,8 @@ sov_larp_propaganda_category = {
 
 	sov_larp_prop_forward_berlin = {
 		icon = sov_larp_liberate
-		cost = 50
-		days_re_enable = 270
+		cost = 35
+		days_re_enable = 240
 		allowed = { original_tag = SOV }
 		available = {
 			sov_larp_at_war_with_germany = yes
@@ -2047,18 +2263,67 @@ sov_larp_propaganda_category = {
 				has_completed_focus = sov_larp_road_to_berlin
 				date > 1944.1.1
 			}
-			NOT = { has_country_flag = sov_larp_propaganda_active }
 			NOT = { has_idea = sov_larp_prop_forward_berlin_idea }
 		}
 		complete_effect = {
-			set_country_flag = { flag = sov_larp_propaganda_active days = 150 value = 1 }
-			add_timed_idea = {
-				idea = sov_larp_prop_forward_berlin_idea
-				days = 150
-			}
+			set_temp_variable = { sov_new_poster_frame = 18 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_forward_berlin_idea days = 150 }
 			add_command_power = 25
 			sov_larp_bop_shift_stavka_small = yes
 		}
 		ai_will_do = { factor = 5 }
+	}
+
+	sov_larp_prop_tanks_for_front = {
+		icon = sov_larp_evacuation
+		cost = 25
+		days_re_enable = 210
+		allowed = { original_tag = SOV }
+		available = {
+			NOT = { has_idea = sov_larp_prop_tanks_for_front_idea }
+		}
+		complete_effect = {
+			set_temp_variable = { sov_new_poster_frame = 20 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_tanks_for_front_idea days = 150 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	sov_larp_prop_red_skies = {
+		icon = sov_larp_stavka
+		cost = 25
+		days_re_enable = 210
+		allowed = { original_tag = SOV }
+		available = {
+			has_completed_focus = sov_larp_vvs_reorganisation
+			NOT = { has_idea = sov_larp_prop_red_skies_idea }
+		}
+		complete_effect = {
+			set_temp_variable = { sov_new_poster_frame = 22 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_red_skies_idea days = 150 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	sov_larp_prop_partisan_wrath = {
+		icon = sov_larp_party
+		cost = 25
+		days_re_enable = 210
+		allowed = { original_tag = SOV }
+		available = {
+			has_war = yes
+			NOT = { has_idea = sov_larp_prop_partisan_wrath_idea }
+		}
+		complete_effect = {
+			set_temp_variable = { sov_new_poster_frame = 24 }
+			sov_tass_pin_poster_effect = yes
+			add_timed_idea = { idea = sov_larp_prop_partisan_wrath_idea days = 150 }
+			add_to_variable = { sov_partisan_readiness = 15 tooltip = sov_partisan_readiness_tt }
+			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

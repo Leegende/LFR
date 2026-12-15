@@ -127,23 +127,22 @@ sov_larp_setup_effect = {
 	set_variable = { sov_larp_evacuations_done = 0 }
 	set_variable = { sov_larp_gosplan_quotas_fulfilled = 0 }
 
-	### GKO / STAVKA Inner Circle (analog GER OKW, max 3/7 -> 4/7 via Fokus)
-	set_variable = { sov_larp_gko_max_members = 3 }
-	set_variable = { sov_larp_gko_appointed = 0 }
-	set_variable = { sov_larp_gko_remaining_days = 0 }
-	set_variable = { sov_larp_gko_level_days = 90 }
-	set_variable = { sov_larp_gko_synced_count = 0 }
-	set_variable = { sov_larp_ascended_member_1 = 0 }
-	set_variable = { sov_larp_ascended_member_2 = 0 }
-	set_variable = { sov_larp_ascended_member_3 = 0 }
-	set_variable = { sov_larp_ascended_member_4 = 0 }
-	set_variable = { sov_larp_zhukov_days = 0 }
-	set_variable = { sov_larp_rokossovsky_days = 0 }
-	set_variable = { sov_larp_vasilevsky_days = 0 }
-	set_variable = { sov_larp_konev_days = 0 }
-	set_variable = { sov_larp_chuikov_days = 0 }
-	set_variable = { sov_larp_beria_days = 0 }
-	set_variable = { sov_larp_shaposhnikov_days = 0 }
+	### STAVKA 3-Front Command Desk, Red Telephone, Partisan Gauge & TASS Corkboard
+	set_variable = { sov_stavka_reserves = 4 }
+	set_variable = { sov_stavka_reserves_max = 10 }
+	set_variable = { sov_north_meter = 25 }
+	set_variable = { sov_center_meter = 25 }
+	set_variable = { sov_south_meter = 25 }
+	set_variable = { sov_north_stance = 1 }
+	set_variable = { sov_center_stance = 1 }
+	set_variable = { sov_south_stance = 1 }
+	set_variable = { sov_active_offensives = 0 }
+	set_variable = { sov_partisan_readiness = 10 }
+	set_variable = { sov_poster_slot_1 = 1 }
+	set_variable = { sov_poster_slot_2 = 1 }
+	set_variable = { sov_poster_slot_3 = 1 }
+	set_variable = { sov_posters_completed = 0 }
+	set_variable = { sov_stavka_quarter_counter = 0 }
 }
 
 ###########################################################################
@@ -195,6 +194,11 @@ sov_larp_paranoia_down_5_effect = {
 
 sov_larp_paranoia_down_10_effect = {
 	add_to_variable = { sov_larp_paranoia = -10 tooltip = sov_larp_paranoia_tt }
+	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
+}
+
+sov_larp_paranoia_down_15_effect = {
+	add_to_variable = { sov_larp_paranoia = -15 tooltip = sov_larp_paranoia_tt }
 	hidden_effect = { sov_larp_clamp_paranoia_effect = yes }
 }
 
@@ -484,74 +488,262 @@ sov_larp_bop_shift_stavka_large = {
 }
 
 ###########################################################################
-# GKO / STAVKA Inner Circle Inlay Slot Helpers (analog LFR GER OKW)
+# STAVKA 3-Front Command Desk Effects (Northern / Central / Southern)
 ###########################################################################
-sov_larp_assign_gko_slot = {
-	if = {
-		limit = {
-			NOT = {
-				check_variable = { sov_larp_ascended_member_1 = gko_member_id }
-				check_variable = { sov_larp_ascended_member_2 = gko_member_id }
-				check_variable = { sov_larp_ascended_member_3 = gko_member_id }
-				check_variable = { sov_larp_ascended_member_4 = gko_member_id }
-			}
-		}
-		if = {
-			limit = { NOT = { check_variable = { sov_larp_ascended_member_1 > 0 } } }
-			set_variable = { sov_larp_ascended_member_1 = gko_member_id }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { sov_larp_ascended_member_2 > 0 } } }
-			set_variable = { sov_larp_ascended_member_2 = gko_member_id }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { sov_larp_ascended_member_3 > 0 } } }
-			set_variable = { sov_larp_ascended_member_3 = gko_member_id }
-		}
-		else_if = {
-			limit = {
-				check_variable = { sov_larp_gko_max_members > 3 }
-				NOT = { check_variable = { sov_larp_ascended_member_4 > 0 } }
-			}
-			set_variable = { sov_larp_ascended_member_4 = gko_member_id }
+sov_stavka_clear_sector_modifiers_state = {
+	if = { limit = { has_dynamic_modifier = { modifier = sov_larp_front_dig_in } } remove_dynamic_modifier = { modifier = sov_larp_front_dig_in } }
+	if = { limit = { has_dynamic_modifier = { modifier = sov_larp_front_maskirovka } } remove_dynamic_modifier = { modifier = sov_larp_front_maskirovka } }
+	if = { limit = { has_dynamic_modifier = { modifier = sov_larp_front_offensive } } remove_dynamic_modifier = { modifier = sov_larp_front_offensive } }
+}
+
+sov_stavka_apply_north_dig_in = {
+	set_variable = { sov_north_stance = 1 }
+	custom_effect_tooltip = sov_stavka_north_dig_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 55 state = 138 state = 160 state = 325 state = 472 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_dig_in }
 		}
 	}
 }
 
-sov_larp_sync_gko_inlay_slots = {
-	if = {
-		limit = { has_country_flag = sov_larp_zhukov_selected }
-		set_temp_variable = { gko_member_id = 1 }
-		sov_larp_assign_gko_slot = yes
+sov_stavka_apply_north_maskirovka = {
+	set_variable = { sov_north_stance = 2 }
+	add_to_variable = { sov_north_meter = 15 tooltip = sov_north_meter_gain_tt }
+	clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+	custom_effect_tooltip = sov_stavka_north_mask_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 55 state = 138 state = 160 state = 325 state = 472 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_maskirovka }
+		}
 	}
-	if = {
-		limit = { has_country_flag = sov_larp_rokossovsky_selected }
-		set_temp_variable = { gko_member_id = 2 }
-		sov_larp_assign_gko_slot = yes
+}
+
+sov_stavka_apply_north_offensive = {
+	set_variable = { sov_north_stance = 3 }
+	subtract_from_variable = { sov_north_meter = 40 }
+	clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+	set_country_flag = { flag = sov_north_offensive_active days = 60 value = 1 }
+	custom_effect_tooltip = sov_stavka_north_off_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 55 state = 138 state = 160 state = 325 state = 472 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_offensive days = 60 }
+		}
 	}
-	if = {
-		limit = { has_country_flag = sov_larp_vasilevsky_selected }
-		set_temp_variable = { gko_member_id = 3 }
-		sov_larp_assign_gko_slot = yes
+}
+
+sov_stavka_apply_center_dig_in = {
+	set_variable = { sov_center_stance = 1 }
+	custom_effect_tooltip = sov_stavka_center_dig_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 209 state = 242 state = 243 state = 245 state = 313 state = 336 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_dig_in }
+		}
 	}
-	if = {
-		limit = { has_country_flag = sov_larp_konev_selected }
-		set_temp_variable = { gko_member_id = 4 }
-		sov_larp_assign_gko_slot = yes
+}
+
+sov_stavka_apply_center_maskirovka = {
+	set_variable = { sov_center_stance = 2 }
+	add_to_variable = { sov_center_meter = 15 tooltip = sov_center_meter_gain_tt }
+	clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+	custom_effect_tooltip = sov_stavka_center_mask_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 209 state = 242 state = 243 state = 245 state = 313 state = 336 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_maskirovka }
+		}
 	}
-	if = {
-		limit = { has_country_flag = sov_larp_chuikov_selected }
-		set_temp_variable = { gko_member_id = 5 }
-		sov_larp_assign_gko_slot = yes
+}
+
+sov_stavka_apply_center_offensive = {
+	set_variable = { sov_center_stance = 3 }
+	subtract_from_variable = { sov_center_meter = 40 }
+	clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+	set_country_flag = { flag = sov_center_offensive_active days = 60 value = 1 }
+	custom_effect_tooltip = sov_stavka_center_off_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 209 state = 242 state = 243 state = 245 state = 313 state = 336 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_offensive days = 60 }
+		}
 	}
-	if = {
-		limit = { has_country_flag = sov_larp_beria_selected }
-		set_temp_variable = { gko_member_id = 6 }
-		sov_larp_assign_gko_slot = yes
+}
+
+sov_stavka_apply_south_dig_in = {
+	set_variable = { sov_south_stance = 1 }
+	custom_effect_tooltip = sov_stavka_south_dig_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 219 state = 220 state = 221 state = 223 state = 271 state = 272 state = 274 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_dig_in }
+		}
 	}
+}
+
+sov_stavka_apply_south_maskirovka = {
+	set_variable = { sov_south_stance = 2 }
+	add_to_variable = { sov_south_meter = 15 tooltip = sov_south_meter_gain_tt }
+	clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+	custom_effect_tooltip = sov_stavka_south_mask_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 219 state = 220 state = 221 state = 223 state = 271 state = 272 state = 274 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_maskirovka }
+		}
+	}
+}
+
+sov_stavka_apply_south_offensive = {
+	set_variable = { sov_south_stance = 3 }
+	subtract_from_variable = { sov_south_meter = 40 }
+	clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+	set_country_flag = { flag = sov_south_offensive_active days = 60 value = 1 }
+	custom_effect_tooltip = sov_stavka_south_off_applied_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = { OR = { state = 219 state = 220 state = 221 state = 223 state = 271 state = 272 state = 274 } }
+			sov_stavka_clear_sector_modifiers_state = yes
+			add_dynamic_modifier = { modifier = sov_larp_front_offensive days = 60 }
+		}
+	}
+}
+
+###########################################################################
+# Red Telephone: Rail-Lift Siberian Guards Corps (verified LFR subunits!)
+###########################################################################
+sov_stavka_spawn_siberian_corps_effect = {
+	custom_effect_tooltip = sov_stavka_siberian_corps_spawn_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Siberian Guards Rifle" } }
+			division_template = {
+				name = "Siberian Guards Rifle"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = {
+				create_unit = { division = "name = \"1st Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 300 = { is_controlled_by = ROOT } }
+			300 = {
+				create_unit = { division = "name = \"1st Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+###########################################################################
+# Red Telephone: Detonate Synchronized Partisan Rail War
+###########################################################################
+sov_stavka_detonate_rail_war_effect = {
+	set_variable = { sov_partisan_readiness = 10 }
+	add_timed_idea = {
+		idea = sov_larp_partisan_offensive_idea
+		days = 60
+	}
+	custom_effect_tooltip = sov_stavka_rail_war_detonate_tt
+	hidden_effect = {
+		every_core_state = {
+			limit = {
+				controller = { has_war_with = ROOT }
+			}
+			add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 60 }
+			damage_building = { type = infrastructure damage = 2 }
+		}
+		country_event = { id = sov_larp.135 hours = 4 }
+	}
+}
+
+###########################################################################
+# Trans-Ural Rail Lift: Auto-Upgrade Eastern Rail Corridor
+###########################################################################
+sov_trans_ural_rail_upgrade_effect = {
+	custom_effect_tooltip = sov_trans_ural_rail_upgrade_tt
+	hidden_effect = {
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } 300 = { is_controlled_by = ROOT } }
+			build_railway = { level = 4 start_province = 6733 target_province = 11357 }
+		}
+		if = {
+			limit = { 300 = { is_controlled_by = ROOT } 218 = { is_controlled_by = ROOT } }
+			build_railway = { level = 4 start_province = 11357 target_province = 1140 }
+		}
+		if = {
+			limit = { 218 = { is_controlled_by = ROOT } 263 = { is_controlled_by = ROOT } }
+			build_railway = { level = 4 start_province = 1140 target_province = 10219 }
+		}
+	}
+}
+
+###########################################################################
+# TASS 3-Slot Propaganda Corkboard Pinning & Stalin Trait Auto-Evolution
+###########################################################################
+sov_tass_pin_poster_effect = {
+	# Expects temp variable sov_new_poster_frame (2..26)
 	if = {
-		limit = { has_country_flag = sov_larp_shaposhnikov_selected }
-		set_temp_variable = { gko_member_id = 7 }
-		sov_larp_assign_gko_slot = yes
+		limit = { check_variable = { sov_poster_slot_1 = 1 } }
+		set_variable = { sov_poster_slot_1 = sov_new_poster_frame }
+	}
+	else_if = {
+		limit = { check_variable = { sov_poster_slot_2 = 1 } }
+		set_variable = { sov_poster_slot_2 = sov_new_poster_frame }
+	}
+	else_if = {
+		limit = { check_variable = { sov_poster_slot_3 = 1 } }
+		set_variable = { sov_poster_slot_3 = sov_new_poster_frame }
+	}
+	else = {
+		set_variable = { sov_poster_slot_1 = sov_poster_slot_2 }
+		set_variable = { sov_poster_slot_2 = sov_poster_slot_3 }
+		set_variable = { sov_poster_slot_3 = sov_new_poster_frame }
+	}
+	add_to_variable = { sov_posters_completed = 1 }
+	if = {
+		limit = {
+			check_variable = { sov_posters_completed > 2 }
+			NOT = { has_country_leader_with_trait = sov_larp_vozhd_of_the_union_trait }
+		}
+		add_country_leader_trait = sov_larp_vozhd_of_the_union_trait
+	}
+	else_if = {
+		limit = {
+			check_variable = { sov_posters_completed > 5 }
+			NOT = { has_country_leader_with_trait = sov_larp_supreme_commander_gko_trait }
+		}
+		add_country_leader_trait = sov_larp_supreme_commander_gko_trait
 	}
 }

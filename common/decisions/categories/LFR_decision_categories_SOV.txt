@@ -34,7 +34,10 @@ sov_larp_design_bureaus_category = {
 		original_tag = SOV
 	}
 	visible = {
-		has_country_flag = sov_larp_sharashka_unlocked
+		OR = {
+			has_country_flag = sov_larp_sharashka_unlocked
+			has_country_flag = sov_larp_doctrine_respec_unlocked
+		}
 	}
 }
 
@@ -103,7 +106,7 @@ sov_larp_stavka_directives_category = {
 	}
 	visible = {
 		OR = {
-			has_completed_focus = sov_larp_convene_gko_stavka
+			has_completed_focus = sov_larp_stavka_supreme_command
 			has_completed_focus = sov_larp_great_patriotic_war
 			sov_larp_at_war_with_germany = yes
 		}
@@ -118,6 +121,7 @@ sov_larp_gosplan_quotas_category = {
 	}
 	visible = {
 		OR = {
+			has_country_flag = sov_larp_assembly_mode_unlocked
 			has_active_mission = sov_larp_mission_quota_civ
 			has_active_mission = sov_larp_mission_quota_mil
 			has_active_mission = sov_larp_mission_quota_autarky
@@ -128,14 +132,18 @@ sov_larp_gosplan_quotas_category = {
 
 sov_larp_propaganda_category = {
 	icon = sov_larp_politburo
-	priority = 17
+	priority = 19
+	visible_when_empty = yes
+	scripted_gui = sov_larp_tass_corkboard_ui
 	allowed = {
 		original_tag = SOV
 	}
 	visible = {
 		OR = {
+			has_country_flag = sov_larp_tass_unlocked
 			has_completed_focus = sov_larp_cult_of_personality
 			has_completed_focus = sov_larp_pravda_agitprop
+			has_completed_focus = sov_larp_stavka_tass_wall
 			has_war = yes
 		}
 	}

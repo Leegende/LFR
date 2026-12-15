@@ -1,3 +1,8 @@
+###########################################################################
+# LFR - Soviet Union (SOV) - STAVKA 3-Front Command Desk & Red Telephone
+# HOI4 1.20 Focus-Tree Inlay Window (scripted_buttons + scripted_progressbars)
+# Replaces the old Germany Inner-Circle 4-seat clone completely.
+###########################################################################
 sov_gko_inlay_window = {
 	window_name = sov_gko_ui_window
 	internal = yes
@@ -5,136 +10,228 @@ sov_gko_inlay_window = {
 		always = yes
 	}
 
+	scripted_progressbars = {
+		sov_north_meter_bar = {
+			progress = sov_north_meter
+		}
+		sov_center_meter_bar = {
+			progress = sov_center_meter
+		}
+		sov_south_meter_bar = {
+			progress = sov_south_meter
+		}
+		sov_partisan_meter_bar = {
+			progress = sov_partisan_readiness
+		}
+	}
+
 	scripted_images = {
-		# Supreme Commander-in-Chief
 		stalin_portrait = {
 			GFX_sov_gko_portrait_stalin = yes
 		}
 
-		# Appointed GKO / STAVKA Council Members (Slots 1..4)
-		sov_ascended_member_1_portrait = {
-			GFX_sov_gko_portrait_zhukov = { check_variable = { sov_larp_ascended_member_1 = 1 } }
-			GFX_sov_gko_portrait_rokossovsky = { check_variable = { sov_larp_ascended_member_1 = 2 } }
-			GFX_sov_gko_portrait_vasilevsky = { check_variable = { sov_larp_ascended_member_1 = 3 } }
-			GFX_sov_gko_portrait_konev = { check_variable = { sov_larp_ascended_member_1 = 4 } }
-			GFX_sov_gko_portrait_chuikov = { check_variable = { sov_larp_ascended_member_1 = 5 } }
-			GFX_sov_gko_portrait_beria = { check_variable = { sov_larp_ascended_member_1 = 6 } }
-			GFX_sov_gko_portrait_shaposhnikov = { check_variable = { sov_larp_ascended_member_1 = 7 } }
+		# Northern Front Active Stance Indicator
+		sov_north_dig_pip = {
+			GFX_trigger_yes = { check_variable = { sov_north_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		sov_north_mask_pip = {
+			GFX_trigger_yes = { check_variable = { sov_north_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		sov_north_off_pip = {
+			GFX_trigger_yes = { check_variable = { sov_north_stance = 3 } }
 			GFX_blank_leader_portrait = yes
 		}
 
-		sov_ascended_member_2_portrait = {
-			GFX_sov_gko_portrait_zhukov = { check_variable = { sov_larp_ascended_member_2 = 1 } }
-			GFX_sov_gko_portrait_rokossovsky = { check_variable = { sov_larp_ascended_member_2 = 2 } }
-			GFX_sov_gko_portrait_vasilevsky = { check_variable = { sov_larp_ascended_member_2 = 3 } }
-			GFX_sov_gko_portrait_konev = { check_variable = { sov_larp_ascended_member_2 = 4 } }
-			GFX_sov_gko_portrait_chuikov = { check_variable = { sov_larp_ascended_member_2 = 5 } }
-			GFX_sov_gko_portrait_beria = { check_variable = { sov_larp_ascended_member_2 = 6 } }
-			GFX_sov_gko_portrait_shaposhnikov = { check_variable = { sov_larp_ascended_member_2 = 7 } }
+		# Central Front Active Stance Indicator
+		sov_center_dig_pip = {
+			GFX_trigger_yes = { check_variable = { sov_center_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		sov_center_mask_pip = {
+			GFX_trigger_yes = { check_variable = { sov_center_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		sov_center_off_pip = {
+			GFX_trigger_yes = { check_variable = { sov_center_stance = 3 } }
 			GFX_blank_leader_portrait = yes
 		}
 
-		sov_ascended_member_3_portrait = {
-			GFX_sov_gko_portrait_zhukov = { check_variable = { sov_larp_ascended_member_3 = 1 } }
-			GFX_sov_gko_portrait_rokossovsky = { check_variable = { sov_larp_ascended_member_3 = 2 } }
-			GFX_sov_gko_portrait_vasilevsky = { check_variable = { sov_larp_ascended_member_3 = 3 } }
-			GFX_sov_gko_portrait_konev = { check_variable = { sov_larp_ascended_member_3 = 4 } }
-			GFX_sov_gko_portrait_chuikov = { check_variable = { sov_larp_ascended_member_3 = 5 } }
-			GFX_sov_gko_portrait_beria = { check_variable = { sov_larp_ascended_member_3 = 6 } }
-			GFX_sov_gko_portrait_shaposhnikov = { check_variable = { sov_larp_ascended_member_3 = 7 } }
+		# Southern Front Active Stance Indicator
+		sov_south_dig_pip = {
+			GFX_trigger_yes = { check_variable = { sov_south_stance = 1 } }
 			GFX_blank_leader_portrait = yes
 		}
-
-		sov_ascended_member_4_portrait = {
-			GFX_sov_gko_portrait_zhukov = { check_variable = { sov_larp_ascended_member_4 = 1 } }
-			GFX_sov_gko_portrait_rokossovsky = { check_variable = { sov_larp_ascended_member_4 = 2 } }
-			GFX_sov_gko_portrait_vasilevsky = { check_variable = { sov_larp_ascended_member_4 = 3 } }
-			GFX_sov_gko_portrait_konev = { check_variable = { sov_larp_ascended_member_4 = 4 } }
-			GFX_sov_gko_portrait_chuikov = { check_variable = { sov_larp_ascended_member_4 = 5 } }
-			GFX_sov_gko_portrait_beria = { check_variable = { sov_larp_ascended_member_4 = 6 } }
-			GFX_sov_gko_portrait_shaposhnikov = { check_variable = { sov_larp_ascended_member_4 = 7 } }
+		sov_south_mask_pip = {
+			GFX_trigger_yes = { check_variable = { sov_south_stance = 2 } }
 			GFX_blank_leader_portrait = yes
 		}
-
-		sov_ascended_member_1_frame = {
-			GFX_ascended_advisors_frame = { check_variable = { sov_larp_ascended_member_1 > 0 } }
-			GFX_ascended_advisors_unappointed_frame = yes
-		}
-
-		sov_ascended_member_2_frame = {
-			GFX_ascended_advisors_frame = { check_variable = { sov_larp_ascended_member_2 > 0 } }
-			GFX_ascended_advisors_unappointed_frame = yes
-		}
-
-		sov_ascended_member_3_frame = {
-			GFX_ascended_advisors_frame = { check_variable = { sov_larp_ascended_member_3 > 0 } }
-			GFX_ascended_advisors_unappointed_frame = yes
-		}
-
-		sov_ascended_member_4_frame = {
-			GFX_ascended_advisors_frame = { check_variable = { sov_larp_ascended_member_4 > 0 } }
-			GFX_ascended_advisors_unappointed_frame = yes
-		}
-
-		# Bottom 7-Member Kremlin Roster Portraits
-		sov_gko_roster_zhukov_portrait = { GFX_sov_larp_ic_zhukov = yes }
-		sov_gko_roster_rokossovsky_portrait = { GFX_sov_larp_ic_rokossovsky = yes }
-		sov_gko_roster_vasilevsky_portrait = { GFX_sov_larp_ic_vasilevsky = yes }
-		sov_gko_roster_konev_portrait = { GFX_sov_larp_ic_konev = yes }
-		sov_gko_roster_chuikov_portrait = { GFX_sov_larp_ic_chuikov = yes }
-		sov_gko_roster_beria_portrait = { GFX_sov_larp_ic_beria = yes }
-		sov_gko_roster_shaposhnikov_portrait = { GFX_sov_larp_ic_shaposhnikov = yes }
-
-		# Bottom 7-Member Dynamic Status Pips (Mastered / Active / Purge-Locked / Full / Open)
-		sov_gko_roster_zhukov_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_zhukov_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_zhukov_selected }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
+		sov_south_off_pip = {
+			GFX_trigger_yes = { check_variable = { sov_south_stance = 3 } }
 			GFX_blank_leader_portrait = yes
 		}
+	}
 
-		sov_gko_roster_rokossovsky_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_rokossovsky_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_rokossovsky_selected }
-			GFX_locked = { NOT = { has_country_flag = sov_larp_rokossovsky_unlocked } }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+	scripted_buttons = {
+		### NORTHERN FRONT (Leningrad / Karelia)
+		sov_north_dig_btn = {
+			available = {
+				has_country_flag = sov_stavka_north_unlocked
+				NOT = { check_variable = { sov_north_stance = 1 } }
+				NOT = { has_country_flag = sov_north_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_north_dig_in = yes
+				set_country_flag = { flag = sov_north_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_north_mask_btn = {
+			available = {
+				has_country_flag = sov_stavka_north_unlocked
+				NOT = { check_variable = { sov_north_stance = 2 } }
+				NOT = { has_country_flag = sov_north_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_north_maskirovka = yes
+				set_country_flag = { flag = sov_north_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_north_off_btn = {
+			available = {
+				has_country_flag = sov_stavka_north_unlocked
+				check_variable = { sov_north_meter > 39 }
+				NOT = { check_variable = { sov_north_stance = 3 } }
+				sov_stavka_can_launch_offensive = yes
+			}
+			click_effect = {
+				sov_stavka_apply_north_offensive = yes
+			}
 		}
 
-		sov_gko_roster_vasilevsky_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_vasilevsky_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_vasilevsky_selected }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+		### CENTRAL FRONT (Moscow / Smolensk / Belarus)
+		sov_center_dig_btn = {
+			available = {
+				has_country_flag = sov_stavka_center_unlocked
+				NOT = { check_variable = { sov_center_stance = 1 } }
+				NOT = { has_country_flag = sov_center_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_center_dig_in = yes
+				set_country_flag = { flag = sov_center_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_center_mask_btn = {
+			available = {
+				has_country_flag = sov_stavka_center_unlocked
+				NOT = { check_variable = { sov_center_stance = 2 } }
+				NOT = { has_country_flag = sov_center_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_center_maskirovka = yes
+				set_country_flag = { flag = sov_center_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_center_off_btn = {
+			available = {
+				has_country_flag = sov_stavka_center_unlocked
+				check_variable = { sov_center_meter > 39 }
+				NOT = { check_variable = { sov_center_stance = 3 } }
+				sov_stavka_can_launch_offensive = yes
+			}
+			click_effect = {
+				sov_stavka_apply_center_offensive = yes
+			}
 		}
 
-		sov_gko_roster_konev_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_konev_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_konev_selected }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+		### SOUTHERN FRONT (Ukraine / Kursk / Stalingrad)
+		sov_south_dig_btn = {
+			available = {
+				has_country_flag = sov_stavka_south_unlocked
+				NOT = { check_variable = { sov_south_stance = 1 } }
+				NOT = { has_country_flag = sov_south_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_south_dig_in = yes
+				set_country_flag = { flag = sov_south_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_south_mask_btn = {
+			available = {
+				has_country_flag = sov_stavka_south_unlocked
+				NOT = { check_variable = { sov_south_stance = 2 } }
+				NOT = { has_country_flag = sov_south_stance_cd }
+			}
+			click_effect = {
+				sov_stavka_apply_south_maskirovka = yes
+				set_country_flag = { flag = sov_south_stance_cd days = 45 value = 1 }
+			}
+		}
+		sov_south_off_btn = {
+			available = {
+				has_country_flag = sov_stavka_south_unlocked
+				check_variable = { sov_south_meter > 39 }
+				NOT = { check_variable = { sov_south_stance = 3 } }
+				sov_stavka_can_launch_offensive = yes
+			}
+			click_effect = {
+				sov_stavka_apply_south_offensive = yes
+			}
 		}
 
-		sov_gko_roster_chuikov_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_chuikov_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_chuikov_selected }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+		### THE RED TELEPHONE — INSTANT EMERGENCY CALLS
+		sov_phone_siberian_btn = {
+			available = {
+				has_country_flag = sov_stavka_red_phone_unlocked
+				check_variable = { sov_stavka_reserves > 1 }
+				NOT = { has_country_flag = sov_phone_siberian_cd }
+			}
+			click_effect = {
+				subtract_from_variable = { sov_stavka_reserves = 2 }
+				sov_stavka_spawn_siberian_corps_effect = yes
+				if = {
+					limit = { has_country_flag = sov_stavka_fast_red_phone }
+					set_country_flag = { flag = sov_phone_siberian_cd days = 90 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = sov_phone_siberian_cd days = 180 value = 1 }
+				}
+			}
 		}
 
-		sov_gko_roster_beria_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_beria_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_beria_selected }
-			GFX_locked = { NOT = { sov_larp_purge_has_ended = yes } }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+		sov_phone_katyusha_btn = {
+			available = {
+				has_country_flag = sov_stavka_red_phone_unlocked
+				check_variable = { sov_stavka_reserves > 1 }
+				NOT = { has_country_flag = sov_phone_katyusha_cd }
+			}
+			click_effect = {
+				subtract_from_variable = { sov_stavka_reserves = 2 }
+				add_timed_idea = {
+					idea = sov_larp_red_phone_katyusha_idea
+					days = 60
+				}
+				if = {
+					limit = { has_country_flag = sov_stavka_fast_red_phone }
+					set_country_flag = { flag = sov_phone_katyusha_cd days = 90 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = sov_phone_katyusha_cd days = 180 value = 1 }
+				}
+			}
 		}
 
-		sov_gko_roster_shaposhnikov_status = {
-			GFX_trigger_yes = { has_completed_focus = sov_larp_shaposhnikov_4 }
-			GFX_clock_texticon = { has_country_flag = sov_larp_shaposhnikov_selected }
-			GFX_trigger_no = { check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals } }
-			GFX_blank_leader_portrait = yes
+		sov_phone_railwar_btn = {
+			available = {
+				has_country_flag = sov_stavka_partisan_detonator_unlocked
+				has_war = yes
+				check_variable = { sov_partisan_readiness > 59 }
+				NOT = { has_country_flag = sov_phone_railwar_cd }
+			}
+			click_effect = {
+				sov_stavka_detonate_rail_war_effect = yes
+				set_country_flag = { flag = sov_phone_railwar_cd days = 150 value = 1 }
+			}
 		}
 	}
 }

@@ -1,0 +1,647 @@
+###########################################################################
+# LFR Soviet Union (SOV) — 6 Historical Non-Naval Air & Partisan/VDV Raids
+# Mirrors LFR_GER_raids.txt syntax (HOI4 1.20 verified)
+###########################################################################
+
+types = {
+	### 1. Operation Rail War (Belarus / Minsk Supply Sabotage)
+	SOV_operation_rail_war_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			242 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_rail_war
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = {
+			has_war = yes
+		}
+
+		target_type = {
+			province = 11069
+		}
+
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						army_experience = 40
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+
+	### 2. Operation Concert (Smolensk Bridge & Airfield Sabotage)
+	SOV_operation_concert_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			243 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_operation_concert
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = {
+			has_war = yes
+		}
+
+		target_type = {
+			province = 10825
+		}
+
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 60 }
+						damage_building = { type = air_base damage = 3 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 90 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						army_experience = 40
+						add_command_power = 30
+					}
+				}
+			}
+		}
+	}
+
+	### 3. Ploesti Oil Strike (Long-Range VVS Bombing of Romanian Oilfields)
+	SOV_ploiesti_oil_strike_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 12 }
+		command_power = 20
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			157 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_ploiesti_oil
+		}
+
+		launchable = {
+			has_war = yes
+		}
+
+		target_type = {
+			province = 5837
+		}
+
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 40 }
+			}
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.72
+				air_superiority = { reference = 1 weight = 0.45 start_weight = -0.35 }
+				anti_air = { reference = 5 weight = -0.10 }
+				interception = { reference = 400 weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.18 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 15 }
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -40000 }
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 10 }
+					raid_add_unit_experience = 0.15
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = {
+						add_fuel = -85000
+						add_war_support = -0.05
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 6 }
+					raid_add_unit_experience = 0.25
+					var:actor_country = { air_experience = 30 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_fuel = -140000
+						add_war_support = -0.08
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 120 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 3 }
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						air_experience = 45
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+
+	### 4. Night Witches Strike (588th Night Bomber Harassment on Warsaw Hub)
+	SOV_night_witches_strike_raid = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 12 }
+		command_power = 15
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			215 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_night_witches
+		}
+
+		launchable = {
+			has_war = yes
+		}
+
+		target_type = {
+			province = 11800
+		}
+
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber }
+				amount = { min = 30 }
+			}
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				anti_air = { reference = 5 weight = -0.08 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 8 }
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.03 }
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 4 }
+					raid_add_unit_experience = 0.15
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.06 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 60 }
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 2 }
+					raid_add_unit_experience = 0.25
+					var:actor_country = { air_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_war_support = -0.08
+						add_stability = -0.04
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 90 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						air_experience = 40
+						add_war_support = 0.04
+					}
+				}
+			}
+		}
+	}
+
+	### 5. Vyazma Airborne Drop (VDV Rear-Area Disruption)
+	SOV_vyazma_airborne_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 12 }
+		command_power = 15
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			245 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_vyazma_vdv
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = {
+			has_war = yes
+		}
+
+		target_type = {
+			province = 10759
+		}
+
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.30 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.18 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 60 }
+						damage_building = { type = bunker damage = 3 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 90 }
+						damage_building = { type = bunker damage = 5 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						army_experience = 40
+						add_command_power = 25
+					}
+				}
+			}
+		}
+	}
+
+	### 6. Fortress Konigsberg Assault (East Prussia Bunker-Busting Raid)
+	SOV_konigsberg_assault_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		fire_only_once = yes
+
+		show_target = {
+			165 = { controller = { has_war_with = SOV } }
+		}
+
+		available = {
+			has_completed_focus = sov_larp_raid_konigsberg
+		}
+
+		launchable = {
+			has_war_with = GER
+		}
+
+		target_type = {
+			province = 11964
+		}
+
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 40 }
+			}
+		}
+
+		starting_point = {
+			types = { air_base }
+		}
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.45 start_weight = -0.35 }
+				anti_air = { reference = 5 weight = -0.10 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 15 }
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = bunker damage = 3 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 8 }
+					raid_add_unit_experience = 0.15
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.05 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 75 }
+						damage_building = { type = bunker damage = 5 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 5 }
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_war_support = -0.08
+						add_stability = -0.05
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = sov_larp_partisan_rail_chaos days = 120 }
+						damage_building = { type = bunker damage = 8 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 2 }
+					raid_add_unit_experience = 0.40
+					var:actor_country = {
+						army_experience = 40
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+}

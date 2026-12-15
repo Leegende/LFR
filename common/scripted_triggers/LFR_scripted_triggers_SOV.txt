@@ -1,8 +1,7 @@
 ###########################################################################
-# LFR - Sowjetunion (SOV) Ueberarbeitung - Scripted Triggers
+# LFR - Soviet Union (SOV) - Scripted Triggers (Kreml-Koloss v2)
 ###########################################################################
 
-# State-Scope: sicherer Zielort im Hinterland (kein Feind in Nachbar-States)
 sov_larp_safe_evac_target = {
 	is_owned_by = ROOT
 	is_fully_controlled_by = ROOT
@@ -13,14 +12,12 @@ sov_larp_safe_evac_target = {
 	}
 }
 
-# State-Scope: die Front grenzt direkt an
 sov_larp_frontline_state = {
 	any_neighbor_state = {
 		controller = { has_war_with = ROOT }
 	}
 }
 
-# State-Scope: die Front ist hoechstens zwei States entfernt
 sov_larp_near_front_state = {
 	any_neighbor_state = {
 		OR = {
@@ -32,7 +29,6 @@ sov_larp_near_front_state = {
 	}
 }
 
-# State-Scope: Evakuierung grundsaetzlich moeglich
 sov_larp_can_evacuate_state = {
 	NOT = { has_state_flag = sov_larp_evacuated }
 	is_owned_by = ROOT
@@ -50,32 +46,44 @@ sov_larp_can_evacuate_state = {
 	}
 }
 
-# Country-Scope: Krieg mit Deutschland
 sov_larp_at_war_with_germany = {
 	country_exists = GER
 	has_war_with = GER
 }
 
-# Country-Scope: Saeuberungen beendet (Rehabilitierung moeglich)
 sov_larp_purge_has_ended = {
 	check_variable = { sov_larp_purge_stage > 3 }
 }
 
-# Country-Scope: Terror laeuft (Saeuberungs-Entscheidungen erlaubt)
 sov_larp_terror_is_active = {
 	check_variable = { sov_larp_purge_stage > 1 }
 	check_variable = { sov_larp_purge_stage < 4 }
 }
 
-###########################################################################
-# STAVKA Strategic Directives Triggers (12 Operations, 2 Rows)
-###########################################################################
+### STAVKA 3-Front Desk: Can Launch General Offensive (1 max, 2 with Coordination Cells!)
+sov_stavka_can_launch_offensive = {
+	if = {
+		limit = { has_country_flag = sov_stavka_dual_offensives }
+		OR = {
+			NOT = { has_country_flag = sov_north_offensive_active }
+			NOT = { has_country_flag = sov_center_offensive_active }
+			NOT = { has_country_flag = sov_south_offensive_active }
+		}
+	}
+	else = {
+		NOT = { has_country_flag = sov_north_offensive_active }
+		NOT = { has_country_flag = sov_center_offensive_active }
+		NOT = { has_country_flag = sov_south_offensive_active }
+	}
+}
 
-# Row 1: Defensive & Crisis Directives (1941-1943)
+###########################################################################
+# STAVKA Strategic Directives Triggers (12 Operations, synced to Kreml v2)
+###########################################################################
 sov_larp_dir_1_border_alert_trigger = {
 	OR = {
-		has_completed_focus = sov_larp_border_war_alert
 		has_completed_focus = sov_larp_stavka_supreme_command
+		has_completed_focus = sov_larp_strategic_depth
 		check_variable = { sov_larp_readiness > 1 }
 	}
 	sov_larp_at_war_with_germany = yes
@@ -104,8 +112,7 @@ sov_larp_dir_4_order_227_trigger = {
 	sov_larp_at_war_with_germany = yes
 	OR = {
 		has_completed_focus = sov_larp_order_227
-		has_completed_focus = sov_larp_elastic_defence
-		surrender_progress > 0.12
+		surrender_progress > 0.10
 	}
 }
 
@@ -124,7 +131,6 @@ sov_larp_dir_6_kursk_citadel_trigger = {
 	sov_larp_at_war_with_germany = yes
 	OR = {
 		has_completed_focus = sov_larp_defence_in_depth_kursk
-		has_completed_focus = sov_larp_deep_operations_planning
 		AND = {
 			274 = { is_controlled_by = SOV }
 			date > 1943.5.1
@@ -132,7 +138,6 @@ sov_larp_dir_6_kursk_citadel_trigger = {
 	}
 }
 
-# Row 2: Ten Stalinist Blows & Liberation Offensives (1943-1945)
 sov_larp_dir_7_operation_spark_trigger = {
 	sov_larp_at_war_with_germany = yes
 	NOT = { has_country_flag = sov_larp_stavka_op_cooldown }
@@ -164,7 +169,7 @@ sov_larp_dir_9_operation_bagration_trigger = {
 			date > 1944.4.1
 			OR = {
 				243 = { is_controlled_by = SOV }
-				241 = { is_controlled_by = SOV }
+				242 = { is_controlled_by = SOV }
 			}
 		}
 	}
@@ -176,7 +181,7 @@ sov_larp_dir_10_jassy_balkans_trigger = {
 	OR = {
 		233 = { is_controlled_by = SOV }
 		162 = { is_controlled_by = SOV }
-		has_completed_focus = sov_larp_liberate_eastern_europe
+		has_completed_focus = sov_larp_dnieper_offensive
 	}
 	date > 1944.5.1
 }
@@ -198,7 +203,7 @@ sov_larp_dir_12_operation_berlin_trigger = {
 	NOT = { has_country_flag = sov_larp_stavka_op_cooldown }
 	OR = {
 		has_completed_focus = sov_larp_vistula_oder_thunder
-		has_completed_focus = sov_larp_banner_over_reichstag
+		has_completed_focus = sov_larp_road_to_berlin
 		215 = { is_controlled_by = SOV }
 		165 = { is_controlled_by = SOV }
 		367 = { is_controlled_by = SOV }
