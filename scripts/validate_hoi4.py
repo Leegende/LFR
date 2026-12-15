@@ -830,19 +830,25 @@ def validate_gui_bounds() -> List[str]:
     okw_gui = MOD_ROOT / "interface/LFR_GER_okw_scripted_gui.gui"
     if okw_gui.exists():
         txt = okw_gui.read_text(encoding="utf-8", errors="replace")
-        sm = re.search(r"size\s*=\s*\{\s*width\s*=\s*(\d+)\s+height\s*=\s*(\d+)\s*\}", txt)
+        clean_okw = strip_comments_and_strings(txt, keep_strings=True)
+        if re.search(r"\bclipping\s*=\s*yes\b", clean_okw):
+            errors.append("LFR_GER_okw_scripted_gui.gui: 'clipping = yes' breaks decision_grid rendering in HOI4")
+        sm = re.search(r"size\s*=\s*\{\s*width\s*=\s*(100%|\d+)\s+height\s*=\s*(\d+)\s*\}", clean_okw)
         if sm:
-            cw, ch = int(sm.group(1)), int(sm.group(2))
+            cw = 502 if sm.group(1) == "100%" else int(sm.group(1))
+            ch = int(sm.group(2))
             # Check buttons against container size using placeholder DDS 58x86
             btn_boxes: List[Tuple[str, float, float, float, float]] = []
-            for _, bbody in parse_top_blocks(txt):
+            for _, bbody in parse_top_blocks(clean_okw):
                 for wk, wbody in parse_top_blocks(bbody):
                     if wk == "containerWindowType":
                         for btype, ibody in parse_top_blocks(wbody):
                             if btype == "buttonType":
                                 nm = re.search(r'name\s*=\s*"([^"]+)"', ibody)
                                 pm = re.search(r"position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)\s*\}", ibody)
-                                scm = re.search(r"scale\s*=\s*([0-9.]+)", ibody)
+                                scm = re.search(r"\bscale\s*=\s*([0-9.]+)", ibody)
+                                if scm and nm:
+                                    errors.append(f"LFR_GER_okw_scripted_gui.gui: buttonType '{nm.group(1)}' must not use 'scale ='")
                                 if nm and pm:
                                     bx, by = int(pm.group(1)), int(pm.group(2))
                                     sc = float(scm.group(1)) if scm else 1.0
