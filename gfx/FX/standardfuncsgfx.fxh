@@ -403,41 +403,30 @@ PixelShader =
 		return lerp( vMudSnowColor.b, vMudSnowColor.g, vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z ); //Get winter;
 	}
 
-	// Multi-layered winter snow blanket with cliff rock exposure, ridge buildup, procedural
-	// wind-drift variation, and seam-free ambient lighting across feathered snow boundaries.
+	// Subtle LFR winter frost opacity matching original palette, with smooth drift texture
+	// and seam-free ambient lighting across feathered region snow boundaries.
 	float3 ApplySnowCore( float3 vColor, float3 vPos, inout float3 vNormal, float vIsSnow, float4 vSnowTexture, float vNoise,
-						 inout float vGlossiness, inout float vSnowAlphaOut, out float vLandSnowCover )
+						 inout float vGlossiness, inout float vSnowAlphaOut )
 	{
 		float vSnowFade = saturate( vPos.y - SNOW_START_HEIGHT );
-		float vCliffMask = saturate( saturate( vNormal.y - SNOW_NORMAL_START ) * SNOW_CLIFFS );
-		float vRidgeBoost = saturate( ( vPos.y - SNOW_RIDGE_START_HEIGHT ) * 0.22f ) * smoothstep( 0.05f, 0.40f, vIsSnow ) * 0.18f;
+		float vCamDist = cam_distance( SNOW_CAM_MIN, SNOW_CAM_MAX );
 
-		float vDriftCoarse = SnowNoise2D( vPos.xz * 0.075f + float2( 7.3f, 19.1f ) );
-		float vDriftFine   = SnowNoise2D( vPos.xz * 0.28f + float2( 23.7f, 4.9f ) );
-		float vDrift = vDriftCoarse * 0.70f + vDriftFine * 0.30f;
+		float vSmoothSnow = smoothstep( 0.0f, 1.0f, vIsSnow );
+		float vDriftTex = 0.88f + 0.24f * SnowNoise2D( vPos.xz * 0.14f + float2( 7.3f, 19.1f ) );
+		float vFrostEffect = SNOW_FROST_MIN_EFFECT * lerp( 0.70f, 1.0f, vCamDist ) * vSmoothSnow * vDriftTex * vSnowFade;
 
-		float vBaseFrost = 0.16f * smoothstep( 0.0f, 0.30f, vIsSnow );
-		float vSnowPatch = smoothstep( 0.08f, 0.68f, vIsSnow + ( vDrift - 0.5f ) * 0.34f );
-		float vSnowCover = saturate( ( vBaseFrost + 0.76f * vSnowPatch + vRidgeBoost ) * lerp( 0.35f, 1.0f, vCliffMask ) * vSnowFade );
-		vSnowCover = min( vSnowCover, SNOW_FROST_MIN_EFFECT );
-
-		float3 vSnowAlbedo = vSnowTexture.a * SNOW_COLOR * lerp( 0.94f, 1.04f, vDriftFine );
-		vColor = lerp( vColor, vSnowAlbedo, vSnowAlphaOut * vSnowCover );
-		vNormal = SafeNormalize3( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vSnowCover * 0.20f ), vNormal );
-		vGlossiness += vSnowTexture.a * vSnowCover * SNOW_SPEC_GLOSS_MULT;
-
-		vLandSnowCover = vSnowCover;
+		vColor = lerp( vColor, vSnowTexture.a * SNOW_COLOR, vSnowAlphaOut * saturate( vFrostEffect ) );
+		vGlossiness += vSnowTexture.a * saturate( vFrostEffect ) * SNOW_SPEC_GLOSS_MULT;
 		// Keep ambient weight continuous with non-snow land (1.0f) so outer blur edges have zero seam.
 		vSnowAlphaOut = 1.0f;
 
 		return vColor;
 	}
 
-	float3 ApplySnowWithCover( float3 vColor, float3 vPos, inout float3 vNormal, float4 vMudSnowColor, in sampler2D SnowTextureSampler,
-					 in sampler2D SnowNoise, inout float vGlossiness, inout float vSnowAlphaOut, out float vLandSnowCover )
+	float3 ApplySnow( float3 vColor, float3 vPos, inout float3 vNormal, float4 vMudSnowColor, in sampler2D SnowTextureSampler,
+					 in sampler2D SnowNoise, inout float vGlossiness, inout float vSnowAlphaOut )
 	{
 		float vIsSnow = GetSnow( vMudSnowColor );
-		vLandSnowCover = 0.0f;
 	#ifndef PDX_OPENGL
 		[branch]
 	#endif
@@ -445,20 +434,13 @@ PixelShader =
 		{
 			float4 vSnowTexture = tex2Dlod0( SnowTextureSampler, vPos.xz * SNOW_TILING );
 			float vNoise = tex2Dlod0( SnowNoise, vPos.xz * SNOW_NOISE_TILING ).a;
-			vColor = ApplySnowCore( vColor, vPos, vNormal, vIsSnow, vSnowTexture, vNoise, vGlossiness, vSnowAlphaOut, vLandSnowCover );
+			vColor = ApplySnowCore( vColor, vPos, vNormal, vIsSnow, vSnowTexture, vNoise, vGlossiness, vSnowAlphaOut );
 		}
 		else
 		{
 			vSnowAlphaOut = 1.0f;
 		}
 		return vColor;
-	}
-
-	float3 ApplySnow( float3 vColor, float3 vPos, inout float3 vNormal, float4 vMudSnowColor, in sampler2D SnowTextureSampler,
-					 in sampler2D SnowNoise, inout float vGlossiness, inout float vSnowAlphaOut )
-	{
-		float vUnusedCover = 0.0f;
-		return ApplySnowWithCover( vColor, vPos, vNormal, vMudSnowColor, SnowTextureSampler, SnowNoise, vGlossiness, vSnowAlphaOut, vUnusedCover );
 	}
 
 	float3 UnpackNormal( in sampler2D NormalTex, float2 uv )
@@ -1198,11 +1180,10 @@ PixelShader =
 	}
 #endif
 
-	void gradient_border_apply_rim( inout float3 vColor, float3 vNormal, float2 vUV, 
+	void gradient_border_apply( inout float3 vColor, float3 vNormal, float2 vUV, 
 		in sampler2D TexCh1, in sampler2D TexCh2, 
-		float vOutlineMult, float2 vOutlineCutoff, float2 vCamDistOverride, inout float vBloomAlpha, out float vRimMaskOut )
+		float vOutlineMult, float2 vOutlineCutoff, float2 vCamDistOverride, inout float vBloomAlpha )
 	{
-		vRimMaskOut = 0.0f;
 
 	#ifndef GRADIENT_BORDERS
 		vBloomAlpha = 1.0f;
@@ -1272,21 +1253,11 @@ PixelShader =
 		}
 	#endif
 
-		vRimMaskOut = saturate( max( vRimMask1, vRimMask2 ) );
-
 		// Return some alpha, so the postprocess will ignore gradient borders
 		// when applying season coloring overlay 
 		// (we don't want to affect the colors especially when camera is zoomed out, and
 		//  everything is 100% filled)
 		vBloomAlpha = 1.0f - max( vAlpha1, vAlpha2 );
-	}
-
-	void gradient_border_apply( inout float3 vColor, float3 vNormal, float2 vUV, 
-		in sampler2D TexCh1, in sampler2D TexCh2, 
-		float vOutlineMult, float2 vOutlineCutoff, float2 vCamDistOverride, inout float vBloomAlpha )
-	{
-		float vUnusedRimMask = 0.0f;
-		gradient_border_apply_rim( vColor, vNormal, vUV, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff, vCamDistOverride, vBloomAlpha, vUnusedRimMask );
 	}
 
 	/*

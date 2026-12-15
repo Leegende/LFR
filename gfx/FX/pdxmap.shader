@@ -392,7 +392,6 @@ PixelShader =
             float vNightFactor = DayNightFactor( vGlobeNormal );
 
             float vSnowAlpha = 1.0f;
-            float vLandSnowCover = 0.0f;
             diffuse.rgb = GetOverlay( diffuse.rgb, float3( 0.0f, 0.0f, 0.0f ), COLORMAP_OVERLAY_STRENGTH );
 
             float4 vMudSnow = GetMudSnowColor( Input.prepos, SnowMudData );
@@ -401,8 +400,8 @@ PixelShader =
         #endif
             if ( dot( vMudSnow.bg, vMudSnow.bg ) > 0.0001f )
             {
-                diffuse.rgb = ApplySnowWithCover( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise,
-                    vGlossiness, vSnowAlpha, vLandSnowCover );
+                diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise,
+                    vGlossiness, vSnowAlpha );
             }
         #ifndef PDX_OPENGL
             [branch]
@@ -467,7 +466,6 @@ PixelShader =
 
                 diffuse.rgb = lerp( diffuse.rgb, vDesatRock * vVolcTint, vConeMask * 0.85f );
                 vSnowAlpha = lerp( vSnowAlpha, 0.0f, saturate( vCraterMask + vConeMask * 0.55f ) );
-                vLandSnowCover = lerp( vLandSnowCover, 0.0f, saturate( vCraterMask + vConeMask * 0.55f ) );
 
                 // Coherent volcanic magma pulsation: breathing swell + outward radial heat wave + flexing fissures
                 float vMagmaTime = vGlobalTime + ( bInEtna ? 0.0f : 2.1f );
@@ -515,7 +513,7 @@ PixelShader =
         #endif
             if ( vMarshLakeMask > 0.001f && vWaterMask < 0.99f )
             {
-                float vMarshWinter = smoothstep( 0.18f, 0.58f, GetSnow( vMudSnow ) );
+                float vMarshWinter = smoothstep( 0.06f, 0.48f, GetSnow( vMudSnow ) );
                 if ( vMarshWinter > 0.001f )
                 {
                     float2 vMarshPos = Input.prepos.xz;
@@ -579,21 +577,11 @@ PixelShader =
             vSnowAlpha = lerp( vSnowAlpha, 0.0f, vWaterMask );
 
             float vBloomAlpha = 0.0f;
-            float vBorderRimMask = 0.0f;
             float vOutlineMult = 1.0f - vWaterMask;
             float2 vOutlineCutoff = lerp( vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA, vWaterMask );
-            gradient_border_apply_rim( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, vOutlineMult, vOutlineCutoff, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha, vBorderRimMask );
+            gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, vOutlineMult, vOutlineCutoff, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 
             secondary_color_mask( diffuse.rgb, normal, Input.uv2, ProvinceSecondaryColorMap, vBloomAlpha );
-
-            // Keep winter snow clearly visible over filled country interiors when zoomed out,
-            // while keeping country border rims and oceans completely crisp and unaffected.
-            float vStrategicSnow = vLandSnowCover * saturate( 1.0f - vBloomAlpha ) * ( 1.0f - vWaterMask ) * ( 1.0f - vBorderRimMask );
-            if ( vStrategicSnow > 0.001f )
-            {
-                float3 vStrategicSnowColor = SNOW_COLOR * 0.88f;
-                diffuse.rgb = lerp( diffuse.rgb, vStrategicSnowColor, vStrategicSnow * 0.36f );
-            }
 
             LightingProperties lightingProperties;
             lightingProperties._WorldSpacePos = Input.prepos;

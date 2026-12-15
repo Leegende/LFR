@@ -437,7 +437,7 @@ PixelShader =
 				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
 				GetSnow( GetMudSnowColorRaw( vRiverPos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
 			) * 0.125f;
-			float vWinter = smoothstep( 0.18f, 0.58f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
+			float vWinter = smoothstep( 0.06f, 0.48f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
 
 			float vRiverIceFade = 0.0f;
 			if ( vWinter > 0.001f )
