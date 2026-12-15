@@ -622,31 +622,35 @@ sov_stavka_apply_south_offensive = {
 ###########################################################################
 # Red Telephone: Rail-Lift Siberian Guards Corps (verified LFR subunits!)
 ###########################################################################
+sov_ensure_siberian_template_effect = {
+	if = {
+		limit = { NOT = { has_template = "Siberian Guards Rifle" } }
+		division_template = {
+			name = "Siberian Guards Rifle"
+			regiments = {
+				infantry_battalion = { x = 0 y = 0 }
+				infantry_battalion = { x = 0 y = 1 }
+				infantry_battalion = { x = 0 y = 2 }
+				infantry_battalion = { x = 1 y = 0 }
+				infantry_battalion = { x = 1 y = 1 }
+				infantry_battalion = { x = 1 y = 2 }
+				infantry_battalion = { x = 2 y = 0 }
+				infantry_battalion = { x = 2 y = 1 }
+				artillery_battalion = { x = 3 y = 0 }
+				artillery_battalion = { x = 3 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+
 sov_stavka_spawn_siberian_corps_effect = {
 	custom_effect_tooltip = sov_stavka_siberian_corps_spawn_tt
 	hidden_effect = {
-		if = {
-			limit = { NOT = { has_template = "Siberian Guards Rifle" } }
-			division_template = {
-				name = "Siberian Guards Rifle"
-				regiments = {
-					infantry_battalion = { x = 0 y = 0 }
-					infantry_battalion = { x = 0 y = 1 }
-					infantry_battalion = { x = 0 y = 2 }
-					infantry_battalion = { x = 1 y = 0 }
-					infantry_battalion = { x = 1 y = 1 }
-					infantry_battalion = { x = 1 y = 2 }
-					infantry_battalion = { x = 2 y = 0 }
-					infantry_battalion = { x = 2 y = 1 }
-					artillery_battalion = { x = 3 y = 0 }
-					artillery_battalion = { x = 3 y = 1 }
-				}
-				support = {
-					engineers_support = { x = 0 y = 0 }
-					recon_support = { x = 0 y = 1 }
-				}
-			}
-		}
+		sov_ensure_siberian_template_effect = yes
 		if = {
 			limit = { 209 = { is_controlled_by = ROOT } }
 			209 = {
@@ -662,6 +666,86 @@ sov_stavka_spawn_siberian_corps_effect = {
 				create_unit = { division = "name = \"2nd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
 				create_unit = { division = "name = \"3rd Siberian Guards Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
 			}
+		}
+	}
+}
+
+sov_spawn_6_siberian_units_here = {
+	create_unit = { division = "name = \"1st Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "name = \"2nd Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "name = \"3rd Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "name = \"4th Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "name = \"5th Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "name = \"6th Siberian Shock Division\" division_template = \"Siberian Guards Rifle\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ROOT }
+}
+
+sov_spawn_siberian_army_effect = {
+	custom_effect_tooltip = sov_spawn_siberian_army_tt
+	hidden_effect = {
+		sov_ensure_siberian_template_effect = yes
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = { sov_spawn_6_siberian_units_here = yes }
+		}
+		else_if = {
+			limit = { 300 = { is_controlled_by = ROOT } }
+			300 = { sov_spawn_6_siberian_units_here = yes }
+		}
+		else = {
+			capital_scope = { sov_spawn_6_siberian_units_here = yes }
+		}
+	}
+}
+
+sov_spawn_8_reserve_units_here = {
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+	create_unit = { division = "division_template = \"Reserve Rifle Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = ROOT }
+}
+
+sov_spawn_frontline_reserves_effect = {
+	custom_effect_tooltip = sov_spawn_frontline_reserves_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Reserve Rifle Division" } }
+			division_template = {
+				name = "Reserve Rifle Division"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					infantry_battalion = { x = 2 y = 2 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+					artillery_battalion = { x = 3 y = 2 }
+					anti_tank_battalion = { x = 4 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = { sov_spawn_8_reserve_units_here = yes }
+		}
+		else_if = {
+			limit = { 300 = { is_controlled_by = ROOT } }
+			300 = { sov_spawn_8_reserve_units_here = yes }
+		}
+		else = {
+			capital_scope = { sov_spawn_8_reserve_units_here = yes }
 		}
 	}
 }

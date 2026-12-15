@@ -1860,7 +1860,7 @@ sov_larp_gpw_category = {
 			sov_larp_at_war_with_germany = yes
 			219 = { controller = { has_war_with = ROOT } }
 			OR = {
-				has_completed_focus = SOV_operation_uranus
+				has_country_flag = sov_larp_op_uranus_launched
 				date > 1943.6.1
 			}
 		}
@@ -1895,7 +1895,7 @@ sov_larp_gpw_category = {
 			sov_larp_at_war_with_germany = yes
 			242 = { controller = { has_war_with = ROOT } }
 			OR = {
-				has_completed_focus = SOV_operation_bagration
+				has_country_flag = sov_larp_op_bagration_launched
 				date > 1944.3.1
 			}
 		}
@@ -1950,6 +1950,462 @@ sov_larp_gpw_category = {
 		}
 		ai_will_do = {
 			factor = 0
+		}
+	}
+
+	###########################################################################
+	# BFFU-Style Strategic Offensives & Wartime Support (via Decisions)
+	###########################################################################
+	sov_larp_mission_murmansk_convoys = {
+		icon = sov_larp_evacuation
+		allowed = { original_tag = SOV }
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = no
+		days_mission_timeout = 180
+		activation = {
+			has_completed_focus = SOV_allied_lend_lease
+			controls_state = 160
+			has_war = yes
+		}
+		visible = {
+			has_completed_focus = SOV_allied_lend_lease
+			controls_state = 160
+			has_war = yes
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { controls_state = 160 }
+				has_war = no
+			}
+		}
+		available = {
+			hidden_trigger = { always = no }
+		}
+		timeout_effect = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 12000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 1000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
+			add_fuel = 150000
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	sov_larp_emergency_frontline_mobilization = {
+		icon = sov_larp_defend
+		allowed = { original_tag = SOV }
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = SOV_siberian_reserves
+			has_war_with = GER
+		}
+		available = {
+			has_war_with = GER
+			surrender_progress > 0.25
+		}
+		complete_effect = {
+			sov_spawn_frontline_reserves_effect = yes
+			add_manpower = 300000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 10000 producer = SOV }
+		}
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	sov_larp_decision_slacken_infantry = {
+		icon = sov_larp_party
+		allowed = { original_tag = SOV }
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = SOV_siberian_reserves
+			has_war_with = GER
+		}
+		available = {
+			has_war_with = GER
+			surrender_progress > 0.20
+		}
+		complete_effect = {
+			add_ideas = sov_larp_slacken_inf_idea
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	sov_larp_decision_slacken_armor = {
+		icon = sov_larp_evacuation
+		allowed = { original_tag = SOV }
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			has_completed_focus = SOV_siberian_reserves
+			has_war_with = GER
+		}
+		available = {
+			has_war_with = GER
+			surrender_progress > 0.25
+		}
+		complete_effect = {
+			add_ideas = sov_larp_slacken_armor_idea
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	sov_larp_decision_winter_counteroffensive = {
+		icon = sov_larp_winter_war
+		allowed = { original_tag = SOV }
+		cost = 25
+		days_remove = 90
+		days_re_enable = 240
+		visible = {
+			has_war_with = GER
+			OR = {
+				has_completed_focus = SOV_great_patriotic_war
+				has_completed_focus = SOV_order_270_shtrafbats
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_winter_window_tt
+				OR = {
+					AND = { date > 1941.11.1 date < 1942.3.1 }
+					AND = { date > 1942.11.1 date < 1943.3.1 }
+					AND = { date > 1943.11.1 date < 1944.3.1 }
+					AND = { date > 1944.11.1 date < 1945.3.1 }
+					AND = { date > 1945.11.1 date < 1946.3.1 }
+				}
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_off_winter_idea }
+				remove_ideas = sov_larp_off_winter_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			add_timed_idea = { idea = sov_larp_off_winter_idea days = 90 }
+			army_experience = 40
+			if = {
+				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
+				custom_effect_tooltip = sov_larp_halve_invasion_shock_tt
+				hidden_effect = {
+					multiply_variable = { sov_larp_shock_org = 0.5 }
+					multiply_variable = { sov_larp_shock_defence = 0.5 }
+					multiply_variable = { sov_larp_shock_planning = 0.5 }
+					multiply_variable = { sov_larp_shock_cp = 0.5 }
+					multiply_variable = { sov_larp_shock_air = 0.5 }
+					force_update_dynamic_modifier = yes
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 25
+		}
+	}
+
+	sov_larp_decision_operation_spark = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 90
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			55 = { is_controlled_by = ROOT }
+			OR = {
+				has_completed_focus = SOV_hero_cities_fortress
+				date > 1942.9.1
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_spark_leningrad_idea }
+				remove_ideas = sov_larp_op_spark_leningrad_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_spark_launched
+			add_timed_idea = { idea = sov_larp_op_spark_leningrad_idea days = 90 }
+			army_experience = 40
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_to_variable = { sov_north_meter = 35 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 20
+		}
+	}
+
+	sov_larp_decision_operation_uranus = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 35
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			OR = {
+				has_completed_focus = SOV_order_227
+				date > 1942.10.1
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_uranus_encirclement_idea }
+				remove_ideas = sov_larp_op_uranus_encirclement_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_uranus_launched
+			add_timed_idea = { idea = sov_larp_op_uranus_encirclement_idea days = 120 }
+			army_experience = 50
+			add_command_power = 45
+			add_to_variable = { sov_south_meter = 40 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 25
+		}
+	}
+
+	sov_larp_decision_dnieper_offensive = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 35
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			OR = {
+				has_country_flag = sov_larp_op_uranus_launched
+				has_completed_focus = SOV_defence_in_depth_kursk
+				date > 1943.7.1
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_dnieper_crossing_idea }
+				remove_ideas = sov_larp_op_dnieper_crossing_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_dnieper_launched
+			add_timed_idea = { idea = sov_larp_op_dnieper_crossing_idea days = 120 }
+			army_experience = 45
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 800 producer = SOV }
+			add_to_variable = { sov_south_meter = 35 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 25
+		}
+	}
+
+	sov_larp_decision_operation_bagration = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			OR = {
+				has_completed_focus = SOV_learn_from_losses
+				date > 1944.4.1
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_bagration_maskirovka_idea }
+				remove_ideas = sov_larp_op_bagration_maskirovka_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_bagration_launched
+			add_timed_idea = { idea = sov_larp_op_bagration_maskirovka_idea days = 120 }
+			army_experience = 60
+			air_experience = 50
+			add_command_power = 50
+			add_to_variable = { sov_center_meter = 50 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	sov_larp_decision_vistula_oder = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			OR = {
+				has_country_flag = sov_larp_op_bagration_launched
+				date > 1944.11.1
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_vistula_oder_idea }
+				remove_ideas = sov_larp_op_vistula_oder_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_vistula_launched
+			add_timed_idea = { idea = sov_larp_op_vistula_oder_idea days = 120 }
+			army_experience = 55
+			add_fuel = 250000
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 1000 producer = SOV }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	sov_larp_decision_berlin_offensive = {
+		icon = sov_larp_liberate
+		allowed = { original_tag = SOV }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 150
+		visible = {
+			has_war_with = GER
+		}
+		available = {
+			OR = {
+				has_country_flag = sov_larp_op_vistula_launched
+				has_completed_focus = SOV_learn_from_losses
+			}
+			OR = {
+				date > 1945.1.1
+				215 = { is_controlled_by = ROOT }
+				165 = { is_controlled_by = ROOT }
+				367 = { is_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = sov_larp_no_grand_offensive_active_tt
+				NOT = { has_country_flag = sov_larp_grand_offensive_active }
+			}
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = GER }
+		}
+		cancel_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+			if = {
+				limit = { has_idea = sov_larp_op_berlin_storm_idea }
+				remove_ideas = sov_larp_op_berlin_storm_idea
+			}
+		}
+		complete_effect = {
+			set_country_flag = sov_larp_grand_offensive_active
+			set_country_flag = sov_larp_op_berlin_launched
+			add_timed_idea = { idea = sov_larp_op_berlin_storm_idea days = 150 }
+			army_experience = 75
+			air_experience = 50
+			add_war_support = 0.10
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 250 producer = SOV }
+		}
+		remove_effect = {
+			clr_country_flag = sov_larp_grand_offensive_active
+		}
+		ai_will_do = {
+			factor = 35
 		}
 	}
 }
@@ -2256,11 +2712,7 @@ sov_larp_propaganda_category = {
 		allowed = { original_tag = SOV }
 		available = {
 			sov_larp_at_war_with_germany = yes
-			OR = {
-				has_completed_focus = SOV_defence_of_leningrad
-				has_completed_focus = SOV_defence_of_moscow
-				has_completed_focus = SOV_defence_of_stalingrad
-			}
+			has_completed_focus = SOV_hero_cities_fortress
 			NOT = { has_idea = sov_larp_prop_hero_cities_idea }
 		}
 		complete_effect = {
@@ -2280,8 +2732,8 @@ sov_larp_propaganda_category = {
 		available = {
 			sov_larp_at_war_with_germany = yes
 			OR = {
-				has_completed_focus = SOV_operation_bagration
-				has_completed_focus = SOV_road_to_berlin
+				has_country_flag = sov_larp_op_bagration_launched
+				has_completed_focus = SOV_learn_from_losses
 				date > 1944.1.1
 			}
 			NOT = { has_idea = sov_larp_prop_forward_berlin_idea }

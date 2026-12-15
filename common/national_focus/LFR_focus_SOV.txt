@@ -5464,9 +5464,9 @@ focus_tree = {
 		id = SOV_great_patriotic_war
 		icon = GFX_sov_larp_focus_beaten_not_defeated
 		text_icon = LFR_keystone_focus_style
-		x = 86
+		x = 85
 		y = 0
-		cost = 14
+		cost = 7
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
 			OR = {
@@ -5475,67 +5475,14 @@ focus_tree = {
 			}
 		}
 		ai_will_do = {
-			factor = 12
+			factor = 15
 		}
 		completion_reward = {
-			add_war_support = 0.15
-			add_stability = 0.08
-			add_manpower = 400000
-			add_command_power = 50
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
-			add_to_variable = { sov_larp_ra_morale = 0.04 tooltip = army_morale_factor_tt }
-			hidden_effect = { set_country_flag = sov_larp_gpw_declared }
-			custom_effect_tooltip = sov_larp_gpw_unlock_tt
-		}
-	}
-
-	focus = {
-		id = SOV_state_defence_committee
-		icon = GFX_sov_larp_focus_mobilization_plan
-		text_icon = LFR_soviet_focus_style
-		x = 82
-		y = 1
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_great_patriotic_war }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_country_leader_trait = sov_larp_supreme_commander_gko_trait
-			add_political_power = 50
-			add_command_power = 50
-			209 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_retrieve_stalin_dacha
-		icon = GFX_sov_larp_focus_loyalty_stalin
-		text_icon = LFR_soviet_focus_style
-		x = 86
-		y = 1
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_great_patriotic_war }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_political_power = 40
-			add_command_power = 45
-			add_stability = 0.10
-			add_war_support = 0.10
-			add_manpower = 150000
+			add_war_support = 0.20
+			add_stability = 0.15
+			add_manpower = 500000
+			add_command_power = 75
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 15000 producer = SOV }
 			if = {
 				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
 				custom_effect_tooltip = sov_larp_halve_invasion_shock_tt
@@ -5549,9 +5496,69 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
-			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.05 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.05 tooltip = army_org_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_gpw_declared }
+			custom_effect_tooltip = sov_larp_gpw_unlock_tt
+		}
+	}
+
+	focus = {
+		id = SOV_state_defence_committee
+		icon = GFX_sov_larp_focus_mobilization_plan
+		text_icon = LFR_soviet_focus_style
+		x = 81
+		y = 1
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = SOV_great_patriotic_war }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_country_leader_trait = sov_larp_supreme_commander_gko_trait
+			add_ideas = sov_larp_gko_idea
+			add_offsite_building = { type = arms_factory level = 15 }
+			add_political_power = 75
+			add_command_power = 50
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_repair = 0.15 tooltip = industry_repair_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_scorched_earth_unlocked }
+			custom_effect_tooltip = sov_larp_scorched_earth_tt
+		}
+	}
+
+	focus = {
+		id = SOV_order_270_shtrafbats
+		icon = GFX_sov_larp_focus_penal_battalions
+		text_icon = LFR_soviet_focus_style
+		x = 85
+		y = 1
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = SOV_great_patriotic_war }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
+				remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
+			}
+			add_timed_idea = { idea = sov_larp_order_270_surge_idea days = 200 }
+			add_ideas = sov_larp_shtrafbats_idea
+			add_manpower = 400000
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_command_power = 45
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.05 tooltip = land_reinforce_rate_tt }
 		}
 	}
 
@@ -5559,7 +5566,7 @@ focus_tree = {
 		id = SOV_allied_lend_lease
 		icon = GFX_sov_larp_focus_funds_for_the_cause
 		text_icon = LFR_soviet_focus_style
-		x = 90
+		x = 89
 		y = 1
 		cost = 14
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
@@ -5569,35 +5576,47 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_lend_lease_idea
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
-			add_fuel = 180000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 15000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 1000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 2000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 120 producer = SOV }
+			add_fuel = 250000
+			custom_effect_tooltip = sov_larp_murmansk_convoys_unlock_tt
 		}
 	}
 
 	focus = {
-		id = SOV_scorched_earth
-		icon = GFX_sov_larp_focus_desperate_measures
+		id = SOV_everything_for_the_front
+		icon = GFX_sov_larp_focus_war_economy
 		text_icon = LFR_soviet_focus_style
 		x = 80
 		y = 2
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = SOV_state_defence_committee }
 		ai_will_do = {
-			factor = 8
+			factor = 10
 		}
 		completion_reward = {
-			add_war_support = 0.06
-			add_command_power = 30
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = SOV }
+			add_ideas = sov_larp_coordinate_war_industry_idea
+			add_ideas = sov_larp_kuybyshev_reserve_capital_idea
+			add_offsite_building = { type = industrial_complex level = 10 }
+			add_offsite_building = { type = arms_factory level = 15 }
+			add_research_slot = 1
+			218 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+			300 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_repair = 0.08 tooltip = industry_repair_factor_tt }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
-			hidden_effect = { set_country_flag = sov_larp_scorched_earth_unlocked }
-			custom_effect_tooltip = sov_larp_scorched_earth_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.05 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -5607,7 +5626,7 @@ focus_tree = {
 		text_icon = LFR_soviet_focus_style
 		x = 82
 		y = 2
-		cost = 21
+		cost = 14
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = SOV_state_defence_committee }
 		ai_will_do = {
@@ -5615,88 +5634,158 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_dynamic_modifier = { modifier = sov_larp_partisan_movement }
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = SOV }
-			add_to_variable = { sov_partisan_readiness = 30 tooltip = sov_partisan_readiness_tt }
+			add_ideas = sov_larp_trophy_depots_idea
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 300 producer = SOV }
+			add_fuel = 200000
+			add_to_variable = { sov_partisan_readiness = 50 tooltip = sov_partisan_readiness_tt }
 			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
-			hidden_effect = { set_country_flag = sov_larp_partisans_active }
+			hidden_effect = {
+				set_country_flag = sov_larp_partisans_active
+				set_country_flag = sov_larp_raid_rail_war_unlocked
+				set_country_flag = sov_larp_raid_concert_unlocked
+			}
+			custom_effect_tooltip = sov_larp_partisan_raids_unlock_tt
 		}
 	}
 
 	focus = {
-		id = SOV_everything_for_the_front
-		icon = GFX_sov_larp_focus_war_economy
+		id = SOV_hero_cities_fortress
+		icon = GFX_sov_larp_focus_defense_of_moscow
 		text_icon = LFR_soviet_focus_style
 		x = 84
 		y = 2
 		cost = 14
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_state_defence_committee }
-		prerequisite = { focus = SOV_retrieve_stalin_dacha }
+		prerequisite = { focus = SOV_order_270_shtrafbats }
+		available = {
+			has_war = yes
+		}
 		ai_will_do = {
-			factor = 8
+			factor = 10
 		}
 		completion_reward = {
-			218 = {
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			if = {
+				limit = { 55 = { is_controlled_by = ROOT } }
+				55 = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
+						add_dynamic_modifier = { modifier = sov_larp_city_fortress }
+					}
+					add_building_construction = { type = bunker level = 5 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 9985 }
+					sov_spawn_hero_city_militia_effect = yes
+				}
 			}
-			300 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			if = {
+				limit = { 209 = { is_controlled_by = ROOT } }
+				209 = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
+						add_dynamic_modifier = { modifier = sov_larp_city_fortress }
+					}
+					add_building_construction = { type = bunker level = 5 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					sov_spawn_hero_city_militia_effect = yes
+				}
 			}
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			if = {
+				limit = { 271 = { is_controlled_by = ROOT } }
+				271 = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
+						add_dynamic_modifier = { modifier = sov_larp_city_fortress }
+					}
+					add_building_construction = { type = bunker level = 5 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					sov_spawn_hero_city_militia_effect = yes
+				}
+			}
+			add_war_support = 0.10
+			add_to_variable = { sov_north_meter = 30 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+			add_to_variable = { sov_center_meter = 30 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+			add_to_variable = { sov_south_meter = 30 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_out_of_supply = -0.15 tooltip = out_of_supply_factor_tt }
 		}
 	}
 
 	focus = {
-		id = SOV_order_270_shtrafbats
-		icon = GFX_sov_larp_focus_penal_battalions
+		id = SOV_siberian_reserves
+		icon = GFX_sov_larp_focus_winter_warfare
 		text_icon = LFR_soviet_focus_style
 		x = 86
 		y = 2
 		cost = 14
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_retrieve_stalin_dacha }
+		prerequisite = { focus = SOV_order_270_shtrafbats }
 		ai_will_do = {
-			factor = 8
+			factor = 10
 		}
 		completion_reward = {
-			add_ideas = sov_larp_shtrafbats_idea
-			add_manpower = 300000
-			add_war_support = 0.06
+			add_ideas = sov_larp_siberian_reserves_idea
+			sov_spawn_siberian_army_effect = yes
+			add_manpower = 750000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 12000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 500 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 400 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1000 producer = SOV }
+			add_to_variable = { sov_stavka_reserves = 4 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_reinforce = 0.04 tooltip = land_reinforce_rate_tt }
-			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_nkvd_frontier_divisions
-		icon = GFX_sov_larp_focus_barrier_troops
-		text_icon = LFR_soviet_focus_style
-		x = 88
-		y = 2
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_retrieve_stalin_dacha }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_manpower = 200000
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = SOV }
-			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 200 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_core_defence = 0.04 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_conscription = 0.10 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_training = -0.15 tooltip = sov_larp_training_time_army_tt }
 			add_to_variable = { sov_larp_ra_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = sov_larp_emergency_reserves_unlock_tt
 		}
 	}
 
 	focus = {
 		id = SOV_murmansk_persian_corridors
 		icon = GFX_sov_larp_focus_northern_ports
+		text_icon = LFR_soviet_focus_style
+		x = 88
+		y = 2
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = SOV_allied_lend_lease }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			160 = {
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			15 = {
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+				add_resource = { type = oil amount = 120 }
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 20000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 2500 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 3000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 2000 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 150 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { sov_larp_ra_out_of_supply = -0.20 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SOV_studebaker_logistics
+		icon = GFX_sov_larp_focus_truck
 		text_icon = LFR_soviet_focus_style
 		x = 90
 		y = 2
@@ -5708,376 +5797,25 @@ focus_tree = {
 		}
 		completion_reward = {
 			160 = {
-				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				add_resource = { type = rubber amount = 40 }
+				add_resource = { type = aluminium amount = 30 }
 			}
-			15 = {
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			218 = {
+				add_resource = { type = rubber amount = 40 }
+				add_resource = { type = aluminium amount = 30 }
 			}
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_rocket_artillery_1_equipment amount = 300 producer = SOV }
 			add_equipment_to_stockpile = { type = train_1_equipment amount = 100 producer = SOV }
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 450 producer = SOV }
+			add_fuel = 250000
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_gain = 0.15 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.075 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.075 tooltip = research_speed_factor_tt }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_defence_of_leningrad
-		icon = GFX_sov_larp_focus_road_of_life
-		text_icon = LFR_soviet_focus_style
-		x = 80
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_scorched_earth }
-		available = {
-			has_war = yes
-			55 = { is_controlled_by = ROOT }
-		}
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			55 = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
-					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
-				}
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				sov_spawn_hero_city_militia_effect = yes
-			}
-			add_war_support = 0.05
-			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
-			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
-		}
-	}
-
-	focus = {
-		id = SOV_defence_of_moscow
-		icon = GFX_sov_larp_focus_defense_of_moscow
-		text_icon = LFR_soviet_focus_style
-		x = 82
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_partisan_movement }
-		prerequisite = { focus = SOV_everything_for_the_front }
-		available = {
-			has_war = yes
-			209 = { is_controlled_by = ROOT }
-		}
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			209 = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
-					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
-				}
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
-				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
-				sov_spawn_hero_city_militia_effect = yes
-			}
-			add_war_support = 0.06
-			add_to_variable = { sov_center_meter = 25 tooltip = sov_center_meter_gain_tt }
-			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
-		}
-	}
-
-	focus = {
-		id = SOV_defence_of_stalingrad
-		icon = GFX_sov_larp_focus_iron_wall
-		text_icon = LFR_soviet_focus_style
-		x = 84
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_everything_for_the_front }
-		available = {
-			has_war = yes
-			271 = { is_controlled_by = ROOT }
-		}
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			271 = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
-					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
-				}
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				sov_spawn_hero_city_militia_effect = yes
-			}
-			add_war_support = 0.06
-			add_to_variable = { sov_south_meter = 25 tooltip = sov_south_meter_gain_tt }
-			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
-		}
-	}
-
-	focus = {
-		id = SOV_siberian_reserves
-		icon = GFX_sov_larp_focus_winter_warfare
-		text_icon = LFR_soviet_focus_style
-		x = 86
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_order_270_shtrafbats }
-		prerequisite = { focus = SOV_nkvd_frontier_divisions }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_ideas = sov_larp_siberian_reserves_idea
-			sov_stavka_spawn_siberian_corps_effect = yes
-			add_manpower = 250000
-			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
-			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
-		}
-	}
-
-	focus = {
-		id = SOV_relocate_to_kuybyshev
-		icon = GFX_sov_larp_focus_move_industry_urals
-		text_icon = LFR_soviet_focus_style
-		x = 88
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_nkvd_frontier_divisions }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_ideas = sov_larp_kuybyshev_reserve_capital_idea
-			300 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-			}
-			add_political_power = 30
-			add_stability = 0.08
-		}
-	}
-
-	focus = {
-		id = SOV_studebaker_logistics
-		icon = GFX_sov_larp_focus_truck
-		text_icon = LFR_soviet_focus_style
-		x = 90
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_murmansk_persian_corridors }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 900 producer = SOV }
-			add_equipment_to_stockpile = { type = motorised_rocket_artillery_1_equipment amount = 120 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
-			add_to_variable = { sov_larp_ra_speed = 0.04 tooltip = army_speed_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_road_of_life
-		icon = GFX_sov_larp_focus_road_of_life
-		text_icon = LFR_soviet_focus_style
-		x = 80
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_defence_of_leningrad }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			55 = {
-				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
-				add_building_construction = { type = supply_node level = 1 instant_build = yes province = 9985 }
-			}
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
-			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
-			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_out_of_supply = -0.09 tooltip = out_of_supply_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_winter_counteroffensive
-		icon = GFX_sov_larp_focus_winter_warfare
-		text_icon = LFR_soviet_focus_style
-		x = 82
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_defence_of_moscow }
-		prerequisite = { focus = SOV_siberian_reserves }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_dynamic_modifier = { modifier = sov_larp_winter_offensive days = 120 }
-			army_experience = 45
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_winter = -0.08 tooltip = winter_attrition_factor_tt }
-			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_order_227
-		icon = GFX_sov_larp_focus_barrier_troops
-		text_icon = LFR_soviet_focus_style
-		x = 84
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_defence_of_stalingrad }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_ideas = sov_larp_order_227_idea
-			add_manpower = 350000
-			add_war_support = 0.10
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
-			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_second_wave_mobilization
-		icon = GFX_sov_larp_focus_mobilization_plan
-		text_icon = LFR_soviet_focus_style
-		x = 86
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_siberian_reserves }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_manpower = 600000
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = SOV }
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_conscription = 0.08 tooltip = conscription_factor_tt }
-			add_to_variable = { sov_larp_ra_training = -0.08 tooltip = sov_larp_training_time_army_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_learn_from_losses
-		icon = GFX_sov_larp_focus_lessons_of_war
-		text_icon = LFR_soviet_focus_style
-		x = 88
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_relocate_to_kuybyshev }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			army_experience = 65
-			air_experience = 45
-			if = {
-				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
-				remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
-			}
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_org_regain = 0.08 tooltip = army_org_regain_tt }
-			add_to_variable = { sov_larp_ra_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_allied_technical_assistance
-		icon = GFX_sov_larp_focus_synthetic_rubber
-		text_icon = LFR_soviet_focus_style
-		x = 90
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_studebaker_logistics }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			160 = {
-				add_resource = { type = rubber amount = 36 }
-				add_resource = { type = aluminium amount = 24 }
-			}
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = SOV }
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
-			add_fuel = 200000
-		}
-	}
-
-	focus = {
-		id = SOV_operation_spark_leningrad
-		icon = GFX_sov_larp_focus_glory_red_army_alt
-		text_icon = LFR_soviet_focus_style
-		x = 81
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_road_of_life }
-		prerequisite = { focus = SOV_winter_counteroffensive }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_spark_leningrad_idea days = 150 }
-			army_experience = 40
-			add_stability = 0.06
-			add_war_support = 0.06
-			add_to_variable = { sov_north_meter = 35 tooltip = sov_north_meter_gain_tt }
-			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_operation_uranus
-		icon = GFX_sov_larp_focus_glory_red_army
-		text_icon = LFR_soviet_focus_style
-		x = 84
-		y = 5
-		cost = 28
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_winter_counteroffensive }
-		prerequisite = { focus = SOV_order_227 }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_uranus_encirclement_idea days = 150 }
-			army_experience = 55
-			add_command_power = 45
-			add_to_variable = { sov_south_meter = 40 tooltip = sov_south_meter_gain_tt }
-			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -6085,198 +5823,125 @@ focus_tree = {
 		id = SOV_defence_in_depth_kursk
 		icon = GFX_sov_larp_focus_heavy_tank
 		text_icon = LFR_soviet_focus_style
-		x = 87
-		y = 5
+		x = 81
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_second_wave_mobilization }
-		prerequisite = { focus = SOV_learn_from_losses }
+		prerequisite = { focus = SOV_everything_for_the_front }
+		prerequisite = { focus = SOV_partisan_movement }
 		ai_will_do = {
-			factor = 5
+			factor = 8
 		}
 		completion_reward = {
 			add_ideas = sov_larp_kursk_defence_idea
-			274 = {
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
-				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			add_offsite_building = { type = arms_factory level = 15 }
+			if = {
+				limit = { 274 = { is_controlled_by = ROOT } }
+				274 = {
+					add_building_construction = { type = bunker level = 5 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+				}
 			}
-			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 350 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 600 producer = SOV }
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 400 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_dig_in = 0.07 tooltip = max_dig_in_factor_tt }
-			add_to_variable = { sov_larp_ra_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
 	focus = {
-		id = SOV_raid_rail_war
-		icon = GFX_sov_larp_focus_railroad
-		text_icon = LFR_soviet_focus_style
-		x = 82
-		y = 6
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = SOV_operation_spark_leningrad }
-		prerequisite = { focus = SOV_operation_uranus }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_partisan_offensive_idea days = 90 }
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = SOV }
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 450 producer = SOV }
-			add_to_variable = { sov_partisan_readiness = 35 tooltip = sov_partisan_readiness_tt }
-			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
-			hidden_effect = { set_country_flag = sov_larp_raid_rail_war_unlocked }
-			custom_effect_tooltip = sov_larp_raid_rail_war_unlock_tt
-		}
-	}
-
-	focus = {
-		id = SOV_dnieper_offensive
-		icon = GFX_sov_larp_focus_westward_bound
+		id = SOV_order_227
+		icon = GFX_sov_larp_focus_barrier_troops
 		text_icon = LFR_soviet_focus_style
 		x = 85
-		y = 6
-		cost = 28
+		y = 3
+		cost = 14
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_operation_uranus }
-		prerequisite = { focus = SOV_defence_in_depth_kursk }
+		prerequisite = { focus = SOV_hero_cities_fortress }
+		prerequisite = { focus = SOV_siberian_reserves }
 		ai_will_do = {
-			factor = 5
+			factor = 10
 		}
 		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_dnieper_crossing_idea days = 150 }
-			army_experience = 45
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
-			add_to_variable = { sov_south_meter = 35 tooltip = sov_south_meter_gain_tt }
-			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			add_ideas = sov_larp_order_227_idea
+			add_manpower = 600000
+			add_war_support = 0.15
+			add_command_power = 50
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_river = -0.09 tooltip = sov_larp_river_crossing_tt }
-			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_org_regain = 0.10 tooltip = army_org_regain_tt }
 		}
 	}
 
 	focus = {
-		id = SOV_captured_trophy_depots
-		icon = GFX_sov_larp_focus_state_reserves
+		id = SOV_allied_technical_assistance
+		icon = GFX_sov_larp_focus_synthetic_rubber
 		text_icon = LFR_soviet_focus_style
-		x = 88
-		y = 6
+		x = 89
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_defence_in_depth_kursk }
+		prerequisite = { focus = SOV_murmansk_persian_corridors }
+		prerequisite = { focus = SOV_studebaker_logistics }
 		ai_will_do = {
-			factor = 5
+			factor = 8
 		}
 		completion_reward = {
-			add_ideas = sov_larp_trophy_depots_idea
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 400 producer = SOV }
-			add_fuel = 180000
-		}
-	}
-
-	focus = {
-		id = SOV_raid_operation_concert
-		icon = GFX_sov_larp_focus_uprisings
-		text_icon = LFR_soviet_focus_style
-		x = 83
-		y = 7
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = SOV_raid_rail_war }
-		prerequisite = { focus = SOV_dnieper_offensive }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_partisan_offensive_idea days = 90 }
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
-			add_to_variable = { sov_partisan_readiness = 35 tooltip = sov_partisan_readiness_tt }
-			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
-			hidden_effect = { set_country_flag = sov_larp_raid_concert_unlocked }
-			custom_effect_tooltip = sov_larp_raid_concert_unlock_tt
-		}
-	}
-
-	focus = {
-		id = SOV_operation_bagration
-		icon = GFX_sov_larp_focus_will_know_fear
-		text_icon = LFR_soviet_focus_style
-		x = 86
-		y = 7
-		cost = 28
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_dnieper_offensive }
-		prerequisite = { focus = SOV_captured_trophy_depots }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_bagration_maskirovka_idea days = 150 }
-			army_experience = 60
-			air_experience = 45
-			add_command_power = 50
-			add_to_variable = { sov_center_meter = 45 tooltip = sov_center_meter_gain_tt }
-			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 2500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_rocket_artillery_1_equipment amount = 400 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1000 producer = SOV }
+			add_fuel = 300000
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.10 tooltip = production_speed_buildings_factor_tt }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
-			add_to_variable = { sov_larp_ra_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_vistula_oder_thunder
-		icon = GFX_sov_larp_focus_glory_red_army_alt
-		text_icon = LFR_soviet_focus_style
-		x = 86
-		y = 8
-		cost = 28
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_raid_operation_concert }
-		prerequisite = { focus = SOV_operation_bagration }
-		ai_will_do = {
-			factor = 5
-		}
-		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_vistula_oder_idea days = 150 }
-			army_experience = 55
-			add_fuel = 200000
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
-			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
 			add_to_variable = { sov_larp_ra_speed = 0.05 tooltip = army_speed_factor_tt }
-			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
-			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
 	focus = {
-		id = SOV_road_to_berlin
-		icon = GFX_sov_larp_focus_soviet_hegemony
+		id = SOV_learn_from_losses
+		icon = GFX_sov_larp_focus_will_know_fear
 		text_icon = LFR_keystone_focus_style
-		x = 86
-		y = 9
+		x = 85
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		prerequisite = { focus = SOV_vistula_oder_thunder }
-		available = {
-			sov_larp_at_war_with_germany = yes
-		}
+		prerequisite = { focus = SOV_order_227 }
+		prerequisite = { focus = SOV_defence_in_depth_kursk focus = SOV_allied_technical_assistance }
 		ai_will_do = {
-			factor = 5
+			factor = 12
 		}
 		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_berlin_storm_idea days = 180 }
-			army_experience = 75
-			air_experience = 50
-			add_war_support = 0.10
-			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 150 producer = SOV }
+			army_experience = 100
+			air_experience = 75
+			add_command_power = 75
+			every_army_leader = {
+				add_attack = 1
+				add_defense = 1
+			}
+			unlock_tactic = tactic_breakthrough
+			unlock_tactic = tactic_planned_attack
+			if = {
+				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
+				remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.08 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.15 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.10 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { sov_larp_ra_river = -0.15 tooltip = sov_larp_river_crossing_tt }
+			custom_effect_tooltip = sov_larp_late_offensives_unlock_tt
 		}
 	}
 
