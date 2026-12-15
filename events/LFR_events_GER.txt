@@ -1446,3 +1446,315 @@ country_event = {
 		add_to_variable = { GER_mefo_bills_resistance_target = 0.08 tooltip = resistance_target_tt }
 	}
 }
+
+### OAK / BFFU Politische Events, Todt-Wende & Winterkrise 1941 ###
+
+country_event = {
+	id = lfr_ger.50
+	title = lfr_ger.50.t
+	desc = lfr_ger.50.d
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.50.a
+		add_stability = 0.05
+		add_political_power = 50
+		GER_bop_shift_wehrmacht_small = yes
+	}
+
+	option = {
+		name = lfr_ger.50.b
+		add_war_support = 0.05
+		add_political_power = 25
+		GER_bop_shift_party_small = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.51
+	title = lfr_ger.51.t
+	desc = lfr_ger.51.d
+	picture = GFX_report_event_german_inspect_troops
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.51.a
+		add_command_power = 25
+		army_experience = 15
+		GER_bop_shift_party_small = yes
+	}
+
+	option = {
+		name = lfr_ger.51.b
+		add_stability = 0.04
+		army_experience = 20
+		GER_bop_shift_wehrmacht_small = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.52
+	title = lfr_ger.52.t
+	desc = lfr_ger.52.d
+	picture = GFX_report_event_german_italian_pact
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.52.a
+		add_political_power = 30
+		if = {
+			limit = {
+				ITA = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			ITA = {
+				add_opinion_modifier = { target = ROOT modifier = GER_axis_trade_partner }
+				add_war_support = 0.05
+				army_experience = 15
+			}
+		}
+	}
+}
+
+country_event = {
+	id = lfr_ger.53
+	title = lfr_ger.53.t
+	desc = lfr_ger.53.d
+	picture = GFX_report_event_german_reichstag_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.53.a
+		add_war_support = 0.05
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = lfr_ger.54
+	title = lfr_ger.54.t
+	desc = lfr_ger.54.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.54.a
+		every_country = {
+			limit = {
+				OR = {
+					tag = HUN
+					tag = ROM
+					tag = BUL
+				}
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+			add_opinion_modifier = { target = ROOT modifier = GER_axis_trade_partner }
+			add_political_power = 35
+			army_experience = 15
+		}
+	}
+}
+
+country_event = {
+	id = lfr_ger.55
+	title = lfr_ger.55.t
+	desc = lfr_ger.55.d
+	picture = GFX_report_event_german_volunteers
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.55.a
+		army_experience = 25
+		air_experience = 20
+		if = {
+			limit = {
+				SPR = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			SPR = {
+				add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = 1500 producer = GER }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = lfr_ger.56
+	title = lfr_ger.56.t
+	desc = lfr_ger.56.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.56.a
+		add_stability = 0.05
+		add_political_power = 40
+		GER_bop_shift_wehrmacht_medium = yes
+	}
+
+	option = {
+		name = lfr_ger.56.b
+		add_war_support = 0.05
+		add_command_power = 30
+		GER_bop_shift_wehrmacht_small = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.57
+	title = lfr_ger.57.t
+	desc = lfr_ger.57.d
+	picture = GFX_report_event_generic_rally2
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.57.a
+		add_political_power = 75
+		add_war_support = 0.05
+		GER_bop_shift_party_medium = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.58
+	title = lfr_ger.58.t
+	desc = lfr_ger.58.d
+	picture = GFX_report_event_german_troops_paris
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.58.a
+		add_fuel = 40000
+		add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = 2500 producer = FRA }
+		add_equipment_to_stockpile = { type = artillery_archetype amount = 200 producer = FRA }
+	}
+}
+
+country_event = {
+	id = lfr_ger.59
+	title = lfr_ger.59.t
+	desc = lfr_ger.59.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.59.a
+		army_experience = 25
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_acclimatization_hot_climate_gain_factor = 0.15 tooltip = acclimatization_hot_climate_gain_factor_tt }
+		add_to_variable = { GER_wehrmacht_supply_consumption_factor = -0.02 tooltip = supply_consumption_factor_tt }
+	}
+}
+
+country_event = {
+	id = lfr_ger.60
+	title = lfr_ger.60.t
+	desc = lfr_ger.60.d
+	picture = GFX_report_event_german_reichstag_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.60.a
+		add_political_power = 50
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.04 tooltip = industrial_capacity_factory_tt }
+		GER_bop_shift_party_small = yes
+	}
+
+	option = {
+		name = lfr_ger.60.b
+		add_stability = 0.05
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		add_to_variable = { GER_wehrmacht_resistance_target = -0.05 tooltip = resistance_target_tt }
+		GER_bop_shift_wehrmacht_small = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.61
+	title = lfr_ger.61.t
+	desc = lfr_ger.61.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.61.a
+		add_manpower = 150000
+		add_war_support = 0.05
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = lfr_ger.62
+	title = lfr_ger.62.t
+	desc = lfr_ger.62.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.62.a
+		add_political_power = 50
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		add_to_variable = { GER_mefo_bills_production_speed_bunker_factor = 0.08 tooltip = production_speed_bunker_factor_tt }
+	}
+
+	option = {
+		name = lfr_ger.62.b
+		add_command_power = 25
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+	}
+}
+
+country_event = {
+	id = lfr_ger.63
+	title = lfr_ger.63.t
+	desc = lfr_ger.63.d
+	picture = GFX_report_event_german_inspect_troops
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.63.a
+		add_stability = -0.03
+		add_command_power = 30
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_max_dig_in = 3 tooltip = max_dig_in_tt }
+		add_to_variable = { GER_barb_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+		GER_bop_shift_party_small = yes
+	}
+
+	option = {
+		name = lfr_ger.63.b
+		add_political_power = -40
+		army_experience = 25
+		GER_barbarossa_dynamic_modifier_tt = yes
+		add_to_variable = { GER_barb_winter_attrition_factor = -0.10 tooltip = winter_attrition_factor_tt }
+		add_to_variable = { GER_barb_supply_consumption_factor = -0.04 tooltip = supply_consumption_factor_tt }
+		GER_bop_shift_wehrmacht_small = yes
+	}
+}
+
+country_event = {
+	id = lfr_ger.64
+	title = lfr_ger.64.t
+	desc = lfr_ger.64.d
+	picture = GFX_report_event_germany_victory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ger.64.a
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
