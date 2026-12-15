@@ -399,6 +399,94 @@ VertexShader =
 		}
 	]]
 
+	MainCode VertexPdxMeshTornado
+	[[
+		VS_OUTPUT_PDXMESHSTANDARD main( const VS_INPUT_PDXMESHSTANDARD v )
+		{
+			VS_OUTPUT_PDXMESHSTANDARD Out;
+
+			float localY = max( v.vPosition.y, 0.0f );
+			float hNorm = saturate( localY / 2.65f );
+			float swayPhase = vGlobalTime * 2.15f - hNorm * 3.40f;
+			float swayAmp = 0.045f * hNorm * hNorm;
+			float3 vLocalPos = v.vPosition.xyz;
+			vLocalPos.x += sin( swayPhase ) * swayAmp;
+			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
+
+			float4 vPosition = float4( vLocalPos, 1.0f );
+			Out.vNormal = SafeNormalize( mul( CastTo3x3( WorldMatrix ), v.vNormal ), float3( 0.0f, 1.0f, 0.0f ) );
+			Out.vTangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), v.vTangent.xyz ), float3( 1.0f, 0.0f, 0.0f ) );
+			Out.vBitangent = SafeNormalize( cross( Out.vNormal, Out.vTangent ) * v.vTangent.w, float3( 0.0f, 0.0f, 1.0f ) );
+
+			Out.vPosition = mul( WorldMatrix, vPosition );
+			Out.vPos_Height.xyz = Out.vPosition.xyz;
+			Out.vPos_Height.w = localY;
+			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
+			Out.vPos_Height /= wScale;
+			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
+
+			Out.vUV0 = v.vUV0;
+			Out.vUV1 = float2( hNorm, saturate( length( v.vPosition.xz ) ) );
+
+			return Out;
+		}
+	]]
+
+	MainCode VertexPdxMeshTornadoSkinned
+	[[
+		VS_OUTPUT_PDXMESHSTANDARD main( const VS_INPUT_PDXMESHSTANDARD_SKINNED v )
+		{
+			VS_OUTPUT_PDXMESHSTANDARD Out;
+
+			float localY = max( v.vPosition.y, 0.0f );
+			float hNorm = saturate( localY / 2.65f );
+			float swayPhase = vGlobalTime * 2.15f - hNorm * 3.40f;
+			float swayAmp = 0.045f * hNorm * hNorm;
+			float3 vLocalPos = v.vPosition.xyz;
+			vLocalPos.x += sin( swayPhase ) * swayAmp;
+			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
+
+			float4 vPosition = float4( vLocalPos, 1.0f );
+			float4 vSkinnedPosition = float4( 0, 0, 0, 0 );
+			float3 vSkinnedNormal = float3( 0, 0, 0 );
+			float3 vSkinnedTangent = float3( 0, 0, 0 );
+			float3 vSkinnedBitangent = float3( 0, 0, 0 );
+
+			float4 vWeight = float4( v.vBoneWeight.xyz, 1.0f - v.vBoneWeight.x - v.vBoneWeight.y - v.vBoneWeight.z );
+
+			for( int i = 0; i < PDXMESH_MAX_INFLUENCE; ++i )
+			{
+				int nIndex = clamp( int( v.vBoneIndex[i] ), 0, 49 );
+				float4x4 mat = matBones[nIndex];
+				vSkinnedPosition += mul( mat, vPosition ) * vWeight[i];
+
+				float3 vNormal = mul( CastTo3x3( mat ), v.vNormal );
+				float3 vTangent = mul( CastTo3x3( mat ), v.vTangent.xyz );
+				float3 vBitangent = cross( vNormal, vTangent ) * v.vTangent.w;
+
+				vSkinnedNormal += vNormal * vWeight[i];
+				vSkinnedTangent += vTangent * vWeight[i];
+				vSkinnedBitangent += vBitangent * vWeight[i];
+			}
+
+			Out.vPosition = mul( WorldMatrix, vSkinnedPosition );
+			Out.vPos_Height.xyz = Out.vPosition.xyz;
+			Out.vPos_Height.w = vSkinnedPosition.y;
+			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
+			Out.vPos_Height /= wScale;
+			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
+
+			Out.vNormal = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedNormal, float3( 0.0f, 1.0f, 0.0f ) ) ), float3( 0.0f, 1.0f, 0.0f ) );
+			Out.vTangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedTangent, float3( 1.0f, 0.0f, 0.0f ) ) ), float3( 1.0f, 0.0f, 0.0f ) );
+			Out.vBitangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedBitangent, float3( 0.0f, 0.0f, 1.0f ) ) ), float3( 0.0f, 0.0f, 1.0f ) );
+
+			Out.vUV0 = v.vUV0;
+			Out.vUV1 = float2( hNorm, saturate( length( v.vPosition.xz ) ) );
+
+			return Out;
+		}
+	]]
+
 	MainCode VertexPdxMeshStandardShadow
 	[[
 		
@@ -715,25 +803,58 @@ PixelShader =
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
 			float2 uvBase = In.vUV0;
-			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.42f, uvBase.y + vGlobalTime * 0.24f );
-			float2 uv2 = float2( uvBase.x * 1.45f + vGlobalTime * 0.68f + 0.37f, uvBase.y * 1.25f + vGlobalTime * 0.39f + 0.19f );
+			float layerId = floor( uvBase.y );
+			float layerT = saturate( ( frac( uvBase.y ) - 0.002f ) / 0.996f );
+			float hNorm = saturate( In.vUV1.x );
+
+			// Exact integer horizontal UV scales (1.0 and 2.0) guarantee ZERO vertical wrap seam!
+			// Negative V scroll moves swirling billowing dust clouds UPWARD into the sky.
+			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.34f, uvBase.y - vGlobalTime * 0.24f );
+			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.56f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.42f + 0.19f );
 
 			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
 			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
-			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.30f );
-			float swirlDensity = saturate( vDiff1.a * 0.65f + vDiff2.a * 0.45f );
+			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.34f );
+			float swirlDensity = saturate( vDiff1.a * 0.64f + vDiff2.a * 0.46f );
+
+			// Layer-specific volumetric depth tinting (rich grounded Sahara sand contrast)
+			if ( layerId < 0.5f )
+			{
+				// Layer 0: Warm deep-umber shadowed swirling inner vortex eye
+				vColor *= lerp( 0.64f, 0.88f, layerT );
+			}
+			else if ( layerId < 1.5f )
+			{
+				// Layer 1: Dense sculpted inner funnel core (rich ochre base -> sunlit golden sand crown)
+				vColor *= lerp( 0.86f, 1.12f, hNorm );
+			}
+			else if ( layerId < 2.5f )
+			{
+				// Layer 2: Ground-hugging sand kick-up collar (grounded shadow near center)
+				vColor *= lerp( 0.94f, 0.82f, layerT );
+			}
+			else if ( layerId < 3.5f )
+			{
+				// Layer 3: Soft sunlit outer dust veil
+				vColor *= lerp( 0.98f, 1.14f, hNorm );
+			}
+			else
+			{
+				// Layer 4: Hugging spiral billowing dust plumes
+				vColor *= lerp( 0.96f, 1.08f, hNorm );
+			}
 
 			float3 vPos = In.vPos_Height.xyz;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
 
 			float4 vProps1 = tex2D( SpecularMap, uv1 );
 			float4 vProps2 = tex2D( SpecularMap, uv2 );
-			float4 vProperties = lerp( vProps1, vProps2, 0.38f );
+			float4 vProperties = lerp( vProps1, vProps2, 0.36f );
 
 			float4 vNorm1 = tex2D( NormalMap, uv1 );
 			float4 vNorm2 = tex2D( NormalMap, uv2 );
-			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.38f ), float3( 0.0f, 0.0f, 1.0f ) );
-			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.45f ) );
+			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.36f ), float3( 0.0f, 0.0f, 1.0f ) );
+			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.40f ) );
 
 			float3x3 TBN = Create3x3( SafeNormalize( In.vTangent, float3( 1.0f, 0.0f, 0.0f ) ), SafeNormalize( In.vBitangent, float3( 0.0f, 0.0f, 1.0f ) ), vInNormal );
 			float3 vNormal = SafeNormalize( mul( vNormalSample, TBN ), vInNormal );
@@ -747,8 +868,8 @@ PixelShader =
 			lightingProperties._Glossiness = vProperties.a;
 			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
 
-			float SpecRemapped = vProperties.g * vProperties.g * 0.4f;
-			float MetalnessRemapped = 1.0f - ( 1.0f - vProperties.b ) * ( 1.0f - vProperties.b );
+			float SpecRemapped = vProperties.g * vProperties.g * 0.25f;
+			float MetalnessRemapped = 0.0f;
 			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vColor );
 			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vColor, SpecRemapped );
 
@@ -760,14 +881,66 @@ PixelShader =
 			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
 			vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
 
-			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
-			float fresnelRim = pow( saturate( 1.0f - NdotV ), 2.2f );
-			vColor += float3( 1.0f, 0.91f, 0.68f ) * ( 0.34f * fresnelRim + 0.24f * vCrestHighlight ) * vDayNightFactor;
+			// Subtle sunlit powdery dust scattering on sunlit billowing crests (NO glowing neon rim!)
+			float sunLit = saturate( dot( diffuseLight, float3( 0.30f, 0.59f, 0.11f ) ) );
+			float crestLift = vCrestHighlight * sunLit * ( 0.11f + 0.06f * hNorm );
+			vColor += float3( 0.90f, 0.76f, 0.56f ) * crestLift * vDayNightFactor;
 
-			float vEdgeTop = smoothstep( 0.0f, 0.24f, uvBase.y + ( 0.5f - swirlDensity ) * 0.08f );
-			float vEdgeBot = smoothstep( 1.0f, 0.66f, uvBase.y + ( 0.5f - swirlDensity ) * 0.16f );
-			float silhouetteSoft = smoothstep( 0.04f, 0.34f, NdotV );
-			float finalAlpha = saturate( swirlDensity * vEdgeTop * vEdgeBot * lerp( 0.72f, 1.0f, silhouetteSoft ) * 1.18f );
+			// True volumetric soft-edge silhouette & organic cloud-eroded top/bottom dissolve
+			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
+			float fadeBot = 1.0f;
+			float fadeTop = 1.0f;
+			float silSoft = 1.0f;
+			float densityCore = swirlDensity;
+			float layerOpacity = 0.90f;
+
+			if ( layerId < 0.5f )
+			{
+				// Inner vortex throat (solid warm shadowed cavity, silky soft upper lip)
+				fadeBot = smoothstep( 0.0f, 0.24f, layerT + ( swirlDensity - 0.5f ) * 0.14f );
+				fadeTop = smoothstep( 1.0f, 0.60f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
+				silSoft = smoothstep( 0.10f, 0.48f, NdotV );
+				densityCore = lerp( 0.52f, 1.0f, swirlDensity );
+				layerOpacity = 0.88f;
+			}
+			else if ( layerId < 1.5f )
+			{
+				// Dense sculpted inner funnel core (rich substantial 3D dust column!)
+				fadeBot = smoothstep( 0.0f, 0.12f, layerT + ( swirlDensity - 0.5f ) * 0.12f );
+				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
+				silSoft = smoothstep( 0.04f, 0.34f, NdotV );
+				densityCore = lerp( 0.56f, 1.0f, swirlDensity );
+				layerOpacity = 0.96f;
+			}
+			else if ( layerId < 2.5f )
+			{
+				// Ground dust kick-up collar (lush billowing base, seamless ground fade)
+				fadeBot = smoothstep( 0.0f, 0.32f, layerT + ( swirlDensity - 0.5f ) * 0.22f );
+				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.20f );
+				silSoft = smoothstep( 0.02f, 0.20f, NdotV );
+				densityCore = lerp( 0.42f, 1.0f, swirlDensity );
+				layerOpacity = 0.92f;
+			}
+			else if ( layerId < 3.5f )
+			{
+				// Volumetric outer dust veil (soft atmospheric halo wrapping the core)
+				fadeBot = smoothstep( 0.0f, 0.20f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
+				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.24f );
+				silSoft = smoothstep( 0.12f, 0.56f, NdotV );
+				densityCore = lerp( 0.26f, 1.0f, swirlDensity );
+				layerOpacity = 0.58f;
+			}
+			else
+			{
+				// Sculpted 3D hugging spiral dust plumes (soft blended wisps)
+				fadeBot = smoothstep( 0.0f, 0.28f, layerT + ( swirlDensity - 0.5f ) * 0.16f );
+				fadeTop = smoothstep( 1.0f, 0.68f, layerT + ( 0.5f - swirlDensity ) * 0.18f );
+				silSoft = smoothstep( 0.14f, 0.58f, NdotV );
+				densityCore = swirlDensity;
+				layerOpacity = 0.42f;
+			}
+
+			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * layerOpacity * 1.18f );
 
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
@@ -1520,7 +1693,7 @@ Effect PdxMeshInvisibleShadow
 
 Effect PdxMeshTornado
 {
-	VertexShader = "VertexPdxMeshStandard"
+	VertexShader = "VertexPdxMeshTornado"
 	PixelShader = "PixelPdxMeshTornado"
 	BlendState = "BlendStateTornado"
 	DepthStencilState = "DepthStencilStateTornado"
@@ -1529,7 +1702,7 @@ Effect PdxMeshTornado
 
 Effect PdxMeshTornadoSkinned
 {
-	VertexShader = "VertexPdxMeshStandardSkinned"
+	VertexShader = "VertexPdxMeshTornadoSkinned"
 	PixelShader = "PixelPdxMeshTornado"
 	BlendState = "BlendStateTornado"
 	DepthStencilState = "DepthStencilStateTornado"
