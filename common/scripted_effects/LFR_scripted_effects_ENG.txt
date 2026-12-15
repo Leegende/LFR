@@ -1,0 +1,57 @@
+########################################
+# LFR United Kingdom Scripted Effects
+########################################
+
+ENG_activate_total_war_economy = {
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = ENG_total_war_economy_modifier } }
+		}
+		set_variable = { ENG_twe_industrial_capacity_factory = 0.05 }
+		set_variable = { ENG_twe_arms_factory_speed = 0.05 }
+		set_variable = { ENG_twe_consumer_goods = 0.02 }
+		set_variable = { ENG_twe_research_speed = 0.02 }
+		add_dynamic_modifier = {
+			modifier = ENG_total_war_economy_modifier
+		}
+	}
+}
+
+ENG_boost_total_war_economy = {
+	ENG_activate_total_war_economy = yes
+	add_to_variable = { ENG_twe_industrial_capacity_factory = 0.03 }
+	add_to_variable = { ENG_twe_arms_factory_speed = 0.05 }
+	add_to_variable = { ENG_twe_consumer_goods = -0.01 }
+}
+
+ENG_bop_shift_treasury_small = {
+	add_power_balance_value = {
+		id = ENG_war_cabinet_bop
+		value = -0.05
+	}
+	custom_effect_tooltip = ENG_bop_shift_treasury_tt
+}
+
+ENG_bop_shift_treasury_medium = {
+	add_power_balance_value = {
+		id = ENG_war_cabinet_bop
+		value = -0.10
+	}
+	custom_effect_tooltip = ENG_bop_shift_treasury_tt
+}
+
+ENG_bop_shift_war_cabinet_small = {
+	add_power_balance_value = {
+		id = ENG_war_cabinet_bop
+		value = 0.05
+	}
+	custom_effect_tooltip = ENG_bop_shift_war_cabinet_tt
+}
+
+ENG_bop_shift_war_cabinet_medium = {
+	add_power_balance_value = {
+		id = ENG_war_cabinet_bop
+		value = 0.10
+	}
+	custom_effect_tooltip = ENG_bop_shift_war_cabinet_tt
+}

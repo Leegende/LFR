@@ -1,0 +1,4283 @@
+focus_tree = {
+	id = british_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ENG
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 300 y = 4200 }
+
+	# ========================================================================
+	# ENG_imperial_strategy - The Imperial Strategy
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_strategy
+		icon = GFX_goal_generic_position_armies
+		x = 56
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			add_ideas = ENG_imperial_strategy_idea
+			add_political_power = 50
+			add_stability = 0.05
+			add_command_power = 20
+			country_event = { id = lfr_eng.1 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_national_government - The National Government
+	# ========================================================================
+	focus = {
+		id = ENG_national_government
+		icon = GFX_goal_generic_political_pressure
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			add_ideas = ENG_national_government_idea
+			add_political_power = 25
+			add_stability = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_chamberlain_premiership - The Chamberlain Premiership
+	# ========================================================================
+	focus = {
+		id = ENG_chamberlain_premiership
+		icon = GFX_goal_generic_political_pressure
+		x = -3
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_national_government }
+		mutually_exclusive = { focus = ENG_blackshirt_march }
+		mutually_exclusive = { focus = ENG_call_general_election }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			retire_character = ENG_stanley_baldwin
+			promote_character = ENG_neville_chamberlain
+			remove_ideas = ENG_national_government_idea
+			add_ideas = ENG_chamberlain_ministry_idea
+			add_political_power = 25
+			add_stability = 0.02
+			set_country_flag = ENG_chamberlain_premiership
+			country_event = { id = lfr_eng.2 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_call_general_election - Call a General Election
+	# ========================================================================
+	focus = {
+		id = ENG_call_general_election
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_national_government }
+		mutually_exclusive = { focus = ENG_blackshirt_march }
+		mutually_exclusive = { focus = ENG_chamberlain_premiership }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 15
+			add_stability = 0.03
+			add_popularity = { ideology = democratic popularity = 5 }
+			set_country_flag = ENG_general_election_held
+			country_event = { id = lfr_eng.3 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_blackshirt_march - The Blackshirt March
+	# ========================================================================
+	focus = {
+		id = ENG_blackshirt_march
+		icon = GFX_goal_generic_special_forces
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_national_government }
+		mutually_exclusive = { focus = ENG_call_general_election }
+		mutually_exclusive = { focus = ENG_chamberlain_premiership }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_stability = -0.05
+			add_war_support = 0.05
+			add_political_power = -20
+			add_popularity = { ideology = fascism popularity = 10 }
+			set_country_flag = ENG_blackshirt_route
+			country_event = { id = lfr_eng.4 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_appeasement_policy - Appeasement
+	# ========================================================================
+	focus = {
+		id = ENG_appeasement_policy
+		icon = GFX_goal_generic_political_pressure
+		x = -5
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_chamberlain_premiership }
+		mutually_exclusive = { focus = ENG_containment_policy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			remove_ideas = ENG_chamberlain_ministry_idea
+			add_ideas = ENG_appeasement_idea
+			add_political_power = 15
+			add_stability = 0.04
+			add_opinion_modifier = { target = GER modifier = ENG_anglo_german_rapprochement }
+		}
+	}
+
+	# ========================================================================
+	# ENG_containment_policy - Containment
+	# ========================================================================
+	focus = {
+		id = ENG_containment_policy
+		icon = GFX_goal_generic_defence
+		x = -1
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_chamberlain_premiership }
+		mutually_exclusive = { focus = ENG_appeasement_policy }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			remove_ideas = ENG_chamberlain_ministry_idea
+			add_ideas = ENG_containment_idea
+			add_war_support = 0.05
+			army_experience = 10
+			air_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_home_front_preparations - Prepare the Home Front
+	# ========================================================================
+	focus = {
+		id = ENG_home_front_preparations
+		icon = GFX_goal_generic_defence
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_national_government }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_home_front_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_anglo_german_naval_agreement - The Anglo-German Naval Agreement
+	# ========================================================================
+	focus = {
+		id = ENG_anglo_german_naval_agreement
+		icon = GFX_goal_generic_army_doctrines
+		x = -5
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_appeasement_policy }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 20
+			add_stability = 0.03
+			add_opinion_modifier = { target = GER modifier = ENG_anglo_german_rapprochement }
+		}
+	}
+
+	# ========================================================================
+	# ENG_munich_conference - The Munich Conference
+	# ========================================================================
+	focus = {
+		id = ENG_munich_conference
+		icon = GFX_goal_generic_demand_territory
+		x = -5
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_anglo_german_naval_agreement }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_political_power = 20
+			add_stability = 0.05
+			add_opinion_modifier = { target = GER modifier = ENG_anglo_german_rapprochement }
+			country_event = { id = lfr_eng.5 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_peace_for_our_time - Peace for Our Time
+	# ========================================================================
+	focus = {
+		id = ENG_peace_for_our_time
+		icon = GFX_goal_generic_positive_trade_relations
+		x = -5
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_munich_conference }
+		available = {
+			NOT = { has_war = yes }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 60
+			add_war_support = -0.03
+			set_country_flag = ENG_peace_for_our_time
+		}
+	}
+
+	# ========================================================================
+	# ENG_guarantee_poland - Guarantee Poland
+	# ========================================================================
+	focus = {
+		id = ENG_guarantee_poland
+		icon = GFX_goal_generic_political_pressure
+		x = -1
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_containment_policy }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			give_guarantee = POL
+			add_war_support = 0.05
+			add_political_power = 15
+			add_opinion_modifier = { target = POL modifier = ENG_anglo_polish_solidarity }
+		}
+	}
+
+	# ========================================================================
+	# ENG_staff_talks_france - Staff Conversations with France
+	# ========================================================================
+	focus = {
+		id = ENG_staff_talks_france
+		icon = GFX_goal_generic_political_pressure
+		x = -1
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_guarantee_poland }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = FRA modifier = ENG_anglo_french_solidarity }
+			add_command_power = 25
+			army_experience = 10
+			air_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_churchill_war_cabinet - The Churchill War Cabinet
+	# ========================================================================
+	focus = {
+		id = ENG_churchill_war_cabinet
+		icon = GFX_goal_generic_propaganda
+		x = -1
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_staff_talks_france }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			retire_character = ENG_neville_chamberlain
+			promote_character = ENG_winston_churchill
+			if = { limit = { has_idea = ENG_chamberlain_ministry_idea } remove_ideas = ENG_chamberlain_ministry_idea }
+			if = { limit = { has_idea = ENG_containment_idea } remove_ideas = ENG_containment_idea }
+			add_ideas = ENG_churchill_ministry_idea
+			add_war_support = 0.08
+			add_stability = 0.03
+			add_political_power = 25
+			set_country_flag = ENG_churchill_premiership
+			country_event = { id = lfr_eng.6 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_war_cabinet_reorganisation - Reorganise the War Cabinet
+	# ========================================================================
+	focus = {
+		id = ENG_war_cabinet_reorganisation
+		icon = GFX_goal_generic_political_pressure
+		x = -3
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_churchill_war_cabinet }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_churchill_ministry_idea add_idea = ENG_churchill_war_cabinet_idea }
+			add_command_power = 30
+			add_stability = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_never_surrender - Never Surrender
+	# ========================================================================
+	focus = {
+		id = ENG_never_surrender
+		icon = GFX_goal_generic_major_war
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_churchill_war_cabinet }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_war_support = 0.10
+			add_stability = 0.03
+			add_political_power = 25
+			add_command_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_victory_government - The Victory Government
+	# ========================================================================
+	focus = {
+		id = ENG_victory_government
+		icon = GFX_goal_generic_propaganda
+		x = -1
+		y = 8
+		cost = 10
+		prerequisite = { focus = ENG_war_cabinet_reorganisation }
+		prerequisite = { focus = ENG_never_surrender }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_victory_government_idea
+			add_political_power = 50
+			add_stability = 0.05
+			add_war_support = 0.05
+			country_event = { id = lfr_eng.7 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_labour_government - A Labour Government
+	# ========================================================================
+	focus = {
+		id = ENG_labour_government
+		icon = GFX_goal_generic_propaganda
+		x = 4
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_call_general_election }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			retire_character = ENG_stanley_baldwin
+			retire_character = ENG_neville_chamberlain
+			promote_character = ENG_clement_attlee
+			remove_ideas = ENG_national_government_idea
+			add_ideas = ENG_attlee_ministry_idea
+			add_political_power = 30
+			add_stability = 0.03
+			set_country_flag = ENG_labour_government
+			country_event = { id = lfr_eng.8 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_peoples_budget - The People's Budget
+	# ========================================================================
+	focus = {
+		id = ENG_peoples_budget
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_labour_government }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_ministry_of_economic_planning - Ministry of Economic Planning
+	# ========================================================================
+	focus = {
+		id = ENG_ministry_of_economic_planning
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_labour_government }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_ideas = ENG_labour_planning_idea
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_nationalise_bank_of_england - Nationalise the Bank of England
+	# ========================================================================
+	focus = {
+		id = ENG_nationalise_bank_of_england
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_peoples_budget }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.02
+			add_tech_bonus = {
+			    name = ENG_nationalise_bank_of_england
+			    bonus = 0.5
+			    uses = 1
+			    category = industry
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_beveridge_report - The Beveridge Report
+	# ========================================================================
+	focus = {
+		id = ENG_beveridge_report
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_ministry_of_economic_planning }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+			country_event = { id = lfr_eng.9 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_workers_control_industry - Workers' Control of Industry
+	# ========================================================================
+	focus = {
+		id = ENG_workers_control_industry
+		icon = GFX_goal_generic_production
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_nationalise_bank_of_england }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+			    name = ENG_workers_control_industry
+			    bonus = 0.5
+			    uses = 2
+			    category = industry
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_national_health_service - The National Health Service
+	# ========================================================================
+	focus = {
+		id = ENG_national_health_service
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_beveridge_report }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_ideas = ENG_national_health_service_idea
+			add_stability = 0.04
+			country_event = { id = lfr_eng.10 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_coal_and_steel_board - The Coal and Steel Board
+	# ========================================================================
+	focus = {
+		id = ENG_coal_and_steel_board
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_workers_control_industry }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+			    name = ENG_coal_and_steel_board
+			    bonus = 0.5
+			    uses = 1
+			    category = industry
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_welfare_state - The Welfare State
+	# ========================================================================
+	focus = {
+		id = ENG_welfare_state
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_national_health_service }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_ideas = ENG_welfare_state_idea
+			add_stability = 0.04
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_housing_and_full_employment - Housing and Full Employment
+	# ========================================================================
+	focus = {
+		id = ENG_housing_and_full_employment
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 4
+		y = 8
+		cost = 10
+		prerequisite = {
+			focus = ENG_coal_and_steel_board
+			focus = ENG_welfare_state
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_labour_commonwealth - The Labour Commonwealth
+	# ========================================================================
+	focus = {
+		id = ENG_labour_commonwealth
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 4
+		y = 9
+		cost = 10
+		prerequisite = { focus = ENG_housing_and_full_employment }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_ideas = ENG_labour_commonwealth_idea
+			add_political_power = 50
+			add_stability = 0.04
+			set_country_flag = ENG_labour_commonwealth
+		}
+	}
+
+	# ========================================================================
+	# ENG_mosley_ministry - The Mosley Ministry
+	# ========================================================================
+	focus = {
+		id = ENG_mosley_ministry
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_blackshirt_march }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			retire_character = ENG_stanley_baldwin
+			retire_character = ENG_neville_chamberlain
+			retire_character = ENG_winston_churchill
+			remove_ideas = ENG_national_government_idea
+			add_popularity = { ideology = fascism popularity = 25 }
+			set_politics = {
+			    ruling_party = fascism
+			    elections_allowed = no
+			}
+			promote_character = ENG_oswald_mosley
+			add_ideas = ENG_mosley_ministry_idea
+			add_political_power = 25
+			add_stability = 0.03
+			set_country_flag = ENG_mosley_government
+			country_event = { id = lfr_eng.11 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_blackshirt_paramilitaries - The Blackshirt Paramilitaries
+	# ========================================================================
+	focus = {
+		id = ENG_blackshirt_paramilitaries
+		icon = GFX_goal_generic_special_forces
+		x = 9
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_mosley_ministry }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_manpower = 25000
+			add_command_power = 20
+			add_stability = -0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_corporate_state - The Corporate State
+	# ========================================================================
+	focus = {
+		id = ENG_corporate_state
+		icon = GFX_goal_generic_production2
+		x = 13
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_mosley_ministry }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_ideas = ENG_fascist_state_idea
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_british_union_youth - The British Union Youth
+	# ========================================================================
+	focus = {
+		id = ENG_british_union_youth
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_blackshirt_paramilitaries }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 20
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_national_corporatism - National Corporatism
+	# ========================================================================
+	focus = {
+		id = ENG_national_corporatism
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 14
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_corporate_state }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+			    name = ENG_national_corporatism
+			    bonus = 0.5
+			    uses = 1
+			    category = industry
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_fascism - Imperial Fascism
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_fascism
+		icon = GFX_goal_generic_demand_territory
+		x = 11
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_blackshirt_paramilitaries }
+		prerequisite = { focus = ENG_national_corporatism }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_fascist_state_idea add_idea = ENG_imperial_fascism_idea }
+			add_war_support = 0.06
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_anglo_german_alignment - Alignment with Germany
+	# ========================================================================
+	focus = {
+		id = ENG_anglo_german_alignment
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 9
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_imperial_fascism }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = GER modifier = ENG_anglo_german_rapprochement }
+			add_political_power = 20
+			add_war_support = 0.03
+			set_country_flag = ENG_axis_lean
+		}
+	}
+
+	# ========================================================================
+	# ENG_mediterranean_fascist_pact - The Mediterranean Fascist Pact
+	# ========================================================================
+	focus = {
+		id = ENG_mediterranean_fascist_pact
+		icon = GFX_goal_generic_political_pressure
+		x = 13
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_imperial_fascism }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = ITA modifier = ENG_anglo_italian_rapprochement }
+			add_political_power = 20
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_mosley_manifesto - The Mosley Manifesto
+	# ========================================================================
+	focus = {
+		id = ENG_mosley_manifesto
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 8
+		cost = 10
+		prerequisite = { focus = ENG_anglo_german_alignment }
+		prerequisite = { focus = ENG_mediterranean_fascist_pact }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_imperial_fascism_idea add_idea = ENG_mosley_manifesto_idea }
+			add_political_power = 50
+			add_war_support = 0.08
+			add_stability = 0.04
+			set_country_flag = ENG_mosley_manifesto
+			country_event = { id = lfr_eng.12 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_air_raid_precautions - Air Raid Precautions
+	# ========================================================================
+	focus = {
+		id = ENG_air_raid_precautions
+		icon = GFX_goal_generic_defence
+		x = 16
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_home_front_preparations }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_air_raid_precautions_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_ministry_of_information - Ministry of Information
+	# ========================================================================
+	focus = {
+		id = ENG_ministry_of_information
+		icon = GFX_goal_generic_propaganda
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_home_front_preparations }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_ministry_of_information_idea
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_home_guard - The Home Guard
+	# ========================================================================
+	focus = {
+		id = ENG_home_guard
+		icon = GFX_goal_generic_defence
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_home_front_preparations }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_home_guard_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_food_defence - Food Defence
+	# ========================================================================
+	focus = {
+		id = ENG_food_defence
+		icon = GFX_goal_generic_consumer_goods
+		x = 25
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_home_front_preparations }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 10
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_blackout_drills - Blackout Drills
+	# ========================================================================
+	focus = {
+		id = ENG_blackout_drills
+		icon = GFX_goal_generic_fortify_city
+		x = 15
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_air_raid_precautions }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.02
+			add_war_support = 0.03
+			add_political_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_bbc_empire_service - The BBC Empire Service
+	# ========================================================================
+	focus = {
+		id = ENG_bbc_empire_service
+		icon = GFX_goal_generic_propaganda
+		x = 19
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_ministry_of_information }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			add_stability = 0.02
+			add_political_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_womens_auxiliary_services - Women's Auxiliary Services
+	# ========================================================================
+	focus = {
+		id = ENG_womens_auxiliary_services
+		icon = GFX_goal_generic_propaganda
+		x = 22
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_home_guard }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_womens_auxiliary_services_idea
+			add_manpower = 15000
+		}
+	}
+
+	# ========================================================================
+	# ENG_dig_for_victory - Dig for Victory
+	# ========================================================================
+	focus = {
+		id = ENG_dig_for_victory
+		icon = GFX_goal_generic_consumer_goods
+		x = 25
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_food_defence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_dig_for_victory_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_blitz_spirit - The Blitz Spirit
+	# ========================================================================
+	focus = {
+		id = ENG_blitz_spirit
+		icon = GFX_goal_generic_propaganda
+		x = 15
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_blackout_drills }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_blitz_spirit_idea
+			add_stability = 0.03
+			country_event = { id = lfr_eng.13 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_keep_calm_and_carry_on - Keep Calm and Carry On
+	# ========================================================================
+	focus = {
+		id = ENG_keep_calm_and_carry_on
+		icon = GFX_goal_generic_propaganda
+		x = 19
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_bbc_empire_service }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.04
+			add_war_support = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_bevin_manpower_budget - Bevin's Manpower Budget
+	# ========================================================================
+	focus = {
+		id = ENG_bevin_manpower_budget
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_womens_auxiliary_services }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_manpower = 20000
+			add_political_power = 15
+			add_war_support = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_rationing_and_utility_clothing - Rationing and Utility Clothing
+	# ========================================================================
+	focus = {
+		id = ENG_rationing_and_utility_clothing
+		icon = GFX_goal_generic_consumer_goods
+		x = 25
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_dig_for_victory }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_civil_defence_expansion - Civil Defence Expansion
+	# ========================================================================
+	focus = {
+		id = ENG_civil_defence_expansion
+		icon = GFX_goal_generic_fortify_city
+		x = 15
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_blitz_spirit }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.02
+			add_war_support = 0.03
+			add_command_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_political_warfare_executive - The Political Warfare Executive
+	# ========================================================================
+	focus = {
+		id = ENG_political_warfare_executive
+		icon = GFX_goal_generic_propaganda
+		x = 19
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_keep_calm_and_carry_on }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.04
+			add_stability = 0.02
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_national_service_act - The National Service Act
+	# ========================================================================
+	focus = {
+		id = ENG_national_service_act
+		icon = GFX_goal_generic_position_armies
+		x = 22
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_bevin_manpower_budget }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_national_service_act_idea
+			add_manpower = 30000
+			add_war_support = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_civilian_war_economy - Civilian War Economy
+	# ========================================================================
+	focus = {
+		id = ENG_civilian_war_economy
+		icon = GFX_goal_generic_production
+		x = 25
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_rationing_and_utility_clothing }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 20
+			add_stability = 0.02
+			add_war_support = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_people_at_war - A People at War
+	# ========================================================================
+	focus = {
+		id = ENG_people_at_war
+		icon = GFX_goal_generic_major_war
+		x = 18
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_civil_defence_expansion }
+		prerequisite = { focus = ENG_national_service_act }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_people_at_war_idea
+			add_war_support = 0.05
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_treasury_and_economy - The Treasury and the Economy
+	# ========================================================================
+	focus = {
+		id = ENG_treasury_and_economy
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 35
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+			add_command_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_preference - Imperial Preference
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_preference
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_treasury_and_economy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_imperial_preference_idea
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_treasury_view - The Treasury View
+	# ========================================================================
+	focus = {
+		id = ENG_treasury_view
+		icon = GFX_goal_generic_consumer_goods
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_treasury_and_economy }
+		mutually_exclusive = { focus = ENG_keynesian_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_treasury_orthodoxy_idea
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_keynesian_rearmament - Keynesian Rearmament
+	# ========================================================================
+	focus = {
+		id = ENG_keynesian_rearmament
+		icon = GFX_goal_generic_production2
+		x = 39
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_treasury_and_economy }
+		mutually_exclusive = { focus = ENG_treasury_view }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_keynesian_rearmament_idea
+			add_political_power = 15
+			add_stability = -0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_royal_ordnance_factories - Royal Ordnance Factories
+	# ========================================================================
+	focus = {
+		id = ENG_royal_ordnance_factories
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 35
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_treasury_and_economy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+			    name = ENG_royal_ordnance_factories
+			    bonus = 0.5
+			    uses = 1
+			    category = artillery
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_sterling_area - The Sterling Area
+	# ========================================================================
+	focus = {
+		id = ENG_sterling_area
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_imperial_preference }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_sterling_area_idea
+			add_political_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_shadow_scheme - The Shadow Scheme
+	# ========================================================================
+	focus = {
+		id = ENG_shadow_scheme
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_treasury_view }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_shadow_scheme_idea
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_aircraft_industry_expansion - Aircraft Industry Expansion
+	# ========================================================================
+	focus = {
+		id = ENG_aircraft_industry_expansion
+		icon = GFX_goal_generic_air_production
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_royal_ordnance_factories }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+			    name = ENG_aircraft_industry_expansion
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_deficit_financing - Deficit Financing
+	# ========================================================================
+	focus = {
+		id = ENG_deficit_financing
+		icon = GFX_goal_generic_production
+		x = 39
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_keynesian_rearmament }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.02
+			add_tech_bonus = {
+			    name = ENG_deficit_financing
+			    bonus = 0.5
+			    uses = 1
+			    category = industry
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_war_trade_controls - Wartime Trade Controls
+	# ========================================================================
+	focus = {
+		id = ENG_war_trade_controls
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_sterling_area }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			add_stability = 0.02
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_shadow_factories - Shadow Factories
+	# ========================================================================
+	focus = {
+		id = ENG_shadow_factories
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 31
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_shadow_scheme }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 3
+			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_merchant_shipbuilding - Merchant Shipbuilding
+	# ========================================================================
+	focus = {
+		id = ENG_merchant_shipbuilding
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 35
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_aircraft_industry_expansion }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_merchant_shipbuilding_idea
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ENG }
+		}
+	}
+
+	# ========================================================================
+	# ENG_public_works_rearmament - Public Works and Rearmament
+	# ========================================================================
+	focus = {
+		id = ENG_public_works_rearmament
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 39
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_deficit_financing }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_victory_bonds - Victory Bonds
+	# ========================================================================
+	focus = {
+		id = ENG_victory_bonds
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_war_trade_controls }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_victory_bonds_idea
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_ministry_of_supply - The Ministry of Supply
+	# ========================================================================
+	focus = {
+		id = ENG_ministry_of_supply
+		icon = GFX_goal_generic_production
+		x = 33
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = ENG_shadow_factories
+			focus = ENG_public_works_rearmament
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_ministry_of_supply_idea
+			add_political_power = 30
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_coal_and_steel - Coal and Steel
+	# ========================================================================
+	focus = {
+		id = ENG_coal_and_steel
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 36
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_merchant_shipbuilding }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = steel_refinery level = 2 instant_build = yes }
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_atlantic_supply - Atlantic Supply
+	# ========================================================================
+	focus = {
+		id = ENG_atlantic_supply
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_victory_bonds }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_atlantic_supply_idea
+			add_equipment_to_stockpile = { type = convoy amount = 80 producer = ENG }
+			add_political_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_war_production_organisation - War Production Organisation
+	# ========================================================================
+	focus = {
+		id = ENG_war_production_organisation
+		icon = GFX_goal_generic_production2
+		x = 33
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_ministry_of_supply }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_war_production_organisation_idea
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_oil_and_fuel_security - Oil and Fuel Security
+	# ========================================================================
+	focus = {
+		id = ENG_oil_and_fuel_security
+		icon = GFX_goal_generic_oil_refinery
+		x = 36
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_coal_and_steel }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_oil_security_idea
+			capital_scope = {
+			    add_extra_state_shared_building_slots = 2
+			    add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_bretton_woods - Bretton Woods
+	# ========================================================================
+	focus = {
+		id = ENG_bretton_woods
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 29
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_atlantic_supply }
+		available = {
+			date > 1944.1.1
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_ideas = ENG_bretton_woods_idea
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_total_war_economy - Total War Economy
+	# ========================================================================
+	focus = {
+		id = ENG_total_war_economy
+		icon = GFX_goal_generic_production2
+		x = 33
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_war_production_organisation }
+		available = {
+			OR = {
+			    has_war = yes
+			    date > 1940.1.1
+			}
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			hidden_effect = { ENG_activate_total_war_economy = yes }
+			custom_effect_tooltip = ENG_total_war_economy_tt
+			add_ideas = ENG_total_war_economy_idea
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_arsenal_of_democracy - Arsenal of Democracy
+	# ========================================================================
+	focus = {
+		id = ENG_arsenal_of_democracy
+		icon = GFX_goal_generic_production2
+		x = 35
+		y = 8
+		cost = 10
+		prerequisite = { focus = ENG_total_war_economy }
+		prerequisite = { focus = ENG_oil_and_fuel_security }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_arsenal_of_democracy_idea
+			hidden_effect = { ENG_boost_total_war_economy = yes }
+			custom_effect_tooltip = ENG_total_war_economy_boost_tt
+			add_political_power = 50
+			add_command_power = 20
+			country_event = { id = lfr_eng.19 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_army_rearmament - Army Rearmament
+	# ========================================================================
+	focus = {
+		id = ENG_army_rearmament
+		icon = GFX_goal_generic_army_tanks
+		x = 50
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			add_ideas = ENG_army_reform_idea
+			add_command_power = 15
+			army_experience = 10
+			add_political_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_british_expeditionary_force - The British Expeditionary Force
+	# ========================================================================
+	focus = {
+		id = ENG_british_expeditionary_force
+		icon = GFX_goal_generic_political_pressure
+		x = 47
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_army_rearmament }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_bef_idea
+			add_command_power = 15
+			add_opinion_modifier = { target = FRA modifier = ENG_anglo_french_solidarity }
+		}
+	}
+
+	# ========================================================================
+	# ENG_army_doctrine_reform - Army Doctrine Reform
+	# ========================================================================
+	focus = {
+		id = ENG_army_doctrine_reform
+		icon = GFX_goal_generic_army_doctrines
+		x = 50
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_army_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_army_doctrine_reform
+			    bonus = 0.5
+			    uses = 2
+			    category = infantry_weapons
+			}
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_infantry_reorganisation - Infantry Reorganisation
+	# ========================================================================
+	focus = {
+		id = ENG_infantry_reorganisation
+		icon = GFX_goal_generic_small_arms
+		x = 53
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_army_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_infantry_reorganisation
+			    bonus = 0.5
+			    uses = 2
+			    category = infantry_weapons
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 12000 producer = ENG }
+		}
+	}
+
+	# ========================================================================
+	# ENG_commandos - The Commandos
+	# ========================================================================
+	focus = {
+		id = ENG_commandos
+		icon = GFX_goal_generic_special_forces
+		x = 57
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_army_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_commandos_idea
+			add_command_power = 15
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_continental_commitment - A Continental Commitment
+	# ========================================================================
+	focus = {
+		id = ENG_continental_commitment
+		icon = GFX_goal_generic_political_pressure
+		x = 45
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_british_expeditionary_force }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_opinion_modifier = { target = FRA modifier = ENG_anglo_french_solidarity }
+			add_command_power = 25
+			army_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_combined_arms_doctrine - Combined Arms Doctrine
+	# ========================================================================
+	focus = {
+		id = ENG_combined_arms_doctrine
+		icon = GFX_goal_generic_army_doctrines
+		x = 50
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_army_doctrine_reform }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_combined_arms_idea
+			add_tech_bonus = {
+			    name = ENG_combined_arms_doctrine
+			    bonus = 0.5
+			    uses = 2
+			    category = infantry_weapons
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_enfield_rifle - The Enfield Rifle
+	# ========================================================================
+	focus = {
+		id = ENG_enfield_rifle
+		icon = GFX_goal_generic_small_arms
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_infantry_reorganisation }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_enfield_rifle
+			    bonus = 0.75
+			    uses = 1
+			    category = infantry_weapons
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = ENG }
+		}
+	}
+
+	# ========================================================================
+	# ENG_sas - The Special Air Service
+	# ========================================================================
+	focus = {
+		id = ENG_sas
+		icon = GFX_goal_generic_special_forces
+		x = 56
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_commandos }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_special_forces_idea
+			add_command_power = 15
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_parachute_regiment - The Parachute Regiment
+	# ========================================================================
+	focus = {
+		id = ENG_parachute_regiment
+		icon = GFX_goal_generic_air_fighter
+		x = 59
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_commandos }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_airborne_idea
+			add_tech_bonus = {
+			    name = ENG_parachute_regiment
+			    bonus = 0.75
+			    uses = 1
+			    category = support_tech
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_armoured_corps - The Armoured Corps
+	# ========================================================================
+	focus = {
+		id = ENG_armoured_corps
+		icon = GFX_goal_generic_build_tank
+		x = 45
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_continental_commitment }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_armoured_corps_idea
+			add_tech_bonus = {
+			    name = ENG_armoured_corps
+			    bonus = 0.5
+			    uses = 2
+			    category = armor
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_breakthrough_corps - The Breakthrough Corps
+	# ========================================================================
+	focus = {
+		id = ENG_breakthrough_corps
+		icon = GFX_goal_generic_army_tanks
+		x = 50
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_combined_arms_doctrine }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			army_experience = 15
+			add_command_power = 15
+			add_tech_bonus = {
+			    name = ENG_breakthrough_corps
+			    bonus = 0.5
+			    uses = 1
+			    category = infantry_weapons
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_brigade_group_system - The Brigade Group System
+	# ========================================================================
+	focus = {
+		id = ENG_brigade_group_system
+		icon = GFX_goal_generic_position_armies
+		x = 53
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_enfield_rifle }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			army_experience = 10
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_combined_operations_command - Combined Operations Command
+	# ========================================================================
+	focus = {
+		id = ENG_combined_operations_command
+		icon = GFX_goal_generic_occupy_start_war
+		x = 58
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_sas }
+		prerequisite = { focus = ENG_parachute_regiment }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 25
+			add_war_support = 0.03
+			army_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_cruiser_tank_doctrine - Cruiser Tank Doctrine
+	# ========================================================================
+	focus = {
+		id = ENG_cruiser_tank_doctrine
+		icon = GFX_goal_generic_build_tank
+		x = 43
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_armoured_corps }
+		mutually_exclusive = { focus = ENG_infantry_tank_doctrine }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_cruiser_tank_doctrine
+			    bonus = 0.5
+			    uses = 2
+			    category = cat_medium_armor
+			}
+			add_tech_bonus = {
+			    name = ENG_cruiser_tank_doctrine
+			    bonus = 0.25
+			    uses = 1
+			    category = armor
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_infantry_tank_doctrine - Infantry Tank Doctrine
+	# ========================================================================
+	focus = {
+		id = ENG_infantry_tank_doctrine
+		icon = GFX_goal_generic_army_tanks
+		x = 47
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_armoured_corps }
+		mutually_exclusive = { focus = ENG_cruiser_tank_doctrine }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_infantry_tank_doctrine
+			    bonus = 0.5
+			    uses = 2
+			    category = cat_heavy_armor
+			}
+			add_tech_bonus = {
+			    name = ENG_infantry_tank_doctrine
+			    bonus = 0.25
+			    uses = 1
+			    category = armor
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_battle_drill - Battle Drill
+	# ========================================================================
+	focus = {
+		id = ENG_battle_drill
+		icon = GFX_goal_generic_army_doctrines
+		x = 50
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_breakthrough_corps }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_battle_drill
+			    bonus = 0.5
+			    uses = 1
+			    category = infantry_weapons
+			}
+			army_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_anti_tank_brigades - Anti-Tank Brigades
+	# ========================================================================
+	focus = {
+		id = ENG_anti_tank_brigades
+		icon = GFX_goal_generic_army_artillery
+		x = 53
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_brigade_group_system }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_anti_tank_brigades
+			    bonus = 0.75
+			    uses = 1
+			    category = cat_anti_tank
+			}
+			add_political_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_special_operations_europe - Special Operations in Europe
+	# ========================================================================
+	focus = {
+		id = ENG_special_operations_europe
+		icon = GFX_goal_generic_special_forces
+		x = 58
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_combined_operations_command }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.02
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_churchill_tank_programme - The Churchill Tank Programme
+	# ========================================================================
+	focus = {
+		id = ENG_churchill_tank_programme
+		icon = GFX_goal_generic_build_tank
+		x = 45
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = ENG_cruiser_tank_doctrine
+			focus = ENG_infantry_tank_doctrine
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_churchill_tank_idea
+			add_tech_bonus = {
+			    name = ENG_churchill_tank_programme
+			    bonus = 0.5
+			    uses = 1
+			    category = cat_heavy_armor
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_lessons_of_dunkirk - The Lessons of Dunkirk
+	# ========================================================================
+	focus = {
+		id = ENG_lessons_of_dunkirk
+		icon = GFX_goal_generic_major_war
+		x = 50
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_battle_drill }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.03
+			army_experience = 15
+			add_tech_bonus = {
+			    name = ENG_lessons_of_dunkirk
+			    bonus = 0.5
+			    uses = 1
+			    category = infantry_weapons
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_infantry_support_weapons - Infantry Support Weapons
+	# ========================================================================
+	focus = {
+		id = ENG_infantry_support_weapons
+		icon = GFX_goal_generic_army_artillery
+		x = 53
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_anti_tank_brigades }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_infantry_support_weapons
+			    bonus = 0.5
+			    uses = 2
+			    category = artillery
+			}
+			add_tech_bonus = {
+			    name = ENG_infantry_support_weapons
+			    bonus = 0.5
+			    uses = 1
+			    category = cat_anti_tank
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_airborne_corps - The Airborne Corps
+	# ========================================================================
+	focus = {
+		id = ENG_airborne_corps
+		icon = GFX_goal_generic_air_fighter
+		x = 58
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_special_operations_europe }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_airborne_corps
+			    bonus = 0.75
+			    uses = 1
+			    category = support_tech
+			}
+			add_command_power = 15
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_comet_and_centurion - Comet and Centurion
+	# ========================================================================
+	focus = {
+		id = ENG_comet_and_centurion
+		icon = GFX_goal_generic_build_tank
+		x = 45
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_churchill_tank_programme }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_comet_and_centurion
+			    bonus = 0.75
+			    uses = 2
+			    category = armor
+			}
+			add_tech_bonus = {
+			    name = ENG_comet_and_centurion
+			    bonus = 0.5
+			    uses = 1
+			    category = cat_medium_armor
+			}
+			add_political_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_army_operational_research - Army Operational Research
+	# ========================================================================
+	focus = {
+		id = ENG_army_operational_research
+		icon = GFX_goal_generic_radar
+		x = 50
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_lessons_of_dunkirk }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_army_operational_research
+			    bonus = 0.5
+			    uses = 1
+			    category = infantry_weapons
+			}
+			add_political_power = 15
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_naval_rearmament - Naval Rearmament
+	# ========================================================================
+	focus = {
+		id = ENG_naval_rearmament
+		icon = GFX_goal_generic_major_war
+		x = 69
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			add_ideas = ENG_naval_rearmament_idea
+			add_command_power = 15
+			navy_experience = 10
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_king_george_v_class - The King George V Class
+	# ========================================================================
+	focus = {
+		id = ENG_king_george_v_class
+		icon = GFX_goal_generic_major_war
+		x = 63
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_naval_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			navy_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_armoured_carriers - Armoured Flight-Deck Carriers
+	# ========================================================================
+	focus = {
+		id = ENG_armoured_carriers
+		icon = GFX_goal_generic_occupy_start_war
+		x = 67
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_naval_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_armoured_carriers
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_mediterranean_fleet - The Mediterranean Fleet
+	# ========================================================================
+	focus = {
+		id = ENG_mediterranean_fleet
+		icon = GFX_goal_generic_major_war
+		x = 71
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_naval_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_mediterranean_fleet_idea
+			add_command_power = 15
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_convoy_escort_programme - The Convoy Escort Programme
+	# ========================================================================
+	focus = {
+		id = ENG_convoy_escort_programme
+		icon = GFX_goal_generic_major_war
+		x = 74
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_naval_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_convoy_system_idea
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ENG }
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_amphibious_warfare - Amphibious Warfare
+	# ========================================================================
+	focus = {
+		id = ENG_amphibious_warfare
+		icon = GFX_goal_generic_occupy_start_war
+		x = 78
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_naval_rearmament }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_amphibious_warfare_idea
+			add_command_power = 15
+			navy_experience = 10
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_lion_class_battleships - The Lion Class
+	# ========================================================================
+	focus = {
+		id = ENG_lion_class_battleships
+		icon = GFX_goal_generic_major_war
+		x = 63
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_king_george_v_class }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_fleet_air_arm - The Fleet Air Arm
+	# ========================================================================
+	focus = {
+		id = ENG_fleet_air_arm
+		icon = GFX_goal_generic_air_bomber
+		x = 67
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_armoured_carriers }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_fleet_air_arm_idea
+			air_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_malta_fortress - Fortress Malta
+	# ========================================================================
+	focus = {
+		id = ENG_malta_fortress
+		icon = GFX_goal_generic_fortify_city
+		x = 71
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_mediterranean_fleet }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_mediterranean_fortress_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_river_frigates - River Frigates
+	# ========================================================================
+	focus = {
+		id = ENG_river_frigates
+		icon = GFX_goal_generic_major_war
+		x = 74
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_convoy_escort_programme }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 40 producer = ENG }
+		}
+	}
+
+	# ========================================================================
+	# ENG_landing_craft - Landing Craft
+	# ========================================================================
+	focus = {
+		id = ENG_landing_craft
+		icon = GFX_goal_generic_occupy_start_war
+		x = 78
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_amphibious_warfare }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.02
+			navy_experience = 10
+			army_experience = 10
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_vanguard_programme - The Vanguard Programme
+	# ========================================================================
+	focus = {
+		id = ENG_vanguard_programme
+		icon = GFX_goal_generic_major_war
+		x = 63
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_lion_class_battleships }
+		available = {
+			date > 1939.1.1
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_carrier_strike_group - The Carrier Strike Group
+	# ========================================================================
+	focus = {
+		id = ENG_carrier_strike_group
+		icon = GFX_goal_generic_occupy_start_war
+		x = 67
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_fleet_air_arm }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_carrier_strike_group
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			air_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_taranto_strike - The Taranto Strike
+	# ========================================================================
+	focus = {
+		id = ENG_taranto_strike
+		icon = GFX_goal_generic_air_bomber
+		x = 71
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_malta_fortress }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.02
+			navy_experience = 15
+			air_experience = 10
+			add_tech_bonus = {
+			    name = ENG_taranto_strike
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_escort_carriers - Escort Carriers
+	# ========================================================================
+	focus = {
+		id = ENG_escort_carriers
+		icon = GFX_goal_generic_occupy_start_war
+		x = 74
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_river_frigates }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 40 producer = ENG }
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_assault_craft - Assault Craft and Fire Support
+	# ========================================================================
+	focus = {
+		id = ENG_assault_craft
+		icon = GFX_goal_generic_occupy_start_war
+		x = 78
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_landing_craft }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 15
+			army_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_naval_radar_fire_control - Naval Radar Fire Control
+	# ========================================================================
+	focus = {
+		id = ENG_naval_radar_fire_control
+		icon = GFX_goal_generic_radar
+		x = 63
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_vanguard_programme }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_naval_radar_fire_control
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_armoured_flight_decks - Armoured Flight Decks
+	# ========================================================================
+	focus = {
+		id = ENG_armoured_flight_decks
+		icon = GFX_goal_generic_occupy_start_war
+		x = 67
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_carrier_strike_group }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_armoured_flight_decks
+			    bonus = 0.25
+			    uses = 1
+			    category = air_equipment
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_control_of_the_mediterranean - Command of the Mediterranean
+	# ========================================================================
+	focus = {
+		id = ENG_control_of_the_mediterranean
+		icon = GFX_goal_generic_major_war
+		x = 71
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_taranto_strike }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.02
+			add_war_support = 0.03
+			navy_experience = 10
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_western_approaches - The Western Approaches
+	# ========================================================================
+	focus = {
+		id = ENG_western_approaches
+		icon = GFX_goal_generic_major_war
+		x = 74
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_escort_carriers }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_western_approaches_idea
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ENG }
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_beach_groups - Beach Groups
+	# ========================================================================
+	focus = {
+		id = ENG_beach_groups
+		icon = GFX_goal_generic_occupy_start_war
+		x = 78
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_assault_craft }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.03
+			army_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_carrier_air_group - The Carrier Air Group
+	# ========================================================================
+	focus = {
+		id = ENG_carrier_air_group
+		icon = GFX_goal_generic_air_bomber
+		x = 67
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_armoured_flight_decks }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_carrier_air_group
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			add_tech_bonus = {
+			    name = ENG_carrier_air_group
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			air_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_radar_at_sea - Radar at Sea
+	# ========================================================================
+	focus = {
+		id = ENG_radar_at_sea
+		icon = GFX_goal_generic_radar
+		x = 74
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_western_approaches }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_radar_at_sea
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_tech_bonus = {
+			    name = ENG_radar_at_sea
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			navy_experience = 10
+			add_command_power = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_second_front_navy - The Navy Plans the Second Front
+	# ========================================================================
+	focus = {
+		id = ENG_second_front_navy
+		icon = GFX_goal_generic_occupy_start_war
+		x = 78
+		y = 6
+		cost = 10
+		prerequisite = { focus = ENG_beach_groups }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 25
+			add_war_support = 0.03
+			add_political_power = 20
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_raf_expansion - RAF Expansion
+	# ========================================================================
+	focus = {
+		id = ENG_raf_expansion
+		icon = GFX_goal_generic_build_airforce
+		x = 84
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			add_ideas = ENG_raf_expansion_idea
+			add_tech_bonus = {
+			    name = ENG_raf_expansion
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			air_experience = 15
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_chain_home_radar - Chain Home
+	# ========================================================================
+	focus = {
+		id = ENG_chain_home_radar
+		icon = GFX_goal_generic_radar
+		x = 80
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_raf_expansion }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_chain_home_idea
+			add_tech_bonus = {
+			    name = ENG_chain_home_radar
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_fighter_command - Fighter Command
+	# ========================================================================
+	focus = {
+		id = ENG_fighter_command
+		icon = GFX_goal_generic_air_fighter
+		x = 84
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_raf_expansion }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_fighter_command_idea
+			add_tech_bonus = {
+			    name = ENG_fighter_command
+			    bonus = 0.5
+			    uses = 1
+			    category = light_fighter
+			}
+			air_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_bomber_command - Bomber Command
+	# ========================================================================
+	focus = {
+		id = ENG_bomber_command
+		icon = GFX_goal_generic_air_bomber
+		x = 88
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_raf_expansion }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_bomber_command_idea
+			add_tech_bonus = {
+			    name = ENG_bomber_command
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_coastal_command - Coastal Command
+	# ========================================================================
+	focus = {
+		id = ENG_coastal_command
+		icon = GFX_goal_generic_air_bomber
+		x = 92
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_raf_expansion }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_coastal_command_idea
+			add_tech_bonus = {
+			    name = ENG_coastal_command
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_tactical_air_force - Tactical Air Force
+	# ========================================================================
+	focus = {
+		id = ENG_tactical_air_force
+		icon = GFX_goal_generic_CAS
+		x = 96
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_raf_expansion }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_tactical_air_force_idea
+			add_tech_bonus = {
+			    name = ENG_tactical_air_force
+			    bonus = 0.5
+			    uses = 1
+			    category = cas_bomber
+			}
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_radar_network_expansion - Expand the Radar Network
+	# ========================================================================
+	focus = {
+		id = ENG_radar_network_expansion
+		icon = GFX_goal_generic_radar
+		x = 80
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_chain_home_radar }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_radar_network_expansion
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_tech_bonus = {
+			    name = ENG_radar_network_expansion
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_spitfire_and_hurricane - Spitfire and Hurricane
+	# ========================================================================
+	focus = {
+		id = ENG_spitfire_and_hurricane
+		icon = GFX_goal_generic_air_fighter2
+		x = 84
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_fighter_command }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_spitfire_and_hurricane
+			    bonus = 0.75
+			    uses = 2
+			    category = light_fighter
+			}
+			air_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_heavy_bomber_programme - The Heavy Bomber Programme
+	# ========================================================================
+	focus = {
+		id = ENG_heavy_bomber_programme
+		icon = GFX_goal_generic_air_bomber
+		x = 88
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_bomber_command }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_heavy_bomber_programme
+			    bonus = 0.5
+			    uses = 2
+			    category = air_equipment
+			}
+			add_tech_bonus = {
+			    name = ENG_heavy_bomber_programme
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_maritime_patrol - Maritime Patrol
+	# ========================================================================
+	focus = {
+		id = ENG_maritime_patrol
+		icon = GFX_goal_generic_air_bomber
+		x = 92
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_coastal_command }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_maritime_patrol
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_army_air_support - Army-Air Support
+	# ========================================================================
+	focus = {
+		id = ENG_army_air_support
+		icon = GFX_goal_generic_CAS
+		x = 96
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_tactical_air_force }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_army_air_support
+			    bonus = 0.5
+			    uses = 1
+			    category = cas_bomber
+			}
+			add_tech_bonus = {
+			    name = ENG_army_air_support
+			    bonus = 0.25
+			    uses = 1
+			    category = air_equipment
+			}
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_dowding_system - The Dowding System
+	# ========================================================================
+	focus = {
+		id = ENG_dowding_system
+		icon = GFX_goal_generic_radar
+		x = 80
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_radar_network_expansion }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_fighter_command_idea add_idea = ENG_dowding_system_idea }
+			air_experience = 10
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_battle_of_britain - The Battle of Britain
+	# ========================================================================
+	focus = {
+		id = ENG_battle_of_britain
+		icon = GFX_goal_generic_air_fighter2
+		x = 84
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_spitfire_and_hurricane }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.02
+			air_experience = 20
+			add_command_power = 20
+			add_political_power = 20
+			country_event = { id = lfr_eng.14 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_lancaster_programme - The Lancaster Programme
+	# ========================================================================
+	focus = {
+		id = ENG_lancaster_programme
+		icon = GFX_goal_generic_air_bomber
+		x = 88
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_heavy_bomber_programme }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_lancaster_programme
+			    bonus = 0.75
+			    uses = 1
+			    category = air_equipment
+			}
+			add_tech_bonus = {
+			    name = ENG_lancaster_programme
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_leigh_light - The Leigh Light
+	# ========================================================================
+	focus = {
+		id = ENG_leigh_light
+		icon = GFX_goal_generic_radar
+		x = 92
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_maritime_patrol }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_leigh_light
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_tech_bonus = {
+			    name = ENG_leigh_light
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			air_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_typhoon_rocket_fighters - Rocket-Firing Typhoons
+	# ========================================================================
+	focus = {
+		id = ENG_typhoon_rocket_fighters
+		icon = GFX_goal_generic_CAS
+		x = 96
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_army_air_support }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_typhoon_rocket_fighters
+			    bonus = 0.5
+			    uses = 1
+			    category = cas_bomber
+			}
+			add_tech_bonus = {
+			    name = ENG_typhoon_rocket_fighters
+			    bonus = 0.5
+			    uses = 1
+			    category = light_fighter
+			}
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_fighter_offensive - The Fighter Offensive
+	# ========================================================================
+	focus = {
+		id = ENG_fighter_offensive
+		icon = GFX_goal_generic_air_fighter
+		x = 84
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_battle_of_britain }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			air_experience = 15
+			add_tech_bonus = {
+			    name = ENG_fighter_offensive
+			    bonus = 0.5
+			    uses = 1
+			    category = light_fighter
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_pathfinder_force - The Pathfinder Force
+	# ========================================================================
+	focus = {
+		id = ENG_pathfinder_force
+		icon = GFX_goal_generic_air_bomber
+		x = 87
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_lancaster_programme }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_pathfinder_idea
+			air_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_anti_submarine_air_power - Anti-Submarine Air Power
+	# ========================================================================
+	focus = {
+		id = ENG_anti_submarine_air_power
+		icon = GFX_goal_generic_major_war
+		x = 92
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_leigh_light }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_anti_submarine_air_power
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 40 producer = ENG }
+			air_experience = 10
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_second_tactical_air_force - The Second Tactical Air Force
+	# ========================================================================
+	focus = {
+		id = ENG_second_tactical_air_force
+		icon = GFX_goal_generic_CAS
+		x = 96
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_typhoon_rocket_fighters }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.03
+			army_experience = 10
+			air_experience = 10
+			add_tech_bonus = {
+			    name = ENG_second_tactical_air_force
+			    bonus = 0.5
+			    uses = 1
+			    category = cas_bomber
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_area_bombing - Area Bombing
+	# ========================================================================
+	focus = {
+		id = ENG_area_bombing
+		icon = GFX_goal_generic_air_bomber
+		x = 86
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_pathfinder_force }
+		mutually_exclusive = { focus = ENG_precision_bombing }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_war_support = 0.04
+			air_experience = 10
+			add_tech_bonus = {
+			    name = ENG_area_bombing
+			    bonus = 0.5
+			    uses = 1
+			    category = tactical_bomber
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_precision_bombing - Precision Bombing
+	# ========================================================================
+	focus = {
+		id = ENG_precision_bombing
+		icon = GFX_goal_generic_air_bomber
+		x = 89
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_pathfinder_force }
+		mutually_exclusive = { focus = ENG_area_bombing }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_war_support = 0.02
+			air_experience = 10
+			add_tech_bonus = {
+			    name = ENG_precision_bombing
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+		}
+	}
+
+	# ========================================================================
+	# ENG_bomber_command_offensive - The Bomber Offensive
+	# ========================================================================
+	focus = {
+		id = ENG_bomber_command_offensive
+		icon = GFX_goal_generic_air_bomber
+		x = 87
+		y = 7
+		cost = 10
+		prerequisite = {
+			focus = ENG_area_bombing
+			focus = ENG_precision_bombing
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_strategic_bombing_idea
+			add_political_power = 25
+			add_war_support = 0.03
+			air_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_gloster_meteor - The Gloster Meteor
+	# ========================================================================
+	focus = {
+		id = ENG_gloster_meteor
+		icon = GFX_goal_generic_air_fighter2
+		x = 94
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_second_tactical_air_force }
+		available = {
+			date > 1942.1.1
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_jet_age_idea
+			add_tech_bonus = {
+			    name = ENG_gloster_meteor
+			    bonus = 0.75
+			    uses = 1
+			    category = jet_technology
+			}
+			air_experience = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_secret_intelligence - The Secret Intelligence Service
+	# ========================================================================
+	focus = {
+		id = ENG_secret_intelligence
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 102
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_political_power = 15
+			add_command_power = 15
+			add_stability = 0.01
+		}
+	}
+
+	# ========================================================================
+	# ENG_mi5_counterintelligence - MI5 Counterintelligence
+	# ========================================================================
+	focus = {
+		id = ENG_mi5_counterintelligence
+		icon = GFX_goal_generic_defence
+		x = 99
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_secret_intelligence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_mi5_idea
+			add_stability = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_mi6_foreign_intelligence - MI6 Foreign Intelligence
+	# ========================================================================
+	focus = {
+		id = ENG_mi6_foreign_intelligence
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 103
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_secret_intelligence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_mi6_idea
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_bletchley_park - Bletchley Park
+	# ========================================================================
+	focus = {
+		id = ENG_bletchley_park
+		icon = GFX_goal_generic_secret_weapon
+		x = 106
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_secret_intelligence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_bletchley_idea
+			add_tech_bonus = {
+			    name = ENG_bletchley_park
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_political_power = 15
+			country_event = { id = lfr_eng.15 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_double_cross_system - The Double Cross System
+	# ========================================================================
+	focus = {
+		id = ENG_double_cross_system
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 99
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_mi5_counterintelligence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_double_cross_idea
+			add_war_support = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_soe - Special Operations Executive
+	# ========================================================================
+	focus = {
+		id = ENG_soe
+		icon = GFX_goal_generic_special_forces
+		x = 103
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_mi6_foreign_intelligence }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_soe_idea
+			add_command_power = 20
+			country_event = { id = lfr_eng.20 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_ultra - Ultra
+	# ========================================================================
+	focus = {
+		id = ENG_ultra
+		icon = GFX_goal_generic_secret_weapon
+		x = 106
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_bletchley_park }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_bletchley_idea add_idea = ENG_ultra_idea }
+			add_tech_bonus = {
+			    name = ENG_ultra
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_operation_mincemeat - Operation Mincemeat
+	# ========================================================================
+	focus = {
+		id = ENG_operation_mincemeat
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 99
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_double_cross_system }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 15
+			add_war_support = 0.02
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_resistance_support - Resistance Support
+	# ========================================================================
+	focus = {
+		id = ENG_resistance_support
+		icon = GFX_goal_generic_propaganda
+		x = 103
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_soe }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_resistance_support_idea
+			add_war_support = 0.02
+		}
+	}
+
+	# ========================================================================
+	# ENG_advanced_codebreaking - Advanced Codebreaking
+	# ========================================================================
+	focus = {
+		id = ENG_advanced_codebreaking
+		icon = GFX_goal_generic_radar
+		x = 106
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_ultra }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_advanced_codebreaking
+			    bonus = 0.75
+			    uses = 1
+			    category = electronics
+			}
+			add_tech_bonus = {
+			    name = ENG_advanced_codebreaking
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_deception_planning - Deception Planning
+	# ========================================================================
+	focus = {
+		id = ENG_deception_planning
+		icon = GFX_goal_generic_political_pressure
+		x = 99
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_operation_mincemeat }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			swap_ideas = { remove_idea = ENG_double_cross_idea add_idea = ENG_deception_idea }
+			add_command_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_economic_warfare - Economic Warfare
+	# ========================================================================
+	focus = {
+		id = ENG_economic_warfare
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 103
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_resistance_support }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 15
+			add_war_support = 0.03
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_computing_machines - Computing Machines
+	# ========================================================================
+	focus = {
+		id = ENG_computing_machines
+		icon = GFX_goal_generic_radar
+		x = 106
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_advanced_codebreaking }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_computing_machines
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_tech_bonus = {
+			    name = ENG_computing_machines
+			    bonus = 0.5
+			    uses = 1
+			    category = electronics
+			}
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_tube_alloys - Tube Alloys
+	# ========================================================================
+	focus = {
+		id = ENG_tube_alloys
+		icon = GFX_goal_generic_secret_weapon
+		x = 106
+		y = 6
+		cost = 10
+		prerequisite = { focus = ENG_computing_machines }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_tech_bonus = {
+			    name = ENG_tube_alloys
+			    bonus = 1.0
+			    uses = 2
+			    category = electronics
+			}
+			add_political_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_european_and_imperial_strategy - Europe and the Empire
+	# ========================================================================
+	focus = {
+		id = ENG_european_and_imperial_strategy
+		icon = GFX_goal_generic_political_pressure
+		x = 116
+		y = 1
+		cost = 5
+		prerequisite = { focus = ENG_imperial_strategy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_anglo_soviet_pact - Anglo-Soviet Pact
+	# ========================================================================
+	focus = {
+		id = ENG_anglo_soviet_pact
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 110
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_european_and_imperial_strategy }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_ideas = ENG_anglo_soviet_pact_idea
+			add_opinion_modifier = { target = SOV modifier = ENG_anglo_soviet_rapprochement }
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_anglo_french_entente - The Anglo-French Entente
+	# ========================================================================
+	focus = {
+		id = ENG_anglo_french_entente
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 114
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_european_and_imperial_strategy }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_anglo_french_entente_idea
+			add_opinion_modifier = { target = FRA modifier = ENG_anglo_french_solidarity }
+			add_command_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_war_effort - The Imperial War Effort
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_war_effort
+		icon = GFX_goal_generic_political_pressure
+		x = 118
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_european_and_imperial_strategy }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_manpower = 25000
+			add_political_power = 20
+			add_stability = 0.02
+			country_event = { id = lfr_eng.17 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_mediterranean_strategy - Mediterranean Strategy
+	# ========================================================================
+	focus = {
+		id = ENG_mediterranean_strategy
+		icon = GFX_goal_generic_political_pressure
+		x = 122
+		y = 2
+		cost = 5
+		prerequisite = { focus = ENG_european_and_imperial_strategy }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			add_ideas = ENG_mediterranean_strategy_idea
+			add_command_power = 15
+			navy_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_arctic_convoys - Arctic Convoys
+	# ========================================================================
+	focus = {
+		id = ENG_arctic_convoys
+		icon = GFX_goal_generic_major_war
+		x = 110
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_anglo_soviet_pact }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy amount = 50 producer = ENG }
+			add_command_power = 15
+			add_war_support = 0.02
+			add_opinion_modifier = { target = SOV modifier = ENG_anglo_soviet_rapprochement }
+		}
+	}
+
+	# ========================================================================
+	# ENG_joint_war_council - The Joint War Council
+	# ========================================================================
+	focus = {
+		id = ENG_joint_war_council
+		icon = GFX_goal_generic_political_pressure
+		x = 114
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_anglo_french_entente }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 25
+			add_political_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_war_cabinet - The Imperial War Cabinet
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_war_cabinet
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 118
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_imperial_war_effort }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_imperial_war_cabinet_idea
+			add_political_power = 20
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_balkan_entente - The Balkan Entente
+	# ========================================================================
+	focus = {
+		id = ENG_balkan_entente
+		icon = GFX_goal_generic_political_pressure
+		x = 122
+		y = 3
+		cost = 5
+		prerequisite = { focus = ENG_mediterranean_strategy }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_balkan_entente_idea
+			add_opinion_modifier = { target = GRE modifier = ENG_mediterranean_understanding }
+			add_opinion_modifier = { target = YUG modifier = ENG_mediterranean_understanding }
+			add_opinion_modifier = { target = ROM modifier = ENG_mediterranean_understanding }
+		}
+	}
+
+	# ========================================================================
+	# ENG_soviet_supply_mission - The Soviet Supply Mission
+	# ========================================================================
+	focus = {
+		id = ENG_soviet_supply_mission
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 110
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_arctic_convoys }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.03
+			add_political_power = 15
+			add_opinion_modifier = { target = SOV modifier = ENG_anglo_soviet_rapprochement }
+		}
+	}
+
+	# ========================================================================
+	# ENG_allied_supply_pool - The Allied Supply Pool
+	# ========================================================================
+	focus = {
+		id = ENG_allied_supply_pool
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 114
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_joint_war_council }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_allied_supply_pool_idea
+			add_political_power = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_commonwealth_air_training_plan - The Commonwealth Air Training Plan
+	# ========================================================================
+	focus = {
+		id = ENG_commonwealth_air_training_plan
+		icon = GFX_goal_generic_build_airforce
+		x = 118
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_imperial_war_cabinet }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_commonwealth_air_training_idea
+			add_tech_bonus = {
+			    name = ENG_commonwealth_air_training_plan
+			    bonus = 0.5
+			    uses = 1
+			    category = air_equipment
+			}
+			air_experience = 20
+		}
+	}
+
+	# ========================================================================
+	# ENG_second_front_diplomacy - Second Front Diplomacy
+	# ========================================================================
+	focus = {
+		id = ENG_second_front_diplomacy
+		icon = GFX_goal_generic_political_pressure
+		x = 110
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_soviet_supply_mission }
+		available = {
+			OR = {
+			    has_war = yes
+			    date > 1942.1.1
+			}
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 20
+			add_command_power = 20
+			add_war_support = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_dominion_divisions - Dominion Divisions
+	# ========================================================================
+	focus = {
+		id = ENG_dominion_divisions
+		icon = GFX_goal_generic_political_pressure
+		x = 118
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_commonwealth_air_training_plan }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_dominion_divisions_idea
+			add_manpower = 60000
+			add_war_support = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_guarantee_greece - Guarantee Greece
+	# ========================================================================
+	focus = {
+		id = ENG_guarantee_greece
+		icon = GFX_goal_generic_defence
+		x = 122
+		y = 4
+		cost = 5
+		prerequisite = { focus = ENG_balkan_entente }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			give_guarantee = GRE
+			add_political_power = 15
+			add_war_support = 0.03
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_shipping_pool - The Imperial Shipping Pool
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_shipping_pool
+		icon = GFX_goal_generic_major_war
+		x = 118
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_dominion_divisions }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_imperial_shipping_idea
+			add_equipment_to_stockpile = { type = convoy amount = 70 producer = ENG }
+		}
+	}
+
+	# ========================================================================
+	# ENG_tehran_conference - The Tehran Conference
+	# ========================================================================
+	focus = {
+		id = ENG_tehran_conference
+		icon = GFX_goal_generic_political_pressure
+		x = 110
+		y = 6
+		cost = 10
+		prerequisite = { focus = ENG_second_front_diplomacy }
+		available = {
+			date > 1943.1.1
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.03
+			add_war_support = 0.03
+			set_country_flag = ENG_tehran_conference
+		}
+	}
+
+	# ========================================================================
+	# ENG_supreme_headquarters - Supreme Headquarters
+	# ========================================================================
+	focus = {
+		id = ENG_supreme_headquarters
+		icon = GFX_goal_generic_political_pressure
+		x = 114
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_allied_supply_pool }
+		available = {
+			OR = {
+			    has_war = yes
+			    date > 1941.1.1
+			}
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_supreme_headquarters_idea
+			add_command_power = 30
+		}
+	}
+
+	# ========================================================================
+	# ENG_mediterranean_offensive - The Mediterranean Offensive
+	# ========================================================================
+	focus = {
+		id = ENG_mediterranean_offensive
+		icon = GFX_goal_generic_major_war
+		x = 122
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_guarantee_greece }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_command_power = 20
+			add_war_support = 0.04
+			navy_experience = 10
+			army_experience = 10
+		}
+	}
+
+	# ========================================================================
+	# ENG_second_front_preparations - Second Front Preparations
+	# ========================================================================
+	focus = {
+		id = ENG_second_front_preparations
+		icon = GFX_goal_generic_major_war
+		x = 114
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_supreme_headquarters }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_second_front_idea
+			add_command_power = 25
+			add_political_power = 20
+			set_country_flag = ENG_second_front_unlocked
+			country_event = { id = lfr_eng.16 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_victory_in_the_mediterranean - Victory in the Mediterranean
+	# ========================================================================
+	focus = {
+		id = ENG_victory_in_the_mediterranean
+		icon = GFX_goal_generic_major_war
+		x = 122
+		y = 6
+		cost = 10
+		prerequisite = { focus = ENG_balkan_entente }
+		prerequisite = { focus = ENG_mediterranean_offensive }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_war_support = 0.04
+			add_political_power = 25
+			add_command_power = 15
+		}
+	}
+
+	# ========================================================================
+	# ENG_liberation_of_europe - The Liberation of Europe
+	# ========================================================================
+	focus = {
+		id = ENG_liberation_of_europe
+		icon = GFX_goal_generic_major_war
+		x = 114
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_second_front_preparations }
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_liberation_of_europe_idea
+			add_war_support = 0.05
+			add_command_power = 25
+		}
+	}
+
+	# ========================================================================
+	# ENG_imperial_federation - Imperial Federation
+	# ========================================================================
+	focus = {
+		id = ENG_imperial_federation
+		icon = GFX_goal_generic_political_pressure
+		x = 118
+		y = 7
+		cost = 10
+		prerequisite = { focus = ENG_imperial_shipping_pool }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_imperial_federation_idea
+			add_political_power = 50
+			add_stability = 0.04
+		}
+	}
+
+	# ========================================================================
+	# ENG_victory_in_europe - Victory in Europe
+	# ========================================================================
+	focus = {
+		id = ENG_victory_in_europe
+		icon = GFX_goal_generic_major_war
+		x = 114
+		y = 8
+		cost = 10
+		prerequisite = { focus = ENG_liberation_of_europe }
+		available = {
+			GER = { has_capitulated = yes }
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			add_ideas = ENG_victory_in_europe_idea
+			add_political_power = 75
+			add_stability = 0.06
+			add_war_support = 0.03
+			set_country_flag = ENG_victory_in_europe
+			country_event = { id = lfr_eng.18 days = 1 }
+		}
+	}
+
+	# ========================================================================
+	# ENG_european_reconstruction - European Reconstruction
+	# ========================================================================
+	focus = {
+		id = ENG_european_reconstruction
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 114
+		y = 9
+		cost = 10
+		prerequisite = { focus = ENG_victory_in_europe }
+		available = {
+			date > 1945.1.1
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_european_reconstruction_idea
+			add_political_power = 40
+			add_stability = 0.04
+		}
+	}
+
+	# ========================================================================
+	# ENG_council_of_europe - The Council of Europe
+	# ========================================================================
+	focus = {
+		id = ENG_council_of_europe
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 114
+		y = 10
+		cost = 10
+		prerequisite = { focus = ENG_european_reconstruction }
+		available = {
+			date > 1945.6.1
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_ideas = ENG_council_of_europe_idea
+			add_political_power = 50
+			add_stability = 0.04
+			set_country_flag = ENG_council_of_europe
+		}
+	}
+
+}
