@@ -1,0 +1,46 @@
+name: LFR Mod Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout LFR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gate changed files (strict)
+        shell: bash
+        run: |
+          BASE_REF=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="${{ github.event.pull_request.base.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              BASE_REF="$BEFORE"
+            elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              BASE_REF="HEAD~1"
+            fi
+          fi
+
+          if [ -n "$BASE_REF" ]; then
+            echo "Validating files changed since $BASE_REF"
+            python .agents/scripts/lfr_audit_all_tags.py --ci --changed-only "$BASE_REF"
+          else
+            echo "No base commit available for diff gating; skipping changed-only gate."
+          fi
+
+      - name: Full 18-tag repository health summary
+        run: python .agents/scripts/lfr_audit_all_tags.py --ci

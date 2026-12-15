@@ -22,6 +22,10 @@ GIT_FORCE_PUSH_RE = re.compile(r"\bgit\s+push\b[^;|&]*(?:\s--force\b|\s-f\b)", r
 GIT_DESTRUCTIVE_RE = re.compile(
     r"\bgit\s+(?:reset\s+--hard|checkout\s+--\s+\.|restore\s+\.|clean\s+-[a-zA-Z]*f)", re.I
 )
+PWSH_RECURSE_RM_RE = re.compile(
+    r"\b(?:Remove-Item|ri|rm|del|rd)\b[^\n;|&]*(?:-Recurse|-r\b|/s\b)[^\n;|&]*\b(?:common|events|history|interface|localisation|map|gfx)\b",
+    re.I,
+)
 
 
 def emit(obj: dict) -> None:
@@ -60,8 +64,14 @@ def main() -> int:
                 "reason": "Blocked by LFR safety hook: Destructive git reset/checkout/restore/clean is blocked to protect parallel user edits.",
             })
             return 0
+        if PWSH_RECURSE_RM_RE.search(cmd):
+            emit({
+                "decision": "deny",
+                "reason": "Blocked by LFR safety hook: Recursive Remove-Item/rm on core mod folders is blocked.",
+            })
+            return 0
 
-    elif name == "write_file":
+    elif name in ("write_file", "edit_file"):
         raw_path = str(args.get("Path") or "")
         if raw_path:
             p = pathlib.Path(raw_path)
@@ -69,7 +79,7 @@ def main() -> int:
             if (parts_low & MOD_FOLDERS) and FORBIDDEN_COPY_RE.search(p.name):
                 emit({
                     "decision": "deny",
-                    "reason": f"Blocked by LFR safety hook: Never create copy '{p.name}' (*_fixed/*_backup/*_new) in mod folders; edit the active target file directly.",
+                    "reason": f"Blocked by LFR safety hook: Never create/edit copy '{p.name}' (*_fixed/*_backup/*_new) in mod folders; edit the active target file directly.",
                 })
                 return 0
 

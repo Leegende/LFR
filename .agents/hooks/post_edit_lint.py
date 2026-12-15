@@ -88,14 +88,40 @@ def lint_file(path: pathlib.Path) -> List[str]:
         if not raw.startswith(b"\xef\xbb\xbf"):
             problems.append("Missing UTF-8 BOM (save as utf-8-sig)")
         txt = raw.decode("utf-8-sig", errors="replace")
+        lines = txt.splitlines()
         header = ""
-        for ln in txt.splitlines():
+        for ln in lines:
             s = ln.strip()
             if s and not s.startswith("#"):
                 header = s
                 break
         if not re.match(r"^l_(?:english|german|french|spanish|polish|russian|braz_por|japanese|simp_chinese):\s*$", header):
             problems.append(f"Missing/invalid language header (found {header!r})")
+        kv_re = re.compile(r'^\s*([A-Za-z0-9_.:@-]+):(?:\d*)\s+"(.*)"\s*(?:#.*)?$')
+        seen_keys: dict[str, int] = {}
+        for idx, ln in enumerate(lines, 1):
+            s = ln.strip()
+            if not s or s.startswith("#") or s == header:
+                continue
+            m = kv_re.match(ln)
+            if not m:
+                if ":" in s:
+                    problems.append(f"Line {idx}: malformed loc entry '{s[:60]}'")
+                continue
+            key, val = m.group(1), m.group(2)
+            if key in seen_keys:
+                problems.append(f"Line {idx}: duplicate loc key '{key}' (first at {seen_keys[key]})")
+            else:
+                seen_keys[key] = idx
+            j = 0
+            while j < len(val):
+                if val[j] == "\\":
+                    j += 2
+                    continue
+                if val[j] == '"':
+                    problems.append(f"Line {idx}: unescaped '\"' in key '{key}'")
+                    break
+                j += 1
 
     elif ext == ".json":
         try:

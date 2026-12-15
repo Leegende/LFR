@@ -10,7 +10,8 @@
   - Error-Log: `C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`
   - Steam Workshop (`C:/Program Files (x86)/Steam/steamapps/workshop/content/394360/`): `3765324616` (BFFU 2), `3819328016` (Total War Mod Patch), `2559317737` (TFB), `3703391598` (Italian TFB Addon), `3851402598` (Map Immersion Overhaul)
   - Lokale Referenz-Mods (`E:/Paradox Interactive/Hearts of Iron IV/mod/`): `BFFU-DEV`, `Florian-Friends-United-FFU`, `Leegende-Micro-Mod`
-  - Repo-Tools: `.agents/scripts/lfr_quick_check.py`, `scripts/validate_hoi4.py`, `tools/sync_terrain_bmp.py` (`Terrain_Sync_Tool.bat`)
+  - Repo-Tools: `.agents/scripts/lfr_quick_check.py`, `.agents/scripts/lfr_audit_all_tags.py`, `.agents/scripts/install_git_hooks.py`, `.agents/mcp/lfr_mcp_server.py`, `justfile` (`just changed`, `just audit`, `just loc`, `just map-quick`, `just errors`, `just cwtools`), `scripts/validate_hoi4.py`, `tools/sync_terrain_bmp.py` (`Terrain_Sync_Tool.bat`)
+  - Lokale CLI-Tools: `rg`, `fd`, `gh`, `uv`, `jq`, `just`, `delta`, `difft`, `magick`, `ffmpeg`, `pwsh`, `texconv`, `cwtools_cli` (`~/.lfr-tools/bin/`)
 
 ## 2. Verbindliche Regeln (ohne Ausnahme)
 - **Aktive Dateien direkt bearbeiten**: Niemals `*_fixed`, `*_backup` oder `*_new` im Repo belassen.
@@ -23,7 +24,7 @@
 
 ## 3. Effiziente KI-Arbeitsweise (Token- & Kontext-Disziplin)
 1. **Skill-First (Progressive Disclosure)**: Vor Arbeiten in einer Domäne zwingend zuerst die passende `SKILL.md` in `.agents/skills/` lesen.
-2. **Große Dateien nie komplett einlesen**: `map/buildings.txt`, `map/definition.csv`, `interface/countrytechtreeview.gui`, `common/technologies/*.txt` und `error.log` ausschließlich gezielt per Python oder `.agents/scripts/lfr_quick_check.py` auswerten.
+2. **Große Dateien nie komplett einlesen**: `map/buildings.txt`, `map/definition.csv`, `interface/countrytechtreeview.gui`, `common/technologies/*.txt` und `error.log` ausschließlich gezielt per `lfr-hoi4` MCP-Server (`.agents/mcp/lfr_mcp_server.py`), `rg`, Python oder `.agents/scripts/lfr_quick_check.py` auswerten.
 3. **Numerisch vor Visuell**: Koordinaten, UI-Bounds und Überlappungen zuerst rechnerisch in Python prüfen. Bilder nur bei Bedarf auf max. 1024 px JPEG skaliert und maximal einmal laden.
 4. **Operationen bündeln**: Analyse, Transformation und 0-Fehler-Validierung in kompakte Python-Läufe bündeln; kurze `stdout`-Zusammenfassungen ausgeben; `git log -n 5 --oneline` statt langer Logs.
 5. **Gezielte Delegation**:
