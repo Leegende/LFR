@@ -1,0 +1,356 @@
+###########################################################################
+# LFR - Hungary (HUN) - Buda Castle Crown Council Focus-Tree Inlay Window
+# HOI4 1.20 Focus-Tree Inlay (scripted_buttons + scripted_progressbars)
+# 3 Live Desks: Regency Chancery, Győr Armaments Board, Honvéd General Staff
+###########################################################################
+hun_crown_council_inlay_window = {
+	window_name = hun_crown_council_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		hun_chancery_meter_bar = { progress = hun_chancery_meter }
+		hun_armaments_meter_bar = { progress = hun_armaments_meter }
+		hun_staff_meter_bar = { progress = hun_staff_meter }
+		hun_bauxite_meter_bar = { progress = hun_bauxite_quota }
+	}
+
+	scripted_images = {
+		horthy_portrait = {
+			GFX_hun_inlay_portrait_szalasi = { has_country_leader = { character = HUN_ferenc_szalasi ruling_only = yes } }
+			GFX_hun_inlay_portrait_horthy = yes
+		}
+
+		# Chancery Stance Pips
+		hun_chancery_civic_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_chancery_unlocked
+				check_variable = { hun_chancery_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_chancery_diplo_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_chancery_unlocked
+				check_variable = { hun_chancery_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_chancery_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_chancery_unlocked
+				check_variable = { hun_chancery_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Armaments Board Stance Pips
+		hun_armaments_civil_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_armaments_unlocked
+				check_variable = { hun_armaments_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_armaments_munitions_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_armaments_unlocked
+				check_variable = { hun_armaments_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_armaments_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_armaments_unlocked
+				check_variable = { hun_armaments_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Honvéd General Staff Stance Pips
+		hun_staff_defense_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_staff_unlocked
+				check_variable = { hun_staff_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_staff_offensive_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_staff_unlocked
+				check_variable = { hun_staff_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		hun_staff_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = hun_desk_staff_unlocked
+				check_variable = { hun_staff_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### DESK 1: REGENCY CHANCERY
+		hun_chancery_civic_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_unlocked_tt
+					has_country_flag = hun_desk_chancery_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_civic_tt
+					NOT = { check_variable = { hun_chancery_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_chancery_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_not_cd_tt
+					NOT = { has_country_flag = hun_chancery_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_chancery_civic = yes
+				hidden_effect = { set_country_flag = { flag = hun_chancery_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_chancery_diplo_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_unlocked_tt
+					has_country_flag = hun_desk_chancery_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_diplo_tt
+					NOT = { check_variable = { hun_chancery_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_chancery_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_not_cd_tt
+					NOT = { has_country_flag = hun_chancery_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_chancery_diplomacy = yes
+				hidden_effect = { set_country_flag = { flag = hun_chancery_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_chancery_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_unlocked_tt
+					has_country_flag = hun_desk_chancery_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_chancery_meter_ready_tt
+					check_variable = { hun_chancery_meter >= 100 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { has_country_flag = hun_chancery_surge_active }
+				}
+			}
+			click_effect = {
+				hun_desk_trigger_chancery_surge = yes
+			}
+		}
+
+		### DESK 2: GYŐR ARMAMENTS BOARD
+		hun_armaments_civil_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_unlocked_tt
+					has_country_flag = hun_desk_armaments_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_civil_tt
+					NOT = { check_variable = { hun_armaments_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_armaments_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_not_cd_tt
+					NOT = { has_country_flag = hun_armaments_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_armaments_civil = yes
+				hidden_effect = { set_country_flag = { flag = hun_armaments_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_armaments_munitions_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_unlocked_tt
+					has_country_flag = hun_desk_armaments_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_munitions_tt
+					NOT = { check_variable = { hun_armaments_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_armaments_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_not_cd_tt
+					NOT = { has_country_flag = hun_armaments_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_armaments_munitions = yes
+				hidden_effect = { set_country_flag = { flag = hun_armaments_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_armaments_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_unlocked_tt
+					has_country_flag = hun_desk_armaments_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_armaments_meter_ready_tt
+					check_variable = { hun_armaments_meter >= 100 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { has_country_flag = hun_armaments_surge_active }
+				}
+			}
+			click_effect = {
+				hun_desk_trigger_armaments_surge = yes
+			}
+		}
+
+		### DESK 3: HONVÉD GENERAL STAFF
+		hun_staff_defense_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_unlocked_tt
+					has_country_flag = hun_desk_staff_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_defense_tt
+					NOT = { check_variable = { hun_staff_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_staff_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_not_cd_tt
+					NOT = { has_country_flag = hun_staff_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_staff_defense = yes
+				hidden_effect = { set_country_flag = { flag = hun_staff_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_staff_offensive_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_unlocked_tt
+					has_country_flag = hun_desk_staff_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_offensive_tt
+					NOT = { check_variable = { hun_staff_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { check_variable = { hun_staff_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_not_cd_tt
+					NOT = { has_country_flag = hun_staff_stance_cd }
+				}
+			}
+			click_effect = {
+				hun_desk_apply_staff_offensive = yes
+				hidden_effect = { set_country_flag = { flag = hun_staff_stance_cd days = 45 value = 1 } }
+			}
+		}
+		hun_staff_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_unlocked_tt
+					has_country_flag = hun_desk_staff_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_staff_meter_ready_tt
+					check_variable = { hun_staff_meter >= 100 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_not_already_surge_tt
+					NOT = { has_country_flag = hun_staff_surge_active }
+				}
+			}
+			click_effect = {
+				hun_desk_trigger_staff_surge = yes
+			}
+		}
+
+		### BOTTOM ACTION BUTTONS (TREASURY ALLOCATION & BAUXITE EXPORT BOOST)
+		hun_allocate_treasury_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_any_desk_unlocked_tt
+					OR = {
+						has_country_flag = hun_desk_chancery_unlocked
+						has_country_flag = hun_desk_armaments_unlocked
+						has_country_flag = hun_desk_staff_unlocked
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_treasury_pool_tt
+					check_variable = { hun_treasury_pool >= 1 }
+				}
+				NOT = { has_country_flag = hun_treasury_alloc_cd }
+			}
+			click_effect = {
+				subtract_from_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
+				if = {
+					limit = { has_country_flag = hun_desk_chancery_unlocked }
+					add_to_variable = { hun_chancery_meter = 20 tooltip = hun_chancery_meter_gain_tt }
+					clamp_variable = { var = hun_chancery_meter min = 0 max = 100 }
+				}
+				if = {
+					limit = { has_country_flag = hun_desk_armaments_unlocked }
+					add_to_variable = { hun_armaments_meter = 20 tooltip = hun_armaments_meter_gain_tt }
+					clamp_variable = { var = hun_armaments_meter min = 0 max = 100 }
+				}
+				if = {
+					limit = { has_country_flag = hun_desk_staff_unlocked }
+					add_to_variable = { hun_staff_meter = 20 tooltip = hun_staff_meter_gain_tt }
+					clamp_variable = { var = hun_staff_meter min = 0 max = 100 }
+				}
+				hidden_effect = { set_country_flag = { flag = hun_treasury_alloc_cd days = 45 value = 1 } }
+			}
+		}
+
+		hun_dispatch_bauxite_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = HUN_trig_bauxite_ready_tt
+					check_variable = { hun_bauxite_quota >= 100 }
+				}
+			}
+			click_effect = {
+				set_variable = { hun_bauxite_quota = 0 }
+				add_timed_idea = { idea = hun_gyor_treasury_surge_idea days = 75 }
+				air_experience = 25
+				add_to_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
+				clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+			}
+		}
+	}
+}

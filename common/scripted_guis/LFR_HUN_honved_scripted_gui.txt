@@ -1,0 +1,161 @@
+###########################################################################
+# LFR - Hungary (HUN) - Honvéd General Staff 12-Button Operations Board
+# Mirrors LFR_CAN_cmhq_scripted_gui.txt & LFR_ENG_combined_ops_scripted_gui.txt
+###########################################################################
+scripted_gui = {
+	HUN_honved_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "HUN_honved_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			HUN_op_1_bled_btn_click = {
+				set_country_flag = hun_op_1_done
+				add_timed_idea = { idea = hun_op_1_bled_idea days = 120 }
+				army_experience = 25
+				add_command_power = 20
+				hun_lfr_bop_shift_honved_small = yes
+			}
+			HUN_op_2_felvidek_btn_click = {
+				set_country_flag = hun_op_2_done
+				add_timed_idea = { idea = hun_op_2_felvidek_idea days = 120 }
+				army_experience = 20
+				add_war_support = 0.03
+			}
+			HUN_op_3_karpatalja_btn_click = {
+				set_country_flag = hun_op_3_done
+				add_timed_idea = { idea = hun_op_3_karpatalja_idea days = 120 }
+				army_experience = 25
+				add_command_power = 20
+			}
+			HUN_op_4_erdely_btn_click = {
+				set_country_flag = hun_op_4_done
+				add_timed_idea = { idea = hun_op_4_erdely_idea days = 120 }
+				add_stability = 0.04
+				add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+				hun_lfr_sync_crown_unity = yes
+			}
+			HUN_op_5_delvidek_btn_click = {
+				set_country_flag = hun_op_5_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_5_delvidek_idea days = 120 }
+				army_experience = 30
+				add_command_power = 20
+			}
+			HUN_op_6_dnieper_btn_click = {
+				set_country_flag = hun_op_6_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_6_gyorshadtest_dnieper_idea days = 120 }
+				custom_effect_tooltip = hun_lfr_army_change_tt
+				add_to_variable = { hun_army_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
+				hun_lfr_bop_shift_honved_small = yes
+			}
+			HUN_op_7_mkhl_sweep_btn_click = {
+				set_country_flag = hun_op_7_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_7_mkhl_sweep_idea days = 120 }
+				air_experience = 40
+				custom_effect_tooltip = hun_lfr_mkhl_change_tt
+				add_to_variable = { hun_mkhl_superiority = 0.03 tooltip = air_superiority_efficiency_tt }
+			}
+			HUN_op_8_don_bridgehead_btn_click = {
+				set_country_flag = hun_op_8_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_8_don_bridgehead_idea days = 120 }
+				army_experience = 35
+				custom_effect_tooltip = hun_lfr_army_change_tt
+				add_to_variable = { hun_army_art_attack = 0.03 tooltip = army_artillery_attack_factor_tt }
+			}
+			HUN_op_9_ostfront_reform_btn_click = {
+				set_country_flag = hun_op_9_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_9_ostfront_reform_idea days = 120 }
+				army_experience = 35
+				custom_effect_tooltip = hun_lfr_army_change_tt
+				add_to_variable = { hun_army_winter = -0.05 tooltip = winter_attrition_factor_tt }
+			}
+			HUN_op_10_arpad_bastion_btn_click = {
+				set_country_flag = hun_op_10_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_10_arpad_bastion_idea days = 120 }
+				custom_effect_tooltip = hun_lfr_army_change_tt
+				add_to_variable = { hun_army_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			}
+			HUN_op_11_debrecen_btn_click = {
+				set_country_flag = hun_op_11_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_11_debrecen_counter_idea days = 120 }
+				custom_effect_tooltip = hun_lfr_army_change_tt
+				add_to_variable = { hun_army_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+				add_command_power = 30
+			}
+			HUN_op_12_budapest_btn_click = {
+				set_country_flag = hun_op_12_done
+				set_country_flag = { flag = hun_honved_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = hun_op_12_fortress_budapest_idea days = 150 }
+				add_war_support = 0.08
+				add_stability = 0.05
+				add_command_power = 35
+			}
+		}
+
+		triggers = {
+			HUN_op_1_bled_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_1_done }
+				has_completed_focus = HUN_bled_agreement
+			}
+			HUN_op_2_felvidek_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_2_done }
+				has_completed_focus = HUN_integrate_felvidek
+			}
+			HUN_op_3_karpatalja_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_3_done }
+				has_completed_focus = HUN_karpatalja_frontier
+			}
+			HUN_op_4_erdely_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_4_done }
+				has_completed_focus = HUN_integrate_northern_transylvania
+			}
+			HUN_op_5_delvidek_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_5_done }
+				has_completed_focus = HUN_integrate_delvidek
+				NOT = { has_country_flag = hun_honved_op_cooldown }
+			}
+			HUN_op_6_dnieper_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_6_done }
+				has_completed_focus = HUN_mobile_corps_ukraine
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_7_mkhl_sweep_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_7_done }
+				has_completed_focus = HUN_axis_air_controller_wings
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_8_don_bridgehead_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_8_done }
+				has_completed_focus = HUN_second_army_don_bend
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_9_ostfront_reform_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_9_done }
+				has_completed_focus = HUN_ostfront_winter_logistics
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_10_arpad_bastion_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_10_done }
+				has_completed_focus = HUN_arpad_line_bastion
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_11_debrecen_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_11_done }
+				has_completed_focus = HUN_danube_armored_reserve
+				hun_lfr_honved_op_ready = yes
+			}
+			HUN_op_12_budapest_btn_click_enabled = {
+				NOT = { has_country_flag = hun_op_12_done }
+				has_completed_focus = HUN_defend_the_danube_basin
+				hun_lfr_honved_op_ready = yes
+			}
+		}
+	}
+}

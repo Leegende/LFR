@@ -1,0 +1,865 @@
+###########################################################################
+# LFR - Hungary (HUN) - Custom Military Industrial Organizations (7 MIOs)
+# 0% Navy | Each MIO features 2 mutually-exclusive Quality vs. Mass forks.
+# 1. Weiss Manfréd Művek — Light & Medium Tanks (Toldi / Turán / 44M Tas)
+# 2. MÁVAG & Ganz-Danubius — Heavy Tanks & Assault Guns (Zrínyi / Tiger)
+# 3. MWG Rába Győr — Motorized, Mechanized, Armored Cars & Trains (Botond)
+# 4. FÉG & Danuvia Fegyvergyár — Infantry Weapons & Support Equipment
+# 5. DIGÉP Diósgyőr — Artillery, Anti-Tank, Anti-Air & Buzogányvető Rockets
+# 6. Dunai Repülőgépgyár & MÁVAG Repülő — Fighters, Heavy Fighters & Jets
+# 7. Weiss Manfréd Repülőgépgyár — CAS, Fighter-Bombers, Bombers & Transports
+###########################################################################
+
+### 1. Weiss Manfréd Művek (Csepel) — Light & Medium Tanks
+hun_weiss_manfred_tank_organization = {
+	icon = GFX_hun_mio_weiss_tank
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		medium_tank_chassis_archetype
+		light_tank_chassis_archetype
+	}
+	initial_trait = {
+		name = hun_wm_tank_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			maximum_speed = 0.04
+		}
+	}
+	trait = {
+		token = hun_wm_toldi_suspension
+		name = hun_wm_toldi_suspension
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.04
+		}
+	}
+	trait = {
+		token = hun_wm_turan_75mm_turret
+		name = hun_wm_turan_75mm_turret
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_wm_toldi_suspension
+		all_parents = { hun_wm_toldi_suspension }
+		mutually_exclusive = { hun_wm_riveted_mass_hulls }
+		equipment_bonus = {
+			hard_attack = 0.08
+			ap_attack = 0.08
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_wm_riveted_mass_hulls
+		name = hun_wm_riveted_mass_hulls
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_toldi_suspension
+		all_parents = { hun_wm_toldi_suspension }
+		mutually_exclusive = { hun_wm_turan_75mm_turret }
+		equipment_bonus = {
+			build_cost_ic = -0.06
+			reliability = -0.02
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_wm_schurzen_skirts
+		name = hun_wm_schurzen_skirts
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_turan_75mm_turret
+		any_parent = { hun_wm_turan_75mm_turret hun_wm_riveted_mass_hulls }
+		equipment_bonus = {
+			armor_value = 0.06
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = hun_wm_csepel_v8_engine
+		name = hun_wm_csepel_v8_engine
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			fuel_consumption = -0.08
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_wm_tas_sloped_armor
+		name = hun_wm_tas_sloped_armor
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_wm_csepel_v8_engine
+		all_parents = { hun_wm_csepel_v8_engine }
+		mutually_exclusive = { hun_wm_danube_serial_lines }
+		equipment_bonus = {
+			armor_value = 0.10
+			hard_attack = 0.08
+			breakthrough = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = hun_wm_danube_serial_lines
+		name = hun_wm_danube_serial_lines
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_csepel_v8_engine
+		all_parents = { hun_wm_csepel_v8_engine }
+		mutually_exclusive = { hun_wm_tas_sloped_armor }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_wm_csepel_armored_crown
+		name = hun_wm_csepel_armored_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_tas_sloped_armor
+		any_parent = { hun_wm_tas_sloped_armor hun_wm_danube_serial_lines }
+		available = {
+			FROM = { has_completed_focus = HUN_weiss_manfred_csepel_works }
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 2. MÁVAG & Ganz-Danubius — Heavy Tanks & Zrínyi Assault Guns
+hun_mavag_heavy_organization = {
+	icon = GFX_hun_mio_mavag_heavy
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		heavy_tank_chassis_archetype
+		armored_support_vehicle_chassis_archetype
+	}
+	initial_trait = {
+		name = hun_mavag_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.06
+			soft_attack = 0.05
+		}
+	}
+	trait = {
+		token = hun_mavag_105mm_howitzer
+		name = hun_mavag_105mm_howitzer
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.05
+		}
+	}
+	trait = {
+		token = hun_mavag_heavy_casemate
+		name = hun_mavag_heavy_casemate
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_mavag_105mm_howitzer
+		all_parents = { hun_mavag_105mm_howitzer }
+		mutually_exclusive = { hun_mavag_low_silhouette_chassis }
+		equipment_bonus = {
+			armor_value = 0.10
+			defense = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = hun_mavag_low_silhouette_chassis
+		name = hun_mavag_low_silhouette_chassis
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_mavag_105mm_howitzer
+		all_parents = { hun_mavag_105mm_howitzer }
+		mutually_exclusive = { hun_mavag_heavy_casemate }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+			maximum_speed = 0.05
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_mavag_heavy_forges
+		name = hun_mavag_heavy_forges
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 5 y = 0 }
+		production_bonus = {
+			production_capacity_factor = 0.06
+		}
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_mavag_75mm_zrinyi_i
+		name = hun_mavag_75mm_zrinyi_i
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_mavag_heavy_forges
+		all_parents = { hun_mavag_heavy_forges }
+		mutually_exclusive = { hun_mavag_standardized_bogies }
+		equipment_bonus = {
+			hard_attack = 0.10
+			ap_attack = 0.12
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_mavag_standardized_bogies
+		name = hun_mavag_standardized_bogies
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_mavag_heavy_forges
+		all_parents = { hun_mavag_heavy_forges }
+		mutually_exclusive = { hun_mavag_75mm_zrinyi_i }
+		equipment_bonus = {
+			reliability = 0.08
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = hun_mavag_arsenal_mastery
+		name = hun_mavag_arsenal_mastery
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_mavag_75mm_zrinyi_i
+		any_parent = { hun_mavag_75mm_zrinyi_i hun_mavag_standardized_bogies }
+		available = {
+			FROM = { has_completed_focus = HUN_zrinyi_assault_guns }
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.06
+			breakthrough = 0.06
+		}
+	}
+}
+
+### 3. MWG Rába (Győr) — Motorized, Mechanized, Armored Cars & Trains
+hun_mwg_raba_motor_organization = {
+	icon = GFX_hun_mio_mwg_raba
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		motorised_archetype
+		mechanised_archetype
+		armored_car_archetype
+		motorbike_equipment_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = hun_raba_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			maximum_speed = 0.05
+		}
+	}
+	trait = {
+		token = hun_raba_botond_6x4
+		name = hun_raba_botond_6x4
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.06
+		}
+	}
+	trait = {
+		token = hun_raba_csaba_recon_armor
+		name = hun_raba_csaba_recon_armor
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_raba_botond_6x4
+		all_parents = { hun_raba_botond_6x4 }
+		mutually_exclusive = { hun_raba_gyor_convoy_lines }
+		equipment_bonus = {
+			armor_value = 0.08
+			hardness = 0.06
+			breakthrough = 0.05
+		}
+	}
+	trait = {
+		token = hun_raba_gyor_convoy_lines
+		name = hun_raba_gyor_convoy_lines
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_raba_botond_6x4
+		all_parents = { hun_raba_botond_6x4 }
+		mutually_exclusive = { hun_raba_csaba_recon_armor }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+	trait = {
+		token = hun_raba_cold_weather_carburetors
+		name = hun_raba_cold_weather_carburetors
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			reliability = 0.06
+			fuel_consumption = -0.08
+		}
+	}
+	trait = {
+		token = hun_raba_armored_halftracks
+		name = hun_raba_armored_halftracks
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_raba_cold_weather_carburetors
+		all_parents = { hun_raba_cold_weather_carburetors }
+		mutually_exclusive = { hun_raba_standardized_axles }
+		equipment_bonus = {
+			defense = 0.08
+			breakthrough = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_raba_standardized_axles
+		name = hun_raba_standardized_axles
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_raba_cold_weather_carburetors
+		all_parents = { hun_raba_cold_weather_carburetors }
+		mutually_exclusive = { hun_raba_armored_halftracks }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_raba_gyor_automotive_crown
+		name = hun_raba_gyor_automotive_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_raba_armored_halftracks
+		any_parent = { hun_raba_armored_halftracks hun_raba_standardized_axles }
+		available = {
+			FROM = { has_completed_focus = HUN_mwg_raba_automotive }
+		}
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 4. FÉG & Danuvia Fegyvergyár — Infantry Weapons & Support Equipment
+hun_femaru_small_arms_organization = {
+	icon = GFX_hun_mio_femaru
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		infantry_weapon_archetype
+		support_equipment_archetype
+		special_forces_equipment_archetype
+	}
+	initial_trait = {
+		name = hun_feg_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_feg_35m_mannlicher
+		name = hun_feg_35m_mannlicher
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = hun_feg_danuvia_39m_smg
+		name = hun_feg_danuvia_39m_smg
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_feg_35m_mannlicher
+		all_parents = { hun_feg_35m_mannlicher }
+		mutually_exclusive = { hun_feg_stamped_carbines }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.08
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_feg_stamped_carbines
+		name = hun_feg_stamped_carbines
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_feg_35m_mannlicher
+		all_parents = { hun_feg_35m_mannlicher }
+		mutually_exclusive = { hun_feg_danuvia_39m_smg }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = hun_feg_solothurn_at_rifles
+		name = hun_feg_solothurn_at_rifles
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			hard_attack = 0.08
+			ap_attack = 0.10
+		}
+	}
+	trait = {
+		token = hun_feg_43m_folding_stock
+		name = hun_feg_43m_folding_stock
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_feg_solothurn_at_rifles
+		all_parents = { hun_feg_solothurn_at_rifles }
+		mutually_exclusive = { hun_feg_arsenal_mass_issue }
+		equipment_bonus = {
+			defense = 0.08
+			breakthrough = 0.06
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_feg_arsenal_mass_issue
+		name = hun_feg_arsenal_mass_issue
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_feg_solothurn_at_rifles
+		all_parents = { hun_feg_solothurn_at_rifles }
+		mutually_exclusive = { hun_feg_43m_folding_stock }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = hun_feg_kiraly_ordnance_crown
+		name = hun_feg_kiraly_ordnance_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_feg_43m_folding_stock
+		any_parent = { hun_feg_43m_folding_stock hun_feg_arsenal_mass_issue }
+		available = {
+			FROM = { has_completed_focus = HUN_danuvia_submachine_guns }
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			reliability = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 5. DIGÉP Diósgyőr — Artillery, Anti-Tank, Anti-Air & Rockets
+hun_digep_artillery_organization = {
+	icon = GFX_hun_mio_digep
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		artillery_archetype
+		pack_artillery_archetype
+		heavy_artillery_archetype
+		anti_tank_archetype
+		pack_anti_tank_archetype
+		heavy_anti_tank_archetype
+		anti_air_archetype
+		pack_anti_air_archetype
+		heavy_anti_air_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = hun_digep_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.05
+		}
+	}
+	trait = {
+		token = hun_digep_37m_howitzer
+		name = hun_digep_37m_howitzer
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.07
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = hun_digep_80mm_bofors_aa
+		name = hun_digep_80mm_bofors_aa
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_digep_37m_howitzer
+		all_parents = { hun_digep_37m_howitzer }
+		mutually_exclusive = { hun_digep_simplified_carriages }
+		equipment_bonus = {
+			hard_attack = 0.10
+			ap_attack = 0.10
+			air_attack = 0.08
+		}
+	}
+	trait = {
+		token = hun_digep_simplified_carriages
+		name = hun_digep_simplified_carriages
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_digep_37m_howitzer
+		all_parents = { hun_digep_37m_howitzer }
+		mutually_exclusive = { hun_digep_80mm_bofors_aa }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_digep_diosgyor_barrels
+		name = hun_digep_diosgyor_barrels
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			reliability = 0.07
+			soft_attack = 0.05
+		}
+	}
+	trait = {
+		token = hun_digep_44m_buzoganyveto
+		name = hun_digep_44m_buzoganyveto
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_digep_diosgyor_barrels
+		all_parents = { hun_digep_diosgyor_barrels }
+		mutually_exclusive = { hun_digep_shell_mass_casting }
+		equipment_bonus = {
+			hard_attack = 0.12
+			ap_attack = 0.12
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = hun_digep_shell_mass_casting
+		name = hun_digep_shell_mass_casting
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_digep_diosgyor_barrels
+		all_parents = { hun_digep_diosgyor_barrels }
+		mutually_exclusive = { hun_digep_44m_buzoganyveto }
+		production_bonus = {
+			production_capacity_factor = 0.09
+			production_efficiency_cap_factor = 0.07
+		}
+	}
+	trait = {
+		token = hun_digep_steel_ordnance_crown
+		name = hun_digep_steel_ordnance_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_digep_44m_buzoganyveto
+		any_parent = { hun_digep_44m_buzoganyveto hun_digep_shell_mass_casting }
+		available = {
+			FROM = { has_completed_focus = HUN_digep_heavy_ordnance }
+		}
+		equipment_bonus = {
+			soft_attack = 0.07
+			hard_attack = 0.07
+		}
+		production_bonus = {
+			production_capacity_factor = 0.07
+		}
+	}
+}
+
+### 6. Dunai Repülőgépgyár & MÁVAG Repülő — Fighters, Heavy Fighters & Jets
+hun_dunai_repulo_fighter_organization = {
+	icon = GFX_hun_mio_dunai_fighter
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		fighter_equipment
+		heavy_fighter_equipment
+		jet_fighter_equipment
+	}
+	initial_trait = {
+		name = hun_dunai_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.10
+		}
+		equipment_bonus = {
+			air_agility = 0.06
+			air_attack = 0.05
+		}
+	}
+	trait = {
+		token = hun_dunai_heja_airframes
+		name = hun_dunai_heja_airframes
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			air_agility = 0.07
+			maximum_speed = 0.05
+		}
+	}
+	trait = {
+		token = hun_dunai_db605_powerplants
+		name = hun_dunai_db605_powerplants
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_dunai_heja_airframes
+		all_parents = { hun_dunai_heja_airframes }
+		mutually_exclusive = { hun_dunai_lightweight_wings }
+		equipment_bonus = {
+			air_attack = 0.10
+			air_defence = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_dunai_lightweight_wings
+		name = hun_dunai_lightweight_wings
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_dunai_heja_airframes
+		all_parents = { hun_dunai_heja_airframes }
+		mutually_exclusive = { hun_dunai_db605_powerplants }
+		equipment_bonus = {
+			air_agility = 0.08
+			build_cost_ic = -0.06
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = hun_dunai_bauxite_alloys
+		name = hun_dunai_bauxite_alloys
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			air_range = 0.10
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_dunai_bf109g_me210_lines
+		name = hun_dunai_bf109g_me210_lines
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_dunai_bauxite_alloys
+		all_parents = { hun_dunai_bauxite_alloys }
+		mutually_exclusive = { hun_dunai_szigetszentmiklos_mass }
+		equipment_bonus = {
+			air_attack = 0.10
+			air_agility = 0.06
+			air_defence = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = hun_dunai_szigetszentmiklos_mass
+		name = hun_dunai_szigetszentmiklos_mass
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_dunai_bauxite_alloys
+		all_parents = { hun_dunai_bauxite_alloys }
+		mutually_exclusive = { hun_dunai_bf109g_me210_lines }
+		production_bonus = {
+			production_capacity_factor = 0.09
+			production_efficiency_cap_factor = 0.07
+		}
+	}
+	trait = {
+		token = hun_dunai_air_shield_crown
+		name = hun_dunai_air_shield_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_dunai_bf109g_me210_lines
+		any_parent = { hun_dunai_bf109g_me210_lines hun_dunai_szigetszentmiklos_mass }
+		available = {
+			FROM = {
+				OR = {
+					has_completed_focus = HUN_danube_messerschmitt_plants
+					has_completed_focus = HUN_wm23_ezust_nyil_program
+				}
+			}
+		}
+		equipment_bonus = {
+			air_agility = 0.06
+			air_attack = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 7. Weiss Manfréd Repülőgépgyár — CAS, Fighter-Bombers, Bombers & Transports
+hun_weiss_aviation_bomber_organization = {
+	icon = GFX_hun_mio_weiss_bomber
+	allowed = { original_tag = HUN }
+	visible = { FROM = { original_tag = HUN } }
+	equipment_type = {
+		cas_equipment
+		fighter_bomber_equipment
+		tac_bomber_equipment
+		strat_bomber_equipment
+		jet_tac_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = hun_wm_air_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_ground_attack = 0.06
+			air_range = 0.06
+		}
+	}
+	trait = {
+		token = hun_wm_solyom_recon_airframe
+		name = hun_wm_solyom_recon_airframe
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			air_range = 0.08
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = hun_wm_dive_brakes_cas
+		name = hun_wm_dive_brakes_cas
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_wm_solyom_recon_airframe
+		all_parents = { hun_wm_solyom_recon_airframe }
+		mutually_exclusive = { hun_wm_utility_fuselages }
+		equipment_bonus = {
+			air_ground_attack = 0.12
+			air_defence = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = hun_wm_utility_fuselages
+		name = hun_wm_utility_fuselages
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_solyom_recon_airframe
+		all_parents = { hun_wm_solyom_recon_airframe }
+		mutually_exclusive = { hun_wm_dive_brakes_cas }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.07
+		}
+	}
+	trait = {
+		token = hun_wm_armored_cockpits
+		name = hun_wm_armored_cockpits
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			air_defence = 0.08
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = hun_wm_ju88_me210_strike
+		name = hun_wm_ju88_me210_strike
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = hun_wm_armored_cockpits
+		all_parents = { hun_wm_armored_cockpits }
+		mutually_exclusive = { hun_wm_csepel_hangar_assembly }
+		equipment_bonus = {
+			air_ground_attack = 0.10
+			air_bombing = 0.10
+			air_range = 0.08
+		}
+	}
+	trait = {
+		token = hun_wm_csepel_hangar_assembly
+		name = hun_wm_csepel_hangar_assembly
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_armored_cockpits
+		all_parents = { hun_wm_armored_cockpits }
+		mutually_exclusive = { hun_wm_ju88_me210_strike }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = hun_wm_aviation_crown
+		name = hun_wm_aviation_crown
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = hun_wm_ju88_me210_strike
+		any_parent = { hun_wm_ju88_me210_strike hun_wm_csepel_hangar_assembly }
+		available = {
+			FROM = { has_completed_focus = HUN_honved_ground_support_wings }
+		}
+		equipment_bonus = {
+			air_ground_attack = 0.08
+			air_defence = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}

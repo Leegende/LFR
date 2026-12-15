@@ -1,0 +1,290 @@
+###########################################################################
+# LFR - Hungary (HUN) Flagship Overhaul - Decisions
+# 0-PP BoP Tactical Shifts, Győr Contracts, VKF-2 Intel & Axis Coordination
+###########################################################################
+
+hun_lfr_regency_category = {
+	hun_dec_bop_consult_chancery = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 90
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			hun_lfr_bop_shift_chancery_medium = yes
+			add_stability = 0.02
+			add_to_variable = { hun_crown_unity = 4 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	hun_dec_bop_empower_honved = {
+		icon = generic_army_support
+		cost = 0
+		days_re_enable = 90
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			hun_lfr_bop_shift_honved_medium = yes
+			add_command_power = 20
+			add_war_support = 0.02
+		}
+	}
+
+	hun_dec_vitez_land_grants = {
+		icon = generic_nationalism
+		available = {
+			has_completed_focus = HUN_order_of_vitez
+		}
+		cost = 25
+		days_re_enable = 180
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			add_manpower = 18000
+			add_war_support = 0.03
+			add_to_variable = { hun_crown_unity = 6 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	hun_dec_respec_army_doctrine = {
+		icon = generic_prepare_civil_war
+		available = {
+			OR = {
+				has_idea = hun_lfr_gyorshadtest_doctrine_idea
+				has_idea = hun_lfr_honved_combined_arms_idea
+			}
+		}
+		custom_cost_trigger = {
+			has_army_experience > 99
+		}
+		custom_cost_text = decision_cost_army_xp_100
+		days_re_enable = 365
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			hidden_effect = { army_experience = -100 }
+			if = {
+				limit = { has_idea = hun_lfr_gyorshadtest_doctrine_idea }
+				swap_ideas = {
+					remove_idea = hun_lfr_gyorshadtest_doctrine_idea
+					add_idea = hun_lfr_honved_combined_arms_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = hun_lfr_honved_combined_arms_idea }
+				swap_ideas = {
+					remove_idea = hun_lfr_honved_combined_arms_idea
+					add_idea = hun_lfr_gyorshadtest_doctrine_idea
+				}
+			}
+		}
+	}
+}
+
+hun_lfr_gyor_board_category = {
+	hun_dec_csepel_bauxite_drive = {
+		icon = aluminium
+		available = {
+			controls_state = 254
+		}
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { base = 8 }
+		remove_effect = {
+			add_resource = { type = aluminium amount = 90 state = 254 }
+			add_to_variable = { hun_bauxite_quota = 35 tooltip = hun_bauxite_quota_gain_tt }
+			clamp_variable = { var = hun_bauxite_quota min = 0 max = 100 }
+		}
+	}
+
+	hun_dec_zala_oil_drilling = {
+		icon = oil
+		available = {
+			controls_state = 425
+			has_completed_focus = HUN_maort_zala_oilfields
+		}
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { base = 8 }
+		remove_effect = {
+			add_resource = { type = oil amount = 40 state = 425 }
+			add_fuel = 35000
+		}
+	}
+
+	hun_dec_diosgyor_steel_expansion = {
+		icon = steel
+		available = {
+			controls_state = 427
+			has_completed_focus = HUN_diosgyor_steel_works
+		}
+		cost = 35
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { base = 8 }
+		remove_effect = {
+			add_resource = { type = steel amount = 65 state = 427 }
+			mio:hun_digep_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	hun_dec_emergency_munitions_bond = {
+		icon = generic_industry
+		available = {
+			has_war = yes
+		}
+		cost = 40
+		days_re_enable = 180
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			add_timed_idea = { idea = hun_gyor_treasury_surge_idea days = 75 }
+			add_to_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
+			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+		}
+	}
+
+	hun_dec_danube_industrial_hub_budapest = {
+		icon = generic_construction
+		available = {
+			controls_state = 254
+			has_completed_focus = HUN_weiss_manfred_csepel_works
+		}
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { base = 10 }
+		remove_effect = {
+			254 = {
+				add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+			}
+		}
+	}
+
+	hun_dec_danube_industrial_hub_gyor = {
+		icon = generic_construction
+		available = {
+			controls_state = 200
+			has_completed_focus = HUN_mwg_raba_automotive
+		}
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { base = 10 }
+		remove_effect = {
+			200 = {
+				add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+			}
+		}
+	}
+}
+
+hun_lfr_vkf2_intel_category = {
+	hun_dec_vkf2_signal_intercepts = {
+		icon = generic_operation
+		available = {
+			has_war = yes
+		}
+		cost = 25
+		days_re_enable = 150
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			army_experience = 20
+			air_experience = 20
+			add_command_power = 20
+		}
+	}
+
+	hun_dec_rongyos_garda_rail_disruption = {
+		icon = infiltrate_state
+		available = {
+			has_war_with = SOV
+			234 = { controller = { has_war_with = HUN } }
+		}
+		cost = 35
+		days_re_enable = 180
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			234 = {
+				add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 60 }
+			}
+		}
+	}
+}
+
+hun_lfr_axis_coordination_category = {
+	hun_dec_request_german_tank_blueprints = {
+		icon = generic_tank
+		available = {
+			is_in_faction_with = GER
+			has_completed_focus = HUN_german_panzer_licenses
+		}
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			add_tech_bonus = {
+				name = hun_dec_request_german_tank_blueprints
+				bonus = 1.0
+				uses = 1
+				category = cat_medium_armor
+			}
+			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 400 }
+			mio:hun_mavag_heavy_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	hun_dec_axis_air_controller_liaison = {
+		icon = generic_air
+		available = {
+			is_in_faction_with = GER
+			has_completed_focus = HUN_axis_air_controller_wings
+			has_war = yes
+		}
+		cost = 30
+		days_re_enable = 180
+		ai_will_do = { base = 6 }
+		complete_effect = {
+			air_experience = 35
+			add_command_power = 25
+			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 350 }
+		}
+	}
+
+	hun_dec_carpathian_arpad_fortification = {
+		icon = generic_fortification
+		available = {
+			has_completed_focus = HUN_arpad_line_bastion
+			OR = {
+				controls_state = 427
+				controls_state = 163
+				controls_state = 155
+				controls_state = 429
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = { base = 7 }
+		complete_effect = {
+			if = {
+				limit = { controls_state = 427 NOT = { 427 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
+				427 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
+			}
+			if = {
+				limit = { controls_state = 163 NOT = { 163 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
+				163 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
+			}
+			if = {
+				limit = { controls_state = 155 NOT = { 155 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
+				155 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
+			}
+			if = {
+				limit = { controls_state = 429 NOT = { 429 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
+				429 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
+			}
+			if = {
+				limit = { controls_state = 427 }
+				427 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 13489 } }
+			}
+		}
+	}
+}

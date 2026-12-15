@@ -1,0 +1,3436 @@
+###########################################################################
+# LFR - Hungary (HUN) Flagship Focus Tree (HUN_focus)
+# 190 Focuses | 5 Organic Diamond-Honeycomb Pillars | 0% Navy
+# 0 Random-Region Boilerplate | 0 Ahistorical War Goals | 8 FFU Trade-Offs
+###########################################################################
+focus_tree = {
+	id = HUN_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HUN
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1480 }
+
+	inlay_window = {
+		id = hun_crown_council_inlay_window
+		position = { x = 7400 y = 200 }
+	}
+
+	focus = {
+		id = HUN_buda_castle_regency
+		icon = GFX_hun_focus_horthy
+		x = 7
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.1 }
+			add_political_power = 35
+			set_country_flag = hun_desk_chancery_unlocked
+			custom_effect_tooltip = hun_unlock_chancery_desk_tt
+			hun_desk_apply_chancery_civic = yes
+			add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_secret_rearmament
+		icon = GFX_hun_focus_trianon
+		x = 3
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_buda_castle_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { has_idea = hun_lfr_treaty_of_trianon_idea }
+			swap_ideas = { remove_idea = hun_lfr_treaty_of_trianon_idea add_idea = hun_lfr_secret_rearmament_idea }
+			}
+			army_experience = 20
+			hun_lfr_bop_shift_honved_small = yes
+		}
+	}
+
+	focus = {
+		id = HUN_national_unity_charter
+		icon = GFX_hun_focus_nat_unity
+		x = 7
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_buda_castle_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			add_stability = 0.05
+			add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_spur_trianon_revision
+		icon = GFX_hun_focus_tradition
+		x = 11
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_buda_castle_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_political_power = 25
+			hun_lfr_bop_shift_honved_small = yes
+		}
+	}
+
+	focus = {
+		id = HUN_teleki_conservative_regency
+		icon = GFX_hun_focus_court
+		x = 3
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_secret_rearmament focus = HUN_national_unity_charter }
+		mutually_exclusive = { focus = HUN_imredy_corporatist_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.2 }
+			add_ideas = hun_lfr_teleki_regency_idea
+			hun_lfr_bop_shift_chancery_medium = yes
+			add_to_variable = { hun_crown_unity = 8 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_imredy_corporatist_cabinet
+		icon = GFX_hun_focus_life_party
+		x = 7
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_national_unity_charter focus = HUN_spur_trianon_revision }
+		mutually_exclusive = { focus = HUN_teleki_conservative_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.3 }
+			add_ideas = hun_lfr_imredy_corporatism_idea
+			hun_lfr_bop_shift_honved_medium = yes
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = HUN_rongyos_garda_commandos
+		icon = GFX_hun_focus_rongyos
+		x = 11
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		prerequisite = { focus = HUN_spur_trianon_revision }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.04
+			add_command_power = 25
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_sf_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { hun_army_recon = 0.05 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_vkf2_military_intelligence
+		icon = GFX_hun_focus_intel
+		x = 13
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_spur_trianon_revision }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = HUN_vkf2_military_intelligence bonus = 1.0 uses = 1 category = electronics }
+			custom_effect_tooltip = hun_unlock_vkf2_cat_tt
+		}
+	}
+
+	focus = {
+		id = HUN_upper_house_reform
+		icon = GFX_hun_focus_admin
+		x = 1
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_teleki_conservative_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 30
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_academic_patronage
+		icon = GFX_hun_focus_research
+		x = 3
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_teleki_conservative_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_research = 0.04 tooltip = research_speed_factor_tt }
+			add_tech_bonus = { name = HUN_academic_patronage bonus = 0.75 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = HUN_palatine_constitutional_law
+		icon = GFX_hun_focus_treaty
+		x = 5
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_teleki_conservative_regency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			hun_lfr_bop_shift_chancery_small = yes
+			add_to_variable = { hun_crown_unity = 6 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_hungarian_life_movement
+		icon = GFX_hun_focus_life_move
+		x = 7
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_imredy_corporatist_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = { ideology = fascism popularity = 0.06 }
+			add_manpower = 25000
+		}
+	}
+
+	focus = {
+		id = HUN_national_corporatism_act
+		icon = GFX_hun_focus_ind2
+		x = 9
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_imredy_corporatist_cabinet }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_mil_speed = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { hun_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_order_of_vitez
+		icon = GFX_hun_focus_vitez
+		x = 11
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_rongyos_garda_commandos }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.6 }
+			add_ideas = hun_lfr_order_of_vitez_idea
+		}
+	}
+
+	focus = {
+		id = HUN_royal_gendarmerie
+		icon = GFX_hun_focus_outlaw
+		x = 13
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_vkf2_military_intelligence }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_gendarmerie_security_idea
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = HUN_hungarian_academy_of_sciences
+		icon = GFX_hun_focus_research2
+		x = 1
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_academic_patronage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = HUN_hungarian_academy_of_sciences bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = HUN_bled_agreement
+		icon = GFX_hun_focus_diplo_treaty
+		x = 4
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_palatine_constitutional_law focus = HUN_hungarian_life_movement }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.4 }
+			if = { limit = { has_idea = hun_lfr_treaty_of_trianon_idea } remove_ideas = hun_lfr_treaty_of_trianon_idea }
+			if = { limit = { has_idea = hun_lfr_secret_rearmament_idea } remove_ideas = hun_lfr_secret_rearmament_idea }
+			if = { limit = { has_idea = disarmed_nation } add_ideas = limited_conscription }
+			else_if = { limit = { has_idea = volunteer_only } add_ideas = limited_conscription }
+		}
+	}
+
+	focus = {
+		id = HUN_levente_youth_corps
+		icon = GFX_hun_focus_manpower
+		x = 8
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_hungarian_life_movement focus = HUN_national_corporatism_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 35000
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_training = -0.06 tooltip = hun_lfr_training_time_tt }
+			add_to_variable = { hun_army_conscription = 0.06 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_turul_association
+		icon = GFX_hun_focus_turul
+		x = 11
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_order_of_vitez }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 25
+			add_to_variable = { hun_crown_unity = 6 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_state_propaganda_office
+		icon = GFX_hun_focus_radio
+		x = 13
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_royal_gendarmerie }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.04
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = HUN_budapest_technical_university
+		icon = GFX_hun_focus_wonder
+		x = 0
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_hungarian_academy_of_sciences }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			201 = {
+			if = {
+			limit = { is_controlled_by = HUN nuclear_facility < 1 }
+			add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 8222 }
+			}
+			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+			add_tech_bonus = { name = HUN_budapest_technical_university bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = HUN_civic_service_administration
+		icon = GFX_hun_focus_admin
+		x = 2
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_hungarian_academy_of_sciences focus = HUN_bled_agreement }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_pp = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { hun_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_strengthen_horthys_reign
+		icon = GFX_hun_focus_horthy
+		x = 5
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_bled_agreement }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { has_country_leader_with_trait = hun_lfr_regent_of_hungary_trait }
+			swap_ruler_traits = { remove = hun_lfr_regent_of_hungary_trait add = hun_lfr_guardian_of_the_crown_trait }
+			}
+			add_to_variable = { hun_crown_unity = 8 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_homeland_defense_act
+		icon = GFX_hun_focus_arpad
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_bled_agreement focus = HUN_levente_youth_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			if = { limit = { has_idea = civilian_economy } add_ideas = low_economic_mobilisation }
+			else_if = { limit = { has_idea = low_economic_mobilisation } add_ideas = partial_economic_mobilisation }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_conscription = 0.06 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_catholic_social_charter
+		icon = GFX_hun_focus_cross
+		x = 12
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_turul_association }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_karpatia_radio_network
+		icon = GFX_hun_focus_radio
+		x = 14
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_state_propaganda_office }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.03
+			add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_buda_scientific_council
+		icon = GFX_hun_focus_research
+		x = 2
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_civic_service_administration }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_research = 0.05 tooltip = research_speed_factor_tt }
+			add_tech_bonus = { name = HUN_buda_scientific_council bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = HUN_deputy_regent_istvan
+		icon = GFX_hun_focus_crown_stephen
+		x = 5
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_strengthen_horthys_reign }
+		mutually_exclusive = { focus = HUN_arrow_cross_emergency_decree }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.7 }
+			add_ideas = hun_lfr_regent_consensus_idea
+			hun_lfr_bop_shift_chancery_medium = yes
+			add_to_variable = { hun_crown_unity = 8 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_arrow_cross_emergency_decree
+		icon = GFX_hun_focus_nat_unity
+		x = 9
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_homeland_defense_act }
+		mutually_exclusive = { focus = HUN_deputy_regent_istvan }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.8 }
+			add_ideas = hun_lfr_arrow_cross_emergency_idea
+			hun_lfr_bop_shift_honved_medium = yes
+			if = { limit = { NOT = { has_idea = war_economy has_idea = tot_economic_mobilisation } } add_ideas = war_economy }
+		}
+	}
+
+	focus = {
+		id = HUN_national_labor_service
+		icon = GFX_hun_focus_ind1
+		x = 12
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_catholic_social_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { hun_eco_repair = 0.10 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_war_economy_legislation
+		icon = GFX_hun_focus_eco_rec
+		x = 1
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_buda_scientific_council }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { NOT = { has_idea = war_economy has_idea = tot_economic_mobilisation } } add_ideas = war_economy }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_regent_consensus_front
+		icon = GFX_hun_focus_unity
+		x = 4
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_deputy_regent_istvan }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 35
+			add_to_variable = { hun_crown_unity = 6 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_total_national_mobilization
+		icon = GFX_hun_focus_manpower
+		x = 7
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_deputy_regent_istvan focus = HUN_arrow_cross_emergency_decree }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 60000
+			if = { limit = { has_idea = limited_conscription } add_ideas = extensive_conscription }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_nyilas_militia_levies
+		icon = GFX_hun_focus_rongyos
+		x = 10
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_arrow_cross_emergency_decree }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_home_front_rationing
+		icon = GFX_hun_focus_admin
+		x = 13
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_national_labor_service }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
+			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+		}
+	}
+
+	focus = {
+		id = HUN_civil_defense_shelters
+		icon = GFX_hun_focus_air_def
+		x = 3
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_war_economy_legislation focus = HUN_regent_consensus_front }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_crown_council_supremacy
+		icon = GFX_hun_focus_horthy
+		x = 6
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_regent_consensus_front focus = HUN_total_national_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { hun_treasury_pool_max = 2 tooltip = hun_lfr_treasury_max_tt }
+			add_to_variable = { hun_treasury_pool = 2 tooltip = hun_lfr_treasury_tt }
+			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = HUN_danube_home_guard
+		icon = GFX_hun_focus_fort_city
+		x = 9
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_total_national_mobilization focus = HUN_nyilas_militia_levies }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.05 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_dig_in = 0.06 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_veterans_land_settlement
+		icon = GFX_hun_focus_vitez
+		x = 12
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_home_front_rationing }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_to_variable = { hun_crown_unity = 6 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_bastion_of_the_carpathians
+		icon = GFX_hun_focus_arpad_legacy
+		x = 5
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_crown_council_supremacy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { hun_crown_unity = 8 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_last_stand_of_the_honved
+		icon = GFX_hun_focus_turul
+		x = 9
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_danube_home_guard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { hun_army_morale = 0.08 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_eternal_crown_of_st_stephen
+		icon = GFX_hun_focus_crown_stephen
+		x = 7
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_bastion_of_the_carpathians focus = HUN_last_stand_of_the_honved }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { has_country_leader_with_trait = hun_lfr_guardian_of_the_crown_trait }
+			swap_ruler_traits = { remove = hun_lfr_guardian_of_the_crown_trait add = hun_lfr_restorer_of_saint_stephen_trait }
+			}
+			else_if = {
+			limit = { has_country_leader_with_trait = hun_lfr_regent_of_hungary_trait }
+			swap_ruler_traits = { remove = hun_lfr_regent_of_hungary_trait add = hun_lfr_supreme_warlord_regent_trait }
+			}
+			add_political_power = 50
+			add_to_variable = { hun_crown_unity = 10 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_announce_the_gyor_program
+		icon = GFX_hun_focus_dev_hun
+		x = 23
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.5 }
+			set_country_flag = hun_desk_armaments_unlocked
+			custom_effect_tooltip = hun_unlock_armaments_desk_tt
+			hun_desk_apply_armaments_civil = yes
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_mav_imperial_railways
+		icon = GFX_hun_focus_mav
+		x = 19
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_announce_the_gyor_program }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = { if = { limit = { is_controlled_by = HUN infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			200 = { if = { limit = { is_controlled_by = HUN infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { hun_eco_infra_speed = 0.12 tooltip = production_speed_infrastructure_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_industrial_survey
+		icon = GFX_hun_focus_ind1
+		x = 23
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_announce_the_gyor_program }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_danube_industrial_survey bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_ajka_bakony_bauxite_trust
+		icon = GFX_hun_focus_aluminium
+		x = 27
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_announce_the_gyor_program }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = aluminium amount = 120 state = 254 }
+			add_resource = { type = aluminium amount = 60 state = 425 }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_resources = 0.08 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_pengo_stability_charter
+		icon = GFX_hun_focus_eco_rec
+		x = 18
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_mav_imperial_railways focus = HUN_danube_industrial_survey }
+		mutually_exclusive = { focus = HUN_devalue_the_pengo_rearmament }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_pengo_stability_idea
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			}
+			hun_lfr_bop_shift_chancery_small = yes
+		}
+	}
+
+	focus = {
+		id = HUN_devalue_the_pengo_rearmament
+		icon = GFX_hun_focus_pengo
+		x = 22
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_industrial_survey }
+		mutually_exclusive = { focus = HUN_pengo_stability_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_pengo_devaluation_idea
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			hun_lfr_bop_shift_honved_small = yes
+		}
+	}
+
+	focus = {
+		id = HUN_weiss_manfred_csepel_works
+		icon = GFX_hun_focus_ind3
+		x = 26
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_industrial_survey focus = HUN_ajka_bakony_bauxite_trust }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			254 = { if = { limit = { is_controlled_by = HUN industrial_district < 3 } add_building_construction = { type = industrial_district level = 1 instant_build = yes } } }
+			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_diosgyor_steel_works
+		icon = GFX_hun_focus_diosgyor
+		x = 29
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_ajka_bakony_bauxite_trust }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = steel amount = 85 state = 427 }
+			427 = {
+			if = {
+			limit = { is_controlled_by = HUN steel_refinery < 1 }
+			add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+			}
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			}
+			mio:hun_digep_artillery_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_szekesfehervar_industrial_zone
+		icon = GFX_hun_focus_civ
+		x = 16
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_pengo_stability_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			}
+			200 = { if = { limit = { is_controlled_by = HUN industrial_infrastructure < 1 } add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = HUN_ganz_danubius_turbines
+		icon = GFX_hun_focus_mod_ind
+		x = 19
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_pengo_stability_charter focus = HUN_devalue_the_pengo_rearmament }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { hun_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_mwg_raba_automotive
+		icon = GFX_hun_focus_truck
+		x = 22
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_devalue_the_pengo_rearmament }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			mio:hun_mwg_raba_motor_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = HUN_maort_zala_oilfields
+		icon = GFX_hun_focus_oil
+		x = 25
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_weiss_manfred_csepel_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = oil amount = 55 state = 425 }
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+			}
+			}
+			add_fuel = 30000
+		}
+	}
+
+	focus = {
+		id = HUN_borsod_coal_liquefaction
+		icon = GFX_hun_focus_fuel
+		x = 28
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_diosgyor_steel_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			427 = {
+			if = {
+			limit = { is_controlled_by = HUN synthetic_refinery < 3 }
+			add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			}
+			add_tech_bonus = { name = HUN_borsod_coal_liquefaction bonus = 1.0 uses = 1 technology = rubber_processing_1_technology technology = rubber_processing_2_technology }
+		}
+	}
+
+	focus = {
+		id = HUN_mecsek_power_stations
+		icon = GFX_hun_focus_hydro
+		x = 30
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_diosgyor_steel_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN energy_infrastructure < 1 }
+			add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_alfold_mechanized_agriculture
+		icon = GFX_hun_focus_infra
+		x = 17
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_szekesfehervar_industrial_zone }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			201 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_autarky_plan
+		icon = GFX_hun_focus_ind2
+		x = 20
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_ganz_danubius_turbines focus = HUN_mwg_raba_automotive }
+		mutually_exclusive = { focus = HUN_axis_aluminium_cartel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_danube_autarky_idea
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_axis_aluminium_cartel
+		icon = GFX_hun_focus_aluminium
+		x = 24
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_mwg_raba_automotive focus = HUN_maort_zala_oilfields }
+		mutually_exclusive = { focus = HUN_danube_autarky_plan }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_axis_aluminium_cartel_idea
+			add_resource = { type = aluminium amount = 100 state = 254 }
+			GER = { add_opinion_modifier = { target = HUN modifier = hun_lfr_danube_aluminum_cartel_opinion } }
+		}
+	}
+
+	focus = {
+		id = HUN_orion_radio_electronics
+		icon = GFX_hun_focus_radio
+		x = 27
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_maort_zala_oilfields focus = HUN_borsod_coal_liquefaction }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_orion_radio_electronics bonus = 1.0 uses = 2 category = electronics }
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN radar_station < 4 }
+			add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_csepel_heavy_forges
+		icon = GFX_hun_focus_steel
+		x = 30
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_borsod_coal_liquefaction }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_mil_speed = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_tisza_hydroelectric_dams
+		icon = GFX_hun_focus_hydro
+		x = 16
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_alfold_mechanized_agriculture }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			201 = {
+			if = {
+			limit = { is_controlled_by = HUN energy_infrastructure < 1 }
+			add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+			}
+			426 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_domestic_rubber_synthesis
+		icon = GFX_hun_focus_oil
+		x = 19
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_autarky_plan }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN synthetic_refinery < 3 }
+			add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			}
+			add_tech_bonus = { name = HUN_domestic_rubber_synthesis bonus = 1.0 uses = 1 technology = rubber_processing_2_technology technology = rubber_processing_3_technology }
+		}
+	}
+
+	focus = {
+		id = HUN_mavag_locomotive_arsenal
+		icon = GFX_hun_focus_mav
+		x = 22
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_autarky_plan focus = HUN_axis_aluminium_cartel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 35 producer = HUN }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+			mio:hun_mavag_heavy_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = HUN_german_industrial_credits
+		icon = GFX_hun_focus_ger_mission
+		x = 25
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_axis_aluminium_cartel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_eff_start = 0.06 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { hun_eco_line_change = 0.08 tooltip = line_change_production_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_kassa_miskolc_freight_corridor
+		icon = GFX_hun_focus_railroad
+		x = 28
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_orion_radio_electronics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			427 = {
+			if = { limit = { is_controlled_by = HUN infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			if = { limit = { is_controlled_by = HUN industrial_infrastructure < 1 } add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_debrecen_supply_depots
+		icon = GFX_hun_focus_infra
+		x = 17
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_tisza_hydroelectric_dams }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			201 = { if = { limit = { is_controlled_by = HUN infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			201 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_industrial_standardization
+		icon = GFX_hun_focus_mod_ind
+		x = 20
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_domestic_rubber_synthesis focus = HUN_mavag_locomotive_arsenal }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { hun_eco_equip_conv = 0.12 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_second_gyor_armament_bill
+		icon = GFX_hun_focus_research2
+		x = 23
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_mavag_locomotive_arsenal focus = HUN_german_industrial_credits }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_research_slot = 1
+			add_to_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
+			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_bauxite_smelters
+		icon = GFX_hun_focus_aluminium
+		x = 26
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_german_industrial_credits focus = HUN_kassa_miskolc_freight_corridor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = aluminium amount = 90 state = 254 }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_resources = 0.08 tooltip = local_resources_factor_tt }
+			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_szeged_munitions_plants
+		icon = GFX_hun_focus_mil
+		x = 29
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_kassa_miskolc_freight_corridor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			426 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			mio:hun_femaru_small_arms_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_dispersed_transdanubian_plants
+		icon = GFX_hun_focus_ind2
+		x = 18
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_debrecen_supply_depots focus = HUN_industrial_standardization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_repair = 0.12 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_war_materials_board
+		icon = GFX_hun_focus_ind3
+		x = 21
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_industrial_standardization focus = HUN_second_gyor_armament_bill }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { hun_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_underground_csepel_bunkers
+		icon = GFX_hun_focus_fort_city
+		x = 24
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_second_gyor_armament_bill focus = HUN_danube_bauxite_smelters }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			254 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = HUN_zala_refinery_complex
+		icon = GFX_hun_focus_fuel
+		x = 27
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_bauxite_smelters focus = HUN_szeged_munitions_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = oil amount = 45 state = 425 }
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN synthetic_refinery < 3 }
+			add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_railway_flak_batteries
+		icon = GFX_hun_focus_air_def
+		x = 30
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_szeged_munitions_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			427 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danubian_machine_tools
+		icon = GFX_hun_focus_mod_ind
+		x = 19
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_dispersed_transdanubian_plants focus = HUN_war_materials_board }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_danubian_machine_tools bonus = 1.0 uses = 1 technology = tools_3_technology technology = tools_4_technology technology = tools_5_technology }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_total_war_conversion_drive
+		icon = GFX_hun_focus_mil
+		x = 23
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_war_materials_board focus = HUN_underground_csepel_bunkers }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_conversion = -0.20 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { hun_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_synthetic_aviation_fuel
+		icon = GFX_hun_focus_oil
+		x = 27
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_zala_refinery_complex focus = HUN_railway_flak_batteries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 60000
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_synth_speed = 0.20 tooltip = production_speed_synthetic_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_carpathian_resource_grid
+		icon = GFX_hun_focus_steel
+		x = 21
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_total_war_conversion_drive }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = steel amount = 50 state = 427 }
+			add_resource = { type = aluminium amount = 80 state = 254 }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_steel_heart_of_the_danube
+		icon = GFX_hun_focus_diosgyor
+		x = 25
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_total_war_conversion_drive }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_arsenal_of_the_danube
+		icon = GFX_hun_focus_ind3
+		x = 23
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_carpathian_resource_grid focus = HUN_steel_heart_of_the_danube }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { hun_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { hun_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { hun_treasury_pool = 2 tooltip = hun_lfr_treasury_tt }
+			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
+		}
+	}
+
+	focus = {
+		id = HUN_expand_the_honvedseg
+		icon = GFX_hun_focus_expand_army
+		x = 40
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = hun_desk_staff_unlocked
+			custom_effect_tooltip = hun_unlock_staff_desk_tt
+			hun_desk_apply_staff_defense = yes
+			army_experience = 30
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { hun_army_xp = 0.08 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danuvia_submachine_guns
+		icon = GFX_hun_focus_small_arms
+		x = 33
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_expand_the_honvedseg }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_danuvia_submachine_guns bonus = 1.0 uses = 2 category = infantry_weapons }
+			mio:hun_femaru_small_arms_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_ludovika_military_academy
+		icon = GFX_hun_focus_academy
+		x = 37
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		prerequisite = { focus = HUN_expand_the_honvedseg }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_planning = 0.08 tooltip = hun_lfr_planning_speed_tt }
+			add_to_variable = { hun_army_leader_cost = -0.15 tooltip = army_leader_cost_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_haditechnikai_intezet
+		icon = GFX_hun_focus_research
+		x = 40
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_expand_the_honvedseg }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN land_facility < 1 }
+			add_building_construction = { type = land_facility level = 1 instant_build = yes province = 5335 }
+			}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = HUN_38m_toldi_light_tanks
+		icon = GFX_hun_focus_tank_prod
+		x = 44
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_expand_the_honvedseg }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+			name = HUN_38m_toldi_light_tanks
+			bonus = 1.25
+			uses = 2
+			technology = hun_light_tank_38m_chassis_technology
+			technology = hun_light_tank_toldi_2a_chassis_technology
+			technology = hun_light_tank_leopard_chassis_technology
+			}
+			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = HUN_digep_heavy_ordnance
+		icon = GFX_hun_focus_artillery
+		x = 47
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_expand_the_honvedseg }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_digep_heavy_ordnance bonus = 1.0 uses = 2 category = artillery }
+			mio:hun_digep_artillery_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_35m_mannlicher_rifles
+		icon = GFX_hun_focus_small_arms
+		x = 33
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danuvia_submachine_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = 3500 producer = HUN }
+			mio:hun_femaru_small_arms_organization = { add_mio_funds = 350 }
+		}
+	}
+
+	focus = {
+		id = HUN_honved_combined_arms
+		icon = GFX_hun_focus_comb_arms
+		x = 37
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_ludovika_military_academy }
+		mutually_exclusive = { focus = HUN_form_the_gyorshadtest }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_honved_combined_arms_idea
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { hun_army_dig_in = 0.06 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_form_the_gyorshadtest
+		icon = GFX_hun_focus_gyorshadtest
+		x = 41
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_haditechnikai_intezet }
+		mutually_exclusive = { focus = HUN_honved_combined_arms }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.9 }
+			add_ideas = hun_lfr_gyorshadtest_doctrine_idea
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { hun_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_38m_botond_trucks
+		icon = GFX_hun_focus_motorized
+		x = 44
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_38m_toldi_light_tanks }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_38m_botond_trucks bonus = 1.0 uses = 1 category = motorized_equipment }
+			add_equipment_to_stockpile = { type = motorised_archetype amount = 450 producer = HUN }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_speed = 0.04 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_37m_field_howitzers
+		icon = GFX_hun_focus_artillery
+		x = 47
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_digep_heavy_ordnance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_archetype amount = 250 producer = HUN }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_art_defence = 0.05 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_szent_laszlo_division
+		icon = GFX_hun_focus_szent_laszlo
+		x = 32
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_35m_mannlicher_rifles }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.11 }
+			add_tech_bonus = { name = HUN_szent_laszlo_division bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { hun_army_morale = 0.05 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_szekely_mountaineers
+		icon = GFX_hun_focus_mountain
+		x = 35
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_35m_mannlicher_rifles focus = HUN_honved_combined_arms }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_szekely_mountaineers bonus = 1.0 uses = 1 category = infantry_weapons }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { hun_army_supply = -0.04 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_combat_engineer_battalions
+		icon = GFX_hun_focus_fortify
+		x = 38
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_honved_combined_arms }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_combat_engineer_battalions bonus = 1.0 uses = 2 technology = engineering_company_1_technology technology = engineering_company_2_technology technology = engineering_company_3_technology }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_40m_turan_medium_tanks
+		icon = GFX_hun_focus_tanks2
+		x = 41
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_form_the_gyorshadtest }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+			name = HUN_40m_turan_medium_tanks
+			bonus = 1.25
+			ahead_reduction = 0.5
+			uses = 2
+			technology = hun_medium_tank_40m_chassis_technology
+			technology = hun_medium_tank_41m_turan_2_chassis_technology
+			}
+			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = HUN_csaba_armored_recon
+		icon = GFX_hun_focus_truck
+		x = 44
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_form_the_gyorshadtest focus = HUN_38m_botond_trucks }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_csaba_armored_recon bonus = 1.0 uses = 1 category = armored_car }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { hun_army_coordination = 0.04 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_80mm_bofors_aa_guns
+		icon = GFX_hun_focus_at
+		x = 47
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_37m_field_howitzers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_80mm_bofors_aa_guns bonus = 1.0 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_air_archetype amount = 200 producer = HUN }
+		}
+	}
+
+	focus = {
+		id = HUN_infantry_mortar_regiments
+		icon = GFX_hun_focus_artillery
+		x = 33
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_szekely_mountaineers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_infantry_mortar_regiments bonus = 1.0 uses = 1 technology = infantry_mortar_1_technology }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_inf_attack = 0.05 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_assault_bridging
+		icon = GFX_hun_focus_infra
+		x = 36
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_szekely_mountaineers focus = HUN_combat_engineer_battalions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_danube_assault_bridging bonus = 1.0 uses = 1 technology = bridging_columns_technology }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_river = -0.08 tooltip = hun_lfr_river_crossing_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_domestic_turan_engineering
+		icon = GFX_hun_focus_tank_prod
+		x = 39
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_40m_turan_medium_tanks }
+		mutually_exclusive = { focus = HUN_german_panzer_licenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_domestic_turan_lines_idea
+			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = HUN_german_panzer_licenses
+		icon = GFX_hun_focus_heavy_tank
+		x = 43
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_40m_turan_medium_tanks focus = HUN_csaba_armored_recon }
+		mutually_exclusive = { focus = HUN_domestic_turan_engineering }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_german_panzer_license_idea
+			add_tech_bonus = {
+			name = HUN_german_panzer_licenses
+			bonus = 1.0
+			uses = 1
+			technology = hun_heavy_tank_tiger_1_chassis_technology
+			technology = hun_heavy_tank_tiger_2_chassis_technology
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_anti_tank_regiments
+		icon = GFX_hun_focus_at
+		x = 46
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_80mm_bofors_aa_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_archetype amount = 250 producer = HUN }
+			mio:hun_digep_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = HUN_field_hospital_corps
+		icon = GFX_hun_focus_manpower
+		x = 48
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_80mm_bofors_aa_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_field_hospital_corps bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_vet_losses = -0.10 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_legacy_of_the_black_legion
+		icon = GFX_hun_focus_black_legion
+		x = 32
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_infantry_mortar_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { hun_army_attack = 0.04 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_carpathian_alpine_warfare
+		icon = GFX_hun_focus_mountain
+		x = 35
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_infantry_mortar_regiments focus = HUN_danube_assault_bridging }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_cold_acclim = 0.15 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { hun_army_defence = 0.04 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_41m_turan_ii_refits
+		icon = GFX_hun_focus_tanks2
+		x = 38
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_domestic_turan_engineering }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+			name = HUN_41m_turan_ii_refits
+			bonus = 1.25
+			uses = 2
+			technology = hun_turan_turret_refit_technology
+			technology = hun_turan_armor_refit_technology
+			}
+			lfr_hun_spawn_turan2_variant = yes
+		}
+	}
+
+	focus = {
+		id = HUN_zrinyi_assault_guns
+		icon = GFX_hun_focus_mavag_army
+		x = 41
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_domestic_turan_engineering focus = HUN_german_panzer_licenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_zrinyi_assault_guns bonus = 1.25 ahead_reduction = 0.5 uses = 1 technology = hun_heavy_tank_zrinyi_chassis_technology }
+			mio:hun_mavag_heavy_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			lfr_hun_spawn_zrinyi_variant = yes
+		}
+	}
+
+	focus = {
+		id = HUN_tiger_heavy_battalions
+		icon = GFX_hun_focus_heavy_tank
+		x = 44
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_german_panzer_licenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_tiger_heavy_battalions bonus = 1.25 uses = 1 category = cat_heavy_armor }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			lfr_hun_spawn_tiger_honved_variant = yes
+		}
+	}
+
+	focus = {
+		id = HUN_44m_buzoganyveto_rockets
+		icon = GFX_hun_focus_rocketry
+		x = 47
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_anti_tank_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_44m_buzoganyveto_rockets bonus = 1.25 uses = 1 category = artillery }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.35 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_urban_assault_pioneers
+		icon = GFX_hun_focus_fort_city
+		x = 33
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_legacy_of_the_black_legion focus = HUN_carpathian_alpine_warfare }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { hun_army_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_motorized_honved_logistics
+		icon = GFX_hun_focus_truck
+		x = 36
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_carpathian_alpine_warfare }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_motorized_honved_logistics bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { hun_army_out_of_supply = -0.08 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_44m_tas_heavy_medium
+		icon = GFX_hun_focus_tanks2
+		x = 39
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_41m_turan_ii_refits focus = HUN_zrinyi_assault_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_44m_tas_heavy_medium bonus = 1.5 ahead_reduction = 1.0 uses = 1 technology = hun_medium_tank_44m_chassis_technology }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.40 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			lfr_hun_spawn_tas_rocket_variant = yes
+		}
+	}
+
+	focus = {
+		id = HUN_armored_cavalry_hussars
+		icon = GFX_hun_focus_gyorshadtest
+		x = 42
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_zrinyi_assault_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org_loss_move = -0.10 tooltip = org_loss_when_moving_tt }
+			add_to_variable = { hun_army_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_mechanized_infantry_corps
+		icon = GFX_hun_focus_motorized
+		x = 45
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_tiger_heavy_battalions focus = HUN_44m_buzoganyveto_rockets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_mechanized_infantry_corps bonus = 1.25 uses = 2 category = cat_mechanized_equipment }
+			mio:hun_mwg_raba_motor_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_signal_radio_battalions
+		icon = GFX_hun_focus_radio
+		x = 48
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_44m_buzoganyveto_rockets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_signal_radio_battalions bonus = 1.0 uses = 1 technology = radio_tank_1_technology technology = radio_tank_2_technology }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { hun_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_ostfront_winter_logistics
+		icon = GFX_hun_focus_winter
+		x = 34
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_urban_assault_pioneers focus = HUN_motorized_honved_logistics }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_winter = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { hun_army_cold_acclim = 0.15 tooltip = acclimatization_cold_climate_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_combined_fire_direction
+		icon = GFX_hun_focus_artillery
+		x = 37
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_motorized_honved_logistics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { hun_army_max_planning = 0.08 tooltip = hun_lfr_max_planning_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_first_armored_division_elite
+		icon = GFX_hun_focus_gyorshadtest
+		x = 40
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_44m_tas_heavy_medium focus = HUN_armored_cavalry_hussars }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_attack = 0.06 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { hun_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_heavy_assault_gun_brigades
+		icon = GFX_hun_focus_mavag_army
+		x = 43
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_armored_cavalry_hussars focus = HUN_mechanized_infantry_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { hun_army_art_defence = 0.05 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_nimrod_mobile_aa
+		icon = GFX_hun_focus_air_def
+		x = 46
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_mechanized_infantry_corps focus = HUN_signal_radio_battalions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_nimrod_mobile_aa bonus = 1.0 uses = 1 category = cat_light_armor }
+			add_equipment_to_stockpile = { type = anti_air_archetype amount = 200 producer = HUN }
+		}
+	}
+
+	focus = {
+		id = HUN_fortress_warfare_doctrine
+		icon = GFX_hun_focus_fortify
+		x = 35
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_ostfront_winter_logistics focus = HUN_combined_fire_direction }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_counterattack_reserves
+		icon = GFX_hun_focus_comb_arms
+		x = 38
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_combined_fire_direction focus = HUN_first_armored_division_elite }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { hun_army_cp = 0.12 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_armored_reserve
+		icon = GFX_hun_focus_tanks2
+		x = 42
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_first_armored_division_elite focus = HUN_heavy_assault_gun_brigades }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { hun_army_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = HUN_deep_reconnaissance_units
+		icon = GFX_hun_focus_para
+		x = 46
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_heavy_assault_gun_brigades }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { hun_army_planning = 0.08 tooltip = hun_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_honved_general_staff_mastery
+		icon = GFX_hun_focus_academy
+		x = 37
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		prerequisite = { focus = HUN_counterattack_reserves }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { hun_army_max_planning = 0.08 tooltip = hun_lfr_max_planning_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_iron_fist_of_the_puszta
+		icon = GFX_hun_focus_heavy_tank
+		x = 43
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_danube_armored_reserve }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { hun_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_invincible_honvedseg
+		icon = GFX_hun_focus_expand_army
+		x = 40
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_honved_general_staff_mastery focus = HUN_iron_fist_of_the_puszta }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { hun_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_org = 0.06 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_make_the_mkhl_known
+		icon = GFX_hun_focus_mkhl
+		x = 55
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.10 }
+			air_experience = 35
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_xp = 0.10 tooltip = experience_gain_air_factor_tt }
+			add_to_variable = { hun_mkhl_training_xp = 0.12 tooltip = air_training_xp_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_repulo_muszaki_intezet
+		icon = GFX_hun_focus_air_prod
+		x = 51
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_make_the_mkhl_known }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN air_facility < 1 }
+			add_building_construction = { type = air_facility level = 1 instant_build = yes province = 13650 }
+			}
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = HUN_ferihegy_air_command
+		icon = GFX_hun_focus_fighter
+		x = 55
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_make_the_mkhl_known }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = { limit = { is_controlled_by = HUN air_base < 17 } add_building_construction = { type = air_base level = 3 instant_build = yes } }
+			}
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_airbase_speed = 0.20 tooltip = production_speed_air_base_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_kassa_pilot_academy
+		icon = GFX_hun_focus_academy
+		x = 59
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_make_the_mkhl_known }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 25
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { hun_mkhl_accidents = -0.15 tooltip = air_accidents_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_matyasfold_domestic_fighters
+		icon = GFX_hun_focus_mavag_air
+		x = 52
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_repulo_muszaki_intezet focus = HUN_ferihegy_air_command }
+		mutually_exclusive = { focus = HUN_danube_messerschmitt_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_domestic_airframe_lines_idea
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			}
+			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_messerschmitt_plants
+		icon = GFX_hun_focus_ger_mission
+		x = 58
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_ferihegy_air_command focus = HUN_kassa_pilot_academy }
+		mutually_exclusive = { focus = HUN_matyasfold_domestic_fighters }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_danube_messerschmitt_lines_idea
+			200 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			}
+			GER = { add_opinion_modifier = { target = HUN modifier = hun_lfr_axis_air_partnership_opinion } }
+		}
+	}
+
+	focus = {
+		id = HUN_mavag_heja_interceptors
+		icon = GFX_hun_focus_fighter2
+		x = 50
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_matyasfold_domestic_fighters }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_mavag_heja_interceptors bonus = 1.25 uses = 2 category = light_fighter }
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_agility = 0.06 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_wm21_solyom_recon
+		icon = GFX_hun_focus_cas
+		x = 53
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_matyasfold_domestic_fighters }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_wm21_solyom_recon bonus = 1.0 uses = 1 category = cas_bomber }
+			mio:hun_weiss_aviation_bomber_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = HUN_bf109g_joint_assembly
+		icon = GFX_hun_focus_fighter
+		x = 56
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_danube_messerschmitt_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_bf109g_joint_assembly bonus = 1.25 ahead_reduction = 0.5 uses = 2 category = light_fighter }
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_attack = 0.06 tooltip = air_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_me210_destroyer_lines
+		icon = GFX_hun_focus_bomber
+		x = 59
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_danube_messerschmitt_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_me210_destroyer_lines bonus = 1.25 uses = 2 category = cat_heavy_fighter }
+			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_wm23_ezust_nyil_program
+		icon = GFX_hun_focus_air_prod
+		x = 50
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_mavag_heja_interceptors }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_air value = 0.40 }
+			add_tech_bonus = { name = HUN_wm23_ezust_nyil_program bonus = 1.0 uses = 1 technology = gen_fighter_xor_agility_technology technology = gen_fighter_xor_firepower_technology }
+		}
+	}
+
+	focus = {
+		id = HUN_vadaszrepulo_air_shield
+		icon = GFX_hun_focus_fighter2
+		x = 54
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_wm21_solyom_recon focus = HUN_bf109g_joint_assembly }
+		mutually_exclusive = { focus = HUN_honved_ground_support_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_mkhl_fighter_shield_idea
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { hun_mkhl_intercept = 0.06 tooltip = air_intercept_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_honved_ground_support_wings
+		icon = GFX_hun_focus_cas
+		x = 58
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_bf109g_joint_assembly }
+		mutually_exclusive = { focus = HUN_vadaszrepulo_air_shield }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = hun_lfr_mkhl_ground_support_idea
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { hun_mkhl_cas_present = 0.08 tooltip = air_cas_present_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_puma_fighter_squadron
+		icon = GFX_hun_focus_mkhl
+		x = 50
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_wm23_ezust_nyil_program }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 30
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_aces = 0.20 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { hun_mkhl_agility = 0.05 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_zoltan_bay_radar_net
+		icon = GFX_hun_focus_radar
+		x = 53
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_vadaszrepulo_air_shield }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.19 }
+			add_tech_bonus = { name = HUN_zoltan_bay_radar_net bonus = 1.25 uses = 2 technology = radar_1_technology technology = radar_2_technology technology = radar_3_technology }
+			254 = { if = { limit = { is_controlled_by = HUN radar_station < 4 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = HUN_ju88_tactical_bombers
+		icon = GFX_hun_focus_bomber
+		x = 56
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_vadaszrepulo_air_shield focus = HUN_honved_ground_support_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_ju88_tactical_bombers bonus = 1.25 uses = 2 category = tactical_bomber }
+			mio:hun_weiss_aviation_bomber_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = HUN_close_air_support_liaison
+		icon = GFX_hun_focus_cas
+		x = 59
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_honved_ground_support_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_mission = 0.06 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { hun_mkhl_cas = 0.06 tooltip = air_cas_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_danube_air_defense_net
+		icon = GFX_hun_focus_air_def
+		x = 51
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_puma_fighter_squadron focus = HUN_zoltan_bay_radar_net }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			200 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_axis_air_controller_wings
+		icon = GFX_hun_focus_fighter
+		x = 54
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_zoltan_bay_radar_net }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 40
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { hun_mkhl_escort = 0.08 tooltip = air_escort_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_airborne_transport_wings
+		icon = GFX_hun_focus_para
+		x = 57
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_ju88_tactical_bombers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_airborne_transport_wings bonus = 1.25 uses = 1 category = air_transport }
+			add_equipment_to_stockpile = { type = transport_plane_equipment amount = 30 producer = HUN }
+		}
+	}
+
+	focus = {
+		id = HUN_forward_steppe_airfields
+		icon = GFX_hun_focus_infra
+		x = 60
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_close_air_support_liaison }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			201 = { if = { limit = { is_controlled_by = HUN air_base < 18 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_range = 0.08 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_night_interceptor_command
+		icon = GFX_hun_focus_radar
+		x = 52
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_danube_air_defense_net focus = HUN_axis_air_controller_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_night = -0.15 tooltip = air_night_penalty_tt }
+			add_to_variable = { hun_mkhl_intercept = 0.06 tooltip = air_intercept_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_all_weather_avionics
+		icon = GFX_hun_focus_radio
+		x = 55
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_axis_air_controller_wings focus = HUN_airborne_transport_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_weather = -0.15 tooltip = air_weather_penalty_tt }
+			add_to_variable = { hun_mkhl_defence = 0.06 tooltip = air_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_bauxite_airframe_mastery
+		icon = GFX_hun_focus_aluminium
+		x = 58
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_airborne_transport_wings focus = HUN_forward_steppe_airfields }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 500 }
+			mio:hun_weiss_aviation_bomber_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = HUN_rmi_jet_propulsion
+		icon = GFX_hun_focus_rocketry
+		x = 51
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_night_interceptor_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = HUN_rmi_jet_propulsion bonus = 1.5 ahead_reduction = 1.0 uses = 1 category = jet_technology }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.40 }
+		}
+	}
+
+	focus = {
+		id = HUN_homeland_flak_corridors
+		icon = GFX_hun_focus_air_def
+		x = 55
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_night_interceptor_command focus = HUN_all_weather_avionics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			425 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			426 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_deep_strike_escorts
+		icon = GFX_hun_focus_fighter2
+		x = 59
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_all_weather_avionics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_range = 0.10 tooltip = air_range_factor_tt }
+			add_to_variable = { hun_mkhl_escort = 0.10 tooltip = air_escort_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_axis_sky_dominance
+		icon = GFX_hun_focus_mkhl
+		x = 53
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_homeland_flak_corridors }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 40
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_attack = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { hun_mkhl_agility = 0.06 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_carpathian_air_fortress
+		icon = GFX_hun_focus_air_def
+		x = 57
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_homeland_flak_corridors }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_defence = 0.08 tooltip = air_defence_factor_tt }
+			add_to_variable = { hun_mkhl_mission = 0.08 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_masters_of_the_danube_skies
+		icon = GFX_hun_focus_fighter
+		x = 55
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_axis_sky_dominance focus = HUN_carpathian_air_fortress }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 50
+			custom_effect_tooltip = hun_lfr_mkhl_change_tt
+			add_to_variable = { hun_mkhl_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { hun_mkhl_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { hun_mkhl_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_reaffirm_saint_stephen_claims
+		icon = GFX_hun_focus_crown_stephen
+		x = 67
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			add_war_support = 0.04
+			add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+	focus = {
+		id = HUN_renew_rome_protocols
+		icon = GFX_hun_focus_ita_friend
+		x = 63
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_reaffirm_saint_stephen_claims }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_opinion_modifier = { target = ITA modifier = hun_lfr_rome_protocols_opinion }
+			ITA = { add_opinion_modifier = { target = HUN modifier = hun_lfr_rome_protocols_opinion } }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = HUN_berlin_budapest_accord
+		icon = GFX_hun_focus_ger_mission
+		x = 67
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_reaffirm_saint_stephen_claims }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.16 }
+			add_political_power = 30
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = HUN_danube_trade_agreements
+		icon = GFX_hun_focus_treaty
+		x = 71
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_reaffirm_saint_stephen_claims }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { hun_eco_resources = 0.05 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_italian_armaments_exchange
+		icon = GFX_hun_focus_mil_deal
+		x = 63
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = HUN_renew_rome_protocols }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = 2000 producer = ITA }
+			add_tech_bonus = { name = HUN_italian_armaments_exchange bonus = 0.75 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = HUN_join_tripartite_pact
+		icon = GFX_hun_focus_diplo_treaty
+		x = 67
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_berlin_budapest_accord }
+		available = { GER = { exists = yes is_faction_leader = yes NOT = { has_war_with = HUN } } }
+		bypass = { is_in_faction_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { NOT = { is_in_faction_with = GER } GER = { is_faction_leader = yes } }
+			GER = { add_to_faction = HUN }
+			}
+			add_war_support = 0.05
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = HUN_axis_rail_integration
+		icon = GFX_hun_focus_railroad
+		x = 71
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_danube_trade_agreements }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			200 = { if = { limit = { is_controlled_by = HUN infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			427 = { if = { limit = { is_controlled_by = HUN infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_integrate_felvidek
+		icon = GFX_hun_focus_befriend_hun
+		x = 62
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = HUN_italian_armaments_exchange focus = HUN_join_tripartite_pact }
+		available = { hun_lfr_controls_felvidek = yes }
+		bypass = { date > 1941.1.1 NOT = { hun_lfr_controls_felvidek = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.13 }
+			every_state = {
+			limit = { OR = { state = 59 state = 123 state = 124 } is_controlled_by = HUN }
+			add_core_of = HUN
+			add_compliance = 25
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_karpatalja_frontier
+		icon = GFX_hun_focus_ruthenia
+		x = 65
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = HUN_join_tripartite_pact }
+		available = { hun_lfr_controls_karpatalja = yes }
+		bypass = { date > 1941.1.1 NOT = { hun_lfr_controls_karpatalja = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			163 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_core_of = HUN
+			add_compliance = 25
+			if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_integrate_northern_transylvania
+		icon = GFX_hun_focus_greater_hun
+		x = 68
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = HUN_join_tripartite_pact }
+		available = { hun_lfr_controls_transylvania = yes }
+		bypass = { date > 1941.6.1 NOT = { hun_lfr_controls_transylvania = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.14 }
+			every_state = {
+			limit = { OR = { state = 154 state = 155 state = 156 state = 301 state = 429 } is_controlled_by = HUN }
+			add_core_of = HUN
+			add_compliance = 25
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_integrate_delvidek
+		icon = GFX_hun_focus_tradition
+		x = 71
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = HUN_join_tripartite_pact focus = HUN_axis_rail_integration }
+		available = { hun_lfr_controls_delvidek = yes }
+		bypass = { date > 1941.6.1 NOT = { hun_lfr_controls_delvidek = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			130 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_core_of = HUN
+			add_compliance = 25
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_kassa_industrial_revival
+		icon = GFX_hun_focus_ind2
+		x = 63
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_integrate_felvidek focus = HUN_karpatalja_frontier }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 124 }
+			124 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			else = {
+			427 = { if = { limit = { is_controlled_by = HUN } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_szeretfalva_deda_railway
+		icon = GFX_hun_focus_mav
+		x = 66
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_karpatalja_frontier focus = HUN_integrate_northern_transylvania }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 155 }
+			155 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			}
+			else = {
+			201 = { if = { limit = { is_controlled_by = HUN infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			}
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_supply_node_speed = 0.12 tooltip = production_speed_supply_node_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_szekely_border_command
+		icon = GFX_hun_focus_szekely
+		x = 69
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_integrate_northern_transylvania }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 30000
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.04 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_morale = 0.05 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_backa_grain_corridor
+		icon = GFX_hun_focus_eco_rec
+		x = 72
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_integrate_delvidek }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_eco_change_tt
+			add_to_variable = { hun_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { hun_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_proclaim_greater_hungary
+		icon = GFX_hun_focus_greater_hun
+		x = 64
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_szeretfalva_deda_railway }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.15 }
+			add_ideas = hun_lfr_greater_hungary_triumph_idea
+			add_political_power = 45
+		}
+	}
+
+	focus = {
+		id = HUN_anti_comintern_crusade
+		icon = GFX_hun_focus_cross
+		x = 68
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_szeretfalva_deda_railway focus = HUN_szekely_border_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			army_experience = 25
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_attack = 0.04 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_joint_axis_supply_hubs
+		icon = GFX_hun_focus_railroad
+		x = 71
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_szekely_border_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 25 producer = HUN }
+		}
+	}
+
+	focus = {
+		id = HUN_mobile_corps_ukraine
+		icon = GFX_hun_focus_gyorshadtest
+		x = 63
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_proclaim_greater_hungary focus = HUN_anti_comintern_crusade }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.17 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { hun_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_second_army_don_bend
+		icon = GFX_hun_focus_expand_army
+		x = 67
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_anti_comintern_crusade }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.18 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { hun_army_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_axis_fuel_sharing_pact
+		icon = GFX_hun_focus_fuel
+		x = 71
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_joint_axis_supply_hubs }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 65000
+			425 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_dnieper_crossing_support
+		icon = GFX_hun_focus_infra
+		x = 62
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_mobile_corps_ukraine }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_river = -0.08 tooltip = hun_lfr_river_crossing_tt }
+			add_to_variable = { hun_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_don_bend_fortifications
+		icon = GFX_hun_focus_fortify
+		x = 65
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_mobile_corps_ukraine focus = HUN_second_army_don_bend }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { hun_army_out_of_supply = -0.08 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_arpad_line_bastion
+		icon = GFX_hun_focus_arpad
+		x = 69
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_second_army_don_bend focus = HUN_axis_fuel_sharing_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			427 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_building_construction = { type = bunker level = 2 instant_build = yes province = 13489 }
+			}
+			}
+			if = {
+			limit = { controls_state = 163 }
+			163 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
+			}
+			else = {
+			427 = { if = { limit = { is_controlled_by = HUN } add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_carpathian_pass_garrisons
+		icon = GFX_hun_focus_mountain
+		x = 72
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_axis_fuel_sharing_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 30000
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_ostfront_veteran_cadres
+		icon = GFX_hun_focus_black_legion
+		x = 64
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = HUN_don_bend_fortifications }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_vet_losses = -0.10 tooltip = experience_loss_factor_tt }
+			add_to_variable = { hun_army_xp = 0.10 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_defend_the_danube_basin
+		icon = GFX_hun_focus_fort_city
+		x = 68
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_don_bend_fortifications focus = HUN_arpad_line_bastion }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = hun_lfr.20 }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_fortress_budapest_preparations
+		icon = GFX_hun_focus_fortify
+		x = 71
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HUN_arpad_line_bastion }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			254 = {
+			if = {
+			limit = { is_controlled_by = HUN }
+			add_building_construction = { type = bunker level = 3 instant_build = yes province = 5335 }
+			}
+			}
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = HUN_axis_danube_shield
+		icon = GFX_hun_focus_diplo_treaty
+		x = 65
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = HUN_defend_the_danube_basin }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { hun_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_unbroken_carpathian_wall
+		icon = GFX_hun_focus_arpad_legacy
+		x = 69
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = HUN_defend_the_danube_basin }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { hun_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUN_glory_of_greater_hungary
+		icon = GFX_hun_focus_greater_hun
+		x = 67
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = HUN_axis_danube_shield focus = HUN_unbroken_carpathian_wall }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.06
+			add_war_support = 0.06
+			add_to_variable = { hun_crown_unity = 10 tooltip = hun_lfr_unity_tt }
+			hun_lfr_sync_crown_unity = yes
+		}
+	}
+
+}

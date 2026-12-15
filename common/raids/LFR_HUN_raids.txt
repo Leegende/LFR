@@ -1,0 +1,465 @@
+###########################################################################
+# LFR - Hungary (HUN) - 6 Historical Non-Naval Air, Airborne & Commando Raids
+# Mirrors LFR_CAN_raids.txt & LFR_ITA_raids.txt (HOI4 1.20 verified).
+# All target states & provinces verified on LFR map!
+###########################################################################
+
+types = {
+	### 1. Szent László Airborne Drop on Dnieper Crossings (Dnipropetrovsk: 237 / Prov 13406)
+	HUN_szent_laszlo_dnieper_drop = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			237 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_szent_laszlo_division
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 13406 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. MKHL Strike on Kiev Airfields (Kiev: 219 / Prov 2025)
+	HUN_mkhl_kiev_airfield_strike = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			219 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_make_the_mkhl_known
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 2025 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { cas_equipment tac_bomber_equipment fighter_bomber_equipment }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 30 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 3 }
+						damage_building = { type = anti_air_building damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.03 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 5 }
+						damage_building = { type = anti_air_building damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.05 } }
+			}
+		}
+	}
+
+	### 3. Gyorshadtest-Guided Air Interdiction on Voronezh Rail Hub (Voronezh: 272 / Prov 11984)
+	HUN_gyorshadtest_voronezh_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			272 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_second_army_don_bend
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 11984 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { cas_equipment fighter_bomber_equipment tac_bomber_equipment }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.74
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { army_experience = 20 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 35 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 50 add_command_power = 25 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 70 add_command_power = 35 } }
+			}
+		}
+	}
+
+	### 4. MKHL Tactical Raid on Kharkov Tank Depots (Kharkov: 223 / Prov 9602)
+	HUN_mkhl_kharkov_depot_strike = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			223 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_honved_ground_support_wings
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 9602 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tac_bomber_equipment cas_equipment }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 30 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = industrial_complex damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 4 }
+						damage_building = { type = industrial_complex damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.05 } }
+			}
+		}
+	}
+
+	### 5. Rongyos Gárda Airborne Rear Sabotage (Vinnytsia: 234 / Prov 13034)
+	HUN_rongyos_garda_vinnytsia_sabotage = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			234 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_rongyos_garda_commandos
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 13034 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { army_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 45 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 30 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 75 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 45 add_command_power = 20 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 100 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { army_experience = 60 add_command_power = 30 } }
+			}
+		}
+	}
+
+	### 6. MKHL Tactical Strike on Belgrade Airbases (Serbia: 136 / Prov 14459)
+	HUN_mkhl_belgrade_strike = {
+		days_to_prepare = 18
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = HUN }
+		fire_only_once = yes
+
+		show_target = {
+			136 = { controller = { has_war_with = HUN } }
+		}
+		available = {
+			has_completed_focus = HUN_make_the_mkhl_known
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 14459 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { fighter_equipment cas_equipment tac_bomber_equipment }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 30 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 3 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.03 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 60 add_war_support = 0.05 } }
+			}
+		}
+	}
+}

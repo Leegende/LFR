@@ -1,0 +1,383 @@
+###########################################################################
+# LFR - Hungary (HUN) Flagship Overhaul - Scripted Effects
+# Handles startup setup, Crown Unity sync, BoP shifts, Buda Castle Crown
+# Council Inlay directives, and 60d Crown Surge bursts.
+###########################################################################
+
+hun_lfr_setup_effect = {
+	set_country_flag = hun_lfr_setup_done
+
+	# Initialize Dynamic Modifier Variables
+	set_variable = { hun_eco_buildings_speed = 0.02 }
+	set_variable = { hun_eco_civ_speed = 0.0 }
+	set_variable = { hun_eco_mil_speed = 0.0 }
+	set_variable = { hun_eco_infra_speed = 0.0 }
+	set_variable = { hun_eco_rail_speed = 0.0 }
+	set_variable = { hun_eco_supply_node_speed = 0.0 }
+	set_variable = { hun_eco_synth_speed = 0.0 }
+	set_variable = { hun_eco_aa_speed = 0.0 }
+	set_variable = { hun_eco_eff_cap = 0.0 }
+	set_variable = { hun_eco_eff_gain = 0.0 }
+	set_variable = { hun_eco_eff_start = 0.0 }
+	set_variable = { hun_eco_line_change = 0.0 }
+	set_variable = { hun_eco_equip_conv = 0.0 }
+	set_variable = { hun_eco_output = 0.0 }
+	set_variable = { hun_eco_repair = 0.0 }
+	set_variable = { hun_eco_consumer = 0.0 }
+	set_variable = { hun_eco_resources = 0.05 }
+	set_variable = { hun_eco_conversion = 0.0 }
+	set_variable = { hun_eco_research = 0.0 }
+	set_variable = { hun_eco_stability = 0.0 }
+	set_variable = { hun_eco_pp = 0.0 }
+
+	set_variable = { hun_army_org = 0.02 }
+	set_variable = { hun_army_org_regain = 0.0 }
+	set_variable = { hun_army_attack = 0.0 }
+	set_variable = { hun_army_defence = 0.02 }
+	set_variable = { hun_army_inf_attack = 0.0 }
+	set_variable = { hun_army_inf_defence = 0.0 }
+	set_variable = { hun_army_art_attack = 0.0 }
+	set_variable = { hun_army_art_defence = 0.0 }
+	set_variable = { hun_army_armor_attack = 0.0 }
+	set_variable = { hun_army_armor_defence = 0.0 }
+	set_variable = { hun_army_armor_speed = 0.0 }
+	set_variable = { hun_army_speed = 0.0 }
+	set_variable = { hun_army_breakthrough = 0.0 }
+	set_variable = { hun_army_coordination = 0.0 }
+	set_variable = { hun_army_recon = 0.0 }
+	set_variable = { hun_army_org_loss_move = 0.0 }
+	set_variable = { hun_army_planning = 0.0 }
+	set_variable = { hun_army_max_planning = 0.0 }
+	set_variable = { hun_army_dig_in = 0.0 }
+	set_variable = { hun_army_dig_in_speed = 0.0 }
+	set_variable = { hun_army_conscription = 0.0 }
+	set_variable = { hun_army_training = 0.0 }
+	set_variable = { hun_army_reinforce = 0.0 }
+	set_variable = { hun_army_supply = 0.0 }
+	set_variable = { hun_army_out_of_supply = 0.0 }
+	set_variable = { hun_army_winter = 0.0 }
+	set_variable = { hun_army_cold_acclim = 0.0 }
+	set_variable = { hun_army_morale = 0.02 }
+	set_variable = { hun_army_sf_cap = 0.0 }
+	set_variable = { hun_army_river = 0.0 }
+	set_variable = { hun_army_cp = 0.0 }
+	set_variable = { hun_army_xp = 0.0 }
+	set_variable = { hun_army_leader_cost = 0.0 }
+	set_variable = { hun_army_vet_losses = 0.0 }
+
+	set_variable = { hun_mkhl_superiority = 0.02 }
+	set_variable = { hun_mkhl_cas = 0.0 }
+	set_variable = { hun_mkhl_cas_present = 0.0 }
+	set_variable = { hun_mkhl_intercept = 0.02 }
+	set_variable = { hun_mkhl_mission = 0.0 }
+	set_variable = { hun_mkhl_escort = 0.0 }
+	set_variable = { hun_mkhl_training_xp = 0.0 }
+	set_variable = { hun_mkhl_accidents = 0.0 }
+	set_variable = { hun_mkhl_agility = 0.0 }
+	set_variable = { hun_mkhl_defence = 0.0 }
+	set_variable = { hun_mkhl_attack = 0.0 }
+	set_variable = { hun_mkhl_range = 0.0 }
+	set_variable = { hun_mkhl_aces = 0.05 }
+	set_variable = { hun_mkhl_night = 0.0 }
+	set_variable = { hun_mkhl_weather = 0.0 }
+	set_variable = { hun_mkhl_airbase_speed = 0.0 }
+	set_variable = { hun_mkhl_static_aa = 0.0 }
+	set_variable = { hun_mkhl_xp = 0.0 }
+
+	# Crown Unity Meter (0..100, starts at 55)
+	set_variable = { hun_crown_unity = 55 }
+	hun_lfr_sync_crown_unity = yes
+
+	# Buda Castle Crown Council Inlay State
+	set_variable = { hun_treasury_pool = 2 }
+	set_variable = { hun_treasury_pool_max = 6 }
+	set_variable = { hun_treasury_quarter_counter = 0 }
+	set_variable = { hun_bauxite_quota = 35 }
+
+	# 3 Council Desks: Chancery (1), Armaments (2), General Staff (3)
+	set_variable = { hun_chancery_meter = 25 }
+	set_variable = { hun_chancery_stance = 1 }
+	set_variable = { hun_armaments_meter = 20 }
+	set_variable = { hun_armaments_stance = 1 }
+	set_variable = { hun_staff_meter = 20 }
+	set_variable = { hun_staff_stance = 1 }
+
+	# Temporary Surge Defaults
+	set_variable = { hun_surge_attack = 0.0 }
+	set_variable = { hun_surge_breakthrough = 0.0 }
+	set_variable = { hun_surge_speed = 0.0 }
+	set_variable = { hun_surge_defence = 0.0 }
+	set_variable = { hun_surge_air = 0.0 }
+
+	# Attach Core Dynamic Modifiers & Starting Trianon Spirit + BoP
+	add_dynamic_modifier = { modifier = hun_lfr_gyor_economy }
+	add_dynamic_modifier = { modifier = hun_lfr_honvedseg }
+	add_dynamic_modifier = { modifier = hun_lfr_mkhl }
+	add_dynamic_modifier = { modifier = hun_lfr_crown_unity }
+	add_ideas = hun_lfr_treaty_of_trianon_idea
+
+	set_power_balance = {
+		id = hun_lfr_power_balance
+		set_value = -0.15
+	}
+}
+
+### Synchronize Crown of Saint Stephen Cohesion Dynamic Modifier (0..100)
+hun_lfr_sync_crown_unity = {
+	clamp_variable = { var = hun_crown_unity min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { hun_crown_unity >= 85 } }
+		set_variable = { hun_unity_pp = 0.14 }
+		set_variable = { hun_unity_stability = 0.12 }
+		set_variable = { hun_unity_ws = 0.10 }
+		set_variable = { hun_unity_conscription = 0.10 }
+		set_variable = { hun_unity_output = 0.06 }
+		set_variable = { hun_unity_research = 0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { hun_crown_unity >= 65 } }
+		set_variable = { hun_unity_pp = 0.09 }
+		set_variable = { hun_unity_stability = 0.08 }
+		set_variable = { hun_unity_ws = 0.06 }
+		set_variable = { hun_unity_conscription = 0.06 }
+		set_variable = { hun_unity_output = 0.04 }
+		set_variable = { hun_unity_research = 0.02 }
+	}
+	else_if = {
+		limit = { check_variable = { hun_crown_unity >= 45 } }
+		set_variable = { hun_unity_pp = 0.04 }
+		set_variable = { hun_unity_stability = 0.04 }
+		set_variable = { hun_unity_ws = 0.03 }
+		set_variable = { hun_unity_conscription = 0.02 }
+		set_variable = { hun_unity_output = 0.02 }
+		set_variable = { hun_unity_research = 0.0 }
+	}
+	else = {
+		set_variable = { hun_unity_pp = -0.05 }
+		set_variable = { hun_unity_stability = -0.04 }
+		set_variable = { hun_unity_ws = 0.0 }
+		set_variable = { hun_unity_conscription = -0.04 }
+		set_variable = { hun_unity_output = 0.0 }
+		set_variable = { hun_unity_research = 0.0 }
+	}
+}
+
+### Balance of Power Helper Shifts
+hun_lfr_bop_shift_chancery_small = {
+	add_power_balance_value = {
+		id = hun_lfr_power_balance
+		value = -0.08
+		tooltip_side = hun_lfr_bop_chancery_side
+	}
+}
+hun_lfr_bop_shift_chancery_medium = {
+	add_power_balance_value = {
+		id = hun_lfr_power_balance
+		value = -0.15
+		tooltip_side = hun_lfr_bop_chancery_side
+	}
+}
+hun_lfr_bop_shift_honved_small = {
+	add_power_balance_value = {
+		id = hun_lfr_power_balance
+		value = 0.08
+		tooltip_side = hun_lfr_bop_honved_side
+	}
+}
+hun_lfr_bop_shift_honved_medium = {
+	add_power_balance_value = {
+		id = hun_lfr_power_balance
+		value = 0.15
+		tooltip_side = hun_lfr_bop_honved_side
+	}
+}
+
+### BUDA CASTLE CROWN COUNCIL INLAY — DESK 1: REGENCY CHANCERY
+hun_desk_apply_chancery_civic = {
+	set_variable = { hun_chancery_stance = 1 }
+	remove_ideas = hun_stance_chancery_diplo_idea
+	add_ideas = hun_stance_chancery_civic_idea
+}
+hun_desk_apply_chancery_diplomacy = {
+	set_variable = { hun_chancery_stance = 2 }
+	remove_ideas = hun_stance_chancery_civic_idea
+	add_ideas = hun_stance_chancery_diplo_idea
+}
+hun_desk_trigger_chancery_surge = {
+	set_variable = { hun_chancery_stance = 3 }
+	set_variable = { hun_chancery_meter = 0 }
+	set_country_flag = { flag = hun_chancery_surge_active days = 60 value = 1 }
+	add_political_power = 45
+	add_stability = 0.04
+	add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
+	hun_lfr_sync_crown_unity = yes
+}
+
+### BUDA CASTLE CROWN COUNCIL INLAY — DESK 2: GYŐR ARMAMENTS BOARD
+hun_desk_apply_armaments_civil = {
+	set_variable = { hun_armaments_stance = 1 }
+	remove_ideas = hun_stance_armaments_munitions_idea
+	add_ideas = hun_stance_armaments_civil_idea
+}
+hun_desk_apply_armaments_munitions = {
+	set_variable = { hun_armaments_stance = 2 }
+	remove_ideas = hun_stance_armaments_civil_idea
+	add_ideas = hun_stance_armaments_munitions_idea
+}
+hun_desk_trigger_armaments_surge = {
+	set_variable = { hun_armaments_stance = 3 }
+	set_variable = { hun_armaments_meter = 0 }
+	set_country_flag = { flag = hun_armaments_surge_active days = 60 value = 1 }
+	add_timed_idea = { idea = hun_gyor_treasury_surge_idea days = 60 }
+	mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 300 }
+	mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 300 }
+}
+
+### BUDA CASTLE CROWN COUNCIL INLAY — DESK 3: HONVÉD GENERAL STAFF
+hun_desk_apply_staff_defense = {
+	set_variable = { hun_staff_stance = 1 }
+	remove_ideas = hun_stance_staff_offensive_idea
+	add_ideas = hun_stance_staff_defense_idea
+}
+hun_desk_apply_staff_offensive = {
+	set_variable = { hun_staff_stance = 2 }
+	remove_ideas = hun_stance_staff_defense_idea
+	add_ideas = hun_stance_staff_offensive_idea
+}
+hun_desk_trigger_staff_surge = {
+	set_variable = { hun_staff_stance = 3 }
+	set_variable = { hun_staff_meter = 0 }
+	set_country_flag = { flag = hun_staff_surge_active days = 60 value = 1 }
+	set_variable = { hun_surge_attack = 0.08 }
+	set_variable = { hun_surge_breakthrough = 0.08 }
+	set_variable = { hun_surge_speed = 0.06 }
+	set_variable = { hun_surge_defence = 0.08 }
+	set_variable = { hun_surge_air = 0.10 }
+	add_dynamic_modifier = { modifier = hun_lfr_crown_surge days = 60 }
+	add_command_power = 25
+}
+
+###########################################################################
+# LFR Elite Focus Tank Variants (NSB Tank Designer - HUN Armor Tree)
+###########################################################################
+lfr_hun_spawn_turan2_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_hun_turan2_elite } }
+		set_country_flag = lfr_var_hun_turan2_elite
+		create_equipment_variant = {
+			name = "41M Turan II (75mm)"
+			type = medium_tank_41m_turan_2_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = hun_turan_75mm_turret_module
+				main_armament_slot = medium_hard_cannon_2_module
+				suspension_type_slot = torsion_bar_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = gasoline_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = hun_turan_schurzen_armor_module
+				special_type_slot_3 = stabilizer_module
+				special_type_slot_4 = apcr_round_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = medium_tank_41m_turan_2_chassis
+		variant_name = "41M Turan II (75mm)"
+		amount = 90
+		producer = HUN
+	}
+}
+
+lfr_hun_spawn_zrinyi_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_hun_zrinyi_elite } }
+		set_country_flag = lfr_var_hun_zrinyi_elite
+		create_equipment_variant = {
+			name = "43M Zrinyi II (Sturmhaubitze)"
+			type = heavy_tank_zrinyi_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = heavy_superstructure_module
+				main_armament_slot = heavy_soft_cannon_2_module
+				suspension_type_slot = interleaved_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = gasoline_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = armor_skirts_module
+				special_type_slot_3 = extra_ammo_storage_module
+				special_type_slot_4 = smoke_launchers_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = heavy_tank_zrinyi_chassis
+		variant_name = "43M Zrinyi II (Sturmhaubitze)"
+		amount = 60
+		producer = HUN
+	}
+}
+
+lfr_hun_spawn_tas_rocket_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_hun_tas_rocket } }
+		set_country_flag = lfr_var_hun_tas_rocket
+		create_equipment_variant = {
+			name = "44M Tas (Buzoganyveto)"
+			type = medium_tank_44m_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = medium_turret_3_module
+				main_armament_slot = medium_hard_cannon_3_module
+				suspension_type_slot = interleaved_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = petrol_electric_engine_module
+				special_type_slot_1 = tank_radio_3_module
+				special_type_slot_2 = sloped_armor_module
+				special_type_slot_3 = panzergranate_module
+				special_type_slot_4 = stabilizer_module
+				special_type_slot_5 = add_on_rockets_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = medium_tank_44m_chassis
+		variant_name = "44M Tas (Buzoganyveto)"
+		amount = 80
+		producer = HUN
+	}
+}
+
+lfr_hun_spawn_tiger_honved_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_hun_tiger_honved } }
+		set_country_flag = lfr_var_hun_tiger_honved
+		create_equipment_variant = {
+			name = "Honved Tiger I (Raketen)"
+			type = heavy_tank_tiger_1_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = heavy_turret_2_module
+				main_armament_slot = heavy_hard_cannon_2_module
+				suspension_type_slot = interleaved_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = petrol_electric_engine_module
+				special_type_slot_1 = tank_radio_3_module
+				special_type_slot_2 = armor_skirts_module
+				special_type_slot_3 = panzergranate_module
+				special_type_slot_4 = stabilizer_module
+				special_type_slot_5 = rocket_rails_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = heavy_tank_tiger_1_chassis
+		variant_name = "Honved Tiger I (Raketen)"
+		amount = 50
+		producer = HUN
+	}
+}

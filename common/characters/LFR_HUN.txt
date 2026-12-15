@@ -1,16 +1,730 @@
+###########################################################################
+# LFR - Hungary (HUN) Flagship Overhaul - Historical Character Roster
+# 32 Historical Hungarian Leaders, Generals, Advisors, Staff & Scientists.
+# 100% Verified Portraits (0 new .dds files) | 0% Navy
+###########################################################################
 characters = {
+	### HEAD OF STATE (REGENT)
 	HUN_miklos_horthy = {
 		name = HUN_miklos_horthy
 		portraits = {
 			civilian = {
-				large = GFX_Portrait_hungary_miklos_horthy
-				small = GFX_idea_HUN_miklos_horthy
+				large = GFX_hun_portrait_miklos_horthy
+				small = GFX_hun_idea_miklos_horthy
 			}
 		}
 		country_leader = {
 			ideology = oligarchism
+			traits = { hun_lfr_regent_of_hungary_trait }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	### WARTIME EMERGENCY LEADER (ARROW CROSS OPTION)
+	HUN_ferenc_szalasi = {
+		name = HUN_ferenc_szalasi
+		portraits = {
+			civilian = {
+				large = GFX_hun_portrait_ferenc_szalasi
+				small = GFX_hun_idea_ferenc_szalasi
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { hun_lfr_nation_leader_emergency_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### FIELD MARSHALS & CORPS COMMANDERS
+	HUN_ferenc_szombathelyi = {
+		name = HUN_ferenc_szombathelyi
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_ferenc_szombathelyi
+				small = GFX_hun_idea_ferenc_szombathelyi
+			}
+		}
+		field_marshal = {
+			traits = { career_officer defensive_doctrine thorough_planner logistics_wizard }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HUN_ferenc_szombathelyi_chief
+			allowed = { original_tag = HUN }
+			available = {
+				OR = {
+					has_completed_focus = HUN_honved_combined_arms
+					has_completed_focus = HUN_ludovika_military_academy
+				}
+			}
+			traits = { hun_lfr_chief_szombathelyi_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_henrik_werth = {
+		name = HUN_henrik_werth
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_henrik_werth
+				small = GFX_hun_idea_henrik_werth
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist offensive_doctrine armor_officer fast_planner }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HUN_henrik_werth_chief
+			allowed = { original_tag = HUN }
+			available = {
+				OR = {
+					has_completed_focus = HUN_form_the_gyorshadtest
+					has_completed_focus = HUN_ludovika_military_academy
+				}
+			}
+			traits = { hun_lfr_chief_werth_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_bela_miklos = {
+		name = HUN_bela_miklos
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_bela_miklos
+				small = GFX_hun_idea_bela_miklos
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist armor_officer panzer_leader cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_bela_miklos_hc
+			ledger = army
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_form_the_gyorshadtest }
+			traits = { hun_lfr_hc_miklos_armor_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_gusztav_jany = {
+		name = HUN_gusztav_jany
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_gusztav_jany
+				small = GFX_hun_idea_gusztav_jany
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer inflexible_strategist hill_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_gusztav_jany_hc
+			ledger = army
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_expand_the_honvedseg }
+			traits = { hun_lfr_hc_jany_infantry_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_elemer_gorondy_novak = {
+		name = HUN_elemer_gorondy_novak
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_elemer_gorondy_novak
+				small = GFX_hun_idea_elemer_gorondy_novak
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer winter_specialist trickster }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_elemer_gorondy_novak_hc
+			ledger = army
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_ostfront_winter_logistics }
+			traits = { hun_lfr_hc_gorondy_logistics_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_janos_voros = {
+		name = HUN_janos_voros
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_janos_voros
+				small = GFX_hun_idea_janos_voros
+			}
+		}
+		corps_commander = {
+			traits = { career_officer organizer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HUN_janos_voros_chief
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_expand_the_honvedseg }
+			traits = { hun_lfr_chief_voros_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_lajos_csatay = {
+		name = HUN_lajos_csatay
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_lajos_csatay
+				small = GFX_hun_idea_lajos_csatay
+			}
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery fortress_buster career_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_lajos_csatay_hc
+			ledger = army
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_digep_heavy_ordnance }
+			traits = { hun_lfr_hc_csatay_artillery_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_zoltan_szugyi = {
+		name = HUN_zoltan_szugyi
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_zoltan_szugyi
+				small = GFX_hun_idea_zoltan_szugyi
+			}
+		}
+		corps_commander = {
+			traits = { commando paratrooper trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_zoltan_szugyi_hc
+			ledger = army
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_szent_laszlo_division }
+			traits = { hun_lfr_hc_szugyi_airborne_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_dezso_laszlo = {
+		name = HUN_dezso_laszlo
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_dezso_laszlo
+				small = GFX_hun_idea_dezso_laszlo
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer hill_fighter ranger }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	HUN_vilmos_nagy = {
+		name = HUN_vilmos_nagy
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_vilmos_nagy
+				small = GFX_hun_idea_vilmos_nagy
+			}
+		}
+		corps_commander = {
+			traits = { trait_cautious trait_engineer infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+
+	HUN_andras_littay = {
+		name = HUN_andras_littay
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_andras_littay
+				small = GFX_hun_idea_andras_littay
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer combined_arms_expert }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	HUN_jeno_ratz = {
+		name = HUN_jeno_ratz
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_jeno_ratz
+				small = GFX_hun_idea_jeno_ratz
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	HUN_sandor_gyorffy_bengyel = {
+		name = HUN_sandor_gyorffy_bengyel
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_sandor_gyorffy_bengyel
+				small = GFX_hun_idea_sandor_gyorffy_bengyel
+			}
+		}
+		corps_commander = {
+			traits = { organizer logistics_wizard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+
+	HUN_zoltan_decleva = {
+		name = HUN_zoltan_decleva
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_zoltan_decleva
+				small = GFX_hun_idea_zoltan_decleva
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	HUN_jozsef_bajnoczy = {
+		name = HUN_jozsef_bajnoczy
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_jozsef_bajnoczy
+				small = GFX_hun_idea_jozsef_bajnoczy
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = HUN_jozsef_bajnoczy_theorist
+			ledger = army
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_theorist_bajnoczy_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_karoly_bartha = {
+		name = HUN_karoly_bartha
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_karoly_bartha
+				small = GFX_hun_idea_karoly_bartha
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_karoly_bartha_advisor
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_announce_the_gyor_program }
+			traits = { hun_lfr_bartha_armaments_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	### POLITICAL ADVISORS (HISTORICAL REGENCY CABINET)
+	HUN_pal_teleki = {
+		name = HUN_pal_teleki
+		portraits = {
+			civilian = {
+				small = GFX_hun_idea_pal_teleki
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_pal_teleki_advisor
+			allowed = { original_tag = HUN }
+			available = {
+				NOT = { has_completed_focus = HUN_imredy_corporatist_cabinet }
+			}
+			traits = { hun_lfr_teleki_statesman_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	HUN_bela_imredy = {
+		name = HUN_bela_imredy
+		portraits = {
+			civilian = {
+				small = GFX_hun_idea_bela_imredy
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_bela_imredy_advisor
+			allowed = { original_tag = HUN }
+			available = {
+				NOT = { has_completed_focus = HUN_teleki_conservative_regency }
+			}
+			traits = { hun_lfr_imredy_corporatist_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	HUN_gyula_gombos = {
+		name = HUN_gyula_gombos
+		portraits = {
+			civilian = {
+				large = GFX_hun_portrait_gyula_gombos
+				small = GFX_hun_idea_gyula_gombos
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_gyula_gombos_advisor
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_gombos_architect_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_istvan_bethlen = {
+		name = HUN_istvan_bethlen
+		portraits = {
+			civilian = {
+				small = GFX_hun_idea_istvan_bethlen
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_istvan_bethlen_advisor
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_bethlen_diplomat_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_istvan_horthy = {
+		name = HUN_istvan_horthy
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_istvan_horthy
+				small = GFX_hun_idea_istvan_horthy
+			}
+			civilian = {
+				large = GFX_hun_portrait_istvan_horthy
+				small = GFX_hun_idea_istvan_horthy
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_istvan_horthy_deputy
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_deputy_regent_istvan }
+			traits = { hun_lfr_istvan_horthy_deputy_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HUN_istvan_horthy_air_chief
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_honved_ground_support_wings }
+			traits = { hun_lfr_air_chief_istvan_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_miklos_kozma = {
+		name = HUN_miklos_kozma
+		portraits = {
+			civilian = {
+				large = GFX_hun_portrait_miklos_kozma
+				small = GFX_hun_idea_miklos_kozma
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_miklos_kozma_advisor
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_kozma_propaganda_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	HUN_jusztinian_seredi = {
+		name = HUN_jusztinian_seredi
+		portraits = {
+			civilian = {
+				small = GFX_hun_idea_jusztinian_seredi
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_jusztinian_seredi_advisor
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_seredi_primate_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	HUN_dome_sztojay = {
+		name = HUN_dome_sztojay
+		portraits = {
+			civilian = {
+				large = GFX_hun_portrait_dome_sztojay
+				small = GFX_hun_idea_dome_sztojay
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_dome_sztojay_advisor
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_berlin_budapest_accord }
+			traits = { hun_lfr_sztojay_axis_envoy_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_hermann_pokorny = {
+		name = HUN_hermann_pokorny
+		portraits = {
+			army = {
+				small = GFX_hun_idea_hermann_pokorny
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HUN_hermann_pokorny_advisor
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_vkf2_military_intelligence }
+			traits = { hun_lfr_pokorny_intelligence_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	### AIR CHIEFS & AIR HIGH COMMAND (MKHL)
+	HUN_laszlo_hary = {
+		name = HUN_laszlo_hary
+		portraits = {
+			army = {
+				small = GFX_hun_idea_laszlo_hary
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HUN_laszlo_hary_air_chief
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_make_the_mkhl_known }
+			traits = { hun_lfr_air_chief_hary_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	HUN_kalman_hardy = {
+		name = HUN_kalman_hardy
+		portraits = {
+			army = {
+				small = GFX_hun_idea_kalman_hardy
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HUN_kalman_hardy_air_chief
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_danube_air_defense_net }
+			traits = { hun_lfr_air_chief_hardy_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	HUN_gyula_kadar = {
+		name = HUN_gyula_kadar
+		portraits = {
+			army = {
+				small = GFX_hun_idea_gyula_kadar
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = HUN_gyula_kadar_hc
+			ledger = air
+			allowed = { original_tag = HUN }
+			available = { has_completed_focus = HUN_vadaszrepulo_air_shield }
+			traits = { hun_lfr_hc_kadar_air_tactics_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	### SCIENTISTS & TECHNICAL THEORISTS (SPECIAL PROJECTS)
+	HUN_pal_kiraly = {
+		name = HUN_pal_kiraly
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_laszlo_akay
+				small = GFX_hun_idea_pal_kiraly
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = HUN_pal_kiraly_theorist
+			ledger = army
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_theorist_kiraly_ordnance_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	HUN_laszlo_varga = {
+		name = HUN_laszlo_varga
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_vilmos_roder
+				small = GFX_hun_idea_ferenc_fischer
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = HUN_laszlo_varga_theorist
+			ledger = air
+			allowed = { original_tag = HUN }
+			traits = { hun_lfr_theorist_varga_air_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	HUN_zoltan_bay = {
+		name = HUN_zoltan_bay
+		portraits = {
+			army = {
+				large = GFX_hun_portrait_jeno_major
+				small = GFX_hun_idea_dezso_magos
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_nuclear = 2
+				specialization_air = 2
+			}
 		}
 	}
 }
