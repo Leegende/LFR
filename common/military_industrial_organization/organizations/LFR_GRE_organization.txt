@@ -1,0 +1,553 @@
+###########################################################################
+# LFR - Greece (GRE) - 6 Custom Military Industrial Organizations (0% Navy)
+# Each MIO features 2 mutually-exclusive Quality vs. Mass forks.
+# 1. PYRKAL (Infantry Weapons, Special Forces, Support Equipment)
+# 2. Basileiades Heavy Engineering (Pack Artillery, Field Artillery, AT, AA)
+# 3. BIAMAX & Petropoulos (Motorized, Mechanized, Armored Cars, Trains)
+# 4. Piraeus Armored Works (Allied Tank Refits & Light/Medium/Heavy Chassis)
+# 5. SEK Hellenic State Railways (Trains, Armored Support & Heavy Artillery)
+# 6. KEA Phaliron State Aircraft Factory (Tactical/CAS/Fighter/Transport)
+###########################################################################
+
+### 1. PYRKAL — Infantry Weapons, Evzones Gear & Support Equipment
+gre_pyrkal_organization = {
+	icon = GFX_idea_gre_pyrkal
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		infantry_weapon_archetype
+		special_forces_equipment_archetype
+		support_equipment_archetype
+	}
+	initial_trait = {
+		name = gre_pyrkal_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			soft_attack = 0.04
+		}
+	}
+	trait = {
+		token = gre_pyrkal_mannlicher_barrels
+		name = gre_pyrkal_mannlicher_barrels
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = gre_pyrkal_epk_alpine_carbines
+		name = gre_pyrkal_epk_alpine_carbines
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_pyrkal_mannlicher_barrels
+		all_parents = { gre_pyrkal_mannlicher_barrels }
+		mutually_exclusive = { gre_pyrkal_stamped_mass_rifles }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_pyrkal_stamped_mass_rifles
+		name = gre_pyrkal_stamped_mass_rifles
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_pyrkal_mannlicher_barrels
+		all_parents = { gre_pyrkal_mannlicher_barrels }
+		mutually_exclusive = { gre_pyrkal_epk_alpine_carbines }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+			reliability = -0.02
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = gre_pyrkal_mountain_kit_standard
+		name = gre_pyrkal_mountain_kit_standard
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_pyrkal_epk_alpine_carbines
+		any_parent = { gre_pyrkal_epk_alpine_carbines gre_pyrkal_stamped_mass_rifles }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = gre_pyrkal_hymettus_powder
+		name = gre_pyrkal_hymettus_powder
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			hard_attack = 0.06
+			ap_attack = 0.08
+		}
+	}
+	trait = {
+		token = gre_pyrkal_precision_evzones_optics
+		name = gre_pyrkal_precision_evzones_optics
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_pyrkal_hymettus_powder
+		all_parents = { gre_pyrkal_hymettus_powder }
+		mutually_exclusive = { gre_pyrkal_allied_cartridge_lines }
+		equipment_bonus = {
+			soft_attack = 0.09
+			defense = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_pyrkal_allied_cartridge_lines
+		name = gre_pyrkal_allied_cartridge_lines
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_pyrkal_hymettus_powder
+		all_parents = { gre_pyrkal_hymettus_powder }
+		mutually_exclusive = { gre_pyrkal_precision_evzones_optics }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+}
+
+### 2. Basileiades Heavy Engineering — Pack Artillery, Field Guns, AT & AA
+gre_basileiades_artillery_organization = {
+	icon = GFX_idea_gre_basileiades
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		pack_artillery_archetype
+		pack_anti_tank_archetype
+		pack_anti_air_archetype
+		artillery_archetype
+		heavy_artillery_archetype
+		anti_tank_archetype
+		heavy_anti_tank_archetype
+		anti_air_archetype
+		heavy_anti_air_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = gre_basileiades_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			reliability = 0.04
+		}
+	}
+	trait = {
+		token = gre_bas_schneider_danglis_mounts
+		name = gre_bas_schneider_danglis_mounts
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = gre_bas_high_angle_pack_tubes
+		name = gre_bas_high_angle_pack_tubes
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_bas_schneider_danglis_mounts
+		all_parents = { gre_bas_schneider_danglis_mounts }
+		mutually_exclusive = { gre_bas_standardized_shell_casings }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_bas_standardized_shell_casings
+		name = gre_bas_standardized_shell_casings
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bas_schneider_danglis_mounts
+		all_parents = { gre_bas_schneider_danglis_mounts }
+		mutually_exclusive = { gre_bas_high_angle_pack_tubes }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+	trait = {
+		token = gre_bas_mountain_mule_limbers
+		name = gre_bas_mountain_mule_limbers
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bas_high_angle_pack_tubes
+		any_parent = { gre_bas_high_angle_pack_tubes gre_bas_standardized_shell_casings }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = gre_bas_bofors_tungsten_shells
+		name = gre_bas_bofors_tungsten_shells
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			hard_attack = 0.08
+			ap_attack = 0.10
+		}
+	}
+	trait = {
+		token = gre_bas_fortress_casemate_guns
+		name = gre_bas_fortress_casemate_guns
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_bas_bofors_tungsten_shells
+		all_parents = { gre_bas_bofors_tungsten_shells }
+		mutually_exclusive = { gre_bas_mass_battery_forges }
+		equipment_bonus = {
+			defense = 0.10
+			hard_attack = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_bas_mass_battery_forges
+		name = gre_bas_mass_battery_forges
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bas_bofors_tungsten_shells
+		all_parents = { gre_bas_bofors_tungsten_shells }
+		mutually_exclusive = { gre_bas_fortress_casemate_guns }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+}
+
+### 3. BIAMAX & Petropoulos — Motorized, Mechanized, Armored Cars & Trains
+gre_biamax_petropoulos_organization = {
+	icon = GFX_idea_gre_biamax
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		motorised_archetype
+		mechanised_archetype
+		amtrac_archetype
+		armored_car_archetype
+		motorbike_equipment_archetype
+		armored_support_vehicle_chassis_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = gre_biamax_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			maximum_speed = 0.04
+		}
+	}
+	trait = {
+		token = gre_bia_mountain_gearboxes
+		name = gre_bia_mountain_gearboxes
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.06
+		}
+	}
+	trait = {
+		token = gre_bia_armored_scout_cabs
+		name = gre_bia_armored_scout_cabs
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_bia_mountain_gearboxes
+		all_parents = { gre_bia_mountain_gearboxes }
+		mutually_exclusive = { gre_bia_utility_truck_assembly }
+		equipment_bonus = {
+			armor_value = 0.08
+			hardness = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_bia_utility_truck_assembly
+		name = gre_bia_utility_truck_assembly
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bia_mountain_gearboxes
+		all_parents = { gre_bia_mountain_gearboxes }
+		mutually_exclusive = { gre_bia_armored_scout_cabs }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+	trait = {
+		token = gre_bia_allied_chassis_spares
+		name = gre_bia_allied_chassis_spares
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bia_armored_scout_cabs
+		any_parent = { gre_bia_armored_scout_cabs gre_bia_utility_truck_assembly }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = gre_bia_chrome_alloy_axles
+		name = gre_bia_chrome_alloy_axles
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			defense = 0.06
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = gre_bia_heavy_halftracks
+		name = gre_bia_heavy_halftracks
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_bia_chrome_alloy_axles
+		all_parents = { gre_bia_chrome_alloy_axles }
+		mutually_exclusive = { gre_bia_mass_convoy_fleets }
+		equipment_bonus = {
+			breakthrough = 0.08
+			defense = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_bia_mass_convoy_fleets
+		name = gre_bia_mass_convoy_fleets
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_bia_chrome_alloy_axles
+		all_parents = { gre_bia_chrome_alloy_axles }
+		mutually_exclusive = { gre_bia_heavy_halftracks }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+}
+
+### 4. Piraeus Armored Works — Allied Tank Refits & Armored Chassis
+gre_piraeus_armored_organization = {
+	icon = GFX_idea_gre_petropoulos
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		light_tank_chassis_archetype
+		medium_tank_chassis_archetype
+		heavy_tank_chassis_archetype
+		light_tank_amphibious_chassis_archetype
+		heavy_tank_amphibious_chassis_archetype
+	}
+	initial_trait = {
+		name = gre_piraeus_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			armor_value = 0.04
+		}
+	}
+	trait = {
+		token = gre_pir_chrome_plate_welding
+		name = gre_pir_chrome_plate_welding
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			armor_value = 0.07
+			reliability = 0.04
+		}
+	}
+	trait = {
+		token = gre_pir_high_velocity_at_refit
+		name = gre_pir_high_velocity_at_refit
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_pir_chrome_plate_welding
+		all_parents = { gre_pir_chrome_plate_welding }
+		mutually_exclusive = { gre_pir_license_hull_assembly }
+		equipment_bonus = {
+			hard_attack = 0.10
+			ap_attack = 0.10
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_pir_license_hull_assembly
+		name = gre_pir_license_hull_assembly
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_pir_chrome_plate_welding
+		all_parents = { gre_pir_chrome_plate_welding }
+		mutually_exclusive = { gre_pir_high_velocity_at_refit }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = gre_pir_balkan_suspension
+		name = gre_pir_balkan_suspension
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_pir_high_velocity_at_refit
+		any_parent = { gre_pir_high_velocity_at_refit gre_pir_license_hull_assembly }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.06
+		}
+	}
+}
+
+### 5. SEK Hellenic State Railways — Armored Rail & Heavy Support
+gre_sek_railway_organization = {
+	icon = GFX_idea_gre_neorion
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		train_archetype
+		armored_support_vehicle_chassis_archetype
+		heavy_artillery_archetype
+	}
+	initial_trait = {
+		name = gre_sek_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = gre_sek_armored_locomotives
+		name = gre_sek_armored_locomotives
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			armor_value = 0.10
+			defense = 0.08
+		}
+	}
+	trait = {
+		token = gre_sek_aa_rail_flatcars
+		name = gre_sek_aa_rail_flatcars
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_sek_armored_locomotives
+		all_parents = { gre_sek_armored_locomotives }
+		mutually_exclusive = { gre_sek_mass_freight_cars }
+		equipment_bonus = {
+			defense = 0.10
+			soft_attack = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_sek_mass_freight_cars
+		name = gre_sek_mass_freight_cars
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_sek_armored_locomotives
+		all_parents = { gre_sek_armored_locomotives }
+		mutually_exclusive = { gre_sek_aa_rail_flatcars }
+		equipment_bonus = {
+			build_cost_ic = -0.10
+		}
+		production_bonus = {
+			production_capacity_factor = 0.10
+		}
+	}
+}
+
+### 6. KEA Phaliron State Aircraft Factory — Light Tactical, CAS & Transports
+gre_kea_phaliron_organization = {
+	icon = GFX_idea_gre_phaliron_aircraft
+	allowed = { original_tag = GRE }
+	visible = { FROM = { original_tag = GRE } }
+	equipment_type = {
+		fighter_equipment
+		cas_equipment
+		fighter_bomber_equipment
+		heavy_fighter_equipment
+		tac_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = gre_kea_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_agility = 0.05
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = gre_kea_bauxite_airframes
+		name = gre_kea_bauxite_airframes
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			air_agility = 0.06
+			air_defence = 0.06
+		}
+	}
+	trait = {
+		token = gre_kea_pindus_ground_attack
+		name = gre_kea_pindus_ground_attack
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = gre_kea_bauxite_airframes
+		all_parents = { gre_kea_bauxite_airframes }
+		mutually_exclusive = { gre_kea_allied_license_assembly }
+		equipment_bonus = {
+			air_ground_attack = 0.10
+			air_attack = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = gre_kea_allied_license_assembly
+		name = gre_kea_allied_license_assembly
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = gre_kea_bauxite_airframes
+		all_parents = { gre_kea_bauxite_airframes }
+		mutually_exclusive = { gre_kea_pindus_ground_attack }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+}

@@ -1,0 +1,33 @@
+###########################################################################
+# LFR - Greece (GRE) - Scripted Triggers
+###########################################################################
+
+gre_lfr_ges_op_ready = {
+	has_war = yes
+	NOT = { has_country_flag = gre_ges_op_cooldown }
+}
+
+gre_lfr_can_launch_theater_surge = {
+	has_war = yes
+	NOT = { has_country_flag = gre_theater_surge_cd }
+}
+
+gre_lfr_holds_mainland_core = {
+	OR = {
+		controls_state = 12
+		controls_state = 25
+		controls_state = 28
+		controls_state = 145
+		controls_state = 146
+		controls_state = 436
+	}
+}
+
+gre_lfr_in_crete_or_exile = {
+	NOT = { controls_state = 12 }
+	OR = {
+		controls_state = 53
+		has_capitulated = yes
+		is_in_faction_with = ENG
+	}
+}

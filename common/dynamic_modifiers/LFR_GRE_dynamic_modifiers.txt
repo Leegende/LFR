@@ -1,0 +1,136 @@
+###########################################################################
+# LFR - Greece (GRE) - Consolidated Dynamic Modifiers (0% Navy)
+# 3 Master Country Modifiers + 1 Fortress State DM + 1 Sabotage DM + 1 Surge DM
+###########################################################################
+
+### 1. The Hellenic State (Politics, Stability, PP, Manpower, Research)
+gre_lfr_hellenic_state = {
+	icon = GFX_gre_dm_hellenic_state
+	enable = { always = yes }
+
+	political_power_factor = gre_state_pp_factor
+	stability_factor = gre_state_stability
+	war_support_factor = gre_state_war_support
+	research_speed_factor = gre_state_research
+	conscription = gre_state_conscription
+	conscription_factor = gre_state_conscription_factor
+	mobilization_speed = gre_state_mob_speed
+	monthly_population = gre_state_monthly_pop
+	command_power_gain_mult = gre_state_cp_mult
+	compliance_growth = gre_state_compliance
+	required_garrison_factor = gre_state_garrison
+}
+
+### 2. Hellenic War Economy (Bauxite/Chrome Mining, Pyrkal Output, Construction)
+gre_lfr_hellenic_economy = {
+	icon = GFX_gre_dm_hellenic_economy
+	enable = { always = yes }
+
+	consumer_goods_factor = gre_eco_cg
+	industrial_capacity_factory = gre_eco_factory_output
+	production_factory_max_efficiency_factor = gre_eco_eff_cap
+	production_factory_efficiency_gain_factor = gre_eco_eff_gain
+	production_factory_start_efficiency_factor = gre_eco_eff_start
+	production_speed_buildings_factor = gre_eco_build_speed
+	production_speed_industrial_complex_factor = gre_eco_civ_speed
+	production_speed_arms_factory_factor = gre_eco_mil_speed
+	production_speed_infrastructure_factor = gre_eco_infra_speed
+	production_speed_rail_way_factor = gre_eco_rail_speed
+	production_speed_supply_node_factor = gre_eco_supply_node_speed
+	production_speed_synthetic_refinery_factor = gre_eco_refinery_speed
+	production_speed_anti_air_building_factor = gre_eco_aa_speed
+	local_resources_factor = gre_eco_resources
+	industry_repair_factor = gre_eco_repair
+	conversion_cost_civ_to_mil_factor = gre_eco_conv_cost
+}
+
+### 3. Ellinikos Stratos (Evzones Mountain Warfare, Pack Artillery, Fortresses)
+gre_lfr_hellenic_army = {
+	icon = GFX_gre_dm_hellenic_army
+	enable = { always = yes }
+
+	army_attack_factor = gre_army_attack
+	army_defence_factor = gre_army_defence
+	army_core_defence_factor = gre_army_core_defence
+	army_infantry_attack_factor = gre_army_inf_attack
+	army_infantry_defence_factor = gre_army_inf_defence
+	army_artillery_attack_factor = gre_army_art_attack
+	army_artillery_defence_factor = gre_army_art_defence
+	special_forces_attack_factor = gre_army_sf_attack
+	special_forces_defence_factor = gre_army_sf_defence
+	special_forces_cap = gre_army_sf_cap
+	army_org_factor = gre_army_org
+	army_morale_factor = gre_army_morale
+	breakthrough_factor = gre_army_breakthrough
+	army_speed_factor = gre_army_speed
+	max_dig_in_factor = gre_army_dig_in
+	dig_in_speed_factor = gre_army_dig_in_speed
+	planning_speed = gre_army_plan_speed
+	max_planning = gre_army_max_plan
+	supply_consumption_factor = gre_army_supply
+	attrition = gre_army_attrition
+	winter_attrition_factor = gre_army_winter_attrition
+	acclimatization_cold_climate_gain_factor = gre_army_cold_acclim
+	training_time_army_factor = gre_army_training_time
+	experience_gain_army_factor = gre_army_xp_gain
+	land_doctrine_cost_factor = gre_army_doctrine_cost
+	recon_factor = gre_army_recon
+	org_loss_when_moving = gre_army_org_move
+	coordination_bonus = gre_army_coord
+	static_anti_air_hit_chance_factor = gre_army_static_aa
+	air_cas_efficiency = gre_army_cas_eff
+	air_intercept_efficiency = gre_army_intercept_eff
+}
+
+### 4. State Dynamic Modifier: Metaxas Line & Fortress Crete Bastion
+gre_lfr_metaxas_bastion = {
+	icon = GFX_gre_dm_metaxas_bastion
+	enable = {
+		controller = {
+			OR = {
+				original_tag = GRE
+				is_in_faction_with = GRE
+			}
+		}
+	}
+
+	state_production_speed_bunker_factor = 0.25
+	state_production_speed_buildings_factor = 0.10
+	local_org_regain = 0.15
+	local_supplies = 0.20
+	attrition_for_controller = -0.10
+}
+
+### 5. Enemy State Sabotage DM: Sacred Band & Gorgopotamos Disruption
+# remove_trigger guarantees zero friendly-fire if Greece or Allies liberate the state!
+gre_lfr_sacred_band_chaos = {
+	icon = GFX_gre_dm_sacred_band_chaos
+	enable = { always = yes }
+	remove_trigger = {
+		controller = {
+			OR = {
+				original_tag = GRE
+				is_in_faction_with = GRE
+			}
+		}
+	}
+
+	local_supplies = -0.25
+	attrition_for_controller = 0.15
+	army_speed_factor_for_controller = -0.15
+	local_org_regain = -0.15
+}
+
+### 6. Country Dynamic Modifier: Hellenic Supreme War Council Theater Surge (60d)
+gre_lfr_theater_surge = {
+	icon = GFX_gre_dm_hellenic_army
+	enable = { always = yes }
+
+	army_attack_factor = gre_surge_attack
+	army_defence_factor = gre_surge_defence
+	special_forces_attack_factor = gre_surge_sf_attack
+	army_artillery_attack_factor = gre_surge_art_attack
+	breakthrough_factor = gre_surge_breakthrough
+	supply_consumption_factor = gre_surge_supply
+	max_dig_in_factor = gre_surge_dig_in
+}

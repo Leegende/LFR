@@ -1,0 +1,191 @@
+###########################################################################
+# LFR - Greece (GRE) - GES Balkan Operations 12-Button Interactive Board
+###########################################################################
+scripted_gui = {
+	GRE_ges_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "GRE_ges_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			GRE_op_1_oxi_btn_click = {
+				set_country_flag = gre_op_1_done
+				add_timed_idea = { idea = gre_op_1_oxi_mobilization_idea days = 120 }
+				add_command_power = 25
+				army_experience = 25
+				gre_lfr_bop_shift_staff_small = yes
+			}
+			GRE_op_2_epirus_btn_click = {
+				set_country_flag = gre_op_2_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_2_epirus_counter_idea days = 120 }
+				army_experience = 35
+				add_war_support = 0.04
+			}
+			GRE_op_3_korce_btn_click = {
+				set_country_flag = gre_op_3_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_3_korce_tepelene_idea days = 120 }
+				gre_lfr_army_change_tt_effect = yes
+				add_to_variable = { gre_army_sf_attack = 0.03 tooltip = special_forces_attack_factor_tt }
+				force_update_dynamic_modifier = yes
+			}
+			GRE_op_4_rupel_btn_click = {
+				set_country_flag = gre_op_4_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_4_rupel_alert_idea days = 120 }
+				add_command_power = 30
+				gre_lfr_army_change_tt_effect = yes
+				add_to_variable = { gre_army_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+				force_update_dynamic_modifier = yes
+			}
+			GRE_op_5_aliakmon_btn_click = {
+				set_country_flag = gre_op_5_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_5_aliakmon_olympus_idea days = 120 }
+				army_experience = 30
+				gre_lfr_bop_shift_staff_small = yes
+			}
+			GRE_op_6_thermopylae_btn_click = {
+				set_country_flag = gre_op_6_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_6_thermopylae_stand_idea days = 120 }
+				add_war_support = 0.05
+				army_experience = 35
+			}
+			GRE_op_7_crete_btn_click = {
+				set_country_flag = gre_op_7_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_7_fortress_crete_idea days = 120 }
+				add_command_power = 30
+				air_experience = 25
+			}
+			GRE_op_8_dodecanese_btn_click = {
+				set_country_flag = gre_op_8_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_8_dodecanese_liberation_idea days = 120 }
+				army_experience = 35
+				gre_lfr_bop_shift_staff_small = yes
+			}
+			GRE_op_9_sacred_band_btn_click = {
+				set_country_flag = gre_op_9_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_9_sacred_band_desert_idea days = 120 }
+				gre_lfr_army_change_tt_effect = yes
+				add_to_variable = { gre_army_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+				force_update_dynamic_modifier = yes
+			}
+			GRE_op_10_gorgopotamos_btn_click = {
+				set_country_flag = gre_op_10_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_10_gorgopotamos_sabotage_idea days = 120 }
+				add_command_power = 25
+				add_to_variable = { gre_sacred_readiness = 25 tooltip = gre_sacred_readiness_var_tt }
+				clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+				gre_lfr_army_change_tt_effect = yes
+				add_to_variable = { gre_army_recon = 0.04 tooltip = gre_lfr_recon_factor_tt }
+				force_update_dynamic_modifier = yes
+			}
+			GRE_op_11_rimini_btn_click = {
+				set_country_flag = gre_op_11_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_11_rimini_assault_idea days = 120 }
+				army_experience = 35
+				gre_lfr_army_change_tt_effect = yes
+				add_to_variable = { gre_army_art_attack = 0.03 tooltip = army_artillery_attack_factor_tt }
+				force_update_dynamic_modifier = yes
+			}
+			GRE_op_12_liberation_btn_click = {
+				set_country_flag = gre_op_12_done
+				set_country_flag = { flag = gre_ges_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = gre_op_12_balkan_liberation_idea days = 150 }
+				add_war_support = 0.08
+				add_stability = 0.06
+				add_political_power = 50
+			}
+		}
+
+		triggers = {
+			GRE_op_1_oxi_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_1_done }
+				has_completed_focus = GRE_the_oxi_defiance
+				has_war = yes
+			}
+			GRE_op_2_epirus_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_2_done }
+				has_completed_focus = GRE_the_oxi_defiance
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_3_korce_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_3_done }
+				OR = {
+					has_completed_focus = GRE_northern_epirus_counteroffensive
+					has_completed_focus = GRE_hold_the_pindus_bastion
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_4_rupel_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_4_done }
+				has_completed_focus = GRE_metaxas_fortification_act
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_5_aliakmon_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_5_done }
+				OR = {
+					has_completed_focus = GRE_aliakmon_olympus_defense
+					has_completed_focus = GRE_rupel_casemate_complex
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_6_thermopylae_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_6_done }
+				OR = {
+					has_completed_focus = GRE_thermopylae_rearguard
+					has_completed_focus = GRE_thrace_border_pillboxes
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_7_crete_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_7_done }
+				has_completed_focus = GRE_battle_of_crete_maleme
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_8_dodecanese_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_8_done }
+				has_completed_focus = GRE_dodecanese_liberation
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_9_sacred_band_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_9_done }
+				OR = {
+					has_completed_focus = GRE_sacred_band_desert_corps
+					has_completed_focus = GRE_gorgopotamos_resistance_net
+					has_completed_focus = GRE_sacred_band_commandos
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_10_gorgopotamos_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_10_done }
+				OR = {
+					has_completed_focus = GRE_gorgopotamos_resistance_net
+					has_completed_focus = GRE_sacred_band_desert_corps
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_11_rimini_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_11_done }
+				OR = {
+					has_completed_focus = GRE_rimini_mountain_brigade
+					has_completed_focus = GRE_partisan_mountain_caches
+					has_completed_focus = GRE_allied_mediterranean_counterstrike
+				}
+				gre_lfr_ges_op_ready = yes
+			}
+			GRE_op_12_liberation_btn_click_enabled = {
+				NOT = { has_country_flag = gre_op_12_done }
+				has_completed_focus = GRE_balkan_liberation_offensive
+				gre_lfr_ges_op_ready = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,123 @@
+###########################################################################
+# LFR - Greece (GRE) - Forgiving Dual-Positive Balance of Power
+# Left:  Civic State & Cabinet (Stability, PP, CIV, Research, Consumer Goods)
+# Right: Royal General Staff & Crown (Bunkers, MIL, Core Defense, Command Power)
+###########################################################################
+gre_lfr_power_balance = {
+	initial_value = 0.0
+	left_side = gre_lfr_bop_civic_side
+	right_side = gre_lfr_bop_staff_side
+	decision_category = gre_lfr_state_category
+
+	### Center: Hellenic National Consensus
+	range = {
+		id = gre_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			army_core_defence_factor = 0.04
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Civic State & Parliament (Rewarding Stability, Economy & Research)
+	side = {
+		id = gre_lfr_bop_civic_side
+		icon = GFX_bop_GRE_civic_side
+
+		range = {
+			id = gre_lfr_bop_civic_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = gre_lfr_bop_civic_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.14
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.08
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = gre_lfr_bop_civic_high_range
+			min = -1.00
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.18
+				stability_factor = 0.14
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.07
+				local_resources_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Royal General Staff & Bastion Command (Rewarding Defense, Forts & Output)
+	side = {
+		id = gre_lfr_bop_staff_side
+		icon = GFX_bop_GRE_staff_side
+
+		range = {
+			id = gre_lfr_bop_staff_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				war_support_factor = 0.06
+				production_speed_bunker_factor = 0.10
+				command_power_gain_mult = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = gre_lfr_bop_staff_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				war_support_factor = 0.10
+				production_speed_bunker_factor = 0.15
+				production_speed_arms_factory_factor = 0.08
+				army_core_defence_factor = 0.06
+				command_power_gain_mult = 0.14
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = gre_lfr_bop_staff_high_range
+			min = 0.75
+			max = 1.00
+			modifier = {
+				war_support_factor = 0.14
+				production_speed_bunker_factor = 0.20
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.06
+				army_core_defence_factor = 0.10
+				max_dig_in_factor = 0.10
+				command_power_gain_mult = 0.20
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

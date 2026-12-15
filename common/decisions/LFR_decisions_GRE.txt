@@ -1,0 +1,339 @@
+###########################################################################
+# LFR - Greece (GRE) - Strategic Decisions
+# Dual-Positive BoP tactical spending (0-PP), Paid Army Doctrine Respec,
+# Strategic Mineral Pool Exports, Emergency Fortifications, Sacred Band
+# Enemy Sabotage, and Mainland-to-Crete/Cairo Continuity.
+###########################################################################
+
+gre_lfr_state_category = {
+	### 0-PP Tactical BoP Spending (Royal Staff -> Victory Surge)
+	gre_dec_bop_fortress_mobilization = {
+		icon = generic_fortification
+		available = {
+			has_war = yes
+			power_balance_value = { id = gre_lfr_power_balance value > 0.20 }
+		}
+		cost = 0
+		days_remove = 90
+		days_re_enable = 180
+		complete_effect = {
+			add_power_balance_value = { id = gre_lfr_power_balance value = -0.15 }
+			add_timed_idea = { idea = gre_lfr_emergency_fort_drive_idea days = 90 }
+			add_command_power = 20
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	### 0-PP Tactical BoP Spending (Civic State -> Industrial Boom)
+	gre_dec_bop_civic_war_bonds = {
+		icon = generic_industry
+		available = {
+			power_balance_value = { id = gre_lfr_power_balance value < -0.20 }
+		}
+		cost = 0
+		days_remove = 90
+		days_re_enable = 180
+		complete_effect = {
+			add_power_balance_value = { id = gre_lfr_power_balance value = 0.15 }
+			add_timed_idea = { idea = gre_lfr_bauxite_boom_idea days = 90 }
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	### Symmetric Paid Army Doctrine Respec (100 Army XP — prevents build-brick!)
+	gre_dec_respec_to_maneuver_doctrine = {
+		icon = generic_army_support
+		visible = {
+			has_completed_focus = GRE_papagos_mountain_bastion
+			NOT = { has_country_flag = gre_doctrine_respec_done }
+		}
+		available = {
+			has_army_experience > 99
+		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = decision_cost_army_xp_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { army_experience = -100 set_country_flag = gre_doctrine_respec_done }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = -0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_dig_in = -0.20 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_dig_in_speed = -0.12 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { gre_army_attack = 0.07 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.12 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_speed = 0.09 tooltip = army_speed_factor_tt }
+			force_update_dynamic_modifier = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	gre_dec_respec_to_bastion_doctrine = {
+		icon = generic_fortification
+		visible = {
+			has_completed_focus = GRE_katsimitros_pindus_maneuver
+			NOT = { has_country_flag = gre_doctrine_respec_done }
+		}
+		available = {
+			has_army_experience > 99
+		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = decision_cost_army_xp_100
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { army_experience = -100 set_country_flag = gre_doctrine_respec_done }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attack = -0.07 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_sf_attack = -0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = -0.12 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_speed = -0.09 tooltip = army_speed_factor_tt }
+			add_to_variable = { gre_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_dig_in = 0.20 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+			force_update_dynamic_modifier = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+gre_lfr_economy_category = {
+	### Spend Strategic Mineral Pool Token -> Allied Infantry & Pack Artillery Shipment
+	gre_dec_export_bauxite_for_arms = {
+		icon = generic_industry
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GRE_trig_mineral_pool_1_tt
+				check_variable = { gre_mineral_pool > 0 }
+			}
+		}
+		cost = 15
+		days_re_enable = 90
+		complete_effect = {
+			subtract_from_variable = { gre_mineral_pool = 1 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1800 producer = GRE }
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 120 producer = GRE }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 180 producer = GRE }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Spend 2 Strategic Mineral Pool Tokens -> Expand Pyrkal Arms Factory (Cap-Guarded)
+	gre_dec_mineral_capital_to_mil = {
+		icon = generic_construction
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GRE_trig_mineral_pool_2_tt
+				check_variable = { gre_mineral_pool > 1 }
+			}
+			any_controlled_state = {
+				is_core_of = GRE
+				free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+			}
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { gre_mineral_pool = 2 }
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = GRE
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				gre_lfr_add_mil_safe = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Mainland-to-Crete Industrial Evacuation (Resilient Anti-Death-Spiral!)
+	gre_dec_evacuate_factories_to_crete = {
+		icon = generic_construction
+		visible = {
+			has_war = yes
+			controls_state = 53
+			NOT = { has_country_flag = gre_crete_evac_done }
+		}
+		available = {
+			surrender_progress > 0.25
+			controls_state = 53
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = gre_crete_evac_done
+			53 = {
+				gre_lfr_add_2mil_safe = yes
+				gre_lfr_add_aa_safe = yes
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = 13649
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 40 producer = GRE }
+		}
+		ai_will_do = { base = 20 }
+	}
+}
+
+gre_lfr_ges_category = {
+	### Emergency Winter Mountain Logistics (Pindus Surge)
+	gre_dec_pindus_winter_mules = {
+		icon = generic_army_support
+		available = {
+			has_war = yes
+			has_completed_focus = GRE_the_oxi_defiance
+		}
+		cost = 20
+		days_remove = 90
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = { idea = gre_lfr_mountain_winter_surge_idea days = 90 }
+			add_to_variable = { gre_pindus_meter = 20 }
+			clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Reinforce Metaxas Line Casemates (Cap-Guarded)
+	gre_dec_reinforce_metaxas_bunkers = {
+		icon = generic_fortification
+		available = {
+			controls_state = 145
+			controls_state = 146
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			145 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 15074 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 4131 }
+				gre_lfr_add_aa_safe = yes
+			}
+			146 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 9240 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 13615 }
+			}
+			add_to_variable = { gre_metaxas_meter = 25 }
+			clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
+		}
+		ai_will_do = { base = 12 }
+	}
+}
+
+gre_lfr_sacred_band_category = {
+	### Sabotage Enemy Supply in Northern Epirus (424)
+	gre_dec_sabotage_northern_epirus = {
+		icon = generic_ignite_civil_war
+		available = {
+			has_war = yes
+			424 = { controller = { has_war_with = GRE } }
+			custom_trigger_tooltip = {
+				tooltip = GRE_trig_sacred_ready_40_tt
+				check_variable = { gre_sacred_readiness > 39 }
+			}
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			subtract_from_variable = { gre_sacred_readiness = 40 }
+			clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+			424 = { add_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos days = 60 } }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Sabotage Enemy Rail Hub in Dodecanese / Rhodes (147)
+	gre_dec_sabotage_dodecanese = {
+		icon = generic_ignite_civil_war
+		available = {
+			has_war = yes
+			147 = { controller = { has_war_with = GRE } }
+			custom_trigger_tooltip = {
+				tooltip = GRE_trig_sacred_ready_40_tt
+				check_variable = { gre_sacred_readiness > 39 }
+			}
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			subtract_from_variable = { gre_sacred_readiness = 40 }
+			clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+			147 = { add_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos days = 60 } }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Gorgopotamos Resistance Disruption (Any Occupied Greek Core State!)
+	gre_dec_gorgopotamos_core_sabotage = {
+		icon = generic_ignite_civil_war
+		available = {
+			has_war = yes
+			any_state = {
+				is_core_of = GRE
+				controller = { has_war_with = GRE }
+			}
+			custom_trigger_tooltip = {
+				tooltip = GRE_trig_sacred_ready_40_tt
+				check_variable = { gre_sacred_readiness > 39 }
+			}
+		}
+		cost = 10
+		days_re_enable = 120
+		complete_effect = {
+			subtract_from_variable = { gre_sacred_readiness = 40 }
+			clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+			random_state = {
+				limit = {
+					is_core_of = GRE
+					controller = { has_war_with = GRE }
+				}
+				add_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos days = 60 }
+			}
+		}
+		ai_will_do = { base = 12 }
+	}
+}
+
+gre_lfr_allied_corridor_category = {
+	### Request British Alexandria Supply Convoy
+	gre_dec_alexandria_supply_convoy = {
+		icon = generic_operation
+		available = {
+			has_war = yes
+			is_in_faction_with = ENG
+		}
+		cost = 20
+		days_remove = 90
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = { idea = gre_lfr_allied_convoy_surge_idea days = 90 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1200 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 80 producer = ENG }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	### Raise Free Greek Rimini Mountain Brigade in Cairo / Crete
+	gre_dec_raise_rimini_brigade = {
+		icon = generic_army_support
+		visible = {
+			has_completed_focus = GRE_rimini_mountain_brigade
+			NOT = { has_country_flag = gre_rimini_raised }
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = gre_rimini_raised
+			add_manpower = 18000
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 1500 producer = ENG }
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 120 producer = GRE }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 200 producer = ENG }
+		}
+		ai_will_do = { base = 15 }
+	}
+}

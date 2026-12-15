@@ -1,0 +1,147 @@
+###########################################################################
+# LFR - Greece (GRE) - on_actions
+# Startup init, OXI war-entry trigger, Demertzis 1936 succession, and
+# monthly/weekly Hellenic Supreme War Council heartbeat.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			GRE = {
+				if = {
+					limit = { NOT = { has_country_flag = gre_lfr_setup_done } }
+					gre_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = GRE
+						FROM = { original_tag = GRE }
+					}
+				}
+				GRE = {
+					if = {
+						limit = { NOT = { has_country_flag = gre_lfr_oxi_war_entered } }
+						set_country_flag = gre_lfr_oxi_war_entered
+						country_event = { id = gre_lfr.10 days = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_GRE = {
+		effect = {
+			# Historical Demertzis succession event (April 1936, only if Demertzis still rules)
+			if = {
+				limit = {
+					NOT = { has_country_flag = gre_demertzis_succession_fired }
+					date > 1936.4.1
+					has_country_leader = { character = GRE_konstantinos_demertzis ruling_only = yes }
+					NOT = { has_completed_focus = GRE_fourth_of_august_state }
+					NOT = { has_completed_focus = GRE_constitutional_regency_coalition }
+				}
+				set_country_flag = gre_demertzis_succession_fired
+				country_event = { id = gre_lfr.2 days = 5 }
+			}
+
+			# Hellenic War Council Sector Meters
+			if = {
+				limit = { has_country_flag = gre_desk_pindus_unlocked }
+				if = {
+					limit = { check_variable = { gre_pindus_stance = 2 } }
+					add_to_variable = { gre_pindus_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { gre_pindus_stance = 1 } }
+					add_to_variable = { gre_pindus_meter = 6 }
+				}
+				clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = gre_desk_metaxas_unlocked }
+				if = {
+					limit = { check_variable = { gre_metaxas_stance = 2 } }
+					add_to_variable = { gre_metaxas_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { gre_metaxas_stance = 1 } }
+					add_to_variable = { gre_metaxas_meter = 6 }
+				}
+				clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = gre_desk_crete_unlocked }
+				if = {
+					limit = { check_variable = { gre_crete_stance = 2 } }
+					add_to_variable = { gre_crete_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { gre_crete_stance = 1 } }
+					add_to_variable = { gre_crete_meter = 6 }
+				}
+				clamp_variable = { var = gre_crete_meter min = 0 max = 100 }
+			}
+
+			# Strategic Mineral Pool replenishment (+1 every 3 months)
+			add_to_variable = { gre_mineral_quarter_counter = 1 }
+			if = {
+				limit = { check_variable = { gre_mineral_quarter_counter > 2 } }
+				set_variable = { gre_mineral_quarter_counter = 0 }
+				add_to_variable = { gre_mineral_pool = 1 }
+				clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
+			}
+
+			# Sacred Band Readiness growth during war (accelerated from Crete / Exile redoubt)
+			if = {
+				limit = { has_war = yes }
+				if = {
+					limit = { has_country_flag = gre_sacred_band_unlocked }
+					add_to_variable = { gre_sacred_readiness = 12 }
+				}
+				else = {
+					add_to_variable = { gre_sacred_readiness = 5 }
+				}
+				if = {
+					limit = { gre_lfr_in_crete_or_exile = yes }
+					add_to_variable = { gre_sacred_readiness = 5 }
+				}
+				clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+			}
+		}
+	}
+
+	on_weekly_GRE = {
+		effect = {
+			# Cleanly restore Stance 1 after 60d Theater Surge expires
+			if = {
+				limit = {
+					check_variable = { gre_pindus_stance = 3 }
+					NOT = { has_country_flag = gre_pindus_surge_active }
+				}
+				gre_desk_apply_pindus_hold = yes
+			}
+			if = {
+				limit = {
+					check_variable = { gre_metaxas_stance = 3 }
+					NOT = { has_country_flag = gre_metaxas_surge_active }
+				}
+				gre_desk_apply_metaxas_watch = yes
+			}
+			if = {
+				limit = {
+					check_variable = { gre_crete_stance = 3 }
+					NOT = { has_country_flag = gre_crete_surge_active }
+				}
+				gre_desk_apply_crete_guard = yes
+			}
+		}
+	}
+}

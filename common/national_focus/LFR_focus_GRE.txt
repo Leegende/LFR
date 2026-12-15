@@ -1,0 +1,3027 @@
+###########################################################################
+# LFR - Greece (GRE) Flagship Focus Tree — Bastion of the Balkans
+# 156 High-Impact Focuses | 5 Organic Diamond-Honeycomb Pillars (x=1..65)
+# 0% Navy | 0% Bloated Air Tree | 17 FFU-Style Rigid Path Choices & Trade-Offs
+# Systems: Hellenic Supreme War Council Inlay (HOI4 1.20), 12-Button GES
+# Balkan Operations Board, Dual-Positive BoP, 6 MIOs, 6 Special Projects, 6 Raids.
+###########################################################################
+focus_tree = {
+	id = GRE_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = GRE
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 260
+		y = 1720
+	}
+	inlay_window = {
+		id = gre_war_council_inlay_window
+		position = {
+			x = 6720
+			y = 200
+		}
+	}
+
+	focus = {
+		id = GRE_demertzis_caretaker_cabinet
+		icon = GFX_gre_focus_parliament
+		x = 6
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = gre_lfr.1 days = 1 }
+			custom_effect_tooltip = gre_lfr_1_event_tt
+			add_political_power = 45
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = GRE_fourth_of_august_state
+		icon = GFX_gre_focus_gre_metaxism
+		x = 3
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_demertzis_caretaker_cabinet }
+		mutually_exclusive = { focus = GRE_constitutional_regency_coalition }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = gre_lfr.3 days = 1 }
+			custom_effect_tooltip = gre_lfr_3_event_tt
+			hidden_effect = { set_country_flag = gre_demertzis_succession_fired }
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			promote_character = GRE_ioannis_metaxas
+			add_ideas = gre_lfr_fourth_august_discipline_idea
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_war_support = 0.06 tooltip = war_support_factor_tt }
+			add_to_variable = { gre_state_mob_speed = 0.12 tooltip = mobilization_speed_tt }
+			add_to_variable = { gre_state_stability = -0.04 tooltip = stability_factor_tt }
+			add_to_variable = { gre_state_research = -0.02 tooltip = research_speed_factor_tt }
+			custom_effect_tooltip = gre_dimitratos_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_constitutional_regency_coalition
+		icon = GFX_gre_focus_monarchy
+		x = 9
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_demertzis_caretaker_cabinet }
+		mutually_exclusive = { focus = GRE_fourth_of_august_state }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = gre_lfr.4 days = 1 }
+			custom_effect_tooltip = gre_lfr_4_event_tt
+			hidden_effect = { set_country_flag = gre_demertzis_succession_fired }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = GRE_emmanouil_tsouderos
+			add_ideas = gre_lfr_constitutional_consensus_idea
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { gre_state_pp_factor = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { gre_state_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { gre_state_mob_speed = -0.06 tooltip = mobilization_speed_tt }
+			custom_effect_tooltip = gre_sophoklis_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_decree_of_national_discipline
+		icon = GFX_gre_focus_propaganda
+		x = 1
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_fourth_of_august_state }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 30
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_cp_mult = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { gre_state_garrison = -0.10 tooltip = gre_lfr_required_garrison_tt }
+			gre_lfr_bop_shift_staff_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_aristeidis_labour_charter
+		icon = GFX_gre_focus_improve_admin
+		x = 4
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_fourth_of_august_state }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			remove_ideas = gre_lfr_schism_legacy_idea
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_factory_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GRE_bank_of_greece_stabilization
+		icon = GFX_gre_focus_gre_drachma
+		x = 8
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_constitutional_regency_coalition }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			remove_ideas = gre_lfr_schism_legacy_idea
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { gre_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+			custom_effect_tooltip = gre_tsouderos_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_parliamentary_amnesty
+		icon = GFX_gre_focus_treaty
+		x = 11
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_constitutional_regency_coalition }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 40
+			gre_lfr_bop_shift_civic_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_royal_military_patronage
+		icon = GFX_gre_focus_monarchy2
+		x = 2
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_aristeidis_labour_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 25
+			custom_effect_tooltip = gre_george_ii_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_settle_ifc_debt
+		icon = GFX_gre_focus_bank
+		x = 6
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_aristeidis_labour_charter focus = GRE_bank_of_greece_stabilization }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = gre_lfr.5 days = 1 }
+			custom_effect_tooltip = gre_lfr_5_event_tt
+			remove_ideas = gre_lfr_ifc_debt_legacy_idea
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { gre_eco_build_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_athens_university_reform
+		icon = GFX_gre_focus_research
+		x = 10
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_bank_of_greece_stabilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_research = 0.05 tooltip = research_speed_factor_tt }
+			add_tech_bonus = { name = GRE_athens_university_reform bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = GRE_eon_national_youth
+		icon = GFX_gre_focus_gre_spartan
+		x = 3
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_settle_ifc_debt }
+		mutually_exclusive = { focus = GRE_venizelist_civic_reconciliation }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = gre_lfr_eon_youth_idea
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_conscription = 0.015 tooltip = conscription_tt }
+			add_to_variable = { gre_state_war_support = 0.05 tooltip = war_support_factor_tt }
+			add_to_variable = { gre_state_stability = -0.03 tooltip = stability_factor_tt }
+			gre_lfr_bop_shift_staff_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_venizelist_civic_reconciliation
+		icon = GFX_gre_focus_self_mgmt
+		x = 9
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_settle_ifc_debt }
+		mutually_exclusive = { focus = GRE_eon_national_youth }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = gre_lfr_refugee_renaissance_idea
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { gre_state_monthly_pop = 0.15 tooltip = monthly_population_tt }
+			add_to_variable = { gre_state_war_support = -0.03 tooltip = war_support_factor_tt }
+			custom_effect_tooltip = gre_sofoulis_advisor_tt
+			gre_lfr_bop_shift_civic_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_alpine_youth_brigades
+		icon = GFX_gre_focus_mtn_training
+		x = 1
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_eon_national_youth }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 18000
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_training_time = -0.08 tooltip = gre_lfr_training_time_tt }
+			add_to_variable = { gre_army_cold_acclim = 0.15 tooltip = acclimatization_cold_climate_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_mobilize_rural_prefectures
+		icon = GFX_gre_focus_manpower
+		x = 4
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_eon_national_youth }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_conscription_factor = 0.10 tooltip = conscription_factor_tt }
+			add_to_variable = { gre_state_mob_speed = 0.10 tooltip = mobilization_speed_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_anatolian_refugee_settlements
+		icon = GFX_gre_focus_public_works
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_venizelist_civic_reconciliation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			145 = { gre_lfr_add_civ_safe = yes }
+			12 = { gre_lfr_add_civ_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_civic_press
+		icon = GFX_gre_focus_recovery
+		x = 11
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_venizelist_civic_reconciliation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 45
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_pp_factor = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { gre_state_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_agrarian_credit_bank
+		icon = GFX_gre_focus_gre_drachma
+		x = 2
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_mobilize_rural_prefectures }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			436 = { gre_lfr_add_civ_safe = yes }
+			28 = { gre_lfr_add_infra_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_supreme_war_council_charter
+		icon = GFX_gre_focus_gre_eagle
+		x = 6
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_mobilize_rural_prefectures focus = GRE_anatolian_refugee_settlements }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader = { character = GRE_ioannis_metaxas ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_archigos_tier1_trait add = gre_lfr_archigos_tier2_trait }
+			}
+			else_if = {
+				limit = { has_country_leader = { character = GRE_emmanouil_tsouderos ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_constitutional_premier_tier1_trait add = gre_lfr_constitutional_premier_tier2_trait }
+			}
+			set_country_flag = gre_desk_pindus_unlocked
+			set_country_flag = gre_desk_metaxas_unlocked
+			if = {
+				limit = { check_variable = { gre_pindus_stance = 0 } }
+				gre_desk_apply_pindus_hold = yes
+			}
+			if = {
+				limit = { check_variable = { gre_metaxas_stance = 0 } }
+				gre_desk_apply_metaxas_watch = yes
+			}
+			custom_effect_tooltip = GRE_unlock_war_council_sectors_tt
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_women_auxiliary
+		icon = GFX_gre_focus_women_ind
+		x = 10
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_anatolian_refugee_settlements }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_conscription = 0.01 tooltip = conscription_tt }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_factory_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_maniadakis_security_directorate
+		icon = GFX_gre_focus_intelligence
+		x = 3
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_supreme_war_council_charter }
+		mutually_exclusive = { focus = GRE_archbishop_damaskinos_solidarity }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_garrison = -0.15 tooltip = gre_lfr_required_garrison_tt }
+			add_to_variable = { gre_state_stability = -0.03 tooltip = stability_factor_tt }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
+			custom_effect_tooltip = gre_maniadakis_advisor_tt
+			gre_lfr_bop_shift_staff_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_archbishop_damaskinos_solidarity
+		icon = GFX_gre_focus_gre_orthodox
+		x = 9
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_supreme_war_council_charter }
+		mutually_exclusive = { focus = GRE_maniadakis_security_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_stability = 0.07 tooltip = stability_factor_tt }
+			add_to_variable = { gre_state_war_support = 0.05 tooltip = war_support_factor_tt }
+			add_to_variable = { gre_state_compliance = 0.06 tooltip = compliance_growth_tt }
+			custom_effect_tooltip = gre_damaskinos_advisor_tt
+			gre_lfr_bop_shift_civic_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_counter_espionage_bureaus
+		icon = GFX_gre_focus_intelligence
+		x = 1
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_maniadakis_security_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_counter_espionage_bureaus bonus = 1.0 uses = 1 technology = cipher_machines_technology technology = radio_intercept_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_plan_speed = 0.08 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_border_gendarmerie_cordon
+		icon = GFX_gre_focus_gre_balkan_stab
+		x = 4
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_maniadakis_security_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 25
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_coord = 0.04 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_orthodox_red_cross_relief
+		icon = GFX_gre_focus_church
+		x = 8
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_archbishop_damaskinos_solidarity }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_orthodox_red_cross_relief bonus = 1.0 uses = 1 technology = field_hospital_2_technology technology = blood_transfusion_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_pan_hellenic_broadcasting
+		icon = GFX_gre_focus_radio
+		x = 11
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_archbishop_damaskinos_solidarity }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_pp_factor = 0.05 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_emergency_war_powers_act
+		icon = GFX_gre_focus_propaganda
+		x = 2
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_border_gendarmerie_cordon }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { gre_eco_conv_cost = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_national_unity_cabinet
+		icon = GFX_gre_focus_gre_tradition
+		x = 6
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_border_gendarmerie_cordon focus = GRE_orthodox_red_cross_relief }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader = { character = GRE_ioannis_metaxas ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_archigos_tier2_trait add = gre_lfr_archigos_tier3_trait }
+			}
+			else_if = {
+				limit = { has_country_leader = { character = GRE_emmanouil_tsouderos ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_constitutional_premier_tier2_trait add = gre_lfr_constitutional_premier_tier3_trait }
+			}
+			add_stability = 0.06
+			add_war_support = 0.06
+			custom_effect_tooltip = gre_papandreou_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_academy_of_sciences
+		icon = GFX_gre_focus_research2
+		x = 10
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_orthodox_red_cross_relief }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_civil_defense_wardens
+		icon = GFX_gre_focus_air_defense
+		x = 1
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_emergency_war_powers_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_aa_safe = yes }
+			145 = { gre_lfr_add_aa_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_total_national_mobilization
+		icon = GFX_gre_focus_gre_spartan
+		x = 4
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_national_unity_cabinet }
+		mutually_exclusive = { focus = GRE_allied_democratic_charter }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_conscription = 0.025 tooltip = conscription_tt }
+			add_to_variable = { gre_state_mob_speed = 0.15 tooltip = mobilization_speed_tt }
+			add_to_variable = { gre_state_stability = -0.05 tooltip = stability_factor_tt }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_allied_democratic_charter
+		icon = GFX_gre_focus_befriend_eng
+		x = 8
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_national_unity_cabinet }
+		mutually_exclusive = { focus = GRE_total_national_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { gre_state_research = 0.06 tooltip = research_speed_factor_tt }
+			add_to_variable = { gre_state_pp_factor = 0.08 tooltip = political_power_factor_tt }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_postwar_reconstruction_fund
+		icon = GFX_gre_focus_recovery
+		x = 11
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_hellenic_academy_of_sciences }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_civ_safe = yes }
+			28 = { gre_lfr_add_civ_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_build_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_crown_and_nation_unbroken
+		icon = GFX_gre_focus_gre_giants
+		x = 6
+		y = 11
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_total_national_mobilization focus = GRE_allied_democratic_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader = { character = GRE_ioannis_metaxas ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_archigos_tier3_trait add = gre_lfr_archigos_tier4_trait }
+			}
+			else_if = {
+				limit = { has_country_leader = { character = GRE_emmanouil_tsouderos ruling_only = yes } }
+				swap_ruler_traits = { remove = gre_lfr_constitutional_premier_tier3_trait add = gre_lfr_constitutional_premier_tier4_trait }
+			}
+			add_political_power = 60
+			add_stability = 0.06
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = GRE_bauxite_and_chrome_charter
+		icon = GFX_gre_focus_mining
+		x = 20
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			12 = { gre_lfr_add_civ_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+			custom_effect_tooltip = gre_tsaldaris_advisor_tt
+			custom_effect_tooltip = gre_bauxite_concern_tt
+		}
+	}
+
+	focus = {
+		id = GRE_allied_mineral_export_charter
+		icon = GFX_gre_focus_factory_res
+		x = 17
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_bauxite_and_chrome_charter }
+		mutually_exclusive = { focus = GRE_hellenic_autarkic_rearmament }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = gre_lfr.6 days = 1 }
+			custom_effect_tooltip = gre_lfr_6_event_tt
+			add_ideas = gre_lfr_allied_bauxite_credits_idea
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = GRE modifier = gre_lfr_mineral_exports_op } }
+			}
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { gre_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { gre_eco_mil_speed = -0.04 tooltip = production_speed_arms_factory_factor_tt }
+			custom_effect_tooltip = gre_onassis_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_autarkic_rearmament
+		icon = GFX_gre_focus_mil_industry
+		x = 23
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_bauxite_and_chrome_charter }
+		mutually_exclusive = { focus = GRE_allied_mineral_export_charter }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = gre_lfr.7 days = 1 }
+			custom_effect_tooltip = gre_lfr_7_event_tt
+			add_ideas = gre_lfr_autarkic_pyrkal_drive_idea
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_cg = 0.03 tooltip = consumer_goods_factor_tt }
+			custom_effect_tooltip = gre_giosmas_advisor_tt
+		}
+	}
+
+	focus = {
+		id = GRE_parnassos_bauxite_mines
+		icon = GFX_gre_focus_aluminum
+		x = 15
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_allied_mineral_export_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_resource = { type = aluminium amount = 45 }
+				}
+			}
+			add_to_variable = { gre_mineral_pool = 1 }
+			clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
+			custom_effect_tooltip = GRE_add_1_mineral_token_tt
+		}
+	}
+
+	focus = {
+		id = GRE_british_war_credits
+		icon = GFX_gre_focus_bank
+		x = 18
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_allied_mineral_export_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_2civ_safe = yes }
+			add_tech_bonus = { name = GRE_british_war_credits bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = GRE_pyrkal_arsenal_expansion
+		icon = GFX_gre_focus_small_arms_fac
+		x = 22
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_hellenic_autarkic_rearmament }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_2mil_safe = yes }
+			mio:gre_pyrkal_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = gre_pyrkal_concern_tt
+		}
+	}
+
+	focus = {
+		id = GRE_epirus_steel_smelters
+		icon = GFX_gre_focus_steel
+		x = 25
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_hellenic_autarkic_rearmament }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			25 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_resource = { type = steel amount = 36 }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = yes } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_merchant_credit_clearing
+		icon = GFX_gre_focus_gre_drachma
+		x = 16
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_british_war_credits }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = GRE }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { gre_eco_build_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_macedonia_chrome_extraction
+		icon = GFX_gre_focus_mining
+		x = 20
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_british_war_credits focus = GRE_pyrkal_arsenal_expansion }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			145 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_resource = { type = chromium amount = 48 }
+					gre_lfr_add_infra_safe = yes
+				}
+			}
+			add_to_variable = { gre_mineral_pool = 1 }
+			clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
+			custom_effect_tooltip = GRE_add_1_mineral_token_tt
+		}
+	}
+
+	focus = {
+		id = GRE_hymettus_powder_works
+		icon = GFX_gre_focus_mil_industry
+		x = 24
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_pyrkal_arsenal_expansion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			28 = { gre_lfr_add_mil_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_attica_piraeus_heartland
+		icon = GFX_gre_focus_industry3
+		x = 17
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_macedonia_chrome_extraction }
+		mutually_exclusive = { focus = GRE_dispersed_mountain_arsenals }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			12 = {
+				gre_lfr_add_2civ_safe = yes
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						free_building_slots = { building = industrial_district size > 0 include_locked = yes }
+					}
+					add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { gre_eco_factory_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_repair = -0.08 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_dispersed_mountain_arsenals
+		icon = GFX_gre_focus_industry2
+		x = 23
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_macedonia_chrome_extraction }
+		mutually_exclusive = { focus = GRE_attica_piraeus_heartland }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			436 = { gre_lfr_add_mil_safe = yes }
+			25 = { gre_lfr_add_mil_safe = yes }
+			53 = { gre_lfr_add_mil_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_eff_start = 0.08 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { gre_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+			add_to_variable = { gre_eco_eff_cap = -0.04 tooltip = production_factory_max_efficiency_factor_tt }
+			custom_effect_tooltip = gre_aete_concern_tt
+		}
+	}
+
+	focus = {
+		id = GRE_piraeus_industrial_district
+		icon = GFX_gre_focus_industry1
+		x = 15
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_attica_piraeus_heartland }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_piraeus_industrial_district bonus = 1.0 uses = 2 technology = tools_2_technology technology = tools_3_technology technology = concentrated_industry_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_eleusis_heavy_foundries
+		icon = GFX_gre_focus_steel
+		x = 18
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_attica_piraeus_heartland }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = {
+				gre_lfr_add_2mil_safe = yes
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						free_building_slots = { building = energy_infrastructure size > 0 include_locked = yes }
+					}
+					add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_aete_mountain_hydro_dams
+		icon = GFX_gre_focus_hydro_dam
+		x = 22
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_dispersed_mountain_arsenals }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			25 = {
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						free_building_slots = { building = energy_infrastructure size > 0 include_locked = yes }
+					}
+					add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				}
+				gre_lfr_add_infra_safe = yes
+			}
+			436 = { gre_lfr_add_civ_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_build_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_thessaly_shadow_workshops
+		icon = GFX_gre_focus_mil_industry
+		x = 25
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_dispersed_mountain_arsenals }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_thessaly_shadow_workshops bonus = 1.0 uses = 2 technology = dispersed_industry_2_technology technology = dispersed_industry_3_technology technology = construction_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_attica_tungsten_refining
+		icon = GFX_gre_focus_mining
+		x = 16
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_eleusis_heavy_foundries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_resource = { type = tungsten amount = 45 }
+				}
+			}
+			mio:gre_basileiades_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_ordnance_board
+		icon = GFX_gre_focus_artillery2
+		x = 20
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_eleusis_heavy_foundries focus = GRE_aete_mountain_hydro_dams }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			12 = {
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						land_facility < 1
+					}
+					add_building_construction = {
+						type = land_facility
+						level = 1
+						instant_build = yes
+						province = 13276
+					}
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			custom_effect_tooltip = gre_basileiades_concern_tt
+			mio:gre_pyrkal_organization = { add_mio_funds = 400 }
+			mio:gre_basileiades_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = GRE_peloponnese_munitions_depots
+		icon = GFX_gre_focus_small_arms_fac
+		x = 24
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_aete_mountain_hydro_dams }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			28 = { gre_lfr_add_2mil_safe = yes }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1200 producer = GRE }
+		}
+	}
+
+	focus = {
+		id = GRE_sek_strategic_rail_backbone
+		icon = GFX_gre_focus_railroad
+		x = 17
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_hellenic_ordnance_board }
+		mutually_exclusive = { focus = GRE_mountain_pack_and_motor_corps }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			12 = { gre_lfr_add_infra_safe = yes }
+			436 = { gre_lfr_add_infra_safe = yes }
+			145 = { gre_lfr_add_infra_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { gre_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { gre_army_speed = -0.03 tooltip = army_speed_factor_tt }
+			custom_effect_tooltip = gre_sek_concern_tt
+		}
+	}
+
+	focus = {
+		id = GRE_mountain_pack_and_motor_corps
+		icon = GFX_gre_focus_truck
+		x = 23
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_hellenic_ordnance_board }
+		mutually_exclusive = { focus = GRE_sek_strategic_rail_backbone }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_mountain_pack_and_motor_corps bonus = 1.0 uses = 2 technology = pack_transport_technology technology = logistics_company_2_technology technology = truck_supply_routes_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attrition = -0.10 tooltip = attrition_tt }
+			add_to_variable = { gre_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_rail_speed = -0.06 tooltip = production_speed_rail_way_factor_tt }
+			mio:gre_biamax_petropoulos_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = GRE_piraeus_thessaloniki_double_track
+		icon = GFX_gre_focus_railroad
+		x = 15
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_sek_strategic_rail_backbone }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 35 producer = GRE }
+			add_tech_bonus = { name = GRE_piraeus_thessaloniki_double_track bonus = 1.0 uses = 1 technology = railways_upgrade_1_technology technology = supply_node_upgrade_1_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_armored_rail_corps
+		icon = GFX_gre_focus_railway_gun
+		x = 18
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_sek_strategic_rail_backbone }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			mio:gre_sek_railway_organization = { add_mio_funds = 500 }
+			add_tech_bonus = { name = GRE_armored_rail_corps bonus = 1.0 uses = 1 technology = train_2_equipment_technology }
+			custom_effect_tooltip = GRE_unlock_sp_armored_rail_tt
+		}
+	}
+
+	focus = {
+		id = GRE_biamax_truck_assembly
+		icon = GFX_gre_focus_motorized
+		x = 22
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_mountain_pack_and_motor_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 400 producer = GRE }
+			28 = { gre_lfr_add_mil_safe = yes }
+			mio:gre_biamax_petropoulos_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = GRE_pindus_mule_logistics
+		icon = GFX_gre_focus_mtn_training
+		x = 25
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_mountain_pack_and_motor_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_winter_attrition = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { gre_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_synthetic_fuel_distillation
+		icon = GFX_gre_focus_rubber
+		x = 16
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_armored_rail_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = {
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						synthetic_refinery < 3
+					}
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = GRE_synthetic_fuel_distillation bonus = 1.0 uses = 1 technology = rubber_processing_1_technology technology = rubber_processing_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_national_technical_university
+		icon = GFX_gre_focus_research2
+		x = 20
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_armored_rail_corps focus = GRE_biamax_truck_assembly }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			gre_lfr_state_change_tt_effect = yes
+			add_to_variable = { gre_state_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_thrace_coal_electrification
+		icon = GFX_gre_focus_energy
+		x = 24
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_biamax_truck_assembly }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			145 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_resource = { type = coal amount = 24 }
+					gre_lfr_add_civ_safe = yes
+				}
+			}
+			146 = { gre_lfr_add_infra_safe = yes }
+		}
+	}
+
+	focus = {
+		id = GRE_crete_refinery_complex
+		icon = GFX_gre_focus_rubber
+		x = 15
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_synthetic_fuel_distillation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			53 = {
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						synthetic_refinery < 3
+					}
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			add_fuel = 30000
+		}
+	}
+
+	focus = {
+		id = GRE_concentrated_war_output
+		icon = GFX_gre_focus_industry3
+		x = 18
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_national_technical_university }
+		mutually_exclusive = { focus = GRE_resilient_dispersion_grid }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_factory_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { gre_eco_cg = 0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_resilient_dispersion_grid
+		icon = GFX_gre_focus_industry2
+		x = 22
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_national_technical_university }
+		mutually_exclusive = { focus = GRE_concentrated_war_output }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_cg = -0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { gre_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
+			add_to_variable = { gre_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { gre_eco_factory_output = -0.02 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_allied_lend_lease_depots
+		icon = GFX_gre_focus_factory_res
+		x = 25
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_thrace_coal_electrification }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { gre_mineral_pool = 2 }
+			clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
+			custom_effect_tooltip = GRE_add_2_mineral_tokens_tt
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = GRE }
+		}
+	}
+
+	focus = {
+		id = GRE_arsenal_of_the_aegean
+		icon = GFX_gre_focus_gre_eagle
+		x = 20
+		y = 11
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_concentrated_war_output focus = GRE_resilient_dispersion_grid }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_2mil_safe = yes }
+			145 = { gre_lfr_add_mil_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_resources = 0.12 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_army_reorganization
+		icon = GFX_gre_focus_gre_armed_forces
+		x = 34
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = gre_lfr.8 days = 1 }
+			custom_effect_tooltip = gre_lfr_8_event_tt
+			army_experience = 35
+			custom_effect_tooltip = gre_papagos_chief_tt
+			custom_effect_tooltip = gre_tsarpalis_theorist_tt
+		}
+	}
+
+	focus = {
+		id = GRE_papagos_mountain_bastion
+		icon = GFX_gre_focus_gre_mountains
+		x = 31
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_hellenic_army_reorganization }
+		mutually_exclusive = { focus = GRE_katsimitros_pindus_maneuver }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_dig_in = 0.12 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { gre_army_speed = -0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { gre_army_breakthrough = -0.04 tooltip = breakthrough_factor_tt }
+			gre_lfr_bop_shift_staff_small = yes
+		}
+	}
+
+	focus = {
+		id = GRE_katsimitros_pindus_maneuver
+		icon = GFX_gre_focus_army_attack
+		x = 37
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_hellenic_army_reorganization }
+		mutually_exclusive = { focus = GRE_papagos_mountain_bastion }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attack = 0.07 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { gre_army_dig_in = -0.08 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = gre_katsimitros_chief_tt
+		}
+	}
+
+	focus = {
+		id = GRE_deep_entrenchment_drills
+		icon = GFX_gre_focus_mtn_fort
+		x = 29
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_papagos_mountain_bastion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_deep_entrenchment_drills bonus = 1.0 uses = 1 technology = engineering_company_2_technology technology = field_fortifications_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_reserve_corps_mobilization
+		icon = GFX_gre_focus_manpower
+		x = 32
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_papagos_mountain_bastion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 25000
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { gre_army_training_time = -0.08 tooltip = gre_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_winter_alpine_assault_drills
+		icon = GFX_gre_focus_winter_war
+		x = 36
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_katsimitros_pindus_maneuver }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_winter_alpine_assault_drills bonus = 1.0 uses = 1 technology = winter_equipment_technology technology = survival_training_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_winter_attrition = -0.12 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { gre_army_org_move = -0.08 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_recall_venizelist_officers
+		icon = GFX_gre_focus_military_mission
+		x = 39
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_katsimitros_pindus_maneuver }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 25
+			custom_effect_tooltip = gre_plastiras_chief_tt
+		}
+	}
+
+	focus = {
+		id = GRE_epk_small_arms_modernization
+		icon = GFX_gre_focus_infantry_eq
+		x = 30
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_reserve_corps_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_epk_small_arms_modernization bonus = 1.0 uses = 2 category = infantry_weapons }
+			mio:gre_pyrkal_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = GRE_unlock_sp_epk_weapons_tt
+		}
+	}
+
+	focus = {
+		id = GRE_evelpidon_staff_college
+		icon = GFX_gre_focus_military_academy
+		x = 34
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_reserve_corps_mobilization focus = GRE_winter_alpine_assault_drills }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 40
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_doctrine_cost = -0.10 tooltip = land_doctrine_cost_factor_tt }
+			add_to_variable = { gre_army_xp_gain = 0.12 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { gre_army_max_plan = 0.06 tooltip = gre_lfr_max_planning_tt }
+			custom_effect_tooltip = gre_kavvadias_theorist_tt
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_supply_corps
+		icon = GFX_gre_focus_truck
+		x = 38
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_winter_alpine_assault_drills }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_hellenic_supply_corps bonus = 1.0 uses = 1 technology = logistics_company_2_technology technology = maintenance_company_2_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			custom_effect_tooltip = gre_kosmas_hc_tt
+		}
+	}
+
+	focus = {
+		id = GRE_pyrkal_pack_howitzers
+		icon = GFX_gre_focus_mtn_guns
+		x = 31
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_evelpidon_staff_college }
+		mutually_exclusive = { focus = GRE_basileiades_heavy_ordnance }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_pyrkal_pack_howitzers bonus = 1.5 uses = 2 technology = pack_artillery_2_equipment_technology technology = pack_artillery_3_equipment_technology technology = pack_artillery_1_upgrade_technology }
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 180 producer = GRE }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { gre_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { gre_army_breakthrough = -0.03 tooltip = breakthrough_factor_tt }
+			custom_effect_tooltip = gre_psarros_hc_tt
+			custom_effect_tooltip = GRE_unlock_sp_pack_howitzer_tt
+		}
+	}
+
+	focus = {
+		id = GRE_basileiades_heavy_ordnance
+		icon = GFX_gre_focus_artillery2
+		x = 37
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_evelpidon_staff_college }
+		mutually_exclusive = { focus = GRE_pyrkal_pack_howitzers }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_basileiades_heavy_ordnance bonus = 1.5 uses = 2 technology = artillery_1_equipment_technology technology = artillery_2_equipment_technology technology = heavy_artillery_1_equipment_technology }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 160 producer = GRE }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_art_attack = 0.10 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { gre_army_art_defence = 0.08 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { gre_army_supply = 0.04 tooltip = supply_consumption_factor_tt }
+			mio:gre_basileiades_artillery_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = GRE_unlock_sp_pack_howitzer_tt
+		}
+	}
+
+	focus = {
+		id = GRE_mountain_gun_limbers
+		icon = GFX_gre_focus_mtn_guns2
+		x = 29
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_pyrkal_pack_howitzers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_mountain_gun_limbers bonus = 1.0 uses = 1 technology = pack_artillery_2_upgrade_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attrition = -0.06 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_pack_anti_tank_batteries
+		icon = GFX_gre_focus_anti_tank
+		x = 32
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_pyrkal_pack_howitzers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_pack_anti_tank_batteries bonus = 1.25 uses = 2 technology = pack_anti_tank_1_equipment_technology technology = pack_anti_tank_2_equipment_technology }
+			add_equipment_to_stockpile = { type = pack_anti_tank_1_equipment amount = 120 producer = GRE }
+		}
+	}
+
+	focus = {
+		id = GRE_corps_counter_battery_fire
+		icon = GFX_gre_focus_artillery1
+		x = 36
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_basileiades_heavy_ordnance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_corps_counter_battery_fire bonus = 1.0 uses = 1 technology = fire_control_1_technology technology = radio_artillery_1_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_heavy_siege_howitzers
+		icon = GFX_gre_focus_artillery2
+		x = 39
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_basileiades_heavy_ordnance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_heavy_siege_howitzers bonus = 1.25 uses = 1 technology = heavy_artillery_1_equipment_technology technology = heavy_artillery_2_equipment_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_mortar_and_sniper_teams
+		icon = GFX_gre_focus_infantry_eq
+		x = 30
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_pack_anti_tank_batteries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_mortar_and_sniper_teams bonus = 1.0 uses = 2 technology = infantry_mortar_1_technology technology = sniper_training_1_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_inf_attack = 0.05 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_evzones_mountain_cadre
+		icon = GFX_gre_focus_mtn_troops
+		x = 34
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_pack_anti_tank_batteries focus = GRE_corps_counter_battery_fire }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_evzones_mountain_cadre bonus = 1.5 uses = 2 technology = mountaineers_upgrade_1_technology technology = mountain_train_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_cap = 0.12 tooltip = special_forces_cap_tt }
+			add_to_variable = { gre_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+			custom_effect_tooltip = gre_demestichas_hc_tt
+		}
+	}
+
+	focus = {
+		id = GRE_field_hospital_mules
+		icon = GFX_gre_focus_church
+		x = 38
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_corps_counter_battery_fire }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_field_hospital_mules bonus = 1.0 uses = 1 technology = field_hospital_1_technology technology = field_hospital_2_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_royal_evzones_chasseurs
+		icon = GFX_gre_focus_gre_spartan
+		x = 31
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_evzones_mountain_cadre }
+		mutually_exclusive = { focus = GRE_sacred_band_commandos }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_royal_evzones_chasseurs bonus = 1.5 uses = 2 technology = mountaineers_upgrade_2_technology technology = mountaineers_upgrade_3_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_defence = 0.10 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { gre_army_sf_cap = 0.12 tooltip = special_forces_cap_tt }
+			add_to_variable = { gre_army_cold_acclim = 0.20 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { gre_army_speed = -0.03 tooltip = army_speed_factor_tt }
+			custom_effect_tooltip = GRE_unlock_sp_evzones_gear_tt
+		}
+	}
+
+	focus = {
+		id = GRE_sacred_band_commandos
+		icon = GFX_gre_focus_paratrooper
+		x = 37
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_evzones_mountain_cadre }
+		mutually_exclusive = { focus = GRE_royal_evzones_chasseurs }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = gre_lfr.17 days = 1 }
+			custom_effect_tooltip = gre_lfr_17_event_tt
+			set_country_flag = gre_sacred_band_unlocked
+			add_tech_bonus = { name = GRE_sacred_band_commandos bonus = 1.5 uses = 2 technology = shocktroops_upgrade_1_technology technology = ranger_upgrade_1_technology technology = marines_upgrade_1_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_recon = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { gre_army_dig_in = -0.06 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = gre_zervas_hc_tt
+			custom_effect_tooltip = GRE_unlock_sp_evzones_gear_tt
+		}
+	}
+
+	focus = {
+		id = GRE_olympus_cold_weather_school
+		icon = GFX_gre_focus_winter_war
+		x = 29
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_royal_evzones_chasseurs }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_olympus_cold_weather_school bonus = 1.0 uses = 1 technology = arctic_equipment_technology technology = winter_equipment_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_winter_attrition = -0.10 tooltip = winter_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_high_altitude_shock_regiments
+		icon = GFX_gre_focus_mtn_troops
+		x = 32
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_royal_evzones_chasseurs }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = special_forces_equipment amount = 500 producer = GRE }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_aegean_raiding_flotilla_ops
+		icon = GFX_gre_focus_paratrooper
+		x = 36
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_sacred_band_commandos }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = special_forces_equipment amount = 500 producer = GRE }
+			add_tech_bonus = { name = GRE_aegean_raiding_flotilla_ops bonus = 1.0 uses = 1 technology = landing_drill_1_technology technology = marines_upgrade_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_mountain_ranger_scouts
+		icon = GFX_gre_focus_mtn_training
+		x = 39
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_sacred_band_commandos }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_mountain_ranger_scouts bonus = 1.0 uses = 1 technology = recon_company_2_technology technology = ranger_upgrade_2_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_signal_radio_mountain_nets
+		icon = GFX_gre_focus_radio
+		x = 30
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_high_altitude_shock_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_signal_radio_mountain_nets bonus = 1.0 uses = 2 technology = signal_company_2_technology technology = radio_infantry_1_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_coord = 0.06 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_combined_balkan_staff_doctrine
+		icon = GFX_gre_focus_combined_arms
+		x = 34
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_high_altitude_shock_regiments focus = GRE_aegean_raiding_flotilla_ops }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 45
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_max_plan = 0.08 tooltip = gre_lfr_max_planning_tt }
+			add_to_variable = { gre_army_plan_speed = 0.10 tooltip = planning_speed_tt }
+			add_to_variable = { gre_army_doctrine_cost = -0.10 tooltip = land_doctrine_cost_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_assault_pioneer_battalions
+		icon = GFX_gre_focus_fort_eben
+		x = 38
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_aegean_raiding_flotilla_ops }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_assault_pioneer_battalions bonus = 1.0 uses = 1 technology = flame_assault_technology technology = bridging_columns_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_night_combat_training
+		icon = GFX_gre_focus_army_doc
+		x = 29
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_signal_radio_mountain_nets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_night_combat_training bonus = 1.0 uses = 1 technology = night_vision_1_technology technology = night_vision_2_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_unbreakable_infantry_wall
+		icon = GFX_gre_focus_gre_mountains
+		x = 32
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_combined_balkan_staff_doctrine }
+		mutually_exclusive = { focus = GRE_hellenic_shock_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_defence = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { gre_army_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { gre_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { gre_army_speed = -0.04 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_shock_corps
+		icon = GFX_gre_focus_army_attack
+		x = 36
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_combined_balkan_staff_doctrine }
+		mutually_exclusive = { focus = GRE_unbreakable_infantry_wall }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attack = 0.08 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { gre_army_dig_in = -0.06 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_motorized_reserve_brigades
+		icon = GFX_gre_focus_motorized
+		x = 39
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_assault_pioneer_battalions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = GRE }
+			add_tech_bonus = { name = GRE_motorized_reserve_brigades bonus = 1.0 uses = 1 technology = mechanised_1_equipment_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_pride_of_the_ellinikos_stratos
+		icon = GFX_gre_focus_gre_spartan
+		x = 34
+		y = 11
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_unbreakable_infantry_wall focus = GRE_hellenic_shock_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 50
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { gre_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_metaxas_fortification_act
+		icon = GFX_gre_focus_fort_eben
+		x = 47
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = gre_lfr.9 days = 1 }
+			custom_effect_tooltip = gre_lfr_9_event_tt
+			add_tech_bonus = { name = GRE_metaxas_fortification_act bonus = 1.0 uses = 1 technology = land_fort_1_technology }
+			custom_effect_tooltip = gre_drakos_hc_tt
+		}
+	}
+
+	focus = {
+		id = GRE_fortress_macedonia_rupel
+		icon = GFX_gre_focus_fort_maginot
+		x = 44
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_metaxas_fortification_act }
+		mutually_exclusive = { focus = GRE_defense_in_depth_crete_redoubt }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			145 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_dynamic_modifier = { modifier = gre_lfr_metaxas_bastion }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 15074 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4131 }
+				}
+			}
+			146 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_dynamic_modifier = { modifier = gre_lfr_metaxas_bastion }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 9240 }
+				}
+			}
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_speed = -0.03 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_defense_in_depth_crete_redoubt
+		icon = GFX_gre_focus_fort_coastal
+		x = 50
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_metaxas_fortification_act }
+		mutually_exclusive = { focus = GRE_fortress_macedonia_rupel }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			436 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_dynamic_modifier = { modifier = gre_lfr_metaxas_bastion }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13570 }
+				}
+			}
+			53 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_dynamic_modifier = { modifier = gre_lfr_metaxas_bastion }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13649 }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13642 }
+				}
+			}
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { gre_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_rupel_casemate_complex
+		icon = GFX_gre_focus_fort_cze
+		x = 42
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_fortress_macedonia_rupel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			145 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 955 }
+				}
+			}
+			add_tech_bonus = { name = GRE_rupel_casemate_complex bonus = 1.0 uses = 1 technology = land_fort_2_technology }
+			custom_effect_tooltip = GRE_unlock_sp_metaxas_casemates_tt
+		}
+	}
+
+	focus = {
+		id = GRE_thrace_border_pillboxes
+		icon = GFX_gre_focus_fort_cze2
+		x = 45
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_fortress_macedonia_rupel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			146 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13615 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_aliakmon_olympus_defense
+		icon = GFX_gre_focus_mtn_fort
+		x = 49
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_defense_in_depth_crete_redoubt }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.14 days = 1 }
+			custom_effect_tooltip = gre_lfr_14_event_tt
+			436 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 15233 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_crete_coastal_forts
+		icon = GFX_gre_focus_fort_coastal
+		x = 52
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_defense_in_depth_crete_redoubt }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			53 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13649 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+			add_tech_bonus = { name = GRE_crete_coastal_forts bonus = 1.0 uses = 1 technology = coastal_fort_1_technology technology = coastal_fort_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_struma_valley_barriers
+		icon = GFX_gre_focus_fort_eben
+		x = 43
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_thrace_border_pillboxes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			145 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13632 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_hellenic_fortress_engineers
+		icon = GFX_gre_focus_fort_cze
+		x = 47
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_thrace_border_pillboxes focus = GRE_aliakmon_olympus_defense }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_hellenic_fortress_engineers bonus = 1.25 uses = 2 technology = engineering_company_2_technology technology = engineering_company_3_technology technology = field_fortifications_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_thermopylae_rearguard
+		icon = GFX_gre_focus_gre_spartan
+		x = 51
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_aliakmon_olympus_defense }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13280 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13276 }
+				}
+			}
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_british_armored_car_lend_lease
+		icon = GFX_gre_focus_tank_prod
+		x = 44
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_hellenic_fortress_engineers }
+		mutually_exclusive = { focus = GRE_anti_tank_anti_air_ambush }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_british_armored_car_lend_lease bonus = 1.5 uses = 2 technology = armored_car_1_equipment_technology technology = armored_car_2_equipment_technology technology = mechanised_1_equipment_technology }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 180 producer = ENG }
+			mio:gre_piraeus_armored_organization = { add_mio_funds = 500 }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { gre_army_supply = 0.04 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_anti_tank_anti_air_ambush
+		icon = GFX_gre_focus_anti_tank
+		x = 50
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_hellenic_fortress_engineers }
+		mutually_exclusive = { focus = GRE_british_armored_car_lend_lease }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_anti_tank_anti_air_ambush bonus = 1.5 uses = 2 technology = anti_tank_1_equipment_technology technology = anti_tank_2_equipment_technology technology = shaped_charge_technology }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 160 producer = GRE }
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 140 producer = GRE }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_defence = 0.07 tooltip = army_defence_factor_tt }
+			add_to_variable = { gre_army_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { gre_army_speed = -0.03 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_piraeus_armored_workshops
+		icon = GFX_gre_focus_tank_assault
+		x = 42
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_british_armored_car_lend_lease }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_mil_safe = yes }
+			mio:gre_piraeus_armored_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = GRE_mechanized_balkan_scouts
+		icon = GFX_gre_focus_motorized
+		x = 45
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_british_armored_car_lend_lease }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_mechanized_balkan_scouts bonus = 1.0 uses = 1 technology = armored_car_2_equipment_technology technology = motorcycle_scouts_technology }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_bofors_mountain_aa_nets
+		icon = GFX_gre_focus_anti_air
+		x = 49
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_anti_tank_anti_air_ambush }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			12 = { gre_lfr_add_aa_safe = yes }
+			145 = { gre_lfr_add_aa_safe = yes }
+			53 = { gre_lfr_add_aa_safe = yes }
+			gre_lfr_eco_change_tt_effect = yes
+			add_to_variable = { gre_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_shaped_charge_at_teams
+		icon = GFX_gre_focus_anti_tank
+		x = 52
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_anti_tank_anti_air_ambush }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_shaped_charge_at_teams bonus = 1.0 uses = 2 technology = hard_attack_infantry_weapon_1_technology technology = hard_attack_infantry_weapon_2_technology }
+		}
+	}
+
+	focus = {
+		id = GRE_allied_cruiser_tank_school
+		icon = GFX_gre_focus_tank_assault
+		x = 43
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_mechanized_balkan_scouts }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = GRE_allied_cruiser_tank_school bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = GRE_kea_tactical_air_wing
+		icon = GFX_gre_focus_air_cas
+		x = 47
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_mechanized_balkan_scouts focus = GRE_bofors_mountain_aa_nets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			28 = {
+				if = {
+					limit = {
+						is_controlled_by = GRE
+						air_facility < 1
+					}
+					add_building_construction = {
+						type = air_facility
+						level = 1
+						instant_build = yes
+						province = 13273
+					}
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+			mio:gre_kea_phaliron_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = gre_voulgaris_air_chief_tt
+			custom_effect_tooltip = gre_kea_concern_tt
+		}
+	}
+
+	focus = {
+		id = GRE_attica_crete_radar_warning
+		icon = GFX_gre_focus_radio
+		x = 51
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_bofors_mountain_aa_nets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_attica_crete_radar_warning bonus = 1.25 uses = 2 technology = radar_1_technology technology = radar_2_technology technology = radio_aa_technology }
+			custom_effect_tooltip = gre_gazis_air_chief_tt
+			custom_effect_tooltip = GRE_unlock_sp_attica_radar_tt
+		}
+	}
+
+	focus = {
+		id = GRE_tactical_mountain_cas
+		icon = GFX_gre_focus_air_cas
+		x = 45
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_kea_tactical_air_wing }
+		mutually_exclusive = { focus = GRE_home_air_defense_umbrellas }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_tactical_mountain_cas bonus = 1.0 uses = 1 category = cas_bomber }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_cas_eff = 0.12 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { gre_army_static_aa = -0.04 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_home_air_defense_umbrellas
+		icon = GFX_gre_focus_air_defense
+		x = 49
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_kea_tactical_air_wing }
+		mutually_exclusive = { focus = GRE_tactical_mountain_cas }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = GRE_home_air_defense_umbrellas bonus = 1.0 uses = 1 category = light_fighter }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_intercept_eff = 0.12 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { gre_army_static_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_forward_mountain_airstrips
+		icon = GFX_gre_focus_air_bases
+		x = 43
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_tactical_mountain_cas }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			25 = {
+				if = {
+					limit = { is_controlled_by = GRE air_base < 19 }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			436 = {
+				if = {
+					limit = { is_controlled_by = GRE air_base < 19 }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_crete_maleme_defenses
+		icon = GFX_gre_focus_fort_coastal
+		x = 47
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_tactical_mountain_cas focus = GRE_home_air_defense_umbrellas }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = gre_desk_crete_unlocked
+			if = {
+				limit = { check_variable = { gre_crete_stance = 0 } }
+				gre_desk_apply_crete_guard = yes
+			}
+			53 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					if = {
+						limit = { air_base < 19 }
+						add_building_construction = { type = air_base level = 2 instant_build = yes }
+					}
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13649 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+			custom_effect_tooltip = GRE_unlock_crete_sector_tt
+		}
+	}
+
+	focus = {
+		id = GRE_raf_balkan_liaison_wings
+		icon = GFX_gre_focus_air_partners
+		x = 51
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = GRE_home_air_defense_umbrellas }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			add_equipment_to_stockpile = { type = fighter_0_equipment amount = 50 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = GRE_aegean_island_garrisons
+		icon = GFX_gre_focus_fort_coastal
+		x = 45
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_crete_maleme_defenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			384 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13422 }
+				}
+			}
+			385 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13437 }
+				}
+			}
+			386 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 13487 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_peloponnese_redoubt_stores
+		icon = GFX_gre_focus_fort_cze2
+		x = 49
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_crete_maleme_defenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			28 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13273 }
+					gre_lfr_add_mil_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_underground_ammunition_caverns
+		icon = GFX_gre_focus_mtn_fort
+		x = 47
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_aegean_island_garrisons focus = GRE_peloponnese_redoubt_stores }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { gre_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_impregnable_fortress_hellas
+		icon = GFX_gre_focus_fort_maginot
+		x = 47
+		y = 11
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_underground_ammunition_caverns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_static_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_balkan_watch
+		icon = GFX_gre_focus_gre_balkan_stab
+		x = 60
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_war_support = 0.04
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = GRE_balkan_entente_solidarity
+		icon = GFX_gre_focus_befriend_yug
+		x = 57
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_balkan_watch }
+		bypass = { OR = { NOT = { country_exists = YUG } has_war_with = YUG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.21 days = 1 }
+			custom_effect_tooltip = gre_lfr_21_event_tt
+		}
+	}
+
+	focus = {
+		id = GRE_british_mediterranean_staff
+		icon = GFX_gre_focus_befriend_eng
+		x = 63
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_balkan_watch }
+		bypass = { NOT = { country_exists = ENG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_opinion_modifier = { target = ENG modifier = gre_lfr_allied_guarantee_op }
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = GRE modifier = gre_lfr_allied_guarantee_op } }
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1000 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = GRE_belgrade_staff_talks
+		icon = GFX_gre_focus_military_mission
+		x = 55
+		y = 2
+		cost = 14
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_balkan_entente_solidarity }
+		bypass = { OR = { NOT = { country_exists = YUG } has_war_with = YUG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = GRE_prepare_for_italian_aggression
+		icon = GFX_gre_focus_attack_ita
+		x = 58
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_balkan_entente_solidarity }
+		bypass = { has_war_with = ITA }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			25 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13284 }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 13270 }
+				}
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = GRE_alexandria_supply_corridor
+		icon = GFX_gre_focus_treaty
+		x = 62
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_british_mediterranean_staff }
+		bypass = { NOT = { country_exists = UAC } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_opinion_modifier = { target = UAC modifier = gre_lfr_cairo_corridor_op }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = ENG }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_cyprus_air_staging
+		icon = GFX_gre_focus_attack_cyprus
+		x = 65
+		y = 2
+		cost = 14
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_british_mediterranean_staff }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 25
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 15 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = GRE_the_oxi_defiance
+		icon = GFX_gre_focus_gre_tradition
+		x = 60
+		y = 3
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_prepare_for_italian_aggression focus = GRE_alexandria_supply_corridor }
+		available = { OR = { has_war = yes threat > 0.45 } }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_ideas = gre_lfr_oxi_national_defiance_idea
+			set_country_flag = gre_desk_pindus_unlocked
+			if = {
+				limit = { check_variable = { gre_pindus_stance = 0 } }
+				gre_desk_apply_pindus_hold = yes
+			}
+			if = {
+				limit = { country_exists = ITA }
+				add_opinion_modifier = { target = ITA modifier = gre_lfr_oxi_defiance_op }
+			}
+			add_war_support = 0.08
+			add_command_power = 35
+			custom_effect_tooltip = GRE_unlock_ges_board_tt
+		}
+	}
+
+	focus = {
+		id = GRE_northern_epirus_counteroffensive
+		icon = GFX_gre_focus_attack_alb
+		x = 57
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_the_oxi_defiance }
+		mutually_exclusive = { focus = GRE_hold_the_pindus_bastion }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.12 days = 1 }
+			custom_effect_tooltip = gre_lfr_12_event_tt
+			add_state_claim = 424
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_core_defence = -0.04 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_hold_the_pindus_bastion
+		icon = GFX_gre_focus_gre_mountains
+		x = 63
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_the_oxi_defiance }
+		mutually_exclusive = { focus = GRE_northern_epirus_counteroffensive }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.11 days = 1 }
+			custom_effect_tooltip = gre_lfr_11_event_tt
+			25 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_dynamic_modifier = { modifier = gre_lfr_metaxas_bastion }
+				}
+			}
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { gre_army_attack = -0.03 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_korce_and_klisura_breakthrough
+		icon = GFX_gre_focus_army_attack
+		x = 55
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_northern_epirus_counteroffensive }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			add_to_variable = { gre_pindus_meter = 25 }
+			clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
+			custom_effect_tooltip = GRE_pindus_meter_plus_25_tt
+		}
+	}
+
+	focus = {
+		id = GRE_advance_into_albania
+		icon = GFX_gre_focus_attack_alb
+		x = 58
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_northern_epirus_counteroffensive }
+		available = { has_war = yes }
+		bypass = { controls_state = 306 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_state_claim = 306
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_women_of_pindus_logistics
+		icon = GFX_gre_focus_women_ind
+		x = 62
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = GRE_hold_the_pindus_bastion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 15000
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_winter_attrition = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { gre_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_epirus_mountain_redoubts
+		icon = GFX_gre_focus_mtn_fort
+		x = 65
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = GRE_hold_the_pindus_bastion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			25 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13284 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_secure_northern_epirus_admin
+		icon = GFX_gre_focus_gre_balkan_stab
+		x = 56
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_advance_into_albania }
+		available = { controls_state = 424 }
+		bypass = { NOT = { controls_state = 424 } has_war = yes surrender_progress > 0.30 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_state_core = 424
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = GRE_battle_of_crete_maleme
+		icon = GFX_gre_focus_fort_coastal
+		x = 60
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_advance_into_albania focus = GRE_women_of_pindus_logistics }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.15 days = 1 }
+			custom_effect_tooltip = gre_lfr_15_event_tt
+			set_country_flag = gre_desk_crete_unlocked
+			if = {
+				limit = { check_variable = { gre_crete_stance = 0 } }
+				gre_desk_apply_crete_guard = yes
+			}
+			53 = {
+				if = {
+					limit = { is_controlled_by = GRE }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13649 }
+					gre_lfr_add_aa_safe = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GRE_allied_expeditionary_corps_w
+		icon = GFX_gre_focus_befriend_eng
+		x = 64
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_women_of_pindus_logistics }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 1500 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 100 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 200 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = GRE_cairo_exile_command
+		icon = GFX_gre_focus_gre_eagle
+		x = 57
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = GRE_battle_of_crete_maleme }
+		mutually_exclusive = { focus = GRE_mainland_last_stand_order }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.16 days = 1 }
+			custom_effect_tooltip = gre_lfr_16_event_tt
+			add_ideas = gre_lfr_cairo_exile_continuity_idea
+			set_country_flag = gre_sacred_band_unlocked
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_core_defence = -0.04 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_mainland_last_stand_order
+		icon = GFX_gre_focus_gre_spartan
+		x = 63
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_battle_of_crete_maleme }
+		mutually_exclusive = { focus = GRE_cairo_exile_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.13 days = 1 }
+			custom_effect_tooltip = gre_lfr_13_event_tt
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { gre_army_morale = 0.10 tooltip = army_morale_factor_tt }
+			add_to_variable = { gre_army_speed = -0.04 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_sacred_band_desert_corps
+		icon = GFX_gre_focus_paratrooper
+		x = 55
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_cairo_exile_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { gre_sacred_readiness = 35 }
+			clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { gre_army_attrition = -0.08 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_rimini_mountain_brigade
+		icon = GFX_gre_focus_mtn_troops
+		x = 58
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_cairo_exile_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.20 days = 1 }
+			custom_effect_tooltip = gre_lfr_20_event_tt
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { gre_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_gorgopotamos_resistance_net
+		icon = GFX_gre_focus_partisan
+		x = 62
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_mainland_last_stand_order }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.18 days = 1 }
+			custom_effect_tooltip = gre_lfr_18_event_tt
+			set_country_flag = gre_sacred_band_unlocked
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_partisan_mountain_caches
+		icon = GFX_gre_focus_partisan
+		x = 65
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_mainland_last_stand_order }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = GRE }
+			add_to_variable = { gre_sacred_readiness = 30 }
+			clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = GRE_strike_north_bulgaria
+		icon = GFX_gre_focus_attack_bul
+		x = 56
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_rimini_mountain_brigade }
+		available = { has_war = yes }
+		bypass = { OR = { NOT = { country_exists = BUL } is_in_faction_with = BUL } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = BUL NOT = { has_war_with = BUL } NOT = { is_in_faction_with = BUL } }
+				create_wargoal = { type = take_state_focus target = BUL generator = { 150 149 } }
+			}
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attack = 0.05 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_dodecanese_liberation
+		icon = GFX_gre_focus_gre_megali
+		x = 60
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_rimini_mountain_brigade focus = GRE_gorgopotamos_resistance_net }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.19 days = 1 }
+			custom_effect_tooltip = gre_lfr_19_event_tt
+			add_state_claim = 147
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_allied_mediterranean_counterstrike
+		icon = GFX_gre_focus_balkan_free
+		x = 64
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_gorgopotamos_resistance_net }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 35
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_balkan_liberation_offensive
+		icon = GFX_gre_focus_balkan_guard
+		x = 58
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = GRE_dodecanese_liberation focus = GRE_strike_north_bulgaria }
+		available = { OR = { has_war = yes has_country_flag = gre_lfr_oxi_war_entered } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = GRE modifier = gre_lfr_balkan_liberation_op } }
+			}
+			army_experience = 45
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { gre_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_liberate_macedonia_and_thrace
+		icon = GFX_gre_focus_gre_befriend
+		x = 62
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = GRE_dodecanese_liberation focus = GRE_allied_mediterranean_counterstrike }
+		available = { OR = { has_war = yes has_country_flag = gre_lfr_oxi_war_entered } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			gre_lfr_army_change_tt_effect = yes
+			add_to_variable = { gre_army_org_move = -0.10 tooltip = org_loss_when_moving_tt }
+			add_to_variable = { gre_army_morale = 0.08 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = GRE_athens_restored_hellas_triumphant
+		icon = GFX_gre_focus_gre_giants
+		x = 60
+		y = 11
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = GRE_balkan_liberation_offensive focus = GRE_liberate_macedonia_and_thrace }
+		available = { controls_state = 12 controls_state = 145 controls_state = 28 controls_state = 436 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = gre_lfr.22 days = 1 }
+			custom_effect_tooltip = gre_lfr_22_event_tt
+			add_ideas = gre_lfr_pan_hellenic_victory_idea
+		}
+	}
+
+}
