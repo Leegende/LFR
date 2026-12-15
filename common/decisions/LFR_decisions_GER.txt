@@ -988,7 +988,7 @@ GER_mefo_bills_category = {
 		visible = { has_country_flag = GER_price_controls_unlocked }
 		cost = 50
 		days_remove = 150
-		days_re_enable = 210
+		fire_only_once = yes
 		modifier = {
 			consumer_goods_factor = -0.05
 			stability_factor = 0.05
@@ -1026,70 +1026,162 @@ GER_mefo_bills_category = {
 		ai_will_do = { base = 0 }
 	}
 
-	GER_issue_reichsbank_war_bonds = {
-		icon = GFX_decision_generic_fundraising
+	GER_mefo_public_work_tax_certificates = {
+		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
 		visible = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
-		cost = 50
+		cost = 55
 		days_remove = 90
-		days_re_enable = 180
-		complete_effect = {
-			add_stability = -0.03
-		}
+		fire_only_once = yes
 		modifier = {
-			consumer_goods_factor = -0.05
-			production_speed_arms_factory_factor = 0.05
+			production_speed_industrial_complex_factor = 0.08
+			production_speed_infrastructure_factor = 0.10
 		}
-		ai_will_do = { base = 1 }
+		remove_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_political_power_cost = 0.03 tooltip = political_power_cost_tt }
+		}
+		ai_will_do = { base = 8 }
 	}
 
-	GER_audit_four_year_plan_spending = {
+	GER_mefo_extend_maturity_with_reichsbank = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			has_active_mission = GER_mefo_quarterly_interest
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			add_days_mission_timeout = {
+				mission = GER_mefo_quarterly_interest
+				days = 90
+			}
+			GER_bop_shift_wehrmacht_small = yes
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_political_power_cost = 0.03 tooltip = political_power_cost_tt }
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	GER_mefo_forced_bank_subscription = {
+		icon = GFX_decision_generic_fundraising
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			check_variable = { GER_mefo_bills_tier > 0 }
+		}
+		cost = 45
+		days_remove = 120
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = -0.04
+			GER_bop_shift_party_small = yes
+		}
+		modifier = {
+			consumer_goods_factor = -0.08
+			production_speed_arms_factory_factor = 0.06
+		}
+		remove_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_political_power_cost = 0.04 tooltip = political_power_cost_tt }
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	GER_mefo_krupp_ig_farben_syndicate = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		available = {
+			has_completed_focus = GER_four_year_plan
+		}
+		cost = 75
+		days_remove = 90
+		fire_only_once = yes
+		remove_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_speed_synthetic_refinery_factor = 0.08 tooltip = production_speed_synthetic_refinery_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.03 tooltip = consumer_goods_factor_tt }
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	GER_mefo_barter_clearing_agreements = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			has_war = no
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_local_resources_factor = 0.06 tooltip = local_resources_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_lack_of_resource_penalty_factor = -0.05 tooltip = production_lack_of_resource_penalty_factor_tt }
+			add_to_variable = { GER_mefo_bills_min_export = 0.05 tooltip = min_export_tt }
+		}
+		ai_will_do = { base = 7 }
+	}
+
+	GER_mefo_liquidate_foreign_securities = {
+		icon = GFX_decision_generic_break_treaty
+		allowed = { original_tag = GER }
+		visible = {
+			NOT = { has_country_flag = GER_mefo_redeemed }
+		}
+		available = {
+			OR = {
+				has_war = yes
+				check_variable = { GER_mefo_bills_tier > 2 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = -0.05
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+		}
+		ai_will_do = { base = 8 }
+	}
+
+	GER_mefo_shadow_budget_restructuring = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		visible = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
-		cost = 40
-		days_remove = 60
-		days_re_enable = 180
+		available = {
+			OR = {
+				has_completed_focus = GER_short_term
+				has_completed_focus = GER_long_term
+			}
+		}
+		cost = 65
+		days_remove = 90
+		fire_only_once = yes
 		complete_effect = {
 			GER_bop_shift_wehrmacht_small = yes
 		}
-		modifier = {
-			industrial_capacity_factory = -0.04
-			consumer_goods_factor = -0.04
-			political_power_gain = 0.15
+		remove_effect = {
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_conversion_cost_civ_to_mil_factor = -0.10 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_factory_start_efficiency_factor = 0.04 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
 		}
-		ai_will_do = { base = 1 }
-	}
-
-	GER_emergency_war_bonds = {
-		icon = GFX_decision_generic_fundraising
-		allowed = { original_tag = GER }
-		visible = {
-			OR = {
-				has_war = yes
-				has_completed_focus = GER_war_bonds_and_rationing
-			}
-		}
-		cost = 35
-		days_remove = 180
-		days_re_enable = 240
-		complete_effect = {
-			add_stability = -0.04
-			if = {
-				limit = { NOT = { has_country_flag = GER_mefo_redeemed } }
-				GER_economy_dynamic_modifier_tt = yes
-				add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
-			}
-		}
-		modifier = {
-			consumer_goods_factor = -0.06
-			production_speed_industrial_complex_factor = 0.05
-		}
-		ai_will_do = { base = 2 }
+		ai_will_do = { base = 8 }
 	}
 }
 
