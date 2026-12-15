@@ -1397,13 +1397,22 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			149 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+				if = {
+					limit = { is_controlled_by = BUL }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = bul_lfr_industrial_hub } } }
+						add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+					}
+				}
 			}
 			151 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = BUL }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
 			}
 		}
 	}
@@ -1677,7 +1686,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_tech_bonus = { name = BUL_armored_car_recon_corps bonus = 1.5 uses = 2 category = armored_car }
-			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 140 producer = BUL }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 140 producer = GER }
 			custom_effect_tooltip = bul_lfr_army_change_tt
 			add_to_variable = { bul_army_recon = 0.12 tooltip = bul_lfr_recon_tt }
 		}
@@ -1825,6 +1834,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = lfr_var_bul_balkan_salvo_rocket } }
+				bul_lfr_spawn_balkan_salvo_rocket_variant = yes
+			}
 			custom_effect_tooltip = bul_lfr_army_change_tt
 			add_to_variable = { bul_army_fort_dmg = 0.15 tooltip = bul_lfr_fort_dmg_tt }
 			add_to_variable = { bul_army_sf_training = -0.15 tooltip = bul_lfr_sf_training_tt }
@@ -1974,6 +1987,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = lfr_var_bul_maybach_t4 } }
+				bul_lfr_spawn_maybach_t4_variant = yes
+			}
 			custom_effect_tooltip = bul_lfr_army_change_tt
 			add_to_variable = { bul_army_coordination = 0.06 tooltip = bul_lfr_coordination_tt }
 			add_to_variable = { bul_army_org = 0.05 tooltip = bul_lfr_army_org_tt }
@@ -2792,9 +2809,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			150 = {
-				add_dynamic_modifier = { modifier = bul_lfr_rhodope_bastion }
-				add_building_construction = { type = bunker level = 2 province = 14892 instant_build = yes }
-				add_building_construction = { type = bunker level = 2 province = 14870 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = BUL }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = bul_lfr_rhodope_bastion } } }
+						add_dynamic_modifier = { modifier = bul_lfr_rhodope_bastion }
+					}
+					add_building_construction = { type = bunker level = 2 province = 14892 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 14870 instant_build = yes }
+				}
 			}
 		}
 	}
@@ -2810,9 +2833,12 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			152 = {
-				add_building_construction = { type = bunker level = 2 province = 4965 instant_build = yes }
-				add_building_construction = { type = bunker level = 2 province = 13695 instant_build = yes }
-				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+				if = {
+					limit = { is_controlled_by = BUL }
+					add_building_construction = { type = bunker level = 2 province = 4965 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 13695 instant_build = yes }
+					if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+				}
 			}
 		}
 	}
@@ -2862,8 +2888,11 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			151 = {
-				add_building_construction = { type = coastal_bunker level = 3 province = 14710 instant_build = yes }
-				add_building_construction = { type = coastal_bunker level = 3 province = 13713 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = BUL }
+					add_building_construction = { type = coastal_bunker level = 3 province = 14710 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 3 province = 13713 instant_build = yes }
+				}
 			}
 			custom_effect_tooltip = bul_lfr_eco_change_tt
 			add_to_variable = { bul_eco_bunker_speed = 0.20 tooltip = bul_lfr_bunker_speed_tt }
@@ -2985,9 +3014,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			151 = {
-				add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = BUL }
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = bul_lfr_industrial_hub } } }
+						add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
 			}
 		}
 	}

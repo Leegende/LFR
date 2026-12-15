@@ -130,8 +130,11 @@ bul_lfr_setup_effect = {
 	set_variable = { bul_imro_meter = 25 }
 	set_variable = { bul_balkan_intel_meter = 20 }
 	set_variable = { bul_zveno_stance = 1 }
+	set_variable = { bul_zveno_prev_stance = 1 }
 	set_variable = { bul_legion_stance = 1 }
+	set_variable = { bul_legion_prev_stance = 1 }
 	set_variable = { bul_imro_stance = 1 }
+	set_variable = { bul_imro_prev_stance = 1 }
 	set_variable = { bul_surge_attack = 0 }
 	set_variable = { bul_surge_defence = 0 }
 	set_variable = { bul_surge_breakthrough = 0 }
@@ -203,6 +206,7 @@ bul_desk_apply_zveno_mobilize = {
 }
 
 bul_desk_activate_zveno_surge = {
+	set_variable = { bul_zveno_prev_stance = bul_zveno_stance }
 	set_variable = { bul_zveno_stance = 3 }
 	set_variable = { bul_zveno_meter = 0 }
 	add_to_variable = { bul_crown_authority = -1 }
@@ -235,6 +239,7 @@ bul_desk_apply_legion_mobilize = {
 }
 
 bul_desk_activate_legion_surge = {
+	set_variable = { bul_legion_prev_stance = bul_legion_stance }
 	set_variable = { bul_legion_stance = 3 }
 	set_variable = { bul_legion_meter = 0 }
 	add_to_variable = { bul_crown_authority = -1 }
@@ -267,6 +272,7 @@ bul_desk_apply_imro_mobilize = {
 }
 
 bul_desk_activate_imro_surge = {
+	set_variable = { bul_imro_prev_stance = bul_imro_stance }
 	set_variable = { bul_imro_stance = 3 }
 	set_variable = { bul_imro_meter = 0 }
 	add_to_variable = { bul_crown_authority = -1 }
@@ -303,6 +309,10 @@ bul_lfr_imro_sabotage_strike_effect = {
 				}
 				controller = { has_war_with = BUL }
 			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = bul_lfr_imro_sabotage } }
+				remove_dynamic_modifier = { modifier = bul_lfr_imro_sabotage }
+			}
 			add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 90 }
 		}
 	}
@@ -315,17 +325,50 @@ bul_lfr_imro_tactical_raid_effect = {
 	add_command_power = 15
 	custom_effect_tooltip = bul_lfr_imro_tactical_raid_tt
 	hidden_effect = {
-		random_state = {
+		if = {
 			limit = {
-				OR = {
-					state = 145
-					state = 146
-					state = 142
-					state = 137
+				any_state = {
+					OR = {
+						state = 145
+						state = 146
+						state = 142
+						state = 137
+					}
+					controller = { has_war_with = BUL }
+					NOT = { has_dynamic_modifier = { modifier = bul_lfr_imro_sabotage } }
 				}
-				controller = { has_war_with = BUL }
 			}
-			add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 30 }
+			random_state = {
+				limit = {
+					OR = {
+						state = 145
+						state = 146
+						state = 142
+						state = 137
+					}
+					controller = { has_war_with = BUL }
+					NOT = { has_dynamic_modifier = { modifier = bul_lfr_imro_sabotage } }
+				}
+				add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 30 }
+			}
+		}
+		else = {
+			random_state = {
+				limit = {
+					OR = {
+						state = 145
+						state = 146
+						state = 142
+						state = 137
+					}
+					controller = { has_war_with = BUL }
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = bul_lfr_imro_sabotage } }
+					remove_dynamic_modifier = { modifier = bul_lfr_imro_sabotage }
+				}
+				add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 30 }
+			}
 		}
 	}
 }

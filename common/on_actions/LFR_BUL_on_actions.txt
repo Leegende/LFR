@@ -116,27 +116,45 @@ on_actions = {
 
 	on_weekly_BUL = {
 		effect = {
-			# Cleanly restore default Co-opt Stance when a 60d Royal Decree Surge expires
+			# Cleanly restore previous stance when a 60d Royal Decree Surge expires
 			if = {
 				limit = {
 					check_variable = { bul_zveno_stance = 3 }
 					NOT = { has_country_flag = bul_zveno_surge_active }
 				}
-				bul_desk_apply_zveno_coopt = yes
+				if = {
+					limit = { check_variable = { bul_zveno_prev_stance = 2 } }
+					bul_desk_apply_zveno_mobilize = yes
+				}
+				else = {
+					bul_desk_apply_zveno_coopt = yes
+				}
 			}
 			if = {
 				limit = {
 					check_variable = { bul_legion_stance = 3 }
 					NOT = { has_country_flag = bul_legion_surge_active }
 				}
-				bul_desk_apply_legion_coopt = yes
+				if = {
+					limit = { check_variable = { bul_legion_prev_stance = 2 } }
+					bul_desk_apply_legion_mobilize = yes
+				}
+				else = {
+					bul_desk_apply_legion_coopt = yes
+				}
 			}
 			if = {
 				limit = {
 					check_variable = { bul_imro_stance = 3 }
 					NOT = { has_country_flag = bul_imro_surge_active }
 				}
-				bul_desk_apply_imro_coopt = yes
+				if = {
+					limit = { check_variable = { bul_imro_prev_stance = 2 } }
+					bul_desk_apply_imro_mobilize = yes
+				}
+				else = {
+					bul_desk_apply_imro_coopt = yes
+				}
 			}
 		}
 	}
