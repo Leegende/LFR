@@ -1,0 +1,327 @@
+########################################
+# LFR State of Africa Scripted Effects
+########################################
+
+LFR_SOTA_init = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = LFR_SOTA_initialized }
+			NOT = {
+				has_game_rule = {
+					rule = lfr_state_of_africa
+					option = DISABLED
+				}
+			}
+		}
+		set_global_flag = LFR_SOTA_initialized
+		set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
+		set_variable = { global.LFR_SOTA_TIME_DECAY = 0 }
+		set_variable = { global.LFR_SOTA_BASE_PENALTY = 0 }
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
+
+		clear_array = global.LFR_SOTA_africa_bases
+		# 9 Africa / Middle East bases (West -> East)
+		add_to_array = { global.LFR_SOTA_africa_bases = 57 } # Casablanca
+		add_to_array = { global.LFR_SOTA_africa_bases = 42 } # Algiers
+		add_to_array = { global.LFR_SOTA_africa_bases = 36 } # Northern Tunisia
+		add_to_array = { global.LFR_SOTA_africa_bases = 91 } # Tripolitania
+		add_to_array = { global.LFR_SOTA_africa_bases = 77 } # Benghazi
+		add_to_array = { global.LFR_SOTA_africa_bases = 72 } # Alexandria
+		add_to_array = { global.LFR_SOTA_africa_bases = 87 } # Suez
+		add_to_array = { global.LFR_SOTA_africa_bases = 73 } # Israel
+		add_to_array = { global.LFR_SOTA_africa_bases = 64 } # Baghdad
+
+		clear_array = global.LFR_SOTA_europe_states
+
+		# FRA_ATL (10): French Atlantic & Channel coast
+		add_to_array = { global.LFR_SOTA_europe_states = 97 }
+		add_to_array = { global.LFR_SOTA_europe_states = 257 }
+		add_to_array = { global.LFR_SOTA_europe_states = 442 }
+		add_to_array = { global.LFR_SOTA_europe_states = 342 }
+		add_to_array = { global.LFR_SOTA_europe_states = 345 }
+		add_to_array = { global.LFR_SOTA_europe_states = 501 }
+		add_to_array = { global.LFR_SOTA_europe_states = 216 }
+		add_to_array = { global.LFR_SOTA_europe_states = 500 }
+		add_to_array = { global.LFR_SOTA_europe_states = 354 }
+		add_to_array = { global.LFR_SOTA_europe_states = 445 }
+
+		# FRA_MED (6): French Mediterranean coast + Corsica
+		if = {
+			limit = {
+				NOT = {
+					has_game_rule = {
+						rule = lfr_state_of_africa
+						option = ATLANTIC_WALL
+					}
+				}
+			}
+			add_to_array = { global.LFR_SOTA_europe_states = 295 }
+			add_to_array = { global.LFR_SOTA_europe_states = 502 }
+			add_to_array = { global.LFR_SOTA_europe_states = 355 }
+			add_to_array = { global.LFR_SOTA_europe_states = 356 }
+			add_to_array = { global.LFR_SOTA_europe_states = 443 }
+			add_to_array = { global.LFR_SOTA_europe_states = 118 }
+		}
+
+		# AW_NORTH (29): Benelux, German North Sea, Denmark, Norway
+		if = {
+			limit = {
+				NOT = {
+					has_game_rule = {
+						rule = lfr_state_of_africa
+						option = FRANCE_ONLY
+					}
+				}
+			}
+			add_to_array = { global.LFR_SOTA_europe_states = 317 }
+			add_to_array = { global.LFR_SOTA_europe_states = 415 }
+			add_to_array = { global.LFR_SOTA_europe_states = 211 }
+			add_to_array = { global.LFR_SOTA_europe_states = 333 }
+			add_to_array = { global.LFR_SOTA_europe_states = 414 }
+			add_to_array = { global.LFR_SOTA_europe_states = 93 }
+			add_to_array = { global.LFR_SOTA_europe_states = 184 }
+			add_to_array = { global.LFR_SOTA_europe_states = 399 }
+			add_to_array = { global.LFR_SOTA_europe_states = 493 }
+			add_to_array = { global.LFR_SOTA_europe_states = 181 }
+			add_to_array = { global.LFR_SOTA_europe_states = 182 }
+			add_to_array = { global.LFR_SOTA_europe_states = 418 }
+			add_to_array = { global.LFR_SOTA_europe_states = 135 }
+			add_to_array = { global.LFR_SOTA_europe_states = 417 }
+			add_to_array = { global.LFR_SOTA_europe_states = 353 }
+			add_to_array = { global.LFR_SOTA_europe_states = 174 }
+			add_to_array = { global.LFR_SOTA_europe_states = 27 }
+			add_to_array = { global.LFR_SOTA_europe_states = 294 }
+			add_to_array = { global.LFR_SOTA_europe_states = 489 }
+			add_to_array = { global.LFR_SOTA_europe_states = 419 }
+			add_to_array = { global.LFR_SOTA_europe_states = 421 }
+			add_to_array = { global.LFR_SOTA_europe_states = 491 }
+			add_to_array = { global.LFR_SOTA_europe_states = 38 }
+			add_to_array = { global.LFR_SOTA_europe_states = 492 }
+			add_to_array = { global.LFR_SOTA_europe_states = 422 }
+			add_to_array = { global.LFR_SOTA_europe_states = 486 }
+			add_to_array = { global.LFR_SOTA_europe_states = 347 }
+			add_to_array = { global.LFR_SOTA_europe_states = 487 }
+			add_to_array = { global.LFR_SOTA_europe_states = 488 }
+		}
+
+		# SOUTH_EU (37): Italy + islands, Zadar, Albania, Yugoslavia coast, Greece + islands
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = {
+						rule = lfr_state_of_africa
+						option = COAST
+					}
+					has_game_rule = {
+						rule = lfr_state_of_africa
+						option = ALL_COAST
+					}
+				}
+			}
+			add_to_array = { global.LFR_SOTA_europe_states = 437 }
+			add_to_array = { global.LFR_SOTA_europe_states = 108 }
+			add_to_array = { global.LFR_SOTA_europe_states = 111 }
+			add_to_array = { global.LFR_SOTA_europe_states = 439 }
+			add_to_array = { global.LFR_SOTA_europe_states = 114 }
+			add_to_array = { global.LFR_SOTA_europe_states = 9 }
+			add_to_array = { global.LFR_SOTA_europe_states = 115 }
+			add_to_array = { global.LFR_SOTA_europe_states = 438 }
+			add_to_array = { global.LFR_SOTA_europe_states = 112 }
+			add_to_array = { global.LFR_SOTA_europe_states = 110 }
+			add_to_array = { global.LFR_SOTA_europe_states = 109 }
+			add_to_array = { global.LFR_SOTA_europe_states = 508 }
+			add_to_array = { global.LFR_SOTA_europe_states = 131 }
+			add_to_array = { global.LFR_SOTA_europe_states = 440 }
+			add_to_array = { global.LFR_SOTA_europe_states = 29 }
+			add_to_array = { global.LFR_SOTA_europe_states = 505 }
+			add_to_array = { global.LFR_SOTA_europe_states = 506 }
+			add_to_array = { global.LFR_SOTA_europe_states = 117 }
+			add_to_array = { global.LFR_SOTA_europe_states = 147 }
+			add_to_array = { global.LFR_SOTA_europe_states = 132 }
+			add_to_array = { global.LFR_SOTA_europe_states = 423 }
+			add_to_array = { global.LFR_SOTA_europe_states = 306 }
+			add_to_array = { global.LFR_SOTA_europe_states = 424 }
+			add_to_array = { global.LFR_SOTA_europe_states = 434 }
+			add_to_array = { global.LFR_SOTA_europe_states = 128 }
+			add_to_array = { global.LFR_SOTA_europe_states = 431 }
+			add_to_array = { global.LFR_SOTA_europe_states = 141 }
+			add_to_array = { global.LFR_SOTA_europe_states = 25 }
+			add_to_array = { global.LFR_SOTA_europe_states = 28 }
+			add_to_array = { global.LFR_SOTA_europe_states = 12 }
+			add_to_array = { global.LFR_SOTA_europe_states = 436 }
+			add_to_array = { global.LFR_SOTA_europe_states = 145 }
+			add_to_array = { global.LFR_SOTA_europe_states = 146 }
+			add_to_array = { global.LFR_SOTA_europe_states = 53 }
+			add_to_array = { global.LFR_SOTA_europe_states = 384 }
+			add_to_array = { global.LFR_SOTA_europe_states = 385 }
+			add_to_array = { global.LFR_SOTA_europe_states = 386 }
+		}
+
+		# IBERIA (12): Portugal + Spain coasts
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = lfr_state_of_africa
+					option = ALL_COAST
+				}
+			}
+			add_to_array = { global.LFR_SOTA_europe_states = 16 }
+			add_to_array = { global.LFR_SOTA_europe_states = 358 }
+			add_to_array = { global.LFR_SOTA_europe_states = 514 }
+			add_to_array = { global.LFR_SOTA_europe_states = 13 }
+			add_to_array = { global.LFR_SOTA_europe_states = 359 }
+			add_to_array = { global.LFR_SOTA_europe_states = 450 }
+			add_to_array = { global.LFR_SOTA_europe_states = 30 }
+			add_to_array = { global.LFR_SOTA_europe_states = 33 }
+			add_to_array = { global.LFR_SOTA_europe_states = 23 }
+			add_to_array = { global.LFR_SOTA_europe_states = 8 }
+			add_to_array = { global.LFR_SOTA_europe_states = 515 }
+			add_to_array = { global.LFR_SOTA_europe_states = 167 }
+		}
+
+		LFR_SOTA_recount_bases = yes
+		LFR_SOTA_count_sov_cities = yes
+		LFR_SOTA_sync_all_europe_states = yes
+	}
+}
+
+LFR_SOTA_recalculate_penalty = {
+	set_variable = { global.LFR_SOTA_BASE_PENALTY = global.LFR_SOTA_AXIS_BASES }
+	multiply_variable = { global.LFR_SOTA_BASE_PENALTY = 0.05 }
+
+	set_variable = { global.LFR_SOTA_ALLIES_BASES = 9 }
+	subtract_from_variable = { global.LFR_SOTA_ALLIES_BASES = global.LFR_SOTA_AXIS_BASES }
+
+	clamp_variable = { var = global.LFR_SOTA_SOV_DECAY min = 0 max = 0.45 }
+	clamp_variable = { var = global.LFR_SOTA_TIME_DECAY min = 0 max = 0.45 }
+
+	if = {
+		limit = {
+			check_variable = { global.LFR_SOTA_AXIS_BASES < 1 }
+		}
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = -0.10 }
+	}
+	else = {
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_BASE_PENALTY }
+		subtract_from_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_SOV_DECAY }
+		subtract_from_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_TIME_DECAY }
+		if = {
+			limit = {
+				check_variable = { global.LFR_SOTA_INVASION_PENALTY < 0 }
+			}
+			set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
+		}
+	}
+}
+
+LFR_SOTA_recount_bases = {
+	set_variable = { global.LFR_SOTA_AXIS_BASES = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_africa_bases
+		if = {
+			limit = { LFR_SOTA_is_axis_controlled = yes }
+			set_state_flag = LFR_SOTA_axis_held
+			clr_state_flag = LFR_SOTA_allies_held
+			add_to_variable = { global.LFR_SOTA_AXIS_BASES = 1 }
+		}
+		else = {
+			set_state_flag = LFR_SOTA_allies_held
+			clr_state_flag = LFR_SOTA_axis_held
+		}
+	}
+	LFR_SOTA_recalculate_penalty = yes
+}
+
+LFR_SOTA_count_sov_cities = {
+	set_variable = { global.LFR_SOTA_SOV_CITIES_HELD = 0 }
+	if = {
+		limit = { 55 = { is_controlled_by = SOV } }
+		add_to_variable = { global.LFR_SOTA_SOV_CITIES_HELD = 1 }
+	}
+	if = {
+		limit = { 209 = { is_controlled_by = SOV } }
+		add_to_variable = { global.LFR_SOTA_SOV_CITIES_HELD = 1 }
+	}
+	if = {
+		limit = { 271 = { is_controlled_by = SOV } }
+		add_to_variable = { global.LFR_SOTA_SOV_CITIES_HELD = 1 }
+	}
+	set_variable = { global.LFR_SOTA_SOV_CITIES_LOST = 3 }
+	subtract_from_variable = { global.LFR_SOTA_SOV_CITIES_LOST = global.LFR_SOTA_SOV_CITIES_HELD }
+}
+
+LFR_SOTA_monthly_tick = {
+	if = {
+		limit = {
+			OR = {
+				LFR_SOTA_is_active = yes
+				GER = { has_war_with = SOV }
+				SOV = { has_capitulated = yes }
+			}
+		}
+		if = {
+			limit = { SOV = { has_capitulated = yes } }
+			add_to_variable = { global.LFR_SOTA_SOV_DECAY = 0.05 }
+		}
+		else_if = {
+			limit = { LFR_SOTA_sov_collapse_active = yes }
+			add_to_variable = { global.LFR_SOTA_SOV_DECAY = 0.025 }
+		}
+		else_if = {
+			limit = { check_variable = { global.LFR_SOTA_SOV_DECAY > 0 } }
+			subtract_from_variable = { global.LFR_SOTA_SOV_DECAY = 0.025 }
+			if = {
+				limit = { check_variable = { global.LFR_SOTA_SOV_DECAY < 0 } }
+				set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
+			}
+		}
+	}
+
+	if = {
+		limit = { LFR_SOTA_time_decay_active = yes }
+		add_to_variable = { global.LFR_SOTA_TIME_DECAY = 0.025 }
+	}
+
+	LFR_SOTA_count_sov_cities = yes
+	LFR_SOTA_recalculate_penalty = yes
+}
+
+LFR_SOTA_sync_single_europe_state = {
+	if = {
+		limit = { LFR_SOTA_is_active = yes }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = LFR_SOTA_inactive } }
+			remove_dynamic_modifier = { modifier = LFR_SOTA_inactive }
+		}
+		if = {
+			limit = { LFR_SOTA_is_axis_controlled = yes }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled } } }
+				add_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled }
+			}
+		}
+		else = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled } }
+				remove_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled } }
+			remove_dynamic_modifier = { modifier = LFR_SOTA_axis_controlled }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = LFR_SOTA_inactive } } }
+			add_dynamic_modifier = { modifier = LFR_SOTA_inactive }
+		}
+	}
+}
+
+LFR_SOTA_sync_all_europe_states = {
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_europe_states
+		LFR_SOTA_sync_single_europe_state = yes
+	}
+}

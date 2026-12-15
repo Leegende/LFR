@@ -1,0 +1,134 @@
+########################################
+# LFR State of Africa On-Actions
+########################################
+
+on_actions = {
+	on_startup = {
+		effect = {
+			GER = {
+				LFR_SOTA_init = yes
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_game_rule = {
+							rule = lfr_state_of_africa
+							option = DISABLED
+						}
+					}
+				}
+				if = {
+					limit = { ROOT = { original_tag = FRA } }
+					GER = {
+						LFR_SOTA_init = yes
+						LFR_SOTA_sync_all_europe_states = yes
+						LFR_SOTA_recount_bases = yes
+					}
+				}
+				if = {
+					limit = { ROOT = { original_tag = SOV } }
+					GER = {
+						LFR_SOTA_count_sov_cities = yes
+						LFR_SOTA_recalculate_penalty = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_game_rule = {
+							rule = lfr_state_of_africa
+							option = DISABLED
+						}
+					}
+				}
+				if = {
+					limit = { FROM.FROM = { state = 334 } }
+					GER = {
+						LFR_SOTA_sync_all_europe_states = yes
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = {
+							is_in_array = { global.LFR_SOTA_africa_bases = THIS }
+						}
+					}
+					GER = {
+						LFR_SOTA_recount_bases = yes
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = {
+							OR = {
+								state = 55
+								state = 209
+								state = 271
+							}
+						}
+					}
+					GER = {
+						LFR_SOTA_count_sov_cities = yes
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = {
+							is_in_array = { global.LFR_SOTA_europe_states = THIS }
+						}
+					}
+					FROM.FROM = {
+						LFR_SOTA_sync_single_europe_state = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_game_rule = {
+							rule = lfr_state_of_africa
+							option = DISABLED
+						}
+					}
+				}
+				LFR_SOTA_init = yes
+				LFR_SOTA_recount_bases = yes
+				LFR_SOTA_count_sov_cities = yes
+				LFR_SOTA_sync_all_europe_states = yes
+			}
+		}
+	}
+
+	on_monthly_GER = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_game_rule = {
+							rule = lfr_state_of_africa
+							option = DISABLED
+						}
+					}
+				}
+				LFR_SOTA_init = yes
+				LFR_SOTA_monthly_tick = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,61 @@
+########################################
+# LFR State of Africa Scripted Triggers
+########################################
+
+# State scope: true if controlled by Axis (Germany, its faction/subjects, or Italy/its faction)
+LFR_SOTA_is_axis_controlled = {
+	controller = {
+		OR = {
+			LFR_is_axis_country = yes
+			original_tag = ITA
+			is_in_faction_with = ITA
+		}
+	}
+}
+
+# State scope: true if controlled by Allies / anti-Axis coalition tags
+LFR_SOTA_is_allied_controlled = {
+	controller = {
+		OR = {
+			LFR_is_allies_country = yes
+			original_tag = FRA
+			original_tag = UAC
+			original_tag = CAN
+			original_tag = IRE
+		}
+	}
+}
+
+# Any scope: active when not disabled and Germany/Axis rules France (FRA capitulated or Paris Axis-controlled)
+LFR_SOTA_is_active = {
+	NOT = {
+		has_game_rule = {
+			rule = lfr_state_of_africa
+			option = DISABLED
+		}
+	}
+	OR = {
+		FRA = { has_capitulated = yes }
+		334 = { LFR_SOTA_is_axis_controlled = yes }
+	}
+}
+
+# Any scope: true when Soviets have capitulated, are >50% towards capitulation, or lost 2+ of Leningrad/Moscow/Stalingrad
+LFR_SOTA_sov_collapse_active = {
+	OR = {
+		SOV = { has_capitulated = yes }
+		SOV = { surrender_progress > 0.50 }
+		count_triggers = {
+			amount = 2
+			55 = { NOT = { is_controlled_by = SOV } }
+			209 = { NOT = { is_controlled_by = SOV } }
+			271 = { NOT = { is_controlled_by = SOV } }
+		}
+	}
+}
+
+# Any scope: true when State of Africa is active and date is past January 1943
+LFR_SOTA_time_decay_active = {
+	LFR_SOTA_is_active = yes
+	date > 1943.1.1
+}
