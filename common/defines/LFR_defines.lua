@@ -312,7 +312,7 @@ NDefines_Graphics.NGraphics.ARROW_EXT_TEXT_POINTS_LIMIT = 16
 NDefines_Graphics.NGraphics.COMMANDGROUP_PRESET_COLORS_HSV = { 0.0 / 360.0, 0.95, 0.92, 28.0 / 360.0, 0.95, 0.95, 54.0 / 360.0, 0.95, 0.95, 125.0 / 360.0, 0.90, 0.85, 180.0 / 360.0, 0.92, 0.90, 220.0 / 360.0, 0.90, 0.95, 275.0 / 360.0, 0.90, 0.95, 320.0 / 360.0, 0.92, 0.95, 0.0 / 360.0, 0.00, 0.85 }
 
 -- Borders & Railways
-NDefines_Graphics.NGraphics.BORDER_WIDTH = 1.35
+NDefines_Graphics.NGraphics.BORDER_WIDTH = 1.50
 NDefines_Graphics.NGraphics.ROOT_FRONT_OFFSET = 2
 NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_NEAR = 300
 NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_FAR = 450

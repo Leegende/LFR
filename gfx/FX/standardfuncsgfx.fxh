@@ -1049,9 +1049,10 @@ PixelShader =
 		return stripeVal;
 	}	
 	
-	float gradient_border_process_channel_gl( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, in sampler2D gbTex2, float vOutlineMult, float vOutlineCutoff, float vStrength, float vPulse, out float vTransp )
+	float gradient_border_process_channel_gl( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, in sampler2D gbTex2, float vOutlineMult, float vOutlineCutoff, float vStrength, float vPulse, out float vTransp, out float vRimMask )
 	{
 		vCh = vInit;
+		vRimMask = 0.0f;
 
 		float2 FX_Alpha = tex2D( gbTex2, uv ).bg;
 		vTransp = FX_Alpha.g;
@@ -1065,8 +1066,8 @@ PixelShader =
 
 		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX_Alpha.r ), 1.0f, vPulse );
 
-		float vFullWidth = 5.25f / 255.0f;
-		float vGradientWidth = 0.5f / 255.0f;
+		float vFullWidth = 7.0f / 255.0f;
+		float vGradientWidth = 1.25f / 255.0f;
 
 		// Lift country colors slightly for clearer readability
 		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
@@ -1094,10 +1095,16 @@ PixelShader =
 		float vMaxGradient = max( vColorOpacity, vOutline );
 		float vBlendMask = max( vMaxGradient, vThick );
 
-		vCh = lerp( vCh, vGBDist.rgb, vBlendMask * vStrength );
+		// Adaptive border rim contrast: enrich hue separation and darken bright rims without crushing dark colors to black
+		float vLandRim = vThick * saturate( vOutlineMult );
+		float vColorLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
+		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.22f ) );
+		float vRimDarken = lerp( 0.0f, 0.48f, smoothstep( 0.035f, 0.28f, vColorLum ) );
+		vRimColor *= 1.0f - vRimDarken;
 
-		// Make the outline edge darker (only for outlines, not over water)
-		vCh *= 1.0f - 0.5f * vThick * saturate( vOutlineMult );
+		vCh = lerp( vCh, vGBDist.rgb, vBlendMask * vStrength );
+		vCh = lerp( vCh, vRimColor, vLandRim * vStrength );
+		vRimMask = vLandRim * vStrength;
 
 		return vBlendMask * FX_Alpha.g;
 	}
@@ -1105,8 +1112,9 @@ PixelShader =
 	float gradient_border_process_channel( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, in sampler2D gbTex2, float vOutlineMult, float vOutlineCutoff, float vStrength )
 	{
 		float vTransp;
+		float vRimMask;
 		float vPulse = ( sin( vGlobalTime * 3.5f ) + 1.0f ) * 0.5f;
-		return gradient_border_process_channel_gl( vCh, vInit, vCamDist, vNormal, uv, gbTex, gbTex2, vOutlineMult, vOutlineCutoff, vStrength, vPulse, vTransp );
+		return gradient_border_process_channel_gl( vCh, vInit, vCamDist, vNormal, uv, gbTex, gbTex2, vOutlineMult, vOutlineCutoff, vStrength, vPulse, vTransp, vRimMask );
 	}
 
 #ifndef PDX_OPENGL
@@ -1125,14 +1133,15 @@ PixelShader =
 		return vResult / 5.0f;
 	}
 
-	float gradient_border_process_channel_grad( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, float2 FX_Alpha, float vOutlineMult, float vOutlineCutoff, float vStrength, float vPulse, float2 vDX, float2 vDY )
+	float gradient_border_process_channel_grad( out float3 vCh, float3 vInit, float vCamDist, float3 vNormal, float2 uv, in sampler2D gbTex, float2 FX_Alpha, float vOutlineMult, float vOutlineCutoff, float vStrength, float vPulse, float2 vDX, float2 vDY, out float vRimMask )
 	{
 		vCh = vInit;
+		vRimMask = 0.0f;
 
 		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX_Alpha.r ), 1.0f, vPulse );
 
-		float vFullWidth = 5.25f / 255.0f;
-		float vGradientWidth = 0.5f / 255.0f;
+		float vFullWidth = 7.0f / 255.0f;
+		float vGradientWidth = 1.25f / 255.0f;
 
 		float4 vGBDist = gradient_border_multisample_alpha_grad( tex2Dgrad( gbTex, uv, vDX, vDY ), gbTex, uv, vDX, vDY );
 		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
@@ -1154,8 +1163,16 @@ PixelShader =
 		float vMaxGradient = max( vColorOpacity, vOutline );
 		float vBlendMask = max( vMaxGradient, vThick );
 
+		// Adaptive border rim contrast: enrich hue separation and darken bright rims without crushing dark colors to black
+		float vLandRim = vThick * saturate( vOutlineMult );
+		float vColorLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
+		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.22f ) );
+		float vRimDarken = lerp( 0.0f, 0.48f, smoothstep( 0.035f, 0.28f, vColorLum ) );
+		vRimColor *= 1.0f - vRimDarken;
+
 		vCh = lerp( vCh, vGBDist.rgb, vBlendMask * vStrength );
-		vCh *= 1.0f - 0.5f * vThick * saturate( vOutlineMult );
+		vCh = lerp( vCh, vRimColor, vLandRim * vStrength );
+		vRimMask = vLandRim * vStrength;
 
 		return vBlendMask * FX_Alpha.g;
 	}
@@ -1184,6 +1201,7 @@ PixelShader =
 		float2 vUV2 = float2( vUV.x, vUV.y + 0.5f );
 
 		float vGBOpacity = GB_OPACITY_NEAR + ( 1.0f - vGBCamDist ) * ( GB_OPACITY_FAR - GB_OPACITY_NEAR );
+		float vRimOpacity = max( vGBOpacity, 0.90f );
 		float vPulse = ( sin( vGlobalTime * 3.5f ) + 1.0f ) * 0.5f;
 
 		// Calculate color and transparency of both channels
@@ -1198,34 +1216,38 @@ PixelShader =
 
 		float2 vFXA = tex2Dgrad( TexCh2, vUV, vGBDX, vGBDY ).bg;
 		float vAlpha1 = 0.0f;
+		float vRimMask1 = 0.0f;
 		[branch]
 		if( vFXA.y > 0.0f )
 		{
-			vAlpha1 = gradient_border_process_channel_grad( vGradMix, vColor, vGBCamDistCh1, vNormal, vUV, TexCh1, vFXA, vOutlineMult, vOutlineCutoff.x, GB_STRENGTH_CH1, vPulse, vGBDX, vGBDY );
-			vColor = lerp( vColor, vGradMix, vGBOpacity * vFXA.y );
+			vAlpha1 = gradient_border_process_channel_grad( vGradMix, vColor, vGBCamDistCh1, vNormal, vUV, TexCh1, vFXA, vOutlineMult, vOutlineCutoff.x, GB_STRENGTH_CH1, vPulse, vGBDX, vGBDY, vRimMask1 );
+			vColor = lerp( vColor, vGradMix, lerp( vGBOpacity, vRimOpacity, vRimMask1 ) * vFXA.y );
 		}
 
 		float2 vFXB = tex2Dgrad( TexCh2, vUV2, vGBDX, vGBDY ).bg;
 		float vAlpha2 = 0.0f;
+		float vRimMask2 = 0.0f;
 		[branch]
 		if( vFXB.y > 0.0f )
 		{
-			vAlpha2 = gradient_border_process_channel_grad( vGradMix, vColor, vGBCamDistCh2, vNormal, vUV2, TexCh1, vFXB, vOutlineMult, vOutlineCutoff.y, (1.0 - vAlpha1 * GB_STRENGTH_CH1 * GB_FIRST_LAYER_PRIORITY) * GB_STRENGTH_CH2, vPulse, vGBDX, vGBDY );
-			vColor = lerp( vColor, vGradMix, vGBOpacity * vFXB.y );
+			vAlpha2 = gradient_border_process_channel_grad( vGradMix, vColor, vGBCamDistCh2, vNormal, vUV2, TexCh1, vFXB, vOutlineMult, vOutlineCutoff.y, (1.0 - vAlpha1 * GB_STRENGTH_CH1 * GB_FIRST_LAYER_PRIORITY) * GB_STRENGTH_CH2, vPulse, vGBDX, vGBDY, vRimMask2 );
+			vColor = lerp( vColor, vGradMix, lerp( vGBOpacity, vRimOpacity, vRimMask2 ) * vFXB.y );
 		}
 	#else
 		float TranspA = 0.0f;
-		float vAlpha1 = gradient_border_process_channel_gl( vGradMix, vColor, vGBCamDistCh1, vNormal, vUV, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.x, GB_STRENGTH_CH1, vPulse, TranspA );
+		float vRimMask1 = 0.0f;
+		float vAlpha1 = gradient_border_process_channel_gl( vGradMix, vColor, vGBCamDistCh1, vNormal, vUV, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.x, GB_STRENGTH_CH1, vPulse, TranspA, vRimMask1 );
 		if ( TranspA > 0.0f )
 		{
-			vColor = lerp( vColor, vGradMix, vGBOpacity * TranspA );
+			vColor = lerp( vColor, vGradMix, lerp( vGBOpacity, vRimOpacity, vRimMask1 ) * TranspA );
 		}
 
 		float TranspB = 0.0f;
-		float vAlpha2 = gradient_border_process_channel_gl( vGradMix, vColor, vGBCamDistCh2, vNormal, vUV2, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.y, (1.0 - vAlpha1 * GB_STRENGTH_CH1 * GB_FIRST_LAYER_PRIORITY) * GB_STRENGTH_CH2, vPulse, TranspB );
+		float vRimMask2 = 0.0f;
+		float vAlpha2 = gradient_border_process_channel_gl( vGradMix, vColor, vGBCamDistCh2, vNormal, vUV2, TexCh1, TexCh2, vOutlineMult, vOutlineCutoff.y, (1.0 - vAlpha1 * GB_STRENGTH_CH1 * GB_FIRST_LAYER_PRIORITY) * GB_STRENGTH_CH2, vPulse, TranspB, vRimMask2 );
 		if ( TranspB > 0.0f )
 		{
-			vColor = lerp( vColor, vGradMix, vGBOpacity * TranspB );
+			vColor = lerp( vColor, vGradMix, lerp( vGBOpacity, vRimOpacity, vRimMask2 ) * TranspB );
 		}
 	#endif
 
