@@ -2,6 +2,363 @@
 # LFR Germany Decisions & Timed Missions
 ########################################
 
+GER_reform_the_okw = {
+	GER_okw_offer_crash_rearmament_draft = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		activation = {
+			NOT = { has_country_flag = GER_okw_offer_crash_rearm_closed }
+			has_war = no
+		}
+		cancel_trigger = {
+			has_war = yes
+		}
+		available = {
+			has_political_power > 49
+		}
+		days_mission_timeout = 180
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_crash_rearm_closed
+			add_political_power = -50
+			add_timed_idea = {
+				idea = GER_okw_offer_crash_rearm_idea
+				days = 365
+			}
+			GER_bop_shift_party_small = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_crash_rearm_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_non_core_blitz = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			NOT = { has_country_flag = GER_okw_offer_non_core_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 49
+			command_power > 29
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_non_core_closed
+			add_political_power = -50
+			add_command_power = -30
+			add_timed_idea = {
+				idea = GER_okw_offer_non_core_idea
+				days = 365
+			}
+			GER_bop_shift_party_small = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_non_core_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_panzer_cannibalization = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			OR = {
+				date > 1939.10.1
+				has_war_with = FRA
+				has_war_with = SOV
+			}
+			NOT = { has_country_flag = GER_okw_offer_panzer_cannibal_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 49
+			has_army_experience > 19
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_panzer_cannibal_closed
+			add_political_power = -50
+			army_experience = -20
+			add_timed_idea = {
+				idea = GER_okw_offer_panzer_cannibal_idea
+				days = 365
+			}
+			GER_bop_shift_wehrmacht_small = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_panzer_cannibal_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_luftwaffe_all_out_cas = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			OR = {
+				has_war_with = ENG
+				has_war_with = SOV
+			}
+			NOT = { has_country_flag = GER_okw_offer_cas_gamble_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 49
+			has_air_experience > 24
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_cas_gamble_closed
+			add_political_power = -50
+			air_experience = -25
+			add_timed_idea = {
+				idea = GER_okw_offer_cas_gamble_idea
+				days = 270
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_cas_gamble_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_ruthless_war_production = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			date > 1940.6.1
+			NOT = { has_country_flag = GER_okw_offer_overdrive_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 49
+			has_stability > 0.35
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_overdrive_closed
+			add_political_power = -50
+			add_stability = -0.06
+			add_timed_idea = {
+				idea = GER_okw_offer_overdrive_idea
+				days = 240
+			}
+			GER_bop_shift_party_small = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_overdrive_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_night_assault_sturmtruppen = {
+		icon = GFX_decision_hol_draw_up_staff_plans
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			OR = {
+				has_global_flag = GER_weisung_nr_11
+				has_global_flag = GER_weisung_nr_21
+				has_war_with = SOV
+			}
+			NOT = { has_country_flag = GER_okw_offer_night_assault_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 39
+			command_power > 39
+		}
+		days_mission_timeout = 90
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_night_assault_closed
+			add_political_power = -40
+			add_command_power = -40
+			add_timed_idea = {
+				idea = GER_okw_offer_night_assault_idea
+				days = 180
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_night_assault_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_no_step_back_haltbefehl = {
+		icon = GFX_decision_generic_fortification
+		allowed = { original_tag = GER }
+		activation = {
+			has_war_with = SOV
+			OR = {
+				has_country_flag = GER_barbarossa_winter_shock_fired
+				surrender_progress > 0.02
+				date > 1941.10.1
+			}
+			NOT = { has_country_flag = GER_okw_offer_haltbefehl_closed }
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = SOV }
+		}
+		available = {
+			has_political_power > 49
+			command_power > 24
+		}
+		days_mission_timeout = 90
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_haltbefehl_closed
+			add_political_power = -50
+			add_command_power = -25
+			add_timed_idea = {
+				idea = GER_okw_offer_haltbefehl_idea
+				days = 270
+			}
+			GER_bop_shift_party_medium = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_haltbefehl_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_osttruppen_mass_levy = {
+		icon = GFX_decision_ger_military_buildup
+		allowed = { original_tag = GER }
+		activation = {
+			has_war_with = SOV
+			any_controlled_state = {
+				is_core_of = SOV
+				NOT = { is_core_of = GER }
+			}
+			NOT = { has_country_flag = GER_okw_offer_osttruppen_closed }
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = SOV }
+		}
+		available = {
+			has_political_power > 74
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_osttruppen_closed
+			add_political_power = -75
+			add_manpower = 180000
+			add_timed_idea = {
+				idea = GER_okw_offer_osttruppen_idea
+				days = 365
+			}
+			GER_bop_shift_wehrmacht_small = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_osttruppen_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	GER_okw_offer_endsieg_scorched_homeland = {
+		icon = GFX_decision_generic_scorched_earth
+		allowed = { original_tag = GER }
+		activation = {
+			has_war = yes
+			OR = {
+				surrender_progress > 0.05
+				has_global_flag = GER_weisung_nr_63
+				date > 1943.6.1
+			}
+			NOT = { has_country_flag = GER_okw_offer_nerobefehl_closed }
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		available = {
+			has_political_power > 49
+		}
+		days_mission_timeout = 120
+		is_good = yes
+		selectable_mission = yes
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = GER_okw_offer_nerobefehl_closed
+			add_political_power = -50
+			add_timed_idea = {
+				idea = GER_okw_offer_nerobefehl_idea
+				days = 365
+			}
+			GER_bop_shift_party_large = yes
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_okw_offer_expires_tt
+			hidden_effect = {
+				set_country_flag = GER_okw_offer_nerobefehl_closed
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
 GER_balance_of_power_category = {
 	GER_bop_empower_general_staff = {
 		icon = GFX_decision_hol_draw_up_staff_plans
