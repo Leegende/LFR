@@ -716,16 +716,16 @@ PixelShader =
 
 #ifdef MIO_LIGHT_SNOW
 			// Subtle snow dusting on farm/rural roofs only; keep walls clean and colorful
-			float vRoofMask = smoothstep( 0.52f, 0.90f, vUp );
-			float vLedgeFrost = smoothstep( 0.30f, 0.64f, vUp ) * 0.04f;
+			float vRoofMask = smoothstep( 0.46f, 0.86f, vUp );
+			float vLedgeFrost = smoothstep( 0.24f, 0.60f, vUp ) * 0.08f;
 			float vWallFrost = 0.0f;
-			float vRoofStrength = 0.24f;
+			float vRoofStrength = 0.42f;
 #else
-			// Harmonized LFR winter frost on upward-facing roofs/flat tops; keep facades & roof detail readable
-			float vRoofMask = smoothstep( 0.48f, 0.88f, vUp );
-			float vLedgeFrost = smoothstep( 0.26f, 0.60f, vUp ) * 0.06f;
+			// Harmonized LFR winter snow on upward-facing roofs/flat tops; keep facades & roof detail readable
+			float vRoofMask = smoothstep( 0.40f, 0.82f, vUp );
+			float vLedgeFrost = smoothstep( 0.20f, 0.56f, vUp ) * 0.14f;
 			float vWallFrost = 0.0f;
-			float vRoofStrength = 0.36f;
+			float vRoofStrength = 0.62f;
 #endif
 
 			float vDrift = 0.90f + 0.20f * SnowNoise2D( vPos.xz * 0.45f + float2( 5.1f, 13.7f ) );
@@ -733,9 +733,9 @@ PixelShader =
 
 			float vCover = saturate( vSnowAmount * max( vRoofMask * vRoofStrength * vDrift, max( vLedgeFrost, vWallFrost ) ) ) * vCamSnowFade;
 
-			float3 vMeshSnowColor = SNOW_COLOR * 0.70f;
+			float3 vMeshSnowColor = SNOW_COLOR * 0.85f;
 			vColor = lerp( vColor, vMeshSnowColor, vCover );
-			vNormal = SafeNormalize( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vCover * vRoofMask * 0.14f ), vNormal );
+			vNormal = SafeNormalize( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vCover * vRoofMask * 0.22f ), vNormal );
 
 			vSnowCover = vCover;
 			vSnowAlpha = vCover;
