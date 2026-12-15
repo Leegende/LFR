@@ -2,7 +2,7 @@ on_actions = {
 	on_startup = {
 		effect = {
 			set_global_flag = LFR_vp_names_v3_synced
-			every_state = { LFR_update_state_vp_names = yes }
+			LFR_init_startup_vp_names = yes
 			GER = {
 				LFR_starting_scripted_effect = yes
 				set_variable = { GER_okw_max_generals = 3 }
@@ -12,6 +12,7 @@ on_actions = {
 				set_variable = { level_four_days = 180 }
 				set_variable = { GER_appointment_remaining_days = 0 }
 				set_variable = { GER_appointed_generals = 0 }
+				set_variable = { GER_okw_synced_count = 0 }
 				set_variable = { GER_ascended_advisor_1 = 0 }
 				set_variable = { GER_ascended_advisor_2 = 0 }
 				set_variable = { GER_ascended_advisor_3 = 0 }
@@ -30,8 +31,8 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					FROM = { is_faction_leader = yes }
 					NOT = { is_in_faction = yes }
+					FROM = { is_faction_leader = yes }
 				}
 				FROM = {
 					add_to_faction = ROOT
@@ -41,54 +42,11 @@ on_actions = {
 	}
 	on_monthly_GER = {
 		effect = {
-			# Hoßbach / Reichskanzlei Conference (late 1937)
-			if = {
-				limit = {
-					date > 1937.10.1
-					NOT = { has_country_flag = GER_reichskanzlei_event_fired }
-				}
-				set_country_flag = GER_reichskanzlei_event_fired
-				country_event = { id = lfr_ger.2 days = 5 }
-			}
-			# MEFO Solvency Warning when rolling over deeply
-			if = {
-				limit = {
-					NOT = { has_country_flag = GER_mefo_redeemed }
-					NOT = { has_country_flag = GER_mefo_crisis_fired }
-					check_variable = { GER_mefo_bills_tier > 3 }
-				}
-				set_country_flag = GER_mefo_crisis_fired
-				country_event = { id = lfr_ger.3 days = 3 }
-			}
-			# Armaments Priority Conflict (1940+)
-			if = {
-				limit = {
-					date > 1940.6.1
-					has_war = yes
-					NOT = { has_country_flag = GER_armaments_rivalry_fired }
-				}
-				set_country_flag = GER_armaments_rivalry_fired
-				country_event = { id = lfr_ger.4 days = 7 }
-			}
-			# Barbarossa Winter Shock 1941/42 if Moscow has not fallen
-			if = {
-				limit = {
-					has_war_with = SOV
-					has_country_flag = GER_barbarossa_active
-					date > 1941.11.1
-					NOT = { has_country_flag = GER_barbarossa_winter_shock_fired }
-					NOT = {
-						209 = { is_controlled_by_ROOT_or_ally = yes }
-					}
-				}
-				set_country_flag = GER_barbarossa_winter_shock_fired
-				country_event = { id = lfr_ger.5 days = 2 }
-			}
 			# Westwall & Troops Morale Debate (late 1936)
 			if = {
 				limit = {
-					date > 1936.9.1
 					NOT = { has_country_flag = GER_westwall_debate_fired }
+					date > 1936.9.1
 				}
 				set_country_flag = GER_westwall_debate_fired
 				country_event = { id = lfr_ger.11 days = 4 }
@@ -96,59 +54,36 @@ on_actions = {
 			# Legion Condor Tactical Lessons (mid 1937)
 			if = {
 				limit = {
-					date > 1937.5.1
 					NOT = { has_country_flag = GER_condor_lessons_fired }
+					date > 1937.5.1
 				}
 				set_country_flag = GER_condor_lessons_fired
 				country_event = { id = lfr_ger.12 days = 6 }
 			}
-			# Fall of Paris Occupation Policy
+			# Hoßbach / Reichskanzlei Conference (late 1937)
 			if = {
 				limit = {
-					has_war_with = FRA
-					FRA = { has_capitulated = yes }
-					NOT = { has_country_flag = GER_paris_occupation_fired }
+					NOT = { has_country_flag = GER_reichskanzlei_event_fired }
+					date > 1937.10.1
 				}
-				set_country_flag = GER_paris_occupation_fired
-				country_event = { id = lfr_ger.13 days = 2 }
+				set_country_flag = GER_reichskanzlei_event_fired
+				country_event = { id = lfr_ger.2 days = 5 }
 			}
-			# Ost-Politik Dilemma once Germany controls deep Soviet states
+			# MEFO Solvency Warning when rolling over deeply
 			if = {
 				limit = {
-					has_war_with = SOV
-					NOT = { has_country_flag = GER_ostpolitik_event_fired }
-					OR = {
-						242 = { is_controlled_by_ROOT_or_ally = yes }
-						219 = { is_controlled_by_ROOT_or_ally = yes }
-					}
+					NOT = { has_country_flag = GER_mefo_crisis_fired }
+					NOT = { has_country_flag = GER_mefo_redeemed }
+					check_variable = { GER_mefo_bills_tier > 3 }
 				}
-				set_country_flag = GER_ostpolitik_event_fired
-				country_event = { id = lfr_ger.7 days = 4 }
-			}
-			# Barbarossa Strategic Priority Debate (Moscow vs Ukraine & Caucasus)
-			if = {
-				limit = {
-					has_war_with = SOV
-					NOT = { has_country_flag = GER_barbarossa_priority_debate_fired }
-				}
-				set_country_flag = GER_barbarossa_priority_debate_fired
-				country_event = { id = lfr_ger.16 days = 18 }
-			}
-			# T-34 Shock & Emergency Panzerkommission
-			if = {
-				limit = {
-					has_war_with = SOV
-					date > 1941.8.1
-					NOT = { has_country_flag = GER_t34_shock_fired }
-				}
-				set_country_flag = GER_t34_shock_fired
-				country_event = { id = lfr_ger.17 days = 5 }
+				set_country_flag = GER_mefo_crisis_fired
+				country_event = { id = lfr_ger.3 days = 3 }
 			}
 			# Heldenplatz & Austrian Cadres after Anschluss
 			if = {
 				limit = {
-					has_completed_focus = GER_anschluss
 					NOT = { has_country_flag = GER_heldenplatz_fired }
+					has_completed_focus = GER_anschluss
 				}
 				set_country_flag = GER_heldenplatz_fired
 				country_event = { id = lfr_ger.19 days = 7 }
@@ -156,111 +91,177 @@ on_actions = {
 			# Fall of Warsaw
 			if = {
 				limit = {
-					215 = { is_controlled_by_ROOT_or_ally = yes }
 					NOT = { has_country_flag = GER_warsaw_fallen_fired }
+					215 = { is_controlled_by_ROOT_or_ally = yes }
 				}
 				set_country_flag = GER_warsaw_fallen_fired
 				country_event = { id = lfr_ger.21 days = 2 }
 			}
-			# Sedan Sichelschnitt
+
+			# Wartime-only monthly checks (skipped in 1 check during peacetime)
 			if = {
-				limit = {
-					has_war_with = FRA
-					334 = { is_controlled_by_ROOT_or_ally = yes }
-					NOT = { has_country_flag = GER_sedan_event_fired }
+				limit = { has_war = yes }
+				# Armaments Priority Conflict (1940+)
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_armaments_rivalry_fired }
+						date > 1940.6.1
+					}
+					set_country_flag = GER_armaments_rivalry_fired
+					country_event = { id = lfr_ger.4 days = 7 }
 				}
-				set_country_flag = GER_sedan_event_fired
-				country_event = { id = lfr_ger.22 days = 1 }
-			}
-			# Hold Order Before Moscow (Dec 1941)
-			if = {
-				limit = {
-					has_war_with = SOV
-					date > 1941.12.1
-					NOT = { 209 = { is_controlled_by_ROOT_or_ally = yes } }
-					NOT = { has_country_flag = GER_hold_moscow_fired }
+				# Operation Walkure Crisis (Late War)
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_walkure_fired }
+						date > 1944.6.1
+						surrender_progress > 0.15
+					}
+					set_country_flag = GER_walkure_fired
+					country_event = { id = lfr_ger.29 days = 5 }
 				}
-				set_country_flag = GER_hold_moscow_fired
-				country_event = { id = lfr_ger.26 days = 3 }
-			}
-			# Operation Walkure Crisis (Late War)
-			if = {
-				limit = {
-					has_war = yes
-					date > 1944.6.1
-					surrender_progress > 0.15
-					NOT = { has_country_flag = GER_walkure_fired }
+				# Allied Bombing of the Ruhr
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_ruhr_bombing_event_fired }
+						date > 1942.6.1
+						has_war_with = ENG
+					}
+					set_country_flag = GER_ruhr_bombing_event_fired
+					country_event = { id = lfr_ger.35 days = 8 }
 				}
-				set_country_flag = GER_walkure_fired
-				country_event = { id = lfr_ger.29 days = 5 }
-			}
-			# Fall of Moscow Triumph
-			if = {
-				limit = {
-					has_war_with = SOV
-					209 = { is_controlled_by_ROOT_or_ally = yes }
-					NOT = { has_country_flag = GER_moscow_captured_event_fired }
+				# Western Front (France) checks
+				if = {
+					limit = { has_war_with = FRA }
+					# Fall of Paris Occupation Policy
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_paris_occupation_fired }
+							FRA = { has_capitulated = yes }
+						}
+						set_country_flag = GER_paris_occupation_fired
+						country_event = { id = lfr_ger.13 days = 2 }
+					}
+					# Sedan Sichelschnitt
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_sedan_event_fired }
+							334 = { is_controlled_by_ROOT_or_ally = yes }
+						}
+						set_country_flag = GER_sedan_event_fired
+						country_event = { id = lfr_ger.22 days = 1 }
+					}
 				}
-				set_country_flag = GER_moscow_captured_event_fired
-				country_event = { id = lfr_ger.30 days = 1 }
-			}
-			# Fall of Kiev Encirclement
-			if = {
-				limit = {
-					has_war_with = SOV
-					219 = { is_controlled_by_ROOT_or_ally = yes }
-					NOT = { has_country_flag = GER_kiev_captured_event_fired }
+				# Eastern Front (Soviet Union) checks
+				if = {
+					limit = { has_war_with = SOV }
+					# Barbarossa Strategic Priority Debate (Moscow vs Ukraine & Caucasus)
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_barbarossa_priority_debate_fired }
+						}
+						set_country_flag = GER_barbarossa_priority_debate_fired
+						country_event = { id = lfr_ger.16 days = 18 }
+					}
+					# T-34 Shock & Emergency Panzerkommission
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_t34_shock_fired }
+							date > 1941.8.1
+						}
+						set_country_flag = GER_t34_shock_fired
+						country_event = { id = lfr_ger.17 days = 5 }
+					}
+					# Barbarossa Winter Shock 1941/42 if Moscow has not fallen
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_barbarossa_winter_shock_fired }
+							has_country_flag = GER_barbarossa_active
+							date > 1941.11.1
+							NOT = {
+								209 = { is_controlled_by_ROOT_or_ally = yes }
+							}
+						}
+						set_country_flag = GER_barbarossa_winter_shock_fired
+						country_event = { id = lfr_ger.5 days = 2 }
+					}
+					# Hold Order Before Moscow (Dec 1941)
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_hold_moscow_fired }
+							date > 1941.12.1
+							NOT = { 209 = { is_controlled_by_ROOT_or_ally = yes } }
+						}
+						set_country_flag = GER_hold_moscow_fired
+						country_event = { id = lfr_ger.26 days = 3 }
+					}
+					# Ost-Politik Dilemma once Germany controls deep Soviet states
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_ostpolitik_event_fired }
+							OR = {
+								242 = { is_controlled_by_ROOT_or_ally = yes }
+								219 = { is_controlled_by_ROOT_or_ally = yes }
+							}
+						}
+						set_country_flag = GER_ostpolitik_event_fired
+						country_event = { id = lfr_ger.7 days = 4 }
+					}
+					# Fall of Moscow Triumph
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_moscow_captured_event_fired }
+							209 = { is_controlled_by_ROOT_or_ally = yes }
+						}
+						set_country_flag = GER_moscow_captured_event_fired
+						country_event = { id = lfr_ger.30 days = 1 }
+					}
+					# Fall of Kiev Encirclement
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_kiev_captured_event_fired }
+							219 = { is_controlled_by_ROOT_or_ally = yes }
+						}
+						set_country_flag = GER_kiev_captured_event_fired
+						country_event = { id = lfr_ger.41 days = 2 }
+					}
+					# Partisan Rail Sabotage in the East
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_partisan_rail_sabotage_fired }
+							date > 1942.1.1
+							242 = { is_controlled_by_ROOT_or_ally = yes }
+						}
+						set_country_flag = GER_partisan_rail_sabotage_fired
+						country_event = { id = lfr_ger.36 days = 10 }
+					}
+					# The 1942 Fuel Crisis
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_1942_fuel_crisis_fired }
+							date > 1942.3.1
+							NOT = { 15 = { is_controlled_by_ROOT_or_ally = yes } }
+						}
+						set_country_flag = GER_1942_fuel_crisis_fired
+						country_event = { id = lfr_ger.34 days = 6 }
+					}
+					# Crisis on the Volga (Late 1942+)
+					if = {
+						limit = {
+							NOT = { has_country_flag = GER_volga_crisis_fired }
+							date > 1942.10.1
+							NOT = { 271 = { is_controlled_by_ROOT_or_ally = yes } }
+						}
+						set_country_flag = GER_volga_crisis_fired
+						country_event = { id = lfr_ger.38 days = 5 }
+					}
 				}
-				set_country_flag = GER_kiev_captured_event_fired
-				country_event = { id = lfr_ger.41 days = 2 }
-			}
-			# The 1942 Fuel Crisis
-			if = {
-				limit = {
-					has_war_with = SOV
-					date > 1942.3.1
-					NOT = { 15 = { is_controlled_by_ROOT_or_ally = yes } }
-					NOT = { has_country_flag = GER_1942_fuel_crisis_fired }
-				}
-				set_country_flag = GER_1942_fuel_crisis_fired
-				country_event = { id = lfr_ger.34 days = 6 }
-			}
-			# Allied Bombing of the Ruhr
-			if = {
-				limit = {
-					has_war_with = ENG
-					date > 1942.6.1
-					NOT = { has_country_flag = GER_ruhr_bombing_event_fired }
-				}
-				set_country_flag = GER_ruhr_bombing_event_fired
-				country_event = { id = lfr_ger.35 days = 8 }
-			}
-			# Partisan Rail Sabotage in the East
-			if = {
-				limit = {
-					has_war_with = SOV
-					date > 1942.1.1
-					242 = { is_controlled_by_ROOT_or_ally = yes }
-					NOT = { has_country_flag = GER_partisan_rail_sabotage_fired }
-				}
-				set_country_flag = GER_partisan_rail_sabotage_fired
-				country_event = { id = lfr_ger.36 days = 10 }
-			}
-			# Crisis on the Volga (Late 1942+)
-			if = {
-				limit = {
-					has_war_with = SOV
-					date > 1942.10.1
-					NOT = { 271 = { is_controlled_by_ROOT_or_ally = yes } }
-					NOT = { has_country_flag = GER_volga_crisis_fired }
-				}
-				set_country_flag = GER_volga_crisis_fired
-				country_event = { id = lfr_ger.38 days = 5 }
 			}
 		}
 	}
 	on_daily_GER = {
 		effect = {
+			# One-time save-compatibility fallback if variables were not initialized on_startup
 			if = {
 				limit = {
 					NOT = { has_variable = level_one_days }
@@ -269,411 +270,432 @@ on_actions = {
 				set_variable = { level_two_days = 120 }
 				set_variable = { level_three_days = 150 }
 				set_variable = { level_four_days = 180 }
-			}
-			if = {
-				limit = {
-					NOT = { has_variable = GER_okw_max_generals }
+				if = {
+					limit = { NOT = { has_variable = GER_okw_max_generals } }
+					set_variable = { GER_okw_max_generals = 3 }
 				}
-				set_variable = { GER_okw_max_generals = 3 }
-			}
-			if = {
-				limit = {
-					NOT = { has_variable = GER_appointment_remaining_days }
-				}
-				set_variable = { GER_appointment_remaining_days = 0 }
-			}
-			# Count appointed OKW generals
-			set_variable = { GER_appointed_generals = 0 }
-			if = { limit = { has_country_flag = GER_dietrich_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_guderian_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_model_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_kluge_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_student_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_kesselring_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			if = { limit = { has_country_flag = GER_milch_selected } add_to_variable = { GER_appointed_generals = 1 } }
-			GER_sync_okw_inlay_slots = yes
-
-			# Appointment cooldown & available slot logic
-			if = {
-				limit = { has_country_flag = GER_general_appointment_pending }
 				if = {
 					limit = { NOT = { has_variable = GER_appointment_remaining_days } }
-					set_variable = { GER_appointment_remaining_days = 90 }
-				}
-				add_to_variable = { GER_appointment_remaining_days = -1 }
-				if = {
-					limit = { check_variable = { GER_appointment_remaining_days < 1 } }
-					clr_country_flag = GER_general_appointment_pending
 					set_variable = { GER_appointment_remaining_days = 0 }
-					if = {
-						limit = { check_variable = { GER_appointed_generals < GER_okw_max_generals } }
-						set_country_flag = GER_general_appointment_available
-					}
-				}
-			}
-			if = {
-				limit = {
-					has_completed_focus = GER_appoint_the_okw
-					check_variable = { GER_appointment_remaining_days < 1 }
-					check_variable = { GER_appointed_generals < GER_okw_max_generals }
-					NOT = { has_country_flag = GER_general_appointment_pending }
-				}
-				set_country_flag = GER_general_appointment_available
-			}
-			if = {
-				limit = {
-					check_variable = { var = GER_appointed_generals value = GER_okw_max_generals compare = greater_than_or_equals }
-				}
-				clr_country_flag = GER_general_appointment_available
-				clr_country_flag = GER_general_appointment_pending
-			}
-
-			# Sepp Dietrich progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_sepp_dietrich }
-				if = {
-					limit = { NOT = { has_variable = GER_dietrich_days } }
-					set_variable = { GER_dietrich_days = 0 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_country_flag = GER_dietrich_1
-							has_country_flag = GER_dietrich_2
-							has_country_flag = GER_dietrich_3
-							has_country_flag = GER_dietrich_4
-						}
-					}
-					add_to_variable = { GER_dietrich_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_dietrich_1 check_variable = { GER_dietrich_days > level_one_days } }
-						clr_country_flag = GER_dietrich_1
-						set_country_flag = GER_dietrich_2
-						complete_national_focus = GER_dietrich_1
-						country_event = { id = germany.102 }
-						set_variable = { GER_dietrich_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_dietrich_2 check_variable = { GER_dietrich_days > level_two_days } }
-						clr_country_flag = GER_dietrich_2
-						set_country_flag = GER_dietrich_3
-						complete_national_focus = GER_dietrich_2
-						country_event = { id = germany.103 }
-						set_variable = { GER_dietrich_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_dietrich_3 check_variable = { GER_dietrich_days > level_three_days } }
-						clr_country_flag = GER_dietrich_3
-						set_country_flag = GER_dietrich_4
-						complete_national_focus = GER_dietrich_3
-						country_event = { id = germany.104 }
-						set_variable = { GER_dietrich_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_dietrich_4 check_variable = { GER_dietrich_days > level_four_days } }
-						clr_country_flag = GER_dietrich_4
-						complete_national_focus = GER_dietrich_4
-						set_variable = { GER_dietrich_days = 0 }
-					}
 				}
 			}
 
-			# Heinz Guderian progression
+			# All OKW appointment & progression logic is gated on GER_appoint_the_okw
 			if = {
-				limit = { has_completed_focus = GER_appoint_heinz_guderian }
-				if = {
-					limit = { NOT = { has_variable = GER_guderian_days } }
-					set_variable = { GER_guderian_days = 0 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_country_flag = GER_guderian_1
-							has_country_flag = GER_guderian_2
-							has_country_flag = GER_guderian_3
-							has_country_flag = GER_guderian_4
-						}
-					}
-					add_to_variable = { GER_guderian_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_guderian_1 check_variable = { GER_guderian_days > level_one_days } }
-						clr_country_flag = GER_guderian_1
-						set_country_flag = GER_guderian_2
-						complete_national_focus = GER_guderian_1
-						country_event = { id = germany.106 }
-						set_variable = { GER_guderian_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_guderian_2 check_variable = { GER_guderian_days > level_two_days } }
-						clr_country_flag = GER_guderian_2
-						set_country_flag = GER_guderian_3
-						complete_national_focus = GER_guderian_2
-						country_event = { id = germany.107 }
-						set_variable = { GER_guderian_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_guderian_3 check_variable = { GER_guderian_days > level_three_days } }
-						clr_country_flag = GER_guderian_3
-						set_country_flag = GER_guderian_4
-						complete_national_focus = GER_guderian_3
-						country_event = { id = germany.108 }
-						set_variable = { GER_guderian_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_guderian_4 check_variable = { GER_guderian_days > level_four_days } }
-						clr_country_flag = GER_guderian_4
-						complete_national_focus = GER_guderian_4
-						set_variable = { GER_guderian_days = 0 }
-					}
-				}
-			}
+				limit = { has_completed_focus = GER_appoint_the_okw }
 
-			# Walter Model progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_walter_model }
-				if = {
-					limit = { NOT = { has_variable = GER_model_days } }
-					set_variable = { GER_model_days = 0 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_country_flag = GER_model_1
-							has_country_flag = GER_model_2
-							has_country_flag = GER_model_3
-							has_country_flag = GER_model_4
-						}
-					}
-					add_to_variable = { GER_model_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_model_1 check_variable = { GER_model_days > level_one_days } }
-						clr_country_flag = GER_model_1
-						set_country_flag = GER_model_2
-						complete_national_focus = GER_model_1
-						country_event = { id = germany.110 }
-						set_variable = { GER_model_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_model_2 check_variable = { GER_model_days > level_two_days } }
-						clr_country_flag = GER_model_2
-						set_country_flag = GER_model_3
-						complete_national_focus = GER_model_2
-						country_event = { id = germany.111 }
-						set_variable = { GER_model_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_model_3 check_variable = { GER_model_days > level_three_days } }
-						clr_country_flag = GER_model_3
-						set_country_flag = GER_model_4
-						complete_national_focus = GER_model_3
-						country_event = { id = germany.112 }
-						set_variable = { GER_model_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_model_4 check_variable = { GER_model_days > level_four_days } }
-						clr_country_flag = GER_model_4
-						complete_national_focus = GER_model_4
-						set_variable = { GER_model_days = 0 }
-					}
-				}
-			}
+				# Count appointed OKW generals
+				set_variable = { GER_appointed_generals = 0 }
+				if = { limit = { has_country_flag = GER_dietrich_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_guderian_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_model_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_kluge_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_student_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_kesselring_selected } add_to_variable = { GER_appointed_generals = 1 } }
+				if = { limit = { has_country_flag = GER_milch_selected } add_to_variable = { GER_appointed_generals = 1 } }
 
-			# Guenther von Kluge progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_guenther_von_kluge }
-				if = {
-					limit = { NOT = { has_variable = GER_kluge_days } }
-					set_variable = { GER_kluge_days = 0 }
-				}
+				# Sync inlay slots only when appointed general count changes
 				if = {
 					limit = {
-						OR = {
-							has_country_flag = GER_kluge_1
-							has_country_flag = GER_kluge_2
-							has_country_flag = GER_kluge_3
-							has_country_flag = GER_kluge_4
-						}
+						check_variable = { GER_appointed_generals > 0 }
+						NOT = { check_variable = { GER_okw_synced_count = GER_appointed_generals } }
 					}
-					add_to_variable = { GER_kluge_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_kluge_1 check_variable = { GER_kluge_days > level_one_days } }
-						clr_country_flag = GER_kluge_1
-						set_country_flag = GER_kluge_2
-						complete_national_focus = GER_kluge_1
-						country_event = { id = germany.114 }
-						set_variable = { GER_kluge_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kluge_2 check_variable = { GER_kluge_days > level_two_days } }
-						clr_country_flag = GER_kluge_2
-						set_country_flag = GER_kluge_3
-						complete_national_focus = GER_kluge_2
-						country_event = { id = germany.115 }
-						set_variable = { GER_kluge_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kluge_3 check_variable = { GER_kluge_days > level_three_days } }
-						clr_country_flag = GER_kluge_3
-						set_country_flag = GER_kluge_4
-						complete_national_focus = GER_kluge_3
-						country_event = { id = germany.116 }
-						set_variable = { GER_kluge_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kluge_4 check_variable = { GER_kluge_days > level_four_days } }
-						clr_country_flag = GER_kluge_4
-						complete_national_focus = GER_kluge_4
-						set_variable = { GER_kluge_days = 0 }
-					}
+					GER_sync_okw_inlay_slots = yes
+					set_variable = { GER_okw_synced_count = GER_appointed_generals }
 				}
-			}
 
-			# Kurt Student progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_kurt_student }
+				# Appointment cooldown & available slot logic
 				if = {
-					limit = { NOT = { has_variable = GER_student_days } }
-					set_variable = { GER_student_days = 0 }
+					limit = { has_country_flag = GER_general_appointment_pending }
+					if = {
+						limit = { NOT = { has_variable = GER_appointment_remaining_days } }
+						set_variable = { GER_appointment_remaining_days = 90 }
+					}
+					add_to_variable = { GER_appointment_remaining_days = -1 }
+					if = {
+						limit = { check_variable = { GER_appointment_remaining_days < 1 } }
+						clr_country_flag = GER_general_appointment_pending
+						set_variable = { GER_appointment_remaining_days = 0 }
+						if = {
+							limit = { check_variable = { GER_appointed_generals < GER_okw_max_generals } }
+							set_country_flag = GER_general_appointment_available
+						}
+					}
 				}
 				if = {
 					limit = {
-						OR = {
-							has_country_flag = GER_student_1
-							has_country_flag = GER_student_2
-							has_country_flag = GER_student_3
-							has_country_flag = GER_student_4
-						}
+						check_variable = { var = GER_appointed_generals value = GER_okw_max_generals compare = greater_than_or_equals }
 					}
-					add_to_variable = { GER_student_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_student_1 check_variable = { GER_student_days > level_one_days } }
-						clr_country_flag = GER_student_1
-						set_country_flag = GER_student_2
-						complete_national_focus = GER_student_1
-						country_event = { id = germany.118 }
-						set_variable = { GER_student_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_student_2 check_variable = { GER_student_days > level_two_days } }
-						clr_country_flag = GER_student_2
-						set_country_flag = GER_student_3
-						complete_national_focus = GER_student_2
-						country_event = { id = germany.119 }
-						set_variable = { GER_student_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_student_3 check_variable = { GER_student_days > level_three_days } }
-						clr_country_flag = GER_student_3
-						set_country_flag = GER_student_4
-						complete_national_focus = GER_student_3
-						country_event = { id = germany.120 }
-						set_variable = { GER_student_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_student_4 check_variable = { GER_student_days > level_four_days } }
-						clr_country_flag = GER_student_4
-						complete_national_focus = GER_student_4
-						set_variable = { GER_student_days = 0 }
-					}
+					clr_country_flag = GER_general_appointment_available
+					clr_country_flag = GER_general_appointment_pending
 				}
-			}
+				else_if = {
+					limit = {
+						NOT = { has_country_flag = GER_general_appointment_pending }
+						check_variable = { GER_appointment_remaining_days < 1 }
+					}
+					set_country_flag = GER_general_appointment_available
+				}
 
-			# Albert Kesselring progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_albert_kesselring }
+				# General progression (skipped entirely when 0 generals are appointed)
 				if = {
-					limit = { NOT = { has_variable = GER_kesselring_days } }
-					set_variable = { GER_kesselring_days = 0 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_country_flag = GER_kesselring_1
-							has_country_flag = GER_kesselring_2
-							has_country_flag = GER_kesselring_3
-							has_country_flag = GER_kesselring_4
-						}
-					}
-					add_to_variable = { GER_kesselring_days = 1 }
-					if = {
-						limit = { has_country_flag = GER_kesselring_1 check_variable = { GER_kesselring_days > level_one_days } }
-						clr_country_flag = GER_kesselring_1
-						set_country_flag = GER_kesselring_2
-						complete_national_focus = GER_kesselring_1
-						country_event = { id = germany.122 }
-						set_variable = { GER_kesselring_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kesselring_2 check_variable = { GER_kesselring_days > level_two_days } }
-						clr_country_flag = GER_kesselring_2
-						set_country_flag = GER_kesselring_3
-						complete_national_focus = GER_kesselring_2
-						country_event = { id = germany.123 }
-						set_variable = { GER_kesselring_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kesselring_3 check_variable = { GER_kesselring_days > level_three_days } }
-						clr_country_flag = GER_kesselring_3
-						set_country_flag = GER_kesselring_4
-						complete_national_focus = GER_kesselring_3
-						country_event = { id = germany.124 }
-						set_variable = { GER_kesselring_days = 0 }
-					}
-					else_if = {
-						limit = { has_country_flag = GER_kesselring_4 check_variable = { GER_kesselring_days > level_four_days } }
-						clr_country_flag = GER_kesselring_4
-						complete_national_focus = GER_kesselring_4
-						set_variable = { GER_kesselring_days = 0 }
-					}
-				}
-			}
+					limit = { check_variable = { GER_appointed_generals > 0 } }
 
-			# Erhard Milch progression
-			if = {
-				limit = { has_completed_focus = GER_appoint_erhard_milch }
-				if = {
-					limit = { NOT = { has_variable = GER_milch_days } }
-					set_variable = { GER_milch_days = 0 }
-				}
-				if = {
-					limit = {
-						OR = {
-							has_country_flag = GER_milch_1
-							has_country_flag = GER_milch_2
-							has_country_flag = GER_milch_3
-							has_country_flag = GER_milch_4
+					# Sepp Dietrich progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_sepp_dietrich }
+						if = {
+							limit = { has_country_flag = GER_dietrich_1 }
+							add_to_variable = { GER_dietrich_days = 1 }
+							if = {
+								limit = { check_variable = { GER_dietrich_days > level_one_days } }
+								clr_country_flag = GER_dietrich_1
+								set_country_flag = GER_dietrich_2
+								complete_national_focus = GER_dietrich_1
+								country_event = { id = germany.102 }
+								set_variable = { GER_dietrich_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_dietrich_2 }
+							add_to_variable = { GER_dietrich_days = 1 }
+							if = {
+								limit = { check_variable = { GER_dietrich_days > level_two_days } }
+								clr_country_flag = GER_dietrich_2
+								set_country_flag = GER_dietrich_3
+								complete_national_focus = GER_dietrich_2
+								country_event = { id = germany.103 }
+								set_variable = { GER_dietrich_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_dietrich_3 }
+							add_to_variable = { GER_dietrich_days = 1 }
+							if = {
+								limit = { check_variable = { GER_dietrich_days > level_three_days } }
+								clr_country_flag = GER_dietrich_3
+								set_country_flag = GER_dietrich_4
+								complete_national_focus = GER_dietrich_3
+								country_event = { id = germany.104 }
+								set_variable = { GER_dietrich_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_dietrich_4 }
+							add_to_variable = { GER_dietrich_days = 1 }
+							if = {
+								limit = { check_variable = { GER_dietrich_days > level_four_days } }
+								clr_country_flag = GER_dietrich_4
+								complete_national_focus = GER_dietrich_4
+								set_variable = { GER_dietrich_days = 0 }
+							}
 						}
 					}
-					add_to_variable = { GER_milch_days = 1 }
+
+					# Heinz Guderian progression
 					if = {
-						limit = { has_country_flag = GER_milch_1 check_variable = { GER_milch_days > level_one_days } }
-						clr_country_flag = GER_milch_1
-						set_country_flag = GER_milch_2
-						complete_national_focus = GER_milch_1
-						country_event = { id = germany.126 }
-						set_variable = { GER_milch_days = 0 }
+						limit = { has_completed_focus = GER_appoint_heinz_guderian }
+						if = {
+							limit = { has_country_flag = GER_guderian_1 }
+							add_to_variable = { GER_guderian_days = 1 }
+							if = {
+								limit = { check_variable = { GER_guderian_days > level_one_days } }
+								clr_country_flag = GER_guderian_1
+								set_country_flag = GER_guderian_2
+								complete_national_focus = GER_guderian_1
+								country_event = { id = germany.106 }
+								set_variable = { GER_guderian_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_guderian_2 }
+							add_to_variable = { GER_guderian_days = 1 }
+							if = {
+								limit = { check_variable = { GER_guderian_days > level_two_days } }
+								clr_country_flag = GER_guderian_2
+								set_country_flag = GER_guderian_3
+								complete_national_focus = GER_guderian_2
+								country_event = { id = germany.107 }
+								set_variable = { GER_guderian_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_guderian_3 }
+							add_to_variable = { GER_guderian_days = 1 }
+							if = {
+								limit = { check_variable = { GER_guderian_days > level_three_days } }
+								clr_country_flag = GER_guderian_3
+								set_country_flag = GER_guderian_4
+								complete_national_focus = GER_guderian_3
+								country_event = { id = germany.108 }
+								set_variable = { GER_guderian_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_guderian_4 }
+							add_to_variable = { GER_guderian_days = 1 }
+							if = {
+								limit = { check_variable = { GER_guderian_days > level_four_days } }
+								clr_country_flag = GER_guderian_4
+								complete_national_focus = GER_guderian_4
+								set_variable = { GER_guderian_days = 0 }
+							}
+						}
 					}
-					else_if = {
-						limit = { has_country_flag = GER_milch_2 check_variable = { GER_milch_days > level_two_days } }
-						clr_country_flag = GER_milch_2
-						set_country_flag = GER_milch_3
-						complete_national_focus = GER_milch_2
-						country_event = { id = germany.127 }
-						set_variable = { GER_milch_days = 0 }
+
+					# Walter Model progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_walter_model }
+						if = {
+							limit = { has_country_flag = GER_model_1 }
+							add_to_variable = { GER_model_days = 1 }
+							if = {
+								limit = { check_variable = { GER_model_days > level_one_days } }
+								clr_country_flag = GER_model_1
+								set_country_flag = GER_model_2
+								complete_national_focus = GER_model_1
+								country_event = { id = germany.110 }
+								set_variable = { GER_model_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_model_2 }
+							add_to_variable = { GER_model_days = 1 }
+							if = {
+								limit = { check_variable = { GER_model_days > level_two_days } }
+								clr_country_flag = GER_model_2
+								set_country_flag = GER_model_3
+								complete_national_focus = GER_model_2
+								country_event = { id = germany.111 }
+								set_variable = { GER_model_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_model_3 }
+							add_to_variable = { GER_model_days = 1 }
+							if = {
+								limit = { check_variable = { GER_model_days > level_three_days } }
+								clr_country_flag = GER_model_3
+								set_country_flag = GER_model_4
+								complete_national_focus = GER_model_3
+								country_event = { id = germany.112 }
+								set_variable = { GER_model_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_model_4 }
+							add_to_variable = { GER_model_days = 1 }
+							if = {
+								limit = { check_variable = { GER_model_days > level_four_days } }
+								clr_country_flag = GER_model_4
+								complete_national_focus = GER_model_4
+								set_variable = { GER_model_days = 0 }
+							}
+						}
 					}
-					else_if = {
-						limit = { has_country_flag = GER_milch_3 check_variable = { GER_milch_days > level_three_days } }
-						clr_country_flag = GER_milch_3
-						set_country_flag = GER_milch_4
-						complete_national_focus = GER_milch_3
-						country_event = { id = germany.128 }
-						set_variable = { GER_milch_days = 0 }
+
+					# Guenther von Kluge progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_guenther_von_kluge }
+						if = {
+							limit = { has_country_flag = GER_kluge_1 }
+							add_to_variable = { GER_kluge_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kluge_days > level_one_days } }
+								clr_country_flag = GER_kluge_1
+								set_country_flag = GER_kluge_2
+								complete_national_focus = GER_kluge_1
+								country_event = { id = germany.114 }
+								set_variable = { GER_kluge_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kluge_2 }
+							add_to_variable = { GER_kluge_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kluge_days > level_two_days } }
+								clr_country_flag = GER_kluge_2
+								set_country_flag = GER_kluge_3
+								complete_national_focus = GER_kluge_2
+								country_event = { id = germany.115 }
+								set_variable = { GER_kluge_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kluge_3 }
+							add_to_variable = { GER_kluge_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kluge_days > level_three_days } }
+								clr_country_flag = GER_kluge_3
+								set_country_flag = GER_kluge_4
+								complete_national_focus = GER_kluge_3
+								country_event = { id = germany.116 }
+								set_variable = { GER_kluge_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kluge_4 }
+							add_to_variable = { GER_kluge_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kluge_days > level_four_days } }
+								clr_country_flag = GER_kluge_4
+								complete_national_focus = GER_kluge_4
+								set_variable = { GER_kluge_days = 0 }
+							}
+						}
 					}
-					else_if = {
-						limit = { has_country_flag = GER_milch_4 check_variable = { GER_milch_days > level_four_days } }
-						clr_country_flag = GER_milch_4
-						complete_national_focus = GER_milch_4
-						set_variable = { GER_milch_days = 0 }
+
+					# Kurt Student progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_kurt_student }
+						if = {
+							limit = { has_country_flag = GER_student_1 }
+							add_to_variable = { GER_student_days = 1 }
+							if = {
+								limit = { check_variable = { GER_student_days > level_one_days } }
+								clr_country_flag = GER_student_1
+								set_country_flag = GER_student_2
+								complete_national_focus = GER_student_1
+								country_event = { id = germany.118 }
+								set_variable = { GER_student_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_student_2 }
+							add_to_variable = { GER_student_days = 1 }
+							if = {
+								limit = { check_variable = { GER_student_days > level_two_days } }
+								clr_country_flag = GER_student_2
+								set_country_flag = GER_student_3
+								complete_national_focus = GER_student_2
+								country_event = { id = germany.119 }
+								set_variable = { GER_student_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_student_3 }
+							add_to_variable = { GER_student_days = 1 }
+							if = {
+								limit = { check_variable = { GER_student_days > level_three_days } }
+								clr_country_flag = GER_student_3
+								set_country_flag = GER_student_4
+								complete_national_focus = GER_student_3
+								country_event = { id = germany.120 }
+								set_variable = { GER_student_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_student_4 }
+							add_to_variable = { GER_student_days = 1 }
+							if = {
+								limit = { check_variable = { GER_student_days > level_four_days } }
+								clr_country_flag = GER_student_4
+								complete_national_focus = GER_student_4
+								set_variable = { GER_student_days = 0 }
+							}
+						}
+					}
+
+					# Albert Kesselring progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_albert_kesselring }
+						if = {
+							limit = { has_country_flag = GER_kesselring_1 }
+							add_to_variable = { GER_kesselring_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kesselring_days > level_one_days } }
+								clr_country_flag = GER_kesselring_1
+								set_country_flag = GER_kesselring_2
+								complete_national_focus = GER_kesselring_1
+								country_event = { id = germany.122 }
+								set_variable = { GER_kesselring_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kesselring_2 }
+							add_to_variable = { GER_kesselring_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kesselring_days > level_two_days } }
+								clr_country_flag = GER_kesselring_2
+								set_country_flag = GER_kesselring_3
+								complete_national_focus = GER_kesselring_2
+								country_event = { id = germany.123 }
+								set_variable = { GER_kesselring_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kesselring_3 }
+							add_to_variable = { GER_kesselring_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kesselring_days > level_three_days } }
+								clr_country_flag = GER_kesselring_3
+								set_country_flag = GER_kesselring_4
+								complete_national_focus = GER_kesselring_3
+								country_event = { id = germany.124 }
+								set_variable = { GER_kesselring_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_kesselring_4 }
+							add_to_variable = { GER_kesselring_days = 1 }
+							if = {
+								limit = { check_variable = { GER_kesselring_days > level_four_days } }
+								clr_country_flag = GER_kesselring_4
+								complete_national_focus = GER_kesselring_4
+								set_variable = { GER_kesselring_days = 0 }
+							}
+						}
+					}
+
+					# Erhard Milch progression
+					if = {
+						limit = { has_completed_focus = GER_appoint_erhard_milch }
+						if = {
+							limit = { has_country_flag = GER_milch_1 }
+							add_to_variable = { GER_milch_days = 1 }
+							if = {
+								limit = { check_variable = { GER_milch_days > level_one_days } }
+								clr_country_flag = GER_milch_1
+								set_country_flag = GER_milch_2
+								complete_national_focus = GER_milch_1
+								country_event = { id = germany.126 }
+								set_variable = { GER_milch_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_milch_2 }
+							add_to_variable = { GER_milch_days = 1 }
+							if = {
+								limit = { check_variable = { GER_milch_days > level_two_days } }
+								clr_country_flag = GER_milch_2
+								set_country_flag = GER_milch_3
+								complete_national_focus = GER_milch_2
+								country_event = { id = germany.127 }
+								set_variable = { GER_milch_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_milch_3 }
+							add_to_variable = { GER_milch_days = 1 }
+							if = {
+								limit = { check_variable = { GER_milch_days > level_three_days } }
+								clr_country_flag = GER_milch_3
+								set_country_flag = GER_milch_4
+								complete_national_focus = GER_milch_3
+								country_event = { id = germany.128 }
+								set_variable = { GER_milch_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = GER_milch_4 }
+							add_to_variable = { GER_milch_days = 1 }
+							if = {
+								limit = { check_variable = { GER_milch_days > level_four_days } }
+								clr_country_flag = GER_milch_4
+								complete_national_focus = GER_milch_4
+								set_variable = { GER_milch_days = 0 }
+							}
+						}
 					}
 				}
 			}

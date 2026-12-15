@@ -28,38 +28,38 @@ on_actions = {
 			if = {
 				limit = {
 					FROM.FROM = { state = 232 }
+					NOT = { has_global_flag = LFR_crimea_captured_event_fired }
 					ROOT = {
+						has_war_with = SOV
 						OR = {
 							original_tag = GER
 							is_in_faction_with = GER
 						}
-						has_war_with = SOV
 					}
-					NOT = { has_global_flag = LFR_crimea_captured_event_fired }
 				}
 				set_global_flag = LFR_crimea_captured_event_fired
 				GER = { country_event = { id = lfr_hist.1 days = 1 } }
 				SOV = { country_event = { id = lfr_hist.2 days = 1 } }
 			}
 			# Stalingrad falls or is contested
-			if = {
+			else_if = {
 				limit = {
 					FROM.FROM = { state = 271 }
+					NOT = { has_global_flag = LFR_stalingrad_captured_event_fired }
 					ROOT = {
+						has_war_with = SOV
 						OR = {
 							original_tag = GER
 							is_in_faction_with = GER
 						}
-						has_war_with = SOV
 					}
-					NOT = { has_global_flag = LFR_stalingrad_captured_event_fired }
 				}
 				set_global_flag = LFR_stalingrad_captured_event_fired
 				GER = { country_event = { id = lfr_hist.3 days = 1 } }
 				SOV = { country_event = { id = lfr_hist.4 days = 1 } }
 			}
 			# Kursk Salient clash
-			if = {
+			else_if = {
 				limit = {
 					FROM.FROM = {
 						OR = {
@@ -67,14 +67,14 @@ on_actions = {
 							state = 273
 						}
 					}
+					NOT = { has_global_flag = LFR_kursk_clash_event_fired }
 					ROOT = {
+						has_war_with = SOV
 						OR = {
 							original_tag = GER
 							is_in_faction_with = GER
 						}
-						has_war_with = SOV
 					}
-					NOT = { has_global_flag = LFR_kursk_clash_event_fired }
 				}
 				set_global_flag = LFR_kursk_clash_event_fired
 				GER = { country_event = { id = lfr_hist.5 days = 1 } }
