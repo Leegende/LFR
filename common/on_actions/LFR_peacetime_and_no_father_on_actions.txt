@@ -1,0 +1,174 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						original_tag = GER
+						original_tag = ITA
+						original_tag = ENG
+						original_tag = SOV
+						original_tag = DMZ
+						has_idea = father_check
+					}
+				}
+				add_ideas = father_check
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = peacetime_training_rule
+						option = ENABLED
+					}
+				}
+				every_country = {
+					limit = {
+						NOT = {
+							original_tag = DMZ
+							has_idea = peacetime_training_spirit
+						}
+						has_war = no
+					}
+					add_ideas = peacetime_training_spirit
+				}
+			}
+		}
+	}
+
+	on_send_volunteers = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = peacetime_training_spirit
+					date > 1939.06.01
+					original_tag = SPR
+				}
+				remove_ideas = peacetime_training_spirit
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = peacetime_training_rule
+						option = ENABLED
+					}
+					NOT = {
+						original_tag = DMZ
+						has_idea = peacetime_training_spirit
+					}
+					has_war = no
+				}
+				add_ideas = peacetime_training_spirit
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = peacetime_training_rule
+						option = ENABLED
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								original_tag = DMZ
+								has_idea = peacetime_training_spirit
+							}
+							has_war = no
+						}
+					}
+					ROOT = {
+						add_ideas = peacetime_training_spirit
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							NOT = {
+								original_tag = DMZ
+								has_idea = peacetime_training_spirit
+							}
+							has_war = no
+						}
+					}
+					FROM = {
+						add_ideas = peacetime_training_spirit
+					}
+				}
+			}
+		}
+	}
+
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						original_tag = GER
+						original_tag = ITA
+						original_tag = ENG
+						original_tag = SOV
+						original_tag = DMZ
+						has_idea = father_check
+					}
+				}
+				add_ideas = father_check
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = peacetime_training_rule
+						option = ENABLED
+					}
+					NOT = {
+						original_tag = DMZ
+						has_idea = peacetime_training_spirit
+					}
+					has_war = no
+				}
+				add_ideas = peacetime_training_spirit
+			}
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						original_tag = GER
+						original_tag = ITA
+						original_tag = ENG
+						original_tag = SOV
+						original_tag = DMZ
+						has_idea = father_check
+					}
+				}
+				add_ideas = father_check
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = peacetime_training_rule
+						option = ENABLED
+					}
+					NOT = {
+						original_tag = DMZ
+						has_idea = peacetime_training_spirit
+					}
+					has_war = no
+				}
+				add_ideas = peacetime_training_spirit
+			}
+		}
+	}
+}
