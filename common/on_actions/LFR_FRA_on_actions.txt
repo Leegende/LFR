@@ -1,3 +1,7 @@
+###########################################################################
+# LFR - France (FRA) - On Actions
+# Clean, forgiving monthly updates + historical milestone events + Free France
+###########################################################################
 on_actions = {
 	on_startup = {
 		effect = {
@@ -12,44 +16,47 @@ on_actions = {
 	on_monthly_FRA = {
 		effect = {
 			if = {
-				limit = { has_country_flag = fra_setup_done NOT = { has_country_flag = fra_free_france } }
+				limit = { has_country_flag = fra_setup_done }
 				fra_month = yes
 				if = {
-					limit = { check_variable = { fra_confidence < 1 } NOT = { has_country_flag = fra_cabinet_cd } }
-					set_country_flag = { flag = fra_cabinet_cd days = 45 value = 1 }
-					country_event = { id = lfr_fra.10 days = 1 }
-				}
-				if = {
-					limit = { check_variable = { fra_unrest > 74 } NOT = { has_country_flag = fra_strike_cd } }
-					set_country_flag = { flag = fra_strike_cd days = 120 value = 1 }
-					country_event = { id = lfr_fra.11 days = 3 }
-				}
-				if = {
-					limit = { check_variable = { fra_gold < 1500 } NOT = { has_country_flag = fra_capital_flight } }
-					set_country_flag = fra_capital_flight
-					country_event = { id = lfr_fra.12 days = 2 }
-				}
-				if = {
-					limit = { date > 1936.4.20 NOT = { has_country_flag = fra_ev_vote } }
-					set_country_flag = fra_ev_vote
-					country_event = { id = lfr_fra.6 days = 5 }
-				}
-				if = {
-					limit = { date > 1938.9.25 NOT = { has_country_flag = fra_ev_munich } NOT = { has_war = yes } }
-					set_country_flag = fra_ev_munich
-					country_event = { id = lfr_fra.7 days = 5 }
-				}
-				if = {
-					limit = { has_war_with = GER }
+					limit = { NOT = { has_country_flag = fra_free_france } }
 					if = {
-						limit = { NOT = { has_country_flag = fra_ev_gamelin } }
-						set_country_flag = fra_ev_gamelin
-						country_event = { id = lfr_fra.13 days = 25 }
+						limit = { check_variable = { fra_confidence < 1 } NOT = { has_country_flag = fra_cabinet_cd } NOT = { has_completed_focus = FRA_union_sacree } }
+						set_country_flag = { flag = fra_cabinet_cd days = 90 value = 1 }
+						country_event = { id = lfr_fra.10 days = 1 }
 					}
 					if = {
-						limit = { date > 1940.1.1 surrender_progress < 0.05 NOT = { has_country_flag = fra_ev_mechelen } }
-						set_country_flag = fra_ev_mechelen
-						country_event = { id = lfr_fra.14 days = 9 }
+						limit = { check_variable = { fra_unrest > 79 } NOT = { has_country_flag = fra_strike_cd } NOT = { has_completed_focus = FRA_union_sacree } }
+						set_country_flag = { flag = fra_strike_cd days = 150 value = 1 }
+						country_event = { id = lfr_fra.11 days = 3 }
+					}
+					if = {
+						limit = { check_variable = { fra_gold < 1200 } NOT = { has_country_flag = fra_capital_flight } }
+						set_country_flag = fra_capital_flight
+						country_event = { id = lfr_fra.12 days = 2 }
+					}
+					if = {
+						limit = { date > 1936.4.20 NOT = { has_country_flag = fra_ev_vote } }
+						set_country_flag = fra_ev_vote
+						country_event = { id = lfr_fra.6 days = 5 }
+					}
+					if = {
+						limit = { date > 1938.9.25 NOT = { has_country_flag = fra_ev_munich } NOT = { has_war = yes } }
+						set_country_flag = fra_ev_munich
+						country_event = { id = lfr_fra.7 days = 5 }
+					}
+					if = {
+						limit = { has_war_with = GER }
+						if = {
+							limit = { NOT = { has_country_flag = fra_ev_gamelin } }
+							set_country_flag = fra_ev_gamelin
+							country_event = { id = lfr_fra.13 days = 20 }
+						}
+						if = {
+							limit = { date > 1940.1.1 surrender_progress < 0.05 NOT = { has_country_flag = fra_ev_mechelen } }
+							set_country_flag = fra_ev_mechelen
+							country_event = { id = lfr_fra.14 days = 9 }
+						}
 					}
 				}
 			}
@@ -60,19 +67,18 @@ on_actions = {
 			if = {
 				limit = { has_war_with = GER has_capitulated = no NOT = { has_country_flag = fra_free_france } }
 				if = {
-					limit = { surrender_progress > 0.4 NOT = { has_country_flag = fra_ev_union } }
+					limit = { surrender_progress > 0.35 NOT = { has_country_flag = fra_ev_union } }
 					set_country_flag = fra_ev_union
 					country_event = { id = lfr_fra.22 hours = 12 }
 				}
 				if = {
-					limit = { surrender_progress > 0.6 NOT = { has_country_flag = fra_ev_bordeaux } }
+					limit = { surrender_progress > 0.60 NOT = { has_country_flag = fra_ev_bordeaux } }
 					set_country_flag = fra_ev_bordeaux
 					country_event = { id = lfr_fra.17 hours = 12 }
 				}
 			}
 		}
 	}
-	# ROOT = kapitulierendes Land
 	on_capitulation = {
 		effect = {
 			if = {

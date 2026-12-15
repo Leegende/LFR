@@ -1,4 +1,7 @@
-# LFR Frankreich - Dynamic Modifiers (variablengesteuert, siehe LFR_scripted_effects_FRA.txt)
+###########################################################################
+# LFR - France (FRA) Overhaul - Dynamic Modifiers
+# Core evolving national modifiers + state fortress & Maquis sabotage modifiers
+###########################################################################
 
 fra_economy = {
 	icon = GFX_idea_lfr_fra_market
@@ -6,35 +9,51 @@ fra_economy = {
 	production_speed_industrial_complex_factor = fra_e_civ
 	production_speed_arms_factory_factor = fra_e_mil
 	production_speed_infrastructure_factor = fra_e_infra
+	production_speed_rail_way_factor = fra_e_rail
+	production_speed_bunker_factor = fra_e_bunk
 	production_factory_max_efficiency_factor = fra_e_cap
 	production_factory_efficiency_gain_factor = fra_e_gain
 	industrial_capacity_factory = fra_e_out
+	industry_air_damage_factor = fra_e_airdmg
 	consumer_goods_factor = fra_e_cons
 	local_resources_factor = fra_e_res
 	research_speed_factor = fra_e_rs
 	conversion_cost_civ_to_mil_factor = fra_e_conv
+	fuel_gain_factor = fra_e_fuel
 }
 
 fra_army = {
 	icon = GFX_idea_lfr_fra_fort
 	enable = { always = yes }
 	army_org_factor = fra_a_org
+	army_org_regain = fra_a_regain
 	army_attack_factor = fra_a_atk
 	army_defence_factor = fra_a_dfn
 	army_infantry_attack_factor = fra_a_iatk
 	army_infantry_defence_factor = fra_a_idef
 	army_artillery_attack_factor = fra_a_art
+	army_artillery_defence_factor = fra_a_artdef
 	army_armor_attack_factor = fra_a_tatk
 	army_armor_defence_factor = fra_a_tdef
+	army_armor_speed_factor = fra_a_tspd
+	army_speed_factor = fra_a_spd
 	breakthrough_factor = fra_a_brk
+	coordination_bonus = fra_a_coord
+	recon_factor = fra_a_recon
 	planning_speed = fra_a_plan
 	max_planning = fra_a_maxplan
 	max_dig_in_factor = fra_a_dig
+	dig_in_speed_factor = fra_a_digspd
 	conscription_factor = fra_a_consc
 	land_reinforce_rate = fra_a_reinf
 	supply_consumption_factor = fra_a_supply
+	out_of_supply_factor = fra_a_oos
 	army_morale_factor = fra_a_morale
+	army_core_attack_factor = fra_a_coreatk
 	army_core_defence_factor = fra_a_core
+	special_forces_cap = fra_a_sfcap
+	special_forces_attack_factor = fra_a_sfatk
+	river_crossing_factor = fra_a_river
 	command_power_gain_mult = fra_a_cp
 	experience_gain_army_factor = fra_a_xp
 }
@@ -44,11 +63,17 @@ fra_air = {
 	enable = { always = yes }
 	air_superiority_efficiency = fra_l_sup
 	air_cas_efficiency = fra_l_cas
+	air_intercept_efficiency = fra_l_int
 	air_mission_efficiency = fra_l_mis
+	air_strategic_bomber_bombing_factor = fra_l_bomb
+	air_training_xp_gain_factor = fra_l_train
 	air_accidents_factor = fra_l_acc
 	air_agility_factor = fra_l_agi
 	air_defence_factor = fra_l_dfn
 	air_attack_factor = fra_l_atk
+	air_ace_generation_chance_factor = fra_l_ace
+	static_anti_air_hit_chance_factor = fra_l_aa
+	ground_attack_factor = fra_l_gnd
 	experience_gain_air_factor = fra_l_xp
 }
 
@@ -75,164 +100,102 @@ fra_social_unrest = {
 	production_factory_efficiency_gain_factor = fra_u_gain
 }
 
-fra_union_sacree = {
-	icon = GFX_idea_lfr_fra_undiv
-	enable = { always = yes }
-	war_support_factor = 0.1
-	stability_factor = 0.05
-	conscription_factor = 0.03
-}
-
+### Active Army Doctrine Identities (Swappable via 100-XP Respec Decision!)
 fra_methodical_battle = {
 	icon = GFX_idea_lfr_fra_fort
 	enable = { always = yes }
-	army_defence_factor = 0.05
-	army_artillery_defence_factor = 0.1
+	army_defence_factor = 0.08
+	army_artillery_defence_factor = 0.10
+	max_planning = 0.12
 	no_supply_grace = 24
 }
 
 fra_armoured_fist = {
-	icon = GFX_idea_lfr_fra_moto
+	icon = GFX_idea_lfr_fra_panhard
 	enable = { always = yes }
-	army_armor_speed_factor = 0.08
-	army_armor_attack_factor = 0.05
-	planning_speed = 0.1
+	army_armor_speed_factor = 0.10
+	army_armor_attack_factor = 0.08
+	breakthrough_factor = 0.08
+	planning_speed = 0.12
 }
 
 fra_elastic_defence = {
 	icon = GFX_idea_lfr_fra_mobil
 	enable = { always = yes }
-	army_org_regain = 0.1
-	army_speed_factor = 0.05
-	land_reinforce_rate = 0.02
+	army_org_regain = 0.12
+	army_speed_factor = 0.06
+	land_reinforce_rate = 0.04
+	army_org_factor = 0.05
 }
 
-fra_saar = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_attack_factor = 0.12
-	breakthrough_factor = 0.1
-	army_speed_factor = 0.05
-}
-
-fra_plan_dyle = {
-	icon = GFX_idea_lfr_fra_moto
-	enable = { always = yes }
-	army_speed_factor = 0.1
-	planning_speed = 0.25
-	army_attack_factor = 0.05
-}
-
-fra_plan_escaut = {
-	icon = GFX_idea_lfr_fra_fort
-	enable = { always = yes }
-	army_defence_factor = 0.08
-	land_reinforce_rate = 0.03
-	max_dig_in_factor = 0.15
-}
-
-fra_behind_maginot = {
-	icon = GFX_idea_lfr_fra_fort
-	enable = { always = yes }
-	army_core_defence_factor = 0.12
-	max_dig_in_factor = 0.25
-	army_attack_factor = -0.1
-}
-
-fra_ardennes_alarm = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_org_regain = 0.15
-	land_reinforce_rate = 0.05
-	army_core_defence_factor = 0.08
-}
-
-fra_arras = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_armor_attack_factor = 0.2
-	breakthrough_factor = 0.15
-}
-
-fra_marne = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_attack_factor = 0.2
-	army_org_regain = 0.2
-	army_morale_factor = 0.15
-}
-
-fra_garigliano = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_infantry_attack_factor = 0.15
-	army_attack_factor = 0.05
-}
-
-fra_road_to_paris = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_attack_factor = 0.15
-	army_speed_factor = 0.1
-	breakthrough_factor = 0.1
-}
-
-fra_provence = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	amphibious_invasion = 0.25
-	army_attack_factor = 0.1
-	supply_consumption_factor = -0.1
-}
-
+### BCRA & Maquis National Resistance Modifiers
 fra_maquis = {
 	icon = GFX_idea_lfr_fra_cnr
 	enable = { always = yes }
-	resistance_growth_on_our_occupied_states = 0.25
-	resistance_target_on_our_occupied_states = 0.1
-}
-
-fra_plan_vert = {
-	icon = GFX_idea_lfr_fra_violence
-	enable = { always = yes }
-	supply_consumption_factor = 0.08
-	land_reinforce_rate = -0.02
-	army_speed_factor = -0.05
-}
-
-fra_insurrection = {
-	icon = GFX_idea_lfr_fra_violence
-	enable = { always = yes }
-	army_org_factor = -0.08
-	supply_consumption_factor = 0.12
-	army_defence_factor = -0.05
-}
-
-fra_counterattack = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_attack_factor = 0.1
-	breakthrough_factor = 0.1
-	army_org_regain = 0.05
-}
-
-fra_hold_fast = {
-	icon = GFX_idea_lfr_fra_mobil
-	enable = { always = yes }
-	army_core_defence_factor = 0.1
-	army_morale_factor = 0.1
+	resistance_growth_on_our_occupied_states = 0.30
+	resistance_target_on_our_occupied_states = 0.15
 }
 
 fra_rail_sabotage = {
 	icon = GFX_idea_lfr_fra_violence
 	enable = { always = yes }
-	supply_consumption_factor = 0.06
-	army_speed_factor = -0.05
+	supply_consumption_factor = 0.08
+	army_speed_factor = -0.06
 }
 
 fra_factory_sabotage = {
 	icon = GFX_idea_lfr_fra_violence
 	enable = { always = yes }
-	industrial_capacity_factory = -0.04
-	production_factory_efficiency_gain_factor = -0.1
+	industrial_capacity_factory = -0.06
+	production_factory_efficiency_gain_factor = -0.12
+}
+
+fra_plan_vert = {
+	icon = GFX_idea_lfr_fra_violence
+	enable = { always = yes }
+	supply_consumption_factor = 0.10
+	land_reinforce_rate = -0.03
+	army_speed_factor = -0.06
+}
+
+fra_insurrection = {
+	icon = GFX_idea_lfr_fra_violence
+	enable = { always = yes }
+	army_org_factor = -0.10
+	supply_consumption_factor = 0.12
+	army_defence_factor = -0.06
+}
+
+### State Modifiers — Fortresses & Raid/Maquis Chaos
+fra_maginot_bulwark = {
+	icon = GFX_idea_lfr_fra_fort
+	enable = { is_controlled_by = FRA }
+	army_defence_factor = 0.15
+	max_dig_in_factor = 0.25
+	local_org_regain = 0.15
+}
+
+fra_alpine_fortress = {
+	icon = GFX_idea_lfr_fra_fort
+	enable = { is_controlled_by = FRA }
+	army_defence_factor = 0.15
+	local_supplies = 0.20
+	local_org_regain = 0.15
+}
+
+fra_mareth_bastion = {
+	icon = GFX_idea_lfr_fra_fort
+	enable = { is_controlled_by = FRA }
+	army_defence_factor = 0.14
+	local_supplies = 0.25
+	max_dig_in_factor = 0.20
+}
+
+fra_maquis_sabotage_state = {
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	enable = { always = yes }
+	local_supplies = -0.35
+	army_defence_factor = -0.15
+	state_production_speed_buildings_factor = -0.35
+	attrition = 0.15
 }

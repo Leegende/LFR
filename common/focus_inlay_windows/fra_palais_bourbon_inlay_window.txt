@@ -1,7 +1,28 @@
+###########################################################################
+# LFR - France (FRA) - CSDN Grand War Table & Banque de France Gold Desk
+# HOI4 1.20 Interactive Focus-Tree Inlay Window
+# Features: 4 Live Progressbars, 3 Live Policy Switches, 3 Gold/BCRA Dispatches
+###########################################################################
 fra_palais_bourbon_inlay_window = {
 	window_name = fra_palais_bourbon_ui_window
 	internal = yes
 	visible = { always = yes }
+
+	scripted_progressbars = {
+		fra_gold_meter_bar = {
+			progress = fra_gold_pct
+		}
+		fra_conf_meter_bar = {
+			progress = fra_confidence
+		}
+		fra_maginot_meter_bar = {
+			progress = fra_maginot_readiness
+		}
+		fra_network_meter_bar = {
+			progress = fra_network
+		}
+	}
+
 	scripted_images = {
 		fra_premier_portrait = {
 			GFX_lfr_fra_in_laval = { check_variable = { fra_premier = 1 } }
@@ -9,9 +30,19 @@ fra_palais_bourbon_inlay_window = {
 			GFX_lfr_fra_in_daladier = { check_variable = { fra_premier = 3 } }
 			GFX_lfr_fra_in_reynaud = { check_variable = { fra_premier = 4 } }
 			GFX_lfr_fra_in_degaulle = { check_variable = { fra_premier = 5 } }
-			GFX_lfr_fra_in_thorez = { check_variable = { fra_premier = 6 } }
-			GFX_lfr_fra_in_petain = { check_variable = { fra_premier = 7 } }
 			GFX_lfr_fra_in_laval = yes
+		}
+		fra_csdn_fortress_pip = {
+			GFX_trigger_yes = { check_variable = { fra_csdn_policy = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		fra_csdn_arsenal_pip = {
+			GFX_trigger_yes = { check_variable = { fra_csdn_policy = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		fra_csdn_mobilisation_pip = {
+			GFX_trigger_yes = { check_variable = { fra_csdn_policy = 3 } }
+			GFX_blank_leader_portrait = yes
 		}
 		fra_roster_1_status = {
 			GFX_trigger_yes = { check_variable = { fra_premier = 1 } }
@@ -33,13 +64,155 @@ fra_palais_bourbon_inlay_window = {
 			GFX_trigger_yes = { check_variable = { fra_premier = 5 } }
 			GFX_blank_leader_portrait = yes
 		}
-		fra_roster_6_status = {
-			GFX_trigger_yes = { check_variable = { fra_premier = 6 } }
-			GFX_blank_leader_portrait = yes
+	}
+
+	scripted_buttons = {
+		### NATIONAL WAR POLICY SWITCHES (45d Cooldown)
+		fra_csdn_fortress_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_csdn_unlocked_tt
+					has_country_flag = fra_csdn_table_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_not_fortress_tt
+					NOT = { check_variable = { fra_csdn_policy = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_policy_not_cd_tt
+					NOT = { has_country_flag = fra_csdn_policy_cd }
+				}
+			}
+			click_effect = {
+				fra_apply_csdn_fortress = yes
+				hidden_effect = {
+					set_country_flag = { flag = fra_csdn_policy_cd days = 45 value = 1 }
+				}
+			}
 		}
-		fra_roster_7_status = {
-			GFX_trigger_yes = { check_variable = { fra_premier = 7 } }
-			GFX_blank_leader_portrait = yes
+
+		fra_csdn_arsenal_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_csdn_unlocked_tt
+					has_country_flag = fra_csdn_table_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_not_arsenal_tt
+					NOT = { check_variable = { fra_csdn_policy = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_policy_not_cd_tt
+					NOT = { has_country_flag = fra_csdn_policy_cd }
+				}
+			}
+			click_effect = {
+				fra_apply_csdn_arsenal = yes
+				hidden_effect = {
+					set_country_flag = { flag = fra_csdn_policy_cd days = 45 value = 1 }
+				}
+			}
+		}
+
+		fra_csdn_mobilisation_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_csdn_unlocked_tt
+					has_country_flag = fra_csdn_table_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_not_mobilisation_tt
+					NOT = { check_variable = { fra_csdn_policy = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_policy_not_cd_tt
+					NOT = { has_country_flag = fra_csdn_policy_cd }
+				}
+			}
+			click_effect = {
+				fra_apply_csdn_mobilisation = yes
+				hidden_effect = {
+					set_country_flag = { flag = fra_csdn_policy_cd days = 45 value = 1 }
+				}
+			}
+		}
+
+		### BANQUE DE FRANCE & BCRA EMERGENCY DISPATCHES
+		fra_vault_airlift_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_bank_unlocked_tt
+					has_country_flag = fra_bank_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_gold_350_tt
+					check_variable = { fra_gold > 349 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_airlift_ready_tt
+					NOT = { has_country_flag = fra_vault_airlift_cd }
+				}
+			}
+			click_effect = {
+				hidden_effect = {
+					add_to_variable = { fra_gold = -350 }
+					fra_refresh = yes
+					set_country_flag = { flag = fra_vault_airlift_cd days = 120 value = 1 }
+				}
+				custom_effect_tooltip = FRA_vault_airlift_effect_tt
+				add_equipment_to_stockpile = { type = fighter_1_equipment amount = 100 producer = FRA }
+				add_equipment_to_stockpile = { type = cas_1_equipment amount = 40 producer = FRA }
+				air_experience = 15
+			}
+		}
+
+		fra_vault_colonial_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_empire_unlocked_tt
+					has_completed_focus = FRA_greater_france
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_gold_400_tt
+					check_variable = { fra_gold > 399 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_colonial_ready_tt
+					NOT = { has_country_flag = fra_vault_colonial_cd }
+				}
+			}
+			click_effect = {
+				hidden_effect = {
+					add_to_variable = { fra_gold = -400 }
+					fra_refresh = yes
+					set_country_flag = { flag = fra_vault_colonial_cd days = 150 value = 1 }
+				}
+				fra_spawn_colonial_emergency_corps = yes
+			}
+		}
+
+		fra_bcra_plan_vert_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_bcra_unlocked_tt
+					has_country_flag = fra_bcra_unlocked
+				}
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_network_50_tt
+					check_variable = { fra_network > 49 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_plan_vert_ready_tt
+					NOT = { has_country_flag = fra_plan_vert_cd }
+				}
+			}
+			click_effect = {
+				fra_detonate_plan_vert_effect = yes
+				hidden_effect = {
+					set_country_flag = { flag = fra_plan_vert_cd days = 150 value = 1 }
+				}
+			}
 		}
 	}
 }

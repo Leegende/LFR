@@ -1,0 +1,135 @@
+###########################################################################
+# LFR - France (FRA) - GQG Carte d'Operations (10-Directive Campaign Board)
+# Embedded in FRA_gqg_category (mirrors GER OKW Table & SOV STAVKA Board)
+###########################################################################
+scripted_gui = {
+	FRA_gqg_directives_decision_ui = {
+		context_type = decision_category
+		window_name = "FRA_gqg_directives_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			FRA_gqg_dir_1_saar_btn_click = {
+				set_country_flag = fra_gqg_dir_1_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_1_saar_idea days = 90 }
+				army_experience = 20
+				add_command_power = 25
+			}
+			FRA_gqg_dir_2_dyle_btn_click = {
+				set_country_flag = fra_gqg_dir_2_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_2_dyle_idea days = 90 }
+				add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = FRA }
+			}
+			FRA_gqg_dir_3_maginot_btn_click = {
+				set_country_flag = fra_gqg_dir_3_done
+				add_timed_idea = { idea = fra_gqg_dir_3_maginot_idea days = 120 }
+				if = {
+					limit = { 298 = { is_controlled_by = FRA } }
+					298 = {
+						add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					}
+				}
+				if = {
+					limit = { 441 = { is_controlled_by = FRA } }
+					441 = {
+						add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					}
+				}
+			}
+			FRA_gqg_dir_4_arras_btn_click = {
+				set_country_flag = fra_gqg_dir_4_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_4_arras_idea days = 90 }
+				army_experience = 25
+				add_command_power = 25
+			}
+			FRA_gqg_dir_5_weygand_btn_click = {
+				set_country_flag = fra_gqg_dir_5_done
+				add_timed_idea = { idea = fra_gqg_dir_5_weygand_idea days = 120 }
+				if = {
+					limit = { 257 = { is_controlled_by = FRA } }
+					257 = {
+						add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+					}
+				}
+				if = {
+					limit = { 260 = { is_controlled_by = FRA } }
+					260 = {
+						add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+					}
+				}
+			}
+			FRA_gqg_dir_6_alpine_btn_click = {
+				set_country_flag = fra_gqg_dir_6_done
+				add_timed_idea = { idea = fra_gqg_dir_6_alpine_idea days = 120 }
+				if = {
+					limit = { 166 = { is_controlled_by = FRA NOT = { has_dynamic_modifier = { modifier = fra_alpine_fortress } } } }
+					166 = { add_dynamic_modifier = { modifier = fra_alpine_fortress } }
+				}
+				if = {
+					limit = { 443 = { is_controlled_by = FRA NOT = { has_dynamic_modifier = { modifier = fra_alpine_fortress } } } }
+					443 = { add_dynamic_modifier = { modifier = fra_alpine_fortress } }
+				}
+			}
+			FRA_gqg_dir_7_mareth_btn_click = {
+				set_country_flag = fra_gqg_dir_7_done
+				add_timed_idea = { idea = fra_gqg_dir_7_mareth_idea days = 120 }
+				if = {
+					limit = { 58 = { is_controlled_by = FRA NOT = { has_dynamic_modifier = { modifier = fra_mareth_bastion } } } }
+					58 = { add_dynamic_modifier = { modifier = fra_mareth_bastion } }
+				}
+				if = {
+					limit = { 564 = { is_controlled_by = FRA NOT = { has_dynamic_modifier = { modifier = fra_mareth_bastion } } } }
+					564 = { add_dynamic_modifier = { modifier = fra_mareth_bastion } }
+				}
+			}
+			FRA_gqg_dir_8_dragoon_btn_click = {
+				set_country_flag = fra_gqg_dir_8_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_8_dragoon_idea days = 120 }
+				add_command_power = 30
+				army_experience = 25
+			}
+			FRA_gqg_dir_9_paris_btn_click = {
+				set_country_flag = fra_gqg_dir_9_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_9_paris_idea days = 120 }
+				add_war_support = 0.06
+				add_political_power = 50
+			}
+			FRA_gqg_dir_10_rhin_btn_click = {
+				set_country_flag = fra_gqg_dir_10_done
+				set_country_flag = { flag = fra_gqg_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = fra_gqg_dir_10_rhin_idea days = 150 }
+				army_experience = 35
+				air_experience = 25
+				add_war_support = 0.08
+			}
+		}
+
+		triggers = {
+			FRA_gqg_dir_1_saar_btn_click_enabled = { fra_gqg_dir_1_trigger = yes }
+			FRA_gqg_dir_1_saar_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_1_done } }
+			FRA_gqg_dir_2_dyle_btn_click_enabled = { fra_gqg_dir_2_trigger = yes }
+			FRA_gqg_dir_2_dyle_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_2_done } }
+			FRA_gqg_dir_3_maginot_btn_click_enabled = { fra_gqg_dir_3_trigger = yes }
+			FRA_gqg_dir_3_maginot_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_3_done } }
+			FRA_gqg_dir_4_arras_btn_click_enabled = { fra_gqg_dir_4_trigger = yes }
+			FRA_gqg_dir_4_arras_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_4_done } }
+			FRA_gqg_dir_5_weygand_btn_click_enabled = { fra_gqg_dir_5_trigger = yes }
+			FRA_gqg_dir_5_weygand_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_5_done } }
+			FRA_gqg_dir_6_alpine_btn_click_enabled = { fra_gqg_dir_6_trigger = yes }
+			FRA_gqg_dir_6_alpine_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_6_done } }
+			FRA_gqg_dir_7_mareth_btn_click_enabled = { fra_gqg_dir_7_trigger = yes }
+			FRA_gqg_dir_7_mareth_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_7_done } }
+			FRA_gqg_dir_8_dragoon_btn_click_enabled = { fra_gqg_dir_8_trigger = yes }
+			FRA_gqg_dir_8_dragoon_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_8_done } }
+			FRA_gqg_dir_9_paris_btn_click_enabled = { fra_gqg_dir_9_trigger = yes }
+			FRA_gqg_dir_9_paris_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_9_done } }
+			FRA_gqg_dir_10_rhin_btn_click_enabled = { fra_gqg_dir_10_trigger = yes }
+			FRA_gqg_dir_10_rhin_btn_visible = { NOT = { has_country_flag = fra_gqg_dir_10_done } }
+		}
+	}
+}

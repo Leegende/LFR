@@ -1,4 +1,6 @@
-# LFR Frankreich - Spezialprojekte
+###########################################################################
+# LFR France (FRA) — 7 Historical Special Projects (Land, Air, Nuclear)
+###########################################################################
 
 sp_fra_arl_44 = {
 	specialization = specialization_land
@@ -14,9 +16,9 @@ sp_fra_arl_44 = {
 		country_effects = {
 			add_tech_bonus = { name = sp_fra_arl_44 bonus = 1.5 uses = 2 category = cat_heavy_armor }
 			custom_effect_tooltip = fra_army_tt
-			add_to_variable = { fra_a_tatk = 0.05 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { fra_a_brk = 0.03 tooltip = breakthrough_factor_tt }
-			mio:FRA_renault_organization = { add_mio_funds = 500 }
+			add_to_variable = { fra_a_tatk = 0.06 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { fra_a_brk = 0.04 tooltip = breakthrough_factor_tt }
+			mio:FRA_renault_organization = { add_mio_funds = 600 }
 		}
 	}
 	generic_prototype_rewards = {
@@ -40,8 +42,62 @@ sp_fra_edgar_brandt = {
 		country_effects = {
 			add_tech_bonus = { name = sp_fra_edgar_brandt bonus = 1.5 uses = 2 category = cat_anti_tank }
 			custom_effect_tooltip = fra_army_tt
-			add_to_variable = { fra_a_idef = 0.05 tooltip = army_infantry_defence_factor_tt }
-			add_to_variable = { fra_a_art = 0.03 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { fra_a_idef = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { fra_a_art = 0.05 tooltip = army_artillery_attack_factor_tt }
+			mio:FRA_puteaux_organization = { add_mio_funds = 500 }
+		}
+	}
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_fra_somua_radio_net = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+	ai_will_do = { base = 7 }
+	allowed = { original_tag = FRA }
+	available = { FROM = { has_completed_focus = FRA_two_man_turret_reform } }
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+	project_output = {
+		country_effects = {
+			add_tech_bonus = { name = sp_fra_somua_radio_net bonus = 1.5 uses = 2 category = cat_medium_armor }
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { fra_a_coord = 0.08 tooltip = coordination_bonus_tt }
+			add_to_variable = { fra_a_tspd = 0.05 tooltip = army_armor_speed_factor_tt }
+			mio:FRA_somua_organization = { add_mio_funds = 600 }
+		}
+	}
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}
+
+sp_fra_sncf_armored_trains = {
+	specialization = specialization_land
+	icon = GFX_sp_artillery_rocket_assisted_projectiles_tech_medium
+	project_tags = { sp_tag_artillery }
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = FRA }
+	available = { FROM = { has_completed_focus = FRA_sncf_war_railways } }
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+	project_output = {
+		country_effects = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 100 producer = FRA }
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 120 producer = FRA }
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { fra_a_art = 0.05 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 	generic_prototype_rewards = {
@@ -65,8 +121,9 @@ sp_fra_leduc_ramjet = {
 		country_effects = {
 			add_tech_bonus = { name = sp_fra_leduc_ramjet bonus = 1.5 uses = 2 category = jet_technology }
 			custom_effect_tooltip = fra_air_tt
-			add_to_variable = { fra_l_sup = 0.04 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { fra_l_agi = 0.03 tooltip = air_agility_factor_tt }
+			add_to_variable = { fra_l_sup = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { fra_l_agi = 0.05 tooltip = air_agility_factor_tt }
+			mio:FRA_dewoitine_organization = { add_mio_funds = 600 }
 		}
 	}
 	generic_prototype_rewards = {
@@ -88,10 +145,11 @@ sp_fra_david_radar = {
 	complexity = sp_complexity.small
 	project_output = {
 		country_effects = {
-			add_tech_bonus = { name = sp_fra_david_radar bonus = 1.0 uses = 2 category = electronics }
+			add_tech_bonus = { name = sp_fra_david_radar bonus = 1.5 uses = 2 category = electronics }
 			custom_effect_tooltip = fra_air_tt
-			add_to_variable = { fra_l_sup = 0.03 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { fra_l_dfn = 0.05 tooltip = air_defence_factor_tt }
+			add_to_variable = { fra_l_int = 0.08 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { fra_l_dfn = 0.06 tooltip = air_defence_factor_tt }
+			add_to_variable = { fra_l_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 	generic_prototype_rewards = {
@@ -113,10 +171,10 @@ sp_fra_joliot_reactor = {
 	complexity = sp_complexity.insane
 	project_output = {
 		country_effects = {
-			add_tech_bonus = { name = sp_fra_joliot_reactor bonus = 1.0 uses = 2 category = electronics }
+			add_tech_bonus = { name = sp_fra_joliot_reactor bonus = 1.5 uses = 2 category = electronics }
 			custom_effect_tooltip = fra_eco_tt
-			add_to_variable = { fra_e_rs = 0.04 tooltip = research_speed_factor_tt }
-			add_political_power = 150
+			add_to_variable = { fra_e_rs = 0.06 tooltip = research_speed_factor_tt }
+			add_political_power = 200
 		}
 	}
 	generic_prototype_rewards = {

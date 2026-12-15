@@ -1,105 +1,105 @@
+###########################################################################
+# LFR - France (FRA) - Decisions
+# Palais Bourbon, Banque de France Gold Vault, Dual-Purpose Cash-In,
+# Maginot/Alpine/Mareth Sectors, 100-XP Doctrine Respec & BCRA Shadows
+###########################################################################
+
 FRA_republic_category = {
 	FRA_dec_confidence = {
 		icon = lfr_fra_political_discourse
 		allowed = { original_tag = FRA }
-		cost = 50
+		cost = 40
 		days_re_enable = 60
-		available = {
-			check_variable = { fra_confidence < 80 }
-		}
+		available = { check_variable = { fra_confidence < 85 } }
 		complete_effect = {
 			add_to_variable = { fra_confidence = 20 tooltip = fra_conf_tt }
+			add_stability = 0.02
 			hidden_effect = { fra_refresh = yes }
 		}
 		ai_will_do = { factor = 5 }
 	}
+
 	FRA_dec_buy_deputies = {
 		icon = lfr_fra_fundraising
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 99 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 99 } }
 		custom_cost_text = fra_cost_gold_100
 		days_re_enable = 90
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -100 }
-			}
-			add_to_variable = { fra_confidence = 15 tooltip = fra_conf_tt }
+			hidden_effect = { add_to_variable = { fra_gold = -100 } }
+			add_to_variable = { fra_confidence = 20 tooltip = fra_conf_tt }
+			add_political_power = 40
 			hidden_effect = { fra_refresh = yes }
-			add_stability = -0.01
 		}
 		ai_will_do = { factor = 2 }
 	}
+
 	FRA_dec_decree = {
 		icon = lfr_fra_political_address
 		allowed = { original_tag = FRA }
-		cost = 60
+		cost = 50
 		days_re_enable = 180
 		complete_effect = {
-			add_to_variable = { fra_confidence = -15 tooltip = fra_conf_tt }
+			add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
 			hidden_effect = { fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
-			add_to_variable = { fra_e_mil = 0.02 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { fra_e_gain = 0.02 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { fra_e_mil = 0.03 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { fra_e_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 2 }
 	}
+
 	FRA_dec_concede_cgt = {
 		icon = lfr_fra_speech
 		allowed = { original_tag = FRA }
 		cost = 25
-		days_re_enable = 90
-		available = {
-			check_variable = { fra_unrest > 20 }
-		}
+		days_re_enable = 75
+		available = { check_variable = { fra_unrest > 10 } }
 		complete_effect = {
-			add_to_variable = { fra_unrest = -20 tooltip = fra_unrest_tt }
+			add_to_variable = { fra_unrest = -25 tooltip = fra_unrest_tt }
+			add_stability = 0.03
+			add_power_balance_value = { id = FRA_republic_bop value = -0.08 tooltip_side = FRA_bop_left_side }
 			hidden_effect = { fra_refresh = yes }
-			add_power_balance_value = { id = FRA_republic_bop value = -0.06 tooltip_side = FRA_bop_left_side }
-			custom_effect_tooltip = fra_eco_tt
-			add_to_variable = { fra_e_cons = 0.01 tooltip = consumer_goods_factor_tt }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 4 }
 	}
+
 	FRA_dec_crs = {
 		icon = lfr_fra_police_action
 		allowed = { original_tag = FRA }
 		cost = 25
-		days_re_enable = 90
-		available = {
-			check_variable = { fra_unrest > 20 }
-		}
+		days_re_enable = 75
+		available = { check_variable = { fra_unrest > 10 } }
 		complete_effect = {
-			add_to_variable = { fra_unrest = -25 tooltip = fra_unrest_tt }
+			add_to_variable = { fra_unrest = -30 tooltip = fra_unrest_tt }
+			add_power_balance_value = { id = FRA_republic_bop value = 0.08 tooltip_side = FRA_bop_right_side }
+			add_war_support = 0.03
 			hidden_effect = { fra_refresh = yes }
-			add_to_variable = { fra_confidence = -8 tooltip = fra_conf_tt }
-			hidden_effect = { fra_refresh = yes }
-			add_power_balance_value = { id = FRA_republic_bop value = 0.06 tooltip_side = FRA_bop_right_side }
-			add_stability = -0.02
 		}
-		ai_will_do = { factor = 2 }
+		ai_will_do = { factor = 3 }
 	}
+
 	FRA_dec_court_left = {
 		icon = lfr_fra_civil_support
 		allowed = { original_tag = FRA }
-		cost = 35
+		cost = 30
 		days_re_enable = 90
 		complete_effect = {
-			add_power_balance_value = { id = FRA_republic_bop value = -0.12 tooltip_side = FRA_bop_left_side }
-			add_to_variable = { fra_confidence = 5 tooltip = fra_conf_tt }
+			add_power_balance_value = { id = FRA_republic_bop value = -0.15 tooltip_side = FRA_bop_left_side }
+			add_to_variable = { fra_confidence = 8 tooltip = fra_conf_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}
+
 	FRA_dec_court_right = {
 		icon = lfr_fra_protection
 		allowed = { original_tag = FRA }
-		cost = 35
+		cost = 30
 		days_re_enable = 90
 		complete_effect = {
-			add_power_balance_value = { id = FRA_republic_bop value = 0.12 tooltip_side = FRA_bop_right_side }
-			add_to_variable = { fra_confidence = 5 tooltip = fra_conf_tt }
+			add_power_balance_value = { id = FRA_republic_bop value = 0.15 tooltip_side = FRA_bop_right_side }
+			add_to_variable = { fra_confidence = 8 tooltip = fra_conf_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
 		ai_will_do = { factor = 1 }
@@ -107,724 +107,374 @@ FRA_republic_category = {
 }
 
 FRA_bank_category = {
+	FRA_dec_dual_purpose_cash_in = {
+		icon = lfr_fra_factory
+		allowed = { original_tag = FRA }
+		visible = { has_completed_focus = FRA_dual_purpose_factories }
+		available = {
+			OR = {
+				has_war_with = GER
+				date > 1939.9.1
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_offsite_building = { type = arms_factory level = 6 }
+			custom_effect_tooltip = fra_eco_tt
+			add_to_variable = { fra_e_out = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { fra_e_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+		ai_will_do = { factor = 25 }
+	}
+
 	FRA_dec_machine_tools = {
 		icon = lfr_fra_industry
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 349 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 349 } }
 		custom_cost_text = fra_cost_gold_350
 		days_re_enable = 180
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -350 }
-			}
+			hidden_effect = { add_to_variable = { fra_gold = -350 } fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
 			add_to_variable = { fra_e_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
-			add_to_variable = { fra_e_cap = 0.01 tooltip = production_factory_max_efficiency_factor_tt }
-			add_tech_bonus = { name = FRA_dec_machine_tools bonus = 0.5 uses = 1 category = industry }
+			add_to_variable = { fra_e_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_tech_bonus = { name = FRA_dec_machine_tools bonus = 0.75 uses = 1 category = industry }
 		}
 		ai_will_do = { factor = 3 }
 	}
+
 	FRA_dec_trucks = {
 		icon = lfr_fra_trucks
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 249 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 249 } }
 		custom_cost_text = fra_cost_gold_250
 		days_re_enable = 120
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -250 }
-			}
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 1800 producer = FRA }
+			hidden_effect = { add_to_variable = { fra_gold = -250 } fra_refresh = yes }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 2000 producer = FRA }
 		}
 		ai_will_do = { factor = 3 }
 	}
+
 	FRA_dec_aircraft = {
 		icon = lfr_fra_air
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 399 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 399 } }
 		custom_cost_text = fra_cost_gold_400
 		days_re_enable = 120
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -400 }
-			}
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 120 producer = FRA }
+			hidden_effect = { add_to_variable = { fra_gold = -400 } fra_refresh = yes }
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 140 producer = FRA }
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 60 producer = FRA }
 		}
 		ai_will_do = { factor = 3 }
 	}
+
 	FRA_dec_romanian_oil = {
 		icon = lfr_fra_consumer_goods
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 199 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 199 } }
 		custom_cost_text = fra_cost_gold_200
 		days_re_enable = 120
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -200 }
-			}
-			add_fuel = 60000
+			hidden_effect = { add_to_variable = { fra_gold = -200 } fra_refresh = yes }
+			add_fuel = 90000
 		}
 		ai_will_do = { factor = 2 }
 	}
-	FRA_dec_swiss_optics = {
-		icon = lfr_fra_research
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 249 }
-		}
-		custom_cost_text = fra_cost_gold_250
-		fire_only_once = yes
-		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -250 }
-			}
-			add_tech_bonus = { name = FRA_dec_swiss_optics bonus = 0.5 uses = 1 category = artillery }
-			add_tech_bonus = { name = FRA_dec_swiss_optics bonus = 0.5 uses = 1 category = electronics }
-		}
-		ai_will_do = { factor = 2 }
-	}
+
 	FRA_dec_buy_rifles = {
 		icon = lfr_fra_army_support
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 199 }
-		}
+		custom_cost_trigger = { check_variable = { fra_gold > 199 } }
 		custom_cost_text = fra_cost_gold_200
-		days_re_enable = 90
+		days_re_enable = 120
 		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -200 }
-			}
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 12000 producer = FRA }
+			hidden_effect = { add_to_variable = { fra_gold = -200 } fra_refresh = yes }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = FRA }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 150 producer = FRA }
 		}
 		ai_will_do = { factor = 3 }
 	}
-	FRA_dec_national_loan = {
-		icon = lfr_fra_fundraising
+
+	FRA_dec_evacuate_gold = {
+		icon = lfr_fra_train
 		allowed = { original_tag = FRA }
-		cost = 60
-		days_re_enable = 180
-		visible = {
-			NOT = { has_country_flag = fra_free_france }
-		}
-		complete_effect = {
-			add_to_variable = { fra_gold = 350 tooltip = fra_gold_tt }
-			hidden_effect = { fra_refresh = yes }
-			add_stability = -0.01
-		}
-		ai_will_do = { factor = 2 }
-	}
-	FRA_dec_sell_gold = {
-		icon = lfr_fra_factory
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			check_variable = { fra_gold > 599 }
-		}
-		custom_cost_text = fra_cost_gold_600
-		days_re_enable = 150
-		visible = {
-			NOT = { has_country_flag = fra_free_france }
-		}
-		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { fra_gold = -600 }
-			}
-			if = {
-				limit = { 292 = { is_owned_and_controlled_by = ROOT } }
-				292 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { 349 = { is_owned_and_controlled_by = ROOT } }
-				349 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { 295 = { is_owned_and_controlled_by = ROOT } }
-				295 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				}
-			}
-		}
-		ai_will_do = { factor = 3 }
-	}
-	FRA_dec_ship_gold = {
-		icon = lfr_fra_naval
-		allowed = { original_tag = FRA }
-		cost = 40
+		visible = { NOT = { has_country_flag = fra_gold_shipped } }
+		available = { has_war = yes }
+		cost = 25
 		fire_only_once = yes
-		visible = {
-			NOT = { has_country_flag = fra_free_france }
-			NOT = { has_country_flag = fra_gold_shipped }
-		}
-		available = {
-			has_war = yes
-		}
 		complete_effect = {
 			set_country_flag = fra_gold_shipped
 			custom_effect_tooltip = FRA_shipped_tt
+			add_to_variable = { fra_gold = 300 tooltip = fra_gold_tt }
+			hidden_effect = { fra_refresh = yes }
 		}
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 	}
 }
 
 FRA_maginot_category = {
-	FRA_dec_mag_alsace_1 = {
+	FRA_dec_sector_alsace = {
 		icon = lfr_fra_fortification
 		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
+		visible = { 298 = { is_controlled_by = FRA } }
+		custom_cost_trigger = { check_variable = { fra_gold > 199 } }
+		custom_cost_text = fra_cost_gold_200
 		fire_only_once = yes
-		days_remove = 60
 		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
+			hidden_effect = { add_to_variable = { fra_gold = -200 } }
+			298 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 			}
+			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
+			hidden_effect = { fra_refresh = yes }
 		}
-		remove_effect = {
-			set_country_flag = fra_mag_alsace_1
-			if = {
-				limit = { 298 = { is_owned_and_controlled_by = ROOT } }
-				298 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 8 }
 	}
-	FRA_dec_mag_alsace_2 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 90
-		visible = { has_country_flag = fra_mag_alsace_1 }
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_alsace_2
-			if = {
-				limit = { 298 = { is_owned_and_controlled_by = ROOT } }
-				298 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_lorraine_1 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 60
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_lorraine_1
-			if = {
-				limit = { 441 = { is_owned_and_controlled_by = ROOT } }
-				441 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_lorraine_2 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 90
-		visible = { has_country_flag = fra_mag_lorraine_1 }
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_lorraine_2
-			if = {
-				limit = { 441 = { is_owned_and_controlled_by = ROOT } }
-				441 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_ardennes_1 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 60
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_ardennes_1
-			if = {
-				limit = { 499 = { is_owned_and_controlled_by = ROOT } }
-				499 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_ardennes_2 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 90
-		visible = { has_country_flag = fra_mag_ardennes_1 }
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_ardennes_2
-			if = {
-				limit = { 499 = { is_owned_and_controlled_by = ROOT } }
-				499 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_nord_1 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 60
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_nord_1
-			if = {
-				limit = { 97 = { is_owned_and_controlled_by = ROOT } }
-				97 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_nord_2 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 90
-		visible = { has_country_flag = fra_mag_nord_1 }
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_nord_2
-			if = {
-				limit = { 97 = { is_owned_and_controlled_by = ROOT } }
-				97 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_jura_1 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 60
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_jura_1
-			if = {
-				limit = { 258 = { is_owned_and_controlled_by = ROOT } }
-				258 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-			if = {
-				limit = { 166 = { is_owned_and_controlled_by = ROOT } }
-				166 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_mag_jura_2 = {
-		icon = lfr_fra_fortification
-		allowed = { original_tag = FRA }
-		custom_cost_trigger = {
-			if = {
-				limit = { has_country_flag = fra_maginot_cheap }
-				check_variable = { fra_gold > 99 }
-			}
-			else = { check_variable = { fra_gold > 199 } }
-		}
-		custom_cost_text = fra_cost_maginot
-		fire_only_once = yes
-		days_remove = 90
-		visible = { has_country_flag = fra_mag_jura_1 }
-		complete_effect = {
-			hidden_effect = {
-				if = {
-					limit = { has_country_flag = fra_maginot_cheap }
-					add_to_variable = { fra_gold = -100 }
-				}
-				else = { add_to_variable = { fra_gold = -200 } }
-			}
-		}
-		remove_effect = {
-			set_country_flag = fra_mag_jura_2
-			if = {
-				limit = { 258 = { is_owned_and_controlled_by = ROOT } }
-				258 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-			if = {
-				limit = { 166 = { is_owned_and_controlled_by = ROOT } }
-				166 = {
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				}
-			}
-		}
-		ai_will_do = { factor = 4 }
-	}
-}
 
-FRA_gqg_category = {
-	FRA_dec_counterattack = {
-		icon = lfr_fra_tank
+	FRA_dec_sector_lorraine = {
+		icon = lfr_fra_fortification
 		allowed = { original_tag = FRA }
-		cost = 40
-		days_re_enable = 60
-		available = {
-			has_war = yes
-		}
-		complete_effect = {
-			add_dynamic_modifier = { modifier = fra_counterattack days = 21 }
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_hold_fast = {
-		icon = lfr_fra_protection
-		allowed = { original_tag = FRA }
-		cost = 40
-		days_re_enable = 60
-		available = {
-			has_war = yes
-		}
-		complete_effect = {
-			add_dynamic_modifier = { modifier = fra_hold_fast days = 30 }
-		}
-		ai_will_do = { factor = 4 }
-	}
-	FRA_dec_requisition = {
-		icon = lfr_fra_motorized
-		allowed = { original_tag = FRA }
-		cost = 20
-		days_re_enable = 120
-		available = {
-			has_war = yes
-			334 = { is_controlled_by = ROOT }
-		}
-		complete_effect = {
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 700 producer = FRA }
-			add_stability = -0.01
-		}
-		ai_will_do = { factor = 2 }
-	}
-	FRA_dec_recall_classes = {
-		icon = lfr_fra_army_support
-		allowed = { original_tag = FRA }
-		cost = 50
-		days_re_enable = 120
-		available = {
-			has_war = yes
-		}
-		complete_effect = {
-			add_manpower = 120000
-			custom_effect_tooltip = fra_army_tt
-			add_to_variable = { fra_a_org = -0.01 tooltip = army_org_factor_tt }
-		}
-		ai_will_do = { factor = 3 }
-	}
-	FRA_dec_evac_industry = {
-		icon = lfr_fra_train
-		allowed = { original_tag = FRA }
-		cost = 60
+		visible = { 441 = { is_controlled_by = FRA } }
+		custom_cost_trigger = { check_variable = { fra_gold > 199 } }
+		custom_cost_text = fra_cost_gold_200
 		fire_only_once = yes
-		available = {
-			has_war = yes
-		}
 		complete_effect = {
-			if = {
-				limit = {
-					97 = {
-						is_owned_and_controlled_by = ROOT
-						arms_factory > 1
-					}
-				}
-				97 = { remove_building = { type = arms_factory level = 2 } }
-				if = {
-					limit = { 354 = { is_owned_and_controlled_by = ROOT } }
-					354 = {
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-					}
-				}
+			hidden_effect = { add_to_variable = { fra_gold = -200 } }
+			441 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 			}
-			if = {
-				limit = {
-					441 = {
-						is_owned_and_controlled_by = ROOT
-						arms_factory > 1
-					}
-				}
-				441 = { remove_building = { type = arms_factory level = 2 } }
-				if = {
-					limit = { 295 = { is_owned_and_controlled_by = ROOT } }
-					295 = {
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-					}
-				}
-			}
-			if = {
-				limit = {
-					298 = {
-						is_owned_and_controlled_by = ROOT
-						arms_factory > 1
-					}
-				}
-				298 = { remove_building = { type = arms_factory level = 2 } }
-				if = {
-					limit = { 355 = { is_owned_and_controlled_by = ROOT } }
-					355 = {
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-					}
-				}
-			}
+			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
+			hidden_effect = { fra_refresh = yes }
 		}
-		ai_will_do = { factor = 2 }
+		ai_will_do = { factor = 8 }
 	}
-}
 
-FRA_shadows_category = {
-	FRA_dec_parachute = {
-		icon = lfr_fra_intelligence_operation
+	FRA_dec_sector_ardennes = {
+		icon = lfr_fra_fortification
 		allowed = { original_tag = FRA }
-		cost = 25
-		days_re_enable = 30
+		visible = { 499 = { is_controlled_by = FRA } }
+		custom_cost_trigger = { check_variable = { fra_gold > 249 } }
+		custom_cost_text = fra_cost_gold_250
+		fire_only_once = yes
 		complete_effect = {
-			add_to_variable = { fra_network = 8 tooltip = fra_net_tt }
+			hidden_effect = { add_to_variable = { fra_gold = -250 } }
+			499 = {
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_to_variable = { fra_maginot_readiness = 20 tooltip = fra_maginot_readiness_tt }
+			hidden_effect = { fra_refresh = yes }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	FRA_dec_sector_nord = {
+		icon = lfr_fra_fortification
+		allowed = { original_tag = FRA }
+		visible = { 97 = { is_controlled_by = FRA } }
+		custom_cost_trigger = { check_variable = { fra_gold > 249 } }
+		custom_cost_text = fra_cost_gold_250
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { add_to_variable = { fra_gold = -250 } }
+			97 = {
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_to_variable = { fra_maginot_readiness = 20 tooltip = fra_maginot_readiness_tt }
+			hidden_effect = { fra_refresh = yes }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	FRA_dec_sector_alps = {
+		icon = lfr_fra_fortification
+		allowed = { original_tag = FRA }
+		visible = { 166 = { is_controlled_by = FRA } }
+		custom_cost_trigger = { check_variable = { fra_gold > 199 } }
+		custom_cost_text = fra_cost_gold_200
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = { add_to_variable = { fra_gold = -200 } }
+			166 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+			}
+			443 = {
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				}
+			}
+			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
 		ai_will_do = { factor = 6 }
 	}
-	FRA_dec_rail_sabotage = {
-		icon = lfr_fra_wreckers
+}
+
+FRA_gqg_category = {
+	### Paid 100-XP Army Doctrine Respec (Never Brick Your Build!)
+	FRA_dec_respec_methodical = {
+		icon = lfr_fra_fortification
 		allowed = { original_tag = FRA }
-		cost = 30
-		days_re_enable = 60
-		available = {
-			check_variable = { fra_network > 29 }
-			country_exists = GER
-			has_war_with = GER
+		visible = {
+			has_completed_focus = FRA_ecole_de_guerre
+			NOT = { has_dynamic_modifier = { modifier = fra_methodical_battle } }
 		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = FRA_cost_100_army_xp
+		days_re_enable = 180
 		complete_effect = {
-			add_to_variable = { fra_network = -15 tooltip = fra_net_tt }
-			hidden_effect = { fra_refresh = yes }
-			GER = { add_dynamic_modifier = { modifier = fra_rail_sabotage days = 45 } }
+			hidden_effect = { army_experience = -100 }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_armoured_fist } } remove_dynamic_modifier = { modifier = fra_armoured_fist } }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_elastic_defence } } remove_dynamic_modifier = { modifier = fra_elastic_defence } }
+			add_dynamic_modifier = { modifier = fra_methodical_battle }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 0 }
 	}
-	FRA_dec_factory_sabotage = {
-		icon = lfr_fra_scorched_earth
+
+	FRA_dec_respec_armoured = {
+		icon = lfr_fra_tank
 		allowed = { original_tag = FRA }
-		cost = 40
-		days_re_enable = 90
-		available = {
-			check_variable = { fra_network > 39 }
-			country_exists = GER
-			has_war_with = GER
+		visible = {
+			has_completed_focus = FRA_ecole_de_guerre
+			NOT = { has_dynamic_modifier = { modifier = fra_armoured_fist } }
 		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = FRA_cost_100_army_xp
+		days_re_enable = 180
 		complete_effect = {
-			add_to_variable = { fra_network = -20 tooltip = fra_net_tt }
-			hidden_effect = { fra_refresh = yes }
-			GER = { add_dynamic_modifier = { modifier = fra_factory_sabotage days = 60 } }
+			hidden_effect = { army_experience = -100 }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_methodical_battle } } remove_dynamic_modifier = { modifier = fra_methodical_battle } }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_elastic_defence } } remove_dynamic_modifier = { modifier = fra_elastic_defence } }
+			add_dynamic_modifier = { modifier = fra_armoured_fist }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 0 }
 	}
-	FRA_dec_intelligence = {
-		icon = lfr_fra_research
+
+	FRA_dec_respec_elastic = {
+		icon = lfr_fra_motorized
 		allowed = { original_tag = FRA }
-		cost = 25
-		days_re_enable = 60
-		available = {
-			check_variable = { fra_network > 19 }
+		visible = {
+			has_completed_focus = FRA_ecole_de_guerre
+			NOT = { has_dynamic_modifier = { modifier = fra_elastic_defence } }
 		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = FRA_cost_100_army_xp
+		days_re_enable = 180
 		complete_effect = {
-			add_to_variable = { fra_network = -10 tooltip = fra_net_tt }
-			hidden_effect = { fra_refresh = yes }
-			army_experience = 25
-			add_command_power = 25
+			hidden_effect = { army_experience = -100 }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_methodical_battle } } remove_dynamic_modifier = { modifier = fra_methodical_battle } }
+			if = { limit = { has_dynamic_modifier = { modifier = fra_armoured_fist } } remove_dynamic_modifier = { modifier = fra_armoured_fist } }
+			add_dynamic_modifier = { modifier = fra_elastic_defence }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 0 }
 	}
-	FRA_dec_recruit_maquis = {
+
+	FRA_dec_sack_gamelin = {
 		icon = lfr_fra_army_support
 		allowed = { original_tag = FRA }
+		visible = { NOT = { has_country_flag = fra_gamelin_sacked } }
+		available = { OR = { has_war = yes date > 1939.1.1 } }
 		cost = 25
-		days_re_enable = 60
-		available = {
-			check_variable = { fra_network > 19 }
-		}
+		fire_only_once = yes
 		complete_effect = {
-			add_to_variable = { fra_network = -10 tooltip = fra_net_tt }
-			hidden_effect = { fra_refresh = yes }
-			add_manpower = 40000
+			set_country_flag = fra_gamelin_sacked
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_plan = 0.12 tooltip = planning_speed_tt }
+			add_to_variable = { fra_a_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_command_power = 30
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 10 }
+	}
+}
+
+FRA_shadows_category = {
+	FRA_dec_bcra_recruit_cells = {
+		icon = lfr_fra_intelligence_operation
+		allowed = { original_tag = FRA }
+		cost = 35
+		days_re_enable = 60
+		complete_effect = {
+			add_to_variable = { fra_network = 18 tooltip = fra_net_tt }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1000 producer = FRA }
+			hidden_effect = { fra_refresh = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	FRA_dec_bcra_rail_sabotage = {
+		icon = lfr_fra_wreckers
+		allowed = { original_tag = FRA }
+		available = {
+			has_war = yes
+			check_variable = { fra_network > 24 }
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { fra_network = -20 tooltip = fra_net_tt }
+			hidden_effect = {
+				fra_refresh = yes
+				every_enemy_country = {
+					limit = { any_controlled_state = { is_core_of = FRA } }
+					add_dynamic_modifier = { modifier = fra_rail_sabotage days = 90 }
+				}
+			}
+			custom_effect_tooltip = FRA_bcra_rail_sabotage_tt
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	FRA_dec_bcra_factory_sabotage = {
+		icon = lfr_fra_scorched_earth
+		allowed = { original_tag = FRA }
+		available = {
+			has_war = yes
+			check_variable = { fra_network > 29 }
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { fra_network = -25 tooltip = fra_net_tt }
+			hidden_effect = {
+				fra_refresh = yes
+				every_enemy_country = {
+					limit = { any_controlled_state = { is_core_of = FRA } }
+					add_dynamic_modifier = { modifier = fra_factory_sabotage days = 90 }
+				}
+			}
+			custom_effect_tooltip = FRA_bcra_factory_sabotage_tt
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	FRA_dec_bcra_general_uprising = {
+		icon = lfr_fra_scorched_earth
+		allowed = { original_tag = FRA }
+		available = {
+			has_war = yes
+			check_variable = { fra_network > 69 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { fra_network = -50 tooltip = fra_net_tt }
+			hidden_effect = {
+				fra_refresh = yes
+				every_enemy_country = {
+					limit = { any_controlled_state = { is_core_of = FRA } }
+					add_dynamic_modifier = { modifier = fra_insurrection days = 120 }
+				}
+			}
+			fra_spawn_ffi_maquis = yes
+			custom_effect_tooltip = FRA_bcra_uprising_tt
+		}
+		ai_will_do = { factor = 15 }
 	}
 }
