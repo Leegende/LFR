@@ -279,11 +279,11 @@ focus_tree = {
 	focus = {
 		id = HUN_hungarian_academy_of_sciences
 		icon = GFX_hun_focus_research2
-		x = 1
-		y = 4
+		x = 2
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_academic_patronage }
+		prerequisite = { focus = HUN_civic_service_administration focus = HUN_bled_agreement }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_research_slot = 1
@@ -363,7 +363,7 @@ focus_tree = {
 		id = HUN_budapest_technical_university
 		icon = GFX_hun_focus_wonder
 		x = 0
-		y = 5
+		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = HUN_hungarian_academy_of_sciences }
@@ -383,11 +383,11 @@ focus_tree = {
 	focus = {
 		id = HUN_civic_service_administration
 		icon = GFX_hun_focus_admin
-		x = 2
-		y = 5
+		x = 1
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = HUN_hungarian_academy_of_sciences focus = HUN_bled_agreement }
+		prerequisite = { focus = HUN_upper_house_reform focus = HUN_academic_patronage }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_political_power = 30
@@ -474,7 +474,7 @@ focus_tree = {
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_civic_service_administration }
+		prerequisite = { focus = HUN_hungarian_academy_of_sciences }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			custom_effect_tooltip = hun_lfr_eco_change_tt
@@ -544,7 +544,7 @@ focus_tree = {
 		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = HUN_buda_scientific_council }
+		prerequisite = { focus = HUN_budapest_technical_university focus = HUN_buda_scientific_council }
 		available = { has_war = yes }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -1894,7 +1894,7 @@ focus_tree = {
 		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = HUN_40m_turan_medium_tanks }
+		prerequisite = { focus = HUN_combat_engineer_battalions focus = HUN_40m_turan_medium_tanks }
 		mutually_exclusive = { focus = HUN_german_panzer_licenses }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -2495,11 +2495,11 @@ focus_tree = {
 	focus = {
 		id = HUN_wm21_solyom_recon
 		icon = GFX_hun_focus_cas
-		x = 53
+		x = 55
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_matyasfold_domestic_fighters }
+		prerequisite = { focus = HUN_matyasfold_domestic_fighters focus = HUN_danube_messerschmitt_plants }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_tech_bonus = { name = HUN_wm21_solyom_recon bonus = 1.0 uses = 1 category = cas_bomber }
@@ -2510,7 +2510,7 @@ focus_tree = {
 	focus = {
 		id = HUN_bf109g_joint_assembly
 		icon = GFX_hun_focus_fighter
-		x = 56
+		x = 58
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2526,7 +2526,7 @@ focus_tree = {
 	focus = {
 		id = HUN_me210_destroyer_lines
 		icon = GFX_hun_focus_bomber
-		x = 59
+		x = 60
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2560,7 +2560,7 @@ focus_tree = {
 		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_wm21_solyom_recon focus = HUN_bf109g_joint_assembly }
+		prerequisite = { focus = HUN_wm21_solyom_recon }
 		mutually_exclusive = { focus = HUN_honved_ground_support_wings }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -2578,7 +2578,7 @@ focus_tree = {
 		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_bf109g_joint_assembly }
+		prerequisite = { focus = HUN_wm21_solyom_recon focus = HUN_bf109g_joint_assembly }
 		mutually_exclusive = { focus = HUN_vadaszrepulo_air_shield }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -2677,7 +2677,7 @@ focus_tree = {
 		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = HUN_zoltan_bay_radar_net }
+		prerequisite = { focus = HUN_zoltan_bay_radar_net focus = HUN_ju88_tactical_bombers }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			air_experience = 40
@@ -3297,10 +3297,20 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			427 = {
-			if = {
-			limit = { is_controlled_by = HUN }
-			add_building_construction = { type = bunker level = 2 instant_build = yes province = 13489 }
-			}
+				if = {
+					limit = {
+						is_controlled_by = HUN
+						any_province_building_level = { province = { id = 13489 } building = bunker level < 4 }
+					}
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 13489 }
+				}
+				else_if = {
+					limit = {
+						is_controlled_by = HUN
+						any_province_building_level = { province = { id = 13489 } building = bunker level < 5 }
+					}
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 13489 }
+				}
 			}
 			if = {
 			limit = { controls_state = 163 NOT = { 163 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
@@ -3376,10 +3386,27 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			254 = {
-			if = {
-			limit = { is_controlled_by = HUN }
-			add_building_construction = { type = bunker level = 3 instant_build = yes province = 5335 }
-			}
+				if = {
+					limit = {
+						is_controlled_by = HUN
+						any_province_building_level = { province = { id = 5335 } building = bunker level < 3 }
+					}
+					add_building_construction = { type = bunker level = 3 instant_build = yes province = 5335 }
+				}
+				else_if = {
+					limit = {
+						is_controlled_by = HUN
+						any_province_building_level = { province = { id = 5335 } building = bunker level < 4 }
+					}
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 5335 }
+				}
+				else_if = {
+					limit = {
+						is_controlled_by = HUN
+						any_province_building_level = { province = { id = 5335 } building = bunker level < 5 }
+					}
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 5335 }
+				}
 			}
 			add_command_power = 25
 		}

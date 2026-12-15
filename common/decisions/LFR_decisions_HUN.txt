@@ -155,7 +155,10 @@ hun_lfr_gyor_board_category = {
 		ai_will_do = { base = 10 }
 		remove_effect = {
 			254 = {
-				add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub } } }
+					add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+				}
 			}
 		}
 	}
@@ -164,7 +167,10 @@ hun_lfr_gyor_board_category = {
 		icon = generic_construction
 		available = {
 			controls_state = 200
-			has_completed_focus = HUN_mwg_raba_automotive
+			OR = {
+				has_completed_focus = HUN_mwg_raba_automotive
+				has_completed_focus = HUN_ganz_danubius_turbines
+			}
 		}
 		cost = 50
 		days_remove = 45
@@ -172,7 +178,10 @@ hun_lfr_gyor_board_category = {
 		ai_will_do = { base = 10 }
 		remove_effect = {
 			200 = {
-				add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub } } }
+					add_dynamic_modifier = { modifier = hun_lfr_danube_arsenal_hub }
+				}
 			}
 		}
 	}
@@ -205,7 +214,10 @@ hun_lfr_vkf2_intel_category = {
 		ai_will_do = { base = 5 }
 		complete_effect = {
 			234 = {
-				add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 60 }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos } } }
+					add_dynamic_modifier = { modifier = hun_lfr_sabotage_chaos days = 60 }
+				}
 			}
 		}
 	}
@@ -214,6 +226,9 @@ hun_lfr_vkf2_intel_category = {
 hun_lfr_axis_coordination_category = {
 	hun_dec_request_german_tank_blueprints = {
 		icon = generic_tank
+		visible = {
+			NOT = { has_completed_focus = HUN_domestic_turan_engineering }
+		}
 		available = {
 			is_in_faction_with = GER
 			has_completed_focus = HUN_german_panzer_licenses
@@ -237,7 +252,10 @@ hun_lfr_axis_coordination_category = {
 		icon = generic_air
 		available = {
 			is_in_faction_with = GER
-			has_completed_focus = HUN_axis_air_controller_wings
+			OR = {
+				has_completed_focus = HUN_axis_air_controller_wings
+				has_completed_focus = HUN_close_air_support_liaison
+			}
 			has_war = yes
 		}
 		cost = 30
@@ -282,7 +300,10 @@ hun_lfr_axis_coordination_category = {
 				429 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
 			}
 			if = {
-				limit = { controls_state = 427 }
+				limit = {
+					controls_state = 427
+					427 = { any_province_building_level = { province = { id = 13489 } building = bunker level < 5 } }
+				}
 				427 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = 13489 } }
 			}
 		}
