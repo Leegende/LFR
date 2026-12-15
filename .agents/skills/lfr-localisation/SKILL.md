@@ -12,7 +12,7 @@ description: >-
 - **UTF-8 mit BOM (`utf-8-sig`)**: Jede `.yml`-Datei in `localisation/` muss mit `\xef\xbb\xbf` beginnen und als erste Nicht-Kommentar-Zeile `l_english:` bzw. `l_german:` tragen.
 - **Keine rohen Keys**: Alle Fokusse, Techs, Decisions, Events, Ideas, Dynamic Modifiers, BoP-Ranges und Tooltips vollständig übersetzen; keine `\"`-Fehler im Text.
 - **Vanilla-Kollisionen vermeiden**: Überschreibt ein Key einen Vanilla-Key (z. B. in Overhaul-Dateien), gehört er in `localisation/english/replace/` (bzw. `localisation/german/replace/`).
-- **Fokus-Tooltips**: Halte `*_desc`-Keys gemäß aktuellem LFR-Stand sauber (oder prüfe Vorgaben in `interface/nationalfocusview.gui`).
+- **Keine Flavor-Descriptions (`*_desc`)**: Keine Flavor-/Fließtext-`*_desc`-Keys für Decisions, Decision-Categories, Fokusse, Ideas/Spirits/Concerns, Technologien, Dynamic/Static Modifiers, Subunits, Equipment, Raids, Special Projects, Faction Goals/Rules oder Traits anlegen. Eigene Keys weglassen; bei Vanilla-IDs oder expliziten `desc =`/`description =`-Skriptreferenzen auf `""` setzen (`replace/` bei Vanilla-Keys). Nur Events (`.d`), Game-Rule-Optionen und funktionale Effekt-/UI-Tooltips bleiben erhalten.
 
 ## 2. Schnelle Prüfung & BOM-Fix
 - Einzelne Datei oder ganzen `localisation/`-Ordner prüfen (BOM, Header, doppelte Keys, unescaped Quotes, EN↔DE-Parität sofern `localisation/german/` existiert):

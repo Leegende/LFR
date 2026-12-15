@@ -1214,7 +1214,6 @@ def validate_localisation(
     required_keys: Set[str] = set()
     for tid in tech_ids:
         required_keys.add(tid)
-        required_keys.add(f"{tid}_desc")
     for fid in focus_ids:
         required_keys.add(fid)
     required_keys.update(decision_ids)
