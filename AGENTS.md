@@ -2,8 +2,8 @@
 
 ## 1. Projekt-Kontext & Feste Pfade (nicht neu suchen)
 - **Projekt**: HOI4 `1.20.*` Total-Conversion-Map-Mod **LFR** (`replace_path`-Isolation, reine Europa-Karte).
-- **18 Spiel-Tags**: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPR`, `SWE`, `UAC`, `YUG`.
-- **Kartenumfang**: `17.122` Provinzen, `578` States, `112` Strategic Regions (`4096×3072`).
+- **19 Spiel-Tags**: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPD`, `SPR`, `SWE`, `UAC`, `YUG` (+ dynamische Tags `D01`–`D20`).
+- **Kartenumfang**: `17.122+` Provinzen, `578+` States, `112` Strategic Regions (`4096×3072`).
 - **Feste Pfade**:
   - Mod-Root: `C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/mod/LFR`
   - Vanilla HOI4: `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV`
@@ -17,7 +17,7 @@
 - **Aktive Dateien direkt bearbeiten**: Niemals `*_fixed`, `*_backup` oder `*_new` im Repo belassen.
 - **Keine neuen Grafiken ohne Auftrag**: Keine neuen `.dds`/`.png`/`.tga` erstellen, sofern nicht explizit verlangt; Sprites vorab per `lfr_quick_check.py --find-sprite` prüfen.
 - **Verifiziertes Vokabular**: Modifikatoren, Subunits (`common/units/*.txt`), Categories (`common/unit_tags/00_categories.txt`) und Terrains (`common/terrain/00_terrain.txt`) vor Verwendung per `lfr_quick_check.py --check-mod` verifizieren — niemals raten (ungültige Keys verwirft HOI4 lautlos).
-- **Lokalisierung (UTF-8 mit BOM)**: Keine rohen Keys; `localisation/english/` immer vollständig pflegen und `localisation/german/` synchron halten, sofern gepflegt/angefordert. Keine Vanilla-Key-Kollisionen (sonst `replace/`).
+- **Lokalisierung (UTF-8 mit BOM)**: Keine rohen Keys; `localisation/english/` immer vollständig pflegen (`localisation/german/` optional, sofern angelegt/angefordert). Keine Vanilla-Key-Kollisionen (sonst `replace/`).
 - **Keine Flavor-Descriptions (`*_desc`)**: Niemals Flavor-/Fließtext-Beschreibungen (`*_desc`) für Decisions, Decision-Categories, Fokusse, Ideas/National Spirits/Concerns/Laws, Technologien, Dynamic/Static Modifiers, Subunits, Equipment, Raids, Special Projects, Faction Goals/Manifests/Rules, Ressourcen oder Traits erstellen. Eigene `*_desc`-Keys weglassen; bei Vanilla-Fallbacks oder explizit per `desc =` / `description =` im Skript referenzierten Keys auf `""` setzen (Vanilla-Keys in `localisation/english/replace/`). Nur Event-Texte (`.d`), Game-Rule-Optionen (`RULE_*_DESC`) und funktionale Effekt-/Steuerungs-Tooltips (`*_tt`, `EFFECT_*`, `TRIGGER_*`) bleiben gepflegt.
 - **Keine Platzhalter**: Niemals `...`, `# TODO` oder Auslassungen in HOI4-Skripten.
 - **Git- & Parallel-Session-Sicherheit**: Der Nutzer editiert teils parallel (`LFR_SOV*`, `history/states/*`, `map/*`, `gfx/*`, `LFR_3d_world_events*`). Niemals fremde Änderungen überschreiben, stagen oder zurücksetzen. Niemals `git add .`/`-A` oder `git push --force`. Nach verifizierten eigenen Änderungen explizit nur eigene Dateien committen und nach `origin main` pushen.

@@ -1,5 +1,7 @@
 # LFR – Projekt- & Git-Regeln
 
+> **Single Source of Truth**: Die verbindlichen Kernregeln, Skill-Routings (`.agents/skills/`) und CLI-/MCP-Werkzeuge (`lfr_quick_check.py`, `lfr-hoi4` MCP, `justfile`, `cwtools_cli`) stehen in [`AGENTS.md`](AGENTS.md). Diese Datei ergänzt Claude-spezifische Projekt- und Detailregeln ohne Regel-Drift.
+
 ## Git-Workflow (Immer pushen)
 - **Nach jeder abgeschlossenen Änderung** immer direkt committen und nach `origin main` (`https://github.com/Leegende/LFR.git`) pushen – ohne vorher extra nachzufragen.
 - Immer eine **kurze, aussagekräftige Commit-Message** verwenden (kein reines `"a"`).
@@ -8,7 +10,10 @@
 
 ## Projekt-Hinweise & Feste Referenz-Pfade
 - HOI4 `1.20.*` Total-Conversion-Map-Mod (**LFR**); `descriptor.mod` nutzt vollständige `replace_path`-Isolation.
-- Aktueller Kartenstand: **17.122 Provinzen**, **578 States**, **112 Strategic Regions**.
+- **19 Spiel-Tags**: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPD`, `SPR`, `SWE`, `UAC`, `YUG` (+ `D01`–`D20`).
+- Aktueller Kartenstand: **17.122+ Provinzen**, **578+ States**, **112 Strategic Regions** (`4096×3072`).
+- **Keine Flavor-Descriptions (`*_desc`)**: Keine Flavor-/Fließtext-`*_desc`-Keys für Decisions, Fokusse, Ideas/Concerns/Laws, Techs, Dynamic/Static Modifiers, Subunits, Equipment, Raids, Special Projects, Faction Goals/Rules oder Traits (eigene weglassen; Vanilla-Keys/explizite `desc =`-Referenzen auf `""` setzen). Nur Events (`.d`), Game Rules (`RULE_*_DESC`) und funktionale Tooltips (`*_tt`) bleiben gepflegt.
+- **Validierungs-Tools**: `.agents/scripts/lfr_quick_check.py`, `.agents/scripts/lfr_audit_all_tags.py`, `scripts/validate_hoi4.py`, `justfile` (`just changed`, `just audit`, `just loc`, `just map-quick`, `just errors`, `just cwtools`), `.agents/mcp/lfr_mcp_server.py`.
 - **Feste Pfade (nicht jedes Mal neu suchen)**:
   - Vanilla HOI4: `C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV`
   - HOI4 Error-Log: `C:\Users\leegende\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log`

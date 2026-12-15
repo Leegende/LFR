@@ -1043,7 +1043,7 @@ def validate_ger_systems_and_sprites(
         if not p.exists():
             continue
         txt = strip_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
-        for m in re.finditer(r'\b(?:icon|quadTextureSprite|spriteType|picture|large|small)\s*=\s*"?(GFX_[A-Za-z0-9_]+)"?', txt):
+        for m in re.finditer(r'\b(?:icon|quadTextureSprite|spriteType|picture|large|small)\s*=\s*"?(GFX_[A-Za-z0-9_-]+)"?', txt):
             sp = m.group(1)
             if sp not in sprites:
                 errors.append(f"{rel}: missing sprite '{sp}'")

@@ -349,8 +349,10 @@ PixelShader =
 		
 			vNewUV.y = saturate(vNewUV.y * 4 - 3);
 		
+			float vFadeValue = ( 1.0f - Input.vPrePos_Fade.w );
+			float vJunctionBankMask = saturate( vFadeValue * 1.5f );
 			// colormap_water is dark grey (#28292b) over land in LFR, so match the deep dark-navy sea/lake water
-			float vBankDist = abs( Input.vUV.y - 0.5f ) * 2.0f;
+			float vBankDist = abs( Input.vUV.y - 0.5f ) * 2.0f * vJunctionBankMask;
 			float vShallowMask = smoothstep( 0.15f, 0.90f, vBankDist );
 			float3 riverDeepColor = float3( 0.0018f, 0.012f, 0.048f );
 			float3 riverShallowColor = float3( 0.0038f, 0.022f, 0.075f );
@@ -495,15 +497,14 @@ PixelShader =
 			float3 vFowOut = ApplyFOWSampled( vOut, vShadowFOW );
 			vOut = lerp( vOut, vFowOut, 0.85f );
 			vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
-			float vFadeValue = ( 1.0f - Input.vPrePos_Fade.w );
 			float vFastFade = vFadeValue * vFadeValue * vFadeValue * vFadeValue;
 			vFastFade = vFastFade * vFastFade;
-			// Reach full opacity quickly in the water core so tributary junctions merge seamlessly without gaps,
-			// while softly rounding the outer corners of the ribbon start cap
-			float vStartWaterFade = smoothstep( 0.0f, lerp( 0.08f, 0.30f, vNewUV.y ), vFadeValue );
+			// Reach full opacity quickly across the ribbon width so tributary junctions merge seamlessly without gaps,
+			// while still softly rounding source start caps
+			float vStartWaterFade = smoothstep( 0.0f, lerp( 0.04f, 0.16f, vNewUV.y ), vFadeValue );
 			float vDesiredFade = lerp( vStartWaterFade, 0.0f, saturate( waterSideAlpha.x * 4.0f ) );
 			float vAlphaMultiplier = saturate( lerp( vDesiredFade, 1.0f, vFastFade ) );
-			float vEdgeFade = 1.0f - smoothstep( 0.60f, 1.0f, vNewUV.y );
+			float vEdgeFade = 1.0f - smoothstep( 0.72f, 1.0f, vNewUV.y );
 			// Smoothly fade river mouth only after it is submerged beneath opaque sea/lake water
 			float vSeaMouthFade = smoothstep( 8.92f, 9.32f, Input.vPrePos_Fade.y );
 			return float4( vOut, waterSideAlpha.y * vEdgeFade * vAlphaMultiplier * vSeaMouthFade * Input.vTransp );

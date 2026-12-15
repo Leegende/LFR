@@ -6,7 +6,6 @@ tags={
 	"Gameplay"
 }
 name="LFR"
-picture="thumbnail.png"
 supported_version="1.20.*"
 
 replace_path="common"
@@ -147,9 +146,6 @@ replace_path="history/countries"
 replace_path="history/general"
 replace_path="history/states"
 replace_path="history/units"
-replace_path="interface/equipmentdesigner/amtrac"
-replace_path="interface/equipmentdesigner/armored_car"
-replace_path="interface/equipmentdesigner/mech"
 replace_path="interface/equipmentdesigner/planes"
 replace_path="interface/equipmentdesigner/ships"
 replace_path="interface/equipmentdesigner/tanks"

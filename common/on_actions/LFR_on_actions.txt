@@ -7,9 +7,9 @@ on_actions = {
 				LFR_starting_scripted_effect = yes
 				set_variable = { GER_okw_max_generals = 3 }
 				set_variable = { level_one_days = 90 }
-				set_variable = { level_two_days = 120 }
-				set_variable = { level_three_days = 150 }
-				set_variable = { level_four_days = 180 }
+				set_variable = { level_two_days = 90 }
+				set_variable = { level_three_days = 90 }
+				set_variable = { level_four_days = 90 }
 				set_variable = { GER_appointment_remaining_days = 0 }
 				set_variable = { GER_appointed_generals = 0 }
 				set_variable = { GER_okw_synced_count = 0 }
@@ -264,12 +264,17 @@ on_actions = {
 			# One-time save-compatibility fallback if variables were not initialized on_startup
 			if = {
 				limit = {
-					NOT = { has_variable = level_one_days }
+					OR = {
+						NOT = { has_variable = level_one_days }
+						NOT = { check_variable = { level_two_days = 90 } }
+						NOT = { check_variable = { level_three_days = 90 } }
+						NOT = { check_variable = { level_four_days = 90 } }
+					}
 				}
 				set_variable = { level_one_days = 90 }
-				set_variable = { level_two_days = 120 }
-				set_variable = { level_three_days = 150 }
-				set_variable = { level_four_days = 180 }
+				set_variable = { level_two_days = 90 }
+				set_variable = { level_three_days = 90 }
+				set_variable = { level_four_days = 90 }
 				if = {
 					limit = { NOT = { has_variable = GER_okw_max_generals } }
 					set_variable = { GER_okw_max_generals = 3 }

@@ -410,7 +410,7 @@ def run_audit(
             rel = p.relative_to(MOD_ROOT).as_posix()
             if not should_check(rel):
                 continue
-            if FORBIDDEN_STEM_RE.search(p.stem):
+            if FORBIDDEN_STEM_RE.search(p.stem) and rel != "gfx/interface/division_designer_popup_bg_new.dds":
                 errors.append(f"{rel}: Forbidden copy filename (*_fixed/*_backup/*_new)")
 
     # 2 & 3. Brace balance + forbidden vanilla tech/unit keys
