@@ -1,0 +1,386 @@
+###########################################################################
+# LFR - United Kingdom (ENG) - 8 Historical Special Projects
+# Land, Air & Nuclear — 0% Naval!
+###########################################################################
+
+### 1. Cavity Magnetron & H2S Centimetric Radar (Air)
+sp_eng_cavity_magnetron = {
+	specialization = specialization_air
+	icon = GFX_sp_nuclear_centimetric_radar
+	project_tags = { sp_tag_radar sp_tag_aircraft }
+
+	ai_will_do = { base = 8 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ENG_cavity_magnetron_radar
+				has_completed_focus = ENG_chain_home_radar
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_eng_cavity_magnetron
+				bonus = 1.5
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = ENG_modify_british_airforce_change
+			add_to_variable = { ENG_raf_detect = 0.15 tooltip = air_superiority_detect_factor_tt }
+			add_to_variable = { ENG_raf_night = -0.10 tooltip = air_night_penalty_tt }
+			add_to_variable = { ENG_raf_strat_night = -0.12 tooltip = ENG_strat_night_tt }
+			mio:LFR_ENG_de_havilland_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 2. Whittle W.2B & Gloster Meteor Turbojet (Air)
+sp_eng_whittle_meteor = {
+	specialization = specialization_air
+	icon = GFX_sp_air_jet_engine
+	project_tags = { sp_tag_jet sp_tag_aircraft }
+
+	ai_will_do = { base = 7 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			has_completed_focus = ENG_whittle_turbojet
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_eng_whittle_meteor
+				bonus = 1.5
+				ahead_reduction = 1.5
+				uses = 2
+				technology = eng_jet_fighter_1_technology
+				technology = eng_jet_fighter_2_technology
+				technology = eng_jet_tac_bomber_1_technology
+			}
+			custom_effect_tooltip = ENG_modify_british_airforce_change
+			add_to_variable = { ENG_raf_speed = 0.08 tooltip = ENG_air_speed_tt }
+			add_to_variable = { ENG_raf_attack = 0.05 tooltip = air_attack_factor_tt }
+			mio:LFR_ENG_supermarine_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 3. Barnes Wallis Upkeep Bouncing Bomb & Tallboy Earthquake Bomb (Air)
+sp_eng_bouncing_bomb = {
+	specialization = specialization_air
+	icon = GFX_sp_air_earthshaker_bomb
+	project_tags = { sp_tag_bomb sp_tag_aircraft }
+
+	ai_will_do = { base = 6 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ENG_barnes_wallis_bombs
+				has_completed_focus = ENG_bomber_command_primacy
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_eng_bouncing_bomb
+				bonus = 1.25
+				uses = 2
+				category = cat_strategic_bomber
+			}
+			custom_effect_tooltip = ENG_modify_british_airforce_change
+			add_to_variable = { ENG_raf_strat_bomb = 0.15 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { ENG_raf_cas = 0.06 tooltip = air_cas_efficiency_tt }
+			mio:LFR_ENG_avro_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 4. Hobart's Funnies — DD Amphibious & Breaching Armour (Land)
+sp_eng_hobarts_funnies = {
+	specialization = specialization_land
+	icon = GFX_sp_land_land_cruiser
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 8 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			has_completed_focus = ENG_hobarts_funnies
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			set_technology = { eng_hobarts_funnies_tech = 1 popup = no }
+			add_tech_bonus = {
+				name = sp_eng_hobarts_funnies
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = eng_medium_tank_sherman_dd_chassis_technology
+				technology = eng_light_tank_tetrach_dd_chassis_technology
+			}
+			custom_effect_tooltip = ENG_british_army_change_tt
+			add_to_variable = { ENG_army_amphib_attack = 0.15 tooltip = amphibious_invasion_tt }
+			add_to_variable = { ENG_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			mio:LFR_ENG_vauxhall_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 5. QF 17-Pounder APDS & Sherman Firefly Conversion (Land)
+sp_eng_17_pounder_firefly = {
+	specialization = specialization_land
+	icon = GFX_sp_land_large_caliber_kinetic_energy_sabot
+	project_tags = { sp_tag_tank sp_tag_artillery }
+
+	ai_will_do = { base = 8 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ENG_seventeen_pounder_program
+				has_completed_focus = ENG_universal_tank_synthesis
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			set_technology = { eng_firefly_17pdr_tech = 1 popup = no }
+			add_tech_bonus = {
+				name = sp_eng_17_pounder_firefly
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = cat_anti_tank
+			}
+			custom_effect_tooltip = ENG_british_army_change_tt
+			add_to_variable = { ENG_army_armor_attack = 0.06 tooltip = army_armor_attack_factor_tt }
+			mio:LFR_ENG_royal_arsenal_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 6. A41 Centurion Universal Main Battle Tank (Land)
+sp_eng_centurion_universal = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 7 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ENG_centurion_universal_tank
+				has_completed_focus = ENG_universal_tank_synthesis
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_eng_centurion_universal
+				bonus = 1.75
+				ahead_reduction = 1.5
+				uses = 2
+				technology = eng_medium_tank_comet_chassis_technology
+				technology = eng_medium_tank_centurion_chassis_technology
+				technology = eng_heavy_tank_black_prince_chassis_technology
+			}
+			custom_effect_tooltip = ENG_british_army_change_tt
+			add_to_variable = { ENG_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { ENG_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { ENG_army_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
+			mio:LFR_ENG_vickers_armstrong_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 7. VT Radio Proximity Fuze (Land & Air Defence)
+sp_eng_proximity_fuze = {
+	specialization = specialization_land
+	icon = GFX_sp_artillery_rocket_assisted_projectiles_tech_medium
+	project_tags = { sp_tag_artillery sp_tag_radar }
+
+	ai_will_do = { base = 6 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			has_completed_focus = ENG_vt_proximity_fuze
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			set_technology = { eng_proximity_fuze_tech = 1 popup = no }
+			custom_effect_tooltip = ENG_british_army_change_tt
+			add_to_variable = { ENG_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			custom_effect_tooltip = ENG_modify_british_airforce_change
+			add_to_variable = { ENG_raf_static_aa_hit = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { ENG_raf_static_aa_dmg = 0.15 tooltip = ENG_static_aa_dmg_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 8. Directorate of Tube Alloys — MAUD Atomic Programme (Nuclear)
+sp_eng_tube_alloys = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_nuclear_bomb
+	project_tags = { sp_tag_nuclear_warfare sp_tag_nuclear_power }
+
+	ai_will_do = { base = 6 }
+
+	allowed = { original_tag = ENG }
+
+	available = {
+		FROM = {
+			has_completed_focus = ENG_directorate_of_tube_alloys
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_political_power = 150
+			add_war_support = 0.08
+			custom_effect_tooltip = ENG_british_economy_change_tt
+			add_to_variable = { ENG_eco_research = 0.06 tooltip = research_speed_factor_tt }
+			add_to_variable = { ENG_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_nuclear
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}

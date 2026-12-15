@@ -1,0 +1,112 @@
+###########################################################################
+# LFR - United Kingdom (ENG) - on_actions
+# Lightweight startup, war triggers, and monthly Cabinet War Rooms heartbeat
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			ENG = {
+				if = {
+					limit = { NOT = { has_country_flag = eng_overhaul_setup_done } }
+					ENG_overhaul_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	# ROOT = Attacker, FROM = Defender
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							original_tag = ENG
+							FROM = { OR = { tag = GER tag = ITA } }
+						}
+						AND = {
+							OR = { tag = GER tag = ITA }
+							FROM = { original_tag = ENG }
+						}
+					}
+				}
+				ENG = {
+					if = {
+						limit = { NOT = { has_country_flag = eng_european_war_started } }
+						set_country_flag = eng_european_war_started
+						country_event = { id = lfr_eng.10 days = 2 }
+						country_event = { id = lfr_eng.11 days = 45 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_ENG = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = eng_overhaul_setup_done } }
+				ENG_overhaul_setup_effect = yes
+			}
+
+			### 1. Bletchley Park ULTRA Monthly Charge
+			if = {
+				limit = { has_country_flag = eng_bletchley_unlocked }
+				if = {
+					limit = { has_country_flag = eng_colossus_built }
+					add_to_variable = { eng_ultra_charge = 16 }
+				}
+				else_if = {
+					limit = { has_country_flag = eng_bombe_built }
+					add_to_variable = { eng_ultra_charge = 12 }
+				}
+				else = {
+					add_to_variable = { eng_ultra_charge = 8 }
+				}
+				clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+			}
+
+			### 2. Beaverbrook Shadow Factory Surge Charge
+			if = {
+				limit = { has_country_flag = eng_beaverbrook_board_unlocked }
+				if = {
+					limit = { has_war = yes }
+					add_to_variable = { eng_shadow_surge = 8 }
+				}
+				else = {
+					add_to_variable = { eng_shadow_surge = 4 }
+				}
+				clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
+			}
+
+			### 3. SOE European Resistance Readiness Charge
+			if = {
+				limit = { has_country_flag = eng_soe_unlocked }
+				if = {
+					limit = { has_country_flag = eng_soe_supercharged }
+					add_to_variable = { eng_soe_readiness = 14 }
+				}
+				else_if = {
+					limit = { has_war = yes }
+					add_to_variable = { eng_soe_readiness = 10 }
+				}
+				else = {
+					add_to_variable = { eng_soe_readiness = 5 }
+				}
+				clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+			}
+
+			### 4. Imperial Reserves Monthly Replenishment (at war or War Rooms open)
+			if = {
+				limit = {
+					has_country_flag = eng_war_rooms_unlocked
+					has_war = yes
+					NOT = { has_country_flag = eng_reserve_tick_cd }
+				}
+				add_to_variable = { eng_imperial_reserves = 1 }
+				clamp_variable = { var = eng_imperial_reserves min = 0 max = 20 }
+				set_country_flag = { flag = eng_reserve_tick_cd days = 85 value = 1 }
+			}
+		}
+	}
+}

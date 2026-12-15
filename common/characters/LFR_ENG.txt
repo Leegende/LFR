@@ -1,58 +1,861 @@
+###########################################################################
+# LFR - United Kingdom (ENG) - Leaders, Field Marshals, Generals,
+# Cabinet Advisors, Air/Army High Command & Scientists (38 Characters)
+###########################################################################
 characters = {
+	### Country Leaders & Prime Ministers
 	ENG_stanley_baldwin = {
 		name = ENG_stanley_baldwin
 		portraits = {
 			civilian = {
-				large = GFX_portrait_ENG_stanley_baldwin
-				small = GFX_idea_ENG_stanley_baldwin
+				large = GFX_eng_portrait_stanley_baldwin
+				small = GFX_eng_idea_stanley_baldwin
 			}
 		}
 		country_leader = {
 			ideology = liberalism
+			traits = { eng_conservative_steward_trait }
 			expire = "1938.1.1.1"
 			id = -1
 		}
 	}
+
 	ENG_neville_chamberlain = {
 		name = ENG_neville_chamberlain
 		portraits = {
 			civilian = {
-				large = GFX_portrait_ENG_neville_chamberlain
-				small = GFX_idea_ENG_neville_chamberlain
+				large = GFX_eng_portrait_neville_chamberlain
+				small = GFX_eng_idea_neville_chamberlain
 			}
 		}
 		country_leader = {
 			ideology = liberalism
+			traits = { eng_man_of_peace_trait }
 			expire = "1965.1.1.1"
 			id = -1
 		}
 	}
+
 	ENG_winston_churchill = {
 		name = ENG_winston_churchill
 		portraits = {
 			civilian = {
-				large = GFX_portrait_ENG_winston_churchill
-				small = GFX_idea_ENG_winston_churchill
+				large = GFX_eng_portrait_winston_churchill
+				small = GFX_eng_idea_winston_churchill
 			}
 		}
 		country_leader = {
 			ideology = conservatism
+			traits = { eng_british_bulldog_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_churchill_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				NOT = { has_country_leader = { character = ENG_winston_churchill ruling_only = yes } }
+				OR = {
+					has_completed_focus = ENG_warn_the_house
+					has_war = yes
+					date > 1939.9.1
+				}
+			}
+			traits = { eng_churchill_admiralty_advisor_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ENG_edward_halifax = {
+		name = ENG_edward_halifax
+		portraits = {
+			civilian = {
+				large = GFX_eng_portrait_edward_halifax
+				small = GFX_eng_idea_edward_halifax
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { eng_patrician_statesman_trait }
 			expire = "1965.1.1.1"
 			id = -1
 		}
 	}
+
 	ENG_clement_attlee = {
 		name = ENG_clement_attlee
 		portraits = {
 			civilian = {
-				large = GFX_portrait_europe_generic_8
-				small = GFX_portrait_europe_generic_8_small
+				large = GFX_eng_portrait_clement_attlee
+				small = GFX_eng_idea_clement_attlee
 			}
 		}
 		country_leader = {
 			ideology = socialism
+			traits = { eng_peoples_war_premier_trait }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_attlee_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				NOT = { has_country_leader = { character = ENG_clement_attlee ruling_only = yes } }
+				OR = {
+					has_completed_focus = ENG_the_norway_debate
+					has_war = yes
+				}
+			}
+			traits = { eng_attlee_deputy_pm_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	### Political Advisors & War Cabinet Ministers
+	ENG_maxwell_aitken = {
+		name = ENG_maxwell_aitken
+		portraits = {
+			civilian = { small = GFX_eng_idea_maxwell_aitken }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_maxwell_aitken_advisor
+			cost = 150
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_beaverbrook_production_drive
+					has_completed_focus = ENG_ministry_of_aircraft_production
+				}
+			}
+			traits = { eng_beaverbrook_production_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ENG_ernest_bevin = {
+		name = ENG_ernest_bevin
+		portraits = {
+			civilian = { small = GFX_eng_idea_ernest_bevin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_ernest_bevin_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_bevin_manpower_budget
+					has_completed_focus = ENG_attlee_peoples_coalition
+				}
+			}
+			traits = { eng_bevin_labour_chief_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_leslie_hore_belisha = {
+		name = ENG_leslie_hore_belisha
+		portraits = {
+			civilian = { small = GFX_eng_idea_leslie_hore_belisha }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_hore_belisha_advisor
+			cost = 100
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_hore_belisha_reforms
+			}
+			traits = { eng_hore_belisha_reformer_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ENG_alan_turing = {
+		name = ENG_alan_turing
+		portraits = {
+			civilian = { small = GFX_eng_idea_alan_turing }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_alan_turing_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_recruit_alan_turing
+			}
+			traits = { eng_turing_bletchley_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ENG_stewart_menzies = {
+		name = ENG_stewart_menzies
+		portraits = {
+			civilian = { small = GFX_eng_idea_stewart_menzies }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_stewart_menzies_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_acquire_bletchley_park
+					has_completed_focus = ENG_establish_soe
+				}
+			}
+			traits = { eng_menzies_mi6_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ENG_john_maynard_keynes = {
+		name = ENG_john_maynard_keynes
+		portraits = {
+			civilian = { small = GFX_eng_idea_generic_1 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_keynes_advisor
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_keynesian_rearmament
+					has_completed_focus = ENG_treasury_orthodoxy_plan
+				}
+			}
+			traits = { eng_keynes_treasury_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_nevile_henderson = {
+		name = ENG_nevile_henderson
+		portraits = {
+			civilian = { small = GFX_eng_idea_nevile_henderson }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_henderson_advisor
+			cost = 100
+			allowed = { original_tag = ENG }
+			traits = { eng_henderson_diplomat_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	ENG_philip_kerr = {
+		name = ENG_philip_kerr
+		portraits = {
+			civilian = { small = GFX_eng_idea_philip_kerr }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_philip_kerr_advisor
+			cost = 100
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_imperial_conference
+			}
+			traits = { eng_kerr_imperial_envoy_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	### Field Marshals (3)
+	ENG_alan_brooke = {
+		name = ENG_alan_brooke
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_alan_brooke
+				small = GFX_eng_idea_alan_brooke
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine thorough_planner organizer career_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ENG_alan_brooke_chief
+			cost = 150
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_chiefs_of_staff_committee
+					has_completed_focus = ENG_montgomery_colossal_cracks
+				}
+			}
+			traits = { eng_brooke_cigs_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ENG_bernard_montgomery = {
+		name = ENG_bernard_montgomery
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_bernard_montgomery
+				small = GFX_eng_idea_bernard_montgomery
+			}
+		}
+		field_marshal = {
+			traits = { logistics_wizard offensive_doctrine media_personality thorough_planner bearer_of_artillery }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ENG_montgomery_chief
+			cost = 150
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_montgomery_colossal_cracks
+					has_war = yes
+				}
+			}
+			traits = { eng_montgomery_setpiece_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_harold_alexander = {
+		name = ENG_harold_alexander
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_harold_alexander
+				small = GFX_eng_idea_harold_alexander
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected inspirational_leader organisational_leader combined_arms_expert }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ENG_alexander_chief
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_slim_all_arms_doctrine
+					has_completed_focus = ENG_establish_shaef
+				}
+			}
+			traits = { eng_alexander_coalition_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	### Corps Commanders / Generals (12)
+	ENG_archibald_wavell = {
+		name = ENG_archibald_wavell
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_archibald_wavell
+				small = GFX_eng_idea_archibald_wavell
+			}
+		}
+		corps_commander = {
+			traits = { career_officer desert_fox trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_wavell_hc
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			traits = { eng_wavell_desert_command_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	ENG_claude_auchinleck = {
+		name = ENG_claude_auchinleck
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_claude_auchinleck
+				small = GFX_eng_idea_claude_auchinleck
+			}
+		}
+		corps_commander = {
+			traits = { inflexible_strategist career_officer unyielding_defender desert_fox }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_auchinleck_hc
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			traits = { eng_auchinleck_counterattack_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	ENG_william_slim = {
+		name = ENG_william_slim
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_william_slim
+				small = GFX_eng_idea_william_slim
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist adaptable jungle_rat ranger logistics_wizard }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 5
+		}
+	}
+
+	ENG_richard_oconnor = {
+		name = ENG_richard_oconnor
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_richard_oconnor
+				small = GFX_eng_idea_richard_oconnor
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader desert_fox fast_planner }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	ENG_john_vereker = {
+		name = ENG_john_vereker
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_john_vereker
+				small = GFX_eng_idea_john_vereker
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected trait_cautious infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_gort_hc
+			ledger = army
+			cost = 100
+			allowed = { original_tag = ENG }
+			traits = { eng_gort_bef_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	ENG_miles_dempsey = {
+		name = ENG_miles_dempsey
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_miles_dempsey
+				small = GFX_eng_idea_miles_dempsey
+			}
+		}
+		corps_commander = {
+			traits = { career_officer naval_invader combined_arms_expert }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	ENG_brian_horrocks = {
+		name = ENG_brian_horrocks
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_brian_horrocks
+				small = GFX_eng_idea_brian_horrocks
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader trait_reckless }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ENG_oliver_leese = {
+		name = ENG_oliver_leese
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_oliver_leese
+				small = GFX_eng_idea_oliver_leese
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer hill_fighter bearer_of_artillery }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ENG_neil_ritchie = {
+		name = ENG_neil_ritchie
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_neil_ritchie
+				small = GFX_eng_idea_neil_ritchie
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer desert_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ENG_henry_wilson = {
+		name = ENG_henry_wilson
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_henry_wilson
+				small = GFX_eng_idea_henry_wilson
+			}
+		}
+		corps_commander = {
+			traits = { old_guard politically_connected skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	ENG_william_gott = {
+		name = ENG_william_gott
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_william_gott
+				small = GFX_eng_idea_william_gott
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer desert_fox engineer_officer fortress_buster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ENG_patrick_fermor = {
+		name = ENG_patrick_fermor
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_patrick_fermor
+				small = GFX_eng_idea_patrick_fermor
+			}
+		}
+		corps_commander = {
+			traits = { commando paratrooper trickster adaptable }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	### Air Chiefs, Special Operations High Command & Theorists (7)
+	ENG_hugh_dowding = {
+		name = ENG_hugh_dowding
+		portraits = {
+			army = { small = GFX_eng_idea_hugh_dowding }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ENG_hugh_dowding_chief
+			cost = 150
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_the_dowding_system
+					has_completed_focus = ENG_fighter_command_primacy
+				}
+			}
+			traits = { eng_dowding_fighter_chief_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ENG_arthur_harris = {
+		name = ENG_arthur_harris
+		portraits = {
+			army = { small = GFX_eng_idea_arthur_harris }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ENG_arthur_harris_chief
+			cost = 150
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_bomber_command_primacy
+					has_war = yes
+				}
+			}
+			traits = { eng_harris_bomber_chief_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_frederick_bowhill = {
+		name = ENG_frederick_bowhill
+		portraits = {
+			army = { small = GFX_eng_idea_frederick_bowhill }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ENG_bowhill_chief
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_second_tactical_air_force
+					has_completed_focus = ENG_raf_expansion_schemes
+				}
+			}
+			traits = { eng_bowhill_coastal_air_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	ENG_edmund_ironside = {
+		name = ENG_edmund_ironside
+		portraits = {
+			army = { small = GFX_eng_idea_edmund_ironside }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_ironside_hc
+			ledger = army
+			cost = 100
+			allowed = { original_tag = ENG }
+			traits = { eng_ironside_home_defence_trait }
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	ENG_david_stirling = {
+		name = ENG_david_stirling
+		portraits = {
+			army = { small = GFX_eng_idea_david_stirling }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_david_stirling_hc
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_special_air_service
+			}
+			traits = { eng_stirling_sas_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_louis_mountbatten = {
+		name = ENG_louis_mountbatten
+		portraits = {
+			army = { small = GFX_eng_idea_louis_mountbatten }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ENG_mountbatten_hc
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_combined_operations_hq
+			}
+			traits = { eng_mountbatten_combined_ops_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ENG_jfc_fuller = {
+		name = ENG_jfc_fuller
+		portraits = {
+			army = { small = GFX_eng_idea_generic_land_1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ENG_jfc_fuller_theorist
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				OR = {
+					has_completed_focus = ENG_hobart_mobile_armour
+					has_completed_focus = ENG_cruiser_tank_lineage
+				}
+			}
+			traits = { eng_fuller_armour_theorist_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	### Scientists (6 — Land, Air & Nuclear Special Projects, NO Naval)
+	ENG_frank_whittle = {
+		name = ENG_frank_whittle
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_frank_whittle
+				small = GFX_eng_idea_frank_whittle
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_jet_expert scientist_trait_aircraft_specialist }
+			skills = { specialization_air = 3 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ENG_frank_whittle_theorist
+			ledger = air
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_whittle_turbojet
+			}
+			traits = { eng_whittle_jet_theorist_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ENG_robert_watson_watt = {
+		name = ENG_robert_watson_watt
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_robert_watson_watt
+				small = GFX_eng_idea_generic_2
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_gifted_engineer scientist_trait_aircraft_specialist }
+			skills = { specialization_air = 3 }
+		}
+	}
+
+	ENG_james_chadwick = {
+		name = ENG_james_chadwick
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_james_chadwick
+				small = GFX_eng_idea_james_chadwick
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_genius }
+			skills = { specialization_nuclear = 3 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ENG_james_chadwick_theorist
+			ledger = army
+			cost = 125
+			allowed = { original_tag = ENG }
+			available = {
+				has_completed_focus = ENG_maud_committee
+			}
+			traits = { eng_chadwick_nuclear_theorist_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ENG_john_cockcroft = {
+		name = ENG_john_cockcroft
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_john_cockcroft
+				small = GFX_eng_idea_generic_3
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = { specialization_nuclear = 2 specialization_air = 2 }
+		}
+	}
+
+	ENG_charles_goodeve = {
+		name = ENG_charles_goodeve
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_charles_goodeve
+				small = GFX_eng_idea_generic_land_2
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = { specialization_land = 3 }
+		}
+	}
+
+	ENG_nevil_shute = {
+		name = ENG_nevil_shute
+		portraits = {
+			army = {
+				large = GFX_eng_portrait_nevil_shute
+				small = GFX_eng_idea_generic_land_3
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_rocketry_specialist scientist_trait_fast_learner }
+			skills = { specialization_land = 2 specialization_air = 2 }
 		}
 	}
 }

@@ -1,0 +1,254 @@
+###########################################################################
+# LFR - United Kingdom (ENG) - Cabinet War Rooms & Bletchley ULTRA Desk
+# HOI4 1.20 Focus-Tree Inlay Window (scripted_buttons + progressbars)
+# Original British interactive dashboard — ZERO clone of GER/SOV!
+###########################################################################
+eng_war_rooms_inlay_window = {
+	window_name = eng_war_rooms_ui_window
+	internal = yes
+	visible = {
+		always = yes
+	}
+
+	scripted_progressbars = {
+		eng_ultra_meter_bar = {
+			progress = eng_ultra_charge
+		}
+		eng_shadow_meter_bar = {
+			progress = eng_shadow_surge
+		}
+		eng_soe_meter_bar = {
+			progress = eng_soe_readiness
+		}
+	}
+
+	scripted_images = {
+		eng_pm_portrait = {
+			GFX_eng_portrait_winston_churchill = { has_country_leader = { character = ENG_winston_churchill ruling_only = yes } }
+			GFX_eng_portrait_edward_halifax = { has_country_leader = { character = ENG_edward_halifax ruling_only = yes } }
+			GFX_eng_portrait_clement_attlee = { has_country_leader = { character = ENG_clement_attlee ruling_only = yes } }
+			GFX_eng_portrait_neville_chamberlain = { has_country_leader = { character = ENG_neville_chamberlain ruling_only = yes } }
+			GFX_eng_portrait_stanley_baldwin = yes
+		}
+
+		# Beaverbrook Live Allocation Active Pips
+		eng_beaver_spitfire_pip = {
+			GFX_trigger_yes = { check_variable = { eng_beaverbrook_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		eng_beaver_bomber_pip = {
+			GFX_trigger_yes = { check_variable = { eng_beaverbrook_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		eng_beaver_armour_pip = {
+			GFX_trigger_yes = { check_variable = { eng_beaverbrook_stance = 3 } }
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Bletchley ULTRA Active Surge Pips
+		eng_ultra_air_pip = {
+			GFX_trigger_yes = { has_idea = ENG_ultra_fighter_vector_idea }
+			GFX_blank_leader_portrait = yes
+		}
+		eng_ultra_desert_pip = {
+			GFX_trigger_yes = { has_idea = ENG_ultra_desert_ambush_idea }
+			GFX_blank_leader_portrait = yes
+		}
+		eng_ultra_xx_pip = {
+			GFX_trigger_yes = { has_idea = ENG_ultra_double_cross_idea }
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		# =====================================================================
+		# COLUMN 1: BLETCHLEY PARK ULTRA DECRYPTION CONSOLE
+		# =====================================================================
+		eng_ultra_air_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_bletchley_unlocked_tt
+					has_country_flag = eng_bletchley_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_35_tt
+					check_variable = { eng_ultra_charge > 34 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_air_ready_tt
+					NOT = { has_country_flag = eng_ultra_air_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_ultra_fighter_vector_effect = yes
+			}
+		}
+
+		eng_ultra_desert_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_bletchley_unlocked_tt
+					has_country_flag = eng_bletchley_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_45_tt
+					check_variable = { eng_ultra_charge > 44 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_desert_ready_tt
+					NOT = { has_country_flag = eng_ultra_desert_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_ultra_desert_ambush_effect = yes
+			}
+		}
+
+		eng_ultra_xx_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_double_cross_unlocked_tt
+					has_country_flag = eng_double_cross_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_60_tt
+					check_variable = { eng_ultra_charge > 59 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_ultra_xx_ready_tt
+					NOT = { has_country_flag = eng_ultra_xx_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_ultra_double_cross_effect = yes
+			}
+		}
+
+		# =====================================================================
+		# COLUMN 2: BEAVERBROOK SHADOW FACTORY ALLOCATION BOARD
+		# =====================================================================
+		eng_beaver_spitfire_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_board_unlocked_tt
+					has_country_flag = eng_beaverbrook_board_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_not_spitfire_stance_tt
+					NOT = { check_variable = { eng_beaverbrook_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_not_cd_tt
+					NOT = { has_country_flag = eng_beaverbrook_stance_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_set_spitfire_stance = yes
+			}
+		}
+
+		eng_beaver_bomber_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_board_unlocked_tt
+					has_country_flag = eng_beaverbrook_board_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_not_bomber_stance_tt
+					NOT = { check_variable = { eng_beaverbrook_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_not_cd_tt
+					NOT = { has_country_flag = eng_beaverbrook_stance_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_set_bomber_stance = yes
+			}
+		}
+
+		eng_beaver_armour_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_board_unlocked_tt
+					has_country_flag = eng_beaverbrook_board_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_not_armour_stance_tt
+					NOT = { check_variable = { eng_beaverbrook_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_beaver_not_cd_tt
+					NOT = { has_country_flag = eng_beaverbrook_stance_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_set_armour_stance = yes
+			}
+		}
+
+		# =====================================================================
+		# COLUMN 3: THE RED BOX — EMPIRE RESERVES, LEND-LEASE & SOE UPRISING
+		# =====================================================================
+		eng_redbox_corps_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_war_rooms_unlocked_tt
+					has_country_flag = eng_war_rooms_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_reserves_2_tt
+					check_variable = { eng_imperial_reserves > 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_redbox_corps_ready_tt
+					NOT = { has_country_flag = eng_redbox_corps_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_deploy_commonwealth_corps = yes
+			}
+		}
+
+		eng_redbox_convoy_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_war_rooms_unlocked_tt
+					has_country_flag = eng_war_rooms_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_reserves_2_tt
+					check_variable = { eng_imperial_reserves > 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_redbox_convoy_ready_tt
+					NOT = { has_country_flag = eng_redbox_convoy_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_atlantic_lend_lease_drop = yes
+			}
+		}
+
+		eng_redbox_soe_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_soe_unlocked_tt
+					has_country_flag = eng_soe_unlocked
+				}
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_soe_60_tt
+					check_variable = { eng_soe_readiness > 59 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_soe_uprising_ready_tt
+					NOT = { has_country_flag = eng_redbox_soe_cd }
+				}
+			}
+			click_effect = {
+				ENG_war_rooms_trigger_soe_uprising = yes
+			}
+		}
+	}
+}

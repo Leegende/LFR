@@ -1,29 +1,147 @@
-########################################
-# LFR United Kingdom Scripted Effects
-########################################
+###########################################################################
+# LFR - United Kingdom (ENG) - Scripted Effects
+# Setup, Cabinet War Rooms Inlay Actions, Elite Division Spawns & BoP Helpers
+###########################################################################
 
-ENG_activate_total_war_economy = {
-	if = {
-		limit = {
-			NOT = { has_dynamic_modifier = { modifier = ENG_total_war_economy_modifier } }
-		}
-		set_variable = { ENG_twe_industrial_capacity_factory = 0.05 }
-		set_variable = { ENG_twe_arms_factory_speed = 0.05 }
-		set_variable = { ENG_twe_consumer_goods = 0.02 }
-		set_variable = { ENG_twe_research_speed = 0.02 }
-		add_dynamic_modifier = {
-			modifier = ENG_total_war_economy_modifier
-		}
-	}
+ENG_overhaul_setup_effect = {
+	set_country_flag = eng_overhaul_setup_done
+
+	### Initialize Cabinet War Rooms Inlay Variables
+	set_variable = { eng_ultra_charge = 15 }
+	set_variable = { eng_shadow_surge = 20 }
+	set_variable = { eng_soe_readiness = 10 }
+	set_variable = { eng_imperial_reserves = 2 }
+	set_variable = { eng_beaverbrook_stance = 0 }
+	set_variable = { eng_shadow_cashin_count = 0 }
+
+	### Initialize British War Economy Dynamic Modifier (starts slightly sluggish under Ten-Year Rule)
+	set_variable = { ENG_eco_buildings_speed = 0.0 }
+	set_variable = { ENG_eco_civ_speed = 0.05 }
+	set_variable = { ENG_eco_mil_speed = -0.08 }
+	set_variable = { ENG_eco_infra_speed = 0.0 }
+	set_variable = { ENG_eco_rail_speed = 0.0 }
+	set_variable = { ENG_eco_supply_node_speed = 0.0 }
+	set_variable = { ENG_eco_synth_speed = 0.0 }
+	set_variable = { ENG_eco_bunker_speed = 0.0 }
+	set_variable = { ENG_eco_coastal_bunker_speed = 0.0 }
+	set_variable = { ENG_eco_aa_speed = 0.0 }
+	set_variable = { ENG_eco_radar_speed = 0.0 }
+	set_variable = { ENG_eco_eff_cap = 0.05 }
+	set_variable = { ENG_eco_eff_gain = 0.0 }
+	set_variable = { ENG_eco_eff_start = 0.0 }
+	set_variable = { ENG_eco_line_change = 0.0 }
+	set_variable = { ENG_eco_output = 0.0 }
+	set_variable = { ENG_eco_repair = 0.0 }
+	set_variable = { ENG_eco_air_dmg = 0.0 }
+	set_variable = { ENG_eco_consumer = 0.05 }
+	set_variable = { ENG_eco_resources = 0.05 }
+	set_variable = { ENG_eco_conversion = 0.0 }
+	set_variable = { ENG_eco_research = 0.03 }
+	set_variable = { ENG_eco_fuel_gain = 0.0 }
+	set_variable = { ENG_eco_max_fuel = 0.0 }
+	set_variable = { ENG_eco_slots = 0.0 }
+	set_variable = { ENG_eco_stability = 0.0 }
+	set_variable = { ENG_eco_pp = 0.0 }
+
+	### Initialize The British Army Dynamic Modifier
+	set_variable = { ENG_army_org = 0.02 }
+	set_variable = { ENG_army_org_regain = 0.0 }
+	set_variable = { ENG_army_attack = 0.0 }
+	set_variable = { ENG_army_defence = 0.02 }
+	set_variable = { ENG_army_core_defence = 0.0 }
+	set_variable = { ENG_army_inf_attack = 0.0 }
+	set_variable = { ENG_army_inf_defence = 0.0 }
+	set_variable = { ENG_army_art_attack = 0.0 }
+	set_variable = { ENG_army_art_defence = 0.0 }
+	set_variable = { ENG_army_armor_attack = 0.0 }
+	set_variable = { ENG_army_armor_defence = 0.0 }
+	set_variable = { ENG_army_armor_speed = 0.0 }
+	set_variable = { ENG_army_mech_attack = 0.0 }
+	set_variable = { ENG_army_mech_defence = 0.0 }
+	set_variable = { ENG_army_mot_attack = 0.0 }
+	set_variable = { ENG_army_breakthrough = 0.0 }
+	set_variable = { ENG_army_planning_speed = 0.0 }
+	set_variable = { ENG_army_max_planning = 0.0 }
+	set_variable = { ENG_army_dig_in = 0.0 }
+	set_variable = { ENG_army_dig_in_speed = 0.0 }
+	set_variable = { ENG_army_supply = 0.0 }
+	set_variable = { ENG_army_attrition = 0.0 }
+	set_variable = { ENG_army_heat_attrition = 0.0 }
+	set_variable = { ENG_army_training = 0.05 }
+	set_variable = { ENG_army_sf_cap = 0.0 }
+	set_variable = { ENG_army_sf_flat = 0 }
+	set_variable = { ENG_army_sf_attack = 0.0 }
+	set_variable = { ENG_army_sf_defence = 0.0 }
+	set_variable = { ENG_army_sf_supply = 0.0 }
+	set_variable = { ENG_army_amphib_attack = 0.0 }
+	set_variable = { ENG_army_amphib_defence = 0.0 }
+	set_variable = { ENG_army_invasion_cap = 0 }
+	set_variable = { ENG_army_invasion_prep = 0.0 }
+	set_variable = { ENG_army_river = 0.0 }
+	set_variable = { ENG_army_cp = 0.0 }
+	set_variable = { ENG_army_xp = 0.0 }
+	set_variable = { ENG_army_vet_loss = 0.0 }
+	set_variable = { ENG_army_coordination = 0.0 }
+	set_variable = { ENG_army_initiative = 0.0 }
+	set_variable = { ENG_army_night_attack = 0.0 }
+
+	### Initialize The Royal Air Force Dynamic Modifier
+	set_variable = { ENG_raf_superiority = 0.04 }
+	set_variable = { ENG_raf_cas = 0.0 }
+	set_variable = { ENG_raf_cas_present = 0.0 }
+	set_variable = { ENG_raf_intercept = 0.04 }
+	set_variable = { ENG_raf_mission = 0.0 }
+	set_variable = { ENG_raf_home_defence = 0.05 }
+	set_variable = { ENG_raf_detect = 0.0 }
+	set_variable = { ENG_raf_strat_bomb = 0.0 }
+	set_variable = { ENG_raf_strat_def = 0.0 }
+	set_variable = { ENG_raf_strat_night = 0.0 }
+	set_variable = { ENG_raf_escort = 0.0 }
+	set_variable = { ENG_raf_training_xp = 0.0 }
+	set_variable = { ENG_raf_mission_xp = 0.0 }
+	set_variable = { ENG_raf_accidents = 0.0 }
+	set_variable = { ENG_raf_agility = 0.0 }
+	set_variable = { ENG_raf_defence = 0.0 }
+	set_variable = { ENG_raf_attack = 0.0 }
+	set_variable = { ENG_raf_range = 0.0 }
+	set_variable = { ENG_raf_speed = 0.0 }
+	set_variable = { ENG_raf_aces = 0.0 }
+	set_variable = { ENG_raf_night = 0.0 }
+	set_variable = { ENG_raf_weather = 0.0 }
+	set_variable = { ENG_raf_airbase_speed = 0.0 }
+	set_variable = { ENG_raf_static_aa_hit = 0.0 }
+	set_variable = { ENG_raf_static_aa_dmg = 0.0 }
+	set_variable = { ENG_raf_xp = 0.0 }
+
+	### Initialize Imperial War Effort Dynamic Modifier
+	set_variable = { ENG_imp_war_support = -0.05 }
+	set_variable = { ENG_imp_stability = 0.05 }
+	set_variable = { ENG_imp_def_war_stab = 0.05 }
+	set_variable = { ENG_imp_pp = 0.05 }
+	set_variable = { ENG_imp_cp = 0.0 }
+	set_variable = { ENG_imp_conscription = 0.0 }
+	set_variable = { ENG_imp_mob_speed = 0.0 }
+	set_variable = { ENG_imp_decryption = 0.05 }
+	set_variable = { ENG_imp_encryption = 0.05 }
+	set_variable = { ENG_imp_intel_gain = 0.0 }
+	set_variable = { ENG_imp_intel_ops = 0.0 }
+	set_variable = { ENG_imp_op_slot = 0 }
+	set_variable = { ENG_imp_resistance = 0.0 }
+	set_variable = { ENG_imp_compliance = 0.0 }
+	set_variable = { ENG_imp_garrison = 0.0 }
+	set_variable = { ENG_imp_convoy_escort = 0.05 }
+	set_variable = { ENG_imp_trade_opinion = 0.10 }
+	set_variable = { ENG_imp_lend_lease = 0.0 }
+
+	add_dynamic_modifier = { modifier = ENG_british_economy }
+	add_dynamic_modifier = { modifier = ENG_british_army }
+	add_dynamic_modifier = { modifier = ENG_royal_air_force }
+	add_dynamic_modifier = { modifier = ENG_imperial_war_effort }
+
+	add_ideas = ENG_king_edward_viii_crisis_spirit
 }
 
-ENG_boost_total_war_economy = {
-	ENG_activate_total_war_economy = yes
-	add_to_variable = { ENG_twe_industrial_capacity_factory = 0.03 }
-	add_to_variable = { ENG_twe_arms_factory_speed = 0.05 }
-	add_to_variable = { ENG_twe_consumer_goods = -0.01 }
-}
-
+### Balance of Power Shift Helpers
 ENG_bop_shift_treasury_small = {
 	add_power_balance_value = {
 		id = ENG_war_cabinet_bop
@@ -53,5 +171,500 @@ ENG_bop_shift_war_cabinet_medium = {
 		id = ENG_war_cabinet_bop
 		value = 0.10
 		tooltip_side = ENG_bop_war_cabinet_side
+	}
+}
+
+### =========================================================================
+### CABINET WAR ROOMS INLAY — BLETCHLEY ULTRA ACTIONS
+### =========================================================================
+ENG_war_rooms_ultra_fighter_vector_effect = {
+	subtract_from_variable = { eng_ultra_charge = 35 }
+	clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+	if = {
+		limit = { has_country_flag = eng_ultra_network_upgraded }
+		add_timed_idea = { idea = ENG_ultra_fighter_vector_idea days = 90 }
+		air_experience = 25
+	}
+	else = {
+		add_timed_idea = { idea = ENG_ultra_fighter_vector_idea days = 60 }
+		air_experience = 15
+	}
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_ultra_air_cd days = 60 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_ultra_air_cd days = 90 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_ultra_desert_ambush_effect = {
+	subtract_from_variable = { eng_ultra_charge = 45 }
+	clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+	if = {
+		limit = { has_country_flag = eng_ultra_network_upgraded }
+		add_timed_idea = { idea = ENG_ultra_desert_ambush_idea days = 90 }
+		army_experience = 25
+	}
+	else = {
+		add_timed_idea = { idea = ENG_ultra_desert_ambush_idea days = 60 }
+		army_experience = 15
+	}
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_ultra_desert_cd days = 60 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_ultra_desert_cd days = 90 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_ultra_double_cross_effect = {
+	subtract_from_variable = { eng_ultra_charge = 60 }
+	clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+	if = {
+		limit = { has_country_flag = eng_ultra_network_upgraded }
+		add_timed_idea = { idea = ENG_ultra_double_cross_idea days = 120 }
+		add_command_power = 35
+	}
+	else = {
+		add_timed_idea = { idea = ENG_ultra_double_cross_idea days = 90 }
+		add_command_power = 20
+	}
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_ultra_xx_cd days = 90 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_ultra_xx_cd days = 135 value = 1 }
+		}
+	}
+}
+
+### =========================================================================
+### CABINET WAR ROOMS INLAY — BEAVERBROOK LIVE PRODUCTION STANCES
+### =========================================================================
+ENG_war_rooms_set_spitfire_stance = {
+	set_variable = { eng_beaverbrook_stance = 1 }
+	remove_ideas = { ENG_beaverbrook_bomber_stance_idea ENG_beaverbrook_armour_stance_idea }
+	add_ideas = ENG_beaverbrook_spitfire_stance_idea
+	add_to_variable = { eng_shadow_surge = 10 }
+	clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 30 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 45 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_set_bomber_stance = {
+	set_variable = { eng_beaverbrook_stance = 2 }
+	remove_ideas = { ENG_beaverbrook_spitfire_stance_idea ENG_beaverbrook_armour_stance_idea }
+	add_ideas = ENG_beaverbrook_bomber_stance_idea
+	add_to_variable = { eng_shadow_surge = 10 }
+	clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 30 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 45 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_set_armour_stance = {
+	set_variable = { eng_beaverbrook_stance = 3 }
+	remove_ideas = { ENG_beaverbrook_spitfire_stance_idea ENG_beaverbrook_bomber_stance_idea }
+	add_ideas = ENG_beaverbrook_armour_stance_idea
+	add_to_variable = { eng_shadow_surge = 10 }
+	clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 30 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_beaverbrook_stance_cd days = 45 value = 1 }
+		}
+	}
+}
+
+### =========================================================================
+### CABINET WAR ROOMS INLAY — THE RED BOX & SOE UPRISING
+### =========================================================================
+ENG_war_rooms_deploy_commonwealth_corps = {
+	subtract_from_variable = { eng_imperial_reserves = 2 }
+	clamp_variable = { var = eng_imperial_reserves min = 0 max = 20 }
+	custom_effect_tooltip = ENG_redbox_commonwealth_spawn_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Commonwealth Guards Division" } }
+			division_template = {
+				name = "Commonwealth Guards Division"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"1st Imperial Guards Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"51st Highland Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Commonwealth Expeditionary Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 302 = { is_controlled_by = ROOT } }
+			302 = {
+				create_unit = { division = "name = \"1st Imperial Guards Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"51st Highland Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Commonwealth Expeditionary Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_redbox_corps_cd days = 90 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_redbox_corps_cd days = 150 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_atlantic_lend_lease_drop = {
+	subtract_from_variable = { eng_imperial_reserves = 2 }
+	clamp_variable = { var = eng_imperial_reserves min = 0 max = 20 }
+	add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = ENG }
+	add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = ENG }
+	add_equipment_to_stockpile = { type = artillery_0_equipment amount = 350 producer = ENG }
+	add_equipment_to_stockpile = { type = convoy amount = 75 producer = ENG }
+	add_fuel = 100000
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = eng_master_plan_victory }
+			set_country_flag = { flag = eng_redbox_convoy_cd days = 90 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_redbox_convoy_cd days = 150 value = 1 }
+		}
+	}
+}
+
+ENG_war_rooms_trigger_soe_uprising = {
+	subtract_from_variable = { eng_soe_readiness = 60 }
+	clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+	custom_effect_tooltip = ENG_redbox_soe_uprising_tt
+	add_command_power = 25
+	army_experience = 20
+	hidden_effect = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 342
+					state = 442
+					state = 97
+					state = 257
+					state = 419
+					state = 294
+					state = 505
+					state = 29
+				}
+				controller = { has_war_with = ROOT }
+			}
+			add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 90 }
+			damage_building = { type = infrastructure damage = 2 }
+		}
+		if = {
+			limit = { has_country_flag = eng_soe_supercharged }
+			set_country_flag = { flag = eng_redbox_soe_cd days = 90 value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = eng_redbox_soe_cd days = 140 value = 1 }
+		}
+	}
+}
+
+### =========================================================================
+### ELITE BRITISH HISTORICAL DIVISION SPAWN EFFECTS (Focus Rewards!)
+### =========================================================================
+ENG_spawn_home_guard_brigades = {
+	custom_effect_tooltip = ENG_spawn_home_guard_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Home Guard Defence Brigade" } }
+			division_template = {
+				name = "Home Guard Defence Brigade"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+				}
+			}
+		}
+		if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"1st London Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Kent & Sussex Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		if = {
+			limit = { 316 = { is_controlled_by = ROOT } }
+			316 = {
+				create_unit = { division = "name = \"3rd South Coast Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_bef_vanguard_divisions = {
+	custom_effect_tooltip = ENG_spawn_bef_vanguard_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "BEF Regular Infantry Division" } }
+			division_template = {
+				name = "BEF Regular Infantry Division"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"1st Infantry Division (BEF)\" division_template = \"BEF Regular Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Infantry Division (BEF)\" division_template = \"BEF Regular Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_desert_rats_armoured = {
+	custom_effect_tooltip = ENG_spawn_desert_rats_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "7th Armoured 'Desert Rats'" } }
+			division_template = {
+				name = "7th Armoured 'Desert Rats'"
+				regiments = {
+					medium_tank_battalion = { x = 0 y = 0 }
+					medium_tank_battalion = { x = 0 y = 1 }
+					medium_tank_battalion = { x = 0 y = 2 }
+					medium_tank_battalion = { x = 1 y = 0 }
+					medium_tank_battalion = { x = 1 y = 1 }
+					motorised = { x = 2 y = 0 }
+					motorised = { x = 2 y = 1 }
+					motorised = { x = 2 y = 2 }
+					motorised = { x = 2 y = 3 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"7th Armoured Division 'Desert Rats'\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"Guards Armoured Division\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_79th_armoured_funnies = {
+	custom_effect_tooltip = ENG_spawn_79th_funnies_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "79th Armoured Breaching Division" } }
+			division_template = {
+				name = "79th Armoured Breaching Division"
+				regiments = {
+					heavy_tank_battalion = { x = 0 y = 0 }
+					heavy_tank_battalion = { x = 0 y = 1 }
+					heavy_tank_battalion = { x = 0 y = 2 }
+					heavy_tank_battalion = { x = 1 y = 0 }
+					heavy_tank_battalion = { x = 1 y = 1 }
+					motorised = { x = 2 y = 0 }
+					motorised = { x = 2 y = 1 }
+					motorised = { x = 2 y = 2 }
+					motorised = { x = 2 y = 3 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 316 = { is_controlled_by = ROOT } }
+			316 = {
+				create_unit = { division = "name = \"79th Armoured Division (Hobart's Funnies)\" division_template = \"79th Armoured Breaching Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"79th Armoured Division (Hobart's Funnies)\" division_template = \"79th Armoured Breaching Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_royal_marine_commandos = {
+	custom_effect_tooltip = ENG_spawn_royal_marines_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Royal Marine Commando Brigade" } }
+			division_template = {
+				name = "Royal Marine Commando Brigade"
+				regiments = {
+					marine_battalion = { x = 0 y = 0 }
+					marine_battalion = { x = 0 y = 1 }
+					marine_battalion = { x = 0 y = 2 }
+					marine_battalion = { x = 1 y = 0 }
+					marine_battalion = { x = 1 y = 1 }
+					marine_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 316 = { is_controlled_by = ROOT } }
+			316 = {
+				create_unit = { division = "name = \"1st Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"4th Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"1st Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"4th Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_red_devils_airborne = {
+	custom_effect_tooltip = ENG_spawn_red_devils_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Airborne 'Red Devils' Division" } }
+			division_template = {
+				name = "Airborne 'Red Devils' Division"
+				regiments = {
+					shocktrooper_battalion = { x = 0 y = 0 }
+					shocktrooper_battalion = { x = 0 y = 1 }
+					shocktrooper_battalion = { x = 0 y = 2 }
+					shocktrooper_battalion = { x = 1 y = 0 }
+					shocktrooper_battalion = { x = 1 y = 1 }
+					shocktrooper_battalion = { x = 1 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"1st Airborne Division 'Red Devils'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"6th Airborne Division 'Pegasus'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+ENG_spawn_overlord_assault_corps = {
+	custom_effect_tooltip = ENG_spawn_overlord_corps_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Overlord Assault Infantry" } }
+			division_template = {
+				name = "Overlord Assault Infantry"
+				regiments = {
+					marine_battalion = { x = 0 y = 0 }
+					marine_battalion = { x = 0 y = 1 }
+					marine_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+					artillery_battalion = { x = 2 y = 1 }
+					medium_tank_battalion = { x = 3 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 316 = { is_controlled_by = ROOT } }
+			316 = {
+				create_unit = { division = "name = \"3rd British Assault Division (Sword)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"50th Northumbrian Division (Gold)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Canadian Assault Division (Juno)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 324 = { is_controlled_by = ROOT } }
+			324 = {
+				create_unit = { division = "name = \"3rd British Assault Division (Sword)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"50th Northumbrian Division (Gold)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Canadian Assault Division (Juno)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 	}
 }

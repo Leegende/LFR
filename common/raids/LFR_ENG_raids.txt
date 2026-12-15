@@ -1,0 +1,708 @@
+###########################################################################
+# LFR - United Kingdom (ENG) - 7 Historical Commando, Airborne & RAF Raids
+# 0% Naval — Pure RAF, Paratrooper, Commando & SAS Operations (HOI4 1.20)
+###########################################################################
+
+types = {
+	### 1. Operation Chastise — The Dambusters (Ruhr / Westphalia Möhne Dam)
+	ENG_operation_chastise_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 18 }
+		command_power = 20
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			186 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			has_completed_focus = ENG_barnes_wallis_bombs
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 5650 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { strategic_bomber }
+				amount = { min = 25 }
+			}
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				anti_air = { reference = 5 weight = -0.08 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 6 }
+					raid_add_unit_experience = 0.10
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 2 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 4 }
+					raid_add_unit_experience = 0.20
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.05 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 75 }
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = industrial_complex damage = 3 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 2 }
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						air_experience = 35
+						add_war_support = 0.04
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_war_support = -0.08
+						add_stability = -0.04
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 120 }
+						damage_building = { type = arms_factory damage = 4 }
+						damage_building = { type = industrial_complex damage = 4 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						air_experience = 50
+						add_war_support = 0.06
+						add_political_power = 50
+					}
+				}
+			}
+		}
+	}
+
+	### 2. Operation Biting — Bruneval Radar Raid (Haute-Normandie)
+	ENG_operation_biting_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 16 }
+		command_power = 15
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			442 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			has_completed_focus = ENG_airborne_red_devils
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 12957 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				actor_effects = {
+					raid_add_unit_experience = 0.20
+					var:actor_country = {
+						add_tech_bonus = { name = ENG_operation_biting_raid bonus = 0.75 uses = 1 category = electronics }
+					}
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = radar_station damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						add_tech_bonus = { name = ENG_operation_biting_raid bonus = 1.25 uses = 2 category = electronics }
+						air_experience = 25
+						add_to_variable = { eng_ultra_charge = 25 }
+						clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = radar_station damage = 3 }
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 60 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						add_tech_bonus = { name = ENG_operation_biting_raid bonus = 1.5 uses = 2 category = electronics }
+						air_experience = 40
+						army_experience = 25
+						add_to_variable = { eng_ultra_charge = 40 }
+						clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
+					}
+				}
+			}
+		}
+	}
+
+	### 3. Operation Gunnerside — Telemark Heavy Water Sabotage (Norway)
+	ENG_operation_gunnerside_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_nuclear_facility
+		ai_will_do = { base = 18 }
+		command_power = 15
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			419 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			has_completed_focus = ENG_norwegian_heavy_water_network
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 10027 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.25 start_weight = -0.15 }
+				intel = { reference = 100 weight = 0.30 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.20
+					var:actor_country = { add_political_power = 40 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_political_power = -75 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 90 }
+						damage_building = { type = industrial_complex damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						add_political_power = 75
+						add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+						add_to_variable = { eng_soe_readiness = 25 }
+						clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_political_power = -125
+						add_war_support = -0.05
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 120 }
+						damage_building = { type = industrial_complex damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						add_political_power = 120
+						add_war_support = 0.05
+						add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+						add_to_variable = { eng_soe_readiness = 35 }
+						clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+					}
+				}
+			}
+		}
+	}
+
+	### 4. Operation Jericho — Amiens Prison Mosquito Raid (Picardy)
+	ENG_operation_jericho_raid = {
+		days_to_prepare = 18
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			257 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			OR = {
+				has_completed_focus = ENG_arm_the_french_maquis
+				has_completed_focus = ENG_second_tactical_air_force
+			}
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 11901 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber }
+				amount = { min = 25 }
+			}
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.82
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 5 }
+					raid_add_unit_experience = 0.10
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 45 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 3 }
+					raid_add_unit_experience = 0.20
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 2 }
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						air_experience = 30
+						add_political_power = 50
+						add_to_variable = { eng_soe_readiness = 30 }
+						clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.05 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 120 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						air_experience = 45
+						add_political_power = 75
+						add_to_variable = { eng_soe_readiness = 45 }
+						clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
+					}
+				}
+			}
+		}
+	}
+
+	### 5. Operation Gomorrah — Combined Bomber Offensive on Hamburg
+	ENG_operation_gomorrah_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 16 }
+		command_power = 20
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			493 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			has_completed_focus = ENG_bomber_command_primacy
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 7220 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 40 }
+			}
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				anti_air = { reference = 5 weight = -0.08 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 10 }
+					raid_add_unit_experience = 0.10
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.03 }
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 5 }
+					raid_add_unit_experience = 0.20
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.06 }
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 4 }
+						damage_building = { type = industrial_complex damage = 3 }
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_damage_units = { plane_loss = 3 }
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						air_experience = 40
+						add_war_support = 0.04
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = {
+						add_war_support = -0.10
+						add_stability = -0.05
+					}
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 90 }
+						damage_building = { type = arms_factory damage = 5 }
+						damage_building = { type = industrial_complex damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						air_experience = 55
+						add_war_support = 0.06
+					}
+				}
+			}
+		}
+	}
+
+	### 6. Operation Ladbroke — Sicily Airborne Glider Assault (Eastern Sicily)
+	ENG_operation_ladbroke_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			505 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			OR = {
+				has_completed_focus = ENG_operation_husky_focus
+				has_completed_focus = ENG_airborne_red_devils
+			}
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 15350 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = coastal_bunker damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.20 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 75 }
+						damage_building = { type = coastal_bunker damage = 3 }
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.30
+					var:actor_country = { army_experience = 30 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.06 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 100 }
+						damage_building = { type = coastal_bunker damage = 4 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						army_experience = 45
+						add_command_power = 25
+					}
+				}
+			}
+		}
+	}
+
+	### 7. Operation Caravan — SAS Desert Airfield Raid (Tripolitania)
+	ENG_sas_desert_raid = {
+		days_to_prepare = 18
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ENG }
+		fire_only_once = yes
+
+		show_target = {
+			91 = { controller = { has_war_with = ENG } }
+		}
+
+		available = {
+			has_completed_focus = ENG_special_air_service
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 16004 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.82
+				air_superiority = { reference = 1 weight = 0.25 start_weight = -0.15 }
+				intel = { reference = 100 weight = 0.30 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.20 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 75 }
+						damage_building = { type = air_base damage = 3 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.30
+					var:actor_country = {
+						army_experience = 30
+						air_experience = 20
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = { add_war_support = -0.05 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ENG_soe_sabotage_chaos days = 100 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = {
+						army_experience = 45
+						air_experience = 30
+						add_political_power = 40
+					}
+				}
+			}
+		}
+	}
+}
