@@ -1,18 +1,18 @@
 particle={
 	name="rain_small_clouds_file"
 	subsystem={
-		name="clouds_lower"
-		max_amount=10
+		name="frontal_stratus"
+		max_amount=4
 		slave_particles=0
 		sort="depth"
 		emitter_type="sphere"
-		sphere_emitter_radius={ 23.000 21.000 }
+		sphere_emitter_radius={ 40.600 35.000 }
 		sphere_emitter_yaw={ 0.000 180.000 }
-		sphere_emitter_pitch={ 0.000 0.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
 		invert=no
 		trail=no
 		local_space=no
-		billboard=yes
+		billboard=no
 		texture={
 			file="gfx/particles/cloud_6.dds"
 			x=1
@@ -20,43 +20,45 @@ particle={
 			shader="ParticleAlphaBlend"
 		}
 		color={
-			x=128.000
-			y=142.000
-			z=166.000
-			alpha=28.800,cloud_fade
+			x=134.000
+			y=148.000
+			z=170.000
+			alpha=24.300,cloud_fade
 		}
 		position={
 			x=0.000
-			y=24.000
-			z=6.000
+			y=25.000
+			z=4.000
 		}
 		start=0.000
 		duration=-1.000
 		emitter_yaw={ 0.000 0.000 }
 		emitter_pitch={ 0.000 0.000 }
-		velocity_pitch={ -6.000 4.000 }
-		velocity_yaw={ 90.000 20.000 }
-		velocity={ 4.000 2.000 }
-		life={ 4.500 1.200 }
-		emission=2.240
-		size={ 36.080 10.660 }
+		velocity_pitch={ 0.000 1.200 }
+		velocity_yaw={ 76.000 8.000 }
+		velocity={ 4.200 1.000 }
+		life={ 11.500 2.500 }
+		emission=0.418
+		size={ 119.000,front_spread 26.600 }
+		particle_yaw={ 0.000 0.000 }
+		particle_pitch={ 90.000 0.000 }
 		rotation={ 0.000 180.000 }
-		rotation_speed={ 4.000 4.000 }
-		force=chaos_low
+		rotation_speed={ 0.600 0.600 }
+		force=synoptic_low
 	}
 	subsystem={
-		name="clouds_upper"
-		max_amount=6
+		name="frontal_swirl"
+		max_amount=4
 		slave_particles=0
 		sort="depth"
 		emitter_type="sphere"
-		sphere_emitter_radius={ 23.000 21.000 }
+		sphere_emitter_radius={ 46.200 39.200 }
 		sphere_emitter_yaw={ 0.000 180.000 }
-		sphere_emitter_pitch={ 0.000 0.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
 		invert=no
 		trail=no
 		local_space=no
-		billboard=yes
+		billboard=no
 		texture={
 			file="gfx/particles/cloud_4.dds"
 			x=1
@@ -64,29 +66,77 @@ particle={
 			shader="ParticleAlphaBlend"
 		}
 		color={
-			x=182.000
-			y=196.000
-			z=218.000
-			alpha=18.000,cloud_fade
+			x=168.000
+			y=182.000
+			z=204.000
+			alpha=19.800,cloud_fade
 		}
 		position={
 			x=0.000
-			y=27.000
-			z=4.000
+			y=29.000
+			z=2.000
 		}
 		start=0.000
 		duration=-1.000
 		emitter_yaw={ 0.000 0.000 }
 		emitter_pitch={ 0.000 0.000 }
-		velocity_pitch={ -4.000 4.000 }
-		velocity_yaw={ 90.000 20.000 }
-		velocity={ 3.500 1.800 }
-		life={ 5.000 1.400 }
-		emission=1.260
-		size={ 39.360 11.480 }
+		velocity_pitch={ 0.000 1.200 }
+		velocity_yaw={ 74.000 8.000 }
+		velocity={ 4.800 1.200 }
+		life={ 12.500 2.800 }
+		emission=0.324
+		size={ 136.500,front_spread 30.800 }
+		particle_yaw={ 0.000 0.000 }
+		particle_pitch={ 90.000 0.000 }
 		rotation={ 0.000 180.000 }
-		rotation_speed={ -3.000 3.000 }
-		force=chaos_high
+		rotation_speed={ -0.500 0.500 }
+		force=synoptic_mid
+	}
+	subsystem={
+		name="cumulus_ridges"
+		max_amount=3
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 33.600 29.400 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=no
+		texture={
+			file="gfx/particles/cloud_2.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=192.000
+			y=204.000
+			z=222.000
+			alpha=15.300,cloud_fade
+		}
+		position={
+			x=0.000
+			y=33.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 0.000 1.200 }
+		velocity_yaw={ 78.000 10.000 }
+		velocity={ 5.200 1.200 }
+		life={ 10.000 2.200 }
+		emission=0.317
+		size={ 89.600 21.000 }
+		particle_yaw={ 0.000 0.000 }
+		particle_pitch={ 90.000 0.000 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.800 0.700 }
+		force=synoptic_high
 	}
 	animation={
 		name="cloud_fade"
@@ -96,29 +146,52 @@ particle={
 		minValue=0.000
 		maxValue=1.000
 		curve={
-			0.000 0.000 0.220 0.780 0.500 1.000 0.780 0.850 1.000 0.000
+			0.000 0.000 0.200 0.720 0.500 1.000 0.800 0.760 1.000 0.000
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="front_spread"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.820 0.450 1.000 1.000 1.080
 		}
 		op="MUL"
 		time="life"
 	}
 	force={
 		type="turbulence"
-		name="chaos_low"
+		name="synoptic_low"
 		position={ 0.000 0.000 0.000 }
 		direction={ 0.000 1.000 0.000 }
 		local_force=yes
 		yaw=0.000
 		division=16
-		amount=4.500
+		amount=1.100
 	}
 	force={
 		type="turbulence"
-		name="chaos_high"
+		name="synoptic_mid"
 		position={ 0.000 0.000 0.000 }
 		direction={ 0.000 1.000 0.000 }
 		local_force=yes
 		yaw=0.000
 		division=16
-		amount=3.500
+		amount=1.300
+	}
+	force={
+		type="turbulence"
+		name="synoptic_high"
+		position={ 0.000 0.000 0.000 }
+		direction={ 0.000 1.000 0.000 }
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=1.000
 	}
 }

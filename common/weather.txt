@@ -26,21 +26,23 @@ terrain_modifiers = {
   }
   snow = {
     terrain = { type = "mountain" value = 0.8 }
+    terrain = { type = "hills" value = 0.25 }
     terrain = { type = "desert" value = -1.0 }
     terrain = { type = "deep_desert" value = -1.0 }
     terrain = { type = "safari" value = -1.0 }
-    terrain = { type = "urban_terrain" value = -0.4 }
-    terrain = { type = "town" value = -0.3 }
-    terrain = { type = "metropolis" value = -0.5 }
+    terrain = { type = "urban_terrain" value = -0.10 }
+    terrain = { type = "town" value = -0.05 }
+    terrain = { type = "metropolis" value = -0.15 }
   }
   blizzard = {
     terrain = { type = "mountain" value = 0.8 }
+    terrain = { type = "hills" value = 0.2 }
     terrain = { type = "desert" value = -1.0 }
     terrain = { type = "deep_desert" value = -1.0 }
     terrain = { type = "safari" value = -1.0 }
-    terrain = { type = "urban_terrain" value = -0.4 }
-    terrain = { type = "town" value = -0.3 }
-    terrain = { type = "metropolis" value = -0.5 }
+    terrain = { type = "urban_terrain" value = -0.10 }
+    terrain = { type = "town" value = -0.05 }
+    terrain = { type = "metropolis" value = -0.15 }
   }
   sandstorm = { #dudududu
     terrain = { type = "desert" value = 0.8 }
@@ -53,38 +55,28 @@ terrain_modifiers = {
   }
 
   temperature = {
-    #terrain = { type = "desert" value = 10.0 } ##Not unless we make separate day/night temp bonus
-    terrain = { type = "mountain" value = -7.0 }
+    terrain = { type = "mountain" value = -7.5 }
     terrain = { type = "hills" value = -3.0 }
-    terrain = { type = "forest" value = -1.0 }
-    terrain = { type = "urban_terrain" value = 3.0 }
-    terrain = { type = "town" value = 2.0 }
-    terrain = { type = "metropolis" value = 4.0 }
+    terrain = { type = "forest" value = -1.5 }
+    terrain = { type = "urban_terrain" value = 1.0 }
+    terrain = { type = "town" value = 0.5 }
+    terrain = { type = "metropolis" value = 1.5 }
     terrain = { type = "jungle" value = 5.0 }
   }
 }
 
 settings = {
   temperature = {
-    temperature_variation = 2.0  # how much temperature change can vary each update
-    max_temperature_change = 6.0  # maximum temperature change
-    temperature_neighbor_smoothing = 0.3  # [0-1] make temperature be like province neighbors
-    temperature_change_neighbor_smoothing = 0.5  # [0-1] make temperature change be like province neighbors
+    temperature_variation = 1.8  # smoother synoptic air-mass drift per update
+    max_temperature_change = 5.5  # maximum temperature change
+    temperature_neighbor_smoothing = 0.45  # [0-1] cohesive fronts across neighboring provinces
+    temperature_change_neighbor_smoothing = 0.65  # [0-1] large-scale weather fronts travel smoothly
 
     # Temperature range when should apply static modifiers
     weather_extreme_cold = { -100.0 -18.0 }
     weather_very_cold = { -18.0 -6.0 }
     weather_very_hot = { 27.0 34.0 }
     weather_extreme_hot = { 34.0 100.0 }
-	
-	###
-	# Old thresholds - if adjusting extremes, these should probably go back
-	###
-	#weather_extreme_cold = { -100.0 -25.0 } 
-    #weather_very_cold = { -25.0 -15.0 }
-    #weather_very_hot = { 27.0 32.0 }
-    #weather_extreme_hot = { 32.0 100.0 }
-
   }
   mud = {
     # Amount of water collected by rain increases probability of mud
@@ -111,22 +103,22 @@ settings = {
 
   snowing = {
     # Amount of snow collected affects the visual snow on the map
-    snow_gain_on_snowing = 1.0
-    snow_gain_on_blizzard = 5.0
+    snow_gain_on_snowing = 1.8
+    snow_gain_on_blizzard = 6.0
     snow_gain_max = 80.0
 
-    # Visual fix, so even tiny amount of snow can be visible. (0-255)
-    snow_visual_min = 128
+    # Low floor so fresh snow fades in gradually without a harsh jump at region borders. (0-255)
+    snow_visual_min = 24
 
     # (for text descriptions) - When snow gain reach max level, it'll be X cm of snow. (fe. max 80.0*2.1 = 168cm of snow)
     snow_gain_to_cm = 2.1
 
     # When not snowing, high temperature increases snow melting speed.
-    snow_melt_temperature = { 0.0 12.0 }
-    snow_melt_multiplier = { 0.001 0.9 }
+    snow_melt_temperature = { 1.5 14.0 }
+    snow_melt_multiplier = { 0.0005 0.65 }
 
     # Max temperature allowed for snowing / min temperature for highest chance of snowing.
-    temperature = { 1.0 -4.0 }
+    temperature = { 2.0 -3.0 }
 
     weather_ground_snow_medium = { 20.0 40.0 }
     weather_ground_snow_high = { 40.0 1000.0 }
@@ -136,7 +128,7 @@ settings = {
     arctic_water_temperature = { -5.0 0.0 }
     arctic_water_end_temperature = { 1.0 5.0 }
   }
-  
+
   # Increase chance of X if was already X before. Decrease otherwise.
   chance_increase = {
     mud = { 18.0 0.12 }
@@ -144,19 +136,19 @@ settings = {
 
   # How many days this weather will go on once started. Random interval [min, max], weighted towards lower numbers (by picking smallest of two random numbers).
   duration = {
-    no_phenomenon = { 5 12 }
-    rain_light = { 4 12 }
-    rain_heavy = { 2 7 }
-    snow = { 4 14 }
-    blizzard = { 2 8 }
-    sandstorm = { 2 6 }
+    no_phenomenon = { 4 10 }
+    rain_light = { 5 14 }
+    rain_heavy = { 3 9 }
+    snow = { 6 16 }
+    blizzard = { 3 10 }
+    sandstorm = { 2 7 }
   }
 
-  # Performance tweaking
+  # Performance tweaking (calibrated for 17,195 provinces / 112 strategic regions)
   performance = {
-    provinces_per_update = 584
-    regions_per_update = 7
-    init_run_passes = 14
+    provinces_per_update = 750
+    regions_per_update = 8
+    init_run_passes = 20
     texture_refresh_freq = 2.0
   }
 }

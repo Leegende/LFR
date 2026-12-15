@@ -1,0 +1,169 @@
+particle={
+	name="lfr_3d_arctic_blizzard_file"
+	subsystem={
+		name="arctic_flakes"
+		max_amount=120
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 30.000 26.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/snowflake.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=238.000
+			y=246.000
+			z=255.000
+			alpha=195.000,arctic_fade
+		}
+		position={
+			x=0.000
+			y=21.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 10.000 }
+		emitter_pitch={ 0.000 10.000 }
+		velocity_pitch={ -32.000 10.000 }
+		velocity_yaw={ 90.000 20.000 }
+		velocity={ 8.500 2.000 }
+		life={ 2.600 0.800 }
+		emission=46.000
+		size={ 0.550 0.220 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 45.000 20.000 }
+		force=arctic_sidewind,arctic_chaos
+	}
+	subsystem={
+		name="arctic_whiteout"
+		max_amount=16
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 38.000 32.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/snow_cloud.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=232.000
+			y=242.000
+			z=252.000
+			alpha=68.000,arctic_fade
+		}
+		position={
+			x=0.000
+			y=9.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 10.000 10.000 }
+		velocity_yaw={ 90.000 30.000 }
+		velocity={ 9.500 2.500 }
+		life={ 2.400 0.600 }
+		emission=6.500
+		size={ 38.000 12.000 }
+		rotation={ 0.000 180.000 }
+		force=arctic_sidewind,arctic_chaos
+	}
+	subsystem={
+		name="arctic_wind_sheets"
+		max_amount=14
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 32.000 28.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/mist_stripes.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=226.000
+			y=238.000
+			z=250.000
+			alpha=56.000,arctic_fade
+		}
+		position={
+			x=0.000
+			y=3.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 80.000 18.000 }
+		velocity_yaw={ 90.000 30.000 }
+		velocity={ 10.000 2.500 }
+		life={ 1.800 0.400 }
+		emission=7.500
+		size={ 32.000 9.000 }
+		rotation={ 0.000 60.000 }
+		force=arctic_sidewind,arctic_chaos
+	}
+	animation={
+		name="arctic_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.200 1.000 0.750 0.900 1.000 0.000
+		}
+		op="MUL"
+		time="life"
+	}
+	force={
+		type="planar"
+		name="arctic_sidewind"
+		position={ 0.000 0.000 0.000 }
+		direction={ -1.000 0.000 0.000 }
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=16.000
+	}
+	force={
+		type="turbulence"
+		name="arctic_chaos"
+		position={ 0.000 0.000 0.000 }
+		direction={ 0.000 1.000 0.000 }
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=7.000
+	}
+}

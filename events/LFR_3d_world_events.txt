@@ -1,0 +1,490 @@
+add_namespace = lfr_3d
+
+#########################################################################
+# Visible Global News Events (lfr_3d.1 - lfr_3d.10)
+#########################################################################
+
+# 1. Moving Sahara Sandstorm (Ghibli / Chamsin)
+news_event = {
+	id = lfr_3d.1
+	title = lfr_3d.1.t
+	desc = lfr_3d.1.d
+	picture = GFX_news_event_italian_tank_desert
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.1.a
+	}
+}
+
+# 2. Middle East Shamal Sandstorm
+news_event = {
+	id = lfr_3d.2
+	title = lfr_3d.2.t
+	desc = lfr_3d.2.d
+	picture = GFX_news_event_italian_tank_desert
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.2.a
+	}
+}
+
+# 3. Mount Vesuvius & Etna Eruption
+news_event = {
+	id = lfr_3d.3
+	title = lfr_3d.3.t
+	desc = lfr_3d.3.d
+	picture = GFX_news_event_vrancea_earthquake
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.3.a
+	}
+}
+
+# 4. Great European Aurora Borealis
+news_event = {
+	id = lfr_3d.4
+	title = lfr_3d.4.t
+	desc = lfr_3d.4.d
+	picture = GFX_news_event_FIN_three_country_cairn_flag_raising
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.4.a
+	}
+}
+
+# 5. General Winter - Arctic Blizzard
+news_event = {
+	id = lfr_3d.5
+	title = lfr_3d.5.t
+	desc = lfr_3d.5.d
+	picture = GFX_news_event_FIN_karelian_forest_guerillas
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.5.a
+	}
+}
+
+# 6. Rasputitsa Stormfront
+news_event = {
+	id = lfr_3d.6
+	title = lfr_3d.6.t
+	desc = lfr_3d.6.d
+	picture = GFX_news_event_kiev_ruins
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.6.a
+	}
+}
+
+# 7. English Channel & North Sea Hurricane
+news_event = {
+	id = lfr_3d.7
+	title = lfr_3d.7.t
+	desc = lfr_3d.7.d
+	picture = GFX_news_event_french_fleet_scuttled
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.7.a
+	}
+}
+
+# 8. Burning Oil Fields Inferno (Ploiesti & Baku)
+news_event = {
+	id = lfr_3d.8
+	title = lfr_3d.8.t
+	desc = lfr_3d.8.d
+	picture = GFX_news_event_GER_bombers
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.8.a
+	}
+}
+
+# 9. Mediterranean Heatwave & Wildfires
+news_event = {
+	id = lfr_3d.9
+	title = lfr_3d.9.t
+	desc = lfr_3d.9.d
+	picture = GFX_news_event_generic_ruins
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.9.a
+	}
+}
+
+# 10. Wartime Industrial Air-Raid Firestorm
+news_event = {
+	id = lfr_3d.10
+	title = lfr_3d.10.t
+	desc = lfr_3d.10.d
+	picture = GFX_news_event_churchill_ruins
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_3d.10.a
+	}
+}
+
+#########################################################################
+# Hidden Lifecycle Controller Events (lfr_3d.101 - lfr_3d.192)
+#########################################################################
+
+# --- 1. Moving Sahara Sandstorm ---
+country_event = {
+	id = lfr_3d.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_sahara_sandstorm_cd days = 420 value = 1 }
+			LFR_3d_start_sahara_sandstorm = yes
+			every_country = {
+				news_event = { id = lfr_3d.1 }
+			}
+			country_event = { id = lfr_3d.102 days = 6 }
+			country_event = { id = lfr_3d.103 days = 12 }
+			country_event = { id = lfr_3d.104 days = 18 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_advance_sahara_sandstorm_stage2 = yes
+	}
+}
+
+country_event = {
+	id = lfr_3d.103
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_advance_sahara_sandstorm_stage3 = yes
+	}
+}
+
+country_event = {
+	id = lfr_3d.104
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_sahara_sandstorm = yes
+	}
+}
+
+# --- 2. Middle East Shamal Sandstorm ---
+country_event = {
+	id = lfr_3d.111
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_shamal_sandstorm_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_shamal_sandstorm_cd days = 540 value = 1 }
+			LFR_3d_start_shamal_sandstorm = yes
+			every_country = {
+				news_event = { id = lfr_3d.2 }
+			}
+			country_event = { id = lfr_3d.112 days = 14 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.112
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_shamal_sandstorm = yes
+	}
+}
+
+# --- 3. Mount Vesuvius & Etna Eruption ---
+country_event = {
+	id = lfr_3d.121
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_vesuvius_eruption_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			LFR_3d_start_vesuvius_eruption = yes
+			every_country = {
+				news_event = { id = lfr_3d.3 }
+			}
+			country_event = { id = lfr_3d.122 days = 21 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.122
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_vesuvius_eruption = yes
+	}
+}
+
+# --- 4. Great European Aurora Borealis ---
+country_event = {
+	id = lfr_3d.131
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_aurora_borealis_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_aurora_cd days = 720 value = 1 }
+			LFR_3d_start_aurora_borealis = yes
+			every_country = {
+				news_event = { id = lfr_3d.4 }
+			}
+			country_event = { id = lfr_3d.132 days = 20 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.132
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_aurora_borealis = yes
+	}
+}
+
+# --- 5. General Winter - Arctic Blizzard ---
+country_event = {
+	id = lfr_3d.141
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_arctic_blizzard_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_arctic_blizzard_cd days = 330 value = 1 }
+			LFR_3d_start_arctic_blizzard = yes
+			every_country = {
+				news_event = { id = lfr_3d.5 }
+			}
+			country_event = { id = lfr_3d.142 days = 25 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.142
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_arctic_blizzard = yes
+	}
+}
+
+# --- 6. Rasputitsa Stormfront ---
+country_event = {
+	id = lfr_3d.151
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_rasputitsa_storm_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_rasputitsa_cd days = 240 value = 1 }
+			LFR_3d_start_rasputitsa_storm = yes
+			every_country = {
+				news_event = { id = lfr_3d.6 }
+			}
+			country_event = { id = lfr_3d.152 days = 20 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.152
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_rasputitsa_storm = yes
+	}
+}
+
+# --- 7. English Channel & North Sea Hurricane ---
+country_event = {
+	id = lfr_3d.161
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_channel_hurricane_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_channel_hurricane_cd days = 360 value = 1 }
+			LFR_3d_start_channel_hurricane = yes
+			every_country = {
+				news_event = { id = lfr_3d.7 }
+			}
+			country_event = { id = lfr_3d.162 days = 15 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.162
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_channel_hurricane = yes
+	}
+}
+
+# --- 8. Burning Oil Fields Inferno ---
+country_event = {
+	id = lfr_3d.171
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_oil_inferno_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_oil_inferno_cd days = 450 value = 1 }
+			LFR_3d_start_oil_inferno = yes
+			every_country = {
+				news_event = { id = lfr_3d.8 }
+			}
+			country_event = { id = lfr_3d.172 days = 25 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.172
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_oil_inferno = yes
+	}
+}
+
+# --- 9. Mediterranean Heatwave & Wildfires ---
+country_event = {
+	id = lfr_3d.181
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_med_wildfire_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_med_wildfire_cd days = 540 value = 1 }
+			LFR_3d_start_med_wildfire = yes
+			every_country = {
+				news_event = { id = lfr_3d.9 }
+			}
+			country_event = { id = lfr_3d.182 days = 18 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.182
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_med_wildfire = yes
+	}
+}
+
+# --- 10. Wartime Industrial Air-Raid Firestorm ---
+country_event = {
+	id = lfr_3d.191
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = LFR_3d_air_raid_firestorm_active }
+				NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+			}
+			set_global_flag = { flag = LFR_3d_air_raid_firestorm_cd days = 360 value = 1 }
+			LFR_3d_start_air_raid_firestorm = yes
+			every_country = {
+				news_event = { id = lfr_3d.10 }
+			}
+			country_event = { id = lfr_3d.192 days = 18 }
+		}
+	}
+}
+
+country_event = {
+	id = lfr_3d.192
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		LFR_3d_end_air_raid_firestorm = yes
+	}
+}

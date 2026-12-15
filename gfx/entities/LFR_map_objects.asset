@@ -1630,12 +1630,12 @@ entity = {
 }
 
 entity = {
-	name = "lfr_raid_balloon_entity"
-	pdxmesh = "lr_barrage_balloon_mesh"
+	name = "lfr_flak_searchbeam_entity"
+	pdxmesh = "lfr_flak_searchbeam_mesh"
 	cull_radius = 120
 	default_state = "idle"
-	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 animation_speed = 1.0 looping = yes time_offset = { 0.0 1.0 } }
-	scale = 1.5
+	state = { name = "idle" }
+	scale = 1.0
 }
 
 # --- scenery ---
@@ -1763,15 +1763,6 @@ entity = {
 
 # --- war ---
 entity = {
-	name = "lr_barrage_balloon_entity"
-	pdxmesh = "lr_barrage_balloon_mesh"
-	cull_radius = 120
-	default_state = "idle"
-	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 animation_speed = 1.0 looping = yes time_offset = { 0.0 1.0 } }
-	scale = 2.5
-}
-
-entity = {
 	name = "lr_extra_bunker_entity"
 	pdxmesh = "building_bunker"
 	cull_radius = 120
@@ -1811,6 +1802,7 @@ entity = {
 	name = "lc_searchlight_entity"
 	pdxmesh = "lc_searchlight_mesh"
 	cull_radius = 120
+	attach = { name = "beam_cone" yaw_yoke = "lfr_flak_searchbeam_entity" }
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 animation_speed = 1.0 looping = yes time_offset = { 0.0 1.0 } }
 	scale = 1.0
@@ -1820,6 +1812,7 @@ entity = {
 	name = "lc_searchlight_b_entity"
 	pdxmesh = "lc_searchlight_b_mesh"
 	cull_radius = 120
+	attach = { name = "beam_cone" yaw_yoke = "lfr_flak_searchbeam_entity" }
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 animation_speed = 1.0 looping = yes time_offset = { 0.0 1.0 } }
 	scale = 1.0
@@ -1868,5 +1861,33 @@ entity = {
 	cull_radius = 120
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 animation_speed = 1.0 looping = yes time_offset = { 0.0 1.0 } }
+	scale = 1.0
+}
+
+entity = {
+	name = "lfr_vesuvius_smoke_entity"
+	pdxmesh = "empty_mesh"
+	cull_radius = 500
+	locator = { name = "crater" position = { 0.0 0.0 0.0 } }
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 1.0
+		event = { time = 0.0 node = "crater" particle = "lfr_vesuvius_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	scale = 1.0
+}
+
+entity = {
+	name = "lfr_etna_smoke_entity"
+	pdxmesh = "empty_mesh"
+	cull_radius = 500
+	locator = { name = "crater" position = { 0.0 0.0 0.0 } }
+	default_state = "idle"
+	state = {
+		name = "idle"
+		state_time = 1.0
+		event = { time = 0.0 node = "crater" particle = "lfr_etna_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
 	scale = 1.0
 }

@@ -264,9 +264,92 @@ PixelShader =
 		return vColor;
 	}
 	
-	float4 GetMudSnowColor( float3 vPos, in sampler2D MudSnowTexture)
+	float SnowHash( float2 p )
 	{
-		return tex2D( MudSnowTexture, float2( ( ( vPos.x + 0.5f ) / MAP_SIZE_X ) * FOW_POW2_X, ( (vPos.z + 0.5f ) / MAP_SIZE_Y) ) * FOW_POW2_Y );
+		p = frac( p * float2( 123.34f, 456.21f ) );
+		p += dot( p, p + 45.32f );
+		return frac( p.x * p.y );
+	}
+
+	float SnowNoise2D( float2 p )
+	{
+		float2 i = floor( p );
+		float2 f = frac( p );
+		float2 u = f * f * ( 3.0f - 2.0f * f );
+		float a = SnowHash( i );
+		float b = SnowHash( i + float2( 1.0f, 0.0f ) );
+		float c = SnowHash( i + float2( 0.0f, 1.0f ) );
+		float d = SnowHash( i + float2( 1.0f, 1.0f ) );
+		return lerp( lerp( a, b, u.x ), lerp( c, d, u.x ), u.y );
+	}
+
+	float4 GetMudSnowColorRaw( float3 vPos, in sampler2D MudSnowTexture )
+	{
+		float2 vClamped = clamp( vPos.xz + 0.5f, float2( 0.5f, 0.5f ), float2( MAP_SIZE_X - 0.5f, MAP_SIZE_Y - 0.5f ) );
+		return tex2Dlod0( MudSnowTexture, float2( ( vClamped.x / MAP_SIZE_X ) * FOW_POW2_X, ( vClamped.y / MAP_SIZE_Y ) * FOW_POW2_Y ) );
+	}
+
+	float2 SampleSnowBGLod0( float2 vWorldXZ, in sampler2D MudSnowTexture )
+	{
+		float2 vClamped = clamp( vWorldXZ, float2( 0.5f, 0.5f ), float2( MAP_SIZE_X - 0.5f, MAP_SIZE_Y - 0.5f ) );
+		return tex2Dlod0( MudSnowTexture, float2( ( vClamped.x / MAP_SIZE_X ) * FOW_POW2_X, ( vClamped.y / MAP_SIZE_Y ) * FOW_POW2_Y ) ).bg;
+	}
+
+	float4 GetMudSnowColor( float3 vPos, in sampler2D MudSnowTexture )
+	{
+		float4 vCenter = GetMudSnowColorRaw( vPos, MudSnowTexture );
+
+		// 8-direction probe strictly enclosing blur + warp reach (54 + 16 = 70 < 72)
+		// so the outer snow feather reaches exact 0.0 before early-out, with zero seam.
+		float2 vPosXZ = vPos.xz + 0.5f;
+		float2 vProbe = vCenter.bg
+			+ SampleSnowBGLod0( vPosXZ + float2(  72.0f,   0.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2( -72.0f,   0.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2(   0.0f,  72.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2(   0.0f, -72.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2(  52.0f,  52.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2( -52.0f,  52.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2(  52.0f, -52.0f ), MudSnowTexture )
+			+ SampleSnowBGLod0( vPosXZ + float2( -52.0f, -52.0f ), MudSnowTexture );
+
+	#ifndef PDX_OPENGL
+		[branch]
+	#endif
+		if ( dot( vProbe, vProbe ) > 0.0001f )
+		{
+			// Organic low-frequency domain warp dissolves straight/jagged strategic region borders.
+			float2 vWarp = float2(
+				SnowNoise2D( vPos.xz * 0.016f + float2( 3.7f, 11.2f ) ) - 0.5f,
+				SnowNoise2D( vPos.xz * 0.016f + float2( 19.4f, 5.8f ) ) - 0.5f
+			) * 32.0f;
+			float2 vBase = vPosXZ + vWarp;
+
+			// 2-ring isotropic Gaussian feather (~108-unit + warp soft snowline transition).
+			float2 vAcc = SampleSnowBGLod0( vBase, MudSnowTexture ) * 2.0f;
+
+			// Inner ring (radius 25)
+			vAcc += ( SampleSnowBGLod0( vBase + float2(  25.0f,   0.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -25.0f,   0.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(   0.0f,  25.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(   0.0f, -25.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(  17.7f,  17.7f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -17.7f,  17.7f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(  17.7f, -17.7f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -17.7f, -17.7f ), MudSnowTexture ) ) * 1.25f;
+
+			// Outer ring (radius 54)
+			vAcc += ( SampleSnowBGLod0( vBase + float2(  54.0f,   0.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -54.0f,   0.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(   0.0f,  54.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(   0.0f, -54.0f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(  38.2f,  38.2f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -38.2f,  38.2f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2(  38.2f, -38.2f ), MudSnowTexture )
+					+ SampleSnowBGLod0( vBase + float2( -38.2f, -38.2f ), MudSnowTexture ) ) * 0.65f;
+
+			vCenter.bg = vAcc / 17.2f;
+		}
+		return vCenter;
 	}
 
 	
@@ -320,35 +403,22 @@ PixelShader =
 		return lerp( vMudSnowColor.b, vMudSnowColor.g, vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z ); //Get winter;
 	}
 
-	// Snow maths shared by both paths (unchanged from the original ApplySnow body).
+	// Subtle LFR winter frost opacity matching original palette, with smooth drift texture
+	// and seam-free ambient lighting across feathered region snow boundaries.
 	float3 ApplySnowCore( float3 vColor, float3 vPos, inout float3 vNormal, float vIsSnow, float4 vSnowTexture, float vNoise,
 						 inout float vGlossiness, inout float vSnowAlphaOut )
 	{
 		float vSnowFade = saturate( vPos.y - SNOW_START_HEIGHT );
-		float vNormalFade = saturate( saturate( vNormal.y - SNOW_NORMAL_START ) * SNOW_CLIFFS );
-
-		//Increase snow on ridges
-		float vTransp = vNoise;
-		vTransp += saturate( vPos.y - SNOW_RIDGE_START_HEIGHT )*( saturate( (vNormal.y-0.9f) * 1000.0f )*vIsSnow );
-		vTransp = saturate( vTransp );
-
-		float vSnow = saturate( saturate( vTransp - ( 1.0f - vIsSnow ) ) * 5.0f );
-		float vFrost = saturate( saturate( vTransp + 0.5f ) - ( 1.0f - vIsSnow ) );
-
 		float vCamDist = cam_distance( SNOW_CAM_MIN, SNOW_CAM_MAX );
-		float vOpacity = SNOW_OPACITY_MIN + vCamDist * ( SNOW_OPACITY_MAX - SNOW_OPACITY_MIN );
 
-		float vSnowAlpha = saturate( ( saturate( vSnow + vFrost ) * vSnowFade * vNormalFade * saturate(vIsSnow * 2.25) * vOpacity ) );
-		float vMinSnow = smoothstep( 0.0f, 1.0f, vIsSnow );
-		float vFrostEffect = SNOW_FROST_MIN_EFFECT * lerp( 0.70f, 1.0f, vCamDist ) * vMinSnow;
-		vColor = lerp( vColor, vSnowTexture.a * SNOW_COLOR, vSnowAlphaOut * saturate( vSnowAlpha + vFrostEffect ) );
+		float vSmoothSnow = smoothstep( 0.0f, 1.0f, vIsSnow );
+		float vDriftTex = 0.88f + 0.24f * SnowNoise2D( vPos.xz * 0.14f + float2( 7.3f, 19.1f ) );
+		float vFrostEffect = SNOW_FROST_MIN_EFFECT * lerp( 0.70f, 1.0f, vCamDist ) * vSmoothSnow * vDriftTex * vSnowFade;
 
-		float3 vSnowNormal = SafeNormalize3( vSnowTexture.rbg - 0.5f, float3( 0.0f, 1.0f, 0.0f ) );
-		vSnowNormal = SafeNormalize3( RotateVectorByVector( vSnowNormal, vNormal ), vNormal );
-		vNormal = SafeNormalize3( lerp( vNormal, vSnowNormal, vSnowAlpha ), vNormal ); // mah physics!
-
-		vSnowAlphaOut = vSnowAlpha;
-		vGlossiness += vSnowTexture.a * vSnowAlpha * SNOW_SPEC_GLOSS_MULT;
+		vColor = lerp( vColor, vSnowTexture.a * SNOW_COLOR, vSnowAlphaOut * saturate( vFrostEffect ) );
+		vGlossiness += vSnowTexture.a * saturate( vFrostEffect ) * SNOW_SPEC_GLOSS_MULT;
+		// Keep ambient weight continuous with non-snow land (1.0f) so outer blur edges have zero seam.
+		vSnowAlphaOut = 1.0f;
 
 		return vColor;
 	}
@@ -357,8 +427,6 @@ PixelShader =
 					 in sampler2D SnowNoise, inout float vGlossiness, inout float vSnowAlphaOut )
 	{
 		float vIsSnow = GetSnow( vMudSnowColor );
-		// SNOW_TILING and SNOW_NOISE_TILING are both 0.00f in constants.fxh, so
-		// tex2Dlod0 matches tex2D exactly without computing screen-space gradients.
 	#ifndef PDX_OPENGL
 		[branch]
 	#endif
@@ -370,7 +438,7 @@ PixelShader =
 		}
 		else
 		{
-			vSnowAlphaOut = 0.0f;
+			vSnowAlphaOut = 1.0f;
 		}
 		return vColor;
 	}

@@ -146,3 +146,72 @@ GER_barbarossa_winter_shock_effect = {
 		tooltip = air_cas_efficiency_tt
 	}
 }
+
+### OKW Inlay Window General Slot Helpers
+GER_assign_okw_slot = {
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GER_ascended_advisor_1 = okw_gen_id }
+				check_variable = { GER_ascended_advisor_2 = okw_gen_id }
+				check_variable = { GER_ascended_advisor_3 = okw_gen_id }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { GER_ascended_advisor_1 > 0 } }
+			}
+			set_variable = { GER_ascended_advisor_1 = okw_gen_id }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { GER_ascended_advisor_2 > 0 } }
+			}
+			set_variable = { GER_ascended_advisor_2 = okw_gen_id }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { GER_ascended_advisor_3 > 0 } }
+			}
+			set_variable = { GER_ascended_advisor_3 = okw_gen_id }
+		}
+	}
+}
+
+GER_sync_okw_inlay_slots = {
+	if = {
+		limit = { has_country_flag = GER_dietrich_selected }
+		set_temp_variable = { okw_gen_id = 1 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_guderian_selected }
+		set_temp_variable = { okw_gen_id = 2 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_model_selected }
+		set_temp_variable = { okw_gen_id = 3 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_kluge_selected }
+		set_temp_variable = { okw_gen_id = 4 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_student_selected }
+		set_temp_variable = { okw_gen_id = 5 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_kesselring_selected }
+		set_temp_variable = { okw_gen_id = 6 }
+		GER_assign_okw_slot = yes
+	}
+	if = {
+		limit = { has_country_flag = GER_milch_selected }
+		set_temp_variable = { okw_gen_id = 7 }
+		GER_assign_okw_slot = yes
+	}
+}

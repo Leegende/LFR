@@ -424,16 +424,16 @@ PixelShader =
 
 			// Winter river ice matching pdxwater.shader style
 			float3 vRiverPos = Input.vPrePos_Fade.xyz;
-			float vSnowCenter = GetSnow( GetMudSnowColor( vRiverPos, SnowMudTexture ) );
+			float vSnowCenter = GetSnow( GetMudSnowColorRaw( vRiverPos, SnowMudTexture ) );
 			float vSnowRing = (
-				GetSnow( GetMudSnowColor( vRiverPos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( vRiverPos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( vRiverPos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
 			) * 0.125f;
 			float vWinter = smoothstep( 0.06f, 0.48f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
 

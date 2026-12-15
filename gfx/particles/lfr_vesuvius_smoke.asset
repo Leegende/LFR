@@ -1,0 +1,305 @@
+particle={
+	name="lfr_vesuvius_smoke_file"
+	subsystem={
+		name="plume_smoke"
+		max_amount=42
+		slave_particles=0
+		emitter_type="sphere"
+		sphere_emitter_radius={ 0.280 0.100 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/cloud_3.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=148.000
+			y=143.000
+			z=138.000
+			alpha=150.000,lfr_vesuv_smoke_fade
+		}
+		position={
+			x=0.000
+			y=1.650
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 87.000 4.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 0.850 0.150 }
+		life={ 8.500 1.500 }
+		emission=4.500
+		size={ 2.300,lfr_vesuv_smoke_grow 0.350 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 6.000 }
+		force=vesuv_turbulence,vesuv_wind
+	}
+	subsystem={
+		name="plume_ash_core"
+		max_amount=24
+		slave_particles=0
+		emitter_type="sphere"
+		sphere_emitter_radius={ 0.200 0.080 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/cloud_3.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=74.000
+			y=70.000
+			z=68.000
+			alpha=170.000,lfr_vesuv_ash_fade
+		}
+		position={
+			x=0.000
+			y=1.200
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 88.000 3.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 0.750 0.120 }
+		life={ 4.200 0.800 }
+		emission=4.000
+		size={ 1.450,lfr_vesuv_ash_grow 0.200 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 8.000 }
+		force=vesuv_wind
+	}
+	subsystem={
+		name="crater_magma_glow"
+		max_amount=2
+		slave_particles=0
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/glow.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=92.000
+			z=22.000
+			alpha=110.000,lfr_vesuv_glow_pulse
+		}
+		position={
+			x=0.000
+			y=1.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 4.000 0.000 }
+		emission=0.500
+		size={ 1.850,lfr_vesuv_glow_size 0.000 }
+		rotation={ 0.000 0.000 }
+	}
+	subsystem={
+		name="crater_embers"
+		max_amount=18
+		slave_particles=0
+		emitter_type="sphere"
+		sphere_emitter_radius={ 0.300 0.100 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 2.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/gradient_circle2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=155.000
+			z=45.000
+			alpha=225.000,lfr_vesuv_ember_fade
+		}
+		position={
+			x=0.000
+			y=1.300
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 84.000 10.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 1.050 0.300 }
+		life={ 2.600 0.600 }
+		emission=4.500
+		size={ 0.180,lfr_vesuv_ember_size 0.050 }
+		rotation={ 0.000 0.000 }
+		force=vesuv_turbulence,vesuv_wind
+	}
+	animation={
+		name="lfr_vesuv_smoke_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.140 0.850 0.550 0.680 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_smoke_grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.380 0.450 0.850 1.000 1.280 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_ash_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.140 0.900 0.550 0.620 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_ash_grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.400 0.500 0.900 1.000 1.220 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_glow_pulse"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.450 0.400 1.000 0.750 0.650 1.000 0.450 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_glow_size"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.880 0.500 1.080 1.000 0.880 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_ember_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.120 1.000 0.650 0.680 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="lfr_vesuv_ember_size"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.900 0.500 1.000 1.000 0.250 
+		}
+		op="MUL"
+		time="life"
+	}
+	force={
+		type="turbulence"
+		name="vesuv_turbulence"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.000 1.000 0.000 
+		}
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=0.060
+	}
+	force={
+		type="planar"
+		name="vesuv_wind"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.850 0.250 -0.250 
+		}
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=0.045
+	}
+}

@@ -282,6 +282,31 @@ VertexShader =
 		}
 	]]
 
+	MainCode VertexPdxMeshSearchBeam
+	[[
+		VS_OUTPUT_PDXMESHSTANDARD main( const VS_INPUT_PDXMESHSTANDARD v )
+		{
+			VS_OUTPUT_PDXMESHSTANDARD Out;
+
+			float4 vPosition = float4( v.vPosition.xyz, 1.0f );
+			Out.vNormal = SafeNormalize( mul( CastTo3x3( WorldMatrix ), v.vNormal ), float3( 0.0f, 1.0f, 0.0f ) );
+			Out.vTangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), v.vTangent.xyz ), float3( 1.0f, 0.0f, 0.0f ) );
+			Out.vBitangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), float3( 0.0f, 0.888f, 0.460f ) ), float3( 0.0f, 1.0f, 0.0f ) );
+
+			Out.vPosition = mul( WorldMatrix, vPosition );
+			Out.vPos_Height.xyz = Out.vPosition.xyz;
+			Out.vPos_Height.w = v.vPosition.y;
+			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
+			Out.vPos_Height /= wScale;
+			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
+
+			Out.vUV0 = v.vUV0;
+			Out.vUV1 = v.vUV0;
+
+			return Out;
+		}
+	]]
+
 	MainCode VertexPdxMeshStandardSkinned
 	[[
 		
@@ -429,25 +454,36 @@ PixelShader =
 
 	MainCode PixelPdxMeshStandard
 	[[
-		float3 ApplySnowMesh( float3 vColor, float3 vPos, inout float3 vNormal, float4 vFoWColor, out float vSnowAlpha )
+		float3 ApplySnowMesh( float3 vColor, float3 vPos, float3 vInNormal, inout float3 vNormal, float4 vFoWColor, out float vSnowAlpha, out float vSnowCover )
 		{
 			float vIsSnow = GetSnow( vFoWColor );
 			if ( vIsSnow <= 0.0f )
 			{
 				vSnowAlpha = 0.0f;
+				vSnowCover = 0.0f;
 				return vColor;
 			}
-			float vSnowFade = saturate( saturate( vNormal.y - saturate( 1.0f - vIsSnow ) )*vIsSnow*5.5f*saturate( ( vNormal.y - 0.5f ) * 1000.0f ) );
-						
-			float vOpacity = cam_distance( SNOW_CAM_MIN, SNOW_CAM_MAX );
-			vOpacity = SNOW_OPACITY_MIN + vOpacity * ( SNOW_OPACITY_MAX - SNOW_OPACITY_MIN );
-			
-			vColor = lerp( vColor, SNOW_COLOR, vSnowFade * vOpacity );
-			vSnowAlpha = saturate( vIsSnow * 1.5f ) * vOpacity;
-			
-			//vNormal.y += 0.5f * vSnowFade;
-			//vNormal = normalize( vNormal );
-			
+
+			float vSnowAmount = saturate( vIsSnow * 1.65f );
+			float vUp = saturate( max( vNormal.y, vInNormal.y * 0.90f ) );
+
+			// Thick snow on roofs, domes, ledges & flat tops; subtle winter frost on vertical walls
+			float vRoofMask = smoothstep( 0.26f, 0.72f, vUp );
+			float vLedgeFrost = smoothstep( 0.04f, 0.42f, vUp ) * 0.24f;
+			float vWallFrost = 0.07f;
+
+			float vDrift = 0.88f + 0.24f * SnowNoise2D( vPos.xz * 0.45f + float2( 5.1f, 13.7f ) );
+			float vCamSnowFade = lerp( 0.82f, 1.0f, cam_distance( 50.0f, 260.0f ) );
+
+			float vCover = saturate( vSnowAmount * max( vRoofMask * 0.84f * vDrift, max( vLedgeFrost, vWallFrost ) ) ) * vCamSnowFade;
+
+			float3 vMeshSnowColor = float3( 0.80f, 0.85f, 0.92f );
+			vColor = lerp( vColor, vMeshSnowColor, vCover );
+			vNormal = SafeNormalize( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vCover * vRoofMask * 0.38f ), vNormal );
+
+			vSnowCover = vCover;
+			vSnowAlpha = vCover;
+
 			return vColor;
 		}
 
@@ -524,10 +560,11 @@ PixelShader =
 			float fShadowTerm = 1.0f;//CalculateShadowCascaded(vPos, ShadowMap);
 			//fShadowTerm = (1.0f - SHADOW_WEIGHT_MESH) + SHADOW_WEIGHT_MESH * fShadowTerm;
 
-			float vSnowAlpha = 0;
+			float vSnowAlpha = 0.0f;
+			float vSnowCover = 0.0f;
 		#ifdef PDX_SNOW
 			float4 vFoWColor = GetMudSnowColor( vPos, SnowMudData );
-			vColor = ApplySnowMesh( vColor, vPos, vNormal, vFoWColor, vSnowAlpha );	
+			vColor = ApplySnowMesh( vColor, vPos, vInNormal, vNormal, vFoWColor, vSnowAlpha, vSnowCover );	
 		#endif
 
 		#ifdef PDX_GRADIENT_BORDERS
@@ -552,6 +589,12 @@ PixelShader =
 			SpecRemapped *= 0.35f;
 		#endif
 			float MetalnessRemapped = 1.0 - (1.0 - vProperties.b) * (1.0 - vProperties.b);
+		#ifdef PDX_SNOW
+			MetalnessRemapped *= ( 1.0f - vSnowCover * 0.85f );
+			SpecRemapped = lerp( SpecRemapped, 0.10f, vSnowCover );
+			lightingProperties._Glossiness = lerp( lightingProperties._Glossiness, 0.24f, vSnowCover );
+			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
+		#endif
 			lightingProperties._Diffuse = MetalnessToDiffuse(MetalnessRemapped, vColor);
 			lightingProperties._SpecularColor = MetalnessToSpec(MetalnessRemapped, vColor, SpecRemapped);
 		#else
@@ -837,6 +880,69 @@ PixelShader =
 		}
 	]]
 
+	MainCode PixelPdxMeshSearchBeam
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			float2 uv = In.vUV0;
+			float t = saturate( uv.y );
+
+			float3 vPos = In.vPos_Height.xyz;
+			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
+			float3 vBeamAxis = SafeNormalize( In.vBitangent, float3( 0.0f, 1.0f, 0.0f ) );
+			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
+
+			// Camera-angle-invariant radial beam profile: 0.0 at silhouette rim -> 1.0 along beam core
+			float3 vRadialNormal = SafeNormalize( vInNormal - vBeamAxis * dot( vInNormal, vBeamAxis ), vInNormal );
+			float3 vCamPerpRaw = vToCamDir - vBeamAxis * dot( vToCamDir, vBeamAxis );
+			float perpLen = length( vCamPerpRaw );
+			float3 vCamPerp = ( perpLen > 1e-4f ) ? ( vCamPerpRaw / perpLen ) : vRadialNormal;
+			float NdotV = lerp( 0.82f, saturate( abs( dot( vRadialNormal, vCamPerp ) ) ), smoothstep( 0.06f, 0.26f, perpLen ) );
+
+			float outerSheath = pow( NdotV, 1.90f );
+			float midBeam     = pow( NdotV, 3.80f );
+			float innerCore   = pow( NdotV, 7.80f );
+
+			// Smooth aperture entry at searchlight mirror + inverse-square atmospheric sky fade
+			float lensEntry   = smoothstep( 0.0f, 0.024f, t );
+			float lensHotspot = exp( -t * 18.0f ) * smoothstep( 0.0f, 0.010f, t );
+			float skyTaper    = pow( saturate( 1.0f - t ), 2.05f ) * smoothstep( 0.96f, 0.54f, t );
+
+			// Subtle drifting atmospheric haze / smoke wisps
+			float wisp1 = sin( t * 18.0f - vGlobalTime * 0.80f + vPos.x * 0.35f + vPos.z * 0.27f );
+			float wisp2 = sin( t * 31.0f + vGlobalTime * 0.48f - vPos.x * 0.21f + uv.x * 6.2831853f );
+			float atmoScatter = 0.91f + 0.09f * ( 0.6f * wisp1 + 0.4f * wisp2 );
+
+			// Carbon-arc warm white at mirror -> cool moonlit silver-blue aloft
+			float3 arcNearColor = float3( 1.00f, 0.97f, 0.88f );
+			float3 skyFarColor  = float3( 0.76f, 0.88f, 1.00f );
+			float3 coreColor    = float3( 1.00f, 0.99f, 0.95f );
+
+			float3 shaftColor = lerp( arcNearColor, skyFarColor, smoothstep( 0.04f, 0.60f, t ) );
+			float3 vColor = lerp( shaftColor, coreColor, saturate( innerCore * 0.75f + lensHotspot * 0.65f ) );
+
+			float radialProfile = outerSheath * 0.40f + midBeam * 0.36f + innerCore * 0.34f;
+			float beamIntensity = ( lensEntry * skyTaper * radialProfile + lensHotspot * pow( NdotV, 1.40f ) * 0.50f ) * atmoScatter;
+
+			float FogColorFactor = 0.0f;
+			float FogAlphaFactor = 0.0f;
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
+			float fowAtten = 1.0f - 0.65f * min( FogAlphaFactor, NegFogMultiplier );
+
+			float finalAlpha = saturate( beamIntensity * 0.26f * fowAtten );
+			return float4( vColor, finalAlpha );
+		}
+	]]
+
+	MainCode PixelPdxMeshInvisible
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			clip( -1.0f );
+			return float4( 0.0f, 0.0f, 0.0f, 0.0f );
+		}
+	]]
+
 	MainCode PixelPdxMeshStandardShadow
 	[[
 			
@@ -934,6 +1040,15 @@ BlendState BlendStateTornado
 	WriteMask = "RED|GREEN|BLUE"
 }
 
+BlendState BlendStateSearchBeam
+{
+	BlendEnable = yes
+	AlphaTest = no
+	SourceBlend = "SRC_ALPHA"
+	DestBlend = "ONE"
+	WriteMask = "RED|GREEN|BLUE"
+}
+
 DepthStencilState DepthStencilStateTornado
 {
 	DepthEnable = yes
@@ -974,11 +1089,26 @@ Effect PdxMeshStandardSnow
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
 	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_SNOW" }
 }
 
 Effect PdxMeshStandardSnowShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
+}
+
+Effect PdxMeshStandardSnowSkinned
+{
+	VertexShader = "VertexPdxMeshStandardSkinned"
+	PixelShader = "PixelPdxMeshStandard"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_SNOW" }
+}
+
+Effect PdxMeshStandardSnowSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
 	PixelShader = "PixelPdxMeshStandardShadow"
 }
 
@@ -1015,8 +1145,9 @@ Effect PdxMeshAdvancedSkinnedShadow
 Effect PdxMeshAdvancedSnow
 {
 	VertexShader = "VertexPdxMeshStandard"
-	PixelShader = "PixelPdxMeshBuilding"
+	PixelShader = "PixelPdxMeshStandard"
 	DepthStencilState = "DepthStencilStateTransparencyPassthrough"
+	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" "PDX_SNOW" }
 }
 
 Effect PdxMeshAdvancedSnowSkinned
@@ -1029,7 +1160,7 @@ Effect PdxMeshAdvancedSnowSkinned
 Effect PdxMeshAdvancedSnowShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
-	PixelShader = "PixelPdxMeshNoShadow"
+	PixelShader = "PixelPdxMeshStandardShadow"
 }
 
 Effect PdxMeshAdvancedSnowSkinnedShadow
@@ -1100,7 +1231,7 @@ Effect PdxMeshSnow
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
 	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
-	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+	Defines = { "PDX_SNOW" "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
 }
 
 Effect PdxMeshSnowSkinned
@@ -1248,7 +1379,7 @@ Effect MioMeshSnow
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
 	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
-	Defines = { "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+	Defines = { "PDX_SNOW" "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
 }
 
 Effect MioMeshSnowShadow
@@ -1296,13 +1427,25 @@ Effect PdxMeshSearchHeadShadow
 
 Effect PdxMeshSearchBeam
 {
-	VertexShader = "VertexPdxMeshStandard"
-	PixelShader = "PixelPdxMeshStandard"
-	BlendState = "BlendStateAlphaBlend"
-	Defines = { "EMISSIVE" }
+	VertexShader = "VertexPdxMeshSearchBeam"
+	PixelShader = "PixelPdxMeshSearchBeam"
+	BlendState = "BlendStateSearchBeam"
+	DepthStencilState = "DepthStencilStateTornado"
 }
 
 Effect PdxMeshSearchBeamShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshInvisible
+{
+	VertexShader = "VertexPdxMeshStandard"
+	PixelShader = "PixelPdxMeshInvisible"
+}
+
+Effect PdxMeshInvisibleShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
 	PixelShader = "PixelPdxMeshNoShadow"

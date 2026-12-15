@@ -1,0 +1,751 @@
+#########################################################################
+# LFR 3D Sandstorms & 3D World/Map Events - Scripted Effects
+# Deterministic entity IDs: 81001 - 81094
+#########################################################################
+
+# Helper: apply state dynamic modifier only when game rule allows gameplay modifiers
+LFR_3d_apply_sandstorm_to_state = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } }
+			NOT = { has_dynamic_modifier = { modifier = LFR_3d_sandstorm_modifier } }
+		}
+		add_dynamic_modifier = { modifier = LFR_3d_sandstorm_modifier }
+	}
+}
+
+LFR_3d_remove_sandstorm_from_state = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_sandstorm_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_sandstorm_modifier }
+	}
+}
+
+# =========================================================================
+# 1. Moving Sahara Sandstorm (Ghibli / Chamsin) - IDs 81001..81006
+# =========================================================================
+LFR_3d_start_sahara_sandstorm = {
+	set_global_flag = LFR_3d_sahara_sandstorm_active
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81001
+		province = 16004
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81002
+		province = 16034
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81003
+		province = 16565
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81004
+		province = 16280
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81005
+		province = 9392
+		scale = 1.10
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81006
+		province = 16230
+		scale = 1.10
+	}
+	91 = { LFR_3d_apply_sandstorm_to_state = yes }
+	84 = { LFR_3d_apply_sandstorm_to_state = yes }
+	77 = { LFR_3d_apply_sandstorm_to_state = yes }
+}
+
+LFR_3d_advance_sahara_sandstorm_stage2 = {
+	if = {
+		limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		91 = { LFR_3d_remove_sandstorm_from_state = yes }
+		84 = { LFR_3d_remove_sandstorm_from_state = yes }
+		77 = { LFR_3d_remove_sandstorm_from_state = yes }
+		set_entity_position = { id = 81001 province = 16562 }
+		set_entity_position = { id = 81002 province = 16108 }
+		set_entity_position = { id = 81003 province = 16174 }
+		set_entity_position = { id = 81004 province = 3804 }
+		set_entity_position = { id = 81005 province = 9392 }
+		set_entity_position = { id = 81006 province = 2850 }
+		11 = { LFR_3d_apply_sandstorm_to_state = yes }
+		79 = { LFR_3d_apply_sandstorm_to_state = yes }
+		396 = { LFR_3d_apply_sandstorm_to_state = yes }
+		95 = { LFR_3d_apply_sandstorm_to_state = yes }
+	}
+}
+
+LFR_3d_advance_sahara_sandstorm_stage3 = {
+	if = {
+		limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		11 = { LFR_3d_remove_sandstorm_from_state = yes }
+		79 = { LFR_3d_remove_sandstorm_from_state = yes }
+		396 = { LFR_3d_remove_sandstorm_from_state = yes }
+		95 = { LFR_3d_remove_sandstorm_from_state = yes }
+		set_entity_position = { id = 81001 province = 2850 }
+		set_entity_position = { id = 81002 province = 3668 }
+		set_entity_position = { id = 81003 province = 16425 }
+		set_entity_position = { id = 81004 province = 16431 }
+		set_entity_position = { id = 81005 province = 16136 }
+		set_entity_position = { id = 81006 province = 3159 }
+		578 = { LFR_3d_apply_sandstorm_to_state = yes }
+		72 = { LFR_3d_apply_sandstorm_to_state = yes }
+		69 = { LFR_3d_apply_sandstorm_to_state = yes }
+		87 = { LFR_3d_apply_sandstorm_to_state = yes }
+		88 = { LFR_3d_apply_sandstorm_to_state = yes }
+	}
+}
+
+LFR_3d_end_sahara_sandstorm = {
+	if = {
+		limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		destroy_entity = 81001
+		destroy_entity = 81002
+		destroy_entity = 81003
+		destroy_entity = 81004
+		destroy_entity = 81005
+		destroy_entity = 81006
+		clr_global_flag = LFR_3d_sahara_sandstorm_active
+	}
+	91 = { LFR_3d_remove_sandstorm_from_state = yes }
+	84 = { LFR_3d_remove_sandstorm_from_state = yes }
+	77 = { LFR_3d_remove_sandstorm_from_state = yes }
+	11 = { LFR_3d_remove_sandstorm_from_state = yes }
+	79 = { LFR_3d_remove_sandstorm_from_state = yes }
+	396 = { LFR_3d_remove_sandstorm_from_state = yes }
+	95 = { LFR_3d_remove_sandstorm_from_state = yes }
+	578 = { LFR_3d_remove_sandstorm_from_state = yes }
+	72 = { LFR_3d_remove_sandstorm_from_state = yes }
+	69 = { LFR_3d_remove_sandstorm_from_state = yes }
+	87 = { LFR_3d_remove_sandstorm_from_state = yes }
+	88 = { LFR_3d_remove_sandstorm_from_state = yes }
+}
+
+# =========================================================================
+# 2. Middle East Shamal Sandstorm - IDs 81011..81014
+# =========================================================================
+LFR_3d_start_shamal_sandstorm = {
+	set_global_flag = LFR_3d_shamal_sandstorm_active
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81011
+		province = 15692
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81012
+		province = 4756
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81013
+		province = 6548
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_sandstorm_wall_entity
+		id = 81014
+		province = 6470
+		scale = 1.20
+	}
+	43 = { LFR_3d_apply_sandstorm_to_state = yes }
+	64 = { LFR_3d_apply_sandstorm_to_state = yes }
+}
+
+LFR_3d_end_shamal_sandstorm = {
+	if = {
+		limit = { has_global_flag = LFR_3d_shamal_sandstorm_active }
+		destroy_entity = 81011
+		destroy_entity = 81012
+		destroy_entity = 81013
+		destroy_entity = 81014
+		clr_global_flag = LFR_3d_shamal_sandstorm_active
+	}
+	43 = { LFR_3d_remove_sandstorm_from_state = yes }
+	64 = { LFR_3d_remove_sandstorm_from_state = yes }
+}
+
+# =========================================================================
+# 3. Mount Vesuvius & Etna 3D Eruption - IDs 81021..81024
+# =========================================================================
+LFR_3d_start_vesuvius_eruption = {
+	set_global_flag = LFR_3d_vesuvius_eruption_active
+	create_entity = {
+		entity = lfr_3d_volcano_eruption_entity
+		id = 81021
+		province = 12356
+		scale = 1.35
+	}
+	create_entity = {
+		entity = lfr_3d_volcano_eruption_entity
+		id = 81022
+		province = 15109
+		scale = 0.90
+	}
+	create_entity = {
+		entity = lfr_3d_volcano_eruption_entity
+		id = 81023
+		province = 15008
+		scale = 0.80
+	}
+	create_entity = {
+		entity = lfr_3d_volcano_eruption_entity
+		id = 81024
+		province = 12414
+		scale = 1.10
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		114 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier } } }
+				add_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier }
+			}
+		}
+		505 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier } } }
+				add_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier }
+			}
+		}
+	}
+}
+
+LFR_3d_end_vesuvius_eruption = {
+	if = {
+		limit = { has_global_flag = LFR_3d_vesuvius_eruption_active }
+		destroy_entity = 81021
+		destroy_entity = 81022
+		destroy_entity = 81023
+		destroy_entity = 81024
+		clr_global_flag = LFR_3d_vesuvius_eruption_active
+	}
+	114 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier } }
+			remove_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier }
+		}
+	}
+	505 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier } }
+			remove_dynamic_modifier = { modifier = LFR_3d_volcano_ash_modifier }
+		}
+	}
+}
+
+# =========================================================================
+# 4. Great European Aurora Borealis - IDs 81031..81036
+# =========================================================================
+LFR_3d_start_aurora_borealis = {
+	set_global_flag = LFR_3d_aurora_borealis_active
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81031
+		province = 969
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81032
+		province = 10415
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81033
+		province = 9716
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81034
+		province = 11146
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81035
+		province = 9785
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_aurora_entity
+		id = 81036
+		province = 9985
+		scale = 1.15
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 158
+					state = 347
+					state = 113
+					state = 160
+					state = 422
+					state = 55
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_aurora_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_aurora_modifier }
+		}
+	}
+}
+
+LFR_3d_end_aurora_borealis = {
+	if = {
+		limit = { has_global_flag = LFR_3d_aurora_borealis_active }
+		destroy_entity = 81031
+		destroy_entity = 81032
+		destroy_entity = 81033
+		destroy_entity = 81034
+		destroy_entity = 81035
+		destroy_entity = 81036
+		clr_global_flag = LFR_3d_aurora_borealis_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_aurora_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_aurora_modifier }
+	}
+}
+
+# =========================================================================
+# 5. General Winter - Arctic Blizzard - IDs 81041..81046
+# =========================================================================
+LFR_3d_start_arctic_blizzard = {
+	set_global_flag = LFR_3d_arctic_blizzard_active
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81041
+		province = 6733
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81042
+		province = 10825
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81043
+		province = 9985
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81044
+		province = 11941
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81045
+		province = 13216
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_arctic_blizzard_entity
+		id = 81046
+		province = 2025
+		scale = 1.15
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 209
+					state = 243
+					state = 55
+					state = 274
+					state = 271
+					state = 219
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_blizzard_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_blizzard_modifier }
+		}
+	}
+}
+
+LFR_3d_end_arctic_blizzard = {
+	if = {
+		limit = { has_global_flag = LFR_3d_arctic_blizzard_active }
+		destroy_entity = 81041
+		destroy_entity = 81042
+		destroy_entity = 81043
+		destroy_entity = 81044
+		destroy_entity = 81045
+		destroy_entity = 81046
+		clr_global_flag = LFR_3d_arctic_blizzard_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_blizzard_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_blizzard_modifier }
+	}
+}
+
+# =========================================================================
+# 6. Rasputitsa Stormfront - IDs 81051..81056
+# =========================================================================
+LFR_3d_start_rasputitsa_storm = {
+	set_global_flag = LFR_3d_rasputitsa_storm_active
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81051
+		province = 2025
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81052
+		province = 10825
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81053
+		province = 11941
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81054
+		province = 6733
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81055
+		province = 13216
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81056
+		province = 3523
+		scale = 1.10
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 219
+					state = 243
+					state = 274
+					state = 209
+					state = 271
+					state = 232
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_rasputitsa_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_rasputitsa_modifier }
+		}
+	}
+}
+
+LFR_3d_end_rasputitsa_storm = {
+	if = {
+		limit = { has_global_flag = LFR_3d_rasputitsa_storm_active }
+		destroy_entity = 81051
+		destroy_entity = 81052
+		destroy_entity = 81053
+		destroy_entity = 81054
+		destroy_entity = 81055
+		destroy_entity = 81056
+		clr_global_flag = LFR_3d_rasputitsa_storm_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_rasputitsa_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_rasputitsa_modifier }
+	}
+}
+
+# =========================================================================
+# 7. English Channel & North Sea Hurricane - IDs 81061..81065
+# =========================================================================
+LFR_3d_start_channel_hurricane = {
+	set_global_flag = LFR_3d_channel_hurricane_active
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81061
+		province = 4474
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81062
+		province = 4720
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81063
+		province = 12325
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81064
+		province = 2067
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_storm_hurricane_entity
+		id = 81065
+		province = 12038
+		scale = 1.15
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 97
+					state = 342
+					state = 324
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_hurricane_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_hurricane_modifier }
+		}
+	}
+}
+
+LFR_3d_end_channel_hurricane = {
+	if = {
+		limit = { has_global_flag = LFR_3d_channel_hurricane_active }
+		destroy_entity = 81061
+		destroy_entity = 81062
+		destroy_entity = 81063
+		destroy_entity = 81064
+		destroy_entity = 81065
+		clr_global_flag = LFR_3d_channel_hurricane_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_hurricane_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_hurricane_modifier }
+	}
+}
+
+# =========================================================================
+# 8. Burning Oil Fields Inferno (Ploiesti & Baku) - IDs 81071..81074
+# =========================================================================
+LFR_3d_start_oil_inferno = {
+	set_global_flag = LFR_3d_oil_inferno_active
+	create_entity = {
+		entity = lfr_3d_oil_inferno_entity
+		id = 81071
+		province = 14398
+		scale = 1.25
+	}
+	create_entity = {
+		entity = lfr_3d_oil_inferno_entity
+		id = 81072
+		province = 5837
+		scale = 1.00
+	}
+	create_entity = {
+		entity = lfr_3d_oil_inferno_entity
+		id = 81073
+		province = 7924
+		scale = 1.30
+	}
+	create_entity = {
+		entity = lfr_3d_oil_inferno_entity
+		id = 81074
+		province = 3738
+		scale = 1.15
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 157
+					state = 15
+					state = 532
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_oil_inferno_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_oil_inferno_modifier }
+		}
+	}
+}
+
+LFR_3d_end_oil_inferno = {
+	if = {
+		limit = { has_global_flag = LFR_3d_oil_inferno_active }
+		destroy_entity = 81071
+		destroy_entity = 81072
+		destroy_entity = 81073
+		destroy_entity = 81074
+		clr_global_flag = LFR_3d_oil_inferno_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_oil_inferno_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_oil_inferno_modifier }
+	}
+}
+
+# =========================================================================
+# 9. Mediterranean Heatwave & Wildfires - IDs 81081..81085
+# =========================================================================
+LFR_3d_start_med_wildfire = {
+	set_global_flag = LFR_3d_med_wildfire_active
+	create_entity = {
+		entity = lfr_3d_wildfire_entity
+		id = 81081
+		province = 15120
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_wildfire_entity
+		id = 81082
+		province = 15356
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_wildfire_entity
+		id = 81083
+		province = 16520
+		scale = 1.15
+	}
+	create_entity = {
+		entity = lfr_3d_wildfire_entity
+		id = 81084
+		province = 16542
+		scale = 1.10
+	}
+	create_entity = {
+		entity = lfr_3d_wildfire_entity
+		id = 81085
+		province = 15008
+		scale = 1.05
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 364
+					state = 29
+					state = 42
+					state = 36
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_wildfire_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_wildfire_modifier }
+		}
+	}
+}
+
+LFR_3d_end_med_wildfire = {
+	if = {
+		limit = { has_global_flag = LFR_3d_med_wildfire_active }
+		destroy_entity = 81081
+		destroy_entity = 81082
+		destroy_entity = 81083
+		destroy_entity = 81084
+		destroy_entity = 81085
+		clr_global_flag = LFR_3d_med_wildfire_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_wildfire_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_wildfire_modifier }
+	}
+}
+
+# =========================================================================
+# 10. Wartime Industrial Air-Raid Firestorm - IDs 81091..81094
+# =========================================================================
+LFR_3d_start_air_raid_firestorm = {
+	set_global_flag = LFR_3d_air_raid_firestorm_active
+	create_entity = {
+		entity = lfr_3d_air_raid_firestorm_entity
+		id = 81091
+		province = 12038
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_air_raid_firestorm_entity
+		id = 81092
+		province = 5650
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_air_raid_firestorm_entity
+		id = 81093
+		province = 11711
+		scale = 1.20
+	}
+	create_entity = {
+		entity = lfr_3d_air_raid_firestorm_entity
+		id = 81094
+		province = 13216
+		scale = 1.20
+	}
+	if = {
+		limit = { NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = VISUAL_ONLY } } }
+		every_state = {
+			limit = {
+				OR = {
+					state = 324
+					state = 186
+					state = 367
+					state = 271
+				}
+				NOT = { has_dynamic_modifier = { modifier = LFR_3d_firestorm_modifier } }
+			}
+			add_dynamic_modifier = { modifier = LFR_3d_firestorm_modifier }
+		}
+	}
+}
+
+LFR_3d_end_air_raid_firestorm = {
+	if = {
+		limit = { has_global_flag = LFR_3d_air_raid_firestorm_active }
+		destroy_entity = 81091
+		destroy_entity = 81092
+		destroy_entity = 81093
+		destroy_entity = 81094
+		clr_global_flag = LFR_3d_air_raid_firestorm_active
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = LFR_3d_firestorm_modifier } }
+		remove_dynamic_modifier = { modifier = LFR_3d_firestorm_modifier }
+	}
+}
+
+# =========================================================================
+# Cleanup All Active 3D World Events
+# =========================================================================
+LFR_3d_clear_all_effects = {
+	LFR_3d_end_sahara_sandstorm = yes
+	LFR_3d_end_shamal_sandstorm = yes
+	LFR_3d_end_vesuvius_eruption = yes
+	LFR_3d_end_aurora_borealis = yes
+	LFR_3d_end_arctic_blizzard = yes
+	LFR_3d_end_rasputitsa_storm = yes
+	LFR_3d_end_channel_hurricane = yes
+	LFR_3d_end_oil_inferno = yes
+	LFR_3d_end_med_wildfire = yes
+	LFR_3d_end_air_raid_firestorm = yes
+}

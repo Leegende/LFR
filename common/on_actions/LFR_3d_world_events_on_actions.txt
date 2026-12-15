@@ -1,0 +1,182 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = LFR_3d_monthly_tick_guard }
+					NOT = { has_game_rule = { rule = LFR_3d_world_events_rule option = DISABLED } }
+				}
+				set_global_flag = { flag = LFR_3d_monthly_tick_guard days = 25 value = 1 }
+
+				# 1. Early spring 1936 + recurring Sahara Sandstorm (Ghibli / Chamsin)
+				if = {
+					limit = {
+						date > 1936.3.1
+						NOT = { has_global_flag = LFR_3d_sahara_1936_fired }
+						NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+					}
+					set_global_flag = LFR_3d_sahara_1936_fired
+					country_event = { id = lfr_3d.101 days = 4 }
+				}
+				else_if = {
+					limit = {
+						date > 1937.1.1
+						NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+						NOT = { has_global_flag = LFR_3d_sahara_sandstorm_cd }
+					}
+					if = {
+						limit = {
+							OR = {
+								ITA = { has_war_with = ENG }
+								ITA = { has_war_with = UAC }
+								GER = { has_war_with = ENG }
+							}
+						}
+						random = {
+							chance = 28
+							country_event = { id = lfr_3d.101 days = 5 }
+						}
+					}
+					else = {
+						random = {
+							chance = 14
+							country_event = { id = lfr_3d.101 days = 5 }
+						}
+					}
+				}
+
+				# 2. Middle East Shamal Sandstorm
+				if = {
+					limit = {
+						date > 1936.7.1
+						NOT = { has_global_flag = LFR_3d_shamal_sandstorm_active }
+						NOT = { has_global_flag = LFR_3d_shamal_sandstorm_cd }
+					}
+					random = {
+						chance = 15
+						country_event = { id = lfr_3d.111 days = 8 }
+					}
+				}
+
+				# 3. Historical March 1944 Mount Vesuvius & Etna Eruption
+				if = {
+					limit = {
+						date > 1944.3.1
+						NOT = { has_global_flag = LFR_3d_vesuvius_1944_fired }
+						NOT = { has_global_flag = LFR_3d_vesuvius_eruption_active }
+					}
+					set_global_flag = LFR_3d_vesuvius_1944_fired
+					country_event = { id = lfr_3d.121 days = 17 }
+				}
+
+				# 4. Historical January 1938 Great European Aurora Borealis + rare winter recurrence
+				if = {
+					limit = {
+						date > 1938.1.1
+						NOT = { has_global_flag = LFR_3d_aurora_1938_fired }
+						NOT = { has_global_flag = LFR_3d_aurora_borealis_active }
+					}
+					set_global_flag = LFR_3d_aurora_1938_fired
+					country_event = { id = lfr_3d.131 days = 24 }
+				}
+				else_if = {
+					limit = {
+						date > 1939.11.1
+						NOT = { has_global_flag = LFR_3d_aurora_borealis_active }
+						NOT = { has_global_flag = LFR_3d_aurora_cd }
+					}
+					random = {
+						chance = 8
+						country_event = { id = lfr_3d.131 days = 12 }
+					}
+				}
+
+				# 5. General Winter - Arctic Blizzard (Eastern Front)
+				if = {
+					limit = {
+						date > 1941.11.1
+						GER = { has_war_with = SOV }
+						NOT = { has_global_flag = LFR_3d_arctic_blizzard_active }
+						NOT = { has_global_flag = LFR_3d_arctic_blizzard_cd }
+					}
+					random = {
+						chance = 30
+						country_event = { id = lfr_3d.141 days = 6 }
+					}
+				}
+
+				# 6. Rasputitsa Stormfront (Eastern Front)
+				if = {
+					limit = {
+						date > 1941.9.1
+						GER = { has_war_with = SOV }
+						NOT = { has_global_flag = LFR_3d_rasputitsa_storm_active }
+						NOT = { has_global_flag = LFR_3d_rasputitsa_cd }
+					}
+					random = {
+						chance = 25
+						country_event = { id = lfr_3d.151 days = 10 }
+					}
+				}
+
+				# 7. English Channel & North Sea Hurricane
+				if = {
+					limit = {
+						date > 1940.9.1
+						ENG = { has_war_with = GER }
+						NOT = { has_global_flag = LFR_3d_channel_hurricane_active }
+						NOT = { has_global_flag = LFR_3d_channel_hurricane_cd }
+					}
+					random = {
+						chance = 20
+						country_event = { id = lfr_3d.161 days = 9 }
+					}
+				}
+
+				# 8. Burning Oil Fields Inferno (Ploiesti & Baku)
+				if = {
+					limit = {
+						date > 1942.6.1
+						OR = {
+							GER = { has_war_with = SOV }
+							ENG = { has_war_with = ROM }
+						}
+						NOT = { has_global_flag = LFR_3d_oil_inferno_active }
+						NOT = { has_global_flag = LFR_3d_oil_inferno_cd }
+					}
+					random = {
+						chance = 18
+						country_event = { id = lfr_3d.171 days = 14 }
+					}
+				}
+
+				# 9. Mediterranean Heatwave & Wildfires
+				if = {
+					limit = {
+						date > 1937.6.1
+						NOT = { has_global_flag = LFR_3d_med_wildfire_active }
+						NOT = { has_global_flag = LFR_3d_med_wildfire_cd }
+					}
+					random = {
+						chance = 12
+						country_event = { id = lfr_3d.181 days = 11 }
+					}
+				}
+
+				# 10. Wartime Industrial Air-Raid Firestorm
+				if = {
+					limit = {
+						date > 1940.8.1
+						ENG = { has_war_with = GER }
+						NOT = { has_global_flag = LFR_3d_air_raid_firestorm_active }
+						NOT = { has_global_flag = LFR_3d_air_raid_firestorm_cd }
+					}
+					random = {
+						chance = 20
+						country_event = { id = lfr_3d.191 days = 7 }
+					}
+				}
+			}
+		}
+	}
+}

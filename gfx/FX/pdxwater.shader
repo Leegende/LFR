@@ -355,16 +355,16 @@ PixelShader =
 			float3 refractiveColor = lerp( reflectiveColor, ( refrSample * 0.80f ) * ( 1.0f - fresnel ) + reflectiveColor * fresnel, hasRefr );
 
 			// Winter lake whitening & detailed coastal ice (8-way radial smoothing to avoid blocky corners)
-			float vSnowCenter = GetSnow( GetMudSnowColor( Input.pos, SnowMudTexture ) );
+			float vSnowCenter = GetSnow( GetMudSnowColorRaw( Input.pos, SnowMudTexture ) );
 			float vSnowRing = (
-				GetSnow( GetMudSnowColor( Input.pos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
-				GetSnow( GetMudSnowColor( Input.pos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3(  20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3( -20.0f, 0.0f,   0.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3(   0.0f, 0.0f,  20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3(   0.0f, 0.0f, -20.0f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3(  14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3( -14.1f, 0.0f,  14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3(  14.1f, 0.0f, -14.1f ), SnowMudTexture ) ) +
+				GetSnow( GetMudSnowColorRaw( Input.pos + float3( -14.1f, 0.0f, -14.1f ), SnowMudTexture ) )
 			) * 0.125f;
 			float vWinter = smoothstep( 0.06f, 0.48f, lerp( vSnowCenter, max( vSnowCenter, vSnowRing ), 0.65f ) );
 

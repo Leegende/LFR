@@ -1,0 +1,214 @@
+particle={
+	name="lfr_3d_wildfire_file"
+	subsystem={
+		name="brush_flames"
+		max_amount=24
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 7.500 3.500 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/fire03.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=130.000
+			z=35.000
+			alpha=175.000,wf_fire_fade
+		}
+		position={
+			x=0.000
+			y=0.350
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 78.000 12.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 1.400 0.400 }
+		life={ 1.350 0.350 }
+		emission=17.000
+		size={ 2.200 0.650 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="wildfire_smoke"
+		max_amount=36
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 8.500 4.000 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/cloud_2.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=135.000
+			y=125.000
+			z=112.000
+			alpha=140.000,wf_smoke_fade
+		}
+		position={
+			x=0.000
+			y=1.100
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 70.000 15.000 }
+		velocity_yaw={ 90.000 45.000 }
+		velocity={ 1.900 0.550 }
+		life={ 4.800 1.000 }
+		emission=7.500
+		size={ 4.400,wf_smoke_grow 1.100 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="wildfire_glow"
+		max_amount=6
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 6.500 2.500 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/gradient_circle2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=105.000
+			z=25.000
+			alpha=90.000,wf_fire_fade
+		}
+		position={
+			x=0.000
+			y=0.200
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch=0.000
+		velocity_yaw=0.000
+		velocity=0.000
+		life={ 2.200 0.400 }
+		emission=2.400
+		size={ 4.200 0.800 }
+		rotation={ 0.000 0.000 }
+	}
+	subsystem={
+		name="wildfire_cinders"
+		max_amount=40
+		slave_particles=0
+		sort="depth"
+		emitter_type="sphere"
+		sphere_emitter_radius={ 8.000 3.500 }
+		sphere_emitter_yaw={ 0.000 180.000 }
+		sphere_emitter_pitch={ 0.000 0.000 }
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/sparkle_glow2.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=165.000
+			z=55.000
+			alpha=215.000,wf_fire_fade
+		}
+		position={
+			x=0.000
+			y=0.600
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw=0.000
+		emitter_pitch=0.000
+		velocity_pitch={ 72.000 16.000 }
+		velocity_yaw={ 90.000 45.000 }
+		velocity={ 2.800 0.800 }
+		life={ 2.000 0.500 }
+		emission=19.000
+		size={ 0.400 0.160 }
+		rotation={ 0.000 180.000 }
+	}
+	animation={
+		name="wf_fire_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.150 0.250 1.000 0.700 0.650 1.000 0.000
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="wf_smoke_fade"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.150 0.880 0.600 0.600 1.000 0.000
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="wf_smoke_grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.450 0.500 1.050 1.000 1.550
+		}
+		op="MUL"
+		time="life"
+	}
+}

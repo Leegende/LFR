@@ -408,6 +408,71 @@ PixelShader =
                     MudNormalSpec );
             }
 
+            // Localized Mount Vesuvius & Mount Etna volcanic rock, radial lava streaks, crater relief & magma fissures
+            float3 vVesuviusEmissive = float3( 0.0f, 0.0f, 0.0f );
+            float vVesuviusBloom = 0.0f;
+            bool bInVesuvius = ( abs( Input.prepos.x - 1940.0f ) < 9.5f && abs( Input.prepos.z - 918.0f ) < 9.5f );
+            bool bInEtna = ( abs( Input.prepos.x - 1967.0f ) < 12.5f && abs( Input.prepos.z - 740.0f ) < 12.5f );
+        #ifndef PDX_OPENGL
+            [branch]
+        #endif
+            if ( ( bInVesuvius || bInEtna ) && vWaterMask < 0.99f )
+            {
+                float2 vVolcCenter = bInEtna ? float2( 1967.0f, 740.0f ) : float2( 1940.0f, 918.0f );
+                float vVolcScale = bInEtna ? 1.24f : 1.00f;
+                float vElevLo = bInEtna ? 13.00f : 10.10f;
+                float vElevHi = bInEtna ? 16.00f : 12.60f;
+
+                float2 vVesuvDelta = Input.prepos.xz - vVolcCenter;
+                float vRawDist = length( vVesuvDelta );
+                float vVesuvDist = vRawDist / vVolcScale;
+                float2 vVesuvDir = vVesuvDelta / max( vRawDist, 0.001f );
+
+                float vRockFbm = MarshIceFBM( Input.prepos.xz * 0.75f + float2( 4.2f, 1.9f ) );
+                float vFineFbm = MarshIceFBM( Input.prepos.xz * 2.40f + float2( 11.3f, 6.7f ) );
+                float vLavaFlowStreak = MarshIceFBM( vVesuvDir * 3.60f + float2( vVesuvDist * 0.42f, vVesuvDist * 0.28f ) + float2( 2.1f, 5.4f ) );
+
+                float vElevMask = smoothstep( vElevLo, vElevHi, Input.prepos.y );
+                float vConeMask = ( 1.0f - smoothstep( 1.90f, 5.60f, vVesuvDist + ( vRockFbm - 0.5f ) * 1.25f ) ) * vElevMask * ( 1.0f - vWaterMask );
+                float vCraterMask = ( 1.0f - smoothstep( 0.85f, 1.95f, vVesuvDist + ( vFineFbm - 0.5f ) * 0.25f ) ) * ( 1.0f - vWaterMask );
+                float vVentCoreMask = ( 1.0f - smoothstep( 0.15f, 0.95f, vVesuvDist + ( vFineFbm - 0.5f ) * 0.18f ) ) * ( 1.0f - vWaterMask );
+
+                float3 vVesuvHeightN = SafeNormalize3( tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f, float3( 0.0f, 1.0f, 0.0f ) );
+                normal = SafeNormalize3( lerp( normal, SafeNormalize3( terrain_normal + vVesuvHeightN * 0.50f, vVesuvHeightN ), vConeMask * 0.70f ), normal );
+
+                float3 vReliefDir = SafeNormalize3( float3( 0.55f, 0.62f, 0.56f ), float3( 0.0f, 1.0f, 0.0f ) );
+                float vRelief = saturate( dot( vVesuvHeightN, vReliefDir ) );
+
+                float vLum = dot( diffuse.rgb, float3( 0.299f, 0.587f, 0.114f ) );
+                float3 vDesatRock = lerp( diffuse.rgb, float3( vLum, vLum, vLum ), 0.65f );
+
+                float3 vAshTint = float3( 0.620f, 0.590f, 0.570f );
+                float3 vBasaltTint = float3( 0.360f, 0.340f, 0.340f );
+                float3 vScoriaTint = float3( 0.680f, 0.480f, 0.400f );
+                float3 vCraterTint = float3( 0.240f, 0.210f, 0.200f );
+
+                float vLavaMask = smoothstep( 0.44f, 0.74f, vLavaFlowStreak ) * smoothstep( 1.60f, 2.50f, vVesuvDist ) * ( 1.0f - smoothstep( 3.90f, 5.60f, vVesuvDist ) );
+                float vScoriaMask = smoothstep( 0.52f, 0.82f, vRockFbm ) * smoothstep( 0.35f, 0.75f, vFineFbm );
+
+                float3 vVolcTint = lerp( vAshTint, vBasaltTint, saturate( vLavaMask * 0.85f + ( 1.0f - vRockFbm ) * 0.30f ) );
+                vVolcTint = lerp( vVolcTint, vScoriaTint, vScoriaMask * 0.45f );
+                vVolcTint = lerp( vVolcTint, vCraterTint, vCraterMask * 0.88f );
+                vVolcTint *= ( 0.80f + 0.32f * vRelief );
+
+                diffuse.rgb = lerp( diffuse.rgb, vDesatRock * vVolcTint, vConeMask * 0.85f );
+                vSnowAlpha = lerp( vSnowAlpha, 0.0f, saturate( vCraterMask + vConeMask * 0.55f ) );
+
+                float vCracks = MarshIceCracks( Input.prepos.xz * 2.25f + float2( 0.3f, 0.7f ) );
+                float vPulse = 0.82f + 0.18f * sin( vGlobalTime * 1.25f + vFineFbm * 4.0f );
+                float vMagmaIntensity = saturate( vVentCoreMask * ( 0.35f + 0.85f * vCracks ) ) * vPulse;
+
+                float3 vEmberCrimson = float3( 0.85f, 0.16f, 0.02f );
+                float3 vMoltenGold = float3( 1.00f, 0.48f, 0.07f );
+                float vHotFactor = saturate( vVentCoreMask * 0.70f + vCracks * 0.55f );
+                vVesuviusEmissive = lerp( vEmberCrimson, vMoltenGold, vHotFactor ) * vMagmaIntensity;
+                vVesuviusBloom = vMagmaIntensity;
+            }
+
             // Winter marsh lake ice matching river.shader / pdxwater.shader style
         #ifndef PDX_OPENGL
             [branch]
@@ -517,11 +582,18 @@ PixelShader =
 
             vOut = DayNightWithBlendCached( vOut, vNightFactor, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
 
+            if ( vVesuviusBloom > 0.001f )
+            {
+                float vMagmaFow = lerp( 0.40f, 1.0f, vShadowValue );
+                float vMagmaTimeBoost = lerp( 0.60f, 1.30f, vNightFactor );
+                vOut += vVesuviusEmissive * ( vMagmaFow * vMagmaTimeBoost );
+            }
+
             DebugReturn(vOut, lightingProperties, fShadowTerm);
 
             vOut = saturate( vOut );
 
-            return float4( vOut, vNightFactor * CITY_LIGHTS_BLOOM_FACTOR * ( 1.0f - vWaterMask ) );
+            return float4( vOut, max( vNightFactor * CITY_LIGHTS_BLOOM_FACTOR * ( 1.0f - vWaterMask ), vVesuviusBloom * 0.32f ) );
         }       
     ]]
 
