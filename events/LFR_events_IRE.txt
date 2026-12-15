@@ -1,0 +1,338 @@
+###########################################################################
+# LFR - Ireland (IRE) Flagship Overhaul - 18 Historical Events
+# All triggered cleanly at the top of focus completion_reward or on_actions
+###########################################################################
+add_namespace = ire_lfr
+
+### 1. Bunreacht na hÉireann — The 1937 Constitution
+country_event = {
+	id = ire_lfr.1
+	title = ire_lfr.1.t
+	desc = ire_lfr.1.d
+	picture = GFX_ire_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.1.a
+		add_stability = 0.05
+		ire_lfr_bop_shift_dail_small = yes
+	}
+	option = {
+		name = ire_lfr.1.b
+		add_war_support = 0.04
+		ire_lfr_bop_shift_emergency_small = yes
+	}
+}
+
+### 2. End of the Anglo-Irish Trade War (1938 Agreement)
+country_event = {
+	id = ire_lfr.2
+	title = ire_lfr.2.t
+	desc = ire_lfr.2.d
+	picture = GFX_ire_event_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.2.a
+		add_stability = 0.04
+		ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_anglo_irish_accord } }
+		add_opinion_modifier = { target = ENG modifier = ire_lfr_anglo_irish_accord }
+	}
+}
+
+### 3. Return of the Treaty Ports (Cobh, Berehaven & Lough Swilly)
+country_event = {
+	id = ire_lfr.3
+	title = ire_lfr.3.t
+	desc = ire_lfr.3.d
+	picture = GFX_ire_event_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.3.a
+		add_war_support = 0.04
+		add_command_power = 20
+	}
+}
+
+### 4. Fine Gael Coalition Ministry Under W.T. Cosgrave
+country_event = {
+	id = ire_lfr.4
+	title = ire_lfr.4.t
+	desc = ire_lfr.4.d
+	picture = GFX_ire_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.4.a
+		add_country_leader_role = {
+			character = IRE_william_thomas_cosgrave
+			promote_leader = yes
+			country_leader = {
+				ideology = conservatism
+				traits = { ire_lfr_cosgrave_commonwealth_trait }
+				expire = "1965.1.1.1"
+			}
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = ire_lfr.4.b
+		add_political_power = 25
+		add_stability = 0.05
+	}
+}
+
+### 5. Special Powers vs. Veteran Amnesty Debate
+country_event = {
+	id = ire_lfr.5
+	title = ire_lfr.5.t
+	desc = ire_lfr.5.d
+	picture = GFX_ire_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.5.a
+		add_stability = 0.04
+		ire_lfr_bop_shift_dail_small = yes
+	}
+	option = {
+		name = ire_lfr.5.b
+		add_command_power = 20
+		ire_lfr_bop_shift_emergency_small = yes
+	}
+}
+
+### 6. The Ulster Unity Accord Proposal Sent to London (ENG Event)
+country_event = {
+	id = ire_lfr.6
+	title = ire_lfr.6.t
+	desc = ire_lfr.6.d
+	picture = GFX_ire_event_imperial_conference
+	is_triggered_only = yes
+
+	# Option A: Historic Joint Ulster Transfer & Allied Defence Compact
+	option = {
+		name = ire_lfr.6.a
+		ai_chance = {
+			base = 70
+		}
+		IRE = {
+			set_country_flag = ire_ulster_transferred
+			set_country_flag = ire_ulster_joint_accord
+			country_event = { id = ire_lfr.7 days = 2 }
+		}
+		add_political_power = 35
+		add_manpower = 40000
+	}
+	# Option B: Joint Ulster Garrison & Shared Belfast Workshops (Keep Sovereignty)
+	option = {
+		name = ire_lfr.6.b
+		ai_chance = {
+			base = 30
+		}
+		IRE = {
+			set_country_flag = ire_ulster_joint_accord
+			country_event = { id = ire_lfr.8 days = 2 }
+		}
+		add_command_power = 20
+	}
+}
+
+### 7. London Accepts Full Ulster Unity Accord!
+country_event = {
+	id = ire_lfr.7
+	title = ire_lfr.7.t
+	desc = ire_lfr.7.d
+	picture = GFX_ire_event_imperial_conference
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.7.a
+		if = {
+			limit = {
+				290 = { is_owned_by = ENG }
+			}
+			transfer_state = 290
+		}
+		290 = { add_core_of = IRE }
+		add_stability = 0.06
+		add_war_support = 0.06
+		add_opinion_modifier = { target = ENG modifier = ire_lfr_ulster_unity_accord }
+		ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_ulster_unity_accord } }
+	}
+}
+
+### 8. London Proposes Joint Ulster Defence Compact
+country_event = {
+	id = ire_lfr.8
+	title = ire_lfr.8.t
+	desc = ire_lfr.8.d
+	picture = GFX_ire_event_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.8.a
+		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = ENG }
+		add_manpower = 35000
+		add_opinion_modifier = { target = ENG modifier = ire_lfr_plan_w_solidarity }
+	}
+}
+
+### 9. The Emergency Powers Act Enacted
+country_event = {
+	id = ire_lfr.9
+	title = ire_lfr.9.t
+	desc = ire_lfr.9.d
+	picture = GFX_ire_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.9.a
+		add_war_support = 0.05
+		ire_lfr_bop_shift_emergency_small = yes
+	}
+}
+
+### 10. Ireland Enters the European War (on_war_relation_added)
+country_event = {
+	id = ire_lfr.10
+	title = ire_lfr.10.t
+	desc = ire_lfr.10.d
+	picture = GFX_ire_event_army
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.10.a
+		add_war_support = 0.06
+		add_manpower = 30000
+		add_command_power = 25
+		ire_lfr_bop_shift_emergency_small = yes
+	}
+}
+
+### 11. The Belfast Blitz — Dublin Fire Brigades Ride North
+country_event = {
+	id = ire_lfr.11
+	title = ire_lfr.11.t
+	desc = ire_lfr.11.d
+	picture = GFX_ire_event_factory
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.11.a
+		add_stability = 0.04
+		add_war_support = 0.04
+		ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_belfast_fire_brigades } }
+	}
+}
+
+### 12. Fall of London — Europe's Last Western Bastion!
+country_event = {
+	id = ire_lfr.12
+	title = ire_lfr.12.t
+	desc = ire_lfr.12.d
+	picture = GFX_ire_event_army
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.12.a
+		add_ideas = IRE_europes_last_bastion_spirit
+		add_manpower = 50000
+		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = IRE }
+		add_to_variable = { ire_reserve_pool = 2 }
+		clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+	}
+}
+
+### 13. Ardnacrusha & Shannon Hydroelectric Surge
+country_event = {
+	id = ire_lfr.13
+	title = ire_lfr.13.t
+	desc = ire_lfr.13.d
+	picture = GFX_ire_event_factory
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.13.a
+		add_stability = 0.03
+		add_fuel = 15000
+	}
+}
+
+### 14. Ernest Walton's Trinity College Atomic Symposium
+country_event = {
+	id = ire_lfr.14
+	title = ire_lfr.14.t
+	desc = ire_lfr.14.d
+	picture = GFX_ire_event_research_lab
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.14.a
+		add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+	}
+}
+
+### 15. Formation of the 38th (Irish) Brigade
+country_event = {
+	id = ire_lfr.15
+	title = ire_lfr.15.t
+	desc = ire_lfr.15.d
+	picture = GFX_ire_event_army
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.15.a
+		army_experience = 25
+		add_manpower = 20000
+	}
+}
+
+### 16. Paddy Mayne & The Irish Commando Detachment
+country_event = {
+	id = ire_lfr.16
+	title = ire_lfr.16.t
+	desc = ire_lfr.16.d
+	picture = GFX_ire_event_army
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.16.a
+		army_experience = 25
+		add_command_power = 20
+	}
+}
+
+### 17. Shannon-Foynes Transatlantic Airbridge Opens
+country_event = {
+	id = ire_lfr.17
+	title = ire_lfr.17.t
+	desc = ire_lfr.17.d
+	picture = GFX_ire_event_airplane_factory
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.17.a
+		air_experience = 25
+		add_fuel = 20000
+	}
+}
+
+### 18. Atlantic Victory & Sovereign Ireland
+country_event = {
+	id = ire_lfr.18
+	title = ire_lfr.18.t
+	desc = ire_lfr.18.d
+	picture = GFX_ire_event_imperial_conference
+	is_triggered_only = yes
+
+	option = {
+		name = ire_lfr.18.a
+		add_stability = 0.06
+		add_war_support = 0.06
+		add_political_power = 40
+	}
+}

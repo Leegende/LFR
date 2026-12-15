@@ -1,0 +1,420 @@
+###########################################################################
+# LFR - Ireland (IRE) - Dáil Éireann & The Emergency Desk Inlay UI
+# Embedded directly inside the Focus Tree via focus_inlay_windows (HOI4 1.20)
+# bgfx-safe: fixed non-tiled background + fixed buttons + progressbartype
+###########################################################################
+guiTypes = {
+
+	containerWindowType = {
+		name = "ire_emergency_desk_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 631 height = 583 }
+		clipping = no
+
+		background = {
+			name = "ire_emergency_desk_bg"
+			quadTextureSprite = "GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		# Title Header
+		instantTextBoxType = {
+			name = "ire_desk_title"
+			orientation = upper_left
+			position = { x = 24 y = 18 }
+			font = "hoi_24header"
+			text = "IRE_desk_title_text"
+			format = center
+			maxWidth = 583
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+
+		# Top Command Bar: Taoiseach Portrait + Emergency Reserve Pool + G2 Gauge
+		iconType = {
+			name = "taoiseach_portrait"
+			spriteType = "GFX_ire_inlay_portrait_devalera"
+			position = { x = 34 y = 54 }
+			scale = 0.34
+			context_aware_tooltip = IRE_desk_taoiseach_tt
+		}
+
+		instantTextBoxType = {
+			name = "ire_taoiseach_header_name"
+			position = { x = 104 y = 52 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_desk_taoiseach_header_text"
+			format = left
+			maxWidth = 284
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_reserves_txt"
+			position = { x = 104 y = 98 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_desk_reserves_status_text"
+			format = left
+			maxWidth = 284
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_g2_label_txt"
+			position = { x = 396 y = 60 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_desk_g2_status_text"
+			format = left
+			maxWidth = 204
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ire_g2_meter_bar"
+			spriteType = "GFX_ire_g2_meter_bar"
+			position = { x = 396 y = 90 }
+			context_aware_tooltip = IRE_desk_g2_bar_tt
+		}
+
+		# =====================================================================
+		# SECTOR 1: ATLANTIC AIR & SUPPLY CORRIDOR (Shannon-Foynes) — x = 26..204
+		# =====================================================================
+		instantTextBoxType = {
+			name = "ire_atlantic_title"
+			position = { x = 26 y = 140 }
+			font = "hoi_18mbs"
+			text = "IRE_sector_atlantic_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_atlantic_meter_txt"
+			position = { x = 26 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_atlantic_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ire_atlantic_meter_bar"
+			spriteType = "GFX_ire_theater_meter_bar"
+			position = { x = 38 y = 184 }
+			context_aware_tooltip = IRE_atlantic_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "ire_atlantic_standby_btn"
+			position = { x = 41 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_standby"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_atlantic_standby_tt
+		}
+		iconType = {
+			name = "ire_atlantic_standby_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_atlantic_active_btn"
+			position = { x = 41 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_active"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_atlantic_active_tt
+		}
+		iconType = {
+			name = "ire_atlantic_active_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_atlantic_surge_btn"
+			position = { x = 41 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_atlantic_surge_tt
+		}
+		iconType = {
+			name = "ire_atlantic_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_atlantic_active_txt"
+			position = { x = 26 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_atlantic_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 2: EMERALD BRIGADE (Overseas Expeditionary Corps) — x = 226..404
+		# =====================================================================
+		instantTextBoxType = {
+			name = "ire_brigade_title"
+			position = { x = 226 y = 140 }
+			font = "hoi_18mbs"
+			text = "IRE_sector_brigade_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_brigade_meter_txt"
+			position = { x = 226 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_brigade_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ire_brigade_meter_bar"
+			spriteType = "GFX_ire_theater_meter_bar"
+			position = { x = 238 y = 184 }
+			context_aware_tooltip = IRE_brigade_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "ire_brigade_train_btn"
+			position = { x = 241 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_train"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_brigade_train_tt
+		}
+		iconType = {
+			name = "ire_brigade_train_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_brigade_deploy_btn"
+			position = { x = 241 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_deploy"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_brigade_deploy_tt
+		}
+		iconType = {
+			name = "ire_brigade_deploy_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_brigade_surge_btn"
+			position = { x = 241 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_brigade_surge_tt
+		}
+		iconType = {
+			name = "ire_brigade_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_brigade_active_txt"
+			position = { x = 226 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_brigade_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 3: HOME ISLAND BASTION (Fortress Éire & Plan W) — x = 426..604
+		# =====================================================================
+		instantTextBoxType = {
+			name = "ire_home_title"
+			position = { x = 426 y = 140 }
+			font = "hoi_18mbs"
+			text = "IRE_sector_home_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_home_meter_txt"
+			position = { x = 426 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_home_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ire_home_meter_bar"
+			spriteType = "GFX_ire_theater_meter_bar"
+			position = { x = 438 y = 184 }
+			context_aware_tooltip = IRE_home_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "ire_home_watch_btn"
+			position = { x = 441 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_watch"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_home_watch_tt
+		}
+		iconType = {
+			name = "ire_home_watch_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_home_fortify_btn"
+			position = { x = 441 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_fortify"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_home_fortify_tt
+		}
+		iconType = {
+			name = "ire_home_fortify_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_home_surge_btn"
+			position = { x = 441 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_home_surge_tt
+		}
+		iconType = {
+			name = "ire_home_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ire_home_active_txt"
+			position = { x = 426 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_home_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# BOTTOM BAR: DÁIL EMERGENCY DIRECTIVES — (y = 412..555)
+		# =====================================================================
+		instantTextBoxType = {
+			name = "ire_directives_header"
+			position = { x = 24 y = 412 }
+			font = "hoi_20b"
+			text = "IRE_directives_header_text"
+			format = center
+			maxWidth = 583
+			maxHeight = 26
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ire_dir_reserves_btn"
+			position = { x = 41 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_dir_reserves"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_dir_reserves_tt
+		}
+
+		buttonType = {
+			name = "ire_dir_lemass_surge_btn"
+			position = { x = 241 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_dir_lemass_surge"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_dir_lemass_surge_tt
+		}
+
+		buttonType = {
+			name = "ire_dir_g2_detonate_btn"
+			position = { x = 441 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "IRE_btn_dir_g2"
+			clicksound = click_ok
+			context_aware_tooltip = IRE_dir_g2_tt
+		}
+
+		instantTextBoxType = {
+			name = "ire_directives_footer"
+			position = { x = 30 y = 496 }
+			font = "hoi_16mbs"
+			context_aware_text = "IRE_directives_footer_text"
+			format = center
+			maxWidth = 571
+			maxHeight = 48
+			alwaystransparent = yes
+		}
+	}
+}

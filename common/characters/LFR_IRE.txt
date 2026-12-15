@@ -1,16 +1,554 @@
+###########################################################################
+# LFR - Ireland (IRE) Flagship Overhaul - 25 Historical Irish Characters
+# 0% Navy Advisors | 0 Alt-Hist Extremists | 3 Historical Irish Scientists
+###########################################################################
 characters = {
+
+	# =========================================================================
+	# COUNTRY LEADERS (Constitutional Parliamentary Leadership)
+	# =========================================================================
 	IRE_eamon_de_valera = {
 		name = "Éamon de Valera"
 		portraits = {
 			civilian = {
 				large = GFX_portrait_Eamon_de_Valera
-				small = GFX_idea_IRE_eamon_de_valera
+				small = GFX_ire_idea_de_valera
 			}
 		}
 		country_leader = {
 			ideology = conservatism
+			traits = { ire_lfr_taoiseach_constitution_trait }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	IRE_william_thomas_cosgrave = {
+		name = "W.T. Cosgrave"
+		portraits = {
+			civilian = {
+				large = GFX_ire_portrait_cosgrave
+				small = GFX_ire_idea_cosgrave
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_william_thomas_cosgrave
+			allowed = { original_tag = IRE }
+			available = {
+				NOT = { has_country_leader = { character = IRE_william_thomas_cosgrave ruling_only = yes } }
+			}
+			traits = { ire_lfr_ulster_envoy_trait }
+			cost = 120
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	# =========================================================================
+	# POLITICAL ADVISORS (Historical Dublin Cabinet & G2 Directorate)
+	# =========================================================================
+	IRE_sean_lemass = {
+		name = "Seán Lemass"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_sean_lemass
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_sean_lemass
+			allowed = { original_tag = IRE }
+			traits = { ire_lfr_minister_of_supplies_trait }
+			cost = 120
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	IRE_frank_aiken = {
+		name = "Frank Aiken"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_frank_aiken
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_frank_aiken
+			allowed = { original_tag = IRE }
+			traits = { ire_lfr_defensive_measures_trait }
+			cost = 120
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	IRE_sean_ceallaigh = {
+		name = "Seán T. O'Kelly"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_sean_ceallaigh
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_sean_ceallaigh
+			allowed = { original_tag = IRE }
+			traits = { ire_lfr_finance_steward_trait }
+			cost = 120
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	IRE_douglas_hyde = {
+		name = "Douglas Hyde"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_douglas_hyde
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_douglas_hyde
+			allowed = { original_tag = IRE }
+			available = { has_completed_focus = IRE_office_of_the_president }
+			traits = { ire_lfr_first_president_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	IRE_oscar_traynor = {
+		name = "Oscar Traynor"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_oscar_traynor
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_oscar_traynor
+			allowed = { original_tag = IRE }
+			traits = { ire_lfr_minister_for_defence_trait }
+			cost = 120
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	IRE_james_ryan = {
+		name = "James Ryan"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_james_ryan
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_james_ryan
+			allowed = { original_tag = IRE }
+			traits = { ire_lfr_agricultural_modernizer_trait }
+			cost = 120
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_gerald_boland = {
+		name = "Gerald Boland"
+		portraits = {
+			civilian = {
+				small = GFX_ire_idea_gerald_boland
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_gerald_boland
+			allowed = { original_tag = IRE }
+			available = {
+				OR = {
+					has_completed_focus = IRE_special_powers_act
+					has_completed_focus = IRE_the_emergency_powers_act
+				}
+			}
+			traits = { ire_lfr_internal_security_trait }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_dan_bryan = {
+		name = "Dan Bryan"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_dan_bryan
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRE_dan_bryan
+			allowed = { original_tag = IRE }
+			available = { has_completed_focus = IRE_g2_intelligence_bureau }
+			traits = { ire_lfr_g2_director_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	# =========================================================================
+	# FIELD MARSHALS & GENERALS (Óglaigh na hÉireann & Irish Brigades)
+	# =========================================================================
+	IRE_dan_mckenna = {
+		name = "Daniel McKenna"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_dan_mckenna
+				small = GFX_ire_idea_dan_mckenna
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine organizer thorough_planner }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRE_dan_mckenna_chief
+			allowed = { original_tag = IRE }
+			traits = { army_chief_organizational_3 }
+			cost = 150
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	IRE_michael_joe_costello = {
+		name = "Michael Joe Costello"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_michael_costello
+				small = GFX_ire_idea_michael_costello
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist trait_reckless armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = theorist
+			idea_token = IRE_michael_joe_costello_theorist
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { mobile_warfare_expert }
+			cost = 120
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	IRE_liam_archer = {
+		name = "Liam Archer"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_liam_archer
+				small = GFX_ire_idea_liam_archer
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer trait_cautious organizer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRE_liam_archer_chief
+			allowed = { original_tag = IRE }
+			traits = { army_chief_offensive_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_hugo_macneill = {
+		name = "Hugo MacNeill"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_hugo_macneill
+				small = GFX_ire_idea_hugo_macneill
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer harsh_leader hill_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_hugo_macneill_hc
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { army_infantry_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_paddy_mayne = {
+		name = "Robert Blair 'Paddy' Mayne"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_paddy_mayne
+				small = GFX_ire_idea_paddy_mayne
+			}
+		}
+		corps_commander = {
+			traits = { commando paratrooper trickster brilliant_strategist }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_paddy_mayne_hc
+			ledger = army
+			allowed = { original_tag = IRE }
+			available = {
+				OR = {
+					has_completed_focus = IRE_mayne_commando_corps
+					has_completed_focus = IRE_tip_of_the_spear
+				}
+			}
+			traits = { army_commando_3 }
+			cost = 150
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	IRE_pat_scott = {
+		name = "Thomas Patrick 'Pat' Scott"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_pat_scott
+				small = GFX_ire_idea_pat_scott
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader trait_mountaineer hill_fighter }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_pat_scott_hc
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { army_artillery_3 }
+			cost = 150
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	IRE_nelson_russell = {
+		name = "Nelson Russell"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_nelson_russell
+				small = GFX_ire_idea_nelson_russell
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer desert_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_nelson_russell_hc
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { army_regrouping_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_sean_maceoin = {
+		name = "Seán MacEoin"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_sean_maceoin
+				small = GFX_ire_idea_sean_maceoin
+			}
+		}
+		corps_commander = {
+			traits = { old_guard infantry_officer trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_sean_maceoin_hc
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { army_entrenchment_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	# =========================================================================
+	# ARMY / AIR CHIEFS, HIGH COMMAND & THEORISTS (0% Navy)
+	# =========================================================================
+	IRE_richard_james_mulcahy = {
+		name = "Richard Mulcahy"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_richard_mulcahy
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = IRE_richard_james_mulcahy
+			allowed = { original_tag = IRE }
+			traits = { army_chief_defensive_3 }
+			cost = 150
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_p_a_mulcahy = {
+		name = "P.A. Mulcahy"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_p_a_mulcahy
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = IRE_p_a_mulcahy
+			allowed = { original_tag = IRE }
+			traits = { air_chief_ground_support_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_h_t_green = {
+		name = "H.T. Green"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_h_t_green
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = IRE_h_t_green
+			allowed = { original_tag = IRE }
+			traits = { air_chief_all_weather_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_michael_brennan = {
+		name = "Michael Brennan"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_michael_brennan
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IRE_michael_brennan
+			ledger = air
+			allowed = { original_tag = IRE }
+			traits = { air_bomber_interception_2 }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	IRE_frank_fahy = {
+		name = "Frank Fahy"
+		portraits = {
+			army = {
+				small = GFX_ire_idea_frank_fahy
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = IRE_frank_fahy
+			ledger = army
+			allowed = { original_tag = IRE }
+			traits = { military_theorist }
+			cost = 100
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	# =========================================================================
+	# HISTORICAL IRISH SCIENTISTS (Special Projects: Nuclear, Land, Air)
+	# =========================================================================
+	IRE_ernest_walton = {
+		name = "Ernest Walton"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_ernest_walton
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_power_expert }
+			skills = {
+				specialization_nuclear = 3
+			}
+		}
+	}
+
+	IRE_thomas_mclaughlin = {
+		name = "Thomas McLaughlin"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_thomas_mclaughlin
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	IRE_felix_hackett = {
+		name = "Félix Hackett"
+		portraits = {
+			army = {
+				large = GFX_ire_portrait_felix_hackett
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist }
+			skills = {
+				specialization_air = 2
+			}
 		}
 	}
 }

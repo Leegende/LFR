@@ -1,0 +1,378 @@
+###########################################################################
+# LFR - Ireland (IRE) - Dáil Éireann & The Emergency Desk Inlay Window
+# HOI4 1.20 Focus-Tree Inlay Window (scripted_buttons + scripted_progressbars)
+###########################################################################
+ire_emergency_desk_inlay_window = {
+	window_name = ire_emergency_desk_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		ire_atlantic_meter_bar = { progress = ire_atlantic_meter }
+		ire_brigade_meter_bar = { progress = ire_brigade_meter }
+		ire_home_meter_bar = { progress = ire_home_meter }
+		ire_g2_meter_bar = { progress = ire_g2_readiness }
+	}
+
+	scripted_images = {
+		taoiseach_portrait = {
+			GFX_ire_inlay_portrait_cosgrave = {
+				has_country_leader = { character = IRE_william_thomas_cosgrave ruling_only = yes }
+			}
+			GFX_ire_inlay_portrait_devalera = yes
+		}
+
+		# Sector 1: Atlantic Air & Supply Corridor Pips
+		ire_atlantic_standby_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_atlantic_unlocked
+				check_variable = { ire_atlantic_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_atlantic_active_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_atlantic_unlocked
+				check_variable = { ire_atlantic_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_atlantic_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_atlantic_unlocked
+				check_variable = { ire_atlantic_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Sector 2: Emerald Brigade Overseas Pips
+		ire_brigade_train_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_brigade_unlocked
+				check_variable = { ire_brigade_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_brigade_deploy_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_brigade_unlocked
+				check_variable = { ire_brigade_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_brigade_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_brigade_unlocked
+				check_variable = { ire_brigade_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Sector 3: Home Island Bastion Pips
+		ire_home_watch_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_home_unlocked
+				check_variable = { ire_home_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_home_fortify_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_home_unlocked
+				check_variable = { ire_home_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ire_home_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = ire_desk_home_unlocked
+				check_variable = { ire_home_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### SECTOR 1: ATLANTIC AIR & SUPPLY CORRIDOR
+		ire_atlantic_standby_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_unlocked_tt
+					has_country_flag = ire_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_standby_tt
+					NOT = { check_variable = { ire_atlantic_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_atlantic_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_not_cd_tt
+					NOT = { has_country_flag = ire_atlantic_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_atlantic_standby = yes
+				hidden_effect = { set_country_flag = { flag = ire_atlantic_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_atlantic_active_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_unlocked_tt
+					has_country_flag = ire_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_active_tt
+					NOT = { check_variable = { ire_atlantic_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_atlantic_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_not_cd_tt
+					NOT = { has_country_flag = ire_atlantic_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_atlantic_active = yes
+				hidden_effect = { set_country_flag = { flag = ire_atlantic_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_atlantic_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_unlocked_tt
+					has_country_flag = ire_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_atlantic_meter_40_tt
+					check_variable = { ire_atlantic_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_atlantic_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_can_launch_surge_tt
+					ire_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				ire_desk_apply_atlantic_surge = yes
+			}
+		}
+
+		### SECTOR 2: EMERALD BRIGADE (OVERSEAS EXPEDITIONARY CORPS)
+		ire_brigade_train_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_unlocked_tt
+					has_country_flag = ire_desk_brigade_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_train_tt
+					NOT = { check_variable = { ire_brigade_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_brigade_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_not_cd_tt
+					NOT = { has_country_flag = ire_brigade_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_brigade_train = yes
+				hidden_effect = { set_country_flag = { flag = ire_brigade_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_brigade_deploy_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_unlocked_tt
+					has_country_flag = ire_desk_brigade_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_deploy_tt
+					NOT = { check_variable = { ire_brigade_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_brigade_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_not_cd_tt
+					NOT = { has_country_flag = ire_brigade_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_brigade_deploy = yes
+				hidden_effect = { set_country_flag = { flag = ire_brigade_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_brigade_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_unlocked_tt
+					has_country_flag = ire_desk_brigade_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_brigade_meter_40_tt
+					check_variable = { ire_brigade_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_brigade_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_can_launch_surge_tt
+					ire_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				ire_desk_apply_brigade_surge = yes
+			}
+		}
+
+		### SECTOR 3: HOME ISLAND BASTION (FORTRESS ÉIRE & PLAN W)
+		ire_home_watch_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_unlocked_tt
+					has_country_flag = ire_desk_home_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_watch_tt
+					NOT = { check_variable = { ire_home_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_home_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_not_cd_tt
+					NOT = { has_country_flag = ire_home_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_home_watch = yes
+				hidden_effect = { set_country_flag = { flag = ire_home_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_home_fortify_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_unlocked_tt
+					has_country_flag = ire_desk_home_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_fortify_tt
+					NOT = { check_variable = { ire_home_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_home_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_not_cd_tt
+					NOT = { has_country_flag = ire_home_stance_cd }
+				}
+			}
+			click_effect = {
+				ire_desk_apply_home_fortify = yes
+				hidden_effect = { set_country_flag = { flag = ire_home_stance_cd days = 45 value = 1 } }
+			}
+		}
+		ire_home_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_unlocked_tt
+					has_country_flag = ire_desk_home_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_home_meter_40_tt
+					check_variable = { ire_home_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_not_already_surge_tt
+					NOT = { check_variable = { ire_home_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_can_launch_surge_tt
+					ire_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				ire_desk_apply_home_surge = yes
+			}
+		}
+
+		### BOTTOM BAR: EMERGENCY DIRECTIVES
+		ire_dir_reserves_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_directives_unlocked_tt
+					has_country_flag = ire_emergency_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_has_reserve_pool_tt
+					check_variable = { ire_reserve_pool > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_reserves_not_cd_tt
+					NOT = { has_country_flag = ire_dir_reserves_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { ire_reserve_pool = 1 }
+				clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+				add_manpower = 25000
+				add_timed_idea = { idea = ire_dir_reserves_surge_idea days = 90 }
+				hidden_effect = { set_country_flag = { flag = ire_dir_reserves_cd days = 90 value = 1 } }
+			}
+		}
+		ire_dir_lemass_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_directives_unlocked_tt
+					has_country_flag = ire_emergency_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_has_reserve_pool_tt
+					check_variable = { ire_reserve_pool > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_lemass_not_cd_tt
+					NOT = { has_country_flag = ire_dir_lemass_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { ire_reserve_pool = 1 }
+				clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+				add_timed_idea = { idea = ire_dir_lemass_surge_idea days = 90 }
+				hidden_effect = { set_country_flag = { flag = ire_dir_lemass_cd days = 90 value = 1 } }
+			}
+		}
+		ire_dir_g2_detonate_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_g2_unlocked_tt
+					has_country_flag = ire_g2_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = IRE_trig_g2_ready_100_tt
+					check_variable = { ire_g2_readiness > 99 }
+				}
+				has_war = yes
+			}
+			click_effect = {
+				ire_lfr_detonate_g2_sabotage = yes
+			}
+		}
+	}
+}

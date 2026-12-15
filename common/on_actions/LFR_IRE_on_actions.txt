@@ -1,0 +1,141 @@
+###########################################################################
+# LFR - Ireland (IRE) Flagship Overhaul - On Actions
+# Startup Init, Wartime Entry, Monthly Emergency Desk Charging & London Fall
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			IRE = {
+				if = {
+					limit = { NOT = { has_country_flag = ire_lfr_setup_done } }
+					ire_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = IRE
+						FROM = { original_tag = IRE }
+					}
+				}
+				IRE = {
+					if = {
+						limit = { NOT = { has_country_flag = ire_lfr_ww2_entered } }
+						set_country_flag = ire_lfr_ww2_entered
+						country_event = { id = ire_lfr.10 days = 2 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_IRE = {
+		effect = {
+			# Emergency Desk Readiness Meters
+			if = {
+				limit = { has_country_flag = ire_desk_atlantic_unlocked }
+				if = {
+					limit = { check_variable = { ire_atlantic_stance = 2 } }
+					add_to_variable = { ire_atlantic_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { ire_atlantic_stance = 1 } }
+					add_to_variable = { ire_atlantic_meter = 6 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ire_atlantic_stance = 3 }
+						NOT = { has_idea = ire_desk_atlantic_surge_idea }
+					}
+					ire_desk_apply_atlantic_active = yes
+				}
+				clamp_variable = { var = ire_atlantic_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = ire_desk_brigade_unlocked }
+				if = {
+					limit = { check_variable = { ire_brigade_stance = 2 } }
+					add_to_variable = { ire_brigade_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { ire_brigade_stance = 1 } }
+					add_to_variable = { ire_brigade_meter = 6 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ire_brigade_stance = 3 }
+						NOT = { has_idea = ire_desk_brigade_surge_idea }
+					}
+					ire_desk_apply_brigade_deploy = yes
+				}
+				clamp_variable = { var = ire_brigade_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = ire_desk_home_unlocked }
+				if = {
+					limit = { check_variable = { ire_home_stance = 2 } }
+					add_to_variable = { ire_home_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { ire_home_stance = 1 } }
+					add_to_variable = { ire_home_meter = 6 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ire_home_stance = 3 }
+						NOT = { has_idea = ire_desk_home_surge_idea }
+					}
+					ire_desk_apply_home_fortify = yes
+				}
+				clamp_variable = { var = ire_home_meter min = 0 max = 100 }
+			}
+
+			# G2 Intelligence Readiness charging
+			if = {
+				limit = { has_country_flag = ire_g2_unlocked }
+				if = {
+					limit = { has_war = yes }
+					add_to_variable = { ire_g2_readiness = 15 }
+				}
+				else = {
+					add_to_variable = { ire_g2_readiness = 8 }
+				}
+				clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+			}
+
+			# Wartime Emergency Reserve Pool replenishment (+1 every 2 months at war)
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { ire_reserve_quarter_counter = 1 }
+				if = {
+					limit = { check_variable = { ire_reserve_quarter_counter > 1 } }
+					set_variable = { ire_reserve_quarter_counter = 0 }
+					add_to_variable = { ire_reserve_pool = 1 }
+					clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+				}
+			}
+
+			# Historical Contingency: Fall of London (State 324) -> Europe's Last Bastion!
+			if = {
+				limit = {
+					has_war = yes
+					NOT = { has_country_flag = ire_london_fall_fired }
+					324 = {
+						controller = {
+							has_war_with = IRE
+						}
+					}
+				}
+				set_country_flag = ire_london_fall_fired
+				country_event = { id = ire_lfr.12 days = 1 }
+			}
+		}
+	}
+}

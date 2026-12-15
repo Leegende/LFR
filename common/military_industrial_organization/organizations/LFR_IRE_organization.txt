@@ -1,0 +1,371 @@
+###########################################################################
+# LFR - Ireland (IRE) - 5 Custom Military Industrial Organizations (0% Navy)
+# Each MIO features 2 mutually-exclusive Quality vs. Mass specialization forks!
+# 1. Inchicore Railway & Ordnance Works (Infantry & Special Forces Gear)
+# 2. Cork Ford Motor & Armoured Car Works (Motorized, Mech, Armoured Cars)
+# 3. Irish Steel Holdings — Haulbowline (Artillery, AT, AA)
+# 4. Dublin Vickers Commonwealth Assembly (Support & Licensed Allied Armour)
+# 5. Baldonnel Aerodrome & Shannon Air Works (Fighters, CAS, Transports)
+###########################################################################
+
+### 1. Inchicore Railway & Ordnance Works — Infantry, Special Forces & Support
+ire_inchicore_ordnance_organization = {
+	icon = GFX_ire_mio_inchicore
+	allowed = { original_tag = IRE }
+	visible = { FROM = { original_tag = IRE } }
+	equipment_type = {
+		infantry_weapon_archetype
+		special_forces_equipment_archetype
+		support_equipment_archetype
+	}
+	initial_trait = {
+		name = ire_mio_inchicore_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			soft_attack = 0.04
+		}
+	}
+	trait = {
+		token = ire_mio_inchicore_precision
+		name = ire_mio_inchicore_precision
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 0 y = 1 }
+		mutually_exclusive = { ire_mio_inchicore_mass }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_inchicore_mass
+		name = ire_mio_inchicore_mass
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 2 y = 1 }
+		mutually_exclusive = { ire_mio_inchicore_precision }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = ire_mio_inchicore_commando_kit
+		name = ire_mio_inchicore_commando_kit
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 0 y = 2 }
+		any_parent = { ire_mio_inchicore_precision ire_mio_inchicore_mass }
+		mutually_exclusive = { ire_mio_inchicore_ldf_standard }
+		equipment_bonus = {
+			breakthrough = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_inchicore_ldf_standard
+		name = ire_mio_inchicore_ldf_standard
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 2 }
+		any_parent = { ire_mio_inchicore_precision ire_mio_inchicore_mass }
+		mutually_exclusive = { ire_mio_inchicore_commando_kit }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.12
+			production_resource_need_factor = -0.10
+		}
+	}
+}
+
+### 2. Cork Ford Motor & Armoured Car Works — Motorized, Mechanized & Armoured Cars
+ire_cork_ford_organization = {
+	icon = GFX_ire_mio_cork_ford
+	allowed = { original_tag = IRE }
+	visible = { FROM = { original_tag = IRE } }
+	equipment_type = {
+		motorised_archetype
+		mechanised_archetype
+		amtrac_archetype
+		armored_car_archetype
+		motorbike_equipment_archetype
+		armored_support_vehicle_chassis_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = ire_mio_cork_ford_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			maximum_speed = 0.05
+			reliability = 0.05
+		}
+	}
+	trait = {
+		token = ire_mio_ford_landsverk_hull
+		name = ire_mio_ford_landsverk_hull
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 0 y = 1 }
+		mutually_exclusive = { ire_mio_ford_marina_assembly }
+		equipment_bonus = {
+			armor_value = 0.08
+			hardness = 0.06
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_ford_marina_assembly
+		name = ire_mio_ford_marina_assembly
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 2 y = 1 }
+		mutually_exclusive = { ire_mio_ford_landsverk_hull }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+	trait = {
+		token = ire_mio_ford_recon_speed
+		name = ire_mio_ford_recon_speed
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 0 y = 2 }
+		any_parent = { ire_mio_ford_landsverk_hull ire_mio_ford_marina_assembly }
+		mutually_exclusive = { ire_mio_ford_fuel_economy }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_ford_fuel_economy
+		name = ire_mio_ford_fuel_economy
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 2 }
+		any_parent = { ire_mio_ford_landsverk_hull ire_mio_ford_marina_assembly }
+		mutually_exclusive = { ire_mio_ford_recon_speed }
+		production_bonus = {
+			production_resource_need_factor = -0.10
+			production_efficiency_gain_factor = 0.10
+		}
+	}
+}
+
+### 3. Irish Steel Holdings — Haulbowline (Artillery, AT & AA)
+ire_haulbowline_steel_organization = {
+	icon = GFX_ire_mio_haulbowline
+	allowed = { original_tag = IRE }
+	visible = { FROM = { original_tag = IRE } }
+	equipment_type = {
+		artillery_archetype
+		heavy_artillery_archetype
+		pack_artillery_archetype
+		anti_tank_archetype
+		heavy_anti_tank_archetype
+		pack_anti_tank_archetype
+		anti_air_archetype
+		heavy_anti_air_archetype
+		pack_anti_air_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = ire_mio_haulbowline_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+	}
+	trait = {
+		token = ire_mio_haulbowline_25pdr_barrels
+		name = ire_mio_haulbowline_25pdr_barrels
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 0 y = 1 }
+		mutually_exclusive = { ire_mio_haulbowline_high_vel_at }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_haulbowline_high_vel_at
+		name = ire_mio_haulbowline_high_vel_at
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 2 y = 1 }
+		mutually_exclusive = { ire_mio_haulbowline_25pdr_barrels }
+		equipment_bonus = {
+			hard_attack = 0.08
+			ap_attack = 0.10
+			air_attack = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_haulbowline_alloy_smelters
+		name = ire_mio_haulbowline_alloy_smelters
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 0 y = 2 }
+		any_parent = { ire_mio_haulbowline_25pdr_barrels ire_mio_haulbowline_high_vel_at }
+		mutually_exclusive = { ire_mio_haulbowline_mass_shells }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_haulbowline_mass_shells
+		name = ire_mio_haulbowline_mass_shells
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 2 y = 2 }
+		any_parent = { ire_mio_haulbowline_25pdr_barrels ire_mio_haulbowline_high_vel_at }
+		mutually_exclusive = { ire_mio_haulbowline_alloy_smelters }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+}
+
+### 4. Dublin Vickers Commonwealth Assembly — Licensed Allied Armour
+ire_dublin_vickers_organization = {
+	icon = GFX_ire_mio_dublin_vickers
+	allowed = { original_tag = IRE }
+	visible = { FROM = { original_tag = IRE } }
+	equipment_type = {
+		light_tank_chassis_archetype
+		medium_tank_chassis_archetype
+		heavy_tank_chassis_archetype
+		light_tank_amphibious_chassis_archetype
+		heavy_tank_amphibious_chassis_archetype
+	}
+	initial_trait = {
+		name = ire_mio_dublin_vickers_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			armor_value = 0.04
+		}
+	}
+	trait = {
+		token = ire_mio_vickers_heavy_plating
+		name = ire_mio_vickers_heavy_plating
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 0 y = 1 }
+		mutually_exclusive = { ire_mio_vickers_cruiser_kits }
+		equipment_bonus = {
+			armor_value = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_vickers_cruiser_kits
+		name = ire_mio_vickers_cruiser_kits
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 2 y = 1 }
+		mutually_exclusive = { ire_mio_vickers_heavy_plating }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			breakthrough = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_vickers_firepower_refit
+		name = ire_mio_vickers_firepower_refit
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 0 y = 2 }
+		any_parent = { ire_mio_vickers_heavy_plating ire_mio_vickers_cruiser_kits }
+		mutually_exclusive = { ire_mio_vickers_line_assembly }
+		equipment_bonus = {
+			hard_attack = 0.08
+			soft_attack = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_vickers_line_assembly
+		name = ire_mio_vickers_line_assembly
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 2 y = 2 }
+		any_parent = { ire_mio_vickers_heavy_plating ire_mio_vickers_cruiser_kits }
+		mutually_exclusive = { ire_mio_vickers_firepower_refit }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+}
+
+### 5. Baldonnel Aerodrome & Shannon Air Works — Fighters, CAS & Transports
+ire_baldonnel_air_organization = {
+	icon = GFX_ire_mio_baldonnel
+	allowed = { original_tag = IRE }
+	visible = { FROM = { original_tag = IRE } }
+	equipment_type = {
+		fighter_equipment
+		cas_equipment
+		fighter_bomber_equipment
+		heavy_fighter_equipment
+		jet_fighter_equipment
+		tac_bomber_equipment
+		strat_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = ire_mio_baldonnel_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_agility = 0.05
+			air_range = 0.05
+		}
+	}
+	trait = {
+		token = ire_mio_baldonnel_interceptors
+		name = ire_mio_baldonnel_interceptors
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = 0 y = 1 }
+		mutually_exclusive = { ire_mio_baldonnel_ground_attack }
+		equipment_bonus = {
+			air_agility = 0.08
+			air_attack = 0.06
+			maximum_speed = 0.05
+		}
+	}
+	trait = {
+		token = ire_mio_baldonnel_ground_attack
+		name = ire_mio_baldonnel_ground_attack
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = 2 y = 1 }
+		mutually_exclusive = { ire_mio_baldonnel_interceptors }
+		equipment_bonus = {
+			air_ground_attack = 0.08
+			air_defence = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_shannon_long_range
+		name = ire_mio_shannon_long_range
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 0 y = 2 }
+		any_parent = { ire_mio_baldonnel_interceptors ire_mio_baldonnel_ground_attack }
+		mutually_exclusive = { ire_mio_baldonnel_mass_frames }
+		equipment_bonus = {
+			air_range = 0.12
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = ire_mio_baldonnel_mass_frames
+		name = ire_mio_baldonnel_mass_frames
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 2 y = 2 }
+		any_parent = { ire_mio_baldonnel_interceptors ire_mio_baldonnel_ground_attack }
+		mutually_exclusive = { ire_mio_shannon_long_range }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+}

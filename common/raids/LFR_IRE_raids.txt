@@ -1,0 +1,479 @@
+###########################################################################
+# LFR - Ireland (IRE) - 5 Verified Non-Naval Commando & Air Raids
+# All target states & provinces verified on the LFR Europe map!
+###########################################################################
+
+types = {
+	### 1. Paddy Mayne's SAS Desert Airfield Raid (Tripolitania: State 91 / Prov 16004)
+	IRE_mayne_desert_airfield_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = IRE }
+		fire_only_once = yes
+
+		show_target = {
+			91 = { controller = { has_war_with = IRE } }
+		}
+		available = {
+			has_completed_focus = IRE_mayne_commando_corps
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 16004 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.15 }
+				intel = { reference = 100 weight = 0.30 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+					var:victim_country = { add_fuel = -20000 }
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 4 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 90 }
+					}
+					var:victim_country = { add_fuel = -45000 }
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = {
+						army_experience = 45
+						add_war_support = 0.03
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 6 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 120 }
+					}
+					var:victim_country = { add_fuel = -70000 }
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = {
+						army_experience = 60
+						add_war_support = 0.05
+						add_command_power = 25
+					}
+				}
+			}
+		}
+	}
+
+	### 2. Operation Biting II: Normandy Coastal Radar Raid (Haute-Normandie: State 442 / Prov 12957)
+	IRE_normandy_radar_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = IRE }
+		fire_only_once = yes
+
+		show_target = {
+			442 = { controller = { has_war_with = IRE } }
+		}
+		available = {
+			has_completed_focus = IRE_combined_operations_raiding_wing
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 12957 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = radar_station damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = radar_station damage = 4 }
+						damage_building = { type = coastal_bunker damage = 2 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 90 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = {
+						army_experience = 45
+						add_to_variable = { ire_g2_readiness = 35 }
+						clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = radar_station damage = 6 }
+						damage_building = { type = coastal_bunker damage = 4 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 120 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = {
+						army_experience = 60
+						add_to_variable = { ire_g2_readiness = 50 }
+						clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+					}
+				}
+			}
+		}
+	}
+
+	### 3. Operation Emerald Flank: Normandy Airborne Drop (Normandy: State 342 / Prov 2067)
+	IRE_normandy_flank_drop = {
+		days_to_prepare = 25
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = IRE }
+		fire_only_once = yes
+
+		show_target = {
+			342 = { controller = { has_war_with = IRE } }
+		}
+		available = {
+			has_completed_focus = IRE_overlord_emerald_vanguard
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 2067 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 6 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = bunker damage = 2 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 40 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = bunker damage = 4 }
+						damage_building = { type = coastal_bunker damage = 3 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 120 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = {
+						army_experience = 50
+						add_war_support = 0.04
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = bunker damage = 5 }
+						damage_building = { type = coastal_bunker damage = 5 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 150 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = {
+						army_experience = 65
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+
+	### 4. Centuripe & Sicily Glider Assault (Eastern Sicily: State 505 / Prov 15350)
+	IRE_sicily_centuripe_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = IRE }
+		fire_only_once = yes
+
+		show_target = {
+			505 = { controller = { has_war_with = IRE } }
+		}
+		available = {
+			has_completed_focus = IRE_irish_brigade_mediterranean
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 15350 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 4 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 90 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = {
+						army_experience = 45
+						add_war_support = 0.03
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 5 }
+						damage_building = { type = air_base damage = 3 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 120 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = {
+						army_experience = 60
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+
+	### 5. Emerald Wing Air Strike on Hamburg (Hamburg: State 493 / Prov 7220)
+	IRE_hamburg_emerald_air_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = IRE }
+		fire_only_once = yes
+
+		show_target = {
+			493 = { controller = { has_war_with = IRE } }
+		}
+		available = {
+			has_completed_focus = IRE_emerald_air_ground_coordination
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 7220 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 4 }
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = {
+						air_experience = 45
+						add_war_support = 0.03
+					}
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 5 }
+						damage_building = { type = arms_factory damage = 4 }
+						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 90 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = {
+						air_experience = 60
+						add_war_support = 0.05
+					}
+				}
+			}
+		}
+	}
+}

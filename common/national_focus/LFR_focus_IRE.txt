@@ -1,0 +1,2641 @@
+###########################################################################
+# LFR - Ireland (IRE) Flagship Focus Tree — The Emerald Bastion
+# 140 High-Impact Focuses | Organic 5 Pillars (x=0..64) | 0% Navy | FOCUS_POINT_DAYS = 1
+# Features: 5 Organic Diamond-Honeycomb Pillars, 11 FFU-Style Rigid Path Forks,
+# Dáil Éireann & Emergency Desk Inlay (HOI4 1.20), 12-Op Expeditionary Board,
+# Forgiving Dual-Positive BoP, 5 MIOs, 5 Special Projects, 5 Non-Naval Raids, 18 Events.
+###########################################################################
+focus_tree = {
+	id = IRE_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = IRE
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1750
+	}
+	inlay_window = {
+		id = ire_emergency_desk_inlay_window
+		position = {
+			x = 6650
+			y = 200
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 1: BUNREACHT NA hÉIREANN, DÁIL ÉIREANN & THE EMERGENCY (x = 0..12)
+	# =========================================================================
+	focus = {
+		id = IRE_bunreacht_na_heireann
+		icon = GFX_ire_focus_parliament
+		x = 6
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = ire_lfr.1 }
+			custom_effect_tooltip = IRE_bunreacht_event_tt
+			add_political_power = 35
+			add_stability = 0.05
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { ire_state_stability = 0.05 tooltip = stability_factor_tt }
+			set_country_flag = ire_desk_home_unlocked
+			ire_desk_apply_home_watch = yes
+		}
+	}
+
+	focus = {
+		id = IRE_fianna_fail_continuity
+		icon = GFX_ire_focus_democracy
+		x = 4
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_bunreacht_na_heireann }
+		mutually_exclusive = { focus = IRE_fine_gael_coalition }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_stability = 0.05
+			remove_country_leader_trait = ire_lfr_taoiseach_constitution_trait
+			add_country_leader_trait = ire_lfr_architect_of_bunreacht_trait
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_def_stab = 0.10 tooltip = defensive_war_stability_factor_tt }
+			add_to_variable = { ire_state_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			ire_lfr_bop_shift_dail_small = yes
+		}
+	}
+
+	focus = {
+		id = IRE_fine_gael_coalition
+		icon = GFX_ire_focus_commonwealth
+		x = 8
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_bunreacht_na_heireann }
+		mutually_exclusive = { focus = IRE_fianna_fail_continuity }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = ire_lfr.4 }
+			custom_effect_tooltip = IRE_cosgrave_event_tt
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { ire_state_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_anglo_irish_accord } }
+			ire_lfr_bop_shift_emergency_small = yes
+		}
+	}
+
+	focus = {
+		id = IRE_office_of_the_president
+		icon = GFX_ire_focus_court
+		x = 0
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_fianna_fail_continuity }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = IRE_unlock_douglas_hyde_tt
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { ire_state_stability = 0.04 tooltip = stability_factor_tt }
+			ire_lfr_bop_shift_dail_small = yes
+		}
+	}
+
+	focus = {
+		id = IRE_gaelic_civic_revival
+		icon = GFX_ire_focus_national_unity
+		x = 2
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_fianna_fail_continuity }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pop_growth = 0.12 tooltip = monthly_population_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_end_anglo_irish_trade_war
+		icon = GFX_ire_focus_treaty
+		x = 6
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_fianna_fail_continuity focus = IRE_fine_gael_coalition }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = ire_lfr.2 }
+			custom_effect_tooltip = IRE_trade_war_event_tt
+			remove_ideas = IRE_anglo_irish_trade_war
+			304 = {
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IRE_coal_cattle_pact_renewal
+		icon = GFX_ire_focus_trade
+		x = 10
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_fine_gael_coalition }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			304 = { add_resource = { type = coal amount = 24 } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_dominion_council_ties
+		icon = GFX_ire_focus_dominions
+		x = 12
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_fine_gael_coalition }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_dominion_council_ties bonus = 1.0 uses = 1 category = industry }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { ire_state_mob_speed = 0.08 tooltip = mobilization_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_land_commission
+		icon = GFX_ire_focus_public_works
+		x = 2
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_office_of_the_president focus = IRE_gaelic_civic_revival }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			286 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pop_growth = 0.15 tooltip = monthly_population_tt }
+			add_to_variable = { ire_state_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_recover_the_treaty_ports
+		icon = GFX_ire_focus_diplomatic_treaty
+		x = 6
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_end_anglo_irish_trade_war }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = ire_lfr.3 }
+			custom_effect_tooltip = IRE_treaty_ports_event_tt
+			331 = {
+				add_building_construction = { type = coastal_bunker province = 11917 level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+			add_war_support = 0.05
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_heal_civil_war_wounds
+		icon = GFX_ire_focus_self_management
+		x = 10
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_end_anglo_irish_trade_war }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			remove_ideas = IRE_legacy_of_the_civil_war
+			add_stability = 0.06
+			add_political_power = 30
+		}
+	}
+
+	focus = {
+		id = IRE_central_bank_of_ireland
+		icon = GFX_ire_focus_bank
+		x = 0
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_irish_land_commission }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ire_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = IRE_special_powers_act
+		icon = GFX_ire_focus_admin
+		x = 4
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_recover_the_treaty_ports }
+		mutually_exclusive = { focus = IRE_amnesty_and_ldf_veterans }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = ire_lfr.5 }
+			custom_effect_tooltip = IRE_security_event_tt
+			add_stability = 0.08
+			custom_effect_tooltip = IRE_unlock_gerald_boland_tt
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_agency_def = 0.20 tooltip = intelligence_agency_defense_tt }
+			add_to_variable = { ire_state_pp = 0.06 tooltip = political_power_factor_tt }
+			ire_lfr_bop_shift_dail_small = yes
+		}
+	}
+
+	focus = {
+		id = IRE_amnesty_and_ldf_veterans
+		icon = GFX_ire_focus_secret_rearm
+		x = 8
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_recover_the_treaty_ports }
+		mutually_exclusive = { focus = IRE_special_powers_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = ire_lfr.5 }
+			custom_effect_tooltip = IRE_security_event_tt
+			add_ideas = IRE_ira_veterans_integrated
+			add_manpower = 40000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			ire_lfr_bop_shift_emergency_small = yes
+		}
+	}
+
+	focus = {
+		id = IRE_all_party_defence_conference
+		icon = GFX_ire_focus_chiefs_staff
+		x = 12
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_heal_civil_war_wounds }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_command_power = 25
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_mob_speed = 0.10 tooltip = mobilization_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_local_security_force
+		icon = GFX_ire_focus_manpower
+		x = 2
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_special_powers_act }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 35000
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_stability = 0.05 tooltip = stability_factor_tt }
+			add_to_variable = { ire_state_conscription_factor = 0.06 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_the_emergency_powers_act
+		icon = GFX_ire_focus_giant_wakes
+		x = 6
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_special_powers_act focus = IRE_amnesty_and_ldf_veterans }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = ire_lfr.9 }
+			custom_effect_tooltip = IRE_emergency_event_tt
+			set_country_flag = ire_emergency_directives_unlocked
+			set_country_flag = ire_desk_atlantic_unlocked
+			ire_desk_apply_atlantic_standby = yes
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_war_support = 0.08 tooltip = war_support_factor_tt }
+			add_to_variable = { ire_state_mob_speed = 0.10 tooltip = mobilization_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_local_defence_force
+		icon = GFX_ire_focus_rifle_assoc
+		x = 10
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_amnesty_and_ldf_veterans focus = IRE_all_party_defence_conference }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 45000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_conscription = 0.015 tooltip = conscription_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_national_rationing_board
+		icon = GFX_ire_focus_economic_recovery
+		x = 0
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_central_bank_of_ireland focus = IRE_local_security_force }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ire_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+		}
+	}
+
+	focus = {
+		id = IRE_maintain_free_press
+		icon = GFX_ire_focus_democracy
+		x = 4
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_the_emergency_powers_act }
+		mutually_exclusive = { focus = IRE_office_of_censorship }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { ire_state_pp = 0.08 tooltip = political_power_factor_tt }
+			ire_lfr_bop_shift_dail_medium = yes
+		}
+	}
+
+	focus = {
+		id = IRE_office_of_censorship
+		icon = GFX_ire_focus_propaganda
+		x = 8
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = IRE_the_emergency_powers_act }
+		mutually_exclusive = { focus = IRE_maintain_free_press }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_agency_def = 0.20 tooltip = intelligence_agency_defense_tt }
+			add_to_variable = { ire_state_mob_speed = 0.10 tooltip = mobilization_speed_tt }
+			add_to_variable = { ire_g2_readiness = 25 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+			ire_lfr_bop_shift_emergency_medium = yes
+		}
+	}
+
+	focus = {
+		id = IRE_women_in_auxiliary_services
+		icon = GFX_ire_focus_women_industry
+		x = 12
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_local_defence_force }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_manpower = 25000
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_conscription_factor = 0.08 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_university_research_grants
+		icon = GFX_ire_focus_research
+		x = 2
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_maintain_free_press focus = IRE_office_of_censorship }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_g2_intelligence_bureau
+		icon = GFX_ire_focus_intel
+		x = 6
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_maintain_free_press focus = IRE_office_of_censorship }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			set_country_flag = ire_g2_unlocked
+			custom_effect_tooltip = IRE_unlock_dan_bryan_tt
+			add_to_variable = { ire_g2_readiness = 35 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_decryption = 0.12 tooltip = ire_lfr_decryption_tt }
+			add_to_variable = { ire_state_operative_slot = 1 tooltip = operative_slot_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_emergency_manpower_decree
+		icon = GFX_ire_focus_manpower
+		x = 10
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_maintain_free_press focus = IRE_office_of_censorship }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_manpower = 50000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_conscription = 0.02 tooltip = conscription_tt }
+			add_to_variable = { ire_army_training = -0.10 tooltip = ire_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_trade_union_accord
+		icon = GFX_ire_focus_trade_unions
+		x = 0
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_national_rationing_board focus = IRE_university_research_grants }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ire_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_curragh_counter_espionage
+		icon = GFX_ire_focus_radar
+		x = 4
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_g2_intelligence_bureau }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_curragh_counter_espionage bonus = 1.0 uses = 1 category = electronics }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_decryption = 0.12 tooltip = ire_lfr_decryption_tt }
+			add_to_variable = { ire_state_agency_def = 0.15 tooltip = intelligence_agency_defense_tt }
+			add_to_variable = { ire_g2_readiness = 25 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = IRE_national_civil_defence
+		icon = GFX_ire_focus_fortify
+		x = 8
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = IRE_g2_intelligence_bureau focus = IRE_emergency_manpower_decree }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			304 = {
+				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+			331 = {
+				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_veterans_welfare_act
+		icon = GFX_ire_focus_public_works
+		x = 12
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_emergency_manpower_decree focus = IRE_women_in_auxiliary_services }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_xp_loss = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { ire_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_dublin_wartime_directorate
+		icon = GFX_ire_focus_admin
+		x = 4
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_curragh_counter_espionage focus = IRE_university_research_grants }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			add_to_variable = { ire_reserve_pool_max = 2 tooltip = ire_lfr_reserves_max_tt }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pp = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { ire_state_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_mobilise_the_nation
+		icon = GFX_ire_focus_national_unity
+		x = 8
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = IRE_national_civil_defence focus = IRE_emergency_manpower_decree }
+		available = { has_war = yes }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 40000
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_war_support = 0.08 tooltip = war_support_factor_tt }
+			add_to_variable = { ire_state_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_unbreakable_emerald_republic
+		icon = GFX_ire_focus_victory
+		x = 6
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_dublin_wartime_directorate }
+		prerequisite = { focus = IRE_mobilise_the_nation }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader = { character = IRE_eamon_de_valera ruling_only = yes } }
+				add_country_leader_trait = ire_lfr_emergency_taoiseach_trait
+			}
+			else = {
+				add_country_leader_trait = ire_lfr_emerald_coalition_statesman_trait
+			}
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { ire_state_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { ire_state_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 2: DEPARTMENT OF INDUSTRY, SHANNON POWER & IRISH ARSENAL (x = 14..26)
+	# =========================================================================
+	focus = {
+		id = IRE_department_of_industry_and_commerce
+		icon = GFX_ire_focus_industry_1
+		x = 20
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			304 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { ire_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_lemass_control_of_manufactures
+		icon = GFX_ire_focus_industrialists
+		x = 18
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_department_of_industry_and_commerce }
+		mutually_exclusive = { focus = IRE_anglo_irish_free_trade }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { ire_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { ire_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ire_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_anglo_irish_free_trade
+		icon = GFX_ire_focus_trade
+		x = 22
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_department_of_industry_and_commerce }
+		mutually_exclusive = { focus = IRE_lemass_control_of_manufactures }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ire_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_dublin_industrial_district
+		icon = GFX_ire_focus_civ_factory
+		x = 14
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_lemass_control_of_manufactures }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			304 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				if = { limit = { industrial_district < 1 } add_building_construction = { type = industrial_district level = 1 instant_build = yes } }
+				add_dynamic_modifier = { modifier = ire_lfr_dublin_arsenal_hub }
+			}
+		}
+	}
+
+	focus = {
+		id = IRE_ardnacrusha_shannon_power
+		icon = GFX_ire_focus_energy
+		x = 18
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_lemass_control_of_manufactures focus = IRE_anglo_irish_free_trade }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = ire_lfr.13 }
+			custom_effect_tooltip = IRE_shannon_event_tt
+			331 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				if = { limit = { energy_infrastructure < 3 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
+				add_dynamic_modifier = { modifier = ire_lfr_shannon_corridor_hub }
+			}
+			custom_effect_tooltip = IRE_unlock_esb_concern_tt
+		}
+	}
+
+	focus = {
+		id = IRE_bord_na_mona_turf_board
+		icon = GFX_ire_focus_oil_refinery
+		x = 22
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_lemass_control_of_manufactures focus = IRE_anglo_irish_free_trade }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			286 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				if = { limit = { synthetic_refinery < 2 } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				add_resource = { type = coal amount = 20 }
+			}
+			custom_effect_tooltip = IRE_unlock_bord_na_mona_tt
+		}
+	}
+
+	focus = {
+		id = IRE_city_of_london_credit
+		icon = GFX_ire_focus_bank
+		x = 26
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_anglo_irish_free_trade }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			304 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_eff_start = 0.08 tooltip = production_factory_start_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_ringsend_coal_and_power
+		icon = GFX_ire_focus_mining
+		x = 14
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_dublin_industrial_district }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			304 = {
+				add_resource = { type = coal amount = 32 }
+				add_resource = { type = steel amount = 45 }
+				if = { limit = { energy_infrastructure < 3 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_resources = 0.08 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_inchicore_ordnance_works
+		icon = GFX_ire_focus_lithgow_arms
+		x = 16
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_dublin_industrial_district focus = IRE_ardnacrusha_shannon_power }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			304 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ire_inchicore_ordnance_organization = { add_mio_funds = 600 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = IRE }
+		}
+	}
+
+	focus = {
+		id = IRE_haulbowline_irish_steel
+		icon = GFX_ire_focus_steel
+		x = 20
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_ardnacrusha_shannon_power focus = IRE_bord_na_mona_turf_board }
+		ai_will_do = { factor = 19 }
+		completion_reward = {
+			331 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				if = { limit = { steel_refinery < 2 } add_building_construction = { type = steel_refinery level = 1 instant_build = yes } }
+				add_resource = { type = steel amount = 80 }
+			}
+			mio:ire_haulbowline_steel_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	focus = {
+		id = IRE_cork_ford_motor_works
+		icon = GFX_ire_focus_truck
+		x = 24
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_bord_na_mona_turf_board focus = IRE_city_of_london_credit }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			331 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ire_cork_ford_organization = { add_mio_funds = 600 }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = IRE }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 80 producer = IRE }
+		}
+	}
+
+	focus = {
+		id = IRE_galway_rail_and_supply
+		icon = GFX_ire_focus_railroad
+		x = 26
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_city_of_london_credit }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			286 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 25 producer = IRE }
+		}
+	}
+
+	focus = {
+		id = IRE_trinity_nuclear_laboratory
+		icon = GFX_ire_focus_nuclear
+		x = 16
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_inchicore_ordnance_works focus = IRE_ringsend_coal_and_power }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = ire_lfr.14 }
+			custom_effect_tooltip = IRE_walton_event_tt
+			304 = {
+				if = { limit = { nuclear_facility < 1 } add_building_construction = { type = nuclear_facility province = 1524 level = 1 instant_build = yes } }
+			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+			custom_effect_tooltip = IRE_unlock_walton_sp_tt
+		}
+	}
+
+	focus = {
+		id = IRE_munster_land_proving_grounds
+		icon = GFX_ire_focus_industry_2
+		x = 20
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_haulbowline_irish_steel }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			331 = {
+				if = { limit = { land_facility < 1 } add_building_construction = { type = land_facility province = 9875 level = 1 instant_build = yes } }
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			add_tech_bonus = { name = IRE_munster_land_proving_grounds bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = IRE_western_seaboard_air_facility
+		icon = GFX_ire_focus_radar
+		x = 24
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_cork_ford_motor_works focus = IRE_galway_rail_and_supply }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			286 = {
+				if = { limit = { air_facility < 1 } add_building_construction = { type = air_facility province = 8594 level = 1 instant_build = yes } }
+				if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_aluminium_smelters
+		icon = GFX_ire_focus_aluminum
+		x = 14
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_trinity_nuclear_laboratory }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			304 = { add_resource = { type = aluminium amount = 40 } }
+			331 = { add_resource = { type = aluminium amount = 30 } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_resources = 0.08 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_lemass_department_of_supplies
+		icon = GFX_ire_focus_modernize_ind
+		x = 20
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_trinity_nuclear_laboratory focus = IRE_munster_land_proving_grounds focus = IRE_western_seaboard_air_facility }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = IRE_upgrade_sean_lemass_tt
+			hidden_effect = {
+				remove_trait = {
+					character = IRE_sean_lemass
+					slot = political_advisor
+					trait = ire_lfr_minister_of_supplies_trait
+				}
+				add_trait = {
+					character = IRE_sean_lemass
+					slot = political_advisor
+					trait = ire_lfr_minister_of_supplies_upgraded_trait
+				}
+			}
+			304 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_shannon_foynes_airbridge
+		icon = GFX_ire_focus_long_range_air
+		x = 26
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_western_seaboard_air_facility }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = ire_lfr.17 }
+			custom_effect_tooltip = IRE_airbridge_event_tt
+			331 = {
+				if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			mio:ire_baldonnel_air_organization = { add_mio_funds = 500 }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 30 producer = IRE }
+		}
+	}
+
+	focus = {
+		id = IRE_concentrated_dublin_cork_arsenal
+		icon = GFX_ire_focus_mil_factory
+		x = 18
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_lemass_department_of_supplies }
+		mutually_exclusive = { focus = IRE_dispersed_provincial_workshops }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			304 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			331 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ire_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_dispersed_provincial_workshops
+		icon = GFX_ire_focus_construction2
+		x = 22
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_lemass_department_of_supplies }
+		mutually_exclusive = { focus = IRE_concentrated_dublin_cork_arsenal }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			286 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			331 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_line_change = 0.15 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { ire_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+			add_to_variable = { ire_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_synthetic_fuel_and_rubber
+		icon = GFX_ire_focus_rubber
+		x = 14
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_irish_aluminium_smelters focus = IRE_concentrated_dublin_cork_arsenal }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			286 = {
+				if = { limit = { synthetic_refinery < 2 } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			331 = { add_resource = { type = rubber amount = 24 } }
+			add_fuel = 40000
+		}
+	}
+
+	focus = {
+		id = IRE_allied_machine_tool_imports
+		icon = GFX_ire_focus_production
+		x = 18
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_concentrated_dublin_cork_arsenal focus = IRE_dispersed_provincial_workshops }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_allied_machine_tool_imports bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ire_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_war_conversion_programme
+		icon = GFX_ire_focus_reorient_prod
+		x = 22
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_concentrated_dublin_cork_arsenal focus = IRE_dispersed_provincial_workshops }
+		available = { has_war = yes }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_conversion = -0.25 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { ire_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_atlantic_fuel_depots
+		icon = GFX_ire_focus_fuel
+		x = 26
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_shannon_foynes_airbridge focus = IRE_dispersed_provincial_workshops }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			331 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			304 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			add_fuel = 60000
+			add_to_variable = { ire_atlantic_meter = 25 tooltip = ire_atlantic_meter_gain_tt }
+			clamp_variable = { var = ire_atlantic_meter min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = IRE_ernest_walton_atomic_commission
+		icon = GFX_ire_focus_research2
+		x = 16
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_allied_machine_tool_imports focus = IRE_synthetic_fuel_and_rubber }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_research_slot = 1
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.75 }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_cork_dublin_heavy_foundry
+		icon = GFX_ire_focus_production2
+		x = 20
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_allied_machine_tool_imports }
+		prerequisite = { focus = IRE_war_conversion_programme }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			331 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			mio:ire_inchicore_ordnance_organization = { add_mio_funds = 400 }
+			mio:ire_haulbowline_steel_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = IRE_transatlantic_supply_logistics
+		icon = GFX_ire_focus_supply_net
+		x = 24
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_war_conversion_programme focus = IRE_atlantic_fuel_depots }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			304 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			331 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { ire_eco_infra_speed = 0.15 tooltip = production_speed_infrastructure_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_total_industrial_mobilisation
+		icon = GFX_ire_focus_industry_3
+		x = 18
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_ernest_walton_atomic_commission focus = IRE_cork_dublin_heavy_foundry }
+		available = { has_war = yes }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ire_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_emerald_arsenal_exports
+		icon = GFX_ire_focus_construction
+		x = 22
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_cork_dublin_heavy_foundry focus = IRE_transatlantic_supply_logistics }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			286 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_economic_miracle
+		icon = GFX_ire_focus_wonderweapons
+		x = 20
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_total_industrial_mobilisation }
+		prerequisite = { focus = IRE_emerald_arsenal_exports }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			331 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_buildings_speed = 0.10 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { ire_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 3: ÓGLAIGH NA hÉIREANN — IRISH DEFENCE FORCES (x = 28..40)
+	# =========================================================================
+	focus = {
+		id = IRE_reform_the_defence_forces
+		icon = GFX_ire_focus_chiefs_staff
+		x = 34
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { ire_army_xp_gain = 0.10 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_bullets_over_bodies
+		icon = GFX_ire_focus_artillery
+		x = 32
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_reform_the_defence_forces }
+		mutually_exclusive = { focus = IRE_citizen_militia_army }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ire_army_xp_loss = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { ire_army_training = 0.08 tooltip = ire_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_citizen_militia_army
+		icon = GFX_ire_focus_commonwealth_infantry
+		x = 36
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_reform_the_defence_forces }
+		mutually_exclusive = { focus = IRE_bullets_over_bodies }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_conscription = 0.02 tooltip = conscription_tt }
+			add_to_variable = { ire_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { ire_army_training = -0.12 tooltip = ire_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_curragh_military_college
+		icon = GFX_ire_focus_military_academy
+		x = 28
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_bullets_over_bodies }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_max_planning = 0.08 tooltip = ire_lfr_max_planning_tt }
+			add_to_variable = { ire_army_planning_speed = 0.12 tooltip = ire_lfr_planning_speed_tt }
+			add_to_variable = { ire_army_cp_gain = 0.12 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_25_pounder_artillery_corps
+		icon = GFX_ire_focus_artillery_heavy
+		x = 30
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_bullets_over_bodies }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_25_pounder_artillery_corps bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = IRE }
+			mio:ire_haulbowline_steel_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = IRE_lee_enfield_bren_standard
+		icon = GFX_ire_focus_small_arms
+		x = 34
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_bullets_over_bodies focus = IRE_citizen_militia_army }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_lee_enfield_bren_standard bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = IRE }
+			mio:ire_inchicore_ordnance_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inf_attack = 0.05 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_regional_command_depots
+		icon = GFX_ire_focus_supply
+		x = 38
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_citizen_militia_army }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 350 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { ire_army_attrition = -0.10 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_terrestrial_conscription_cadres
+		icon = GFX_ire_focus_allies_infantry
+		x = 40
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_citizen_militia_army }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 35000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { ire_army_mob_speed = 0.12 tooltip = mobilization_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_six_pounder_anti_tank
+		icon = GFX_ire_focus_tank_destroyer
+		x = 30
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_25_pounder_artillery_corps focus = IRE_curragh_military_college }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_six_pounder_anti_tank bonus = 1.0 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 150 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_signal_and_engineer_corps
+		icon = GFX_ire_focus_radio
+		x = 34
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_lee_enfield_bren_standard }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_signal_and_engineer_corps bonus = 1.0 uses = 2 category = support_tech }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { ire_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_bofors_anti_air_batteries
+		icon = GFX_ire_focus_air_defense
+		x = 38
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_regional_command_depots focus = IRE_terrestrial_conscription_cadres }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_bofors_anti_air_batteries bonus = 1.0 uses = 1 category = artillery }
+			304 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
+			add_to_variable = { ire_air_enemy_sup_red = -0.10 tooltip = ire_lfr_enemy_air_sup_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_heavy_mortar_platoons
+		icon = GFX_ire_focus_artillery
+		x = 28
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_six_pounder_anti_tank }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_heavy_mortar_platoons bonus = 1.0 uses = 1 category = infantry_weapons }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inf_attack = 0.05 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { ire_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_southern_command_mobile_columns
+		icon = GFX_ire_focus_motorized
+		x = 32
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_six_pounder_anti_tank focus = IRE_signal_and_engineer_corps }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { ire_army_mot_attack = 0.06 tooltip = motorized_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_ford_landsverk_armoured_cars
+		icon = GFX_ire_focus_mechanized
+		x = 36
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_signal_and_engineer_corps focus = IRE_bofors_anti_air_batteries }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_ford_landsverk_armoured_cars bonus = 1.0 uses = 2 category = armored_car }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 120 producer = IRE }
+			mio:ire_cork_ford_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_recon = 0.12 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_field_hospitals_and_medics
+		icon = GFX_ire_focus_road_of_life
+		x = 40
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_bofors_anti_air_batteries }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_field_hospitals_and_medics bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_xp_loss = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { ire_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_curragh_combined_arms_school
+		icon = GFX_ire_focus_combined_arms
+		x = 34
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_southern_command_mobile_columns focus = IRE_ford_landsverk_armoured_cars }
+		ai_will_do = { factor = 19 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.04 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_defence = 0.04 tooltip = army_defence_factor_tt }
+			add_to_variable = { ire_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_costello_mobile_columns
+		icon = GFX_ire_focus_mechanized
+		x = 32
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_curragh_combined_arms_school }
+		mutually_exclusive = { focus = IRE_mckenna_barrage_doctrine }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_costello_mobile_columns bonus = 1.0 uses = 2 category = cat_mechanized_equipment }
+			add_equipment_to_stockpile = { type = mechanised_0_equipment amount = 180 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_speed = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { ire_army_mech_attack = 0.08 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { ire_army_org_loss_move = -0.12 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_mckenna_barrage_doctrine
+		icon = GFX_ire_focus_artillery_heavy
+		x = 36
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_curragh_combined_arms_school }
+		mutually_exclusive = { focus = IRE_costello_mobile_columns }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_mckenna_barrage_doctrine bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 180 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { ire_army_art_defence = 0.08 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { ire_army_dig_in = 0.12 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_british_armour_licensing
+		icon = GFX_ire_focus_license
+		x = 28
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_heavy_mortar_platoons focus = IRE_costello_mobile_columns }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			mio:ire_dublin_vickers_organization = { add_mio_funds = 600 }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_armor_attack = 0.06 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { ire_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_mechanised_cavalry_squadrons
+		icon = GFX_ire_focus_army_tanks
+		x = 32
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_costello_mobile_columns focus = IRE_mckenna_barrage_doctrine }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 100 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ire_army_recon = 0.10 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_fire_direction_centres
+		icon = GFX_ire_focus_radio
+		x = 36
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_costello_mobile_columns focus = IRE_mckenna_barrage_doctrine }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_fire_direction_centres bonus = 1.0 uses = 1 category = electronics }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_coordination = 0.08 tooltip = coordination_bonus_tt }
+			add_to_variable = { ire_army_planning_speed = 0.10 tooltip = ire_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_logistics_and_quartermaster_corps
+		icon = GFX_ire_focus_supply_net
+		x = 40
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_field_hospitals_and_medics focus = IRE_mckenna_barrage_doctrine }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_supply = -0.10 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { ire_army_equip_capture = 0.08 tooltip = equipment_capture_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_veteran_nco_cadres
+		icon = GFX_ire_focus_army_doctrine
+		x = 30
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_british_armour_licensing focus = IRE_mechanised_cavalry_squadrons }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { ire_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_allied_joint_staff_doctrine
+		icon = GFX_ire_focus_position_armies
+		x = 34
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_mechanised_cavalry_squadrons }
+		prerequisite = { focus = IRE_fire_direction_centres }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_max_planning = 0.10 tooltip = ire_lfr_max_planning_tt }
+			add_to_variable = { ire_army_max_cp = 25 tooltip = max_command_power_tt }
+			add_to_variable = { ire_army_attack = 0.05 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_heavy_infantry_weapons
+		icon = GFX_ire_focus_small_arms
+		x = 38
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_fire_direction_centres focus = IRE_logistics_and_quartermaster_corps }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_heavy_infantry_weapons bonus = 1.0 uses = 2 category = infantry_weapons }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { ire_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_urban_and_river_assault
+		icon = GFX_ire_focus_urban_assault
+		x = 32
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_veteran_nco_cadres focus = IRE_allied_joint_staff_doctrine }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_terrain_red = 0.10 tooltip = ire_lfr_terrain_penalty_tt }
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_winter_and_night_operations
+		icon = GFX_ire_focus_defence
+		x = 36
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_allied_joint_staff_doctrine focus = IRE_heavy_infantry_weapons }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_night_attack = 0.10 tooltip = land_night_attack_tt }
+			add_to_variable = { ire_army_attrition = -0.10 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_modern_oglaigh_na_heireann
+		icon = GFX_ire_focus_victory
+		x = 34
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_urban_and_river_assault }
+		prerequisite = { focus = IRE_winter_and_night_operations }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { ire_army_org = 0.06 tooltip = army_org_factor_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 4: TIP OF THE SPEAR — COMMANDOS, AIR CORPS & ISLAND BASTION (x = 42..50)
+	# =========================================================================
+	focus = {
+		id = IRE_tip_of_the_spear
+		icon = GFX_ire_focus_special_forces
+		x = 46
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { ire_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_mayne_commando_corps
+		icon = GFX_ire_focus_sas
+		x = 44
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_tip_of_the_spear }
+		mutually_exclusive = { focus = IRE_38th_irish_brigade_assault }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = ire_lfr.16 }
+			custom_effect_tooltip = IRE_mayne_event_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_cap = 0.12 tooltip = special_forces_cap_tt }
+			add_to_variable = { ire_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ire_army_night_attack = 0.08 tooltip = land_night_attack_tt }
+			custom_effect_tooltip = IRE_unlock_mayne_raid_tt
+		}
+	}
+
+	focus = {
+		id = IRE_38th_irish_brigade_assault
+		icon = GFX_ire_focus_mountain
+		x = 48
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_tip_of_the_spear }
+		mutually_exclusive = { focus = IRE_mayne_commando_corps }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = ire_lfr.15 }
+			custom_effect_tooltip = IRE_38th_event_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { ire_army_terrain_red = 0.12 tooltip = ire_lfr_terrain_penalty_tt }
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_airborne_glider_detachments
+		icon = GFX_ire_focus_paratrooper
+		x = 42
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_mayne_commando_corps }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = IRE }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_supply = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
+			add_to_variable = { ire_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_shocktrooper_assault_cadres
+		icon = GFX_ire_focus_special_forces
+		x = 46
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_mayne_commando_corps focus = IRE_38th_irish_brigade_assault }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_shocktrooper_assault_cadres bonus = 1.0 uses = 2 technology = shocktroops_upgrade_1_technology technology = shocktroops_upgrade_2_technology technology = shocktroops_upgrade_3_technology }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_amphibious_assault_school
+		icon = GFX_ire_focus_amphibious
+		x = 50
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_38th_irish_brigade_assault }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_amphibious_assault_school bonus = 1.0 uses = 2 technology = marines_upgrade_1_technology technology = marines_upgrade_2_technology technology = marines_upgrade_3_technology }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_amphib_speed = 0.15 tooltip = ire_lfr_amphibious_invasion_tt }
+			add_to_variable = { ire_army_inv_prep = -0.15 tooltip = ire_lfr_invasion_prep_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_baldonnel_air_corps
+		icon = GFX_ire_focus_airforce
+		x = 44
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_airborne_glider_detachments focus = IRE_shocktrooper_assault_cadres }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			air_experience = 35
+			304 = { if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			mio:ire_baldonnel_air_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_mission_eff = 0.06 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { ire_air_xp_gain = 0.12 tooltip = experience_gain_air_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_fortress_dublin_bastions
+		icon = GFX_ire_focus_fortify
+		x = 48
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_shocktrooper_assault_cadres focus = IRE_amphibious_assault_school }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			304 = {
+				add_building_construction = { type = coastal_bunker province = 9898 level = 3 instant_build = yes }
+				add_building_construction = { type = bunker province = 9898 level = 2 instant_build = yes }
+				add_dynamic_modifier = { modifier = ire_lfr_emerald_fortress_state }
+			}
+			add_to_variable = { ire_home_meter = 25 tooltip = ire_home_meter_gain_tt }
+			clamp_variable = { var = ire_home_meter min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = IRE_raf_hurricane_transfers
+		icon = GFX_ire_focus_fighter
+		x = 42
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_baldonnel_air_corps }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_raf_hurricane_transfers bonus = 1.0 uses = 2 category = light_fighter }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_attack = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { ire_air_agility = 0.06 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_coastwatching_radar_chain
+		icon = GFX_ire_focus_radar
+		x = 46
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_baldonnel_air_corps focus = IRE_fortress_dublin_bastions }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			304 = { if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			331 = { if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = IRE_coastwatching_radar_chain bonus = 1.0 uses = 1 technology = radar_1_technology technology = radar_2_technology }
+		}
+	}
+
+	focus = {
+		id = IRE_munster_connaught_defence_lines
+		icon = GFX_ire_focus_inundation
+		x = 50
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_fortress_dublin_bastions }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			331 = { add_building_construction = { type = coastal_bunker province = 11917 level = 2 instant_build = yes } }
+			286 = { add_building_construction = { type = coastal_bunker province = 9872 level = 2 instant_build = yes } }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_combined_operations_raiding_wing
+		icon = GFX_ire_focus_air_bases
+		x = 46
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_raf_hurricane_transfers focus = IRE_coastwatching_radar_chain focus = IRE_munster_connaught_defence_lines }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			army_experience = 25
+			air_experience = 25
+			custom_effect_tooltip = IRE_unlock_normandy_raid_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { ire_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_tactical_cas_interdiction
+		icon = GFX_ire_focus_cas
+		x = 44
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_combined_operations_raiding_wing }
+		mutually_exclusive = { focus = IRE_home_interceptor_shield }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_tactical_cas_interdiction bonus = 1.0 uses = 2 category = cas_bomber }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_cas_eff = 0.12 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { ire_air_ground_attack = 0.10 tooltip = ground_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_home_interceptor_shield
+		icon = GFX_ire_focus_air_defense
+		x = 48
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_combined_operations_raiding_wing }
+		mutually_exclusive = { focus = IRE_tactical_cas_interdiction }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_home_interceptor_shield bonus = 1.0 uses = 2 category = light_fighter }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_int_eff = 0.12 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { ire_air_sup_eff = 0.10 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { ire_air_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_emerald_air_ground_coordination
+		icon = GFX_ire_focus_air_doctrine
+		x = 42
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = IRE_unlock_hamburg_raid_tt
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_weather = -0.15 tooltip = air_weather_penalty_tt }
+			add_to_variable = { ire_air_night = -0.15 tooltip = air_night_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_night_infiltration_demolitions
+		icon = GFX_ire_focus_sas
+		x = 46
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_night_attack = 0.10 tooltip = land_night_attack_tt }
+			add_to_variable = { ire_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ire_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_mountain_and_hill_rangers
+		icon = GFX_ire_focus_mountain
+		x = 50
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_mountain_and_hill_rangers bonus = 1.0 uses = 2 technology = mountaineers_upgrade_1_technology technology = mountaineers_upgrade_2_technology technology = mountaineers_upgrade_3_technology }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_terrain_red = 0.10 tooltip = ire_lfr_terrain_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_all_weather_air_crews
+		icon = GFX_ire_focus_long_range_air
+		x = 44
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_emerald_air_ground_coordination focus = IRE_night_infiltration_demolitions }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_accidents = -0.20 tooltip = air_accidents_factor_tt }
+			add_to_variable = { ire_air_fuel = -0.10 tooltip = air_fuel_consumption_factor_tt }
+			add_to_variable = { ire_air_defence = 0.08 tooltip = air_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_guards_commando_school
+		icon = GFX_ire_focus_special_forces
+		x = 48
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_night_infiltration_demolitions focus = IRE_mountain_and_hill_rangers }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { ire_army_sf_supply = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_shannon_radar_fighter_control
+		icon = GFX_ire_focus_radar
+		x = 42
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_all_weather_air_crews }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { ire_air_attack = 0.06 tooltip = air_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_deep_strike_brigade_staff
+		icon = GFX_ire_focus_combined_arms
+		x = 46
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_all_weather_air_crews }
+		prerequisite = { focus = IRE_irish_guards_commando_school }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_fortress_eire_home_citadel
+		icon = GFX_ire_focus_defence
+		x = 50
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_irish_guards_commando_school }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { ire_army_core_attack = 0.08 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_elite_guards_of_eire
+		icon = GFX_ire_focus_victory
+		x = 46
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_shannon_radar_fighter_control focus = IRE_deep_strike_brigade_staff focus = IRE_fortress_eire_home_citadel }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ire_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	# =========================================================================
+	# PILLAR 5: ULSTER, COMMONWEALTH & ALLIED CRUSADE (x = 52..64)
+	# =========================================================================
+	focus = {
+		id = IRE_allied_diplomatic_posture
+		icon = GFX_ire_focus_alliance
+		x = 58
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 30
+			add_war_support = 0.04
+			set_country_flag = ire_desk_brigade_unlocked
+			ire_desk_apply_brigade_train = yes
+			ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_plan_w_solidarity } }
+		}
+	}
+
+	focus = {
+		id = IRE_ulster_unity_accord
+		icon = GFX_ire_focus_diplomatic_treaty
+		x = 56
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_allied_diplomatic_posture }
+		mutually_exclusive = { focus = IRE_confirm_1921_border_plan_w }
+		bypass = {
+			OR = {
+				controls_state = 290
+				NOT = { country_exists = ENG }
+			}
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			ENG = { country_event = { id = ire_lfr.6 days = 1 } }
+			custom_effect_tooltip = IRE_ulster_accord_event_tt
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = IRE_confirm_1921_border_plan_w
+		icon = GFX_ire_focus_british_coop
+		x = 60
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_allied_diplomatic_posture }
+		mutually_exclusive = { focus = IRE_ulster_unity_accord }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_stability = 0.06
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 150 producer = ENG }
+			ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_plan_w_solidarity } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_belfast_workshops_accord
+		icon = GFX_ire_focus_civ_factory
+		x = 52
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_ulster_unity_accord }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 290 }
+				290 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				304 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IRE_ulster_manpower_integration
+		icon = GFX_ire_focus_manpower
+		x = 54
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_ulster_unity_accord }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_conscription_factor = 0.10 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_plan_w_joint_staff
+		icon = GFX_ire_focus_chiefs_staff
+		x = 58
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_ulster_unity_accord focus = IRE_confirm_1921_border_plan_w }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 25
+			custom_effect_tooltip = IRE_unlock_ops_board_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_planning_speed = 0.10 tooltip = ire_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_british_arms_commission
+		icon = GFX_ire_focus_small_arms
+		x = 62
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_confirm_1921_border_plan_w }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = ENG }
+			custom_effect_tooltip = IRE_unlock_british_requisition_tt
+		}
+	}
+
+	focus = {
+		id = IRE_commonwealth_research_exchange
+		icon = GFX_ire_focus_science_exch
+		x = 64
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = IRE_confirm_1921_border_plan_w }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = IRE_commonwealth_research_exchange bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_belfast_blitz_fire_brigades
+		icon = GFX_ire_focus_public_works
+		x = 54
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_belfast_workshops_accord focus = IRE_ulster_manpower_integration focus = IRE_plan_w_joint_staff }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = ire_lfr.11 }
+			custom_effect_tooltip = IRE_belfast_blitz_event_tt
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_expeditionary_brigade
+		icon = GFX_ire_focus_help_allies
+		x = 58
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_plan_w_joint_staff }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_manpower = 30000
+			add_to_variable = { ire_brigade_meter = 30 tooltip = ire_brigade_meter_gain_tt }
+			clamp_variable = { var = ire_brigade_meter min = 0 max = 100 }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_canadian_atlantic_solidarity
+		icon = GFX_ire_focus_dominions
+		x = 62
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_plan_w_joint_staff focus = IRE_british_arms_commission focus = IRE_commonwealth_research_exchange }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { add_opinion_modifier = { target = IRE modifier = ire_lfr_canadian_atlantic_ties } }
+				add_opinion_modifier = { target = CAN modifier = ire_lfr_canadian_atlantic_ties }
+			}
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = CAN }
+			add_fuel = 35000
+		}
+	}
+
+	focus = {
+		id = IRE_allied_exile_volunteers
+		icon = GFX_ire_focus_allies_infantry
+		x = 54
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = IRE_belfast_blitz_fire_brigades }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 35000
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_xp_gain = 0.12 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_allied_intelligence_liaison
+		icon = GFX_ire_focus_intel
+		x = 58
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_irish_expeditionary_brigade }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_to_variable = { ire_g2_readiness = 30 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_decryption = 0.12 tooltip = ire_lfr_decryption_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_transatlantic_convoy_shield
+		icon = GFX_ire_focus_supply
+		x = 62
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_canadian_atlantic_solidarity }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			331 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_the_grand_alliance_war_effort
+		icon = GFX_ire_focus_focus_europe
+		x = 58
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = IRE_allied_exile_volunteers focus = IRE_allied_intelligence_liaison focus = IRE_transatlantic_convoy_shield }
+		available = { has_war = yes }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_command_power = 30
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+		}
+	}
+
+	focus = {
+		id = IRE_overseas_expeditionary_crusade
+		icon = GFX_ire_focus_amphibious
+		x = 56
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_the_grand_alliance_war_effort }
+		mutually_exclusive = { focus = IRE_western_bastion_lifeline }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ire_army_amphib_speed = 0.15 tooltip = ire_lfr_amphibious_invasion_tt }
+			add_to_variable = { ire_brigade_meter = 35 tooltip = ire_brigade_meter_gain_tt }
+			clamp_variable = { var = ire_brigade_meter min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = IRE_western_bastion_lifeline
+		icon = GFX_ire_focus_fortify
+		x = 60
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_the_grand_alliance_war_effort }
+		mutually_exclusive = { focus = IRE_overseas_expeditionary_crusade }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_core_defence = 0.12 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_bunker_speed = 0.20 tooltip = production_speed_bunker_factor_tt }
+			add_to_variable = { ire_home_meter = 35 tooltip = ire_home_meter_gain_tt }
+			clamp_variable = { var = ire_home_meter min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = IRE_irish_brigade_mediterranean
+		icon = GFX_ire_focus_mountain
+		x = 52
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_overseas_expeditionary_crusade }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = IRE_unlock_sicily_raid_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_terrain_red = 0.10 tooltip = ire_lfr_terrain_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_overlord_emerald_vanguard
+		icon = GFX_ire_focus_paratrooper
+		x = 56
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_overseas_expeditionary_crusade focus = IRE_western_bastion_lifeline }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = IRE_unlock_overlord_raid_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_inv_prep = -0.20 tooltip = ire_lfr_invasion_prep_tt }
+			add_to_variable = { ire_army_planning_speed = 0.12 tooltip = ire_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_allied_munitions_lifeline
+		icon = GFX_ire_focus_production
+		x = 60
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_overseas_expeditionary_crusade focus = IRE_western_bastion_lifeline }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = IRE }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 150 producer = IRE }
+		}
+	}
+
+	focus = {
+		id = IRE_unsinkable_atlantic_bastion
+		icon = GFX_ire_focus_air_bases
+		x = 64
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = IRE_western_bastion_lifeline }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			286 = { if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			331 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_range = 0.12 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_liberation_of_western_europe
+		icon = GFX_ire_focus_focus_europe
+		x = 54
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_irish_brigade_mediterranean focus = IRE_overlord_emerald_vanguard }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_speed = 0.06 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_combined_allied_offensive
+		icon = GFX_ire_focus_combined_arms
+		x = 58
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_overlord_emerald_vanguard }
+		prerequisite = { focus = IRE_allied_munitions_lifeline }
+		ai_will_do = { factor = 17 }
+		completion_reward = {
+			add_command_power = 30
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ire_army_coordination = 0.08 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_postwar_reconstruction_fund
+		icon = GFX_ire_focus_economic_recovery
+		x = 62
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_allied_munitions_lifeline focus = IRE_unsinkable_atlantic_bastion }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			304 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_strike_into_the_reich
+		icon = GFX_ire_focus_position_armies
+		x = 56
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = IRE_liberation_of_western_europe focus = IRE_combined_allied_offensive }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 45
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_european_democratic_charter
+		icon = GFX_ire_focus_democracy
+		x = 60
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_combined_allied_offensive focus = IRE_postwar_reconstruction_fund }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.06
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_pp = 0.08 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = IRE_atlantic_victory_sovereign_ireland
+		icon = GFX_ire_focus_victory
+		x = 58
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = IRE_strike_into_the_reich }
+		prerequisite = { focus = IRE_european_democratic_charter }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = ire_lfr.18 }
+			custom_effect_tooltip = IRE_victory_event_tt
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { ire_army_defence = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+}

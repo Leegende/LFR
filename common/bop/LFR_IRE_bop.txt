@@ -1,0 +1,123 @@
+###########################################################################
+# LFR - Ireland (IRE) - Forgiving Dual-Positive Balance of Power
+# Left:  Dáil Éireann & Civic Republic (PP, Stability, CIV, Research, CG)
+# Right: Emergency Powers Directorate (MIL, Mobilization, Org, CP, Assault)
+###########################################################################
+ire_lfr_power_balance = {
+	initial_value = -0.20
+	left_side = ire_lfr_bop_dail_side
+	right_side = ire_lfr_bop_emergency_side
+	decision_category = ire_lfr_dail_category
+
+	### Center: Constitutional Equilibrium
+	range = {
+		id = ire_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Dáil Éireann & Civic Republic
+	side = {
+		id = ire_lfr_bop_dail_side
+		icon = GFX_bop_IRE_dail_side
+
+		range = {
+			id = ire_lfr_bop_dail_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ire_lfr_bop_dail_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.14
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ire_lfr_bop_dail_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.18
+				stability_factor = 0.14
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Emergency Powers Directorate
+	side = {
+		id = ire_lfr_bop_emergency_side
+		icon = GFX_bop_IRE_emergency_side
+
+		range = {
+			id = ire_lfr_bop_emergency_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.10
+				production_speed_arms_factory_factor = 0.06
+				mobilization_speed = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ire_lfr_bop_emergency_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				mobilization_speed = 0.12
+				army_org_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ire_lfr_bop_emergency_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.25
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				industrial_capacity_factory = 0.08
+				breakthrough_factor = 0.05
+				army_org_factor = 0.06
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

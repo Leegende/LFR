@@ -1,0 +1,233 @@
+###########################################################################
+# LFR - Ireland (IRE) - 5 Historical Special Projects (Land, Air, Nuclear)
+# 0% Navy | Unlocked via Focuses + Matching Facility in Leinster/Munster/Connaught
+###########################################################################
+
+### 1. Ernest Walton's Trinity College Nuclear Physics Program
+sp_ire_walton_nuclear_research = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_nuclear_bomb
+	project_tags = { sp_tag_nuclear_power }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = IRE }
+	available = {
+		FROM = {
+			has_completed_focus = IRE_trinity_nuclear_laboratory
+		}
+	}
+
+	breakthrough_cost = { specialization_nuclear = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_research = 0.06 tooltip = research_speed_factor_tt }
+			add_to_variable = { ire_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ire_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_tech_bonus = {
+				name = sp_ire_walton_nuclear_research
+				bonus = 1.5
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_nuclear
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 2. Inchicore Heavy Reconnaissance & Mechanized Vehicle Program
+sp_ire_landsverk_armoured_car_mk2 = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = IRE }
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = IRE_ford_landsverk_armoured_cars
+				has_completed_focus = IRE_munster_land_proving_grounds
+			}
+		}
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ire_landsverk_armoured_car_mk2
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = armored_car_2_equipment_technology
+				technology = armored_car_3_equipment_technology
+				technology = mechanised_1_equipment_technology
+				technology = mechanised_2_equipment_technology
+			}
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_recon = 0.12 tooltip = recon_factor_tt }
+			add_to_variable = { ire_army_mot_attack = 0.06 tooltip = motorized_attack_factor_tt }
+			add_to_variable = { ire_army_mech_attack = 0.06 tooltip = mechanized_attack_factor_tt }
+			mio:ire_cork_ford_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 3. Paddy Mayne's Deep-Strike Commando & Paratroop Kit
+sp_ire_mayne_commando_doctrine = {
+	specialization = specialization_land
+	icon = GFX_sp_land_large_caliber_kinetic_energy_sabot
+	project_tags = { sp_tag_artillery }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = IRE }
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = IRE_mayne_commando_corps
+				has_completed_focus = IRE_38th_irish_brigade_assault
+			}
+		}
+	}
+
+	breakthrough_cost = { specialization_land = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ire_mayne_commando_doctrine
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = shocktroops_upgrade_1_technology
+				technology = shocktroops_upgrade_2_technology
+				technology = shocktroops_upgrade_3_technology
+				technology = mountaineers_upgrade_1_technology
+				technology = mountaineers_upgrade_2_technology
+			}
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ire_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { ire_army_night_attack = 0.08 tooltip = land_night_attack_tt }
+			mio:ire_inchicore_ordnance_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 4. Colonel Dan Bryan's G2 Radio-Direction & Radar Grid
+sp_ire_bryan_g2_cryptanalysis = {
+	specialization = specialization_air
+	icon = GFX_sp_nuclear_centimetric_radar
+	project_tags = { sp_tag_radar }
+
+	ai_will_do = { base = 6 }
+	allowed = { original_tag = IRE }
+	available = {
+		FROM = {
+			has_completed_focus = IRE_g2_intelligence_bureau
+		}
+	}
+
+	breakthrough_cost = { specialization_air = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ire_bryan_g2_cryptanalysis
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = radar_2_technology
+				technology = radar_3_technology
+				technology = radar_4_technology
+			}
+			custom_effect_tooltip = ire_lfr_state_change_tt
+			add_to_variable = { ire_state_decryption = 0.15 tooltip = ire_lfr_decryption_tt }
+			add_to_variable = { ire_state_agency_def = 0.15 tooltip = intelligence_agency_defense_tt }
+			add_to_variable = { ire_g2_readiness = 40 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 5. Shannon Long-Range Transport & Patrol Aircraft Program
+sp_ire_shannon_long_range_ferry = {
+	specialization = specialization_air
+	icon = GFX_sp_air_intercontinental_bomber
+	project_tags = { sp_tag_aircraft }
+
+	ai_will_do = { base = 5 }
+	allowed = { original_tag = IRE }
+	available = {
+		FROM = {
+			has_completed_focus = IRE_shannon_foynes_airbridge
+		}
+	}
+
+	breakthrough_cost = { specialization_air = 1 }
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ire_shannon_long_range_ferry
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				technology = gen_transport_plane_2_technology
+				technology = gen_transport_plane_3_technology
+				technology = gen_fighter_3_technology
+				technology = gen_cas_3_technology
+			}
+			custom_effect_tooltip = ire_lfr_air_change_tt
+			add_to_variable = { ire_air_range = 0.15 tooltip = air_range_factor_tt }
+			add_to_variable = { ire_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
+			mio:ire_baldonnel_air_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}

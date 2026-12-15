@@ -1,0 +1,169 @@
+###########################################################################
+# LFR - Ireland (IRE) - Irish Expeditionary Command 12-Operation Board
+###########################################################################
+scripted_gui = {
+	IRE_expeditionary_ops_decision_ui = {
+		context_type = decision_category
+		window_name = "IRE_expeditionary_ops_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			IRE_op_1_plan_w_btn_click = {
+				set_country_flag = ire_op_1_done
+				add_timed_idea = { idea = ire_op_1_plan_w_idea days = 120 }
+				add_command_power = 20
+				army_experience = 25
+				ire_lfr_bop_shift_emergency_small = yes
+			}
+			IRE_op_2_shannon_bridge_btn_click = {
+				set_country_flag = ire_op_2_done
+				add_timed_idea = { idea = ire_op_2_shannon_bridge_idea days = 120 }
+				air_experience = 30
+				add_fuel = 25000
+			}
+			IRE_op_3_belfast_relief_btn_click = {
+				set_country_flag = ire_op_3_done
+				add_timed_idea = { idea = ire_op_3_belfast_relief_idea days = 120 }
+				add_stability = 0.04
+				ENG = { add_opinion_modifier = { target = IRE modifier = ire_lfr_belfast_fire_brigades } }
+			}
+			IRE_op_4_shamrock_volunteers_btn_click = {
+				set_country_flag = ire_op_4_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_4_shamrock_volunteers_idea days = 120 }
+				add_manpower = 30000
+				army_experience = 25
+			}
+			IRE_op_5_mayne_desert_btn_click = {
+				set_country_flag = ire_op_5_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_5_mayne_desert_idea days = 120 }
+				army_experience = 35
+				add_command_power = 20
+			}
+			IRE_op_6_torch_vanguard_btn_click = {
+				set_country_flag = ire_op_6_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_6_torch_vanguard_idea days = 120 }
+				army_experience = 30
+				ire_lfr_bop_shift_emergency_small = yes
+			}
+			IRE_op_7_centuripe_assault_btn_click = {
+				set_country_flag = ire_op_7_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_7_centuripe_assault_idea days = 120 }
+				army_experience = 35
+				add_war_support = 0.04
+			}
+			IRE_op_8_cassino_sangro_btn_click = {
+				set_country_flag = ire_op_8_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_8_cassino_sangro_idea days = 120 }
+				army_experience = 35
+				add_command_power = 25
+			}
+			IRE_op_9_overlord_flank_btn_click = {
+				set_country_flag = ire_op_9_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_9_overlord_flank_idea days = 120 }
+				army_experience = 40
+				ire_lfr_bop_shift_emergency_small = yes
+			}
+			IRE_op_10_rhine_crossing_btn_click = {
+				set_country_flag = ire_op_10_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_10_rhine_crossing_idea days = 120 }
+				army_experience = 35
+				add_fuel = 30000
+			}
+			IRE_op_11_ruhr_spearhead_btn_click = {
+				set_country_flag = ire_op_11_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_11_ruhr_spearhead_idea days = 120 }
+				army_experience = 40
+				add_command_power = 25
+			}
+			IRE_op_12_europe_liberation_btn_click = {
+				set_country_flag = ire_op_12_done
+				set_country_flag = { flag = ire_ops_board_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = ire_op_12_europe_liberation_idea days = 120 }
+				army_experience = 50
+				add_stability = 0.05
+				add_war_support = 0.05
+			}
+		}
+
+		triggers = {
+			IRE_op_1_plan_w_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_1_done }
+				has_completed_focus = IRE_plan_w_joint_staff
+			}
+			IRE_op_2_shannon_bridge_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_2_done }
+				has_completed_focus = IRE_shannon_foynes_airbridge
+			}
+			IRE_op_3_belfast_relief_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_3_done }
+				has_completed_focus = IRE_belfast_blitz_fire_brigades
+				has_war = yes
+			}
+			IRE_op_4_shamrock_volunteers_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_4_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				OR = {
+					has_completed_focus = IRE_irish_expeditionary_brigade
+					has_completed_focus = IRE_the_emergency_powers_act
+				}
+			}
+			IRE_op_5_mayne_desert_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_5_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_mayne_commando_corps
+			}
+			IRE_op_6_torch_vanguard_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_6_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_irish_brigade_mediterranean
+			}
+			IRE_op_7_centuripe_assault_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_7_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_irish_brigade_mediterranean
+			}
+			IRE_op_8_cassino_sangro_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_8_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_irish_brigade_mediterranean
+			}
+			IRE_op_9_overlord_flank_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_9_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_overlord_emerald_vanguard
+			}
+			IRE_op_10_rhine_crossing_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_10_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_liberation_of_western_europe
+			}
+			IRE_op_11_ruhr_spearhead_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_11_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_strike_into_the_reich
+			}
+			IRE_op_12_europe_liberation_btn_click_enabled = {
+				NOT = { has_country_flag = ire_op_12_done }
+				NOT = { has_country_flag = ire_ops_board_cooldown }
+				has_war = yes
+				has_completed_focus = IRE_atlantic_victory_sovereign_ireland
+			}
+		}
+	}
+}

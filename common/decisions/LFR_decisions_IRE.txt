@@ -1,0 +1,221 @@
+###########################################################################
+# LFR - Ireland (IRE) Flagship Overhaul - Decisions
+# Calibrated BoP Shifts, Lemass Supply Contracts, G2 Ops & Allied Aid
+###########################################################################
+
+ire_lfr_dail_category = {
+	ire_dec_dail_debate = {
+		icon = ire_dec_dail
+		cost = 25
+		days_re_enable = 120
+		available = { original_tag = IRE }
+		complete_effect = {
+			ire_lfr_bop_shift_dail_medium = yes
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	ire_dec_emergency_cabinet_session = {
+		icon = ire_dec_ops
+		cost = 25
+		days_re_enable = 120
+		available = {
+			original_tag = IRE
+			OR = {
+				has_war = yes
+				has_completed_focus = IRE_the_emergency_powers_act
+			}
+		}
+		complete_effect = {
+			ire_lfr_bop_shift_emergency_medium = yes
+			add_war_support = 0.03
+			add_command_power = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ire_dec_stockpile_emergency_reserves = {
+		icon = ire_dec_supplies
+		cost = 35
+		days_re_enable = 150
+		available = {
+			has_country_flag = ire_emergency_directives_unlocked
+			check_variable = { ire_reserve_pool < ire_reserve_pool_max }
+		}
+		complete_effect = {
+			add_to_variable = { ire_reserve_pool = 1 tooltip = ire_lfr_reserves_tt }
+			clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+ire_lfr_supplies_category = {
+	ire_dec_turf_fuel_conversion = {
+		icon = ire_dec_supplies
+		cost = 30
+		days_re_enable = 120
+		available = {
+			has_completed_focus = IRE_bord_na_mona_turf_board
+		}
+		complete_effect = {
+			add_fuel = 35000
+			custom_effect_tooltip = ire_lfr_eco_change_tt
+			add_to_variable = { ire_eco_resources = 0.02 tooltip = local_resources_factor_tt }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ire_dec_inchicore_small_arms_drive = {
+		icon = ire_dec_supplies
+		cost = 35
+		days_re_enable = 150
+		available = {
+			has_completed_focus = IRE_inchicore_ordnance_works
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_1_equipment
+				amount = 2000
+				producer = IRE
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1_equipment
+				amount = 250
+				producer = IRE
+			}
+			mio:ire_inchicore_ordnance_organization = { add_mio_funds = 300 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	ire_dec_haulbowline_artillery_contract = {
+		icon = ire_dec_supplies
+		cost = 35
+		days_re_enable = 150
+		available = {
+			has_completed_focus = IRE_haulbowline_irish_steel
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = artillery_0_equipment
+				amount = 150
+				producer = IRE
+			}
+			mio:ire_haulbowline_steel_organization = { add_mio_funds = 300 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ire_dec_cork_armoured_car_order = {
+		icon = ire_dec_supplies
+		cost = 35
+		days_re_enable = 150
+		available = {
+			has_completed_focus = IRE_cork_ford_motor_works
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = motorised_equipment
+				amount = 250
+				producer = IRE
+			}
+			add_equipment_to_stockpile = {
+				type = armored_car_1_equipment
+				amount = 80
+				producer = IRE
+			}
+			mio:ire_cork_ford_organization = { add_mio_funds = 300 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}
+
+ire_lfr_g2_category = {
+	ire_dec_g2_radio_sweep = {
+		icon = ire_dec_g2
+		cost = 25
+		days_re_enable = 120
+		available = {
+			has_country_flag = ire_g2_unlocked
+		}
+		complete_effect = {
+			add_to_variable = { ire_g2_readiness = 30 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+			add_command_power = 15
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	ire_dec_g2_share_atlantic_decrypts = {
+		icon = ire_dec_g2
+		cost = 30
+		days_re_enable = 180
+		available = {
+			has_country_flag = ire_g2_unlocked
+			has_war = yes
+			is_in_faction_with = ENG
+		}
+		complete_effect = {
+			army_experience = 20
+			air_experience = 20
+			ENG = { add_command_power = 20 }
+			add_to_variable = { ire_g2_readiness = 20 tooltip = ire_g2_readiness_gain_tt }
+			clamp_variable = { var = ire_g2_readiness min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+
+ire_lfr_commonwealth_category = {
+	ire_dec_british_equipment_requisition = {
+		icon = ire_dec_commonwealth
+		cost = 40
+		days_re_enable = 180
+		available = {
+			is_in_faction_with = ENG
+			has_completed_focus = IRE_british_arms_commission
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_1_equipment
+				amount = 2500
+				producer = ENG
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_0_equipment
+				amount = 120
+				producer = ENG
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1_equipment
+				amount = 300
+				producer = ENG
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	ire_dec_ulster_industrial_integration = {
+		icon = ire_dec_commonwealth
+		cost = 50
+		fire_only_once = yes
+		available = {
+			controls_state = 290
+			has_completed_focus = IRE_ulster_unity_accord
+		}
+		complete_effect = {
+			290 = {
+				add_core_of = IRE
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}
