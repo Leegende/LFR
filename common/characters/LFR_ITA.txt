@@ -1,4 +1,12 @@
+###########################################################################
+# LFR - Italy (ITA) — Full Historical Character Roster (53 Characters, 0% Navy)
+# All characters recruited at game start in history/countries/ITA.txt.
+# Focus-unlocked advisors/generals gated via visible = { has_country_flag = ... }.
+###########################################################################
 characters = {
+	########################################
+	# COUNTRY LEADERS & ROYAL HOUSE
+	########################################
 	ITA_benito_mussolini = {
 		name = ITA_benito_mussolini
 		portraits = {
@@ -10,9 +18,11 @@ characters = {
 		country_leader = {
 			ideology = fascism_ideology
 			expire = "1965.1.1.1"
+			traits = { ita_larp_il_duce_trait }
 			id = -1
 		}
 	}
+
 	ITA_grand_council = {
 		name = ITA_grand_council
 		portraits = {
@@ -24,7 +34,1136 @@ characters = {
 		country_leader = {
 			ideology = fascism_ideology
 			expire = "1965.1.1.1"
+			traits = { ita_larp_grand_council_trait }
 			id = -1
+		}
+	}
+
+	ITA_vittorio_emanuele_iii = {
+		name = ITA_vittorio_emanuele_iii
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_vittorio_emanuele_III
+				small = GFX_portrait_ITA_vittorio_emanuele_III_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_vittorio_emanuele_iii_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_savoy_crown_advisor_unlocked }
+			available = { has_country_flag = ita_larp_savoy_crown_advisor_unlocked }
+			cost = 125
+			traits = { ita_larp_re_imperatore_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ITA_dino_grandi = {
+		name = ITA_dino_grandi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_dino_grandi
+				small = GFX_portrait_ITA_dino_grandi_small
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			traits = { ita_larp_grandi_statesman_trait }
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_dino_grandi_advisor
+			allowed = { original_tag = ITA }
+			available = {
+				NOT = { has_country_leader = { character = ITA_dino_grandi ruling_only = yes } }
+			}
+			cost = 125
+			traits = { ita_larp_grandi_diplomat_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	########################################
+	# FIELD MARSHALS (4)
+	########################################
+	ITA_italo_balbo = {
+		name = ITA_italo_balbo
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_italo_balbo
+				small = GFX_portrait_ITA_italo_balbo_small
+			}
+			army = {
+				large = GFX_portrait_ITA_italo_balbo
+				small = GFX_portrait_ITA_italo_balbo_small
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			traits = { ita_larp_maresciallo_aria_trait }
+			id = -1
+		}
+		field_marshal = {
+			traits = { brilliant_strategist career_officer desert_fox organizer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ITA_italo_balbo_air_chief
+			allowed = { original_tag = ITA }
+			cost = 150
+			traits = { ita_larp_balbo_air_chief_trait }
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ITA_pietro_badoglio = {
+		name = ITA_pietro_badoglio
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_pietro_badoglio
+				small = GFX_idea_pietro_badoglio
+			}
+		}
+		field_marshal = {
+			traits = { old_guard inflexible_strategist defensive_doctrine thorough_planner }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ITA_pietro_badoglio_army_chief
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_badoglio_chief_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	ITA_rodolfo_graziani = {
+		name = ITA_rodolfo_graziani
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_rodolfo_graziani
+				small = GFX_idea_rodolfo_graziani
+			}
+		}
+		field_marshal = {
+			traits = { trait_reckless politically_connected desert_fox offensive_doctrine }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ITA_rodolfo_graziani_army_chief
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_graziani_chief_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ITA_emilio_de_bono = {
+		name = ITA_emilio_de_bono
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_emilio_de_bono
+				small = GFX_idea_emilio_de_bono
+			}
+		}
+		field_marshal = {
+			traits = { old_guard politically_connected defensive_doctrine }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = theorist
+			ledger = army
+			idea_token = ITA_emilio_de_bono_theorist
+			allowed = { original_tag = ITA }
+			cost = 100
+			traits = { ita_larp_theorist_de_bono_defence_trait }
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	########################################
+	# CORPS COMMANDERS (19 — North Africa, Armor, Alpini, Airborne, Balkans)
+	########################################
+	ITA_giovanni_messe = {
+		name = ITA_giovanni_messe
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_giovanni_messe
+				small = GFX_idea_giovanni_messe
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader brilliant_strategist war_hero trickster }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ITA_giovanni_messe_army_chief
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_messe_chief_unlocked }
+			available = { has_country_flag = ita_larp_messe_chief_unlocked }
+			cost = 150
+			traits = { ita_larp_messe_armor_chief_trait }
+			ai_will_do = { factor = 10 }
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_giovanni_messe_hc
+			allowed = { original_tag = ITA }
+			cost = 150
+			traits = { ita_larp_hc_messe_armor_trait }
+			ai_will_do = { factor = 9 }
+		}
+	}
+
+	ITA_ugo_cavallero = {
+		name = ITA_ugo_cavallero
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_ugo_cavallero
+				small = GFX_idea_ugo_cavallero
+			}
+		}
+		corps_commander = {
+			traits = { career_officer organizer logistics_wizard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ITA_ugo_cavallero_army_chief
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_cavallero_chief_unlocked }
+			available = { has_country_flag = ita_larp_cavallero_chief_unlocked }
+			cost = 150
+			traits = { ita_larp_cavallero_logistics_chief_trait }
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ITA_ettore_bastico = {
+		name = ITA_ettore_bastico
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_ettore_bastico
+				small = GFX_portrait_ITA_ettore_bastico_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer desert_fox infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ITA_italo_gariboldi = {
+		name = ITA_italo_gariboldi
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_italo_gariboldi
+				small = GFX_portrait_ITA_italo_gariboldi_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer desert_fox infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	ITA_vittorio_ambrosio = {
+		name = ITA_vittorio_ambrosio
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_vittorio_ambrosio
+				small = GFX_idea_vittorio_ambrosio
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_vittorio_ambrosio_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_ambrosio_cavalry_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_alfredo_guzzoni = {
+		name = ITA_alfredo_guzzoni
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_alfredo_guzzoni
+				small = GFX_portrait_ITA_alfredo_guzzoni_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer infantry_leader trait_cautious }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_alfredo_guzzoni_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_guzzoni_infantry_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_pietro_pintor = {
+		name = ITA_pietro_pintor
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_pietro_pintor
+				small = GFX_portrait_ITA_pietro_pintor_small
+			}
+		}
+		corps_commander = {
+			traits = { fortress_buster organizer career_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_pietro_pintor_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_pintor_artillery_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_mario_roatta = {
+		name = ITA_mario_roatta
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_mario_roatta
+				small = GFX_idea_mario_roatta
+			}
+			civilian = {
+				small = GFX_idea_ita_mario_roatta_political_advisor
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected trickster }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_mario_roatta_sim
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_sim_unlocked }
+			available = { has_country_flag = ita_larp_sim_unlocked }
+			cost = 125
+			traits = { ita_larp_roatta_sim_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ITA_annibale_bergonzoli = {
+		name = ITA_annibale_bergonzoli
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_annibale_bergonzoli
+				small = GFX_portrait_ITA_annibale_bergonzoli_small
+			}
+		}
+		corps_commander = {
+			traits = { desert_fox trait_reckless war_hero }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	ITA_amedeo_guillet = {
+		name = ITA_amedeo_guillet
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_amedeo_guillet
+				small = GFX_portrait_ITA_amedeo_guillet_small
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_leader desert_fox trickster commando }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+			visible = { has_country_flag = ita_larp_guillet_unlocked }
+		}
+	}
+
+	ITA_carlo_geloso = {
+		name = ITA_carlo_geloso
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_carlo_geloso
+				small = GFX_portrait_ITA_carlo_geloso_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer hill_fighter infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_carlo_geloso_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_geloso_alpini_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_mario_vercellino = {
+		name = ITA_mario_vercellino
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_mario_vercellino
+				small = GFX_portrait_ITA_mario_vercellino_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	ITA_alessandro_pirzio_biroli = {
+		name = ITA_alessandro_pirzio_biroli
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_alessandro_pirzio_biroli
+				small = GFX_portrait_ITA_alessandro_pirzio_biroli_small
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter commando }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	ITA_mario_berti = {
+		name = ITA_mario_berti
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_mario_berti
+				small = GFX_portrait_ITA_mario_berti_small
+			}
+		}
+		corps_commander = {
+			traits = { desert_fox career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	ITA_giuseppe_tellera = {
+		name = ITA_giuseppe_tellera
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_giuseppe_tellera
+				small = GFX_portrait_ITA_giuseppe_tellera_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer desert_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	ITA_ettore_baldassarre = {
+		name = ITA_ettore_baldassarre
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_ettore_baldasarre
+				small = GFX_portrait_ITA_ettore_baldasarre_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader desert_fox }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			visible = { has_country_flag = ita_larp_ariete_generals_unlocked }
+		}
+	}
+
+	ITA_giuseppe_de_stefanis = {
+		name = ITA_giuseppe_de_stefanis
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_giuseppe_de_stefanis
+				small = GFX_portrait_ITA_giuseppe_de_stefanis_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer fast_planner desert_fox }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			visible = { has_country_flag = ita_larp_ariete_generals_unlocked }
+		}
+	}
+
+	ITA_giovanni_duca = {
+		name = ITA_giovanni_duca
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_giovanni_duca
+				small = GFX_portrait_ITA_giovanni_duca_small
+			}
+		}
+		corps_commander = {
+			traits = { commando paratrooper brilliant_strategist }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			visible = { has_country_flag = ita_larp_folgore_general_unlocked }
+		}
+	}
+
+	ITA_prince_umberto = {
+		name = ITA_prince_umberto
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_prince_umberto
+				small = GFX_portrait_ITA_prince_umberto_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader media_personality career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	########################################
+	# ARMY / AIR CHIEFS, HIGH COMMAND & THEORISTS (10 — 0% Navy)
+	########################################
+	ITA_alberto_pariani = {
+		name = ITA_alberto_pariani
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_alberto_pariani_small
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ITA_alberto_pariani_army_chief
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_pariani_rapido_corso_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_francesco_pricolo = {
+		name = ITA_francesco_pricolo
+		portraits = {
+			army = {
+				small = GFX_idea_francesco_pricolo
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ITA_francesco_pricolo_air_chief
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_pricolo_air_chief_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_rino_corso_fougier = {
+		name = ITA_rino_corso_fougier
+		portraits = {
+			army = {
+				small = GFX_idea_rino_corso_fougier
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ITA_rino_corso_fougier_air_chief
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_fougier_unlocked }
+			available = { has_country_flag = ita_larp_fougier_unlocked }
+			cost = 150
+			traits = { ita_larp_fougier_air_chief_trait }
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ITA_aldo_pellegrini = {
+		name = ITA_aldo_pellegrini
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_aldo_pellegrini_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = air
+			idea_token = ITA_aldo_pellegrini_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_pellegrini_cas_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_renato_sandalli = {
+		name = ITA_renato_sandalli
+		portraits = {
+			army = {
+				small = GFX_idea_renato_sandalli
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = air
+			idea_token = ITA_renato_sandalli_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_sandalli_intercept_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_ettore_muti = {
+		name = ITA_ettore_muti
+		portraits = {
+			army = {
+				small = GFX_idea_ettore_muti
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = air
+			idea_token = ITA_ettore_muti_hc
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_hc_muti_tactical_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ITA_marziale_cerutti = {
+		name = ITA_marziale_cerutti
+		portraits = {
+			army = {
+				small = GFX_idea_marziale_cerutti
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = air
+			idea_token = ITA_marziale_cerutti_hc
+			allowed = { original_tag = ITA }
+			cost = 150
+			traits = { ita_larp_hc_cerutti_aces_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_achille_starace = {
+		name = ITA_achille_starace
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_achille_starace_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = ITA_achille_starace_hc
+			allowed = { original_tag = ITA }
+			cost = 100
+			traits = { ita_larp_hc_starace_mvsn_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ITA_amedeo_mecozzi = {
+		name = ITA_amedeo_mecozzi
+		portraits = {
+			army = {
+				small = GFX_idea_amedeo_mecozzi
+			}
+		}
+		advisor = {
+			slot = theorist
+			ledger = air
+			idea_token = ITA_amedeo_mecozzi_theorist
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_theorist_mecozzi_cas_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_silvio_scaroni = {
+		name = ITA_silvio_scaroni
+		portraits = {
+			army = {
+				small = GFX_idea_silvio_scaroni
+			}
+		}
+		advisor = {
+			slot = theorist
+			ledger = air
+			idea_token = ITA_silvio_scaroni_theorist
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_theorist_scaroni_air_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	########################################
+	# POLITICAL ADVISORS (14)
+	########################################
+	ITA_gian_galeazzo_ciano = {
+		name = ITA_gian_galeazzo_ciano
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_gian_galeazzo_ciano_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_gian_galeazzo_ciano_advisor
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_foreign_minister_ciano_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_giuseppe_bottai = {
+		name = ITA_giuseppe_bottai
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_giuseppe_botai_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_giuseppe_bottai_advisor
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_bottai_corporativist_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_alberto_beneduce = {
+		name = ITA_alberto_beneduce
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_alberto_beneduce_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_alberto_beneduce_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_beneduce_unlocked }
+			available = { has_country_flag = ita_larp_beneduce_unlocked }
+			cost = 150
+			traits = { ita_larp_beneduce_iri_trait }
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	ITA_carlo_favagrossa = {
+		name = ITA_carlo_favagrossa
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_carlo_favagrossa_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_carlo_favagrossa_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_favagrossa_unlocked }
+			available = { has_country_flag = ita_larp_favagrossa_unlocked }
+			cost = 150
+			traits = { ita_larp_favagrossa_fabbriguerra_trait }
+			ai_will_do = { factor = 10 }
+		}
+	}
+
+	ITA_paolo_thaon_di_revel = {
+		name = ITA_paolo_thaon_di_revel
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_paolo_thaon_di_revel_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_paolo_thaon_di_revel_advisor
+			allowed = { original_tag = ITA }
+			cost = 150
+			traits = { ita_larp_thaon_revel_finance_trait }
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ITA_guido_jung = {
+		name = ITA_guido_jung
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_guido_jung_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_guido_jung_advisor
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_jung_autarchia_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_giacomo_acerbo = {
+		name = ITA_giacomo_acerbo
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_giacomo_acerbo_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_giacomo_acerbo_advisor
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_acerbo_grain_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ITA_roberto_farinacci = {
+		name = ITA_roberto_farinacci
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_roberto_farinacci_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_roberto_farinacci_advisor
+			allowed = { original_tag = ITA }
+			cost = 100
+			traits = { ita_larp_farinacci_ras_trait }
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	ITA_carlo_scorza = {
+		name = ITA_carlo_scorza
+		portraits = {
+			civilian = {
+				small = GFX_idea_carlo_scorza
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_carlo_scorza_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_scorza_unlocked }
+			available = { has_country_flag = ita_larp_scorza_unlocked }
+			cost = 125
+			traits = { ita_larp_scorza_mobilizer_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_renato_ricci = {
+		name = ITA_renato_ricci
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_renato_ricci_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_renato_ricci_advisor
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_ricci_gil_youth_trait }
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ITA_curzio_malaparte = {
+		name = ITA_curzio_malaparte
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_curzio_malaparte_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_curzio_malaparte_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_malaparte_unlocked }
+			available = { has_country_flag = ita_larp_malaparte_unlocked }
+			cost = 125
+			traits = { ita_larp_malaparte_minculpop_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_pietro_d_acquarone = {
+		name = ITA_pietro_d_acquarone
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_pietro_d_acquarone_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_pietro_d_acquarone_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_acquarone_unlocked }
+			available = { has_country_flag = ita_larp_acquarone_unlocked }
+			cost = 125
+			traits = { ita_larp_acquarone_royal_liaison_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_luigi_einaudi = {
+		name = ITA_luigi_einaudi
+		portraits = {
+			civilian = {
+				small = GFX_portrait_ITA_luigi_einaudi_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_luigi_einaudi_advisor
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_einaudi_unlocked }
+			available = { has_country_flag = ita_larp_einaudi_unlocked }
+			cost = 150
+			traits = { ita_larp_einaudi_economist_trait }
+			ai_will_do = { factor = 9 }
+		}
+	}
+
+	########################################
+	# SCIENTISTS (6 — Nuclear, Air, Land — 0% Navy)
+	########################################
+	ITA_enrico_fermi = {
+		name = ITA_enrico_fermi
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_enrico_fermi
+				small = GFX_portrait_ITA_enrico_fermi_small
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_nuclear = 3
+			}
+			visible = {
+				owner = { has_country_flag = ita_larp_fermi_unlocked }
+			}
+		}
+		advisor = {
+			slot = theorist
+			ledger = army
+			idea_token = ITA_enrico_fermi_theorist
+			allowed = { original_tag = ITA }
+			visible = { has_country_flag = ita_larp_fermi_unlocked }
+			available = { has_country_flag = ita_larp_fermi_unlocked }
+			cost = 150
+			traits = { ita_larp_theorist_fermi_nuclear_trait }
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ITA_gaetano_crocco = {
+		name = ITA_gaetano_crocco
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_gaetano_crocco
+				small = GFX_idea_gaetano_crocco
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_rocketry_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_air = 3
+			}
+		}
+		advisor = {
+			slot = theorist
+			ledger = air
+			idea_token = ITA_gaetano_crocco_theorist
+			allowed = { original_tag = ITA }
+			cost = 125
+			traits = { ita_larp_theorist_crocco_rocketry_trait }
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ITA_mario_castoldi = {
+		name = ITA_mario_castoldi
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_mario_castoldi
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_air = 3
+			}
+		}
+	}
+
+	ITA_robert_longhi = {
+		name = ITA_robert_longhi
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_robert_longhi
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_jet_expert scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	ITA_giovanni_giorgi = {
+		name = ITA_giovanni_giorgi
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_giovanni_giorgi
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_electronics_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	ITA_filippo_bonfiglietti = {
+		name = ITA_filippo_bonfiglietti
+		portraits = {
+			army = {
+				large = GFX_portrait_ITA_filippo_bonfiglietti
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 2
+			}
 		}
 	}
 }

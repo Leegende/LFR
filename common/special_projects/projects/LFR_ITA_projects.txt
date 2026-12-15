@@ -1,0 +1,313 @@
+###########################################################################
+# LFR - Italy (ITA) — 6 Special Projects (Land, Air & Nuclear — 0% Navy)
+# Mirrors verified LFR_SOV_projects.txt & LFR_GER_projects.txt syntax
+###########################################################################
+
+### 1. Progetto P43 / P43 bis Heavy Tank
+sp_ita_larp_p43_heavy_tank = {
+	specialization = specialization_land
+	icon = GFX_sp_main_battle_tank
+	project_tags = { sp_tag_tank }
+
+	ai_will_do = { base = 6 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ita_p26_40_heavy
+				has_completed_focus = ita_p43_program
+				has_completed_focus = ita_cnr_council
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ita_larp_p43_heavy_tank
+				bonus = 1.5
+				ahead_reduction = 1.5
+				uses = 2
+				technology = ita_heavy_tank_p43_chassis_technology
+				technology = ita_heavy_tank_p43_bis_chassis_technology
+				technology = ita_p43_turret_refit_technology
+				technology = ita_p43_armor_refit_technology
+			}
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { ita_mil_armor_defence = 0.05 tooltip = army_armor_defence_factor_tt }
+			mio:ita_larp_oto_heavy_org = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 2. Semovente da 149/40 Heavy Self-Propelled Artillery
+sp_ita_larp_semovente_149_40 = {
+	specialization = specialization_land
+	icon = GFX_sp_land_multi_charge_large_caliber_gun
+	project_tags = { sp_tag_artillery sp_tag_tank }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ita_semovente_concept
+				has_completed_focus = ita_fortress_artillery
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ita_larp_semovente_149_40
+				bonus = 1.5
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = ITA }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			mio:ita_larp_breda_org = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_land
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 3. Marconi EC-3/ter Gufo Centimetric Radar
+sp_ita_larp_marconi_gufo_radar = {
+	specialization = specialization_air
+	icon = GFX_sp_nuclear_centimetric_radar
+	project_tags = { sp_tag_radar }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ita_marconi_radar
+				has_completed_focus = ita_radar_interception
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ita_larp_marconi_gufo_radar
+				bonus = 1.5
+				uses = 2
+				category = electronics
+			}
+			ita_larp_aeronautica_change_tt_effect = yes
+			add_to_variable = { ita_air_intercept = 0.08 tooltip = ita_larp_air_intercept_tt }
+			add_to_variable = { ita_air_defence = 0.05 tooltip = air_defence_factor_tt }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 4. Guidonia Radio-Guided Glide Bombs (AR.4 / Motobomba)
+sp_ita_larp_guidonia_radio_bombs = {
+	specialization = specialization_air
+	icon = GFX_sp_rockets_improved_rocket_bomber_medium
+	project_tags = { sp_tag_aircraft sp_tag_rocket }
+
+	ai_will_do = { base = 5 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			OR = {
+				has_completed_focus = ita_guidonia_radio_bombs
+				has_completed_focus = ita_crocco_rocketry
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ita_larp_guidonia_radio_bombs
+				bonus = 1.5
+				uses = 2
+				category = cas_bomber
+				category = tactical_bomber
+			}
+			ita_larp_aeronautica_change_tt_effect = yes
+			add_to_variable = { ita_air_cas = 0.06 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { ita_air_strat_bombing = 0.08 tooltip = ita_larp_strat_bombing_tt }
+			mio:ita_larp_caproni_org = { add_mio_funds = 500 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 5. Campini-Caproni CC.2 / Reggiane Re.2007 Jet Interceptor
+sp_ita_larp_campini_caproni_jet = {
+	specialization = specialization_air
+	icon = GFX_sp_air_jet_engine
+	project_tags = { sp_tag_jet sp_tag_aircraft }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = ita_campini_caproni_jet
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_tech_bonus = {
+				name = sp_ita_larp_campini_caproni_jet
+				bonus = 1.5
+				ahead_reduction = 1.5
+				uses = 2
+				technology = ita_jet_fighter_1_technology
+				technology = ita_jet_fighter_2_technology
+				technology = ita_jet_tac_bomber_1_technology
+			}
+			ita_larp_aeronautica_change_tt_effect = yes
+			add_to_variable = { ita_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { ita_air_agility = 0.06 tooltip = air_agility_factor_tt }
+			mio:ita_larp_macchi_org = { add_mio_funds = 600 }
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_air_xp
+		sp_lfr_reward_test_setback
+	}
+}
+
+### 6. Via Panisperna Atomic Pile (Enrico Fermi)
+sp_ita_larp_via_panisperna_atomic = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_nuclear_bomb
+	project_tags = { sp_tag_nuclear_warfare }
+
+	ai_will_do = { base = 4 }
+
+	allowed = {
+		original_tag = ITA
+	}
+
+	available = {
+		FROM = {
+			has_completed_focus = ita_via_panisperna
+			date > 1942.6.1
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+	}
+
+	prototype_time = sp_time.prototype.very_long
+	complexity = sp_complexity.insane
+
+	project_output = {
+		country_effects = {
+			if = {
+				limit = { has_full_control_of_state = 111 }
+				111 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 107 }
+				107 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
+			}
+			add_war_support = 0.10
+			add_political_power = 100
+			set_country_flag = ita_larp_atomic_complete
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_lfr_reward_scientist_xp_nuclear
+		sp_lfr_reward_major_progress
+		sp_lfr_reward_test_setback
+	}
+}

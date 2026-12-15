@@ -1,0 +1,632 @@
+###########################################################################
+# LFR - Italy (ITA) — Scripted Effects
+# Powers: Four Pillars Inlay, Fabbriguerra Inlay, Dual-Positive BoP,
+# Mare Nostrum 6-Anchor Scaling, 1-Click Libya Evacuation, DAK Co-op,
+# Elite Historical Division Spawns (Verified LFR Subunits, 0% Navy).
+###########################################################################
+
+### Cyan Dynamic Modifier Tooltip Headers
+ita_larp_regno_change_tt_effect = {
+	custom_effect_tooltip = ita_larp_regno_change_tt
+}
+ita_larp_autarchia_change_tt_effect = {
+	custom_effect_tooltip = ita_larp_autarchia_change_tt
+}
+ita_larp_esercito_change_tt_effect = {
+	custom_effect_tooltip = ita_larp_esercito_change_tt
+}
+ita_larp_aeronautica_change_tt_effect = {
+	custom_effect_tooltip = ita_larp_aeronautica_change_tt
+}
+
+### Game-Start Initialization (called by on_startup)
+ita_larp_setup_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ita_larp_initialized } }
+		set_country_flag = ita_larp_initialized
+
+		# 1. Initialize Il Regno d'Italia DM variables
+		set_variable = { ita_reg_stability = 0 }
+		set_variable = { ita_reg_war_support = 0 }
+		set_variable = { ita_reg_pp_factor = 0 }
+		set_variable = { ita_reg_pp_gain = 0 }
+		set_variable = { ita_reg_research = 0 }
+		set_variable = { ita_reg_compliance = 0 }
+		set_variable = { ita_reg_res_dmg = 0 }
+		set_variable = { ita_reg_garrison = 0 }
+		set_variable = { ita_reg_conscription_factor = 0 }
+		set_variable = { ita_reg_conscription = 0 }
+		set_variable = { ita_reg_cp_gain = 0 }
+		set_variable = { ita_reg_mob_speed = 0 }
+
+		# 2. Initialize IRI & Autarchia DM variables
+		set_variable = { ita_eco_consumer_goods = 0 }
+		set_variable = { ita_eco_buildings_speed = 0 }
+		set_variable = { ita_eco_civ_speed = 0 }
+		set_variable = { ita_eco_mil_speed = 0 }
+		set_variable = { ita_eco_infra_speed = 0 }
+		set_variable = { ita_eco_synth_speed = 0 }
+		set_variable = { ita_eco_factory_output = 0 }
+		set_variable = { ita_eco_eff_cap = 0 }
+		set_variable = { ita_eco_eff_gain = 0 }
+		set_variable = { ita_eco_resources = 0 }
+		set_variable = { ita_eco_fuel_gain = 0 }
+		set_variable = { ita_eco_max_fuel = 0 }
+		set_variable = { ita_eco_pop = 0 }
+
+		# 3. Initialize Regio Esercito DM variables
+		set_variable = { ita_mil_org = 0 }
+		set_variable = { ita_mil_morale = 0 }
+		set_variable = { ita_mil_attack = 0 }
+		set_variable = { ita_mil_defence = 0 }
+		set_variable = { ita_mil_core_defence = 0 }
+		set_variable = { ita_mil_breakthrough = 0 }
+		set_variable = { ita_mil_armor_attack = 0 }
+		set_variable = { ita_mil_armor_defence = 0 }
+		set_variable = { ita_mil_armor_speed = 0 }
+		set_variable = { ita_mil_art_attack = 0 }
+		set_variable = { ita_mil_inf_attack = 0 }
+		set_variable = { ita_mil_inf_defence = 0 }
+		set_variable = { ita_mil_sf_attack = 0 }
+		set_variable = { ita_mil_sf_defence = 0 }
+		set_variable = { ita_mil_sf_cap = 0 }
+		set_variable = { ita_mil_planning_speed = 0 }
+		set_variable = { ita_mil_max_planning = 0 }
+		set_variable = { ita_mil_dig_in = 0 }
+		set_variable = { ita_mil_supply = 0 }
+		set_variable = { ita_mil_speed = 0 }
+		set_variable = { ita_mil_training_time = 0 }
+		set_variable = { ita_mil_xp_factor = 0 }
+		set_variable = { ita_mil_reinforce = 0 }
+
+		# 4. Initialize Regia Aeronautica DM variables
+		set_variable = { ita_air_superiority = 0 }
+		set_variable = { ita_air_cas = 0 }
+		set_variable = { ita_air_cas_present = 0 }
+		set_variable = { ita_air_intercept = 0 }
+		set_variable = { ita_air_agility = 0 }
+		set_variable = { ita_air_attack = 0 }
+		set_variable = { ita_air_defence = 0 }
+		set_variable = { ita_air_range = 0 }
+		set_variable = { ita_air_mission_eff = 0 }
+		set_variable = { ita_air_strat_bombing = 0 }
+		set_variable = { ita_air_ace = 0 }
+		set_variable = { ita_air_night_penalty = 0 }
+		set_variable = { ita_air_accidents = 0 }
+		set_variable = { ita_air_xp = 0 }
+
+		# 5. Initialize Four Pillars Inlay State
+		set_variable = { ita_pillar_savoia = 25 }
+		set_variable = { ita_pillar_pnf = 25 }
+		set_variable = { ita_pillar_iri = 25 }
+		set_variable = { ita_pillar_comando = 25 }
+		set_variable = { ita_patronage_points = 30 }
+
+		# 6. Initialize Fabbriguerra Inlay State
+		set_variable = { ita_fabbriguerra_mode = 4 }
+		set_variable = { ita_iri_contracts_done = 0 }
+		set_variable = { ita_iri_contracts_pct = 0 }
+
+		# 7. Initialize Mare Nostrum Anchor State
+		set_variable = { ita_mn_anchors = 1 }
+
+		# Attach all 7 consolidated dynamic modifiers
+		add_dynamic_modifier = { modifier = ita_larp_regno_dm }
+		add_dynamic_modifier = { modifier = ita_larp_autarchia_dm }
+		add_dynamic_modifier = { modifier = ita_larp_esercito_dm }
+		add_dynamic_modifier = { modifier = ita_larp_aeronautica_dm }
+		add_dynamic_modifier = { modifier = ita_larp_four_pillars_dm }
+		add_dynamic_modifier = { modifier = ita_larp_fabbriguerra_dm }
+		add_dynamic_modifier = { modifier = ita_larp_mare_nostrum_dm }
+
+		# Activate Dual-Positive Balance of Power
+		set_power_balance = {
+			id = ita_larp_power_balance
+			left_side = ita_larp_bop_duce_side
+			right_side = ita_larp_bop_council_side
+			set_value = -0.15
+		}
+
+		ita_larp_recompute_four_pillars_effect = yes
+		ita_larp_apply_fabbriguerra_mode_4 = yes
+		ita_larp_update_mare_nostrum_anchors_effect = yes
+	}
+}
+
+###########################################################################
+# SYSTEM 1: GRAN CONSIGLIO & THE FOUR PILLARS INLAY
+###########################################################################
+ita_larp_recompute_four_pillars_effect = {
+	clamp_variable = { var = ita_pillar_savoia min = 0 max = 100 }
+	clamp_variable = { var = ita_pillar_pnf min = 0 max = 100 }
+	clamp_variable = { var = ita_pillar_iri min = 0 max = 100 }
+	clamp_variable = { var = ita_pillar_comando min = 0 max = 100 }
+	clamp_variable = { var = ita_patronage_points min = 0 max = 100 }
+
+	# Casa Savoia -> Stability (max +6%) & Core Defence (max +5%)
+	set_variable = { ita_fp_stability = ita_pillar_savoia }
+	multiply_variable = { ita_fp_stability = 0.0006 }
+	set_variable = { ita_fp_core_defence = ita_pillar_savoia }
+	multiply_variable = { ita_fp_core_defence = 0.0005 }
+
+	# PNF -> War Support (max +8%) & PP Factor (max +8%)
+	set_variable = { ita_fp_war_support = ita_pillar_pnf }
+	multiply_variable = { ita_fp_war_support = 0.0008 }
+	set_variable = { ita_fp_pp_factor = ita_pillar_pnf }
+	multiply_variable = { ita_fp_pp_factor = 0.0008 }
+
+	# IRI -> Building Speed (max +6%) & Factory Output (max +4%)
+	set_variable = { ita_fp_build_speed = ita_pillar_iri }
+	multiply_variable = { ita_fp_build_speed = 0.0006 }
+	set_variable = { ita_fp_output = ita_pillar_iri }
+	multiply_variable = { ita_fp_output = 0.0004 }
+
+	# Comando Supremo -> Planning Speed (max +10%), CP Gain (max +12%), Org (max +3%)
+	set_variable = { ita_fp_planning = ita_pillar_comando }
+	multiply_variable = { ita_fp_planning = 0.0010 }
+	set_variable = { ita_fp_cp_gain = ita_pillar_comando }
+	multiply_variable = { ita_fp_cp_gain = 0.0012 }
+	set_variable = { ita_fp_org = ita_pillar_comando }
+	multiply_variable = { ita_fp_org = 0.0003 }
+}
+
+ita_larp_invest_savoia_effect = {
+	subtract_from_variable = { ita_patronage_points = 20 }
+	add_to_variable = { ita_pillar_savoia = 20 }
+	add_stability = 0.03
+	ita_larp_bop_shift_council_small = yes
+	ita_larp_recompute_four_pillars_effect = yes
+}
+
+ita_larp_invest_pnf_effect = {
+	subtract_from_variable = { ita_patronage_points = 20 }
+	add_to_variable = { ita_pillar_pnf = 20 }
+	add_war_support = 0.03
+	add_political_power = 30
+	ita_larp_bop_shift_duce_small = yes
+	ita_larp_recompute_four_pillars_effect = yes
+}
+
+ita_larp_invest_iri_effect = {
+	subtract_from_variable = { ita_patronage_points = 20 }
+	add_to_variable = { ita_pillar_iri = 20 }
+	add_political_power = 20
+	ita_larp_bop_shift_council_small = yes
+	ita_larp_recompute_four_pillars_effect = yes
+}
+
+ita_larp_invest_comando_effect = {
+	subtract_from_variable = { ita_patronage_points = 20 }
+	add_to_variable = { ita_pillar_comando = 20 }
+	army_experience = 15
+	add_command_power = 15
+	ita_larp_recompute_four_pillars_effect = yes
+}
+
+### Dual-Positive BoP Shift Helpers
+ita_larp_bop_shift_duce_small = {
+	add_power_balance_value = {
+		id = ita_larp_power_balance
+		value = -0.10
+	}
+}
+ita_larp_bop_shift_duce_medium = {
+	add_power_balance_value = {
+		id = ita_larp_power_balance
+		value = -0.20
+	}
+}
+ita_larp_bop_shift_council_small = {
+	add_power_balance_value = {
+		id = ita_larp_power_balance
+		value = 0.10
+	}
+}
+ita_larp_bop_shift_council_medium = {
+	add_power_balance_value = {
+		id = ita_larp_power_balance
+		value = 0.20
+	}
+}
+
+###########################################################################
+# SYSTEM 2: FABBRIGUERRA LIVE PRODUCTION CONSOLE INLAY
+###########################################################################
+ita_larp_reset_fabbriguerra_vars = {
+	set_variable = { ita_fab_output = 0 }
+	set_variable = { ita_fab_eff_gain = 0 }
+	set_variable = { ita_fab_eff_cap = 0 }
+	set_variable = { ita_fab_mil_speed = 0 }
+	set_variable = { ita_fab_civ_speed = 0 }
+	set_variable = { ita_fab_infra_speed = 0 }
+	set_variable = { ita_fab_airbase_speed = 0 }
+	set_variable = { ita_fab_resources = 0 }
+	set_variable = { ita_fab_inf_atk = 0 }
+	set_variable = { ita_fab_arm_spd = 0 }
+	set_variable = { ita_fab_air_eff = 0 }
+
+	# Permanent IRI Enterprise Contract scaling (+0.75% output & +0.75% eff cap per completed contract, max 8 = +6%)
+	set_temp_variable = { ita_iri_bonus = ita_iri_contracts_done }
+	multiply_temp_variable = { ita_iri_bonus = 0.0075 }
+	add_to_variable = { ita_fab_output = ita_iri_bonus }
+	add_to_variable = { ita_fab_eff_cap = ita_iri_bonus }
+
+	set_variable = { ita_iri_contracts_pct = ita_iri_contracts_done }
+	multiply_variable = { ita_iri_contracts_pct = 12.5 }
+	clamp_variable = { var = ita_iri_contracts_pct min = 0 max = 100 }
+}
+
+# Mode 1: Infantry & Artillery Standardization
+ita_larp_apply_fabbriguerra_mode_1 = {
+	set_variable = { ita_fabbriguerra_mode = 1 }
+	ita_larp_reset_fabbriguerra_vars = yes
+	add_to_variable = { ita_fab_output = 0.05 }
+	add_to_variable = { ita_fab_eff_gain = 0.10 }
+	add_to_variable = { ita_fab_inf_atk = 0.04 }
+}
+
+# Mode 2: Armor & Semoventi Priority
+ita_larp_apply_fabbriguerra_mode_2 = {
+	set_variable = { ita_fabbriguerra_mode = 2 }
+	ita_larp_reset_fabbriguerra_vars = yes
+	add_to_variable = { ita_fab_mil_speed = 0.10 }
+	add_to_variable = { ita_fab_eff_cap = 0.06 }
+	add_to_variable = { ita_fab_arm_spd = 0.05 }
+}
+
+# Mode 3: Serie 5 Airframe Surge
+ita_larp_apply_fabbriguerra_mode_3 = {
+	set_variable = { ita_fabbriguerra_mode = 3 }
+	ita_larp_reset_fabbriguerra_vars = yes
+	add_to_variable = { ita_fab_output = 0.04 }
+	add_to_variable = { ita_fab_airbase_speed = 0.25 }
+	add_to_variable = { ita_fab_air_eff = 0.05 }
+}
+
+# Mode 4: Autarchia & Civilian Infrastructure
+ita_larp_apply_fabbriguerra_mode_4 = {
+	set_variable = { ita_fabbriguerra_mode = 4 }
+	ita_larp_reset_fabbriguerra_vars = yes
+	add_to_variable = { ita_fab_civ_speed = 0.10 }
+	add_to_variable = { ita_fab_infra_speed = 0.15 }
+	add_to_variable = { ita_fab_resources = 0.10 }
+}
+
+ita_larp_refresh_fabbriguerra_effect = {
+	if = {
+		limit = { check_variable = { ita_fabbriguerra_mode = 1 } }
+		ita_larp_apply_fabbriguerra_mode_1 = yes
+	}
+	else_if = {
+		limit = { check_variable = { ita_fabbriguerra_mode = 2 } }
+		ita_larp_apply_fabbriguerra_mode_2 = yes
+	}
+	else_if = {
+		limit = { check_variable = { ita_fabbriguerra_mode = 3 } }
+		ita_larp_apply_fabbriguerra_mode_3 = yes
+	}
+	else = {
+		ita_larp_apply_fabbriguerra_mode_4 = yes
+	}
+}
+
+###########################################################################
+# SYSTEM 4: MARE NOSTRUM 6-ANCHOR SCALING, DAK CO-OP & 1-CLICK LIBYA EVACUATION
+###########################################################################
+ita_larp_update_mare_nostrum_anchors_effect = {
+	set_variable = { ita_mn_anchors = 0 }
+	# 1. Rome / Lazio (111)
+	if = { limit = { controls_state = 111 } add_to_variable = { ita_mn_anchors = 1 } }
+	# 2. Central Albania / Tirana (306)
+	if = { limit = { controls_state = 306 } add_to_variable = { ita_mn_anchors = 1 } }
+	# 3. Malta (169)
+	if = { limit = { controls_state = 169 } add_to_variable = { ita_mn_anchors = 1 } }
+	# 4. Alexandria or Cairo (72 / 69)
+	if = { limit = { OR = { controls_state = 72 controls_state = 69 } } add_to_variable = { ita_mn_anchors = 1 } }
+	# 5. Suez (87)
+	if = { limit = { controls_state = 87 } add_to_variable = { ita_mn_anchors = 1 } }
+	# 6. Athens or Crete (12 / 53)
+	if = { limit = { OR = { controls_state = 12 controls_state = 53 } } add_to_variable = { ita_mn_anchors = 1 } }
+	# Bonus anchors (Tunisia 36 or Gibraltar 363) can fill any missing slot up to max 6
+	if = { limit = { controls_state = 36 } add_to_variable = { ita_mn_anchors = 1 } }
+	if = { limit = { controls_state = 363 } add_to_variable = { ita_mn_anchors = 1 } }
+
+	clamp_variable = { var = ita_mn_anchors min = 0 max = 6 }
+
+	set_variable = { ita_mn_pp = ita_mn_anchors }
+	multiply_variable = { ita_mn_pp = 0.015 }
+	set_variable = { ita_mn_ws = ita_mn_anchors }
+	multiply_variable = { ita_mn_ws = 0.01 }
+	set_variable = { ita_mn_res = ita_mn_anchors }
+	multiply_variable = { ita_mn_res = 0.015 }
+	set_variable = { ita_mn_supply = ita_mn_anchors }
+	multiply_variable = { ita_mn_supply = -0.01 }
+	set_variable = { ita_mn_output = ita_mn_anchors }
+	multiply_variable = { ita_mn_output = 0.01 }
+}
+
+ita_larp_grant_dak_coop_effect = {
+	add_timed_idea = {
+		idea = ita_larp_dak_mediterranean_coop
+		days = 180
+	}
+	if = {
+		limit = {
+			is_in_faction_with = GER
+			GER = { exists = yes }
+		}
+		GER = {
+			add_timed_idea = {
+				idea = ita_larp_dak_mediterranean_coop
+				days = 180
+			}
+		}
+	}
+}
+
+ita_larp_evacuate_libya_effect = {
+	set_country_flag = ita_larp_libya_evacuated
+	# Salvage military & civilian industrial machinery from Libya to Northern Italy
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 91
+				state = 565
+				state = 84
+				state = 82
+				state = 81
+				state = 77
+				state = 75
+				state = 11
+			}
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ita_larp_quarta_sponda_state } }
+			remove_dynamic_modifier = { modifier = ita_larp_quarta_sponda_state }
+		}
+		add_dynamic_modifier = {
+			modifier = ita_larp_libya_evacuated_state
+			days = 180
+		}
+		damage_building = { type = infrastructure damage = 2 }
+	}
+	if = {
+		limit = { 91 = { is_controlled_by = ITA arms_factory > 1 } }
+		91 = { remove_building = { type = arms_factory level = 2 } }
+	}
+	if = {
+		limit = { 77 = { is_controlled_by = ITA arms_factory > 1 } }
+		77 = { remove_building = { type = arms_factory level = 2 } }
+	}
+	if = {
+		limit = { 91 = { is_controlled_by = ITA industrial_complex > 1 } }
+		91 = { remove_building = { type = industrial_complex level = 2 } }
+	}
+	# Rebuild salvaged machinery in safe Northern Italian industrial triangle
+	106 = {
+		add_extra_state_shared_building_slots = 3
+		add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+	107 = {
+		add_extra_state_shared_building_slots = 3
+		add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+	109 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+	add_timed_idea = {
+		idea = ita_larp_libya_evacuation_retooling
+		days = 180
+	}
+	add_equipment_to_stockpile = {
+		type = motorised_equipment
+		amount = 400
+		producer = ITA
+	}
+	add_equipment_to_stockpile = {
+		type = infantry_weapon_1_equipment
+		amount = 2500
+		producer = ITA
+	}
+}
+
+###########################################################################
+# HISTORICAL ELITE DIVISION SPAWN HELPERS (Verified LFR Subunits!)
+###########################################################################
+ita_larp_spawn_ariete_division = {
+	if = {
+		limit = { NOT = { has_template = "Divisione Corazzata Ariete" } }
+		division_template = {
+			name = "Divisione Corazzata Ariete"
+			is_locked = no
+			regiments = {
+				medium_tank_battalion = { x = 0 y = 0 }
+				medium_tank_battalion = { x = 0 y = 1 }
+				medium_tank_battalion = { x = 0 y = 2 }
+				medium_tank_battalion = { x = 0 y = 3 }
+				motorised = { x = 1 y = 0 }
+				motorised = { x = 1 y = 1 }
+				motorised = { x = 1 y = 2 }
+				motorised = { x = 1 y = 3 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				armored_car_recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 106 }
+		106 = {
+			create_unit = {
+				division = "name = \"132a Divisione Corazzata 'Ariete'\" division_template = \"Divisione Corazzata Ariete\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"132a Divisione Corazzata 'Ariete'\" division_template = \"Divisione Corazzata Ariete\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+}
+
+ita_larp_spawn_folgore_division = {
+	if = {
+		limit = { NOT = { has_template = "Divisione Paracadutisti Folgore" } }
+		division_template = {
+			name = "Divisione Paracadutisti Folgore"
+			is_locked = no
+			regiments = {
+				shocktrooper_battalion = { x = 0 y = 0 }
+				shocktrooper_battalion = { x = 0 y = 1 }
+				shocktrooper_battalion = { x = 0 y = 2 }
+				shocktrooper_battalion = { x = 1 y = 0 }
+				shocktrooper_battalion = { x = 1 y = 1 }
+				shocktrooper_battalion = { x = 1 y = 2 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 111 }
+		111 = {
+			create_unit = {
+				division = "name = \"185a Divisione Paracadutisti 'Folgore'\" division_template = \"Divisione Paracadutisti Folgore\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"185a Divisione Paracadutisti 'Folgore'\" division_template = \"Divisione Paracadutisti Folgore\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+}
+
+ita_larp_spawn_alpini_division = {
+	if = {
+		limit = { NOT = { has_template = "Divisione Alpina Julia" } }
+		division_template = {
+			name = "Divisione Alpina Julia"
+			is_locked = no
+			regiments = {
+				mountaineer_battalion = { x = 0 y = 0 }
+				mountaineer_battalion = { x = 0 y = 1 }
+				mountaineer_battalion = { x = 0 y = 2 }
+				mountaineer_battalion = { x = 1 y = 0 }
+				mountaineer_battalion = { x = 1 y = 1 }
+				mountaineer_battalion = { x = 1 y = 2 }
+				pack_artillery_battalion = { x = 2 y = 0 }
+				pack_artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 116 }
+		116 = {
+			create_unit = {
+				division = "name = \"3a Divisione Alpina 'Julia'\" division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.70 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"3a Divisione Alpina 'Julia'\" division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.70 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+}
+
+ita_larp_spawn_bersaglieri_division = {
+	if = {
+		limit = { NOT = { has_template = "Divisione Celere Bersaglieri" } }
+		division_template = {
+			name = "Divisione Celere Bersaglieri"
+			is_locked = no
+			regiments = {
+				motorised = { x = 0 y = 0 }
+				motorised = { x = 0 y = 1 }
+				motorised = { x = 0 y = 2 }
+				motorised = { x = 1 y = 0 }
+				motorised = { x = 1 y = 1 }
+				motorised = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+				artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				motorised_recon_support = { x = 0 y = 0 }
+				engineers_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 109 }
+		109 = {
+			create_unit = {
+				division = "name = \"3a Divisione Celere 'Principe Amedeo'\" division_template = \"Divisione Celere Bersaglieri\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"3a Divisione Celere 'Principe Amedeo'\" division_template = \"Divisione Celere Bersaglieri\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = ITA
+			}
+		}
+	}
+}
+
+ita_larp_spawn_blackshirt_legion = {
+	if = {
+		limit = { NOT = { has_template = "Battaglioni M Camicie Nere" } }
+		division_template = {
+			name = "Battaglioni M Camicie Nere"
+			is_locked = no
+			regiments = {
+				infantry_battalion = { x = 0 y = 0 }
+				infantry_battalion = { x = 0 y = 1 }
+				infantry_battalion = { x = 0 y = 2 }
+				blackshirt_assault_regimental = { x = 1 y = 0 }
+				blackshirt_assault_regimental = { x = 1 y = 1 }
+				blackshirt_assault_regimental = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	capital_scope = {
+		create_unit = {
+			division = "name = \"1a Divisione Corazzata M 'Camicie Nere'\" division_template = \"Battaglioni M Camicie Nere\" start_experience_factor = 0.60 start_equipment_factor = 1.0"
+			owner = ITA
+		}
+	}
+}

@@ -1,0 +1,46 @@
+###########################################################################
+# LFR - Italy (ITA) — On-Actions
+# Startup initialization, monthly patronage/anchor tick, clean early-war refund
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			ITA = {
+				ita_larp_setup_effect = yes
+			}
+		}
+	}
+
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = { has_country_flag = ita_larp_initialized }
+				add_to_variable = { ita_patronage_points = 10 }
+				ita_larp_recompute_four_pillars_effect = yes
+				ita_larp_update_mare_nostrum_anchors_effect = yes
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = ITA
+						FROM = { tag = ITA }
+					}
+				}
+				ITA = {
+					if = {
+						limit = { has_country_flag = ita_missiolini_peace_contract_active }
+						clr_country_flag = ita_missiolini_peace_contract_active
+						add_political_power = 50
+						army_experience = 25
+					}
+					ita_larp_update_mare_nostrum_anchors_effect = yes
+				}
+			}
+		}
+	}
+}

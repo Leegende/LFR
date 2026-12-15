@@ -1,0 +1,553 @@
+###########################################################################
+# LFR - Italy (ITA) — 6 Historical Non-Naval Mediterranean Raids
+# Mirrors verified LFR_SOV_raids.txt & LFR_GER_raids.txt (HOI4 1.20)
+# Categories: paratrooper_raids & air_raids ONLY (0% Navy!)
+###########################################################################
+
+types = {
+	### 1. Operation C3 / Herkules — Folgore Paratrooper Drop on Malta (169 / 14394)
+	ITA_raid_malta_c3 = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			169 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_malta_c3
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 14394 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+						damage_building = { type = coastal_bunker damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = coastal_bunker damage = 3 }
+						damage_building = { type = anti_air_building damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 air_experience = 15 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = air_base damage = 5 }
+						damage_building = { type = coastal_bunker damage = 4 }
+						damage_building = { type = anti_air_building damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { army_experience = 40 air_experience = 25 add_command_power = 25 }
+				}
+			}
+		}
+	}
+
+	### 2. X MAS Sabotage Strike on Alexandria Depots (72 / 3668)
+	ITA_raid_alexandria_mas = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			72 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_alexandria_mas
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 3668 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.30 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -45000 }
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -75000 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+						damage_building = { type = fuel_silo damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 30 add_war_support = 0.03 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -100000 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = fuel_silo damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { army_experience = 45 add_war_support = 0.05 add_command_power = 25 }
+				}
+			}
+		}
+	}
+
+	### 3. Compagnie Auto-Avio Sahariane Deep Desert Raid on El Alamein (578 / 2850)
+	ITA_raid_sahariana_alamein = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			578 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_sahariana
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 2850 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+						damage_building = { type = radar_station damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = radar_station damage = 3 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { army_experience = 40 add_command_power = 25 }
+				}
+			}
+		}
+	}
+
+	### 4. Suez Canal Strategic Air Strike (87 / 3305)
+	ITA_raid_suez_canal = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 14 }
+		command_power = 20
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			87 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_suez_air
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 3305 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 40 }
+			}
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.74
+				air_superiority = { reference = 1 weight = 0.45 start_weight = -0.30 }
+				anti_air = { reference = 5 weight = -0.10 }
+				interception = { reference = 400 weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 12 }
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -40000 }
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -70000 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { air_experience = 30 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_country = { add_fuel = -100000 }
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = air_base damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { air_experience = 45 add_war_support = 0.04 }
+				}
+			}
+		}
+	}
+
+	### 5. Piaggio P.108 Long-Range Bomber Raid on Gibraltar (363 / 11417)
+	ITA_raid_gibraltar_p108 = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_airfield_raid
+		ai_will_do = { base = 12 }
+		command_power = 20
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			363 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_gibraltar
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 11417 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { strategic_bomber tactical_bomber }
+				amount = { min = 30 }
+			}
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.72
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.30 }
+				anti_air = { reference = 5 weight = -0.10 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_damage_units = { plane_loss = 10 }
+					raid_add_unit_experience = 0.05
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+						damage_building = { type = radar_station damage = 1 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = anti_air_building damage = 2 }
+						damage_building = { type = radar_station damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { air_experience = 35 add_war_support = 0.03 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = air_base damage = 5 }
+						damage_building = { type = bunker damage = 3 }
+						damage_building = { type = anti_air_building damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { air_experience = 50 add_war_support = 0.05 add_political_power = 40 }
+				}
+			}
+		}
+	}
+
+	### 6. Folgore Airborne Drop on Crete (53 / 13649)
+	ITA_raid_crete_folgore = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = ITA }
+		fire_only_once = yes
+
+		show_target = {
+			53 = { controller = { has_war_with = ITA } }
+		}
+
+		available = {
+			has_completed_focus = ita_raid_crete_drop
+			has_tech = special_forces_equipment_technology
+		}
+
+		launchable = { has_war = yes }
+
+		target_type = { province = 13649 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+
+		essential_equipment = {
+			transport_plane_equipment = 5
+		}
+
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.05 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+						damage_building = { type = coastal_bunker damage = 2 }
+					}
+				}
+				actor_effects = { raid_add_unit_experience = 0.15 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 60 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = coastal_bunker damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 25 air_experience = 15 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = ita_larp_raid_disrupted_state days = 90 }
+						damage_building = { type = air_base damage = 5 }
+						damage_building = { type = coastal_bunker damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { army_experience = 40 add_command_power = 25 }
+				}
+			}
+		}
+	}
+}

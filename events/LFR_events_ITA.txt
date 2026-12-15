@@ -1,0 +1,612 @@
+###########################################################################
+# LFR - Italy (ITA) — Historical & 3-Plan Theater Operation Events
+# Namespace: lfr_ita (30 events, all 6 theater operations include Plan A/B/C + 100% PP Refund!)
+###########################################################################
+add_namespace = lfr_ita
+
+### 1. Session of the Grand Council (ita_convene_grand_council)
+country_event = {
+	id = lfr_ita.1
+	title = lfr_ita.1.t
+	desc = lfr_ita.1.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.1.a
+		ita_larp_bop_shift_duce_small = yes
+		add_war_support = 0.04
+		add_political_power = 35
+	}
+	option = {
+		name = lfr_ita.1.b
+		ita_larp_bop_shift_council_small = yes
+		add_stability = 0.05
+		add_to_variable = { ita_patronage_points = 15 }
+	}
+}
+
+### 2. The Fate of Il Duce (ita_defy_the_duce)
+country_event = {
+	id = lfr_ita.2
+	title = lfr_ita.2.t
+	desc = lfr_ita.2.d
+	picture = GFX_report_event_fascist_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.2.a
+		add_war_support = 0.05
+		add_political_power = 40
+	}
+	option = {
+		name = lfr_ita.2.b
+		add_stability = 0.08
+		add_to_variable = { ita_pillar_savoia = 15 }
+		ita_larp_recompute_four_pillars_effect = yes
+	}
+}
+
+### 3. Affirmation of the Lateran Accord (ita_lateran_accord)
+country_event = {
+	id = lfr_ita.3
+	title = lfr_ita.3.t
+	desc = lfr_ita.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.3.a
+		add_stability = 0.04
+		add_political_power = 30
+	}
+}
+
+### 4. EUR 42 Architecture Exposition (ita_roma_eur)
+country_event = {
+	id = lfr_ita.4
+	title = lfr_ita.4.t
+	desc = lfr_ita.4.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.4.a
+		111 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	option = {
+		name = lfr_ita.4.b
+		add_political_power = 75
+		add_war_support = 0.05
+	}
+}
+
+### 5. Triumph at the Colosseum (ita_colosseum_triumph)
+country_event = {
+	id = lfr_ita.5
+	title = lfr_ita.5.t
+	desc = lfr_ita.5.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.5.a
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_command_power = 25
+	}
+}
+
+### 6. German State Visit in Rome (ita_rome_berlin_axis)
+country_event = {
+	id = lfr_ita.6
+	title = lfr_ita.6.t
+	desc = lfr_ita.6.d
+	picture = GFX_report_event_german_italian_pact
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.6.a
+		add_political_power = 50
+		add_tech_bonus = { name = lfr_ita.6 bonus = 0.75 uses = 1 category = industry }
+	}
+}
+
+### 7. The Pact of Steel (ita_pact_of_steel)
+country_event = {
+	id = lfr_ita.7
+	title = lfr_ita.7.t
+	desc = lfr_ita.7.d
+	picture = GFX_report_event_german_italian_pact
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.7.a
+		add_ideas = ita_larp_axis_joint_command
+		army_experience = 25
+	}
+	option = {
+		name = lfr_ita.7.b
+		add_ideas = ita_larp_autonomous_latin_bloc
+		add_political_power = 50
+	}
+}
+
+### 8. Crown of Albania (ita_albanian_protectorate)
+country_event = {
+	id = lfr_ita.8
+	title = lfr_ita.8.t
+	desc = lfr_ita.8.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.8.a
+		if = { limit = { controls_state = 306 } 306 = { add_compliance = 20 } }
+		if = { limit = { controls_state = 424 } 424 = { add_compliance = 20 } }
+		add_political_power = 35
+	}
+	option = {
+		name = lfr_ita.8.b
+		add_manpower = 40000
+		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = ITA }
+	}
+}
+
+### 9. Claims on Savoy and Corsica (ita_alpine_front_france)
+country_event = {
+	id = lfr_ita.9
+	title = lfr_ita.9.t
+	desc = lfr_ita.9.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.9.a
+		add_war_support = 0.04
+		army_experience = 20
+	}
+}
+
+### 10. Settlement of the Adriatic (ita_dalmatian_governorate / ita_croatian_client)
+country_event = {
+	id = lfr_ita.10
+	title = lfr_ita.10.t
+	desc = lfr_ita.10.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.10.a
+		add_political_power = 40
+		add_stability = 0.04
+	}
+}
+
+### 11. Triumph of Hellas (ita_triumph_greece)
+country_event = {
+	id = lfr_ita.11
+	title = lfr_ita.11.t
+	desc = lfr_ita.11.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.11.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+### 12. Marshal Italo Balbo Takes Command (ita_empower_balbo)
+country_event = {
+	id = lfr_ita.12
+	title = lfr_ita.12.t
+	desc = lfr_ita.12.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.12.a
+		air_experience = 25
+		add_to_variable = { ita_patronage_points = 20 }
+	}
+}
+
+### 13. Dino Grandi's Constitutional Charter (ita_empower_grandi)
+country_event = {
+	id = lfr_ita.13
+	title = lfr_ita.13.t
+	desc = lfr_ita.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.13.a
+		add_stability = 0.05
+		add_to_variable = { ita_patronage_points = 20 }
+	}
+}
+
+### 14. Via Panisperna Boys Retained in Rome (ita_via_panisperna)
+country_event = {
+	id = lfr_ita.14
+	title = lfr_ita.14.t
+	desc = lfr_ita.14.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.14.a
+		add_tech_bonus = { name = lfr_ita.14 bonus = 1.0 uses = 1 category = electronics }
+		add_political_power = 35
+	}
+}
+
+### 15. Campini-Caproni Jet Flight over Guidonia (ita_campini_caproni_jet)
+country_event = {
+	id = lfr_ita.15
+	title = lfr_ita.15.t
+	desc = lfr_ita.15.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.15.a
+		air_experience = 35
+		add_war_support = 0.04
+	}
+}
+
+### 16. Libyan Factory Evacuation Completed (ita_decision_evacuate_libya)
+country_event = {
+	id = lfr_ita.16
+	title = lfr_ita.16.t
+	desc = lfr_ita.16.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.16.a
+		add_stability = 0.04
+		army_experience = 20
+	}
+}
+
+### 17. Triumph of Africa — Tripoli Parade (ita_triumph_tripoli)
+country_event = {
+	id = lfr_ita.17
+	title = lfr_ita.17.t
+	desc = lfr_ita.17.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.17.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+### 18. Pax Mediterranea — Victory Parade in Rome (ita_pax_mediterranea)
+country_event = {
+	id = lfr_ita.18
+	title = lfr_ita.18.t
+	desc = lfr_ita.18.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.18.a
+		add_stability = 0.10
+		add_war_support = 0.10
+		add_political_power = 100
+	}
+}
+
+###########################################################################
+# 6 x 3-PLAN HISTORICAL THEATER OPERATION EVENTS (Plan A / B / C + D Refund!)
+###########################################################################
+
+### 21. Operazione Sonnenblume (Tobruk 396 & Cyrenaica 79)
+country_event = {
+	id = lfr_ita.21
+	title = lfr_ita.21.t
+	desc = lfr_ita.21.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+
+	# Plan A: Armored Spearhead
+	option = {
+		name = lfr_ita.21.a
+		77 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		75 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		add_fuel = 10000
+	}
+	# Plan B: Tactical Air & Artillery Assault
+	option = {
+		name = lfr_ita.21.b
+		77 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		75 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		air_experience = 20
+	}
+	# Plan C: Fortified Desert Logistics
+	option = {
+		name = lfr_ita.21.c
+		77 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		75 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		army_experience = 20
+	}
+	# Option D: Postpone & 100% PP Refund
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+### 22. Operazione Teseo (Gazala & El Alamein 578)
+country_event = {
+	id = lfr_ita.22
+	title = lfr_ita.22.t
+	desc = lfr_ita.22.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.22.a
+		396 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		79 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		add_fuel = 10000
+	}
+	option = {
+		name = lfr_ita.22.b
+		396 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		79 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		air_experience = 20
+	}
+	option = {
+		name = lfr_ita.22.c
+		396 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		79 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		army_experience = 20
+	}
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+### 23. Operazione Aida (Alexandria 72 & Cairo 69)
+country_event = {
+	id = lfr_ita.23
+	title = lfr_ita.23.t
+	desc = lfr_ita.23.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.23.a
+		578 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		add_fuel = 15000
+	}
+	option = {
+		name = lfr_ita.23.b
+		578 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		air_experience = 25
+	}
+	option = {
+		name = lfr_ita.23.c
+		578 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		army_experience = 25
+	}
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+### 24. Operazione C3 / Herkules (Malta 169)
+country_event = {
+	id = lfr_ita.24
+	title = lfr_ita.24.t
+	desc = lfr_ita.24.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.24.a
+		29 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		505 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ITA }
+	}
+	option = {
+		name = lfr_ita.24.b
+		29 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		505 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		air_experience = 25
+	}
+	option = {
+		name = lfr_ita.24.c
+		29 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		505 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		army_experience = 25
+	}
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+### 25. Operazione Grecia (Epirus 25 & Attica 12)
+country_event = {
+	id = lfr_ita.25
+	title = lfr_ita.25.t
+	desc = lfr_ita.25.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.25.a
+		306 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		424 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 90 } }
+		army_experience = 20
+	}
+	option = {
+		name = lfr_ita.25.b
+		306 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		424 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 90 } }
+		air_experience = 20
+	}
+	option = {
+		name = lfr_ita.25.c
+		306 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		424 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 90 } }
+		add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 60 producer = ITA }
+	}
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+### 26. Linea Gustav & Monte Cassino (Lazio 111 & Abruzzo 438)
+country_event = {
+	id = lfr_ita.26
+	title = lfr_ita.26.t
+	desc = lfr_ita.26.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.26.a
+		111 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 120 } }
+		438 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_a_state days = 120 } }
+		army_experience = 20
+	}
+	option = {
+		name = lfr_ita.26.b
+		111 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 120 } }
+		438 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_b_state days = 120 } }
+		air_experience = 20
+	}
+	option = {
+		name = lfr_ita.26.c
+		111 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 120 } }
+		438 = { add_dynamic_modifier = { modifier = ita_larp_op_plan_c_state days = 120 } }
+		add_timed_idea = { idea = ita_larp_gustav_fortress_readiness days = 180 }
+	}
+	option = {
+		name = lfr_ita.op_refund
+		add_political_power = 25
+	}
+}
+
+###########################################################################
+# DIPLOMATIC & SYSTEM MILESTONE EVENTS (30..36)
+###########################################################################
+
+### 30. Corpo Truppe Volontarie Dispatched to Spain
+country_event = {
+	id = lfr_ita.30
+	title = lfr_ita.30.t
+	desc = lfr_ita.30.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.30.a
+		army_experience = 15
+		air_experience = 10
+	}
+}
+
+### 31. Ploesti and Danube Fuel Accord
+country_event = {
+	id = lfr_ita.31
+	title = lfr_ita.31.t
+	desc = lfr_ita.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.31.a
+		add_fuel = 10000
+	}
+}
+
+### 32. German Technical Mission in Turin
+country_event = {
+	id = lfr_ita.32
+	title = lfr_ita.32.t
+	desc = lfr_ita.32.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.32.a
+		add_political_power = 25
+		army_experience = 15
+	}
+}
+
+### 33. The Sicilian Question Resolved
+country_event = {
+	id = lfr_ita.33
+	title = lfr_ita.33.t
+	desc = lfr_ita.33.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.33.a
+		add_stability = 0.04
+	}
+}
+
+### 34. Missiolini Strategic Contract Completed
+country_event = {
+	id = lfr_ita.34
+	title = lfr_ita.34.t
+	desc = lfr_ita.34.d
+	picture = GFX_report_event_fascist_speech
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.34.a
+		add_political_power = 25
+		add_to_variable = { ita_patronage_points = 15 }
+	}
+}
+
+### 35. IRI Enterprise Milestone Achieved
+country_event = {
+	id = lfr_ita.35
+	title = lfr_ita.35.t
+	desc = lfr_ita.35.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.35.a
+		add_political_power = 50
+		106 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+	}
+}
+
+### 36. Suez Canal Secured
+country_event = {
+	id = lfr_ita.36
+	title = lfr_ita.36.t
+	desc = lfr_ita.36.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = lfr_ita.36.a
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}

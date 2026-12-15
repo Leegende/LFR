@@ -1,0 +1,124 @@
+###########################################################################
+# LFR - Italy (ITA) — Dual-Positive Balance of Power (Il Duce <-> Gran Consiglio)
+# ZERO civil-war loss trap, ZERO severe penalties on either side!
+# Left  (-1.0..0): Il Duce & PNF Regime (PP, War Support, Compliance, Factory Output)
+# Right (0..+1.0): Gran Consiglio & Technocrats (Stability, Research, Efficiency, Planning)
+###########################################################################
+ita_larp_power_balance = {
+	initial_value = -0.15
+	left_side = ita_larp_bop_duce_side
+	right_side = ita_larp_bop_council_side
+	decision_category = ita_larp_gran_consiglio_category
+
+	### Center: Balanced Regime Equilibrium
+	range = {
+		id = ita_larp_bop_equilibrium_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.04
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Il Duce & PNF Regime (Mobilization, Output, Compliance & Will)
+	side = {
+		id = ita_larp_bop_duce_side
+		icon = GFX_bop_ITA_mussolini_side
+
+		range = {
+			id = ita_larp_bop_duce_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				war_support_factor = 0.06
+				industrial_capacity_factory = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ita_larp_bop_duce_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.15
+				war_support_factor = 0.10
+				industrial_capacity_factory = 0.07
+				mobilization_speed = 0.15
+				compliance_growth = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ita_larp_bop_duce_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.20
+				war_support_factor = 0.14
+				industrial_capacity_factory = 0.10
+				mobilization_speed = 0.20
+				compliance_growth = 0.12
+				army_attack_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Gran Consiglio & Technocrats (Stability, Research, Efficiency & Planning)
+	side = {
+		id = ita_larp_bop_council_side
+		icon = GFX_bop_ITA_grand_council_side
+
+		range = {
+			id = ita_larp_bop_council_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				stability_factor = 0.08
+				research_speed_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ita_larp_bop_council_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				stability_factor = 0.12
+				research_speed_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				planning_speed = 0.10
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = ita_larp_bop_council_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				stability_factor = 0.15
+				research_speed_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.14
+				production_factory_max_efficiency_factor = 0.08
+				planning_speed = 0.15
+				command_power_gain_mult = 0.15
+				army_org_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

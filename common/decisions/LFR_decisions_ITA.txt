@@ -1,0 +1,610 @@
+###########################################################################
+# LFR - Italy (ITA) — All 7 Decision Categories Implemented
+# 1. Gran Consiglio & 0-PP Tactical BoP Surges
+# 2. 8 IRI Enterprise Contracts (drive Fabbriguerra Inlay gauge 0/8 -> 8/8!)
+# 3. Missiolini 2.0 (4 Win-Win Strategic Contracts, ZERO penalties!)
+# 4. Mare Nostrum Theater Board (6 x 3-Plan Historical Operations)
+# 5. Quarta Sponda: 1-Click Libya Evacuation + 3 AGIP Desert Drilling Sites
+# 6. Italianisation Bureaus (6 Mediterranean & Balkan territories)
+# 7. MINCULPOP / Istituto LUCE Propaganda Campaigns (4 posters)
+###########################################################################
+
+### 1. GRAN CONSIGLIO & 0-PP TACTICAL BOP SURGES
+ita_larp_gran_consiglio_category = {
+	ita_larp_bop_rally_duce = {
+		icon = GFX_decision_category_generic_fascism
+		cost = 0
+		days_re_enable = 150
+		available = { NOT = { has_country_flag = ita_bop_surge_cd } }
+		complete_effect = {
+			ita_larp_bop_shift_duce_medium = yes
+			add_timed_idea = { idea = ita_larp_bop_surge_duce_mobilize days = 120 }
+			hidden_effect = { set_country_flag = { flag = ita_bop_surge_cd days = 150 value = 1 } }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_larp_bop_convene_technocrats = {
+		icon = GFX_decision_category_generic_industry
+		cost = 0
+		days_re_enable = 150
+		available = { NOT = { has_country_flag = ita_bop_surge_cd } }
+		complete_effect = {
+			ita_larp_bop_shift_council_medium = yes
+			add_timed_idea = { idea = ita_larp_bop_surge_council_reform days = 120 }
+			hidden_effect = { set_country_flag = { flag = ita_bop_surge_cd days = 150 value = 1 } }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_larp_bop_comando_staff_directive = {
+		icon = GFX_decision_generic_army_support
+		cost = 0
+		days_re_enable = 150
+		available = { NOT = { has_country_flag = ita_bop_surge_cd } }
+		complete_effect = {
+			add_command_power = 25
+			add_timed_idea = { idea = ita_larp_bop_surge_command_focus days = 120 }
+			hidden_effect = { set_country_flag = { flag = ita_bop_surge_cd days = 150 value = 1 } }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	ita_larp_grant_patronage_grant = {
+		icon = GFX_decision_category_generic_political_actions
+		cost = 35
+		days_re_enable = 90
+		available = {
+			has_country_flag = ita_larp_four_pillars_unlocked
+			check_variable = { ita_patronage_points < 85 }
+		}
+		complete_effect = {
+			add_to_variable = { ita_patronage_points = 25 }
+			ita_larp_recompute_four_pillars_effect = yes
+			custom_effect_tooltip = ita_larp_add_patronage_25_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+### 2. 8 IRI ENTERPRISE CONTRACTS (Drops Real LFR Buildings + Powers Fabbriguerra Gauge!)
+ita_larp_iri_contracts_category = {
+	ita_iri_contract_1_mirafiori = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 106 }
+		remove_effect = {
+			106 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ita_larp_fiat_armor_org = { add_mio_funds = 400 }
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ita_iri_contract_2_breda_sesto = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 107 }
+		remove_effect = {
+			107 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ita_larp_breda_org = { add_mio_funds = 400 }
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ita_iri_contract_3_ilva_cornigliano = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 437 }
+		remove_effect = {
+			437 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 60 }
+			}
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 11 }
+	}
+
+	ita_iri_contract_4_marghera_alum = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 109 }
+		remove_effect = {
+			109 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_resource = { type = aluminium amount = 60 }
+			}
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+			if = {
+				limit = { check_variable = { ita_iri_contracts_done = 4 } }
+				country_event = { id = lfr_ita.35 days = 1 }
+			}
+		}
+		ai_will_do = { factor = 11 }
+	}
+
+	ita_iri_contract_5_macchi_varese = {
+		icon = GFX_decision_generic_air
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 107 }
+		remove_effect = {
+			107 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ita_larp_macchi_org = { add_mio_funds = 500 }
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ita_iri_contract_6_pomigliano_aero = {
+		icon = GFX_decision_generic_air
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 114 }
+		remove_effect = {
+			114 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:ita_larp_fiat_aviazione_org = { add_mio_funds = 500 }
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 11 }
+	}
+
+	ita_iri_contract_7_terni_hydro = {
+		icon = GFX_decision_category_generic_industry
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 439 }
+		remove_effect = {
+			439 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_iri_contract_8_bari_anic = {
+		icon = GFX_decision_category_generic_industry
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 115 }
+		remove_effect = {
+			115 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			}
+			add_fuel = 15000
+			add_to_variable = { ita_iri_contracts_done = 1 }
+			ita_larp_refresh_fabbriguerra_effect = yes
+			custom_effect_tooltip = ita_larp_iri_contract_progress_tt
+			if = {
+				limit = { check_variable = { ita_iri_contracts_done = 8 } }
+				country_event = { id = lfr_ita.35 days = 1 }
+			}
+		}
+		ai_will_do = { factor = 11 }
+	}
+}
+
+### 3. MISSIOLINI 2.0 — WIN-WIN PLAYER-CHOSEN STRATEGIC CONTRACTS (ZERO PENALTIES!)
+ita_larp_missiolini_category = {
+	ita_missiolini_industrial_quota = {
+		icon = GFX_decision_category_ITA_missiolinis
+		cost = 25
+		fire_only_once = yes
+		available = {
+			num_of_factories > 124
+		}
+		complete_effect = {
+			add_political_power = 75
+			add_ideas = ita_larp_missiolini_industrial_prize
+			106 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			country_event = { id = lfr_ita.34 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	ita_missiolini_army_readiness = {
+		icon = GFX_decision_generic_army_support
+		cost = 25
+		fire_only_once = yes
+		available = {
+			num_of_military_factories > 44
+		}
+		complete_effect = {
+			army_experience = 40
+			add_ideas = ita_larp_missiolini_army_prize
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ITA }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 150 producer = ITA }
+			country_event = { id = lfr_ita.34 days = 1 }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	ita_missiolini_air_armada = {
+		icon = GFX_decision_generic_air
+		cost = 25
+		fire_only_once = yes
+		available = {
+			has_deployed_air_force_size = { size > 799 }
+		}
+		complete_effect = {
+			air_experience = 40
+			add_ideas = ita_larp_missiolini_air_prize
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 120 producer = ITA }
+			country_event = { id = lfr_ita.34 days = 1 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	ita_missiolini_african_bastion = {
+		icon = GFX_decision_category_ITA_colonial_management
+		cost = 25
+		fire_only_once = yes
+		available = {
+			has_completed_focus = ita_via_balbia
+			OR = {
+				controls_state = 91
+				controls_state = 396
+				controls_state = 72
+			}
+		}
+		complete_effect = {
+			add_political_power = 60
+			add_fuel = 20000
+			add_ideas = ita_larp_missiolini_africa_prize
+			country_event = { id = lfr_ita.34 days = 1 }
+		}
+		ai_will_do = { factor = 14 }
+	}
+}
+
+### 4. MARE NOSTRUM THEATER BOARD (6 x 3-Plan Operations + DAK Co-op!)
+ita_larp_mare_nostrum_ops_category = {
+	ita_op_decision_sonnenblume = {
+		icon = GFX_decision_category_military_operation
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_op_sonnenblume
+			has_war = yes
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.21 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_op_decision_gazala = {
+		icon = GFX_decision_category_military_operation
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_op_gazala
+			has_war = yes
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.22 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_op_decision_aida = {
+		icon = GFX_decision_category_military_operation
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_op_aida_cairo
+			has_war = yes
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.23 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_op_decision_malta_c3 = {
+		icon = GFX_decision_generic_air
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_storm_malta
+			has_war = yes
+			NOT = { controls_state = 169 }
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.24 days = 1 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_op_decision_grecia = {
+		icon = GFX_decision_category_military_operation
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_war_with_greece
+			has_war = yes
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.25 days = 1 }
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	ita_op_decision_gustav_line = {
+		icon = GFX_decision_generic_army_support
+		cost = 25
+		days_re_enable = 180
+		available = {
+			has_completed_focus = ita_gustav_line_integration
+			OR = { controls_state = 111 controls_state = 438 }
+		}
+		complete_effect = {
+			country_event = { id = lfr_ita.26 days = 1 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+}
+
+### 5. QUARTA SPONDA — 1-CLICK LIBYA EVACUATION & 3 AGIP DESERT DRILLING SITES
+ita_larp_quarta_sponda_category = {
+	ita_decision_evacuate_libya = {
+		icon = GFX_decision_category_ITA_colonial_management
+		cost = 0
+		fire_only_once = yes
+		visible = {
+			has_country_flag = ita_larp_evacuation_decision_unlocked
+			NOT = { has_country_flag = ita_larp_libya_evacuated }
+		}
+		available = {
+			ita_larp_can_evacuate_libya = yes
+		}
+		complete_effect = {
+			ita_larp_evacuate_libya_effect = yes
+			country_event = { id = lfr_ita.16 days = 1 }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 20
+				has_war = yes
+				NOT = { controls_state = 77 }
+				controls_state = 91
+			}
+		}
+	}
+
+	ita_agip_drill_tripolitania = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		visible = { has_country_flag = ita_larp_agip_drilling_unlocked }
+		available = { controls_state = 91 }
+		remove_effect = {
+			91 = { add_resource = { type = oil amount = 55 } }
+			add_fuel = 10000
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_agip_drill_sirte_basin = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		visible = { has_country_flag = ita_larp_agip_drilling_unlocked }
+		available = { controls_state = 84 }
+		remove_effect = {
+			84 = { add_resource = { type = oil amount = 70 } }
+			add_fuel = 12000
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ita_agip_drill_cyrenaica = {
+		icon = GFX_decision_category_generic_industry
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		visible = { has_country_flag = ita_larp_agip_drilling_unlocked }
+		available = { controls_state = 77 }
+		remove_effect = {
+			77 = { add_resource = { type = oil amount = 60 } }
+			add_fuel = 12000
+		}
+		ai_will_do = { factor = 10 }
+	}
+}
+
+### 6. ITALIANISATION BUREAUS (6 Key Mediterranean & Balkan Territories)
+ita_larp_italianisation_category = {
+	ita_italianise_albania = {
+		icon = GFX_decision_category_generic_political_actions
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 306 }
+		remove_effect = {
+			306 = { add_compliance = 25 add_dynamic_modifier = { modifier = ita_larp_italianisation_state } }
+			if = { limit = { controls_state = 424 } 424 = { add_compliance = 25 add_dynamic_modifier = { modifier = ita_larp_italianisation_state } } }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_italianise_dalmatia = {
+		icon = GFX_decision_ITA_claim_yugo_1
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+		available = { OR = { controls_state = 128 controls_state = 133 } }
+		remove_effect = {
+			every_controlled_state = {
+				limit = { OR = { state = 128 state = 133 state = 434 state = 141 } }
+				add_compliance = 25
+				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_italianise_savoy_corsica = {
+		icon = GFX_decision_category_generic_political_actions
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+		available = { OR = { controls_state = 166 controls_state = 118 } }
+		remove_effect = {
+			every_controlled_state = {
+				limit = { OR = { state = 166 state = 118 state = 443 } }
+				add_compliance = 25
+				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_italianise_tunisia = {
+		icon = GFX_decision_category_ITA_colonial_management
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+		available = { controls_state = 36 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = { OR = { state = 36 state = 561 } }
+				add_compliance = 25
+				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_italianise_greece = {
+		icon = GFX_decision_faction_gre_fascist
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		available = { OR = { controls_state = 12 controls_state = 25 } }
+		remove_effect = {
+			every_controlled_state = {
+				limit = { OR = { state = 12 state = 25 state = 28 state = 53 } }
+				add_compliance = 20
+				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	ita_italianise_egypt = {
+		icon = GFX_decision_category_ITA_colonial_management
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		available = { OR = { controls_state = 72 controls_state = 69 } }
+		remove_effect = {
+			every_controlled_state = {
+				limit = { OR = { state = 72 state = 69 state = 87 state = 70 } }
+				add_compliance = 20
+				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+}
+
+### 7. MINCULPOP / ISTITUTO LUCE PROPAGANDA CAMPAIGNS
+ita_larp_minculpop_category = {
+	ita_luce_poster_work = {
+		icon = GFX_decision_category_generic_industry
+		cost = 30
+		days_re_enable = 240
+		available = { NOT = { has_idea = ita_larp_luce_work_campaign } }
+		complete_effect = {
+			add_timed_idea = { idea = ita_larp_luce_work_campaign days = 180 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	ita_luce_poster_home_front = {
+		icon = GFX_decision_category_generic_fascism
+		cost = 30
+		days_re_enable = 240
+		available = { NOT = { has_idea = ita_larp_luce_home_front_campaign } }
+		complete_effect = {
+			add_timed_idea = { idea = ita_larp_luce_home_front_campaign days = 180 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	ita_luce_poster_legion = {
+		icon = GFX_decision_generic_army_support
+		cost = 30
+		days_re_enable = 240
+		available = { NOT = { has_idea = ita_larp_luce_legion_spirit } }
+		complete_effect = {
+			add_timed_idea = { idea = ita_larp_luce_legion_spirit days = 180 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	ita_luce_poster_wings = {
+		icon = GFX_decision_generic_air
+		cost = 30
+		days_re_enable = 240
+		available = { NOT = { has_idea = ita_larp_luce_wings_of_rome } }
+		complete_effect = {
+			add_timed_idea = { idea = ita_larp_luce_wings_of_rome days = 180 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+}
