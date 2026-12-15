@@ -1,0 +1,277 @@
+# LFR Frankreich - Scripted Effects (Kabinett, Unruhe, Gold der Banque de France)
+
+fra_setup = {
+	set_country_flag = fra_setup_done
+	set_power_balance = {
+		id = FRA_republic_bop
+		left_side = FRA_bop_left_side
+		right_side = FRA_bop_right_side
+		set_value = 0.1
+	}
+	set_variable = { fra_conf_drift = -4 }
+	set_variable = { fra_unrest = 40 }
+	set_variable = { fra_unrest_drift = 4 }
+	set_variable = { fra_gold = 4200 }
+	set_variable = { fra_gold_drift = -70 }
+	set_variable = { fra_network = 0 }
+	set_variable = { fra_cabinets = 0 }
+	set_variable = { fra_a_org = -0.05 }
+	set_variable = { fra_a_plan = -0.2 }
+	set_variable = { fra_a_morale = -0.05 }
+	set_variable = { fra_l_acc = 0.1 }
+	set_variable = { fra_l_mis = -0.1 }
+	set_variable = { fra_e_gain = -0.15 }
+	set_variable = { fra_e_civ = -0.1 }
+	set_variable = { fra_e_cons = 0.03 }
+	set_variable = { fra_e_mil = 0 }
+	set_variable = { fra_e_infra = 0 }
+	set_variable = { fra_e_cap = 0 }
+	set_variable = { fra_e_out = 0 }
+	set_variable = { fra_e_res = 0 }
+	set_variable = { fra_e_rs = 0 }
+	set_variable = { fra_e_conv = 0 }
+	set_variable = { fra_a_atk = 0 }
+	set_variable = { fra_a_dfn = 0 }
+	set_variable = { fra_a_iatk = 0 }
+	set_variable = { fra_a_idef = 0 }
+	set_variable = { fra_a_art = 0 }
+	set_variable = { fra_a_tatk = 0 }
+	set_variable = { fra_a_tdef = 0 }
+	set_variable = { fra_a_brk = 0 }
+	set_variable = { fra_a_maxplan = 0 }
+	set_variable = { fra_a_dig = 0 }
+	set_variable = { fra_a_consc = 0 }
+	set_variable = { fra_a_reinf = 0 }
+	set_variable = { fra_a_supply = 0 }
+	set_variable = { fra_a_core = 0 }
+	set_variable = { fra_a_cp = 0 }
+	set_variable = { fra_a_xp = 0 }
+	set_variable = { fra_l_sup = 0 }
+	set_variable = { fra_l_cas = 0 }
+	set_variable = { fra_l_agi = 0 }
+	set_variable = { fra_l_dfn = 0 }
+	set_variable = { fra_l_atk = 0 }
+	set_variable = { fra_l_xp = 0 }
+	set_variable = { fra_c_pp = 0 }
+	set_variable = { fra_c_stab = 0 }
+	set_variable = { fra_c_ws = 0 }
+	set_variable = { fra_c_mil = 0 }
+	set_variable = { fra_c_out = 0 }
+	set_variable = { fra_c_gain = 0 }
+	set_variable = { fra_c_cons = 0 }
+	set_variable = { fra_c_rs = 0 }
+	set_variable = { fra_c_plan = 0 }
+	set_variable = { fra_c_org = 0 }
+	fra_premier_laval = yes
+	set_variable = { fra_confidence = 35 }
+	fra_refresh = yes
+	add_dynamic_modifier = { modifier = fra_cabinet }
+	add_dynamic_modifier = { modifier = fra_social_unrest }
+	add_dynamic_modifier = { modifier = fra_economy }
+	add_dynamic_modifier = { modifier = fra_army }
+	add_dynamic_modifier = { modifier = fra_air }
+}
+
+fra_refresh = {
+	clamp_variable = { var = fra_confidence min = 0 max = 100 }
+	clamp_variable = { var = fra_unrest min = 0 max = 100 }
+	clamp_variable = { var = fra_gold min = 0 max = 9999 }
+	clamp_variable = { var = fra_network min = 0 max = 100 }
+	set_variable = { fra_u_stab = fra_unrest }
+	multiply_variable = { fra_u_stab = -0.0020 }
+	set_variable = { fra_u_out = fra_unrest }
+	multiply_variable = { fra_u_out = -0.0012 }
+	set_variable = { fra_u_gain = fra_unrest }
+	multiply_variable = { fra_u_gain = -0.0020 }
+	force_update_dynamic_modifier = yes
+}
+
+fra_premier_laval = {
+	custom_effect_tooltip = fra_premier_laval_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 1 }
+		set_variable = { fra_c_pp = -0.05 }
+		set_variable = { fra_c_stab = 0.0 }
+		set_variable = { fra_c_ws = -0.05 }
+		set_variable = { fra_c_mil = 0.0 }
+		set_variable = { fra_c_out = 0.0 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = -0.02 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.0 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_pierre_laval }
+			promote_character = FRA_pierre_laval
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_blum = {
+	custom_effect_tooltip = fra_premier_blum_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 2 }
+		set_variable = { fra_c_pp = 0.1 }
+		set_variable = { fra_c_stab = 0.05 }
+		set_variable = { fra_c_ws = 0.0 }
+		set_variable = { fra_c_mil = 0.0 }
+		set_variable = { fra_c_out = -0.03 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = 0.0 }
+		set_variable = { fra_c_rs = 0.03 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.0 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_leon_blum }
+			promote_character = FRA_leon_blum
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_daladier = {
+	custom_effect_tooltip = fra_premier_daladier_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 3 }
+		set_variable = { fra_c_pp = 0.05 }
+		set_variable = { fra_c_stab = 0.0 }
+		set_variable = { fra_c_ws = 0.05 }
+		set_variable = { fra_c_mil = 0.1 }
+		set_variable = { fra_c_out = 0.0 }
+		set_variable = { fra_c_gain = 0.05 }
+		set_variable = { fra_c_cons = 0.0 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.0 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_edouard_daladier }
+			promote_character = FRA_edouard_daladier
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_reynaud = {
+	custom_effect_tooltip = fra_premier_reynaud_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 4 }
+		set_variable = { fra_c_pp = -0.05 }
+		set_variable = { fra_c_stab = -0.03 }
+		set_variable = { fra_c_ws = 0.1 }
+		set_variable = { fra_c_mil = 0.1 }
+		set_variable = { fra_c_out = 0.05 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = -0.03 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.0 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_paul_reynaud }
+			promote_character = FRA_paul_reynaud
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_degaulle = {
+	custom_effect_tooltip = fra_premier_degaulle_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 5 }
+		set_variable = { fra_c_pp = 0.0 }
+		set_variable = { fra_c_stab = 0.05 }
+		set_variable = { fra_c_ws = 0.15 }
+		set_variable = { fra_c_mil = 0.0 }
+		set_variable = { fra_c_out = 0.0 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = 0.0 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.1 }
+		set_variable = { fra_c_org = 0.05 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_charles_de_gaulle }
+			promote_character = FRA_charles_de_gaulle
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_thorez = {
+	custom_effect_tooltip = fra_premier_thorez_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 6 }
+		set_variable = { fra_c_pp = 0.1 }
+		set_variable = { fra_c_stab = 0.05 }
+		set_variable = { fra_c_ws = 0.05 }
+		set_variable = { fra_c_mil = 0.15 }
+		set_variable = { fra_c_out = 0.05 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = 0.0 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.0 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_maurice_thorez }
+			promote_character = FRA_maurice_thorez
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_premier_petain = {
+	custom_effect_tooltip = fra_premier_petain_tt
+	hidden_effect = {
+		set_variable = { fra_premier = 7 }
+		set_variable = { fra_c_pp = 0.1 }
+		set_variable = { fra_c_stab = 0.1 }
+		set_variable = { fra_c_ws = -0.05 }
+		set_variable = { fra_c_mil = 0.0 }
+		set_variable = { fra_c_out = 0.0 }
+		set_variable = { fra_c_gain = 0.0 }
+		set_variable = { fra_c_cons = 0.0 }
+		set_variable = { fra_c_rs = 0.0 }
+		set_variable = { fra_c_plan = 0.0 }
+		set_variable = { fra_c_org = 0.05 }
+		set_variable = { fra_confidence = 65 }
+		add_to_variable = { fra_cabinets = 1 }
+		if = {
+			limit = { has_character = FRA_philippe_petain }
+			promote_character = FRA_philippe_petain
+		}
+		fra_refresh = yes
+	}
+}
+
+fra_month = {
+	add_to_variable = { fra_confidence = fra_conf_drift }
+	add_to_variable = { fra_unrest = fra_unrest_drift }
+	add_to_variable = { fra_gold = fra_gold_drift }
+	if = {
+		limit = { check_variable = { fra_unrest > 60 } }
+		add_to_variable = { fra_confidence = -3 }
+		add_to_variable = { fra_gold = -40 }
+	}
+	if = {
+		limit = {
+			OR = {
+				power_balance_value = { id = FRA_republic_bop value > 0.5 }
+				power_balance_value = { id = FRA_republic_bop value < -0.5 }
+			}
+		}
+		add_to_variable = { fra_confidence = -2 }
+		add_to_variable = { fra_unrest = 2 }
+	}
+	fra_refresh = yes
+}

@@ -1,0 +1,668 @@
+add_namespace = lfr_fra
+
+country_event = {
+	id = lfr_fra.1
+	title = lfr_fra.1.t
+	desc = lfr_fra.1.d
+	picture = GFX_lfr_fra_ev_soldiers_in_france
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.1.a
+		ai_chance = { base = 70 }
+		add_war_support = -0.03
+		add_political_power = 25
+		add_to_variable = { fra_confidence = 5 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.1.b
+		ai_chance = { base = 30 }
+		add_war_support = 0.08
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_plan = 0.05 tooltip = fra_planning_speed_tt }
+		add_to_variable = { fra_confidence = -15 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_gold = -100 tooltip = fra_gold_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.3
+	title = lfr_fra.3.t
+	desc = lfr_fra.3.d
+	picture = GFX_lfr_fra_ev_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.3.a
+		ai_chance = { base = 60 }
+		add_to_variable = { fra_unrest = -15 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_cons = 0.02 tooltip = consumer_goods_factor_tt }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.05 tooltip_side = FRA_bop_left_side }
+	}
+	option = {
+		name = lfr_fra.3.b
+		ai_chance = { base = 40 }
+		add_to_variable = { fra_unrest = -5 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_confidence = -5 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_power_balance_value = { id = FRA_republic_bop value = 0.08 tooltip_side = FRA_bop_right_side }
+	}
+}
+
+country_event = {
+	id = lfr_fra.5
+	title = lfr_fra.5.t
+	desc = lfr_fra.5.d
+	picture = GFX_lfr_fra_ev_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.5.a
+		ai_chance = { base = 10 }
+		add_power_balance_value = { id = FRA_republic_bop value = 0.1 tooltip_side = FRA_bop_right_side }
+		add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.5.b
+		ai_chance = { base = 90 }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.25 tooltip_side = FRA_bop_left_side }
+		add_stability = 0.04
+		add_popularity = { ideology = fascism popularity = -0.08 }
+	}
+}
+
+country_event = {
+	id = lfr_fra.6
+	title = lfr_fra.6.t
+	desc = lfr_fra.6.d
+	picture = GFX_lfr_fra_ev_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.6.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		add_to_variable = { fra_unrest = 5 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.7
+	title = lfr_fra.7.t
+	desc = lfr_fra.7.d
+	picture = GFX_lfr_fra_ev_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.7.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_mil = 0.1 tooltip = production_speed_arms_factory_factor_tt }
+		add_war_support = -0.03
+		add_to_variable = { fra_unrest = -5 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.7.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.06
+		add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_morale = 0.03 tooltip = army_morale_factor_tt }
+	}
+}
+
+country_event = {
+	id = lfr_fra.10
+	title = lfr_fra.10.t
+	desc = lfr_fra.10.d
+	picture = GFX_lfr_fra_ev_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.10.a
+		trigger = {
+			power_balance_value = { id = FRA_republic_bop value < 0.1 }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		ai_chance = { base = 30 }
+		add_stability = -0.03
+		add_political_power = -40
+		fra_premier_blum = yes
+		add_power_balance_value = { id = FRA_republic_bop value = -0.1 tooltip_side = FRA_bop_left_side }
+	}
+	option = {
+		name = lfr_fra.10.b
+		trigger = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		ai_chance = { base = 50 }
+		add_stability = -0.02
+		add_political_power = -40
+		fra_premier_daladier = yes
+	}
+	option = {
+		name = lfr_fra.10.c
+		trigger = {
+			power_balance_value = { id = FRA_republic_bop value > -0.1 }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		ai_chance = { base = 15 }
+		add_stability = -0.04
+		add_political_power = -20
+		fra_premier_laval = yes
+		add_power_balance_value = { id = FRA_republic_bop value = 0.1 tooltip_side = FRA_bop_right_side }
+		add_to_variable = { fra_gold = 150 tooltip = fra_gold_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.10.e
+		trigger = {
+			has_war = yes
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		ai_chance = { base = 60 }
+		add_stability = -0.04
+		add_political_power = -40
+		fra_premier_reynaud = yes
+		add_war_support = 0.04
+	}
+	option = {
+		name = lfr_fra.10.f
+		trigger = {
+			OR = {
+				has_government = communism
+				has_government = fascism
+			}
+		}
+		ai_chance = { base = 100 }
+		add_political_power = -50
+		add_to_variable = { fra_confidence = 50 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.11
+	title = lfr_fra.11.t
+	desc = lfr_fra.11.d
+	picture = GFX_lfr_fra_ev_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.11.a
+		ai_chance = { base = 50 }
+		add_to_variable = { fra_unrest = -30 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_cons = 0.01 tooltip = consumer_goods_factor_tt }
+		add_to_variable = { fra_gold = -150 tooltip = fra_gold_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.06 tooltip_side = FRA_bop_left_side }
+	}
+	option = {
+		name = lfr_fra.11.b
+		ai_chance = { base = 35 }
+		add_to_variable = { fra_unrest = -20 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_stability = -0.03
+		add_power_balance_value = { id = FRA_republic_bop value = 0.06 tooltip_side = FRA_bop_right_side }
+	}
+	option = {
+		name = lfr_fra.11.c
+		ai_chance = { base = 15 }
+		add_to_variable = { fra_unrest = -10 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_confidence = -20 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_gain = -0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+	}
+}
+
+country_event = {
+	id = lfr_fra.12
+	title = lfr_fra.12.t
+	desc = lfr_fra.12.d
+	picture = GFX_lfr_fra_ev_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.12.a
+		ai_chance = { base = 50 }
+		add_to_variable = { fra_gold = 250 tooltip = fra_gold_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_civ = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
+	}
+	option = {
+		name = lfr_fra.12.b
+		ai_chance = { base = 50 }
+		add_to_variable = { fra_gold_drift = 30 tooltip = fra_gdrift_tt }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.08 tooltip_side = FRA_bop_left_side }
+		add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.13
+	title = lfr_fra.13.t
+	desc = lfr_fra.13.d
+	picture = GFX_lfr_fra_ev_generic_army
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.13.a
+		trigger = {
+			NOT = { has_country_flag = fra_gamelin_sacked }
+		}
+		ai_chance = { base = 60 }
+		add_to_variable = { fra_confidence = 10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_plan = -0.05 tooltip = fra_planning_speed_tt }
+	}
+	option = {
+		name = lfr_fra.13.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_plan = 0.05 tooltip = fra_planning_speed_tt }
+		add_to_variable = { fra_a_cp = 0.05 tooltip = command_power_gain_mult_tt }
+		add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.14
+	title = lfr_fra.14.t
+	desc = lfr_fra.14.d
+	picture = GFX_lfr_fra_ev_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.14.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_atk = 0.03 tooltip = army_attack_factor_tt }
+		custom_effect_tooltip = FRA_mech_a_tt
+	}
+	option = {
+		name = lfr_fra.14.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = { 499 = { is_owned_and_controlled_by = ROOT } }
+			499 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+			}
+		}
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_dfn = 0.02 tooltip = army_defence_factor_tt }
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = lfr_fra.17
+	title = lfr_fra.17.t
+	desc = lfr_fra.17.d
+	picture = GFX_lfr_fra_ev_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.17.a
+		ai_chance = { base = 70 }
+		add_war_support = 0.15
+		add_political_power = 50
+	}
+	option = {
+		name = lfr_fra.17.b
+		ai_chance = { base = 30 }
+		set_country_flag = fra_gold_shipped
+		add_manpower = -10000
+	}
+}
+
+country_event = {
+	id = lfr_fra.22
+	title = lfr_fra.22.t
+	desc = lfr_fra.22.d
+	picture = GFX_lfr_fra_ev_degaulle_churchill
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.22.a
+		ai_chance = { base = 40 }
+		add_war_support = 0.1
+		add_stability = 0.05
+		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = FRA }
+		add_fuel = 40000
+	}
+	option = {
+		name = lfr_fra.22.b
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_morale = 0.05 tooltip = army_morale_factor_tt }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = lfr_fra.30
+	title = lfr_fra.30.t
+	desc = lfr_fra.30.d
+	picture = GFX_lfr_fra_ev_degaulle_churchill
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.30.a
+		ai_chance = { base = 50 }
+		set_country_flag = fra_free_france
+		fra_premier_degaulle = yes
+		if = {
+			limit = { has_power_balance = { id = FRA_republic_bop } }
+			remove_power_balance = { id = FRA_republic_bop }
+		}
+		hidden_effect = {
+			set_variable = { fra_unrest = 0 }
+			set_variable = { fra_unrest_drift = 0 }
+			set_variable = { fra_conf_drift = 0 }
+			set_variable = { fra_gold_drift = 0 }
+			if = {
+				limit = { NOT = { has_country_flag = fra_gold_shipped } }
+				set_variable = { fra_gold = 100 }
+			}
+			fra_refresh = yes
+		}
+		if = {
+			limit = { has_country_flag = fra_empire_redoubt }
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 15000 producer = FRA }
+		}
+		if = {
+			limit = { has_country_flag = fra_no_separate_peace }
+			add_legitimacy = 15
+		}
+		load_focus_tree = lfr_free_france_focus
+		add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1000 producer = FRA }
+		add_fuel = 30000
+		add_political_power = 100
+	}
+	option = {
+		name = lfr_fra.30.b
+		trigger = {
+			has_country_flag = fra_empire_redoubt
+		}
+		ai_chance = { base = 50 }
+		set_country_flag = fra_free_france
+		fra_premier_degaulle = yes
+		if = {
+			limit = { has_power_balance = { id = FRA_republic_bop } }
+			remove_power_balance = { id = FRA_republic_bop }
+		}
+		hidden_effect = {
+			set_variable = { fra_unrest = 0 }
+			set_variable = { fra_unrest_drift = 0 }
+			set_variable = { fra_conf_drift = 0 }
+			set_variable = { fra_gold_drift = 0 }
+			if = {
+				limit = { NOT = { has_country_flag = fra_gold_shipped } }
+				set_variable = { fra_gold = 100 }
+			}
+			fra_refresh = yes
+		}
+		if = {
+			limit = { has_country_flag = fra_empire_redoubt }
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 15000 producer = FRA }
+		}
+		if = {
+			limit = { has_country_flag = fra_no_separate_peace }
+			add_legitimacy = 15
+		}
+		load_focus_tree = lfr_free_france_focus
+		add_manpower = 200000
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_supply = -0.05 tooltip = supply_consumption_factor_tt }
+	}
+}
+
+country_event = {
+	id = lfr_fra.31
+	title = lfr_fra.31.t
+	desc = lfr_fra.31.d
+	picture = GFX_lfr_fra_ev_france_victory_syria
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.31.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = lfr_fra.33
+	title = lfr_fra.33.t
+	desc = lfr_fra.33.d
+	picture = GFX_lfr_fra_ev_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.33.a
+		ai_chance = { base = 60 }
+		add_to_variable = { fra_network = 10 tooltip = fra_net_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_legitimacy = 5
+	}
+	option = {
+		name = lfr_fra.33.b
+		ai_chance = { base = 40 }
+		add_to_variable = { fra_network = 5 tooltip = fra_net_tt }
+		hidden_effect = { fra_refresh = yes }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_iatk = 0.03 tooltip = army_infantry_attack_factor_tt }
+		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = FRA }
+	}
+}
+
+country_event = {
+	id = lfr_fra.34
+	title = lfr_fra.34.t
+	desc = lfr_fra.34.d
+	picture = GFX_lfr_fra_ev_yugoslavia_partisans
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.34.a
+		ai_chance = { base = 100 }
+		add_manpower = 150000
+		add_war_support = 0.1
+		if = {
+			limit = { country_exists = GER has_war_with = GER }
+			GER = { add_dynamic_modifier = { modifier = fra_insurrection days = 60 } }
+		}
+		news_event = { id = lfr_fra.50 hours = 6 }
+	}
+}
+
+country_event = {
+	id = lfr_fra.40
+	title = lfr_fra.40.t
+	desc = lfr_fra.40.d
+	picture = GFX_lfr_fra_ev_generic_communist_militia
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.40.a
+		ai_chance = { base = 100 }
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		add_popularity = { ideology = communism popularity = 0.35 }
+		fra_premier_thorez = yes
+		add_to_variable = { fra_unrest = -30 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_unrest_drift = -5 tooltip = fra_udrift_tt }
+		add_to_variable = { fra_gold = -500 tooltip = fra_gold_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_war_support = 0.05
+		add_to_variable = { fra_conf_drift = 5 tooltip = fra_cdrift_tt }
+	}
+	option = {
+		name = lfr_fra.40.b
+		ai_chance = { base = 0 }
+		add_power_balance_value = { id = FRA_republic_bop value = 0.6 tooltip_side = FRA_bop_right_side }
+		add_to_variable = { fra_unrest = 20 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_stability = -0.1
+	}
+}
+
+country_event = {
+	id = lfr_fra.41
+	title = lfr_fra.41.t
+	desc = lfr_fra.41.d
+	picture = GFX_lfr_fra_ev_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.41.a
+		ai_chance = { base = 100 }
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = no
+		}
+		add_popularity = { ideology = fascism popularity = 0.35 }
+		fra_premier_petain = yes
+		add_to_variable = { fra_unrest = -30 tooltip = fra_unrest_tt }
+		hidden_effect = { fra_refresh = yes }
+		add_to_variable = { fra_unrest_drift = -5 tooltip = fra_udrift_tt }
+		add_to_variable = { fra_conf_drift = 5 tooltip = fra_cdrift_tt }
+		add_war_support = -0.05
+	}
+	option = {
+		name = lfr_fra.41.b
+		ai_chance = { base = 0 }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.6 tooltip_side = FRA_bop_left_side }
+		add_stability = -0.08
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = lfr_fra.42
+	title = lfr_fra.42.t
+	desc = lfr_fra.42.d
+	picture = GFX_lfr_fra_ev_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.42.a
+		ai_chance = { base = 80 }
+		FRA = { country_event = { id = lfr_fra.45 days = 1 } }
+		if = {
+			limit = { is_faction_leader = yes }
+			add_to_faction = FRA
+		}
+	}
+	option = {
+		name = lfr_fra.42.b
+		ai_chance = { base = 20 }
+		FRA = { country_event = { id = lfr_fra.46 days = 1 } }
+	}
+}
+
+country_event = {
+	id = lfr_fra.43
+	title = lfr_fra.43.t
+	desc = lfr_fra.43.d
+	picture = GFX_lfr_fra_ev_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.43.a
+		ai_chance = { base = 30 }
+		FRA = { country_event = { id = lfr_fra.45 days = 1 } }
+		if = {
+			limit = { is_faction_leader = yes }
+			add_to_faction = FRA
+		}
+	}
+	option = {
+		name = lfr_fra.43.b
+		ai_chance = { base = 70 }
+		FRA = { country_event = { id = lfr_fra.46 days = 1 } }
+	}
+}
+
+country_event = {
+	id = lfr_fra.44
+	title = lfr_fra.44.t
+	desc = lfr_fra.44.d
+	picture = GFX_lfr_fra_ev_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.44.a
+		ai_chance = { base = 25 }
+		diplomatic_relation = { country = FRA relation = non_aggression_pact active = yes }
+		add_political_power = 75
+		FRA = { country_event = { id = lfr_fra.45 days = 1 } }
+	}
+	option = {
+		name = lfr_fra.44.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.03
+		FRA = { country_event = { id = lfr_fra.46 days = 1 } }
+	}
+}
+
+country_event = {
+	id = lfr_fra.45
+	title = lfr_fra.45.t
+	desc = lfr_fra.45.d
+	picture = GFX_lfr_fra_ev_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.45.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		add_to_variable = { fra_confidence = 10 tooltip = fra_conf_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+country_event = {
+	id = lfr_fra.46
+	title = lfr_fra.46.t
+	desc = lfr_fra.46.d
+	picture = GFX_lfr_fra_ev_poland_rejects
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.46.a
+		ai_chance = { base = 100 }
+		add_political_power = 40
+		add_war_support = 0.02
+	}
+}
+
+news_event = {
+	id = lfr_fra.50
+	title = lfr_fra.50.t
+	desc = lfr_fra.50.d
+	picture = GFX_lfr_fra_ev_n_generic_strike
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = lfr_fra.50.a
+		trigger = {
+			NOT = { tag = GER }
+		}
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = lfr_fra.50.b
+		trigger = {
+			tag = GER
+		}
+		ai_chance = { base = 100 }
+	}
+}

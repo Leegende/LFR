@@ -1,0 +1,356 @@
+# LFR Frankreich - Konstruktionsbueros & Werke
+
+FRA_somua_organization = {
+	icon = GFX_lfr_fra_somua_mio
+	allowed = { original_tag = FRA }
+	visible = { FROM = { original_tag = FRA } }
+	equipment_type = { medium_tank_chassis_archetype light_tank_chassis_archetype }
+	initial_trait = {
+		name = FRA_somua_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { reliability = 0.05 maximum_speed = 0.03 }
+	}
+	trait = {
+		token = FRA_somua_cast_turret
+		name = FRA_somua_cast_turret
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 0 }
+		equipment_bonus = { armor_value = 0.08 }
+	}
+	trait = {
+		token = FRA_somua_two_man_turret
+		name = FRA_somua_two_man_turret
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 0 y = 1 }
+		all_parents = { FRA_somua_cast_turret }
+		mutually_exclusive = { FRA_somua_sa35 }
+		equipment_bonus = { soft_attack = 0.08 breakthrough = 0.05 }
+	}
+	trait = {
+		token = FRA_somua_sa35
+		name = FRA_somua_sa35
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = 2 y = 1 }
+		all_parents = { FRA_somua_cast_turret }
+		mutually_exclusive = { FRA_somua_two_man_turret }
+		equipment_bonus = { hard_attack = 0.08 ap_attack = 0.08 }
+	}
+	trait = {
+		token = FRA_somua_assembly
+		name = FRA_somua_assembly
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 6 y = 0 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = FRA_somua_s40
+		name = FRA_somua_s40
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 5 y = 1 }
+		all_parents = { FRA_somua_assembly }
+		mutually_exclusive = { FRA_somua_er_radio }
+		equipment_bonus = { build_cost_ic = -0.06 }
+	}
+	trait = {
+		token = FRA_somua_er_radio
+		name = FRA_somua_er_radio
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 7 y = 1 }
+		all_parents = { FRA_somua_assembly }
+		mutually_exclusive = { FRA_somua_s40 }
+		equipment_bonus = { breakthrough = 0.08 build_cost_ic = 0.02 }
+	}
+	trait = {
+		token = FRA_somua_american_license
+		name = FRA_somua_american_license
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 4 y = 2 }
+		special_trait_background = yes
+		any_parent = { FRA_somua_two_man_turret FRA_somua_sa35 FRA_somua_s40 FRA_somua_er_radio }
+		production_bonus = { production_efficiency_cap_factor = 0.06 production_efficiency_gain_factor = 0.06 }
+	}
+}
+
+FRA_renault_organization = {
+	icon = GFX_lfr_fra_renault_mio
+	allowed = { original_tag = FRA }
+	visible = { FROM = { original_tag = FRA } }
+	equipment_type = { heavy_tank_chassis_archetype heavy_tank_amphibious_chassis_archetype }
+	initial_trait = {
+		name = FRA_renault_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { armor_value = 0.05 }
+	}
+	trait = {
+		token = FRA_renault_naeder
+		name = FRA_renault_naeder
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = { reliability = 0.08 }
+	}
+	trait = {
+		token = FRA_renault_hull_75
+		name = FRA_renault_hull_75
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 0 y = 1 }
+		all_parents = { FRA_renault_naeder }
+		mutually_exclusive = { FRA_renault_b1_ter }
+		equipment_bonus = { soft_attack = 0.1 }
+	}
+	trait = {
+		token = FRA_renault_b1_ter
+		name = FRA_renault_b1_ter
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 2 y = 1 }
+		all_parents = { FRA_renault_naeder }
+		mutually_exclusive = { FRA_renault_hull_75 }
+		equipment_bonus = { armor_value = 0.1 }
+	}
+	trait = {
+		token = FRA_renault_fcm_welding
+		name = FRA_renault_fcm_welding
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 6 y = 0 }
+		equipment_bonus = { build_cost_ic = -0.05 reliability = 0.03 }
+	}
+	trait = {
+		token = FRA_renault_ter_fuel
+		name = FRA_renault_ter_fuel
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x = 5 y = 1 }
+		all_parents = { FRA_renault_fcm_welding }
+		mutually_exclusive = { FRA_renault_rueil }
+		equipment_bonus = { fuel_consumption = -0.1 }
+	}
+	trait = {
+		token = FRA_renault_rueil
+		name = FRA_renault_rueil
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 7 y = 1 }
+		all_parents = { FRA_renault_fcm_welding }
+		mutually_exclusive = { FRA_renault_ter_fuel }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = FRA_renault_oscillating
+		name = FRA_renault_oscillating
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x = 4 y = 2 }
+		special_trait_background = yes
+		any_parent = { FRA_renault_hull_75 FRA_renault_b1_ter FRA_renault_ter_fuel FRA_renault_rueil }
+		equipment_bonus = { ap_attack = 0.12 hard_attack = 0.08 }
+	}
+}
+
+FRA_puteaux_organization = {
+	icon = GFX_lfr_fra_puteaux_mio
+	allowed = { original_tag = FRA }
+	visible = { FROM = { original_tag = FRA } }
+	equipment_type = { artillery_archetype anti_tank_archetype heavy_artillery_archetype }
+	initial_trait = {
+		name = FRA_puteaux_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { soft_attack = 0.04 }
+	}
+	trait = {
+		token = FRA_puteaux_split_trail
+		name = FRA_puteaux_split_trail
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = { soft_attack = 0.06 }
+	}
+	trait = {
+		token = FRA_puteaux_mle1936
+		name = FRA_puteaux_mle1936
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 0 y = 1 }
+		all_parents = { FRA_puteaux_split_trail }
+		mutually_exclusive = { FRA_puteaux_sa37 }
+		equipment_bonus = { soft_attack = 0.05 breakthrough = 0.05 }
+	}
+	trait = {
+		token = FRA_puteaux_sa37
+		name = FRA_puteaux_sa37
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x = 2 y = 1 }
+		all_parents = { FRA_puteaux_split_trail }
+		mutually_exclusive = { FRA_puteaux_mle1936 }
+		equipment_bonus = { hard_attack = 0.1 ap_attack = 0.1 }
+	}
+	trait = {
+		token = FRA_puteaux_old_stocks
+		name = FRA_puteaux_old_stocks
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 6 y = 0 }
+		equipment_bonus = { build_cost_ic = -0.08 }
+	}
+	trait = {
+		token = FRA_puteaux_bourges
+		name = FRA_puteaux_bourges
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 5 y = 1 }
+		all_parents = { FRA_puteaux_old_stocks }
+		mutually_exclusive = { FRA_puteaux_rubber_tyres }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = FRA_puteaux_rubber_tyres
+		name = FRA_puteaux_rubber_tyres
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 7 y = 1 }
+		all_parents = { FRA_puteaux_old_stocks }
+		mutually_exclusive = { FRA_puteaux_bourges }
+		equipment_bonus = { reliability = 0.08 }
+	}
+	trait = {
+		token = FRA_puteaux_fire_tables
+		name = FRA_puteaux_fire_tables
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 4 y = 2 }
+		special_trait_background = yes
+		any_parent = { FRA_puteaux_mle1936 FRA_puteaux_sa37 FRA_puteaux_bourges FRA_puteaux_rubber_tyres }
+		equipment_bonus = { soft_attack = 0.08 }
+	}
+}
+
+FRA_dewoitine_organization = {
+	icon = GFX_lfr_fra_dewoitine_mio
+	allowed = { original_tag = FRA }
+	visible = { FROM = { original_tag = FRA } }
+	equipment_type = { fighter_equipment heavy_fighter_equipment }
+	initial_trait = {
+		name = FRA_dewoitine_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { air_agility = 0.04 }
+	}
+	trait = {
+		token = FRA_dewoitine_hs404
+		name = FRA_dewoitine_hs404
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = { air_attack = 0.08 }
+	}
+	trait = {
+		token = FRA_dewoitine_hispano_engine
+		name = FRA_dewoitine_hispano_engine
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 0 y = 1 }
+		all_parents = { FRA_dewoitine_hs404 }
+		mutually_exclusive = { FRA_dewoitine_arsenal_vg }
+		equipment_bonus = { maximum_speed = 0.05 }
+	}
+	trait = {
+		token = FRA_dewoitine_arsenal_vg
+		name = FRA_dewoitine_arsenal_vg
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 2 y = 1 }
+		all_parents = { FRA_dewoitine_hs404 }
+		mutually_exclusive = { FRA_dewoitine_hispano_engine }
+		equipment_bonus = { build_cost_ic = -0.08 }
+	}
+	trait = {
+		token = FRA_dewoitine_d520_wing
+		name = FRA_dewoitine_d520_wing
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = 6 y = 0 }
+		equipment_bonus = { air_agility = 0.08 }
+	}
+	trait = {
+		token = FRA_dewoitine_toulouse
+		name = FRA_dewoitine_toulouse
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 5 y = 1 }
+		all_parents = { FRA_dewoitine_d520_wing }
+		mutually_exclusive = { FRA_dewoitine_self_seal }
+		production_bonus = { production_capacity_factor = 0.1 }
+	}
+	trait = {
+		token = FRA_dewoitine_self_seal
+		name = FRA_dewoitine_self_seal
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x = 7 y = 1 }
+		all_parents = { FRA_dewoitine_d520_wing }
+		mutually_exclusive = { FRA_dewoitine_toulouse }
+		equipment_bonus = { air_defence = 0.08 }
+	}
+	trait = {
+		token = FRA_dewoitine_mb157
+		name = FRA_dewoitine_mb157
+		icon = GFX_generic_mio_trait_icon_air_superiority
+		position = { x = 4 y = 2 }
+		special_trait_background = yes
+		any_parent = { FRA_dewoitine_hispano_engine FRA_dewoitine_arsenal_vg FRA_dewoitine_toulouse FRA_dewoitine_self_seal }
+		equipment_bonus = { maximum_speed = 0.05 air_attack = 0.06 }
+	}
+}
+
+FRA_breguet_organization = {
+	icon = GFX_lfr_fra_breguet_mio
+	allowed = { original_tag = FRA }
+	visible = { FROM = { original_tag = FRA } }
+	equipment_type = { cas_equipment tac_bomber_equipment strat_bomber_equipment }
+	initial_trait = {
+		name = FRA_breguet_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { reliability = 0.05 }
+	}
+	trait = {
+		token = FRA_breguet_assault_693
+		name = FRA_breguet_assault_693
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = { air_ground_attack = 0.08 }
+	}
+	trait = {
+		token = FRA_breguet_leo451
+		name = FRA_breguet_leo451
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 0 y = 1 }
+		all_parents = { FRA_breguet_assault_693 }
+		mutually_exclusive = { FRA_breguet_twin_tail }
+		equipment_bonus = { maximum_speed = 0.06 }
+	}
+	trait = {
+		token = FRA_breguet_twin_tail
+		name = FRA_breguet_twin_tail
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x = 2 y = 1 }
+		all_parents = { FRA_breguet_assault_693 }
+		mutually_exclusive = { FRA_breguet_leo451 }
+		equipment_bonus = { air_defence = 0.08 }
+	}
+	trait = {
+		token = FRA_breguet_subcontract
+		name = FRA_breguet_subcontract
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 6 y = 0 }
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+	}
+	trait = {
+		token = FRA_breguet_armour_plate
+		name = FRA_breguet_armour_plate
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x = 5 y = 1 }
+		all_parents = { FRA_breguet_subcontract }
+		mutually_exclusive = { FRA_breguet_villacoublay }
+		equipment_bonus = { air_defence = 0.06 reliability = 0.03 }
+	}
+	trait = {
+		token = FRA_breguet_villacoublay
+		name = FRA_breguet_villacoublay
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 7 y = 1 }
+		all_parents = { FRA_breguet_subcontract }
+		mutually_exclusive = { FRA_breguet_armour_plate }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = FRA_breguet_farman
+		name = FRA_breguet_farman
+		icon = GFX_generic_mio_trait_icon_strategic_attack
+		position = { x = 4 y = 2 }
+		special_trait_background = yes
+		any_parent = { FRA_breguet_leo451 FRA_breguet_twin_tail FRA_breguet_armour_plate FRA_breguet_villacoublay }
+		equipment_bonus = { strategic_attack = 0.1 }
+	}
+}
