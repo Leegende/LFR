@@ -121,8 +121,6 @@ PixelShader =
 		float4 main( VS_OUTPUT_BORDER Input ) : PDX_COLOR
 		{
 			float4 vColor = tex2D( BorderDiffuse, float2( Input.uv.y * BORDER_TILE, Input.uv.x ) );
-			float vPulseFactor = saturate( smoothstep( 0.0f, 1.0f, ( 0.8f - abs( Input.uv.x - 0.5f ) ) ) ) * vSelectionColor.a; 
-			vColor.rgb = saturate( vColor.rgb + vSelectionColor.rgb * saturate( vPulseFactor - vColor.a * 0.35f ) );
 			float4 vShadowFOW = tex2Dproj( ShadowMap, Input.vScreenCoord );
 			float fShadowTerm = ( 1.0f - SHADOW_WEIGHT_BORDER ) + SHADOW_WEIGHT_BORDER * saturate( vShadowFOW.r + ( 1.0f - ShadowFadeFactor ) );
 			vColor.rgb *= fShadowTerm;
@@ -136,8 +134,27 @@ PixelShader =
 			{
 				vColor.rgb = vFOW;
 			}
+
+			if ( vSelectionColor.a > 0.001f )
+			{
+				float vDist = abs( Input.uv.x - 0.5f );
+				float vPulseWave = sin( vTime_Transparency.x * 2.5f );
+				float vPulseGlow = vPulseWave * 0.035f;
+
+				float vCore = ( 1.0f - smoothstep( 0.20f, 0.26f, vDist ) ) * vSelectionColor.a;
+				float vRim = smoothstep( 0.20f, 0.25f, vDist ) * ( 1.0f - smoothstep( 0.30f, 0.36f, vDist ) ) * vSelectionColor.a;
+				float vGlow = ( 1.0f - smoothstep( 0.24f, 0.455f + vPulseGlow, vDist ) ) * ( 0.68f + 0.10f * vPulseWave ) * vSelectionColor.a;
+
+				float3 vSelBase = saturate( vSelectionColor.rgb * ( 1.0f + 0.06f * vPulseWave ) );
+				float3 vSelRgb = lerp( vSelBase, vSelectionColor.rgb * 0.36f, vRim * 0.85f );
+				float vSelAlpha = saturate( max( max( vCore, vRim * 0.82f ), vGlow ) );
+				float vSelBlend = saturate( max( 1.0f - vColor.a, vSelectionColor.a * 1.25f ) );
+
+				vColor.rgb = lerp( vColor.rgb, vSelRgb, vSelBlend );
+				return float4( vColor.rgb, max( vColor.a, vSelAlpha ) * vTime_Transparency.y );
+			}
 			
-			return float4( vColor.rgb, max( vColor.a, vPulseFactor - 0.2f ) * vTime_Transparency.y );
+			return float4( vColor.rgb, vColor.a * vTime_Transparency.y );
 		}
 		
 	]]
