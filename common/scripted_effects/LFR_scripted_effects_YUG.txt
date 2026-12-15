@@ -1,0 +1,503 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) Flagship Overhaul - Scripted Effects
+#   - yug_lfr_setup_effect (on_startup)
+#   - Federal Cohesion & BoP helpers
+#   - Supreme Defense Council & Three Banovinas Inlay stances & surges
+#   - Ahead-of-Time Armored Car, Rocket Halftrack & Allied Tank Variants
+#   - Elite Mountaineer / Guard / Partisan Brigade Spawners
+###########################################################################
+
+yug_lfr_setup_effect = {
+	set_country_flag = yug_lfr_setup_done
+
+	### Balance of Power: Banovina Federal Assembly <-> Vrhovna Komanda
+	set_power_balance = {
+		id = yug_lfr_power_balance
+		left_side = yug_lfr_bop_banovina_side
+		right_side = yug_lfr_bop_vrhovna_side
+		set_value = -0.15
+	}
+
+	### Dynamic Modifier 1: Kingdom of Yugoslavia — Federal State (initial mild ethnic drag cleared by Pillar 1)
+	set_variable = { yug_fed_stability = -0.06 }
+	set_variable = { yug_fed_war_support = 0 }
+	set_variable = { yug_fed_pp = -0.08 }
+	set_variable = { yug_fed_consumer = 0.02 }
+	set_variable = { yug_fed_conscription = 0 }
+	set_variable = { yug_fed_conscription_factor = -0.08 }
+	set_variable = { yug_fed_mob_speed = 0 }
+	set_variable = { yug_fed_core_def = 0 }
+	set_variable = { yug_fed_core_atk = 0 }
+	set_variable = { yug_fed_research = 0 }
+	set_variable = { yug_fed_resistance_growth = 0 }
+	set_variable = { yug_fed_resistance_dmg = 0 }
+	set_variable = { yug_fed_operatives = 0 }
+	set_variable = { yug_fed_intel_gain = 0 }
+	add_dynamic_modifier = { modifier = yug_lfr_federal_state }
+
+	### Dynamic Modifier 2: Yugoslav Industrial Directorate (mild agrarian drag cleared by Pillar 2)
+	set_variable = { yug_eco_buildings_speed = 0 }
+	set_variable = { yug_eco_civ_speed = 0 }
+	set_variable = { yug_eco_mil_speed = -0.05 }
+	set_variable = { yug_eco_infra_speed = 0 }
+	set_variable = { yug_eco_rail_speed = 0 }
+	set_variable = { yug_eco_supply_node_speed = 0 }
+	set_variable = { yug_eco_synth_speed = 0 }
+	set_variable = { yug_eco_aa_speed = 0 }
+	set_variable = { yug_eco_bunker_speed = 0 }
+	set_variable = { yug_eco_eff_cap = -0.05 }
+	set_variable = { yug_eco_eff_gain = -0.05 }
+	set_variable = { yug_eco_eff_start = 0 }
+	set_variable = { yug_eco_line_change = 0 }
+	set_variable = { yug_eco_equip_conv = 0 }
+	set_variable = { yug_eco_output = 0 }
+	set_variable = { yug_eco_repair = 0 }
+	set_variable = { yug_eco_consumer = 0 }
+	set_variable = { yug_eco_resources = 0 }
+	set_variable = { yug_eco_conversion = 0 }
+	set_variable = { yug_eco_research = 0 }
+	add_dynamic_modifier = { modifier = yug_lfr_balkan_economy }
+
+	### Dynamic Modifier 3: Royal Yugoslav Army (VKJ)
+	set_variable = { yug_army_org = -0.04 }
+	set_variable = { yug_army_org_regain = 0 }
+	set_variable = { yug_army_morale = 0 }
+	set_variable = { yug_army_attack = 0 }
+	set_variable = { yug_army_defence = 0 }
+	set_variable = { yug_army_inf_attack = 0 }
+	set_variable = { yug_army_inf_defence = 0 }
+	set_variable = { yug_army_art_attack = 0 }
+	set_variable = { yug_army_art_defence = 0 }
+	set_variable = { yug_army_armor_attack = 0 }
+	set_variable = { yug_army_armor_defence = 0 }
+	set_variable = { yug_army_sf_attack = 0 }
+	set_variable = { yug_army_sf_defence = 0 }
+	set_variable = { yug_army_sf_cap = 0 }
+	set_variable = { yug_army_breakthrough = 0 }
+	set_variable = { yug_army_speed = 0 }
+	set_variable = { yug_army_dig_in = 0 }
+	set_variable = { yug_army_dig_in_speed = 0 }
+	set_variable = { yug_army_planning_speed = 0 }
+	set_variable = { yug_army_max_planning = 0 }
+	set_variable = { yug_army_cp_gain = 0 }
+	set_variable = { yug_army_xp_gain = 0 }
+	set_variable = { yug_army_training_time = 0 }
+	set_variable = { yug_army_supply = 0 }
+	set_variable = { yug_army_attrition = 0 }
+	set_variable = { yug_army_winter_attrition = 0 }
+	set_variable = { yug_army_night_attack = 0 }
+	set_variable = { yug_army_terrain_reduction = 0 }
+	set_variable = { yug_army_reinforce = 0 }
+	set_variable = { yug_army_coordination = 0 }
+	set_variable = { yug_army_capture = 0 }
+	set_variable = { yug_army_recon = 0 }
+	set_variable = { yug_army_cas_reduction = 0 }
+	add_dynamic_modifier = { modifier = yug_lfr_royal_army }
+
+	### Dynamic Modifier 4: Royal Yugoslav Air Force (VVKJ)
+	set_variable = { yug_air_sup_eff = 0 }
+	set_variable = { yug_air_cas_eff = 0 }
+	set_variable = { yug_air_intercept_eff = 0 }
+	set_variable = { yug_air_attack = 0 }
+	set_variable = { yug_air_defence = 0 }
+	set_variable = { yug_air_agility = 0 }
+	set_variable = { yug_air_range = 0 }
+	set_variable = { yug_air_mission_eff = 0 }
+	set_variable = { yug_air_xp_gain = 0 }
+	set_variable = { yug_air_ace_chance = 0 }
+	set_variable = { yug_air_enemy_sup_red = 0 }
+	add_dynamic_modifier = { modifier = yug_lfr_royal_air_force }
+
+	### Banovina Council Inlay Variables
+	set_variable = { yug_cohesion = 45 }
+	set_variable = { yug_partisan_readiness = 15 }
+	set_variable = { yug_north_meter = 20 }
+	set_variable = { yug_dinaric_meter = 25 }
+	set_variable = { yug_vardar_meter = 20 }
+	set_variable = { yug_north_stance = 1 }
+	set_variable = { yug_dinaric_stance = 1 }
+	set_variable = { yug_vardar_stance = 1 }
+}
+
+### =========================================================================
+### FEDERAL COHESION HELPERS (0..100)
+### =========================================================================
+yug_lfr_cohesion_up_5 = {
+	add_to_variable = { yug_cohesion = 5 tooltip = yug_lfr_cohesion_tt }
+	clamp_variable = { var = yug_cohesion min = 0 max = 100 }
+}
+
+yug_lfr_cohesion_up_10 = {
+	add_to_variable = { yug_cohesion = 10 tooltip = yug_lfr_cohesion_tt }
+	clamp_variable = { var = yug_cohesion min = 0 max = 100 }
+}
+
+yug_lfr_partisan_up_15 = {
+	add_to_variable = { yug_partisan_readiness = 15 tooltip = yug_lfr_partisan_readiness_tt }
+	clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
+}
+
+### =========================================================================
+### BALANCE OF POWER HELPERS
+### =========================================================================
+yug_lfr_bop_shift_banovina_small = {
+	add_power_balance_value = {
+		id = yug_lfr_power_balance
+		value = -0.10
+		tooltip_side = yug_lfr_bop_banovina_side
+	}
+}
+
+yug_lfr_bop_shift_banovina_medium = {
+	add_power_balance_value = {
+		id = yug_lfr_power_balance
+		value = -0.20
+		tooltip_side = yug_lfr_bop_banovina_side
+	}
+}
+
+yug_lfr_bop_shift_vrhovna_small = {
+	add_power_balance_value = {
+		id = yug_lfr_power_balance
+		value = 0.10
+		tooltip_side = yug_lfr_bop_vrhovna_side
+	}
+}
+
+yug_lfr_bop_shift_vrhovna_medium = {
+	add_power_balance_value = {
+		id = yug_lfr_power_balance
+		value = 0.20
+		tooltip_side = yug_lfr_bop_vrhovna_side
+	}
+}
+
+### =========================================================================
+### BANOVINA COUNCIL INLAY — STANCE & SURGE EFFECTS
+### =========================================================================
+yug_council_apply_north_fortify = {
+	set_variable = { yug_north_stance = 1 }
+	add_to_variable = { yug_north_meter = 12 tooltip = yug_north_meter_gain_tt }
+	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
+	add_command_power = 10
+}
+
+yug_council_apply_north_mobilize = {
+	set_variable = { yug_north_stance = 2 }
+	add_to_variable = { yug_north_meter = 15 tooltip = yug_north_meter_gain_tt }
+	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
+	army_experience = 10
+}
+
+yug_council_apply_north_surge = {
+	add_to_variable = { yug_north_meter = -40 tooltip = yug_north_meter_gain_tt }
+	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
+	add_timed_idea = { idea = yug_banovina_north_surge_idea days = 90 }
+	army_experience = 15
+}
+
+yug_council_apply_dinaric_fortify = {
+	set_variable = { yug_dinaric_stance = 1 }
+	add_to_variable = { yug_dinaric_meter = 12 tooltip = yug_dinaric_meter_gain_tt }
+	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
+	add_command_power = 10
+}
+
+yug_council_apply_dinaric_mobilize = {
+	set_variable = { yug_dinaric_stance = 2 }
+	add_to_variable = { yug_dinaric_meter = 15 tooltip = yug_dinaric_meter_gain_tt }
+	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
+	army_experience = 10
+}
+
+yug_council_apply_dinaric_surge = {
+	add_to_variable = { yug_dinaric_meter = -40 tooltip = yug_dinaric_meter_gain_tt }
+	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
+	add_timed_idea = { idea = yug_banovina_dinaric_surge_idea days = 90 }
+	army_experience = 15
+}
+
+yug_council_apply_vardar_fortify = {
+	set_variable = { yug_vardar_stance = 1 }
+	add_to_variable = { yug_vardar_meter = 12 tooltip = yug_vardar_meter_gain_tt }
+	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
+	add_command_power = 10
+}
+
+yug_council_apply_vardar_mobilize = {
+	set_variable = { yug_vardar_stance = 2 }
+	add_to_variable = { yug_vardar_meter = 15 tooltip = yug_vardar_meter_gain_tt }
+	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
+	army_experience = 10
+}
+
+yug_council_apply_vardar_surge = {
+	add_to_variable = { yug_vardar_meter = -40 tooltip = yug_vardar_meter_gain_tt }
+	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
+	add_timed_idea = { idea = yug_banovina_vardar_surge_idea days = 90 }
+	army_experience = 15
+}
+
+### =========================================================================
+### AHEAD-OF-TIME VEHICLE & TANK VARIANTS (WITH ROCKET RAILS / MODULES!)
+### =========================================================================
+
+### 1. IMR-Zastava "Oganj" Rocket Assault Halftrack (Ahead-of-Time Rocket Mech!)
+yug_lfr_spawn_oganj_rocket_mech_variant = {
+	if = {
+		limit = { NOT = { has_tech = mechanised_1_equipment_technology } }
+		set_technology = { mechanised_1_equipment_technology = 1 popup = no }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_yug_oganj_mech } }
+		set_country_flag = lfr_var_yug_oganj_mech
+		create_equipment_variant = {
+			name = "IMR-Zastava Oganj"
+			type = mechanised_1_equipment
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				main_armament_slot = mech_rocket_cannon_module
+				turret_type_slot = mech_light_superstructure_module
+				suspension_type_slot = mech_half_track_suspension_module
+				armor_type_slot = mech_welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = mech_stabilizer_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = mechanised_1_equipment
+		variant_name = "IMR-Zastava Oganj"
+		amount = 180
+		producer = YUG
+	}
+}
+
+### 2. Skoda-Rakovica M40 "Vuk" Heavy Armored Recon Car (Ahead-of-Time Modules!)
+yug_lfr_spawn_vuk_armored_car_variant = {
+	if = {
+		limit = { NOT = { has_tech = armored_car_1_equipment_technology } }
+		set_technology = { armored_car_1_equipment_technology = 1 popup = no }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_yug_vuk_ac } }
+		set_country_flag = lfr_var_yug_vuk_ac
+		create_equipment_variant = {
+			name = "Rakovica M40 Vuk"
+			type = armored_car_1_equipment
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = armored_car_oscillating_turret_module
+				main_armament_slot = light_hard_cannon_2_module
+				suspension_type_slot = armored_car_8x8_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = armored_car_rangefinder_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = armored_car_1_equipment
+		variant_name = "Rakovica M40 Vuk"
+		amount = 220
+		producer = YUG
+	}
+}
+
+### 3. Allied Lend-Lease "Kralj Petar" Rocket-Rail Crusader Medium Tank Variant!
+yug_lfr_spawn_allied_crusader_rocket_variant = {
+	if = {
+		limit = { NOT = { has_tech = eng_medium_tank_crusader_chassis_technology } }
+		set_technology = { eng_medium_tank_crusader_chassis_technology = 1 popup = no }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = lfr_var_yug_kralj_petar_crusader } }
+		set_country_flag = lfr_var_yug_kralj_petar_crusader
+		create_equipment_variant = {
+			name = "Kralj Petar Mk III"
+			type = medium_tank_crusader_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = medium_turret_2_module
+				main_armament_slot = medium_hard_cannon_2_module
+				suspension_type_slot = christie_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = stabilizer_module
+				special_type_slot_3 = rocket_rails_module
+				special_type_slot_4 = armor_skirts_module
+			}
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = medium_tank_crusader_chassis
+		variant_name = "Kralj Petar Mk III"
+		amount = 180
+		producer = YUG
+	}
+}
+
+### =========================================================================
+### ELITE YUGOSLAV DIVISION SPAWNERS (GUARDED AGAINST CAPITULATION!)
+### =========================================================================
+yug_lfr_spawn_dinaric_mountaineer_division = {
+	if = {
+		limit = { NOT = { has_template = "Dinaric Mountaineer Division" } }
+		division_template = {
+			name = "Dinaric Mountaineer Division"
+			regiments = {
+				mountaineer_battalion = { x = 0 y = 0 }
+				mountaineer_battalion = { x = 0 y = 1 }
+				mountaineer_battalion = { x = 0 y = 2 }
+				mountaineer_battalion = { x = 1 y = 0 }
+				mountaineer_battalion = { x = 1 y = 1 }
+				mountaineer_battalion = { x = 1 y = 2 }
+				pack_artillery_battalion = { x = 2 y = 0 }
+				pack_artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 134 }
+		134 = {
+			create_unit = {
+				division = "name = \"Dinaric Alpine Brigade\" division_template = \"Dinaric Mountaineer Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+	else_if = {
+		limit = { controls_state = 136 }
+		136 = {
+			create_unit = {
+				division = "name = \"Dinaric Alpine Brigade\" division_template = \"Dinaric Mountaineer Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"Dinaric Alpine Brigade\" division_template = \"Dinaric Mountaineer Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+}
+
+yug_lfr_spawn_royal_guard_division = {
+	if = {
+		limit = { NOT = { has_template = "Royal Guard Shock Division" } }
+		division_template = {
+			name = "Royal Guard Shock Division"
+			regiments = {
+				shocktrooper_battalion = { x = 0 y = 0 }
+				shocktrooper_battalion = { x = 0 y = 1 }
+				shocktrooper_battalion = { x = 0 y = 2 }
+				infantry_battalion = { x = 1 y = 0 }
+				infantry_battalion = { x = 1 y = 1 }
+				infantry_battalion = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+				artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 136 }
+		136 = {
+			create_unit = {
+				division = "name = \"Royal Yugoslav Guard\" division_template = \"Royal Guard Shock Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"Royal Yugoslav Guard\" division_template = \"Royal Guard Shock Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+}
+
+yug_lfr_spawn_proletarian_assault_division = {
+	if = {
+		limit = { NOT = { has_template = "Balkan Assault Brigade" } }
+		division_template = {
+			name = "Balkan Assault Brigade"
+			regiments = {
+				shocktrooper_battalion = { x = 0 y = 0 }
+				shocktrooper_battalion = { x = 0 y = 1 }
+				mountaineer_battalion = { x = 1 y = 0 }
+				mountaineer_battalion = { x = 1 y = 1 }
+				mountaineer_battalion = { x = 1 y = 2 }
+				pack_artillery_battalion = { x = 2 y = 0 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 141 }
+		141 = {
+			create_unit = {
+				division = "name = \"1st Balkan Liberation Brigade\" division_template = \"Balkan Assault Brigade\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1st Balkan Liberation Brigade\" division_template = \"Balkan Assault Brigade\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = YUG
+			}
+		}
+	}
+}
+
+### =========================================================================
+### DINARIC INDUSTRIAL EVACUATION (RESCUE BORDER FACTORIES INTO BOSNIA/SERBIA!)
+### =========================================================================
+yug_lfr_execute_dinaric_evacuation = {
+	add_timed_idea = { idea = yug_lfr_dinaric_evacuation_idea days = 180 }
+	if = {
+		limit = { controls_state = 134 }
+		134 = {
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	if = {
+		limit = { controls_state = 141 }
+		141 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+	if = {
+		limit = { controls_state = 435 }
+		435 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+}

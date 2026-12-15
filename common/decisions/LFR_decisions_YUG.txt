@@ -1,0 +1,296 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) Flagship Overhaul - Decisions
+# Balanced, anti-exploit, cap-guarded, 0% Navy.
+###########################################################################
+
+yug_lfr_crown_category = {
+	yug_dec_convene_banovina_diet = {
+		icon = yug_dec_crown
+		cost = 25
+		days_re_enable = 150
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			yug_lfr_bop_shift_banovina_medium = yes
+			yug_lfr_cohesion_up_5 = yes
+			add_stability = 0.03
+		}
+	}
+
+	yug_dec_vrhovna_komanda_directive = {
+		icon = yug_dec_balkan_ops
+		cost = 25
+		days_re_enable = 150
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			yug_lfr_bop_shift_vrhovna_medium = yes
+			add_command_power = 20
+			add_war_support = 0.03
+		}
+	}
+
+	yug_dec_crown_emergency_conscription = {
+		icon = yug_dec_balkan_ops
+		cost = 35
+		fire_only_once = yes
+		available = {
+			has_war = yes
+		}
+		ai_will_do = { base = 10 }
+		complete_effect = {
+			add_manpower = 120000
+			add_war_support = 0.05
+			yug_lfr_bop_shift_vrhovna_small = yes
+		}
+	}
+}
+
+yug_lfr_industry_category = {
+	yug_dec_bor_emergency_smelting = {
+		icon = yug_dec_industry
+		cost = 30
+		fire_only_once = yes
+		available = {
+			controls_state = 137
+			has_completed_focus = YUG_bor_copper_combine
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			137 = {
+				add_resource = { type = steel amount = 24 }
+				add_resource = { type = aluminium amount = 20 }
+			}
+		}
+	}
+
+	yug_dec_trepca_chrome_surge = {
+		icon = yug_dec_industry
+		cost = 30
+		fire_only_once = yes
+		available = {
+			controls_state = 140
+			has_completed_focus = YUG_trepca_chromium_complex
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			140 = {
+				add_resource = { type = chromium amount = 45 }
+				add_resource = { type = tungsten amount = 18 }
+			}
+		}
+	}
+
+	yug_dec_montenegro_bauxite_drive = {
+		icon = yug_dec_industry
+		cost = 30
+		fire_only_once = yes
+		available = {
+			controls_state = 141
+			has_completed_focus = YUG_adriatic_bauxite_corridor
+		}
+		ai_will_do = { base = 7 }
+		complete_effect = {
+			141 = {
+				add_resource = { type = aluminium amount = 60 }
+			}
+		}
+	}
+
+	yug_dec_dinaric_industrial_evacuation = {
+		icon = yug_dec_industry
+		cost = 20
+		fire_only_once = yes
+		available = {
+			has_war = yes
+			yug_lfr_controls_dinaric_core = yes
+			OR = {
+				NOT = { controls_state = 133 }
+				NOT = { controls_state = 432 }
+				NOT = { controls_state = 130 }
+				surrender_progress > 0.15
+			}
+		}
+		ai_will_do = { base = 25 }
+		complete_effect = {
+			yug_lfr_execute_dinaric_evacuation = yes
+		}
+	}
+
+	yug_dec_iron_gate_emergency_grid = {
+		icon = yug_dec_industry
+		cost = 35
+		fire_only_once = yes
+		available = {
+			controls_state = 136
+			has_completed_focus = YUG_iron_gate_hydroelectric
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			136 = {
+				if = {
+					limit = {
+						free_building_slots = { building = industrial_district size > 0 include_locked = no }
+					}
+					add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+}
+
+yug_lfr_resistance_category = {
+	yug_dec_sabotage_axis_balkan_rails = {
+		icon = yug_dec_resistance
+		cost = 25
+		days_re_enable = 120
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = YUG_trig_partisan_50_tt
+				check_variable = { yug_partisan_readiness > 49 }
+			}
+		}
+		ai_will_do = { base = 10 }
+		complete_effect = {
+			add_to_variable = { yug_partisan_readiness = -50 tooltip = yug_lfr_partisan_readiness_tt }
+			clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
+			random_enemy_country = {
+				limit = {
+					OR = {
+						original_tag = GER
+						original_tag = ITA
+						original_tag = BUL
+						original_tag = HUN
+						original_tag = ROM
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_on_continent = europe
+					}
+					add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+					damage_building = { type = infrastructure damage = 2 }
+				}
+			}
+			army_experience = 20
+		}
+	}
+
+	yug_dec_raise_dinaric_partisan_brigade = {
+		icon = yug_dec_resistance
+		cost = 35
+		fire_only_once = yes
+		available = {
+			has_war = yes
+			yug_lfr_controls_dinaric_core = yes
+		}
+		ai_will_do = { base = 12 }
+		complete_effect = {
+			yug_lfr_spawn_proletarian_assault_division = yes
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_1_equipment
+				amount = 2000
+				producer = YUG
+			}
+		}
+	}
+
+	yug_dec_capture_axis_supply_convoy = {
+		icon = yug_dec_resistance
+		cost = 20
+		days_re_enable = 150
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = YUG_trig_partisan_35_tt
+				check_variable = { yug_partisan_readiness > 34 }
+			}
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			add_to_variable = { yug_partisan_readiness = -35 tooltip = yug_lfr_partisan_readiness_tt }
+			clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_1_equipment
+				amount = 1500
+				producer = YUG
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1_equipment
+				amount = 150
+				producer = YUG
+			}
+			add_fuel = 15000
+		}
+	}
+}
+
+yug_lfr_allied_missions_category = {
+	yug_dec_request_british_arms_convoy = {
+		icon = yug_dec_allies
+		cost = 30
+		days_re_enable = 180
+		available = {
+			has_completed_focus = YUG_british_war_mission
+			country_exists = ENG
+			is_in_faction_with = ENG
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_weapon_1_equipment
+				amount = 2500
+				producer = ENG
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_0_equipment
+				amount = 120
+				producer = ENG
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1_equipment
+				amount = 200
+				producer = ENG
+			}
+		}
+	}
+
+	yug_dec_joint_greek_mountain_drills = {
+		icon = yug_dec_allies
+		cost = 25
+		fire_only_once = yes
+		available = {
+			has_completed_focus = YUG_salonika_corridor_accord
+			country_exists = GRE
+			is_in_faction_with = GRE
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			army_experience = 35
+			GRE = { army_experience = 35 }
+			add_command_power = 25
+		}
+	}
+
+	yug_dec_soviet_artillery_exchange = {
+		icon = yug_dec_allies
+		cost = 30
+		fire_only_once = yes
+		available = {
+			has_completed_focus = YUG_pan_slavic_technical_accord
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+		}
+		ai_will_do = { base = 8 }
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = artillery_0_equipment
+				amount = 180
+				producer = SOV
+			}
+			army_experience = 30
+		}
+	}
+}

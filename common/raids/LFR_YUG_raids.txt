@@ -1,0 +1,512 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) - 6 Historical Non-Naval Air & Commando Raids
+# All target states & provinces verified on LFR map! (HOI4 1.20)
+###########################################################################
+
+types = {
+	### 1. Ikarus & Zmaj Rail Strike on Graz Yards (Steiermark: 410 / Prov 3032)
+	YUG_graz_rail_air_raid = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			410 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_balkan_tactical_strike_wings
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 3032 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+						damage_building = { type = arms_factory damage = 1 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 70 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. Rogozarski Strike on Trieste & Istria Supply Depots (Istria: 440 / Prov 14309)
+	YUG_trieste_depot_air_raid = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 14 }
+		command_power = 15
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			440 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_rogozarski_assault_wings
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 14309 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { cas tactical_bomber }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 50 add_command_power = 20 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = industrial_complex damage = 1 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 70 add_command_power = 30 }
+				}
+			}
+		}
+	}
+
+	### 3. Zmaj Night Raid on Sofia Munitions Works (Sofia: 149 / Prov 13705)
+	YUG_sofia_munitions_air_raid = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 13 }
+		command_power = 15
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			149 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_zmaj_bomber_command
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 13705 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 1 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = arms_factory damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 70 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 4. Adriatic Raid on Apulia / Foggia Airfields (Apulia: 115 / Prov 15006)
+	YUG_apulia_airfield_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 13 }
+		command_power = 20
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			115 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_zmaj_bomber_command
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 15006 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.74
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 40 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 55 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = air_base damage = 4 }
+						damage_building = { type = anti_air_building damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 75 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 5. Balkan Commando Drop on Tirana Garrison (Central Albania: 306 / Prov 13147)
+	YUG_albania_commando_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			306 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_balkan_commando_detachments
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 13147 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 55 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+						damage_building = { type = bunker damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 75 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 6. Deep Balkan Strike on Ploiesti / Muntenia Oil Refineries (Muntenia: 157 / Prov 5837)
+	YUG_ploiesti_oil_air_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = YUG }
+		fire_only_once = yes
+
+		show_target = {
+			157 = { controller = { has_war_with = YUG } }
+		}
+		available = {
+			has_completed_focus = YUG_deep_balkan_interdiction
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 5837 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.72
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = synthetic_refinery damage = 1 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 40 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+						damage_building = { type = synthetic_refinery damage = 2 }
+						damage_building = { type = fuel_silo damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 60 add_war_support = 0.05 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 90 }
+						damage_building = { type = synthetic_refinery damage = 3 }
+						damage_building = { type = fuel_silo damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 80 add_war_support = 0.08 }
+				}
+			}
+		}
+	}
+}

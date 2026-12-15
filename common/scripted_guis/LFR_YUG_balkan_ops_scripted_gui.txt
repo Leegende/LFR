@@ -1,0 +1,162 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) - 12-Operation Balkan Operations Command Board
+# Mirrors LFR_CAN_cmhq_scripted_gui.txt (bgfx-safe, 60-day global cooldown)
+###########################################################################
+scripted_gui = {
+	YUG_balkan_ops_decision_ui = {
+		context_type = decision_category
+		window_name = "YUG_balkan_ops_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			YUG_op_1_rupnik_btn_click = {
+				set_country_flag = yug_op_1_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_rupnik_alert_idea days = 120 }
+				add_command_power = 20
+				army_experience = 25
+				yug_lfr_bop_shift_vrhovna_small = yes
+			}
+			YUG_op_2_danube_btn_click = {
+				set_country_flag = yug_op_2_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_danube_bridges_idea days = 120 }
+				army_experience = 25
+			}
+			YUG_op_3_vardar_btn_click = {
+				set_country_flag = yug_op_3_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_vardar_ambush_idea days = 120 }
+				army_experience = 25
+				add_command_power = 15
+			}
+			YUG_op_4_dinaric_btn_click = {
+				set_country_flag = yug_op_4_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_dinaric_redoubt_idea days = 120 }
+				army_experience = 30
+			}
+			YUG_op_5_april_sky_btn_click = {
+				set_country_flag = yug_op_5_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_april_sky_idea days = 120 }
+				air_experience = 35
+				add_war_support = 0.04
+			}
+			YUG_op_6_salonika_btn_click = {
+				set_country_flag = yug_op_6_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_salonika_corridor_idea days = 120 }
+				add_fuel = 25000
+				army_experience = 20
+			}
+			YUG_op_7_neretva_btn_click = {
+				set_country_flag = yug_op_7_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_neretva_stroke_idea days = 120 }
+				army_experience = 35
+				yug_lfr_partisan_up_15 = yes
+			}
+			YUG_op_8_sutjeska_btn_click = {
+				set_country_flag = yug_op_8_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_sutjeska_breakout_idea days = 120 }
+				army_experience = 35
+				add_war_support = 0.04
+			}
+			YUG_op_9_adriatic_btn_click = {
+				set_country_flag = yug_op_9_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_adriatic_sweep_idea days = 120 }
+				army_experience = 30
+				air_experience = 25
+			}
+			YUG_op_10_trieste_btn_click = {
+				set_country_flag = yug_op_10_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_trieste_drive_idea days = 120 }
+				army_experience = 35
+				add_command_power = 25
+			}
+			YUG_op_11_syrmian_btn_click = {
+				set_country_flag = yug_op_11_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_syrmian_front_idea days = 120 }
+				army_experience = 40
+			}
+			YUG_op_12_belgrade_btn_click = {
+				set_country_flag = yug_op_12_done
+				set_country_flag = { flag = yug_balkan_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = yug_op_belgrade_liberation_idea days = 120 }
+				army_experience = 45
+				add_war_support = 0.06
+			}
+		}
+
+		triggers = {
+			YUG_op_1_rupnik_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_1_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_completed_focus = YUG_rupnik_frontier_line
+			}
+			YUG_op_2_danube_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_2_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_completed_focus = YUG_sava_danube_defense_grid
+			}
+			YUG_op_3_vardar_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_3_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_completed_focus = YUG_vardar_gorge_fortifications
+			}
+			YUG_op_4_dinaric_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_4_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				OR = {
+					has_completed_focus = YUG_dinaric_mountain_redoubt
+					has_completed_focus = YUG_bosnian_alpine_bastion
+				}
+			}
+			YUG_op_5_april_sky_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_5_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_completed_focus = YUG_ikarus_ik3_squadrons
+			}
+			YUG_op_6_salonika_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_6_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_completed_focus = YUG_salonika_corridor_accord
+			}
+			YUG_op_7_neretva_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_7_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+			YUG_op_8_sutjeska_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_8_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+			YUG_op_9_adriatic_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_9_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+			YUG_op_10_trieste_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_10_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+			YUG_op_11_syrmian_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_11_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+			YUG_op_12_belgrade_btn_click_enabled = {
+				NOT = { has_country_flag = yug_op_12_done }
+				NOT = { has_country_flag = yug_balkan_op_cooldown }
+				has_war = yes
+			}
+		}
+	}
+}

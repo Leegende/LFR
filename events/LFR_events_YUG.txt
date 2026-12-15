@@ -1,0 +1,349 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) Flagship Overhaul - Historical & Wartime Events
+# 18 Grounded Historical Events using Verified Vanilla YUG Event Pictures
+###########################################################################
+add_namespace = yug_lfr
+
+### 1. The Belgrade Regency Question (Opener)
+country_event = {
+	id = yug_lfr.1
+	title = yug_lfr.1.t
+	desc = yug_lfr.1.d
+	picture = GFX_report_event_yugoslavian_split
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.1.a
+		add_stability = 0.04
+		yug_lfr_cohesion_up_5 = yes
+		yug_lfr_bop_shift_banovina_small = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = yug_lfr.1.b
+		add_war_support = 0.04
+		add_command_power = 20
+		yug_lfr_bop_shift_vrhovna_small = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+### 2. The Cvetkovic-Macek Sporazum (Banovina of Croatia)
+country_event = {
+	id = yug_lfr.2
+	title = yug_lfr.2.t
+	desc = yug_lfr.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.2.a
+		add_country_leader_trait = yug_lfr_sporazum_architect_trait
+		add_stability = 0.06
+		yug_lfr_cohesion_up_10 = yes
+		yug_lfr_bop_shift_banovina_medium = yes
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = yug_lfr.2.b
+		add_stability = 0.03
+		add_command_power = 20
+		yug_lfr_cohesion_up_5 = yes
+		ai_chance = { base = 30 }
+	}
+}
+
+### 3. March 27 — "Better the Grave Than a Slave!" (King Peter II & Gen. Simovic)
+country_event = {
+	id = yug_lfr.3
+	title = yug_lfr.3.t
+	desc = yug_lfr.3.d
+	picture = GFX_report_event_yugoslavian_king_peter
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.3.a
+		promote_character = YUG_peter_ii
+		set_country_flag = yug_king_peter_crowned
+		add_war_support = 0.10
+		add_command_power = 30
+		yug_lfr_bop_shift_vrhovna_medium = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+### 4. Belgrade Central Directorate (Prince Paul & Stojadinovic)
+country_event = {
+	id = yug_lfr.4
+	title = yug_lfr.4.t
+	desc = yug_lfr.4.d
+	picture = GFX_report_event_yugoslavian_split
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.4.a
+		add_country_leader_trait = yug_lfr_cautious_centralist_trait
+		add_stability = 0.05
+		yug_lfr_bop_shift_banovina_small = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+### 5. Coronation of King Peter II (Majority & Wartime Majesty)
+country_event = {
+	id = yug_lfr.5
+	title = yug_lfr.5.t
+	desc = yug_lfr.5.d
+	picture = GFX_report_event_yugoslavian_king_peter
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.5.a
+		if = {
+			limit = { NOT = { has_country_flag = yug_king_peter_crowned } }
+			promote_character = YUG_peter_ii
+			set_country_flag = yug_king_peter_crowned
+		}
+		add_country_leader_trait = yug_lfr_liberator_king_trait
+		add_stability = 0.06
+		add_war_support = 0.06
+		yug_lfr_cohesion_up_10 = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+### 6. Opening of the Iron Gate (Djerdap) Hydroelectric Works
+country_event = {
+	id = yug_lfr.6
+	title = yug_lfr.6.t
+	desc = yug_lfr.6.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.6.a
+		add_stability = 0.03
+		if = {
+			limit = { controls_state = 136 }
+			136 = { add_extra_state_shared_building_slots = 2 }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+### 7. Zenica & Kragujevac State Industrial Complex
+country_event = {
+	id = yug_lfr.7
+	title = yug_lfr.7.t
+	desc = yug_lfr.7.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.7.a
+		army_experience = 15
+		mio:yug_zastava_arms_organization = { add_mio_funds = 400 }
+		mio:yug_sartid_ordnance_organization = { add_mio_funds = 400 }
+		ai_chance = { base = 100 }
+	}
+}
+
+### 8. Bor & Trepca Strategic Mineral Consortium
+country_event = {
+	id = yug_lfr.8
+	title = yug_lfr.8.t
+	desc = yug_lfr.8.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.8.a
+		add_stability = 0.03
+		if = {
+			limit = { controls_state = 137 }
+			137 = { add_resource = { type = steel amount = 16 } }
+		}
+		if = {
+			limit = { controls_state = 140 }
+			140 = { add_resource = { type = chromium amount = 30 } }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+### 9. Vrhovna Komanda — Reform of the Royal Yugoslav Army
+country_event = {
+	id = yug_lfr.9
+	title = yug_lfr.9.t
+	desc = yug_lfr.9.d
+	picture = GFX_report_event_yugoslavian_cavalry
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.9.a
+		army_experience = 30
+		add_command_power = 20
+		yug_lfr_bop_shift_vrhovna_small = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+### 10. Unveiling of the IMR-Zastava "Oganj" Rocket Halftrack
+country_event = {
+	id = yug_lfr.10
+	title = yug_lfr.10.t
+	desc = yug_lfr.10.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.10.a
+		army_experience = 25
+		mio:yug_imr_rakovica_organization = { add_mio_funds = 500 }
+		ai_chance = { base = 100 }
+	}
+}
+
+### 11. Ikarus IK-3 & VVKJ Air Defense Readiness
+country_event = {
+	id = yug_lfr.11
+	title = yug_lfr.11.t
+	desc = yug_lfr.11.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.11.a
+		air_experience = 35
+		mio:yug_ikarus_organization = { add_mio_funds = 450 }
+		ai_chance = { base = 100 }
+	}
+}
+
+### 12. The Balkan Storm — Axis War Alert (Triggered by on_war_relation_added)
+country_event = {
+	id = yug_lfr.12
+	title = yug_lfr.12.t
+	desc = yug_lfr.12.d
+	picture = GFX_report_event_bul_ff_troops_yugoslavia
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.12.a
+		add_war_support = 0.08
+		add_command_power = 35
+		add_manpower = 65000
+		set_country_flag = yug_council_north_unlocked
+		set_country_flag = yug_council_dinaric_unlocked
+		set_country_flag = yug_council_vardar_unlocked
+		ai_chance = { base = 100 }
+	}
+}
+
+### 13. Ravna Gora Royalist Intelligence & Resistance Command (Mihailovic)
+country_event = {
+	id = yug_lfr.13
+	title = yug_lfr.13.t
+	desc = yug_lfr.13.d
+	picture = GFX_report_event_yugoslavia_partisans
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.13.a
+		yug_lfr_partisan_up_15 = yes
+		army_experience = 25
+		ai_chance = { base = 100 }
+	}
+}
+
+### 14. People's Liberation Front Mobilization (Tito / NOVJ)
+country_event = {
+	id = yug_lfr.14
+	title = yug_lfr.14.t
+	desc = yug_lfr.14.d
+	picture = GFX_report_event_yugoslavia_partisans
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.14.a
+		yug_lfr_partisan_up_15 = yes
+		add_manpower = 55000
+		ai_chance = { base = 100 }
+	}
+}
+
+### 15. Revival of the Balkan Entente Shield (Athens-Belgrade-London)
+country_event = {
+	id = yug_lfr.15
+	title = yug_lfr.15.t
+	desc = yug_lfr.15.d
+	picture = GFX_report_event_gre_balkan_pact
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.15.a
+		if = {
+			limit = { country_exists = GRE }
+			add_opinion_modifier = { target = GRE modifier = yug_lfr_balkan_entente_pact }
+			GRE = { add_opinion_modifier = { target = YUG modifier = yug_lfr_balkan_entente_pact } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			add_opinion_modifier = { target = ENG modifier = yug_lfr_allied_balkan_shield }
+			ENG = { add_opinion_modifier = { target = YUG modifier = yug_lfr_allied_balkan_shield } }
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+### 16. Pan-Slavic Technical & Artillery Mission (Belgrade-Moscow)
+country_event = {
+	id = yug_lfr.16
+	title = yug_lfr.16.t
+	desc = yug_lfr.16.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.16.a
+		if = {
+			limit = { country_exists = SOV NOT = { has_war_with = SOV } }
+			add_opinion_modifier = { target = SOV modifier = yug_lfr_pan_slavic_accord }
+			SOV = { add_opinion_modifier = { target = YUG modifier = yug_lfr_pan_slavic_accord } }
+		}
+		army_experience = 25
+		ai_chance = { base = 100 }
+	}
+}
+
+### 17. Vinca-Belgrade Nuclear Physics Institute (Pavle Savic)
+country_event = {
+	id = yug_lfr.17
+	title = yug_lfr.17.t
+	desc = yug_lfr.17.d
+	picture = GFX_report_event_physics_lab_01
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.17.a
+		add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+		ai_chance = { base = 100 }
+	}
+}
+
+### 18. Shield of the Balkans — Victory & Reconstruction Charter
+country_event = {
+	id = yug_lfr.18
+	title = yug_lfr.18.t
+	desc = yug_lfr.18.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = yug_lfr.18.a
+		add_stability = 0.08
+		add_war_support = 0.08
+		yug_lfr_cohesion_up_10 = yes
+		ai_chance = { base = 100 }
+	}
+}

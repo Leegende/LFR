@@ -1,0 +1,126 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) - Forgiving Dual-Positive Balance of Power
+# Left:  Banovina Federal Assembly (Stability, PP, CIV, Consumer Goods)
+# Right: Vrhovna Komanda / Supreme Command (War Support, MIL, Org, Defense)
+###########################################################################
+yug_lfr_power_balance = {
+	initial_value = -0.15
+	left_side = yug_lfr_bop_banovina_side
+	right_side = yug_lfr_bop_vrhovna_side
+	decision_category = yug_lfr_crown_category
+
+	### Center: Royal Constitutional Equilibrium
+	range = {
+		id = yug_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.05
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.05
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Banovina Federal Assembly (Civic Stability, Federal Cohesion & Economy)
+	side = {
+		id = yug_lfr_bop_banovina_side
+		icon = GFX_bop_YUG_banovina_side
+
+		range = {
+			id = yug_lfr_bop_banovina_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.08
+				stability_factor = 0.06
+				consumer_goods_factor = -0.02
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = yug_lfr_bop_banovina_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.09
+				consumer_goods_factor = -0.04
+				production_speed_industrial_complex_factor = 0.10
+				local_resources_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = yug_lfr_bop_banovina_high_range
+			min = -1.00
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.12
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.14
+				local_resources_factor = 0.12
+				research_speed_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Vrhovna Komanda / Supreme Command (Military Readiness & Balkan Defense)
+	side = {
+		id = yug_lfr_bop_vrhovna_side
+		icon = GFX_bop_YUG_vrhovna_side
+
+		range = {
+			id = yug_lfr_bop_vrhovna_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				war_support_factor = 0.05
+				production_speed_arms_factory_factor = 0.06
+				command_power_gain_mult = 0.10
+				army_core_defence_factor = 0.04
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = yug_lfr_bop_vrhovna_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				war_support_factor = 0.08
+				production_speed_arms_factory_factor = 0.10
+				command_power_gain_mult = 0.15
+				army_core_defence_factor = 0.07
+				army_org_factor = 0.04
+				mobilization_speed = 0.12
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = yug_lfr_bop_vrhovna_high_range
+			min = 0.75
+			max = 1.00
+			modifier = {
+				war_support_factor = 0.12
+				production_speed_arms_factory_factor = 0.14
+				command_power_gain_mult = 0.20
+				army_core_defence_factor = 0.10
+				army_org_factor = 0.06
+				mobilization_speed = 0.18
+				training_time_army_factor = -0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

@@ -1,0 +1,3325 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) Flagship Focus Tree — Shield of the Balkans
+# 152 High-Impact Focuses | Organic 5 Diamond-Honeycomb Pillars (x=0..64)
+# 0% Navy | Compact VVKJ Air Wing | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
+# 5 Original HOI4 1.20 Yugoslav Systems:
+#   1. Supreme Defense Council & Three Banovinas Inlay (HOI4 1.20)
+#   2. Dual-Positive BoP: Banovina Federal Assembly <-> Vrhovna Komanda
+#   3. 12-Operation Balkan Operations Command Board (Native 60x68 Scripted GUI)
+#   4. 7 Yugoslav MIOs + 6 Special Projects + Ahead-of-Time Rocket Variants
+#   5. 6 Non-Naval Balkan Air & Commando Raids
+###########################################################################
+focus_tree = {
+	id = YUG_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = YUG
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1650
+	}
+	inlay_window = {
+		id = yug_banovina_council_inlay_window
+		position = {
+			x = 6700
+			y = 180
+		}
+	}
+
+	# =====================================================================
+	# PILLAR 1: CROWN, BANOVINAS & FEDERAL STATE (x = 0..12, y = 0..10)
+	# =====================================================================
+	focus = {
+		id = YUG_belgrade_regency_question
+		icon = GFX_yug_focus_crown
+		x = 6
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = yug_lfr.1 days = 1 }
+			custom_effect_tooltip = yug_lfr_1_event_tt
+			add_political_power = 25
+			add_stability = 0.04
+			yug_lfr_cohesion_up_5 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_pp = 0.04 tooltip = political_power_factor_tt }
+			add_to_variable = { yug_fed_stability = 0.03 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_orthodox_civic_harmony
+		icon = GFX_yug_focus_unity
+		x = 0
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = YUG_belgrade_regency_question }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			add_ideas = yug_lfr_orthodox_civic_harmony_idea
+			yug_lfr_cohesion_up_5 = yes
+			yug_lfr_bop_shift_banovina_small = yes
+		}
+	}
+
+	focus = {
+		id = YUG_cvetkovic_macek_sporazum
+		icon = GFX_yug_focus_banovina
+		x = 2
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = YUG_belgrade_regency_question }
+		mutually_exclusive = { focus = YUG_march_27_directorate focus = YUG_belgrade_central_directorate }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = yug_lfr.2 days = 1 }
+			custom_effect_tooltip = yug_lfr_2_event_tt
+			add_ideas = yug_lfr_sporazum_accord_idea
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { yug_fed_conscription_factor = 0.10 tooltip = conscription_factor_tt }
+			add_to_variable = { yug_fed_war_support = -0.04 tooltip = war_support_factor_tt }
+			custom_effect_tooltip = YUG_macek_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_march_27_directorate
+		icon = GFX_yug_focus_king_peter
+		x = 6
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_belgrade_regency_question }
+		mutually_exclusive = { focus = YUG_cvetkovic_macek_sporazum focus = YUG_belgrade_central_directorate }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = yug_lfr.3 days = 1 }
+			custom_effect_tooltip = yug_lfr_3_event_tt
+			add_ideas = yug_lfr_march27_spirit_idea
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_war_support = 0.10 tooltip = war_support_factor_tt }
+			add_to_variable = { yug_fed_mob_speed = 0.15 tooltip = mobilization_speed_tt }
+			add_to_variable = { yug_fed_core_def = 0.06 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { yug_fed_stability = -0.04 tooltip = stability_factor_tt }
+			custom_effect_tooltip = YUG_simovic_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_central_directorate
+		icon = GFX_yug_focus_serbia
+		x = 10
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_belgrade_regency_question }
+		mutually_exclusive = { focus = YUG_cvetkovic_macek_sporazum focus = YUG_march_27_directorate }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = yug_lfr.4 days = 1 }
+			custom_effect_tooltip = yug_lfr_4_event_tt
+			add_ideas = yug_lfr_belgrade_centralism_idea
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription_factor = -0.04 tooltip = conscription_factor_tt }
+			custom_effect_tooltip = YUG_stojadinovic_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_royal_radio_belgrade
+		icon = GFX_yug_focus_propaganda
+		x = 12
+		y = 1
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_belgrade_regency_question }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 20
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_war_support = 0.04 tooltip = war_support_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_banovina_of_croatia
+		icon = GFX_yug_focus_devolved_croatia
+		x = 1
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_cvetkovic_macek_sporazum }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_stability = 0.05
+			yug_lfr_cohesion_up_10 = yes
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 433 }
+				433 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_slovenian_alpine_charter
+		icon = GFX_yug_focus_mtn_land
+		x = 3
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_cvetkovic_macek_sporazum }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			yug_lfr_cohesion_up_5 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription_factor = 0.06 tooltip = conscription_factor_tt }
+			add_to_variable = { yug_fed_research = 0.03 tooltip = research_speed_factor_tt }
+			if = {
+				limit = { controls_state = 133 }
+				133 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_army_war_cabinet
+		icon = GFX_yug_focus_home_defense
+		x = 5
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_march_27_directorate }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 25
+			add_command_power = 25
+			yug_lfr_bop_shift_vrhovna_small = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { yug_army_cp_gain = 0.12 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_bolje_grob_nego_rob
+		icon = GFX_yug_focus_balkan_guard
+		x = 7
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_march_27_directorate }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 45000
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.06 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { yug_fed_core_atk = 0.05 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_state_treasury_reform
+		icon = GFX_yug_focus_eco_recovery
+		x = 9
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_belgrade_central_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { yug_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = YUG_crown_gendarmerie
+		icon = GFX_yug_focus_nat_sec
+		x = 11
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = YUG_belgrade_central_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_pp = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { yug_fed_resistance_growth = 0.15 tooltip = resistance_growth_on_our_occupied_states_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_dalmatian_civic_ports
+		icon = GFX_yug_focus_coastal_fort
+		x = 0
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_banovina_of_croatia }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 128 }
+				128 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 2 province = 14668 instant_build = yes }
+				}
+			}
+			yug_lfr_cohesion_up_5 = yes
+		}
+	}
+
+	focus = {
+		id = YUG_bosnian_civic_charter
+		icon = GFX_yug_focus_bosnia
+		x = 2
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_banovina_of_croatia }
+		prerequisite = { focus = YUG_slovenian_alpine_charter }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			yug_lfr_cohesion_up_10 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_stability = 0.05 tooltip = stability_factor_tt }
+			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
+			if = {
+				limit = { controls_state = 134 }
+				134 = { add_extra_state_shared_building_slots = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_crown_military_mobilization
+		icon = GFX_yug_focus_manpower
+		x = 6
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_army_war_cabinet }
+		prerequisite = { focus = YUG_bolje_grob_nego_rob }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = volunteer_only }
+				add_ideas = limited_conscription
+			}
+			else_if = {
+				limit = { has_idea = limited_conscription }
+				add_ideas = extensive_conscription
+			}
+			else = {
+				add_manpower = 65000
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_training_time = -0.08 tooltip = yug_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_serbian_administrative_core
+		icon = GFX_yug_focus_court
+		x = 10
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_state_treasury_reform }
+		prerequisite = { focus = YUG_crown_gendarmerie }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_vojvodina_agrarian_pact
+		icon = GFX_yug_focus_public_works
+		x = 12
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_crown_gendarmerie }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 130 }
+				130 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 139 }
+				139 = { add_extra_state_shared_building_slots = 1 }
+			}
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_triune_federal_assembly
+		icon = GFX_yug_focus_self_mgmt
+		x = 2
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = YUG_bosnian_civic_charter }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			yug_lfr_cohesion_up_10 = yes
+			yug_lfr_bop_shift_banovina_small = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_pp = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { yug_fed_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_coronation_of_peter_ii
+		icon = GFX_yug_focus_king_peter
+		x = 6
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_bosnian_civic_charter focus = YUG_crown_military_mobilization focus = YUG_serbian_administrative_core }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = yug_lfr.5 days = 1 }
+			custom_effect_tooltip = yug_lfr_5_event_tt
+			add_political_power = 25
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { yug_fed_war_support = 0.06 tooltip = war_support_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_montenegrin_crown_guard
+		icon = GFX_yug_focus_alpine_div
+		x = 10
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_serbian_administrative_core }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			yug_lfr_spawn_dinaric_mountaineer_division = yes
+			if = {
+				limit = { controls_state = 141 }
+				141 = { add_extra_state_shared_building_slots = 2 }
+			}
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = YUG_macedonian_southern_schools
+		icon = GFX_yug_focus_balkan_stab
+		x = 0
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_triune_federal_assembly }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			yug_lfr_cohesion_up_5 = yes
+			if = {
+				limit = { controls_state = 142 }
+				142 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription_factor = 0.06 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_all_yugoslav_regiments
+		icon = GFX_yug_focus_balkan_arms
+		x = 4
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_coronation_of_peter_ii }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 55000
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_royal_emergency_powers
+		icon = GFX_yug_focus_total_war
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_coronation_of_peter_ii }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			else = {
+				add_political_power = 25
+			}
+			yug_lfr_bop_shift_vrhovna_small = yes
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_university_cadre
+		icon = GFX_yug_focus_research
+		x = 12
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_montenegrin_crown_guard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_research = 0.05 tooltip = research_speed_factor_tt }
+			add_tech_bonus = {
+				name = YUG_belgrade_university_cadre
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_supreme_defense_council
+		icon = GFX_yug_focus_yugoslavia
+		x = 6
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_all_yugoslav_regiments }
+		prerequisite = { focus = YUG_royal_emergency_powers }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_country_flag = yug_council_north_unlocked
+			set_country_flag = yug_council_dinaric_unlocked
+			set_country_flag = yug_council_vardar_unlocked
+			custom_effect_tooltip = YUG_unlock_council_and_board_tt
+			add_command_power = 30
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_peoples_federal_council
+		icon = GFX_yug_focus_balkan_free
+		x = 2
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = YUG_supreme_defense_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			yug_lfr_cohesion_up_10 = yes
+			add_stability = 0.06
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_pp = 0.08 tooltip = political_power_factor_tt }
+			custom_effect_tooltip = YUG_ivan_ribar_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_total_national_defense
+		icon = GFX_yug_focus_total_war
+		x = 6
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_supreme_defense_council }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 85000
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.02 tooltip = conscription_tt }
+			add_to_variable = { yug_fed_mob_speed = 0.15 tooltip = mobilization_speed_tt }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_yugoslav_youth_brigades
+		icon = GFX_yug_focus_manpower
+		x = 10
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_supreme_defense_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = YUG_womens_auxiliary_corps
+		icon = GFX_yug_focus_unity
+		x = 0
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_peoples_federal_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_war_bonds
+		icon = GFX_yug_focus_eco_recovery
+		x = 4
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_peoples_federal_council focus = YUG_total_national_defense }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { yug_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_homeland_guard_battalions
+		icon = GFX_yug_focus_home_defense
+		x = 8
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_total_national_defense focus = YUG_yugoslav_youth_brigades }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			yug_lfr_spawn_royal_guard_division = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_civil_defense_shelters
+		icon = GFX_yug_focus_air_def
+		x = 12
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_yugoslav_youth_brigades }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = anti_air_building size > 1 include_locked = no } }
+						add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					if = {
+						limit = { free_building_slots = { building = anti_air_building size > 1 include_locked = no } }
+						add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_aa_speed = 0.20 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_federal_reconstruction_act
+		icon = GFX_yug_focus_balkan_corner
+		x = 6
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_balkan_war_bonds }
+		prerequisite = { focus = YUG_homeland_guard_battalions }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_shield_of_the_balkans
+		icon = GFX_yug_focus_balkan_guard
+		x = 6
+		y = 10
+		cost = 35
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_federal_reconstruction_act }
+		available = { OR = { has_war = yes threat > 0.50 } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = yug_lfr.18 days = 1 }
+			custom_effect_tooltip = yug_lfr_18_event_tt
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { yug_fed_core_atk = 0.08 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { yug_fed_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { yug_fed_war_support = 0.08 tooltip = war_support_factor_tt }
+		}
+	}
+
+	# =====================================================================
+	# PILLAR 2: INDUSTRIAL DIRECTORATE & BALKAN MINERALS (x = 14..26, y = 0..9)
+	# =====================================================================
+	focus = {
+		id = YUG_industrial_directorate
+		icon = GFX_yug_focus_ind1
+		x = 20
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_tech_bonus = {
+				name = YUG_industrial_directorate
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_sava_danube_rail_grid
+		icon = GFX_yug_focus_rail
+		x = 14
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_industrial_directorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_rail_speed = 0.20 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { yug_eco_infra_speed = 0.15 tooltip = production_speed_infrastructure_factor_tt }
+			if = {
+				limit = { controls_state = 136 }
+				136 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 129 }
+				129 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = YUG_railways_concern_tt
+		}
+	}
+
+	focus = {
+		id = YUG_drzavna_industrija
+		icon = GFX_yug_focus_mil_fac
+		x = 18
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_industrial_directorate }
+		mutually_exclusive = { focus = YUG_allied_mineral_syndicates }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			country_event = { id = yug_lfr.7 days = 1 }
+			custom_effect_tooltip = yug_lfr_7_event_tt
+			add_ideas = yug_lfr_drzavna_industrija_idea
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_consumer = 0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_allied_mineral_syndicates
+		icon = GFX_yug_focus_mining
+		x = 22
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_industrial_directorate }
+		mutually_exclusive = { focus = YUG_drzavna_industrija }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			country_event = { id = yug_lfr.8 days = 1 }
+			custom_effect_tooltip = yug_lfr_8_event_tt
+			add_ideas = yug_lfr_bor_trepca_exports_idea
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_resources = 0.15 tooltip = local_resources_factor_tt }
+			add_to_variable = { yug_eco_civ_speed = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_technical_faculty
+		icon = GFX_yug_focus_research2
+		x = 26
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_industrial_directorate }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_research = 0.04 tooltip = research_speed_factor_tt }
+			custom_effect_tooltip = YUG_vinca_concern_tt
+		}
+	}
+
+	focus = {
+		id = YUG_zenica_steel_combine
+		icon = GFX_yug_focus_steel
+		x = 15
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_drzavna_industrija }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					add_resource = { type = steel amount = 36 }
+				}
+			}
+			mio:yug_sartid_ordnance_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = YUG_zenica_concern_tt
+		}
+	}
+
+	focus = {
+		id = YUG_kragujevac_zastava_arsenal
+		icon = GFX_yug_focus_small_arms
+		x = 17
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_drzavna_industrija }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 435
+					NOT = { has_country_flag = yug_land_fac_built }
+				}
+				435 = {
+					if = {
+						limit = { free_building_slots = { building = land_facility size > 0 include_locked = no } }
+						add_building_construction = { type = land_facility level = 1 province = 14632 instant_build = yes }
+					}
+				}
+				set_country_flag = yug_land_fac_built
+			}
+			mio:yug_zastava_arms_organization = { add_mio_funds = 500 }
+			add_ideas = yug_lfr_allied_balkan_arsenal_idea
+		}
+	}
+
+	focus = {
+		id = YUG_smederevo_sartid_works
+		icon = GFX_yug_focus_ind2
+		x = 19
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_drzavna_industrija }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_resource = { type = steel amount = 24 }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_bor_copper_combine
+		icon = GFX_yug_focus_mining
+		x = 21
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_allied_mineral_syndicates }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 137 }
+				137 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+					}
+					add_resource = { type = steel amount = 28 }
+				}
+			}
+			custom_effect_tooltip = YUG_bor_concern_tt
+		}
+	}
+
+	focus = {
+		id = YUG_trepca_chromium_complex
+		icon = GFX_yug_focus_chromium
+		x = 23
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_allied_mineral_syndicates }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 140 }
+				140 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_resource = { type = chromium amount = 60 }
+					add_resource = { type = tungsten amount = 24 }
+				}
+			}
+			custom_effect_tooltip = YUG_trepca_concern_tt
+		}
+	}
+
+	focus = {
+		id = YUG_adriatic_bauxite_corridor
+		icon = GFX_yug_focus_aluminium
+		x = 25
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_allied_mineral_syndicates }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 141 }
+				141 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_resource = { type = aluminium amount = 80 }
+				}
+			}
+			if = {
+				limit = { controls_state = 431 }
+				431 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_slovenian_alpine_forges
+		icon = GFX_yug_focus_steel
+		x = 14
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_zenica_steel_combine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 432 }
+				432 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_resource = { type = steel amount = 28 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_rakovica_motor_works
+		icon = GFX_yug_focus_truck
+		x = 16
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_zenica_steel_combine }
+		prerequisite = { focus = YUG_kragujevac_zastava_arsenal }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+				}
+			}
+			mio:yug_imr_rakovica_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = YUG_iron_gate_hydroelectric
+		icon = GFX_yug_focus_hydro
+		x = 20
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_smederevo_sartid_works focus = YUG_bor_copper_combine }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = yug_lfr.6 days = 1 }
+			custom_effect_tooltip = yug_lfr_6_event_tt
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					if = {
+						limit = { free_building_slots = { building = dam size > 0 include_locked = no } }
+						add_building_construction = { type = dam level = 1 province = 12791 instant_build = yes }
+					}
+					add_dynamic_modifier = { modifier = yug_lfr_balkan_arsenal_hub }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_zagreb_heavy_engineering
+		icon = GFX_yug_focus_ind3
+		x = 24
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_trepca_chromium_complex }
+		prerequisite = { focus = YUG_adriatic_bauxite_corridor }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 129
+					NOT = { has_country_flag = yug_air_fac_built }
+				}
+				129 = {
+					if = {
+						limit = { free_building_slots = { building = air_facility size > 0 include_locked = no } }
+						add_building_construction = { type = air_facility level = 1 province = 12781 instant_build = yes }
+					}
+				}
+				set_country_flag = yug_air_fac_built
+			}
+			mio:yug_ikarus_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = YUG_skopje_chrome_smelters
+		icon = GFX_yug_focus_chromium
+		x = 26
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_adriatic_bauxite_corridor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 142 }
+				142 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_resource = { type = chromium amount = 45 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_cacak_sloboda_munitions
+		icon = GFX_yug_focus_prod
+		x = 15
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_rakovica_motor_works }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 435 }
+				435 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_balkan_arsenal_hub }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_danubian_granary_rail
+		icon = GFX_yug_focus_supply
+		x = 18
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_rakovica_motor_works focus = YUG_iron_gate_hydroelectric }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 130 }
+				130 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 433 }
+				433 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_supply_node_speed = 0.20 tooltip = production_speed_supply_node_factor_tt }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = YUG }
+		}
+	}
+
+	focus = {
+		id = YUG_pancevo_synthetic_fuels
+		icon = GFX_yug_focus_rubber
+		x = 22
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_iron_gate_hydroelectric focus = YUG_zagreb_heavy_engineering }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 130 }
+				130 = {
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_synth_speed = 0.20 tooltip = production_speed_synthetic_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_drina_neretva_dams
+		icon = GFX_yug_focus_energy
+		x = 25
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_zagreb_heavy_engineering }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					if = {
+						limit = { free_building_slots = { building = dam_mountain size > 0 include_locked = no } }
+						add_building_construction = { type = dam_mountain level = 1 province = 14631 instant_build = yes }
+					}
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_kraljevo_wagon_works
+		icon = GFX_yug_focus_rail
+		x = 14
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_cacak_sloboda_munitions }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 435 }
+				435 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 40 producer = YUG }
+			add_tech_bonus = {
+				name = YUG_kraljevo_wagon_works
+				bonus = 1.0
+				uses = 1
+				category = train_tech
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_dinaric_underground_arsenals
+		icon = GFX_yug_focus_mtn_fort
+		x = 20
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_danubian_granary_rail }
+		prerequisite = { focus = YUG_pancevo_synthetic_fuels }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_balkan_arsenal_hub }
+				}
+			}
+			if = {
+				limit = { controls_state = 141 }
+				141 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 435
+					NOT = { has_country_flag = yug_land_fac_built }
+				}
+				435 = {
+					if = {
+						limit = { free_building_slots = { building = land_facility size > 0 include_locked = no } }
+						add_building_construction = { type = land_facility level = 1 province = 14632 instant_build = yes }
+					}
+				}
+				set_country_flag = yug_land_fac_built
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_line_change = 0.12 tooltip = line_change_production_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_sisak_oil_refineries
+		icon = GFX_yug_focus_fuel
+		x = 26
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_drina_neretva_dams }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+				}
+			}
+			add_fuel = 45000
+		}
+	}
+
+	focus = {
+		id = YUG_dispersed_mountain_workshops
+		icon = GFX_yug_focus_modern_ind
+		x = 16
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_dinaric_underground_arsenals }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_eff_start = 0.10 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { yug_eco_equip_conv = 0.20 tooltip = equipment_conversion_speed_tt }
+			add_tech_bonus = {
+				name = YUG_dispersed_mountain_workshops
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_sarajevo_vogosca_ordnance
+		icon = GFX_yug_focus_mil_fac
+		x = 20
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_dinaric_underground_arsenals }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			mio:yug_sartid_ordnance_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = YUG_vinca_physics_institute
+		icon = GFX_yug_focus_wonder
+		x = 24
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_dinaric_underground_arsenals }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = yug_lfr.17 days = 1 }
+			custom_effect_tooltip = yug_lfr_17_event_tt
+			if = {
+				limit = {
+					controls_state = 136
+					NOT = { has_country_flag = yug_nuc_fac_built }
+				}
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = nuclear_facility size > 0 include_locked = no } }
+						add_building_construction = { type = nuclear_facility level = 1 province = 14459 instant_build = yes }
+					}
+				}
+				set_country_flag = yug_nuc_fac_built
+			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = YUG_standardized_balkan_tooling
+		icon = GFX_yug_focus_prod
+		x = 15
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_dispersed_mountain_workshops }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_allied_synthetic_rubber_pact
+		icon = GFX_yug_focus_rubber
+		x = 18
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_dispersed_mountain_workshops focus = YUG_sarajevo_vogosca_ordnance }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 137 }
+				137 = {
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 433 }
+				433 = {
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_royal_academy_of_sciences
+		icon = GFX_yug_focus_research
+		x = 22
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_sarajevo_vogosca_ordnance focus = YUG_vinca_physics_institute }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_research = 0.06 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_pavle_savic_isotope_lab
+		icon = GFX_yug_focus_rocketry
+		x = 25
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_vinca_physics_institute }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			add_tech_bonus = {
+				name = YUG_pavle_savic_isotope_lab
+				bonus = 1.25
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_total_war_foundry_shifts
+		icon = GFX_yug_focus_mil_fac
+		x = 18
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_standardized_balkan_tooling focus = YUG_allied_synthetic_rubber_pact }
+		available = { OR = { has_war = yes threat > 0.40 } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_electrification_grid
+		icon = GFX_yug_focus_energy
+		x = 22
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_allied_synthetic_rubber_pact focus = YUG_royal_academy_of_sciences }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 137 }
+				137 = {
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_resources = 0.12 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_arsenal_of_freedom
+		icon = GFX_yug_focus_giant
+		x = 20
+		y = 9
+		cost = 35
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_total_war_foundry_shifts }
+		prerequisite = { focus = YUG_balkan_electrification_grid }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	# =====================================================================
+	# PILLAR 3: ROYAL YUGOSLAV ARMY (VKJ) & COMPACT VVKJ AIR WING (x = 28..42)
+	# =====================================================================
+	focus = {
+		id = YUG_vrhovna_komanda_reform
+		icon = GFX_yug_focus_army_reform
+		x = 35
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = yug_lfr.9 days = 1 }
+			custom_effect_tooltip = yug_lfr_9_event_tt
+			set_country_flag = yug_council_north_unlocked
+			set_country_flag = yug_council_dinaric_unlocked
+			set_country_flag = yug_council_vardar_unlocked
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { yug_army_xp_gain = 0.12 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_zastava_m24_standardization
+		icon = GFX_yug_focus_small_arms
+		x = 28
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vrhovna_komanda_reform }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_zastava_m24_standardization
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = YUG }
+			mio:yug_zastava_arms_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = YUG_plan_r41_frontier_bastion
+		icon = GFX_yug_focus_fort_ger
+		x = 30
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vrhovna_komanda_reform }
+		mutually_exclusive = { focus = YUG_dinaric_mountain_redoubt focus = YUG_mobile_balkan_spearhead }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_dig_in = 0.15 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { yug_army_defence = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { yug_army_art_defence = 0.10 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { yug_army_speed = -0.04 tooltip = army_speed_factor_tt }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_bunker_speed = 0.25 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_dinaric_mountain_redoubt
+		icon = GFX_yug_focus_mtn_fort
+		x = 35
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vrhovna_komanda_reform }
+		mutually_exclusive = { focus = YUG_plan_r41_frontier_bastion focus = YUG_mobile_balkan_spearhead }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			yug_lfr_spawn_dinaric_mountaineer_division = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_sf_attack = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { yug_army_sf_defence = 0.12 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { yug_army_terrain_reduction = 0.10 tooltip = yug_lfr_terrain_penalty_tt }
+			add_to_variable = { yug_army_attrition = -0.12 tooltip = attrition_tt }
+			add_to_variable = { yug_army_armor_attack = -0.05 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_mobile_balkan_spearhead
+		icon = GFX_yug_focus_mech
+		x = 40
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vrhovna_komanda_reform }
+		mutually_exclusive = { focus = YUG_plan_r41_frontier_bastion focus = YUG_dinaric_mountain_redoubt }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_mobile_balkan_spearhead
+				bonus = 1.25
+				uses = 2
+				category = motorized_equipment
+				category = cat_mechanized_equipment
+				category = armored_car
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_speed = 0.08 tooltip = army_speed_factor_tt }
+			add_to_variable = { yug_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { yug_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { yug_army_dig_in = -0.06 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = YUG_koca_popovic_theorist_tt
+		}
+	}
+
+	focus = {
+		id = YUG_ikarus_ik3_squadrons
+		icon = GFX_yug_focus_ikarus
+		x = 42
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_vrhovna_komanda_reform }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = yug_lfr.11 days = 1 }
+			custom_effect_tooltip = yug_lfr_11_event_tt
+			add_ideas = yug_lfr_allied_air_umbrella_idea
+			if = {
+				limit = {
+					controls_state = 129
+					NOT = { has_country_flag = yug_air_fac_built }
+				}
+				129 = {
+					if = {
+						limit = { free_building_slots = { building = air_facility size > 0 include_locked = no } }
+						add_building_construction = { type = air_facility level = 1 province = 12781 instant_build = yes }
+					}
+				}
+				set_country_flag = yug_air_fac_built
+			}
+			add_tech_bonus = {
+				name = YUG_ikarus_ik3_squadrons
+				bonus = 1.25
+				uses = 2
+				category = light_fighter
+			}
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_agility = 0.08 tooltip = air_agility_factor_tt }
+			add_to_variable = { yug_air_intercept_eff = 0.10 tooltip = air_intercept_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_rupnik_frontier_line
+		icon = GFX_yug_focus_fort_ita
+		x = 28
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_plan_r41_frontier_bastion }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 133 }
+				133 = {
+					add_building_construction = { type = bunker level = 2 province = 14138 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 9051 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_danube_fortress_state }
+				}
+			}
+			if = {
+				limit = { controls_state = 432 }
+				432 = {
+					add_building_construction = { type = bunker level = 2 province = 14007 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_dig_in_speed = 0.15 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_sava_danube_defense_grid
+		icon = GFX_yug_focus_fort_city
+		x = 30
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_plan_r41_frontier_bastion }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_building_construction = { type = bunker level = 3 province = 14459 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_danube_fortress_state }
+				}
+			}
+			if = {
+				limit = { controls_state = 130 }
+				130 = {
+					add_building_construction = { type = bunker level = 2 province = 14328 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 129 }
+				129 = {
+					add_building_construction = { type = bunker level = 2 province = 12781 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_kragujevac_ordnance_bureau
+		icon = GFX_yug_focus_artillery
+		x = 32
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_plan_r41_frontier_bastion focus = YUG_dinaric_mountain_redoubt }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_kragujevac_ordnance_bureau
+				bonus = 1.25
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 220 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_bosnian_alpine_bastion
+		icon = GFX_yug_focus_bosnia
+		x = 34
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_dinaric_mountain_redoubt }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = {
+					add_building_construction = { type = bunker level = 2 province = 14631 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 12778 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_dinaric_bastion_state }
+				}
+			}
+			if = {
+				limit = { controls_state = 141 }
+				141 = {
+					add_building_construction = { type = bunker level = 2 province = 3236 instant_build = yes }
+					add_dynamic_modifier = { modifier = yug_lfr_dinaric_bastion_state }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_pack_artillery_brigades
+		icon = GFX_yug_focus_artillery1
+		x = 36
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_dinaric_mountain_redoubt }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 240 producer = YUG }
+			add_tech_bonus = {
+				name = YUG_pack_artillery_brigades
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_royal_guard_cavalry_corps
+		icon = GFX_yug_focus_cavalry
+		x = 38
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_mobile_balkan_spearhead }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_royal_guard_cavalry_corps
+				bonus = 1.0
+				uses = 2
+				category = armored_car
+				category = motorized_equipment
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_recon = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { yug_army_speed = 0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_skoda_armor_cooperation
+		icon = GFX_yug_focus_tankette
+		x = 40
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_mobile_balkan_spearhead }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			yug_lfr_spawn_vuk_armored_car_variant = yes
+			mio:yug_skoda_armor_organization = { add_mio_funds = 500 }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = YUG_rogozarski_assault_wings
+		icon = GFX_yug_focus_rogozarski
+		x = 42
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_ikarus_ik3_squadrons }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_rogozarski_assault_wings
+				bonus = 1.25
+				uses = 2
+				category = cas_bomber
+			}
+			mio:yug_rogozarski_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_cas_eff = 0.10 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { yug_air_attack = 0.06 tooltip = air_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_vardar_gorge_fortifications
+		icon = GFX_yug_focus_defence
+		x = 29
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_rupnik_frontier_line focus = YUG_sava_danube_defense_grid }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 142 }
+				142 = {
+					add_building_construction = { type = bunker level = 2 province = 13176 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 14917 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 210 }
+				210 = {
+					add_building_construction = { type = bunker level = 2 province = 13058 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_heavy_anti_tank_battalions
+		icon = GFX_yug_focus_artillery
+		x = 31
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_sava_danube_defense_grid focus = YUG_kragujevac_ordnance_bureau }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_heavy_anti_tank_battalions
+				bonus = 1.5
+				uses = 2
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 200 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_art_defence = 0.08 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_montenegrin_mountain_corps
+		icon = GFX_yug_focus_alpine_div
+		x = 33
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_bosnian_alpine_bastion }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			yug_lfr_spawn_dinaric_mountaineer_division = yes
+			yug_lfr_spawn_dinaric_mountaineer_division = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_sf_cap = 0.15 tooltip = special_forces_cap_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_karst_supply_trails
+		icon = GFX_yug_focus_supply
+		x = 35
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_bosnian_alpine_bastion focus = YUG_pack_artillery_brigades }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_karst_supply_trails
+				bonus = 1.0
+				uses = 2
+				category = support_tech
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { yug_army_winter_attrition = -0.15 tooltip = winter_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_rakovica_mechanised_works
+		icon = GFX_yug_focus_mech
+		x = 38
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_royal_guard_cavalry_corps }
+		prerequisite = { focus = YUG_skoda_armor_cooperation }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = yug_lfr.10 days = 1 }
+			custom_effect_tooltip = yug_lfr_10_event_tt
+			yug_lfr_spawn_oganj_rocket_mech_variant = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_zmaj_bomber_command
+		icon = GFX_yug_focus_zmaj
+		x = 42
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_rogozarski_assault_wings }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_zmaj_bomber_command
+				bonus = 1.25
+				uses = 2
+				category = tactical_bomber
+				category = air_transport
+			}
+			mio:yug_zmaj_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_range = 0.12 tooltip = air_range_factor_tt }
+			add_to_variable = { yug_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_flak_ring
+		icon = GFX_yug_focus_air_def
+		x = 28
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vardar_gorge_fortifications }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 180 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_cas_reduction = 0.12 tooltip = cas_damage_reduction_tt }
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_enemy_sup_red = -0.10 tooltip = yug_lfr_enemy_air_sup_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_fortress_artillery_doctrine
+		icon = GFX_yug_focus_doctrine
+		x = 30
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_vardar_gorge_fortifications }
+		prerequisite = { focus = YUG_heavy_anti_tank_battalions }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_max_planning = 0.10 tooltip = yug_lfr_max_planning_tt }
+			add_to_variable = { yug_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_winter_mountain_academy
+		icon = GFX_yug_focus_winter
+		x = 34
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_montenegrin_mountain_corps }
+		prerequisite = { focus = YUG_karst_supply_trails }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { yug_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { yug_army_terrain_reduction = 0.08 tooltip = yug_lfr_terrain_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_allied_crusader_brigades
+		icon = GFX_yug_focus_tanks
+		x = 38
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_rakovica_mechanised_works }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			yug_lfr_spawn_allied_crusader_rocket_variant = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { yug_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			mio:yug_skoda_armor_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_tactical_strike_wings
+		icon = GFX_yug_focus_cas
+		x = 41
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_zmaj_bomber_command }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			air_experience = 40
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_sup_eff = 0.10 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { yug_air_defence = 0.08 tooltip = air_defence_factor_tt }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_military_academy
+		icon = GFX_yug_focus_academy
+		x = 30
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_fortress_artillery_doctrine focus = YUG_winter_mountain_academy }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_planning_speed = 0.12 tooltip = planning_speed_tt }
+			add_to_variable = { yug_army_coordination = 0.08 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_royal_shocktrooper_corps
+		icon = GFX_yug_focus_sf
+		x = 34
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_winter_mountain_academy focus = YUG_allied_crusader_brigades }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			yug_lfr_spawn_royal_guard_division = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_inf_attack = 0.08 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { yug_army_org_regain = 0.10 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_belgrade_radar_warning_net
+		icon = GFX_yug_focus_radar
+		x = 38
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_balkan_tactical_strike_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_belgrade_radar_warning_net
+				bonus = 1.25
+				uses = 2
+				category = electronics
+			}
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = radar_station size > 0 include_locked = no } }
+						add_building_construction = { type = radar_station level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_intercept_eff = 0.12 tooltip = air_intercept_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_deep_balkan_interdiction
+		icon = GFX_yug_focus_long_air
+		x = 42
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_balkan_tactical_strike_wings }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			air_experience = 45
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_attack = 0.08 tooltip = air_attack_factor_tt }
+			add_to_variable = { yug_air_ace_chance = 0.25 tooltip = air_ace_generation_chance_factor_tt }
+			custom_effect_tooltip = YUG_unlock_ploiesti_raid_tt
+		}
+	}
+
+	focus = {
+		id = YUG_sniper_and_mortar_platoons
+		icon = GFX_yug_focus_motti
+		x = 28
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_belgrade_military_academy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_sniper_and_mortar_platoons
+				bonus = 1.25
+				uses = 2
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { yug_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_combined_arms_synthesis
+		icon = GFX_yug_focus_combined
+		x = 34
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_belgrade_military_academy focus = YUG_royal_shocktrooper_corps }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { yug_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { yug_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = YUG_zemun_aeronautical_school
+		icon = GFX_yug_focus_aero_inst
+		x = 40
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_belgrade_radar_warning_net focus = YUG_deep_balkan_interdiction }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_zemun_aeronautical_school
+				bonus = 1.25
+				uses = 2
+				category = jet_technology
+				category = light_fighter
+			}
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_xp_gain = 0.15 tooltip = experience_gain_air_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_commando_detachments
+		icon = GFX_yug_focus_para
+		x = 30
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_combined_arms_synthesis }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = special_forces_equipment amount = 1200 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { yug_army_night_attack = 0.10 tooltip = land_night_attack_tt }
+			custom_effect_tooltip = YUG_unlock_tirana_raid_tt
+		}
+	}
+
+	focus = {
+		id = YUG_rocket_artillery_battalions
+		icon = GFX_yug_focus_rocketry
+		x = 34
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_combined_arms_synthesis }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_rocket_artillery_battalions
+				bonus = 1.5
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { yug_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_motorised_logistics_trains
+		icon = GFX_yug_focus_truck
+		x = 38
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_combined_arms_synthesis }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 450 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { yug_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_armored_engineer_pioneers
+		icon = GFX_yug_focus_fort_city
+		x = 31
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_balkan_commando_detachments focus = YUG_rocket_artillery_battalions }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_armored_engineer_pioneers
+				bonus = 1.25
+				uses = 2
+				category = support_tech
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { yug_army_terrain_reduction = 0.08 tooltip = yug_lfr_terrain_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_field_medical_evacuation
+		icon = GFX_yug_focus_allies_inf
+		x = 37
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_rocket_artillery_battalions focus = YUG_motorised_logistics_trains }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org_regain = 0.12 tooltip = army_org_regain_tt }
+			add_to_variable = { yug_army_morale = 0.08 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_reserve_officers
+		icon = GFX_yug_focus_academy
+		x = 34
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_armored_engineer_pioneers }
+		prerequisite = { focus = YUG_field_medical_evacuation }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 45
+			add_command_power = 30
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_training_time = -0.10 tooltip = yug_lfr_training_time_tt }
+			add_to_variable = { yug_army_cp_gain = 0.15 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_invincible_balkan_phalanx
+		icon = GFX_yug_focus_balkan_arms
+		x = 34
+		y = 10
+		cost = 35
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_balkan_reserve_officers }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_attack = 0.08 tooltip = army_attack_factor_tt }
+			add_to_variable = { yug_army_defence = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { yug_army_org = 0.08 tooltip = army_org_factor_tt }
+			add_to_variable = { yug_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	# =====================================================================
+	# PILLAR 4: RESISTANCE, INTELLIGENCE & UNCONVENTIONAL WAR (x = 44..52)
+	# =====================================================================
+	focus = {
+		id = YUG_military_intelligence_bureau
+		icon = GFX_yug_focus_conspiracy
+		x = 48
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_intelligence_agency = no }
+				create_intelligence_agency = {
+					name = "Glavna Obavestajna Sluzba"
+					icon = GFX_intelligence_agency_logo_yug
+				}
+			}
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_operatives = 1 tooltip = operative_slot_tt }
+			add_to_variable = { yug_fed_intel_gain = 0.15 tooltip = intel_network_gain_factor_tt }
+			yug_lfr_partisan_up_15 = yes
+		}
+	}
+
+	focus = {
+		id = YUG_alpine_signal_intercepts
+		icon = GFX_yug_focus_intel_ex
+		x = 44
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_military_intelligence_bureau }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_alpine_signal_intercepts
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_intel_gain = 0.15 tooltip = intel_network_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_ravna_gora_network
+		icon = GFX_yug_focus_infiltration
+		x = 46
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_military_intelligence_bureau }
+		mutually_exclusive = { focus = YUG_novj_liberation_front }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			country_event = { id = yug_lfr.13 days = 1 }
+			custom_effect_tooltip = yug_lfr_13_event_tt
+			add_ideas = yug_lfr_ravna_gora_network_idea
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_operatives = 1 tooltip = operative_slot_tt }
+			add_to_variable = { yug_fed_core_def = 0.06 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = YUG_mihailovic_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_novj_liberation_front
+		icon = GFX_yug_focus_maquis
+		x = 50
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_military_intelligence_bureau }
+		mutually_exclusive = { focus = YUG_ravna_gora_network }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			country_event = { id = yug_lfr.14 days = 1 }
+			custom_effect_tooltip = yug_lfr_14_event_tt
+			add_ideas = yug_lfr_novj_liberation_front_idea
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
+			add_to_variable = { yug_fed_resistance_growth = 0.20 tooltip = resistance_growth_on_our_occupied_states_tt }
+			custom_effect_tooltip = YUG_tito_advisor_tt
+		}
+	}
+
+	focus = {
+		id = YUG_adriatic_underground_couriers
+		icon = GFX_yug_focus_sas
+		x = 52
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_military_intelligence_bureau }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			yug_lfr_partisan_up_15 = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_capture = 0.12 tooltip = equipment_capture_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_soe_cairo_liaison
+		icon = GFX_yug_focus_brit_coop
+		x = 45
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = YUG_ravna_gora_network }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = ENG }
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_intel_gain = 0.15 tooltip = intel_network_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_chetnik_recon_detachments
+		icon = GFX_yug_focus_motti
+		x = 47
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_ravna_gora_network }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_recon = 0.15 tooltip = recon_factor_tt }
+			add_to_variable = { yug_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_proletarian_assault_brigades
+		icon = GFX_yug_focus_prc_infil
+		x = 49
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_novj_liberation_front }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			yug_lfr_spawn_proletarian_assault_division = yes
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_breakthrough = 0.07 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_underground_printing_presses
+		icon = GFX_yug_focus_propaganda
+		x = 51
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_novj_liberation_front }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			yug_lfr_partisan_up_15 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_resistance_dmg = 0.25 tooltip = resistance_damage_to_garrison_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_hinterland_rail_sabotage
+		icon = GFX_yug_focus_rail
+		x = 44
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_soe_cairo_liaison }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			yug_lfr_partisan_up_15 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_resistance_dmg = 0.20 tooltip = resistance_damage_to_garrison_tt }
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = YUG_royalist_mountain_caches
+		icon = GFX_yug_focus_mtn_land
+		x = 46
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_soe_cairo_liaison }
+		prerequisite = { focus = YUG_chetnik_recon_detachments }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_attrition = -0.10 tooltip = attrition_tt }
+			add_to_variable = { yug_army_capture = 0.15 tooltip = equipment_capture_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_mass_partisan_mobilization
+		icon = GFX_yug_focus_manpower
+		x = 50
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_proletarian_assault_brigades }
+		prerequisite = { focus = YUG_underground_printing_presses }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 75000
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.02 tooltip = conscription_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_night_ambush_doctrine
+		icon = GFX_yug_focus_infiltration
+		x = 52
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_underground_printing_presses }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_night_attack = 0.14 tooltip = land_night_attack_tt }
+			add_to_variable = { yug_army_terrain_reduction = 0.08 tooltip = yug_lfr_terrain_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_operational_intel_rings
+		icon = GFX_yug_focus_conspiracy
+		x = 46
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = YUG_royalist_mountain_caches }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_operatives = 1 tooltip = operative_slot_tt }
+			add_to_variable = { yug_fed_intel_gain = 0.15 tooltip = intel_network_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_dinaric_partisan_hospitals
+		icon = GFX_yug_focus_bosnia
+		x = 50
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_mass_partisan_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org_regain = 0.12 tooltip = army_org_regain_tt }
+			add_to_variable = { yug_army_attrition = -0.10 tooltip = attrition_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_unified_resistance_command
+		icon = GFX_yug_focus_maquis
+		x = 48
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_operational_intel_rings focus = YUG_dinaric_partisan_hospitals }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			yug_lfr_partisan_up_15 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_atk = 0.06 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { yug_fed_core_def = 0.06 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_dinaric_evacuation_protocol
+		icon = GFX_yug_focus_modern_ind
+		x = 45
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_unified_resistance_command }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 134 }
+				134 = { add_extra_state_shared_building_slots = 2 }
+			}
+			if = {
+				limit = { controls_state = 141 }
+				141 = { add_extra_state_shared_building_slots = 2 }
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
+			custom_effect_tooltip = YUG_evac_decision_hint_tt
+		}
+	}
+
+	focus = {
+		id = YUG_allied_airdrop_beacons
+		icon = GFX_yug_focus_para
+		x = 48
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_unified_resistance_command }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_equipment amount = 35 producer = YUG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = YUG }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_captured_weapons_depots
+		icon = GFX_yug_focus_small_arms
+		x = 51
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_unified_resistance_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_capture = 0.20 tooltip = equipment_capture_factor_tt }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_neretva_counter_doctrine
+		icon = GFX_yug_focus_balkan_free
+		x = 46
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_dinaric_evacuation_protocol focus = YUG_allied_airdrop_beacons }
+		available = { OR = { has_war = yes threat > 0.45 } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { yug_army_speed = 0.06 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_sutjeska_breakout_doctrine
+		icon = GFX_yug_focus_motti
+		x = 50
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_allied_airdrop_beacons focus = YUG_captured_weapons_depots }
+		available = { OR = { has_war = yes threat > 0.45 } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_morale = 0.10 tooltip = army_morale_factor_tt }
+			add_to_variable = { yug_army_org_regain = 0.10 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_liberation_radio
+		icon = GFX_yug_focus_propaganda
+		x = 48
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_neretva_counter_doctrine }
+		prerequisite = { focus = YUG_sutjeska_breakout_doctrine }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_war_support = 0.08
+			yug_lfr_partisan_up_15 = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_resistance_growth = 0.25 tooltip = resistance_growth_on_our_occupied_states_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_unbroken_balkan_spirit
+		icon = GFX_yug_focus_balkan_guard
+		x = 48
+		y = 9
+		cost = 35
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_balkan_liberation_radio }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			yug_lfr_spawn_proletarian_assault_division = yes
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { yug_fed_core_atk = 0.08 tooltip = army_core_attack_factor_tt }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_night_attack = 0.10 tooltip = land_night_attack_tt }
+		}
+	}
+
+	# =====================================================================
+	# PILLAR 5: BALKAN ENTENTE & ALLIED COALITION (x = 54..64, y = 0..9)
+	# =====================================================================
+	focus = {
+		id = YUG_balkan_diplomatic_shield
+		icon = GFX_yug_focus_balkan_dip
+		x = 59
+		y = 0
+		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_political_power = 25
+			add_war_support = 0.04
+			if = {
+				limit = { country_exists = GRE }
+				add_opinion_modifier = { target = GRE modifier = yug_lfr_balkan_entente_pact }
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_little_entente_heritage
+		icon = GFX_yug_focus_little_entente
+		x = 54
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_balkan_diplomatic_shield }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = FRA }
+				add_opinion_modifier = { target = FRA modifier = yug_lfr_little_entente_revival }
+			}
+			add_tech_bonus = {
+				name = YUG_little_entente_heritage
+				bonus = 1.0
+				uses = 2
+				category = artillery
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_entente_shield
+		icon = GFX_yug_focus_balkan_pact
+		x = 56
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_balkan_diplomatic_shield }
+		mutually_exclusive = { focus = YUG_pan_slavic_technical_accord }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			country_event = { id = yug_lfr.15 days = 1 }
+			custom_effect_tooltip = yug_lfr_15_event_tt
+			add_ideas = yug_lfr_balkan_entente_shield_idea
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_planning_speed = 0.10 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_pan_slavic_technical_accord
+		icon = GFX_yug_focus_pan_slavic
+		x = 62
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_balkan_diplomatic_shield }
+		mutually_exclusive = { focus = YUG_balkan_entente_shield }
+		available = { country_exists = SOV NOT = { has_war_with = SOV } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = yug_lfr.16 days = 1 }
+			custom_effect_tooltip = yug_lfr_16_event_tt
+			add_ideas = yug_lfr_pan_slavic_artillery_idea
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_salonika_corridor_accord
+		icon = GFX_yug_focus_balkan_stab
+		x = 55
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = YUG_balkan_entente_shield }
+		bypass = { OR = { NOT = { country_exists = GRE } has_war_with = GRE } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 142 }
+				142 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+			if = {
+				limit = { country_exists = GRE is_in_faction_with = GRE }
+				GRE = {
+					add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = YUG }
+					if = {
+						limit = { controls_state = 145 }
+						145 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_british_war_mission
+		icon = GFX_yug_focus_brit_coop
+		x = 57
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = YUG_balkan_entente_shield }
+		bypass = { OR = { NOT = { country_exists = ENG } has_war_with = ENG } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 140 producer = ENG }
+			add_tech_bonus = {
+				name = YUG_british_war_mission
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_soviet_artillery_mission
+		icon = GFX_yug_focus_sov_mission
+		x = 61
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_pan_slavic_technical_accord }
+		bypass = { OR = { NOT = { country_exists = SOV } has_war_with = SOV } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 200 producer = SOV }
+			add_tech_bonus = {
+				name = YUG_soviet_artillery_mission
+				bonus = 1.25
+				uses = 2
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = YUG_katyusha_rocket_trials
+		icon = GFX_yug_focus_rocketry
+		x = 63
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_pan_slavic_technical_accord }
+		bypass = { OR = { NOT = { country_exists = SOV } has_war_with = SOV } }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = YUG_katyusha_rocket_trials
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = artillery
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_french_artillery_cadre
+		icon = GFX_yug_focus_mil_mission
+		x = 54
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_salonika_corridor_accord }
+		bypass = { OR = { NOT = { country_exists = FRA } has_war_with = FRA } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 160 producer = FRA }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_adriatic_allied_airfields
+		icon = GFX_yug_focus_air_prod
+		x = 56
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_salonika_corridor_accord }
+		prerequisite = { focus = YUG_british_war_mission }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 128 }
+				128 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 141 }
+				141 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			custom_effect_tooltip = yug_lfr_air_change_tt
+			add_to_variable = { yug_air_sup_eff = 0.08 tooltip = air_superiority_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_canadian_munitions_link
+		icon = GFX_yug_focus_license
+		x = 58
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_british_war_mission }
+		bypass = { OR = { NOT = { country_exists = CAN } has_war_with = CAN } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = CAN }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = CAN }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_red_army_deep_battle
+		icon = GFX_yug_focus_red_army
+		x = 62
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_soviet_artillery_mission }
+		prerequisite = { focus = YUG_katyusha_rocket_trials }
+		bypass = { OR = { NOT = { country_exists = SOV } has_war_with = SOV } }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { yug_army_coordination = 0.08 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_slavic_industrial_engineers
+		icon = GFX_yug_focus_ind2
+		x = 64
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_katyusha_rocket_trials }
+		bypass = { OR = { NOT = { country_exists = SOV } has_war_with = SOV } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_joint_mediterranean_staff
+		icon = GFX_yug_focus_alliance
+		x = 56
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = YUG_adriatic_allied_airfields }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			air_experience = 30
+			add_command_power = 25
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_max_planning = 0.08 tooltip = yug_lfr_max_planning_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_danube_eastern_convoys
+		icon = GFX_yug_focus_supply
+		x = 62
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_red_army_deep_battle }
+		bypass = { OR = { NOT = { country_exists = SOV } has_war_with = SOV } }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = SOV }
+			add_fuel = 30000
+		}
+	}
+
+	focus = {
+		id = YUG_allied_balkan_command
+		icon = GFX_yug_focus_anti_fascist
+		x = 59
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = YUG_joint_mediterranean_staff focus = YUG_danube_eastern_convoys }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_command_power = 30
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { yug_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_safeguard_albania
+		icon = GFX_yug_focus_position
+		x = 55
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = YUG_allied_balkan_command }
+		available = { has_war = yes }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_state_claim = 306
+			add_state_claim = 423
+			yug_lfr_spawn_dinaric_mountaineer_division = yes
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = YUG_reclaim_istria_trieste
+		icon = GFX_yug_focus_fort_ita
+		x = 59
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = YUG_allied_balkan_command }
+		available = { has_war = yes }
+		ai_will_do = { factor = 13 }
+		completion_reward = {
+			add_state_core = 440
+			add_command_power = 25
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_attack = 0.05 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_secure_danube_banat
+		icon = GFX_yug_focus_fort_ger
+		x = 63
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		prerequisite = { focus = YUG_allied_balkan_command }
+		available = { has_war = yes }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_state_claim = 154
+			add_state_claim = 409
+			add_state_claim = 410
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = YUG_free_balkan_volunteers
+		icon = GFX_yug_focus_allies_inf
+		x = 57
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = YUG_safeguard_albania focus = YUG_reclaim_istria_trieste }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_manpower = 65000
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_danube_liberation_drive
+		icon = GFX_yug_focus_balkan_free
+		x = 61
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = YUG_reclaim_istria_trieste focus = YUG_secure_danube_banat }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { yug_army_speed = 0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_balkan_reconstruction_pact
+		icon = GFX_yug_focus_treaty
+		x = 59
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = YUG_free_balkan_volunteers }
+		prerequisite = { focus = YUG_danube_liberation_drive }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_buildings_speed = 0.10 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = YUG_bastion_of_southeastern_europe
+		icon = GFX_yug_focus_balkan_corner
+		x = 59
+		y = 9
+		cost = 35
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = YUG_balkan_reconstruction_pact }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.08
+			add_war_support = 0.08
+			custom_effect_tooltip = yug_lfr_fed_change_tt
+			add_to_variable = { yug_fed_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { yug_fed_core_atk = 0.08 tooltip = army_core_attack_factor_tt }
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_org = 0.06 tooltip = army_org_factor_tt }
+		}
+	}
+}

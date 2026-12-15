@@ -1,0 +1,186 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) Flagship Overhaul - Dynamic Modifiers
+# 4 Consolidated Core Modifiers (Federal State, Balkan Economy, VKJ, VVKJ)
+# + 4 State & Operational Modifiers (0% Navy).
+###########################################################################
+
+### 1. Kingdom of Yugoslavia — Federal State & Cohesion
+yug_lfr_federal_state = {
+	icon = GFX_yug_idea_federal_state
+	enable = { always = yes }
+
+	stability_factor = yug_fed_stability
+	war_support_factor = yug_fed_war_support
+	political_power_factor = yug_fed_pp
+	consumer_goods_factor = yug_fed_consumer
+	conscription = yug_fed_conscription
+	conscription_factor = yug_fed_conscription_factor
+	mobilization_speed = yug_fed_mob_speed
+	army_core_defence_factor = yug_fed_core_def
+	army_core_attack_factor = yug_fed_core_atk
+	research_speed_factor = yug_fed_research
+	resistance_growth_on_our_occupied_states = yug_fed_resistance_growth
+	resistance_damage_to_garrison = yug_fed_resistance_dmg
+	operative_slot = yug_fed_operatives
+	intel_network_gain_factor = yug_fed_intel_gain
+}
+
+### 2. Yugoslav Industrial Directorate (Zenica, Bor, Trepca, Kragujevac)
+yug_lfr_balkan_economy = {
+	icon = GFX_yug_idea_balkan_economy
+	enable = { always = yes }
+
+	production_speed_buildings_factor = yug_eco_buildings_speed
+	production_speed_industrial_complex_factor = yug_eco_civ_speed
+	production_speed_arms_factory_factor = yug_eco_mil_speed
+	production_speed_infrastructure_factor = yug_eco_infra_speed
+	production_speed_rail_way_factor = yug_eco_rail_speed
+	production_speed_supply_node_factor = yug_eco_supply_node_speed
+	production_speed_synthetic_refinery_factor = yug_eco_synth_speed
+	production_speed_anti_air_building_factor = yug_eco_aa_speed
+	production_speed_bunker_factor = yug_eco_bunker_speed
+	production_factory_max_efficiency_factor = yug_eco_eff_cap
+	production_factory_efficiency_gain_factor = yug_eco_eff_gain
+	production_factory_start_efficiency_factor = yug_eco_eff_start
+	line_change_production_efficiency_factor = yug_eco_line_change
+	equipment_conversion_speed = yug_eco_equip_conv
+	industrial_capacity_factory = yug_eco_output
+	industry_repair_factor = yug_eco_repair
+	consumer_goods_factor = yug_eco_consumer
+	local_resources_factor = yug_eco_resources
+	conversion_cost_civ_to_mil_factor = yug_eco_conversion
+	research_speed_factor = yug_eco_research
+}
+
+### 3. Royal Yugoslav Army (Vojska Kraljevine Jugoslavije — VKJ)
+yug_lfr_royal_army = {
+	icon = GFX_yug_idea_royal_army
+	enable = { always = yes }
+
+	army_org_factor = yug_army_org
+	army_org_regain = yug_army_org_regain
+	army_morale_factor = yug_army_morale
+	army_attack_factor = yug_army_attack
+	army_defence_factor = yug_army_defence
+	army_infantry_attack_factor = yug_army_inf_attack
+	army_infantry_defence_factor = yug_army_inf_defence
+	army_artillery_attack_factor = yug_army_art_attack
+	army_artillery_defence_factor = yug_army_art_defence
+	army_armor_attack_factor = yug_army_armor_attack
+	army_armor_defence_factor = yug_army_armor_defence
+	special_forces_attack_factor = yug_army_sf_attack
+	special_forces_defence_factor = yug_army_sf_defence
+	special_forces_cap = yug_army_sf_cap
+	breakthrough_factor = yug_army_breakthrough
+	army_speed_factor = yug_army_speed
+	max_dig_in_factor = yug_army_dig_in
+	dig_in_speed_factor = yug_army_dig_in_speed
+	planning_speed = yug_army_planning_speed
+	max_planning = yug_army_max_planning
+	command_power_gain_mult = yug_army_cp_gain
+	experience_gain_army_factor = yug_army_xp_gain
+	training_time_army_factor = yug_army_training_time
+	supply_consumption_factor = yug_army_supply
+	attrition = yug_army_attrition
+	winter_attrition_factor = yug_army_winter_attrition
+	land_night_attack = yug_army_night_attack
+	terrain_penalty_reduction = yug_army_terrain_reduction
+	land_reinforce_rate = yug_army_reinforce
+	coordination_bonus = yug_army_coordination
+	equipment_capture_factor = yug_army_capture
+	recon_factor = yug_army_recon
+	cas_damage_reduction = yug_army_cas_reduction
+}
+
+### 4. Royal Yugoslav Air Force (VVKJ — Ikarus, Rogozarski, Zmaj)
+yug_lfr_royal_air_force = {
+	icon = GFX_yug_idea_royal_air_force
+	enable = { always = yes }
+
+	air_superiority_efficiency = yug_air_sup_eff
+	air_cas_present_factor = yug_air_cas_eff
+	air_intercept_efficiency = yug_air_intercept_eff
+	air_attack_factor = yug_air_attack
+	air_defence_factor = yug_air_defence
+	air_agility_factor = yug_air_agility
+	air_range_factor = yug_air_range
+	air_mission_efficiency = yug_air_mission_eff
+	experience_gain_air_factor = yug_air_xp_gain
+	air_ace_generation_chance_factor = yug_air_ace_chance
+	enemy_army_bonus_air_superiority_factor = yug_air_enemy_sup_red
+}
+
+### 5. State Modifier: Dinaric Mountain Bastion (Bosnia, Montenegro, Kosovo, Lika)
+yug_lfr_dinaric_bastion_state = {
+	icon = GFX_yug_idea_dinaric_bastion
+	enable = {
+		controller = {
+			OR = {
+				original_tag = YUG
+				is_in_faction_with = YUG
+			}
+		}
+	}
+
+	local_supplies = 0.20
+	state_production_speed_buildings_factor = 0.12
+	attrition = -0.15
+	army_defence_factor = 0.10
+}
+
+### 6. State Modifier: Rupnik & Danube Frontier Bastion (Slovenia, Croatia, Vojvodina, Serbia)
+yug_lfr_danube_fortress_state = {
+	icon = GFX_yug_idea_danube_fortress
+	enable = {
+		controller = {
+			OR = {
+				original_tag = YUG
+				is_in_faction_with = YUG
+			}
+		}
+	}
+
+	local_supplies = 0.15
+	state_production_speed_buildings_factor = 0.10
+	max_dig_in_factor = 0.12
+}
+
+### 7. State Modifier: Yugoslav Arsenal & Mining Hub
+yug_lfr_balkan_arsenal_hub = {
+	icon = GFX_yug_idea_arsenal_hub
+	enable = {
+		controller = {
+			OR = {
+				original_tag = YUG
+				is_in_faction_with = YUG
+			}
+		}
+	}
+
+	local_building_slots_factor = 0.15
+	state_production_speed_buildings_factor = 0.15
+	local_resources_factor = 0.15
+}
+
+### 8. Enemy State Modifier: Balkan Partisan & Commando Disruption (Raids & Sabotage)
+yug_lfr_partisan_chaos = {
+	icon = GFX_yug_idea_partisan_chaos
+	enable = {
+		controller = {
+			has_war_with = YUG
+		}
+	}
+	remove_trigger = {
+		controller = {
+			OR = {
+				original_tag = YUG
+				is_in_faction_with = YUG
+			}
+		}
+	}
+
+	local_supplies = -0.35
+	local_intel_to_enemies = 0.25
+	state_production_speed_buildings_factor = -0.25
+	attrition = 0.12
+}

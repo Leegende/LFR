@@ -1,0 +1,67 @@
+###########################################################################
+# LFR - Yugoslavia (YUG) - on_actions
+# Startup init, April War alarm, and monthly Banovina Council heartbeat.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			YUG = {
+				if = {
+					limit = { NOT = { has_country_flag = yug_lfr_setup_done } }
+					yug_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = YUG
+						FROM = { original_tag = YUG }
+					}
+				}
+				YUG = {
+					if = {
+						limit = { NOT = { has_country_flag = yug_lfr_war_entered } }
+						set_country_flag = yug_lfr_war_entered
+						country_event = { id = yug_lfr.12 days = 1 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_YUG = {
+		effect = {
+			if = {
+				limit = { has_country_flag = yug_council_north_unlocked }
+				add_to_variable = { yug_north_meter = 5 }
+				clamp_variable = { var = yug_north_meter min = 0 max = 100 }
+			}
+			if = {
+				limit = { has_country_flag = yug_council_dinaric_unlocked }
+				add_to_variable = { yug_dinaric_meter = 5 }
+				clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
+			}
+			if = {
+				limit = { has_country_flag = yug_council_vardar_unlocked }
+				add_to_variable = { yug_vardar_meter = 5 }
+				clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
+			}
+			if = {
+				limit = {
+					has_war = yes
+					OR = {
+						has_completed_focus = YUG_ravna_gora_network
+						has_completed_focus = YUG_novj_liberation_front
+					}
+				}
+				add_to_variable = { yug_partisan_readiness = 8 }
+				clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
+			}
+		}
+	}
+}
