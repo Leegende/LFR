@@ -1364,17 +1364,17 @@ PixelShader =
 			float winterOnly = ( rawRibbonId < 3.5f ) ? 1.0f : 0.0f;
 			float ribbonId = ( rawRibbonId > 3.5f ) ? ( rawRibbonId - 4.0f ) : rawRibbonId;
 
-			// Winter-only seasonal visibility via live Nordic SnowMudData (Tromso, Finnmark, Lapland, Murmansk)
+			// Tight winter-only window (Dec-Feb, melts out in early March) via Central/Northern lowland SnowMudData
 			float winterMask = 1.0f;
 			if ( winterOnly > 0.5f )
 			{
 				float zFade = vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z;
-				float2 bg1 = SampleSnowBGLod0( float2( 2160.0f, 2885.0f ), SnowMudData );
-				float2 bg2 = SampleSnowBGLod0( float2( 2435.0f, 2985.0f ), SnowMudData );
-				float2 bg3 = SampleSnowBGLod0( float2( 2470.0f, 2720.0f ), SnowMudData );
-				float2 bg4 = SampleSnowBGLod0( float2( 2855.0f, 2855.0f ), SnowMudData );
-				float nordicSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
-				winterMask = smoothstep( 0.24f, 0.52f, nordicSnow );
+				float2 bg1 = SampleSnowBGLod0( float2( 1925.0f, 1624.0f ), SnowMudData );
+				float2 bg2 = SampleSnowBGLod0( float2( 2193.0f, 1642.0f ), SnowMudData );
+				float2 bg3 = SampleSnowBGLod0( float2( 2418.0f, 1581.0f ), SnowMudData );
+				float2 bg4 = SampleSnowBGLod0( float2( 1700.0f, 1912.0f ), SnowMudData );
+				float winterSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
+				winterMask = smoothstep( 0.22f, 0.36f, winterSnow );
 				clip( winterMask - 0.003f );
 			}
 
@@ -1467,12 +1467,12 @@ PixelShader =
 			if ( winterOnly > 0.5f )
 			{
 				float zFade = vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z;
-				float2 bg1 = SampleSnowBGLod0( float2( 2160.0f, 2885.0f ), SnowMudData );
-				float2 bg2 = SampleSnowBGLod0( float2( 2435.0f, 2985.0f ), SnowMudData );
-				float2 bg3 = SampleSnowBGLod0( float2( 2470.0f, 2720.0f ), SnowMudData );
-				float2 bg4 = SampleSnowBGLod0( float2( 2855.0f, 2855.0f ), SnowMudData );
-				float nordicSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
-				winterMask = smoothstep( 0.24f, 0.52f, nordicSnow );
+				float2 bg1 = SampleSnowBGLod0( float2( 1925.0f, 1624.0f ), SnowMudData );
+				float2 bg2 = SampleSnowBGLod0( float2( 2193.0f, 1642.0f ), SnowMudData );
+				float2 bg3 = SampleSnowBGLod0( float2( 2418.0f, 1581.0f ), SnowMudData );
+				float2 bg4 = SampleSnowBGLod0( float2( 1700.0f, 1912.0f ), SnowMudData );
+				float winterSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
+				winterMask = smoothstep( 0.22f, 0.36f, winterSnow );
 				clip( winterMask - 0.003f );
 			}
 
