@@ -110,7 +110,12 @@ FRA_bank_category = {
 	FRA_dec_dual_purpose_cash_in = {
 		icon = lfr_fra_factory
 		allowed = { original_tag = FRA }
-		visible = { has_completed_focus = FRA_dual_purpose_factories }
+		visible = {
+			OR = {
+				has_completed_focus = FRA_dual_purpose_factories
+				has_country_flag = fra_dual_purpose_done
+			}
+		}
 		available = {
 			OR = {
 				has_war_with = GER
@@ -323,7 +328,10 @@ FRA_gqg_category = {
 		icon = lfr_fra_fortification
 		allowed = { original_tag = FRA }
 		visible = {
-			has_completed_focus = FRA_ecole_de_guerre
+			OR = {
+				has_completed_focus = FRA_ecole_de_guerre
+				has_country_flag = fra_ecole_de_guerre_done
+			}
 			NOT = { has_dynamic_modifier = { modifier = fra_methodical_battle } }
 		}
 		custom_cost_trigger = { has_army_experience > 99 }
@@ -342,7 +350,10 @@ FRA_gqg_category = {
 		icon = lfr_fra_tank
 		allowed = { original_tag = FRA }
 		visible = {
-			has_completed_focus = FRA_ecole_de_guerre
+			OR = {
+				has_completed_focus = FRA_ecole_de_guerre
+				has_country_flag = fra_ecole_de_guerre_done
+			}
 			NOT = { has_dynamic_modifier = { modifier = fra_armoured_fist } }
 		}
 		custom_cost_trigger = { has_army_experience > 99 }
@@ -361,7 +372,10 @@ FRA_gqg_category = {
 		icon = lfr_fra_motorized
 		allowed = { original_tag = FRA }
 		visible = {
-			has_completed_focus = FRA_ecole_de_guerre
+			OR = {
+				has_completed_focus = FRA_ecole_de_guerre
+				has_country_flag = fra_ecole_de_guerre_done
+			}
 			NOT = { has_dynamic_modifier = { modifier = fra_elastic_defence } }
 		}
 		custom_cost_trigger = { has_army_experience > 99 }
@@ -413,6 +427,10 @@ FRA_shadows_category = {
 		allowed = { original_tag = FRA }
 		available = {
 			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = FRA_trig_enemy_occupies_core_tt
+				any_enemy_country = { any_controlled_state = { is_core_of = FRA } }
+			}
 			check_variable = { fra_network > 24 }
 		}
 		cost = 25
@@ -422,7 +440,10 @@ FRA_shadows_category = {
 			hidden_effect = {
 				fra_refresh = yes
 				every_enemy_country = {
-					limit = { any_controlled_state = { is_core_of = FRA } }
+					limit = {
+						any_controlled_state = { is_core_of = FRA }
+						NOT = { has_dynamic_modifier = { modifier = fra_rail_sabotage } }
+					}
 					add_dynamic_modifier = { modifier = fra_rail_sabotage days = 90 }
 				}
 			}
@@ -436,6 +457,10 @@ FRA_shadows_category = {
 		allowed = { original_tag = FRA }
 		available = {
 			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = FRA_trig_enemy_occupies_core_tt
+				any_enemy_country = { any_controlled_state = { is_core_of = FRA } }
+			}
 			check_variable = { fra_network > 29 }
 		}
 		cost = 25
@@ -445,7 +470,10 @@ FRA_shadows_category = {
 			hidden_effect = {
 				fra_refresh = yes
 				every_enemy_country = {
-					limit = { any_controlled_state = { is_core_of = FRA } }
+					limit = {
+						any_controlled_state = { is_core_of = FRA }
+						NOT = { has_dynamic_modifier = { modifier = fra_factory_sabotage } }
+					}
 					add_dynamic_modifier = { modifier = fra_factory_sabotage days = 90 }
 				}
 			}
@@ -459,6 +487,10 @@ FRA_shadows_category = {
 		allowed = { original_tag = FRA }
 		available = {
 			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = FRA_trig_enemy_occupies_core_tt
+				any_enemy_country = { any_controlled_state = { is_core_of = FRA } }
+			}
 			check_variable = { fra_network > 69 }
 		}
 		cost = 50
@@ -468,7 +500,10 @@ FRA_shadows_category = {
 			hidden_effect = {
 				fra_refresh = yes
 				every_enemy_country = {
-					limit = { any_controlled_state = { is_core_of = FRA } }
+					limit = {
+						any_controlled_state = { is_core_of = FRA }
+						NOT = { has_dynamic_modifier = { modifier = fra_insurrection } }
+					}
 					add_dynamic_modifier = { modifier = fra_insurrection days = 120 }
 				}
 			}

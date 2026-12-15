@@ -170,7 +170,11 @@ fra_palais_bourbon_inlay_window = {
 			available = {
 				custom_trigger_tooltip = {
 					tooltip = FRA_trig_empire_unlocked_tt
-					has_completed_focus = FRA_greater_france
+					OR = {
+						has_completed_focus = FRA_greater_france
+						has_country_flag = fra_empire_unlocked
+						has_country_flag = fra_free_france
+					}
 				}
 				custom_trigger_tooltip = {
 					tooltip = FRA_trig_gold_400_tt
@@ -198,6 +202,12 @@ fra_palais_bourbon_inlay_window = {
 					has_country_flag = fra_bcra_unlocked
 				}
 				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = FRA_trig_enemy_occupies_core_tt
+					any_enemy_country = {
+						any_controlled_state = { is_core_of = FRA }
+					}
+				}
 				custom_trigger_tooltip = {
 					tooltip = FRA_trig_network_50_tt
 					check_variable = { fra_network > 49 }

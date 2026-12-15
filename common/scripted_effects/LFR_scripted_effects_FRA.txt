@@ -132,7 +132,13 @@ fra_refresh = {
 
 fra_month = {
 	if = {
-		limit = { NOT = { has_completed_focus = FRA_union_sacree } }
+		limit = {
+			NOT = {
+				has_completed_focus = FRA_union_sacree
+				has_country_flag = fra_union_sacree_done
+				has_country_flag = fra_free_france
+			}
+		}
 		add_to_variable = { fra_confidence = fra_conf_drift }
 		add_to_variable = { fra_unrest = fra_unrest_drift }
 	}
@@ -313,14 +319,21 @@ fra_detonate_plan_vert_effect = {
 			limit = {
 				any_controlled_state = { is_core_of = FRA }
 			}
-			add_dynamic_modifier = { modifier = fra_plan_vert days = 90 }
-			add_dynamic_modifier = { modifier = fra_rail_sabotage days = 90 }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = fra_plan_vert } } }
+				add_dynamic_modifier = { modifier = fra_plan_vert days = 90 }
+			}
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = fra_rail_sabotage } } }
+				add_dynamic_modifier = { modifier = fra_rail_sabotage days = 90 }
+			}
 		}
 		every_state = {
 			limit = {
 				is_core_of = FRA
 				NOT = { is_controlled_by = FRA }
 				controller = { has_war_with = FRA }
+				NOT = { has_dynamic_modifier = { modifier = fra_maquis_sabotage_state } }
 			}
 			add_dynamic_modifier = { modifier = fra_maquis_sabotage_state days = 75 }
 		}

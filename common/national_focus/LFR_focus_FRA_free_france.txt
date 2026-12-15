@@ -3,7 +3,7 @@
 # 37 High-Impact Focuses | 0% Navy | 0% Alt-Ideology Bloat | dx >= 2
 ###########################################################################
 focus_tree = {
-	id = lfr_free_france_focus
+	id = FRA_free_focus
 	country = {
 		factor = 0
 	}
@@ -197,6 +197,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { base = 10 }
 		completion_reward = {
+			set_country_flag = fra_moulin_unlocked
 			custom_effect_tooltip = FRA_moulin_advisor_tt
 			add_political_power = 100
 			add_stability = 0.08
@@ -395,7 +396,7 @@ focus_tree = {
 			add_to_variable = { fra_network = 25 tooltip = fra_net_tt }
 			hidden_effect = { fra_refresh = yes }
 			custom_effect_tooltip = FRA_bcra_rail_sabotage_tt
-			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } } add_dynamic_modifier = { modifier = fra_plan_vert days = 120 } } }
+			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } NOT = { has_dynamic_modifier = { modifier = fra_plan_vert } } } add_dynamic_modifier = { modifier = fra_plan_vert days = 120 } } }
 		}
 	}
 	focus = {
@@ -475,7 +476,7 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 200 producer = FRA }
 			custom_effect_tooltip = FRA_bcra_factory_sabotage_tt
-			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } } add_dynamic_modifier = { modifier = fra_factory_sabotage days = 120 } } }
+			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } NOT = { has_dynamic_modifier = { modifier = fra_factory_sabotage } } } add_dynamic_modifier = { modifier = fra_factory_sabotage days = 120 } } }
 		}
 	}
 	focus = {
@@ -522,9 +523,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_timed_idea = { idea = fra_gqg_dir_8_dragoon_idea days = 120 }
+			custom_effect_tooltip = FRA_gqg_dir_8_unlock_tt
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 2000 producer = FRA }
 			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 180 producer = FRA }
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_atk = 0.04 tooltip = army_attack_factor_tt }
+			add_to_variable = { fra_a_supply = -0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
 	focus = {
@@ -583,12 +587,29 @@ focus_tree = {
 		y = 7
 		cost = 21
 		prerequisite = { focus = FRA_ff_dragoon focus = FRA_ff_paris_or_death }
+		available = {
+			334 = {
+				controller = {
+					OR = {
+						tag = FRA
+						is_in_faction_with = FRA
+					}
+				}
+			}
+		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			country_event = { id = lfr_fra.31 }
 			custom_effect_tooltip = lfr_fra_31_event_tt
-			add_ideas = fra_marne_spirit_idea
+			if = {
+				limit = { NOT = { has_idea = fra_marne_spirit_idea } }
+				add_ideas = fra_marne_spirit_idea
+			}
+			else = {
+				add_political_power = 75
+				army_experience = 30
+			}
 		}
 	}
 	focus = {
@@ -602,7 +623,7 @@ focus_tree = {
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			custom_effect_tooltip = FRA_bcra_uprising_tt
-			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } } add_dynamic_modifier = { modifier = fra_insurrection days = 120 } } }
+			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } NOT = { has_dynamic_modifier = { modifier = fra_insurrection } } } add_dynamic_modifier = { modifier = fra_insurrection days = 120 } } }
 			fra_spawn_ffi_maquis = yes
 			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 5000 producer = FRA }
 			add_manpower = 100000
@@ -619,9 +640,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_timed_idea = { idea = fra_gqg_dir_10_rhin_idea days = 150 }
-			add_equipment_to_stockpile = { type = heavy_tank_char_c2_chassis amount = 60 producer = FRA }
-			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis amount = 80 producer = FRA }
+			custom_effect_tooltip = FRA_gqg_dir_10_unlock_tt
+			add_equipment_to_stockpile = { type = heavy_tank_arl_44_chassis amount = 60 producer = FRA }
+			add_equipment_to_stockpile = { type = medium_tank_somua_s40_chassis amount = 80 producer = FRA }
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_brk = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { fra_a_river = -0.10 tooltip = fra_river_crossing_tt }
 		}
 	}
 	focus = {
@@ -631,6 +655,26 @@ focus_tree = {
 		y = 8
 		cost = 21
 		prerequisite = { focus = FRA_ff_liberation_of_paris focus = FRA_ff_national_insurrection }
+		available = {
+			OR = {
+				298 = {
+					controller = {
+						OR = {
+							tag = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+				334 = {
+					controller = {
+						OR = {
+							tag = FRA
+							is_in_faction_with = FRA
+						}
+					}
+				}
+			}
+		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { base = 10 }
 		completion_reward = {
@@ -639,8 +683,8 @@ focus_tree = {
 			402 = { add_claim_by = FRA }
 			189 = { add_claim_by = FRA }
 			custom_effect_tooltip = fra_army_tt
-			add_to_variable = { fra_a_atk = 0.08 tooltip = army_attack_factor_tt }
-			add_to_variable = { fra_a_brk = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { fra_a_atk = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { fra_a_brk = 0.05 tooltip = breakthrough_factor_tt }
 		}
 	}
 	focus = {
@@ -653,7 +697,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_ideas = fra_republique_en_armes_idea
+			if = {
+				limit = { NOT = { has_idea = fra_republique_en_armes_idea } }
+				add_ideas = fra_republique_en_armes_idea
+			}
 			add_political_power = 200
 			add_manpower = 200000
 			add_offsite_building = { type = industrial_complex level = 4 }

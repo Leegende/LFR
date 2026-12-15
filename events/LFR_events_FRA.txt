@@ -29,6 +29,35 @@ country_event = {
 	}
 }
 
+### 2. The Matignon Accords Arbitration
+country_event = {
+	id = lfr_fra.2
+	title = lfr_fra.2.t
+	desc = lfr_fra.2.d
+	picture = GFX_lfr_fra_ev_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.2.a
+		ai_chance = { base = 55 }
+		add_stability = 0.06
+		add_to_variable = { fra_unrest = -25 tooltip = fra_unrest_tt }
+		add_power_balance_value = { id = FRA_republic_bop value = -0.06 tooltip_side = FRA_bop_left_side }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.2.b
+		ai_chance = { base = 45 }
+		add_to_variable = { fra_unrest = -15 tooltip = fra_unrest_tt }
+		add_to_variable = { fra_gold = 200 tooltip = fra_gold_tt }
+		add_power_balance_value = { id = FRA_republic_bop value = 0.06 tooltip_side = FRA_bop_right_side }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_mil = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+}
+
 ### 3. Rhineland Remilitarization Response
 country_event = {
 	id = lfr_fra.3
@@ -52,6 +81,56 @@ country_event = {
 		custom_effect_tooltip = fra_eco_tt
 		add_to_variable = { fra_e_mil = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 		hidden_effect = { fra_refresh = yes }
+	}
+}
+
+### 4. Banque de France Monetary Council
+country_event = {
+	id = lfr_fra.4
+	title = lfr_fra.4.t
+	desc = lfr_fra.4.d
+	picture = GFX_lfr_fra_ev_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.4.a
+		ai_chance = { base = 55 }
+		add_to_variable = { fra_gold = 350 tooltip = fra_gold_tt }
+		add_to_variable = { fra_gold_drift = 25 tooltip = fra_gdrift_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.4.b
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_civ = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+		add_to_variable = { fra_e_mil = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		add_political_power = 40
+	}
+}
+
+### 5. Conseil Superieur: Fortress Shield vs Armored Spearhead
+country_event = {
+	id = lfr_fra.5
+	title = lfr_fra.5.t
+	desc = lfr_fra.5.d
+	picture = GFX_lfr_fra_ev_generic_army
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.5.a
+		ai_chance = { base = 50 }
+		add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_dig = 0.08 tooltip = max_dig_in_factor_tt }
+		add_to_variable = { fra_a_artdef = 0.06 tooltip = army_artillery_defence_factor_tt }
+		hidden_effect = { fra_refresh = yes }
+	}
+	option = {
+		name = lfr_fra.5.b
+		ai_chance = { base = 50 }
+		army_experience = 25
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_tatk = 0.05 tooltip = army_armor_attack_factor_tt }
+		add_to_variable = { fra_a_spd = 0.05 tooltip = army_speed_factor_tt }
 	}
 }
 
@@ -120,6 +199,56 @@ country_event = {
 		add_command_power = 30
 		add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = FRA }
 		add_equipment_to_stockpile = { type = artillery_1_equipment amount = 120 producer = FRA }
+	}
+}
+
+### 8. Plan V Air Rearmament Priority
+country_event = {
+	id = lfr_fra.8
+	title = lfr_fra.8.t
+	desc = lfr_fra.8.d
+	picture = GFX_lfr_fra_ev_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.8.a
+		ai_chance = { base = 60 }
+		add_equipment_to_stockpile = { type = fighter_1_equipment amount = 90 producer = FRA }
+		custom_effect_tooltip = fra_air_tt
+		add_to_variable = { fra_l_sup = 0.05 tooltip = air_superiority_efficiency_tt }
+		add_to_variable = { fra_l_int = 0.05 tooltip = air_intercept_efficiency_tt }
+	}
+	option = {
+		name = lfr_fra.8.b
+		ai_chance = { base = 40 }
+		add_equipment_to_stockpile = { type = cas_1_equipment amount = 60 producer = FRA }
+		add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 40 producer = FRA }
+		custom_effect_tooltip = fra_air_tt
+		add_to_variable = { fra_l_cas = 0.06 tooltip = air_cas_efficiency_tt }
+	}
+}
+
+### 9. Imperial Defence Conference in Algiers
+country_event = {
+	id = lfr_fra.9
+	title = lfr_fra.9.t
+	desc = lfr_fra.9.d
+	picture = GFX_lfr_fra_ev_france_victory_syria
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.9.a
+		ai_chance = { base = 55 }
+		add_manpower = 90000
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_consc = 0.04 tooltip = conscription_factor_tt }
+		add_to_variable = { fra_a_morale = 0.04 tooltip = army_morale_factor_tt }
+	}
+	option = {
+		name = lfr_fra.9.b
+		ai_chance = { base = 45 }
+		add_to_variable = { fra_gold = 350 tooltip = fra_gold_tt }
+		custom_effect_tooltip = fra_eco_tt
+		add_to_variable = { fra_e_res = 0.08 tooltip = local_resources_factor_tt }
+		hidden_effect = { fra_refresh = yes }
 	}
 }
 
@@ -273,10 +402,36 @@ country_event = {
 	option = {
 		name = lfr_fra.15.b
 		ai_chance = { base = 45 }
-		add_equipment_to_stockpile = { type = heavy_tank_char_c2_chassis amount = 45 producer = FRA }
+		add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis amount = 45 producer = FRA }
 		mio:FRA_renault_organization = { add_mio_funds = 400 }
 		custom_effect_tooltip = fra_army_tt
 		add_to_variable = { fra_a_tdef = 0.06 tooltip = army_armor_defence_factor_tt }
+	}
+}
+
+### 16. Crisis in the Ardennes: Counter-Thrust or Line of the Somme
+country_event = {
+	id = lfr_fra.16
+	title = lfr_fra.16.t
+	desc = lfr_fra.16.d
+	picture = GFX_lfr_fra_ev_generic_defensive_preparations
+	is_triggered_only = yes
+	option = {
+		name = lfr_fra.16.a
+		ai_chance = { base = 55 }
+		add_command_power = 30
+		add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis amount = 35 producer = FRA }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_tatk = 0.05 tooltip = army_armor_attack_factor_tt }
+		add_to_variable = { fra_a_brk = 0.04 tooltip = breakthrough_factor_tt }
+	}
+	option = {
+		name = lfr_fra.16.b
+		ai_chance = { base = 45 }
+		add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 250 producer = FRA }
+		custom_effect_tooltip = fra_army_tt
+		add_to_variable = { fra_a_core = 0.06 tooltip = army_core_defence_factor_tt }
+		add_to_variable = { fra_a_reinf = 0.03 tooltip = land_reinforce_rate_tt }
 	}
 }
 
@@ -344,6 +499,9 @@ country_event = {
 		set_country_flag = fra_bcra_unlocked
 		set_country_flag = fra_gqg_unlocked
 		set_country_flag = fra_bank_unlocked
+		set_country_flag = fra_csdn_table_unlocked
+		set_country_flag = fra_empire_unlocked
+		set_country_flag = fra_union_sacree_done
 		fra_premier_degaulle = yes
 		if = {
 			limit = { NOT = { has_country_flag = fra_gold_shipped } }
@@ -363,7 +521,7 @@ country_event = {
 		}
 		add_ideas = fra_ff_appel_spirit_idea
 		hidden_effect = { fra_refresh = yes }
-		load_focus_tree = { tree = lfr_free_france_focus keep_completed = no }
+		load_focus_tree = { tree = FRA_free_focus keep_completed = no }
 	}
 }
 
