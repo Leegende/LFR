@@ -1,13 +1,13 @@
 ###########################################################################
 # LFR - United Kingdom (ENG) Flagship Focus Tree — The Churchill War Rooms
-# 254 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
+# 251 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
 # Features: Fine-Grained Upper 'A New British Army' (6 Micro-Lanes),
 # Cabinet War Rooms & Bletchley Park ULTRA Inlay (HOI4 1.20 scripted_buttons
 # & progressbars), 12-Op Combined Operations Warboard, 10 British MIOs,
-# 8 Special Projects, 7 Commando/Airborne/RAF Raids & 38 British Characters.
+# 8 Special Projects, 7 Commando/Airborne/RAF Raids & 41 British Characters.
 ###########################################################################
 focus_tree = {
-	id = british_focus
+	id = ENG_focus
 	country = {
 		factor = 0
 		modifier = {
@@ -24,8 +24,8 @@ focus_tree = {
 	inlay_window = {
 		id = eng_war_rooms_inlay_window
 		position = {
-			x = 12150
-			y = 1180
+			x = 12440
+			y = 1250
 		}
 	}
 
@@ -252,8 +252,8 @@ focus_tree = {
 			add_political_power = 75
 			add_war_support = 0.04
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = resistance_growth_tt }
-			add_to_variable = { ENG_imp_intel_gain = 0.06 tooltip = intel_network_gain_factor_tt }
+			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = ENG_boost_resistance_tt }
+			add_to_variable = { ENG_imp_intel_gain = 0.06 tooltip = ENG_intel_network_gain_tt }
 			add_to_variable = { eng_soe_readiness = 15 }
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 		}
@@ -390,7 +390,7 @@ focus_tree = {
 			add_command_power = 20
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_intel_ops = 0.06 tooltip = ENG_intel_ops_tt }
-			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = ENG_boost_resistance_tt }
 			add_to_variable = { ENG_imp_op_slot = 1 tooltip = operative_slot_tt }
 		}
 	}
@@ -542,6 +542,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ENG_attlee_peoples_coalition }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
+			if = {
+				limit = { has_idea = ENG_churchill_advisor }
+				remove_ideas = ENG_churchill_advisor
+			}
 			promote_character = ENG_winston_churchill
 			add_war_support = 0.12
 			add_command_power = 40
@@ -594,9 +598,14 @@ focus_tree = {
 		mutually_exclusive = { focus = ENG_halifax_national_coalition }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
+			if = {
+				limit = { has_idea = ENG_attlee_advisor }
+				remove_ideas = ENG_attlee_advisor
+			}
 			promote_character = ENG_clement_attlee
 			add_stability = 0.08
 			add_manpower = 100000
+			custom_effect_tooltip = ENG_bevin_advisor_tt
 			custom_effect_tooltip = ENG_british_economy_change_tt
 			add_to_variable = { ENG_eco_output = 0.03 tooltip = industrial_capacity_factory_tt }
 			add_to_variable = { ENG_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
@@ -1272,8 +1281,24 @@ focus_tree = {
 		prerequisite = { focus = ENG_oxbridge_war_laboratories }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
-			316 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 1501 } }
-			511 = { add_building_construction = { type = land_facility level = 1 instant_build = yes province = 12446 } }
+			if = {
+				limit = { 316 = { is_controlled_by = ENG } }
+				316 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 1501 } }
+			}
+			else = {
+				random_owned_controlled_state = {
+					add_building_construction = { type = air_facility level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 511 = { is_controlled_by = ENG } }
+				511 = { add_building_construction = { type = land_facility level = 1 instant_build = yes province = 12446 } }
+			}
+			else = {
+				random_owned_controlled_state = {
+					add_building_construction = { type = land_facility level = 1 instant_build = yes }
+				}
+			}
 			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
 			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 		}
@@ -1568,7 +1593,15 @@ focus_tree = {
 		prerequisite = { focus = ENG_tizard_mission }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			339 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 7617 } }
+			if = {
+				limit = { 339 = { is_controlled_by = ENG } }
+				339 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 7617 } }
+			}
+			else = {
+				random_owned_controlled_state = {
+					add_building_construction = { type = nuclear_facility level = 1 instant_build = yes }
+				}
+			}
 			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.75 }
 			custom_effect_tooltip = ENG_chadwick_advisor_tt
 		}
@@ -1931,7 +1964,9 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_convoy_escort = 0.15 tooltip = convoy_escort_efficiency_tt }
+			add_to_variable = { ENG_imp_trade_opinion = 0.12 tooltip = trade_opinion_factor_tt }
+			custom_effect_tooltip = ENG_british_economy_change_tt
+			add_to_variable = { ENG_eco_fuel_gain = 0.06 tooltip = fuel_gain_factor_tt }
 		}
 	}
 
@@ -2246,7 +2281,7 @@ focus_tree = {
 			}
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = ENG }
 			custom_effect_tooltip = ENG_british_army_change_tt
-			add_to_variable = { ENG_army_mot_attack = 0.06 tooltip = motorized_attack_factor_tt }
+			add_to_variable = { ENG_army_mot_attack = 0.06 tooltip = ENG_mot_attack_tt }
 		}
 	}
 
@@ -2283,7 +2318,7 @@ focus_tree = {
 			army_experience = 25
 			add_command_power = 25
 			custom_effect_tooltip = ENG_british_army_change_tt
-			add_to_variable = { ENG_army_sf_flat = 6 tooltip = special_forces_cap_flat_tt }
+			add_to_variable = { ENG_army_sf_flat = 6 tooltip = ENG_sf_flat_tt }
 			add_to_variable = { ENG_army_sf_cap = 0.05 tooltip = special_forces_cap_tt }
 			add_tech_bonus = { name = ENG_special_forces_directorate bonus = 1.0 uses = 2
 				category = support_tech
@@ -2366,7 +2401,7 @@ focus_tree = {
 				category = motorized_equipment
 			}
 			custom_effect_tooltip = ENG_british_army_change_tt
-			add_to_variable = { ENG_army_mech_attack = 0.06 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { ENG_army_mech_attack = 0.06 tooltip = ENG_mech_attack_tt }
 			add_to_variable = { ENG_army_mech_defence = 0.06 tooltip = ENG_mech_defence_tt }
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = ENG }
 		}
@@ -2404,7 +2439,7 @@ focus_tree = {
 			custom_effect_tooltip = ENG_unlock_commandos_subunit_tt
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
-			add_to_variable = { ENG_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { ENG_army_sf_defence = 0.06 tooltip = ENG_sf_defence_tt }
 			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = ENG }
 		}
 	}
@@ -2423,7 +2458,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 60 producer = ENG }
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_sf_supply = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { ENG_army_sf_flat = 4 tooltip = special_forces_cap_flat_tt }
+			add_to_variable = { ENG_army_sf_flat = 4 tooltip = ENG_sf_flat_tt }
 			custom_effect_tooltip = ENG_unlock_raid_biting_tt
 		}
 	}
@@ -2687,7 +2722,7 @@ focus_tree = {
 			mio:LFR_ENG_vickers_armstrong_organization = { add_mio_funds = 500 }
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
-			add_to_variable = { ENG_army_mech_attack = 0.08 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { ENG_army_mech_attack = 0.08 tooltip = ENG_mech_attack_tt }
 		}
 	}
 
@@ -2870,6 +2905,7 @@ focus_tree = {
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_armor_speed = 0.08 tooltip = army_armor_speed_factor_tt }
 			add_to_variable = { ENG_army_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+			custom_effect_tooltip = ENG_fuller_advisor_tt
 		}
 	}
 
@@ -2926,6 +2962,8 @@ focus_tree = {
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
 			add_to_variable = { ENG_army_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			custom_effect_tooltip = ENG_unlock_sp_firefly_tt
+			custom_effect_tooltip = ENG_unlock_sp_centurion_tt
 		}
 	}
 
@@ -3084,7 +3122,7 @@ focus_tree = {
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = ENG_british_army_change_tt
-			add_to_variable = { ENG_army_mech_attack = 0.08 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { ENG_army_mech_attack = 0.08 tooltip = ENG_mech_attack_tt }
 			add_to_variable = { ENG_army_mech_defence = 0.08 tooltip = ENG_mech_defence_tt }
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 700 producer = ENG }
 		}
@@ -3252,6 +3290,7 @@ focus_tree = {
 			add_to_variable = { ENG_raf_home_defence = 0.10 tooltip = air_home_defence_factor_tt }
 			custom_effect_tooltip = ENG_british_economy_change_tt
 			add_to_variable = { ENG_eco_radar_speed = 0.25 tooltip = production_speed_radar_station_factor_tt }
+			custom_effect_tooltip = ENG_unlock_sp_magnetron_tt
 		}
 	}
 
@@ -3401,6 +3440,7 @@ focus_tree = {
 			add_to_variable = { ENG_raf_intercept = 0.11 tooltip = air_intercept_efficiency_tt }
 			add_to_variable = { ENG_raf_agility = 0.08 tooltip = air_agility_factor_tt }
 			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 150 producer = ENG }
+			custom_effect_tooltip = ENG_dowding_advisor_tt
 		}
 	}
 
@@ -3424,6 +3464,7 @@ focus_tree = {
 			add_to_variable = { ENG_raf_strat_def = 0.10 tooltip = ENG_strat_def_tt }
 			add_to_variable = { ENG_raf_range = 0.06 tooltip = air_range_factor_tt }
 			custom_effect_tooltip = ENG_harris_advisor_tt
+			custom_effect_tooltip = ENG_unlock_sp_bouncing_bomb_tt
 			custom_effect_tooltip = ENG_unlock_raid_gomorrah_tt
 		}
 	}
@@ -3449,6 +3490,8 @@ focus_tree = {
 			add_to_variable = { ENG_raf_cas_present = 0.15 tooltip = air_cas_present_factor_tt }
 			add_to_variable = { ENG_raf_mission = 0.08 tooltip = air_mission_efficiency_tt }
 			add_equipment_to_stockpile = { type = cas_1_equipment amount = 120 producer = ENG }
+			custom_effect_tooltip = ENG_bowhill_advisor_tt
+			custom_effect_tooltip = ENG_unlock_raid_jericho_tt
 		}
 	}
 
@@ -4056,7 +4099,10 @@ focus_tree = {
 		completion_reward = {
 			if = { limit = { country_exists = POL NOT = { has_guaranteed = POL } } give_guarantee = POL }
 			add_war_support = 0.06
-			POL = { add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG } }
+			if = {
+				limit = { country_exists = POL }
+				POL = { add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG } }
+			}
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_war_support = 0.04 tooltip = war_support_factor_tt }
 			ENG_bop_shift_war_cabinet_small = yes
@@ -4072,10 +4118,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ENG_anglo_french_war_council }
 		bypass = {
-			AND = {
-				OR = { NOT = { country_exists = GRE } GRE = { has_capitulated = yes } }
-				OR = { NOT = { country_exists = YUG } YUG = { has_capitulated = yes } }
-			}
+			OR = { NOT = { country_exists = GRE } GRE = { has_capitulated = yes } }
+			OR = { NOT = { country_exists = YUG } YUG = { has_capitulated = yes } }
 		}
 		ai_will_do = { factor = 12 }
 		completion_reward = {
@@ -4108,7 +4152,7 @@ focus_tree = {
 				add_building_construction = { type = air_base level = 2 instant_build = yes }
 			}
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_convoy_escort = 0.10 tooltip = convoy_escort_efficiency_tt }
+			add_to_variable = { ENG_imp_trade_opinion = 0.10 tooltip = trade_opinion_factor_tt }
 		}
 	}
 
@@ -4190,7 +4234,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ENG_balkan_guarantee_entente }
 		bypass = {
-			NOT = { 53 = { controller = { is_in_faction_with = ENG } } }
+			NOT = { 53 = { controller = { OR = { tag = ENG is_in_faction_with = ENG } } } }
 		}
 		ai_will_do = { factor = 11 }
 		completion_reward = {
@@ -4254,7 +4298,7 @@ focus_tree = {
 			custom_effect_tooltip = ENG_modify_british_airforce_change
 			add_to_variable = { ENG_raf_aces = 0.20 tooltip = air_ace_generation_chance_factor_tt }
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = ENG_boost_resistance_tt }
 		}
 	}
 
@@ -4417,6 +4461,7 @@ focus_tree = {
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_planning_speed = 0.07 tooltip = planning_speed_tt }
 			add_to_variable = { ENG_army_max_planning = 0.11 tooltip = max_planning_factor_tt }
+			custom_effect_tooltip = ENG_alexander_advisor_tt
 			custom_effect_tooltip = ENG_unlock_overlord_plan_tt
 		}
 	}
@@ -4440,8 +4485,8 @@ focus_tree = {
 				add_building_construction = { type = air_base level = 2 instant_build = yes }
 			}
 			add_equipment_to_stockpile = { type = convoy amount = 120 producer = ENG }
-			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_convoy_escort = 0.15 tooltip = convoy_escort_efficiency_tt }
+			custom_effect_tooltip = ENG_british_economy_change_tt
+			add_to_variable = { ENG_eco_resources = 0.05 tooltip = local_resources_factor_tt }
 			custom_effect_tooltip = ENG_modify_british_airforce_change
 			add_to_variable = { ENG_raf_range = 0.05 tooltip = air_range_factor_tt }
 		}
@@ -4809,7 +4854,7 @@ focus_tree = {
 			custom_effect_tooltip = ENG_menzies_advisor_tt
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_decryption = 0.05 tooltip = decryption_factor_tt }
-			add_to_variable = { ENG_imp_intel_gain = 0.07 tooltip = intel_network_gain_factor_tt }
+			add_to_variable = { ENG_imp_intel_gain = 0.07 tooltip = ENG_intel_network_gain_tt }
 		}
 	}
 
@@ -4848,9 +4893,10 @@ focus_tree = {
 			add_to_variable = { eng_soe_readiness = 30 }
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 			custom_effect_tooltip = ENG_unlock_soe_inlay_tt
+			custom_effect_tooltip = ENG_menzies_advisor_tt
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_op_slot = 1 tooltip = operative_slot_tt }
-			add_to_variable = { ENG_imp_resistance = 0.05 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.05 tooltip = ENG_boost_resistance_tt }
 			add_to_variable = { ENG_imp_intel_ops = 0.07 tooltip = ENG_intel_ops_tt }
 		}
 	}
@@ -4894,7 +4940,7 @@ focus_tree = {
 				add_building_construction = { type = radar_station level = 2 instant_build = yes }
 			}
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_intel_gain = 0.08 tooltip = intel_network_gain_factor_tt }
+			add_to_variable = { ENG_imp_intel_gain = 0.08 tooltip = ENG_intel_network_gain_tt }
 			custom_effect_tooltip = ENG_modify_british_airforce_change
 			add_to_variable = { ENG_raf_detect = 0.09 tooltip = air_superiority_detect_factor_tt }
 		}
@@ -4914,6 +4960,7 @@ focus_tree = {
 			add_to_variable = { eng_shadow_surge = 30 }
 			clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
 			custom_effect_tooltip = ENG_unlock_beaverbrook_inlay_tt
+			custom_effect_tooltip = ENG_beaverbrook_advisor_tt
 			327 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
@@ -4937,7 +4984,7 @@ focus_tree = {
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_intel_ops = 0.07 tooltip = ENG_intel_ops_tt }
-			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = ENG_boost_resistance_tt }
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_sf_attack = 0.04 tooltip = special_forces_attack_factor_tt }
 		}
@@ -5052,7 +5099,7 @@ focus_tree = {
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 			custom_effect_tooltip = ENG_unlock_raid_jericho_tt
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.05 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.05 tooltip = ENG_boost_resistance_tt }
 			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 40 producer = ENG }
 		}
 	}
@@ -5167,7 +5214,7 @@ focus_tree = {
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 			custom_effect_tooltip = ENG_unlock_balkan_airlift_tt
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.04 tooltip = ENG_boost_resistance_tt }
 			add_command_power = 25
 		}
 	}
@@ -5240,7 +5287,7 @@ focus_tree = {
 			add_command_power = 40
 			add_political_power = 80
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_intel_gain = 0.10 tooltip = intel_network_gain_factor_tt }
+			add_to_variable = { ENG_imp_intel_gain = 0.10 tooltip = ENG_intel_network_gain_tt }
 			add_to_variable = { ENG_imp_intel_ops = 0.09 tooltip = ENG_intel_ops_tt }
 		}
 	}
@@ -5279,7 +5326,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 60 producer = ENG }
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_sf_supply = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { ENG_army_sf_flat = 4 tooltip = special_forces_cap_flat_tt }
+			add_to_variable = { ENG_army_sf_flat = 4 tooltip = ENG_sf_flat_tt }
 			add_to_variable = { eng_soe_readiness = 25 }
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 		}
@@ -5296,7 +5343,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.07 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.07 tooltip = ENG_boost_resistance_tt }
 			add_to_variable = { ENG_imp_compliance = 0.08 tooltip = compliance_growth_tt }
 			add_to_variable = { eng_soe_readiness = 25 }
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
@@ -5385,7 +5432,7 @@ focus_tree = {
 			clamp_variable = { var = eng_soe_readiness min = 0 max = 100 }
 			custom_effect_tooltip = ENG_soe_supercharged_tt
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
-			add_to_variable = { ENG_imp_resistance = 0.09 tooltip = resistance_growth_tt }
+			add_to_variable = { ENG_imp_resistance = 0.09 tooltip = ENG_boost_resistance_tt }
 			add_to_variable = { ENG_imp_intel_ops = 0.09 tooltip = ENG_intel_ops_tt }
 		}
 	}
@@ -5462,7 +5509,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = ENG }
 			custom_effect_tooltip = ENG_british_army_change_tt
 			add_to_variable = { ENG_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
-			add_to_variable = { ENG_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { ENG_army_sf_defence = 0.08 tooltip = ENG_sf_defence_tt }
 		}
 	}
 
@@ -5498,7 +5545,7 @@ focus_tree = {
 			add_to_variable = { ENG_eco_research = 0.03 tooltip = research_speed_factor_tt }
 			custom_effect_tooltip = ENG_imperial_war_effort_change_tt
 			add_to_variable = { ENG_imp_decryption = 0.06 tooltip = decryption_factor_tt }
-			add_to_variable = { ENG_imp_intel_gain = 0.14 tooltip = intel_network_gain_factor_tt }
+			add_to_variable = { ENG_imp_intel_gain = 0.14 tooltip = ENG_intel_network_gain_tt }
 		}
 	}
 
@@ -5542,7 +5589,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			custom_effect_tooltip = ENG_british_army_change_tt
-			add_to_variable = { ENG_army_sf_flat = 6 tooltip = special_forces_cap_flat_tt }
+			add_to_variable = { ENG_army_sf_flat = 6 tooltip = ENG_sf_flat_tt }
 			add_to_variable = { ENG_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { ENG_army_night_attack = 0.10 tooltip = land_night_attack_tt }
 			army_experience = 50

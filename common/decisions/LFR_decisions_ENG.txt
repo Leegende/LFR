@@ -233,6 +233,9 @@ ENG_war_production_category = {
 				has_war = yes
 				threat > 0.45
 			}
+			any_owned_state = {
+				is_controlled_by = ENG
+			}
 			custom_trigger_tooltip = {
 				tooltip = ENG_trig_shadow_surge_40_tt
 				check_variable = { eng_shadow_surge > 39 }
@@ -244,12 +247,26 @@ ENG_war_production_category = {
 			subtract_from_variable = { eng_shadow_surge = 40 }
 			clamp_variable = { var = eng_shadow_surge min = 0 max = 100 }
 			add_to_variable = { eng_shadow_cashin_count = 1 }
-			random_owned_controlled_state = {
+			if = {
 				limit = {
-					OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 }
+					any_owned_state = {
+						is_controlled_by = ENG
+						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 }
+					}
 				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				random_owned_controlled_state = {
+					limit = {
+						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 }
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
 			}
 		}
 		ai_will_do = { base = 8 }

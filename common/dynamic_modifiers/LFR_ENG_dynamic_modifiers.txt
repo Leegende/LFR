@@ -15,9 +15,6 @@ ENG_british_economy = {
 	production_speed_rail_way_factor = ENG_eco_rail_speed
 	production_speed_supply_node_factor = ENG_eco_supply_node_speed
 	production_speed_synthetic_refinery_factor = ENG_eco_synth_speed
-	production_speed_bunker_factor = ENG_eco_bunker_speed
-	production_speed_coastal_bunker_factor = ENG_eco_coastal_bunker_speed
-	production_speed_anti_air_building_factor = ENG_eco_aa_speed
 	production_speed_radar_station_factor = ENG_eco_radar_speed
 	production_factory_max_efficiency_factor = ENG_eco_eff_cap
 	production_factory_efficiency_gain_factor = ENG_eco_eff_gain
@@ -134,10 +131,9 @@ ENG_imperial_war_effort = {
 	intel_network_gain_factor = ENG_imp_intel_gain
 	intel_from_operatives_factor = ENG_imp_intel_ops
 	operative_slot = ENG_imp_op_slot
-	resistance_growth = ENG_imp_resistance
+	boost_resistance_factor = ENG_imp_resistance
 	compliance_growth = ENG_imp_compliance
 	required_garrison_factor = ENG_imp_garrison
-	convoy_escort_efficiency = ENG_imp_convoy_escort
 	trade_opinion_factor = ENG_imp_trade_opinion
 	lend_lease_tension = ENG_imp_lend_lease
 }
@@ -176,7 +172,8 @@ ENG_chain_home_shield = {
 ### State Modifier 4: SOE European Sabotage & Uprising Chaos (Enemy-Held States)
 ENG_soe_sabotage_chaos = {
 	icon = GFX_modifiers_BEL_eben_emael_raided
-	enable = { always = yes }
+	enable = { controller = { has_war_with = ENG } }
+	remove_trigger = { controller = { NOT = { has_war_with = ENG } } }
 
 	local_supplies = -0.35
 	army_defence_factor = -0.15

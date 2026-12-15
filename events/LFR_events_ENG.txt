@@ -69,18 +69,36 @@ country_event = {
 		ai_chance = { base = 60 }
 		add_political_power = 75
 		add_stability = 0.05
-		324 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		if = {
+			limit = { 324 = { is_controlled_by = ENG } }
+			324 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 	option = {
 		name = lfr_eng.3.b
 		ai_chance = { base = 40 }
 		add_war_support = 0.06
-		327 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		if = {
+			limit = { 327 = { is_controlled_by = ENG } }
+			327 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 		ENG_bop_shift_war_cabinet_small = yes
 	}
@@ -276,8 +294,14 @@ country_event = {
 		name = lfr_eng.11.b
 		ai_chance = { base = 40 }
 		add_equipment_to_stockpile = { type = fighter_1_equipment amount = 100 producer = ENG }
-		324 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
-		316 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+		if = {
+			limit = { 324 = { is_controlled_by = ENG } }
+			324 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+		}
+		if = {
+			limit = { 316 = { is_controlled_by = ENG } }
+			316 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+		}
 	}
 }
 
@@ -299,13 +323,31 @@ country_event = {
 	option = {
 		name = lfr_eng.12.b
 		ai_chance = { base = 40 }
-		327 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		if = {
+			limit = { 327 = { is_controlled_by = ENG } }
+			327 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
-		328 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		else = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		if = {
+			limit = { 328 = { is_controlled_by = ENG } }
+			328 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 }
@@ -416,19 +458,19 @@ country_event = {
 		name = lfr_eng.17.a
 		ai_chance = { base = 40 }
 		mio:LFR_ENG_vickers_armstrong_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_bovington_trials bonus = 1.0 uses = 2 category = cat_medium_armor }
+		add_tech_bonus = { name = ENG_bovington_tank_trials bonus = 1.0 uses = 2 category = cat_medium_armor }
 	}
 	option = {
 		name = lfr_eng.17.b
 		ai_chance = { base = 30 }
 		mio:LFR_ENG_vauxhall_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_bovington_trials bonus = 1.0 uses = 2 category = cat_heavy_armor }
+		add_tech_bonus = { name = ENG_bovington_tank_trials bonus = 1.0 uses = 2 category = cat_heavy_armor }
 	}
 	option = {
 		name = lfr_eng.17.c
 		ai_chance = { base = 30 }
 		mio:LFR_ENG_royal_arsenal_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_bovington_trials bonus = 1.0 uses = 2 category = cat_anti_tank }
+		add_tech_bonus = { name = ENG_bovington_tank_trials bonus = 1.0 uses = 2 category = cat_anti_tank }
 	}
 }
 
@@ -444,19 +486,19 @@ country_event = {
 		name = lfr_eng.18.a
 		ai_chance = { base = 40 }
 		mio:LFR_ENG_supermarine_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_raf_trials bonus = 1.0 uses = 2 category = light_fighter }
+		add_tech_bonus = { name = ENG_raf_aero_trials bonus = 1.0 uses = 2 category = light_fighter }
 	}
 	option = {
 		name = lfr_eng.18.b
 		ai_chance = { base = 30 }
 		mio:LFR_ENG_avro_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_raf_trials bonus = 1.0 uses = 2 category = cat_strategic_bomber }
+		add_tech_bonus = { name = ENG_raf_aero_trials bonus = 1.0 uses = 2 category = cat_strategic_bomber }
 	}
 	option = {
 		name = lfr_eng.18.c
 		ai_chance = { base = 30 }
 		mio:LFR_ENG_hawker_organization = { add_mio_funds = 500 }
-		add_tech_bonus = { name = ENG_raf_trials bonus = 1.0 uses = 2 category = cas_bomber }
+		add_tech_bonus = { name = ENG_raf_aero_trials bonus = 1.0 uses = 2 category = cas_bomber }
 	}
 }
 

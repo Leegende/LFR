@@ -22,9 +22,6 @@ ENG_overhaul_setup_effect = {
 	set_variable = { ENG_eco_rail_speed = 0.0 }
 	set_variable = { ENG_eco_supply_node_speed = 0.0 }
 	set_variable = { ENG_eco_synth_speed = 0.0 }
-	set_variable = { ENG_eco_bunker_speed = 0.0 }
-	set_variable = { ENG_eco_coastal_bunker_speed = 0.0 }
-	set_variable = { ENG_eco_aa_speed = 0.0 }
 	set_variable = { ENG_eco_radar_speed = 0.0 }
 	set_variable = { ENG_eco_eff_cap = 0.05 }
 	set_variable = { ENG_eco_eff_gain = 0.0 }
@@ -129,7 +126,6 @@ ENG_overhaul_setup_effect = {
 	set_variable = { ENG_imp_resistance = 0.0 }
 	set_variable = { ENG_imp_compliance = 0.0 }
 	set_variable = { ENG_imp_garrison = 0.0 }
-	set_variable = { ENG_imp_convoy_escort = 0.05 }
 	set_variable = { ENG_imp_trade_opinion = 0.10 }
 	set_variable = { ENG_imp_lend_lease = 0.0 }
 
@@ -346,6 +342,13 @@ ENG_war_rooms_deploy_commonwealth_corps = {
 				create_unit = { division = "name = \"2nd Commonwealth Expeditionary Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"1st Imperial Guards Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"51st Highland Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Commonwealth Expeditionary Division\" division_template = \"Commonwealth Guards Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 		if = {
 			limit = { has_country_flag = eng_master_plan_victory }
 			set_country_flag = { flag = eng_redbox_corps_cd days = 90 value = 1 }
@@ -439,9 +442,20 @@ ENG_spawn_home_guard_brigades = {
 				create_unit = { division = "name = \"2nd Kent & Sussex Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"1st London Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Kent & Sussex Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 		if = {
 			limit = { 316 = { is_controlled_by = ROOT } }
 			316 = {
+				create_unit = { division = "name = \"3rd South Coast Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"3rd South Coast Home Guard\" division_template = \"Home Guard Defence Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
@@ -480,6 +494,12 @@ ENG_spawn_bef_vanguard_divisions = {
 				create_unit = { division = "name = \"2nd Infantry Division (BEF)\" division_template = \"BEF Regular Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"1st Infantry Division (BEF)\" division_template = \"BEF Regular Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Infantry Division (BEF)\" division_template = \"BEF Regular Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 	}
 }
 
@@ -510,6 +530,12 @@ ENG_spawn_desert_rats_armoured = {
 		if = {
 			limit = { 324 = { is_controlled_by = ROOT } }
 			324 = {
+				create_unit = { division = "name = \"7th Armoured Division 'Desert Rats'\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"Guards Armoured Division\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"7th Armoured Division 'Desert Rats'\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
 				create_unit = { division = "name = \"Guards Armoured Division\" division_template = \"7th Armoured 'Desert Rats'\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
 			}
@@ -553,6 +579,11 @@ ENG_spawn_79th_armoured_funnies = {
 				create_unit = { division = "name = \"79th Armoured Division (Hobart's Funnies)\" division_template = \"79th Armoured Breaching Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"79th Armoured Division (Hobart's Funnies)\" division_template = \"79th Armoured Breaching Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 	}
 }
 
@@ -592,6 +623,12 @@ ENG_spawn_royal_marine_commandos = {
 				create_unit = { division = "name = \"4th Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"1st Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"4th Special Service Commando Brigade\" division_template = \"Royal Marine Commando Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 	}
 }
 
@@ -619,6 +656,12 @@ ENG_spawn_red_devils_airborne = {
 		if = {
 			limit = { 324 = { is_controlled_by = ROOT } }
 			324 = {
+				create_unit = { division = "name = \"1st Airborne Division 'Red Devils'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"6th Airborne Division 'Pegasus'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"1st Airborne Division 'Red Devils'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
 				create_unit = { division = "name = \"6th Airborne Division 'Pegasus'\" division_template = \"Airborne 'Red Devils' Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
 			}
@@ -661,6 +704,13 @@ ENG_spawn_overlord_assault_corps = {
 		else_if = {
 			limit = { 324 = { is_controlled_by = ROOT } }
 			324 = {
+				create_unit = { division = "name = \"3rd British Assault Division (Sword)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"50th Northumbrian Division (Gold)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Canadian Assault Division (Juno)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"3rd British Assault Division (Sword)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
 				create_unit = { division = "name = \"50th Northumbrian Division (Gold)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
 				create_unit = { division = "name = \"3rd Canadian Assault Division (Juno)\" division_template = \"Overlord Assault Infantry\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
