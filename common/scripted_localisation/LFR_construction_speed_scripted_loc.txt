@@ -1,0 +1,742 @@
+# Live per-building construction speed calculation (all non-local modifiers)
+
+defined_text = {
+	name = LFR_GetBuildSpeed_infrastructure
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_infrastructure_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_infrastructure_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_air_base
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_air_base_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_air_base_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_anti_air_building
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_anti_air_building_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_anti_air_building_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_synthetic_refinery
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_synthetic_refinery_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_synthetic_refinery_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_steel_refinery
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_steel_refinery_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_steel_refinery_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_radar_station
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_radar_station_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_radar_station_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_energy_infrastructure
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_energy_infrastructure_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_energy_infrastructure_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_industrial_infrastructure
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_infrastructure_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_infrastructure_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_industrial_district
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_district_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_district_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_arms_factory
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_arms_factory_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_arms_factory_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_industrial_complex
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_complex_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_industrial_complex_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_fuel_silo
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_fuel_silo_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_fuel_silo_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_supply_node
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_supply_node_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_supply_node_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_rail_way
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_rail_way_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_rail_way_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_naval_base
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_naval_base_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_naval_base_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_bunker
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_bunker_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_bunker_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_coastal_bunker
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_coastal_bunker_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_coastal_bunker_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_land_facility
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_land_facility_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_land_facility_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_air_facility
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_air_facility_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_air_facility_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_nuclear_facility
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_nuclear_facility_factor }
+			set_temp_variable = { lfr_cs_pow = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_pow = energy_ratio }
+			add_to_temp_variable = { lfr_cs_total = lfr_cs_pow }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+			set_temp_variable = { lfr_cs_deficit = 1 }
+			subtract_from_temp_variable = { lfr_cs_deficit = energy_ratio }
+			multiply_temp_variable = { lfr_cs_deficit = 0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_deficit = lfr_cs_oop }
+			set_temp_variable = { lfr_cs_pmult = 1 }
+			subtract_from_temp_variable = { lfr_cs_pmult = lfr_cs_deficit }
+			add_to_temp_variable = { lfr_cs_total = 1 }
+			multiply_temp_variable = { lfr_cs_total = lfr_cs_pmult }
+			subtract_from_temp_variable = { lfr_cs_total = 1 }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+	text = {
+		trigger = {
+			set_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_nuclear_facility_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_buildings_powered_factor }
+			add_to_temp_variable = { lfr_cs_total = modifier@production_speed_facility_factor }
+		}
+		localization_key = LFR_cons_speed_val
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_PowerLine
+	text = {
+		trigger = {
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_power_pen = 1 }
+			subtract_from_temp_variable = { lfr_cs_power_pen = energy_ratio }
+			multiply_temp_variable = { lfr_cs_power_pen = -0.2 }
+			set_temp_variable = { lfr_cs_oop = 1 }
+			add_to_temp_variable = { lfr_cs_oop = modifier@out_of_power_impact_factor }
+			multiply_temp_variable = { lfr_cs_power_pen = lfr_cs_oop }
+		}
+		localization_key = LFR_cons_speed_power_line
+	}
+	text = {
+		localization_key = LFR_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_PoweredLine
+	text = {
+		trigger = {
+			NOT = { check_variable = { modifier@production_speed_buildings_powered_factor = 0 } }
+			energy_ratio < 1
+			set_temp_variable = { lfr_cs_powered_eff = modifier@production_speed_buildings_powered_factor }
+			multiply_temp_variable = { lfr_cs_powered_eff = energy_ratio }
+		}
+		localization_key = LFR_cons_speed_powered_line
+	}
+	text = {
+		trigger = {
+			NOT = { check_variable = { modifier@production_speed_buildings_powered_factor = 0 } }
+			set_temp_variable = { lfr_cs_powered_eff = modifier@production_speed_buildings_powered_factor }
+		}
+		localization_key = LFR_cons_speed_powered_line
+	}
+	text = {
+		localization_key = LFR_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = LFR_GetBuildSpeed_FacilityLine
+	text = {
+		trigger = {
+			NOT = { check_variable = { modifier@production_speed_facility_factor = 0 } }
+		}
+		localization_key = LFR_cons_speed_facility_line
+	}
+	text = {
+		localization_key = LFR_cons_speed_empty
+	}
+}
