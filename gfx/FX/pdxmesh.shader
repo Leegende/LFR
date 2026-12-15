@@ -504,27 +504,29 @@ VertexShader =
 		{
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
-			float ribbonId = floor( v.vUV0.x );
+			float rawRibbonId = floor( v.vUV0.x );
+			float rId = ( rawRibbonId > 3.5f ) ? ( rawRibbonId - 4.0f ) : rawRibbonId;
 			float h = saturate( v.vUV0.y );
 
 			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
 			float4 vWorldBase = mul( WorldMatrix, float4( v.vPosition.xyz, 1.0f ) ) / wScale;
 
 			// Continuous world-space arc phase so overlapping belt spans move in exact lockstep
-			float wArc = vWorldBase.x * 0.0115f + vWorldBase.z * 0.0045f + ribbonId * 2.399f;
+			float wArc = vWorldBase.x * 0.0115f + vWorldBase.z * 0.0045f + rId * 2.399f;
 
 			// Consistent outward normal for both front (ta.w=+1) and back (ta.w=-1) faces
 			float3 vDisplaceDir = SafeNormalize( v.vNormal * v.vTangent.w, float3( 0.0f, 0.0f, 1.0f ) );
 
 			float t = vGlobalTime;
-			float heightFlex = 0.22f + 0.78f * ( h * h );
-			float ribbonScale = ( ribbonId > 2.5f ) ? 0.30f : 1.0f;
+			float heightFlex = 0.25f + 0.75f * ( h * h );
+			float ribbonScale = ( rId > 2.5f ) ? 0.35f : 1.0f;
 
-			float w1 = sin( wArc * 2.4f - t * 0.32f );
-			float w2 = sin( wArc * 5.2f + t * 0.20f - h * 1.8f + ribbonId * 1.3f );
-			float w3 = cos( wArc * 1.3f - t * 0.15f + ribbonId * 0.7f );
-			float dispN = ( w1 * 7.50f + w2 * 2.60f + w3 * 4.20f ) * heightFlex * ribbonScale;
-			float dispY = ( sin( wArc * 1.9f - t * 0.24f ) * 3.40f + cos( wArc * 3.8f + t * 0.16f ) * 1.25f ) * heightFlex * ribbonScale;
+			// Visibly flowing, graceful celestial silk-curtain motion even from high zoom
+			float w1 = sin( wArc * 2.1f - t * 1.05f );
+			float w2 = sin( wArc * 4.6f + t * 1.55f - h * 2.2f + rId * 1.3f );
+			float w3 = cos( wArc * 1.15f - t * 0.62f + rId * 0.7f );
+			float dispN = ( w1 * 24.0f + w2 * 9.5f + w3 * 13.5f ) * heightFlex * ribbonScale;
+			float dispY = ( sin( wArc * 1.9f - t * 0.92f ) * 10.5f + cos( wArc * 3.9f + t * 1.32f ) * 4.2f ) * heightFlex * ribbonScale;
 
 			float3 vLocalPos = v.vPosition.xyz + vDisplaceDir * dispN + float3( 0.0f, dispY, 0.0f );
 			float4 vPosition = float4( vLocalPos, 1.0f );
@@ -540,7 +542,7 @@ VertexShader =
 			Out.vPosition = mul( ViewProjectionMatrix, Out.vPosition );
 
 			Out.vUV0 = v.vUV0;
-			Out.vUV1 = float2( wArc, ribbonId );
+			Out.vUV1 = float2( wArc, rawRibbonId );
 
 			return Out;
 		}
@@ -552,19 +554,20 @@ VertexShader =
 		{
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
-			float ribbonId = floor( v.vUV0.x );
+			float rawRibbonId = floor( v.vUV0.x );
+			float rId = ( rawRibbonId > 3.5f ) ? ( rawRibbonId - 4.0f ) : rawRibbonId;
 			float h = saturate( v.vUV0.y );
 
 			float wScale = ( abs( WorldMatrix[3][3] ) > 1e-6f ) ? WorldMatrix[3][3] : 1.0f;
 			float4 vWorldBase = mul( WorldMatrix, float4( v.vPosition.xyz, 1.0f ) ) / wScale;
-			float wArc = vWorldBase.x * 0.0115f + vWorldBase.z * 0.0045f + ribbonId * 2.399f;
+			float wArc = vWorldBase.x * 0.0115f + vWorldBase.z * 0.0045f + rId * 2.399f;
 
 			float3 vDisplaceDir = SafeNormalize( v.vNormal * v.vTangent.w, float3( 0.0f, 0.0f, 1.0f ) );
 			float t = vGlobalTime;
-			float heightFlex = 0.22f + 0.78f * ( h * h );
-			float ribbonScale = ( ribbonId > 2.5f ) ? 0.30f : 1.0f;
-			float dispN = ( sin( wArc * 2.4f - t * 0.32f ) * 7.50f + sin( wArc * 5.2f + t * 0.20f - h * 1.8f + ribbonId * 1.3f ) * 2.60f ) * heightFlex * ribbonScale;
-			float dispY = sin( wArc * 1.9f - t * 0.24f ) * 3.40f * heightFlex * ribbonScale;
+			float heightFlex = 0.25f + 0.75f * ( h * h );
+			float ribbonScale = ( rId > 2.5f ) ? 0.35f : 1.0f;
+			float dispN = ( sin( wArc * 2.1f - t * 1.05f ) * 24.0f + sin( wArc * 4.6f + t * 1.55f - h * 2.2f + rId * 1.3f ) * 9.5f ) * heightFlex * ribbonScale;
+			float dispY = sin( wArc * 1.9f - t * 0.92f ) * 10.5f * heightFlex * ribbonScale;
 
 			float4 vPosition = float4( v.vPosition.xyz + vDisplaceDir * dispN + float3( 0.0f, dispY, 0.0f ), 1.0f );
 			float4 vSkinnedPosition = float4( 0, 0, 0, 0 );
@@ -596,7 +599,7 @@ VertexShader =
 			Out.vBitangent = SafeNormalize( mul( CastTo3x3( WorldMatrix ), SafeNormalize( vSkinnedBitangent, float3( 0.0f, 0.0f, 1.0f ) ) ), float3( 0.0f, 0.0f, 1.0f ) );
 
 			Out.vUV0 = v.vUV0;
-			Out.vUV1 = float2( wArc, ribbonId );
+			Out.vUV1 = float2( wArc, rawRibbonId );
 
 			return Out;
 		}
@@ -1357,31 +1360,46 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
+			float rawRibbonId = In.vUV1.y;
+			float winterOnly = ( rawRibbonId < 3.5f ) ? 1.0f : 0.0f;
+			float ribbonId = ( rawRibbonId > 3.5f ) ? ( rawRibbonId - 4.0f ) : rawRibbonId;
+
+			// Winter-only seasonal visibility via live Nordic SnowMudData (Tromso, Finnmark, Lapland, Murmansk)
+			float winterMask = 1.0f;
+			if ( winterOnly > 0.5f )
+			{
+				float zFade = vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z;
+				float2 bg1 = SampleSnowBGLod0( float2( 2160.0f, 2885.0f ), SnowMudData );
+				float2 bg2 = SampleSnowBGLod0( float2( 2435.0f, 2985.0f ), SnowMudData );
+				float2 bg3 = SampleSnowBGLod0( float2( 2470.0f, 2720.0f ), SnowMudData );
+				float2 bg4 = SampleSnowBGLod0( float2( 2855.0f, 2855.0f ), SnowMudData );
+				float nordicSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
+				winterMask = smoothstep( 0.24f, 0.52f, nordicSnow );
+				clip( winterMask - 0.003f );
+			}
+
 			float u = saturate( ( frac( In.vUV0.x ) - 0.002f ) / 0.996f );
 			float h = saturate( In.vUV0.y );
 			float wArc = In.vUV1.x;
-			float ribbonId = In.vUV1.y;
 			float t = vGlobalTime;
 
 			// Exact complementary cross-fade over overlap zone (0..0.24 and 0.76..1.0) so belt spans stitch seamlessly
 			float uFade = smoothstep( 0.0f, 0.24f, u ) * smoothstep( 1.0f, 0.76f, u );
 
-			float baseUndulate = 0.055f + 0.032f * sin( wArc * 2.8f - t * 0.36f ) + 0.018f * cos( wArc * 5.6f + t * 0.26f );
+			float baseUndulate = 0.060f + 0.036f * sin( wArc * 2.6f - t * 1.15f ) + 0.020f * cos( wArc * 5.4f + t * 0.85f );
 			float hEff = saturate( ( h - baseUndulate ) / ( 1.0f - baseUndulate ) );
 
-			// Full-bodied vertical curtain profile (rich luminous velvet all the way up into the violet crown)
-			float botEdge = smoothstep( 0.0f, 0.20f, hEff ) * smoothstep( 0.0f, 0.05f, h );
-			float topEdge = pow( max( 1.0f - hEff, 0.0001f ), 0.88f ) * smoothstep( 1.0f, 0.72f, hEff ) * smoothstep( 1.0f, 0.94f, h );
+			float botEdge = smoothstep( 0.0f, 0.22f, hEff ) * smoothstep( 0.0f, 0.05f, h );
+			float topEdge = pow( max( 1.0f - hEff, 0.0001f ), 0.92f ) * smoothstep( 1.0f, 0.72f, hEff ) * smoothstep( 1.0f, 0.94f, h );
 
-			// Continuous world-space vertical geomagnetic curtain drapes
-			float rArc = wArc + hEff * 0.16f;
-			float rBroad = 0.5f + 0.5f * sin( rArc * 4.4f - t * 0.38f );
-			float rMid   = 0.5f + 0.5f * sin( rArc * 9.8f + t * 0.52f - hEff * 0.9f );
-			float rFine  = 0.5f + 0.5f * sin( rArc * 19.0f - t * 0.68f );
-			float rayPattern = 0.52f + 0.24f * rBroad + 0.16f * rMid + 0.08f * rFine;
-			float substorm = 0.72f + 0.28f * sin( wArc * 1.45f - t * 0.28f );
+			// Visibly gliding world-space vertical curtain drapes & organic substorm waves
+			float rArc = wArc + hEff * 0.18f;
+			float rBroad = 0.5f + 0.5f * sin( rArc * 4.2f - t * 1.35f );
+			float rMid   = 0.5f + 0.5f * sin( rArc * 9.5f + t * 1.80f - hEff * 1.1f );
+			float rFine  = 0.5f + 0.5f * sin( rArc * 18.0f - t * 2.25f );
+			float rayPattern = 0.42f + 0.28f * rBroad + 0.20f * rMid + 0.10f * rFine;
+			float substorm = 0.40f + 0.60f * ( 0.5f + 0.5f * sin( wArc * 1.55f - t * 1.10f + 0.85f * sin( wArc * 0.55f + t * 0.42f ) ) );
 
-			// Physical Nordic Aurora Borealis emission palette (emerald -> cyan -> indigo -> amethyst-violet + soft rose lower accent)
 			float3 colPink    = float3( 0.96f, 0.28f, 0.64f );
 			float3 colEmerald = float3( 0.08f, 0.98f, 0.54f );
 			float3 colCyan    = float3( 0.06f, 0.85f, 0.98f );
@@ -1389,8 +1407,8 @@ PixelShader =
 			float3 colViolet  = float3( 0.66f, 0.22f, 0.98f );
 			float3 colMagenta = float3( 0.88f, 0.24f, 0.82f );
 
-			float3 vColor = lerp( colEmerald, colCyan, smoothstep( 0.24f, 0.58f, hEff ) );
-			vColor = lerp( vColor, colViolet, smoothstep( 0.52f, 0.84f, hEff ) );
+			float3 vColor = lerp( colEmerald, colCyan, smoothstep( 0.22f, 0.58f, hEff ) );
+			vColor = lerp( vColor, colViolet, smoothstep( 0.50f, 0.84f, hEff ) );
 			vColor = lerp( vColor, colMagenta, smoothstep( 0.74f, 0.98f, hEff ) * ( 0.45f + 0.55f * rBroad ) );
 
 			if ( ribbonId > 0.5f && ribbonId < 1.5f )
@@ -1405,23 +1423,22 @@ PixelShader =
 			}
 			else if ( ribbonId > 2.5f )
 			{
-				// Broad overhead polar canopy halo so northern sky glows lushly even from steep camera views
 				vColor = lerp( colEmerald, colCyan, smoothstep( 0.20f, 0.65f, hEff ) );
 				vColor = lerp( vColor, colViolet, smoothstep( 0.60f, 0.95f, hEff ) );
-				rayPattern = 0.72f + 0.28f * rBroad;
+				rayPattern = 0.68f + 0.32f * rBroad;
 			}
 
 			float pinkBand = smoothstep( 0.03f, 0.12f, hEff ) * smoothstep( 0.26f, 0.12f, hEff ) * smoothstep( 0.62f, 0.94f, substorm * rBroad );
 			if ( ribbonId < 1.5f )
 			{
-				vColor = lerp( vColor, colPink, pinkBand * 0.48f );
+				vColor = lerp( vColor, colPink, pinkBand * 0.45f );
 			}
 
 			float3 vPos = In.vPos_Height.xyz;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
 			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
-			float foldDepth = ( ribbonId > 2.5f ) ? lerp( 0.74f, 1.08f, NdotV ) : lerp( 1.18f, 0.84f, pow( max( NdotV, 0.0001f ), 0.75f ) );
+			float foldDepth = ( ribbonId > 2.5f ) ? lerp( 0.74f, 1.06f, NdotV ) : lerp( 1.16f, 0.84f, pow( max( NdotV, 0.0001f ), 0.75f ) );
 
 			float zoomFade = 1.0f - 0.82f * smoothstep( 1100.0f, 2600.0f, vCamPos.y );
 			float FogColorFactor = 0.0f;
@@ -1429,8 +1446,9 @@ PixelShader =
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
 			float fowAtten = 1.0f - 0.08f * min( FogAlphaFactor, NegFogMultiplier );
 
-			float ribbonAlphaScale = ( ribbonId > 2.5f ) ? 0.34f : ( ( ribbonId > 1.5f ) ? 0.44f : 0.56f );
-			float finalAlpha = saturate( uFade * botEdge * topEdge * rayPattern * substorm * foldDepth * ribbonAlphaScale * zoomFade * fowAtten );
+			// Delicate gossamer transparency so map terrain, borders, and ocean remain crisp underneath
+			float ribbonAlphaScale = ( ribbonId > 2.5f ) ? 0.13f : ( ( ribbonId > 1.5f ) ? 0.19f : 0.25f );
+			float finalAlpha = saturate( uFade * botEdge * topEdge * rayPattern * substorm * foldDepth * ribbonAlphaScale * zoomFade * fowAtten * winterMask );
 			clip( finalAlpha - 0.003f );
 
 			return float4( vColor, finalAlpha );
@@ -1441,29 +1459,45 @@ PixelShader =
 	[[
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
+			float rawRibbonId = In.vUV1.y;
+			float winterOnly = ( rawRibbonId < 3.5f ) ? 1.0f : 0.0f;
+			float ribbonId = ( rawRibbonId > 3.5f ) ? ( rawRibbonId - 4.0f ) : rawRibbonId;
+
+			float winterMask = 1.0f;
+			if ( winterOnly > 0.5f )
+			{
+				float zFade = vFoWOpacity_FoWTime_SnowMudFade_MaxGameSpeed.z;
+				float2 bg1 = SampleSnowBGLod0( float2( 2160.0f, 2885.0f ), SnowMudData );
+				float2 bg2 = SampleSnowBGLod0( float2( 2435.0f, 2985.0f ), SnowMudData );
+				float2 bg3 = SampleSnowBGLod0( float2( 2470.0f, 2720.0f ), SnowMudData );
+				float2 bg4 = SampleSnowBGLod0( float2( 2855.0f, 2855.0f ), SnowMudData );
+				float nordicSnow = 0.25f * ( lerp( bg1.x, bg1.y, zFade ) + lerp( bg2.x, bg2.y, zFade ) + lerp( bg3.x, bg3.y, zFade ) + lerp( bg4.x, bg4.y, zFade ) );
+				winterMask = smoothstep( 0.24f, 0.52f, nordicSnow );
+				clip( winterMask - 0.003f );
+			}
+
 			float u = saturate( ( frac( In.vUV0.x ) - 0.002f ) / 0.996f );
 			float h = saturate( In.vUV0.y );
 			float wArc = In.vUV1.x;
-			float ribbonId = In.vUV1.y;
 			float t = vGlobalTime;
 
 			float uFade = smoothstep( 0.0f, 0.24f, u ) * smoothstep( 1.0f, 0.76f, u );
 
-			float baseUndulate = 0.055f + 0.032f * sin( wArc * 2.8f - t * 0.36f ) + 0.018f * cos( wArc * 5.6f + t * 0.26f );
+			float baseUndulate = 0.060f + 0.036f * sin( wArc * 2.6f - t * 1.15f ) + 0.020f * cos( wArc * 5.4f + t * 0.85f );
 			float hEff = saturate( ( h - baseUndulate ) / ( 1.0f - baseUndulate ) );
 
-			// Broad soft lower glow + tall full-body vertical aurora drapes (no razor-thin wire rim)
-			float rimDelta = ( hEff - 0.18f ) / 0.24f;
-			float lowerGlow = exp( -( rimDelta * rimDelta ) ) * smoothstep( 0.0f, 0.12f, hEff ) * smoothstep( 0.0f, 0.05f, h );
-			float upperRays = smoothstep( 0.05f, 0.20f, hEff ) * pow( max( 1.0f - hEff, 0.0001f ), 0.80f ) * smoothstep( 1.0f, 0.66f, hEff ) * smoothstep( 1.0f, 0.94f, h );
+			float rimDelta = ( hEff - 0.18f ) / 0.25f;
+			float lowerGlow = exp( -( rimDelta * rimDelta ) ) * smoothstep( 0.0f, 0.14f, hEff ) * smoothstep( 0.0f, 0.05f, h );
+			float upperRays = smoothstep( 0.05f, 0.22f, hEff ) * pow( max( 1.0f - hEff, 0.0001f ), 0.84f ) * smoothstep( 1.0f, 0.66f, hEff ) * smoothstep( 1.0f, 0.94f, h );
 
-			float rArc = wArc + hEff * 0.16f;
-			float r1 = pow( max( 0.5f + 0.5f * sin( rArc * 11.0f - t * 0.64f ), 0.0001f ), 2.0f );
-			float r2 = pow( max( 0.5f + 0.5f * sin( rArc * 21.0f + t * 0.82f - hEff * 0.9f ), 0.0001f ), 2.2f );
-			float r3 = pow( max( 0.5f + 0.5f * cos( rArc * 5.6f - t * 0.40f ), 0.0001f ), 1.6f );
-			float substorm = 0.66f + 0.34f * sin( wArc * 1.45f - t * 0.28f );
+			// Visibly dancing vertical light pillars gliding along the northern arc
+			float rArc = wArc + hEff * 0.18f;
+			float r1 = pow( max( 0.5f + 0.5f * sin( rArc * 10.5f - t * 1.75f ), 0.0001f ), 2.0f );
+			float r2 = pow( max( 0.5f + 0.5f * sin( rArc * 20.0f + t * 2.25f - hEff * 1.0f ), 0.0001f ), 2.2f );
+			float r3 = pow( max( 0.5f + 0.5f * cos( rArc * 5.4f - t * 1.15f ), 0.0001f ), 1.6f );
+			float substorm = 0.36f + 0.64f * ( 0.5f + 0.5f * sin( wArc * 1.55f - t * 1.10f + 0.85f * sin( wArc * 0.55f + t * 0.42f ) ) );
 
-			float pillarGlow = upperRays * ( 0.40f * r3 + 0.44f * r1 + 0.28f * r2 ) + lowerGlow * ( 0.36f + 0.28f * r3 );
+			float pillarGlow = upperRays * ( 0.40f * r3 + 0.44f * r1 + 0.28f * r2 ) + lowerGlow * ( 0.34f + 0.26f * r3 );
 
 			float3 colRimCore = float3( 0.28f, 1.00f, 0.64f );
 			float3 colCyanRay = float3( 0.14f, 0.92f, 1.00f );
@@ -1480,14 +1514,14 @@ PixelShader =
 			else
 			{
 				float pinkCrest = lowerGlow * smoothstep( 0.66f, 0.96f, substorm * r3 );
-				vColor = lerp( vColor, colPinkRim, pinkCrest * 0.42f );
+				vColor = lerp( vColor, colPinkRim, pinkCrest * 0.40f );
 			}
 
 			float3 vPos = In.vPos_Height.xyz;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
 			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
-			float foldBoost = lerp( 1.20f, 0.84f, pow( max( NdotV, 0.0001f ), 0.72f ) );
+			float foldBoost = lerp( 1.18f, 0.84f, pow( max( NdotV, 0.0001f ), 0.72f ) );
 
 			float zoomFade = 1.0f - 0.82f * smoothstep( 1100.0f, 2600.0f, vCamPos.y );
 			float FogColorFactor = 0.0f;
@@ -1495,8 +1529,9 @@ PixelShader =
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
 			float fowAtten = 1.0f - 0.10f * min( FogAlphaFactor, NegFogMultiplier );
 
-			float ribbonStrength = ( ribbonId > 1.5f ) ? 0.38f : 0.46f;
-			float finalAlpha = saturate( uFade * pillarGlow * substorm * foldBoost * ribbonStrength * zoomFade * fowAtten );
+			// Translucent ethereal additive glow
+			float ribbonStrength = ( ribbonId > 1.5f ) ? 0.17f : 0.22f;
+			float finalAlpha = saturate( uFade * pillarGlow * substorm * foldBoost * ribbonStrength * zoomFade * fowAtten * winterMask );
 			clip( finalAlpha - 0.003f );
 
 			return float4( vColor, finalAlpha );
@@ -2130,6 +2165,7 @@ Effect PdxMeshAuroraVeil
 	PixelShader = "PixelPdxMeshAuroraVeil"
 	BlendState = "BlendStateTornado"
 	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_SNOW" }
 }
 
 Effect PdxMeshAuroraVeilSkinned
@@ -2138,6 +2174,7 @@ Effect PdxMeshAuroraVeilSkinned
 	PixelShader = "PixelPdxMeshAuroraVeil"
 	BlendState = "BlendStateTornado"
 	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_SNOW" }
 }
 
 Effect PdxMeshAuroraVeilShadow
@@ -2158,6 +2195,7 @@ Effect PdxMeshAuroraRays
 	PixelShader = "PixelPdxMeshAuroraRays"
 	BlendState = "BlendStateSearchBeam"
 	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_SNOW" }
 }
 
 Effect PdxMeshAuroraRaysSkinned
@@ -2166,6 +2204,7 @@ Effect PdxMeshAuroraRaysSkinned
 	PixelShader = "PixelPdxMeshAuroraRays"
 	BlendState = "BlendStateSearchBeam"
 	DepthStencilState = "DepthStencilStateTornado"
+	Defines = { "PDX_SNOW" }
 }
 
 Effect PdxMeshAuroraRaysShadow
