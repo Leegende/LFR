@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFR · Germany Focus Tree · Drei Designvarianten</title>
+<style>
+:root{
+  --bg:#07111a; --bg2:#0b1722; --panel:#0e1e2a; --panel2:#112533; --line:#1e3a4d;
+  --text:#dfeaf3; --muted:#92a9bb; --dim:#607d92; --gold:#dcae58; --gold2:#f3c979;
+  --teal:#52b6a1; --red:#d76565; --blue:#6c9dcc; --violet:#ae8bd0; --green:#89c79e;
+  --maxw:1640px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  font-family:"Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(1100px 520px at 15% -12%, rgba(38,78,103,.38), transparent 60%),
+    radial-gradient(900px 520px at 95% 0%, rgba(103,74,27,.18), transparent 60%),
+    var(--bg);
+  line-height:1.55;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 30px}
+a{color:var(--gold2); text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{padding:60px 0 24px}
+.kicker{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700}
+h1{font-size:clamp(34px, 4.2vw, 58px); line-height:1.04; letter-spacing:-.025em; margin:14px 0 20px; max-width:1280px}
+h1 span{color:var(--gold2)}
+.lead{font-size:clamp(16px, 1.45vw, 20px); color:#b8cad8; max-width:1180px; margin:0 0 22px}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 0}
+.chip{border:1px solid var(--line); background:rgba(14,31,43,.8); color:#bdd0df; border-radius:999px; padding:7px 13px; font-size:13px}
+.chip strong{color:var(--text)}
+.chip.gold{border-color:rgba(220,174,88,.5); color:var(--gold2)}
+section{padding:26px 0 8px}
+h2{font-size:clamp(25px, 2.4vw, 35px); line-height:1.15; letter-spacing:-.015em; margin:0 0 10px}
+h3{font-size:18px; margin:0 0 8px; letter-spacing:-.01em}
+p{margin:0 0 12px}
+.small{font-size:13px; color:var(--muted)}
+.divider{height:1px; background:linear-gradient(90deg, rgba(220,174,88,.45), rgba(82,182,161,.22), transparent); margin:34px 0 0}
+.card-grid{display:grid; gap:14px; grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:18px}
+.card-grid.two{grid-template-columns:repeat(2, minmax(0,1fr))}
+.card-grid.three{grid-template-columns:repeat(3, minmax(0,1fr))}
+.card{background:linear-gradient(180deg, rgba(18,38,52,.95), rgba(11,25,36,.96)); border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; min-width:0}
+.card .tagname{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.card h3{margin:6px 0 4px; font-size:19px}
+.card .tagline{font-size:13px; color:var(--muted); margin-bottom:12px}
+.statrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px}
+.stat{border:1px solid #26465b; background:rgba(7,18,27,.55); border-radius:9px; padding:6px 9px; font-size:12px; color:#a9c0d1}
+.stat b{color:#f1f7fc; display:block; font-size:15px; letter-spacing:.01em}
+ul.clean{margin:0; padding:0; list-style:none}
+ul.clean li{position:relative; padding:4px 0 4px 16px; color:#b6c8d6; font-size:14px}
+ul.clean li:before{content:""; position:absolute; left:0; top:12px; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(220,174,88,.12)}
+ul.clean.teal li:before{background:var(--teal); box-shadow:0 0 0 3px rgba(82,182,161,.12)}
+ul.clean.blue li:before{background:var(--blue); box-shadow:0 0 0 3px rgba(108,157,204,.12)}
+ul.clean li strong{color:#e8f2fa}
+.boardblock{margin:20px 0 16px}
+.boardframe{position:relative; background:#08121b; border:1px solid var(--line); border-radius:20px; padding:8px; overflow:hidden; box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.boardframe svg{display:block; width:100%; height:auto; border-radius:14px}
+.boardmeta{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:8px; padding:0 2px; font-size:12px; color:var(--dim)}
+.boardmeta a{white-space:nowrap}
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; margin-top:16px; background:rgba(11,24,35,.65)}
+table{border-collapse:collapse; width:100%; min-width:980px; font-size:13px}
+th,td{padding:11px 13px; border-bottom:1px solid #173042; text-align:left; vertical-align:top}
+th{background:#0f222f; color:#bdd1e0; font-size:12px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; white-space:nowrap}
+td:first-child, th:first-child{color:#e7f2fb; font-weight:600; white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+.v-marker{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:8px;vertical-align:-1px;background:var(--gold)}
+.v-marker.teal{background:var(--teal)}
+.v-marker.blue{background:var(--blue)}
+.v-marker.red{background:var(--red)}
+.v-marker.violet{background:var(--violet)}
+.variant{padding:26px 0 8px}
+.variant-head{display:flex; flex-wrap:wrap; align-items:flex-start; gap:16px; justify-content:space-between; margin-bottom:10px}
+.variant-head .letters{display:flex; gap:12px; align-items:center}
+.letterbox{width:54px; height:54px; border-radius:15px; display:grid; place-items:center; font-size:27px; font-weight:800; color:#081018; background:linear-gradient(135deg, var(--gold2), #bd8c39); box-shadow:0 8px 25px rgba(220,174,88,.16); flex:0 0 auto}
+.letterbox.teal{background:linear-gradient(135deg,#69cdb8,#3a927f); box-shadow:0 8px 25px rgba(82,182,161,.15)}
+.letterbox.blue{background:linear-gradient(135deg,#84b4df,#4f7da8); box-shadow:0 8px 25px rgba(108,157,204,.15)}
+.variant h2{margin:0}
+.variant .subline{font-size:14px; color:var(--muted); margin-top:3px}
+.variant .chiprow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px}
+.variant .chiprow .chip{padding:6px 11px; font-size:12px}
+.variant-lead{font-size:17px; color:#c3d4e1; max-width:1180px; margin:0 0 12px}
+.notes{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; margin-top:4px}
+.notes .card{padding:16px 17px}
+.note-title{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:8px}
+.notes .card:nth-child(2) .note-title{color:var(--gold)}
+.notes .card:nth-child(3) .note-title{color:var(--blue)}
+.callout{border:1px solid rgba(220,174,88,.42); background:linear-gradient(120deg, rgba(44,34,16,.65), rgba(13,29,41,.8)); border-radius:18px; padding:22px 24px; margin-top:18px}
+.callout h3{color:var(--gold2); font-size:21px}
+.callout p:last-child{margin-bottom:0}
+.twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
+.mono{font-family:"Cascadia Code","Consolas","SFMono-Regular",monospace; font-size:12px; color:#a9c4d8}
+.pillrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0}
+.pill{border:1px solid #294b61; background:#0b1d2b; color:#b6cbdb; border-radius:8px; padding:5px 8px; font-size:12px}
+.pill.new{border-color:rgba(220,174,88,.45); color:var(--gold2)}
+.tag{display:inline-block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; border-radius:6px; padding:3px 7px; background:rgba(82,182,161,.13); color:#83d2c1; border:1px solid rgba(82,182,161,.25)}
+.tag.gold{background:rgba(220,174,88,.12); color:var(--gold2); border-color:rgba(220,174,88,.3)}
+.tag.red{background:rgba(215,101,101,.12); color:#e69a9a; border-color:rgba(215,101,101,.25)}
+footer{margin-top:38px; padding:26px 0 42px; border-top:1px solid var(--line); color:var(--dim); font-size:12px}
+.topnote{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center; padding-top:18px}
+@media (max-width: 1100px){ .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .notes{grid-template-columns:1fr} .twocol{grid-template-columns:1fr} }
+@media (max-width: 680px){ .wrap{padding:0 16px} .card-grid, .card-grid.two, .card-grid.three{grid-template-columns:1fr} .hero{padding-top:38px} .letterbox{width:46px;height:46px;font-size:23px} }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="kicker">LFR · Germany Focus Tree · Designstudie</div>
+  <h1>Drei Wege zu einem <span>schöneren Deutschland-Fokusbaum</span></h1>
+  <p class="lead">Analyse der England- und Deutschland-Bäume von BFFU 2 / BFFU-DEV und Hearts of Oak 2 – übersetzt in drei konkrete, grafische Layoutkonzepte, die auf dem bestehenden LFR-Germany-Baum aufbauen: 203 Hauptbaum-Fokusse und 28 OKW-Karten bleiben erhalten, werden aber neu verbunden, gestaffelt und um asynchrone Inseln erweitert.</p>
+  <div class="chips">
+    <span class="chip"><strong>Basis:</strong> 203 Fokusse + 28 OKW-Karten</span>
+    <span class="chip"><strong>Referenzen:</strong> BFFU 2 · BFFU-DEV · Hearts of Oak 2</span>
+    <span class="chip gold"><strong>3 Varianten</strong> mit SVG-Boards</span>
+    <span class="chip"><strong>0 Spieledateien</strong> in dieser Studie geändert</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="referenzen">
+  <h2>Was BFFU und OAK anders machen</h2>
+  <p class="lead">Die Referenzen sind keine größeren Versionen desselben Baums – sie folgen unterschiedlichen Designschulen. BFFU denkt in <strong>breiten Flügeln, vielen kleinen Fokussen und Inlays</strong>; OAK denkt in <strong>Tiefe, Stringenz und entscheidungsgetriebenen Schienen</strong>. Die LFR-Vorlage ist inhaltlich bereits stark, verschenkt aber genau diese beiden Qualitäten.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="tagname">BFFU 2</div>
+      <h3>Deutschland</h3>
+      <div class="tagline">Breit, dicht, verspielt</div>
+      <div class="statrow"><span class="stat"><b>260</b>Fokusblöcke</span><span class="stat"><b>6</b>Startpunkte</span><span class="stat"><b>−55…69</b>x-Spanne</span><span class="stat"><b>0…15</b>y-Tiefe</span></div>
+      <ul class="clean">
+        <li><strong>229 Suchfilter</strong> und <strong>496 Custom-Tooltips</strong> erklären den Baum im Vorbeigehen.</li>
+        <li><strong>14 Bypässe</strong>, <strong>2 Inlays</strong>, <strong>21 Text-Icon-Karten</strong> und ein leadersensitiver dynamischer Fokus zeigen, wie viel UI die Engine hergibt.</li>
+        <li>Die 41 Country-Event-Aufrufe machen Fokusse zu kleinen Kampagnen statt zu reinen Zahlenpaketen.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="tagname">BFFU 2</div>
+      <h3>England</h3>
+      <div class="tagline">Vier Startachsen, ein Geflecht</div>
+      <div class="statrow"><span class="stat"><b>186</b>Fokusblöcke</span><span class="stat"><b>4</b>Startpunkte</span><span class="stat"><b>−18…80</b>x-Spanne</span><span class="stat"><b>0…13</b>y-Tiefe</span></div>
+      <ul class="clean">
+        <li><strong>29 Bypässe</strong>, <strong>3 allow_branch</strong>-Zweige, <strong>2 dynamische</strong> Fokusse und 5 Missions-Aktivierungen.</li>
+        <li><strong>216 Custom-Tooltips</strong> bei nur 21 MX-Paaren: Die Erzählung passiert stark über Tooltips und Events.</li>
+        <li>Die vier Startpunkte werden über relative_position_id zu einem sehr breiten, aber lesbaren Geflecht verbunden.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="tagname">Hearts of Oak 2</div>
+      <h3>Deutschland</h3>
+      <div class="tagline">Tiefe statt Breite</div>
+      <div class="statrow"><span class="stat"><b>157</b>Fokusblöcke</span><span class="stat"><b>6</b>Startpunkte</span><span class="stat"><b>−24…36</b>x-Spanne</span><span class="stat"><b>0…16</b>y-Tiefe</span></div>
+      <ul class="clean">
+        <li><strong>41 Mehrfach-Voraussetzungen</strong> und 20 MX-Paare bei nur 157 Fokussen: hohe Verbindungsdichte pro Knoten.</li>
+        <li><strong>16 Bypässe</strong> und 150 Custom-Tooltips; Fokusse mit <span class="mono">available = always no</span> und Decision-Tooltip wirken als entscheidungsgetriebene Schienen.</li>
+        <li>Die lange, schmale Form macht Wiedereinstiege und späte Gabelungen leichter lesbar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="tagname">Hearts of Oak 2</div>
+      <h3>England</h3>
+      <div class="tagline">Ein Root, tiefe Ketten</div>
+      <div class="statrow"><span class="stat"><b>97</b>Fokusblöcke</span><span class="stat"><b>1</b>Startpunkt</span><span class="stat"><b>1…42</b>x-Spanne</span><span class="stat"><b>0…15</b>y-Tiefe</span></div>
+      <ul class="clean">
+        <li>Ein einziger Root und <strong>22 Mehrfach-Voraussetzungen</strong> erzeugen einen klaren, fast linearen Erzählfluss.</li>
+        <li><strong>7 shared_focus-Verweise</strong> und 61 Custom-Tooltips; nur 8 MX-Paare.</li>
+        <li>Weniger Knoten, größere Entscheidungen: gut für Spieler, die nicht in Fokus-Seiten ertrinken wollen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap" aria-label="Vergleich der Referenzbäume">
+    <table>
+      <thead><tr><th>Messgröße</th><th>BFFU 2 GER</th><th>BFFU 2 ENG</th><th>OAK 2 GER</th><th>OAK 2 ENG</th><th>LFR GER · Ist</th></tr></thead>
+      <tbody>
+        <tr><td>Fokusblöcke</td><td class="num">260</td><td class="num">186</td><td class="num">157</td><td class="num">97</td><td class="num">231 = 203 + 28</td></tr>
+        <tr><td>Startpunkte</td><td class="num">6</td><td class="num">4</td><td class="num">6</td><td class="num">1</td><td class="num">4</td></tr>
+        <tr><td>Ausdehnung x / y</td><td class="num">−55…69 / 0…15</td><td class="num">−18…80 / 0…13</td><td class="num">−24…36 / 0…16</td><td class="num">1…42 / 0…15</td><td class="num">−6…42 / 0…19</td></tr>
+        <tr><td>relative_position_id</td><td class="num">253</td><td class="num">184</td><td class="num">155</td><td class="num">96</td><td class="num">187 (davon 28 Karten)</td></tr>
+        <tr><td>Mehrfach-Voraussetzungen</td><td class="num">63</td><td class="num">34</td><td class="num">41</td><td class="num">22</td><td class="num">67</td></tr>
+        <tr><td>Mutually Exclusive</td><td class="num">50</td><td class="num">21</td><td class="num">20</td><td class="num">8</td><td class="num">46</td></tr>
+        <tr><td>Bypässe</td><td class="num">14</td><td class="num">29</td><td class="num">16</td><td class="num">5</td><td class="num">0</td></tr>
+        <tr><td>dynamische Fokusse</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>Suchfilter</td><td class="num">229</td><td class="num">28</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>Custom-Tooltips</td><td class="num">496</td><td class="num">216</td><td class="num">150</td><td class="num">61</td><td class="num">38</td></tr>
+        <tr><td>Country-Event-Aufrufe</td><td class="num">41</td><td class="num">18</td><td class="num">10</td><td class="num">5</td><td class="num">24 (+7 News)</td></tr>
+        <tr><td>Inlay-Fenster</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:10px">Zählung aus den lokalen Dateien: BFFU 2 (Workshop 3765324616), BFFU-DEV (sehr ähnlich: 257 GER), Hearts of Oak 2 (Workshop 2566601386). LFR = aktueller Arbeitsstand; die 28 OKW-Karten sind Fokusblöcke mit 90–180 Tagen Laufzeit. Mehrfach-Voraussetzungen = Fokusse mit mehr als einem realen Elternfokus.</p>
+  <div class="callout" style="margin-top:18px">
+    <h3>Die entscheidende Lücke</h3>
+    <p>LFR hat bereits mehr Mehrfach-Voraussetzungen als BFFU (67 gegen 63) und fast so viele MX-Paare (46 gegen 50). Es fehlen nicht die Verknüpfungen – es fehlen die <strong>Bypässe, die Suchfilter, die dynamischen Zweige, die lesbaren Einstiege und die Tooltip-Erzählung</strong>. Genau dort setzen alle drei Varianten an.</p>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<section id="ist">
+  <h2>Ist-Zustand: viel Substanz, vier Inseln</h2>
+  <p class="lead">Der bestehende Baum beginnt nicht oben, sondern an vier getrennten Stellen: dem OKW-Beraterfächer sowie drei Wurzeln auf Ebene y=7 (Wirtschaft, Expansion, Totaler Krieg). Das ist inhaltlich gewollt – dramaturgisch wirkt es wie vier nebeneinandergelegte Bäume.</p>
+  <div class="boardblock">
+    <div class="boardframe">
+      <svg viewBox="0 0 1500 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ist-Zustand · LFR Germany Focus Tree">
+<defs>
+  <pattern id="base-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#142432" stroke-width="1"/>
+  </pattern>
+  <linearGradient id="base-line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d85c5c"/>
+    <stop offset="0.35" stop-color="#d4a548"/>
+    <stop offset="0.68" stop-color="#50b09d"/>
+    <stop offset="1" stop-color="#5c8fc7"/>
+  </linearGradient>
+</defs>
+<style>
+  .btitle { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #e7eff7; }
+  .bsub { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #90a7b9; }
+  .axis { font-family: "Segoe UI", Arial, sans-serif; font-size: 10px; fill: #4f6b80; }
+  .side-head { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #dbe8f3; }
+  .side-bold { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #dbe8f3; }
+  .side { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5px; fill: #8fa7ba; }
+  .small-note { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5px; fill: #648196; }
+</style>
+<rect width="1500" height="710" fill="#08121b"/>
+<rect width="1500" height="710" fill="url(#base-grid)" opacity="0.5"/>
+<rect x="0" y="0" width="1500" height="4" fill="url(#base-line)"/>
+<text x="48" y="48" class="btitle">Ist-Zustand · LFR Germany Focus Tree</text>
+<text x="48" y="73" class="bsub">203 Hauptbaum-Fokusse + 28 OKW-Karten, 4 Startpunkte – Analysegrundlage für die drei Designvarianten.</text>
+<line x1="68" y1="140.5" x2="1198" y2="140.5" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="144.5" text-anchor="end" class="axis">0</text><line x1="68" y1="185.4" x2="1198" y2="185.4" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="189.4" text-anchor="end" class="axis">2</text><line x1="68" y1="230.3" x2="1198" y2="230.3" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="234.3" text-anchor="end" class="axis">4</text><line x1="68" y1="275.2" x2="1198" y2="275.2" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="279.2" text-anchor="end" class="axis">6</text><line x1="68" y1="320.1" x2="1198" y2="320.1" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="324.1" text-anchor="end" class="axis">8</text><line x1="68" y1="365.0" x2="1198" y2="365.0" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="369.0" text-anchor="end" class="axis">10</text><line x1="68" y1="409.9" x2="1198" y2="409.9" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="413.9" text-anchor="end" class="axis">12</text><line x1="68" y1="454.8" x2="1198" y2="454.8" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="458.8" text-anchor="end" class="axis">14</text><line x1="68" y1="499.7" x2="1198" y2="499.7" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="503.7" text-anchor="end" class="axis">16</text><line x1="68" y1="544.6" x2="1198" y2="544.6" stroke="#173042" stroke-width="1" opacity="0.55"/><text x="58" y="548.6" text-anchor="end" class="axis">18</text><path d="M 627.6 297.6 C 627.6 308.8, 520.0 308.8, 520.0 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 297.6 C 627.6 308.8, 563.0 308.8, 563.0 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 297.6 C 627.6 308.8, 606.1 308.8, 606.1 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 297.6 C 627.6 308.8, 649.1 308.8, 649.1 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 297.6 C 627.6 308.8, 692.2 308.8, 692.2 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 297.6 C 627.6 308.8, 735.2 308.8, 735.2 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 520.0 320.1 C 520.0 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 320.1 C 563.0 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 320.1 C 606.1 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 649.1 320.1 C 649.1 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 320.1 C 692.2 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 735.2 320.1 C 735.2 334.7, 627.6 334.7, 627.6 349.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 349.3 C 627.6 366.1, 627.6 366.1, 627.6 382.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 382.9 C 627.6 394.2, 584.6 394.2, 584.6 405.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 405.4 C 584.6 416.6, 584.6 416.6, 584.6 427.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 382.9 C 627.6 394.2, 670.7 394.2, 670.7 405.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 405.4 C 670.7 416.6, 670.7 416.6, 670.7 427.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 382.9 C 627.6 394.2, 541.5 394.2, 541.5 405.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 541.5 405.4 C 541.5 416.6, 541.5 416.6, 541.5 427.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 382.9 C 627.6 394.2, 713.7 394.2, 713.7 405.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 405.4 C 713.7 416.6, 713.7 416.6, 713.7 427.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 382.9 C 627.6 394.2, 627.6 394.2, 627.6 405.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 405.4 C 627.6 416.6, 627.6 416.6, 627.6 427.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 427.8 C 627.6 439.1, 584.6 439.1, 584.6 450.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 427.8 C 627.6 439.1, 627.6 439.1, 627.6 450.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 297.6 C 283.2 308.8, 154.1 308.8, 154.1 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 320.1 C 154.1 331.3, 132.6 331.3, 132.6 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 342.5 C 132.6 353.8, 154.1 353.8, 154.1 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 365.0 C 154.1 376.2, 154.1 376.2, 154.1 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 342.5 C 132.6 353.8, 111.0 353.8, 111.0 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 365.0 C 111.0 376.2, 111.0 376.2, 111.0 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 387.4 C 111.0 398.7, 132.6 398.7, 132.6 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 387.4 C 154.1 398.7, 132.6 398.7, 132.6 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 409.9 C 132.6 421.1, 132.6 421.1, 132.6 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 320.1 C 154.1 331.3, 283.2 331.3, 283.2 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 320.1 C 412.4 331.3, 283.2 331.3, 283.2 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 342.5 C 283.2 365.0, 283.2 365.0, 283.2 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 387.4 C 283.2 398.7, 261.7 398.7, 261.7 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 387.4 C 283.2 398.7, 304.8 398.7, 304.8 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 409.9 C 261.7 421.1, 283.2 421.1, 283.2 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 304.8 409.9 C 304.8 421.1, 283.2 421.1, 283.2 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 320.1 C 412.4 342.5, 347.8 342.5, 347.8 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 320.1 C 154.1 342.5, 347.8 342.5, 347.8 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 347.8 365.0 C 347.8 376.2, 369.3 376.2, 369.3 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 369.3 387.4 C 369.3 398.7, 347.8 398.7, 347.8 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 369.3 387.4 C 369.3 409.9, 369.3 409.9, 369.3 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 369.3 387.4 C 369.3 398.7, 390.9 398.7, 390.9 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 320.1 C 154.1 342.5, 218.7 342.5, 218.7 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 320.1 C 412.4 342.5, 218.7 342.5, 218.7 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 218.7 365.0 C 218.7 376.2, 197.1 376.2, 197.1 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 387.4 C 197.1 398.7, 175.6 398.7, 175.6 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 387.4 C 197.1 409.9, 197.1 409.9, 197.1 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 387.4 C 197.1 398.7, 218.7 398.7, 218.7 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 297.6 C 283.2 308.8, 412.4 308.8, 412.4 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 320.1 C 412.4 331.3, 433.9 331.3, 433.9 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 342.5 C 433.9 353.8, 455.4 353.8, 455.4 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 455.4 365.0 C 455.4 376.2, 455.4 376.2, 455.4 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 342.5 C 433.9 353.8, 412.4 353.8, 412.4 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 365.0 C 412.4 376.2, 412.4 376.2, 412.4 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 455.4 387.4 C 455.4 398.7, 433.9 398.7, 433.9 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 387.4 C 412.4 398.7, 433.9 398.7, 433.9 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 409.9 C 433.9 421.1, 433.9 421.1, 433.9 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 297.6 C 972.0 308.8, 1101.1 308.8, 1101.1 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 320.1 C 1101.1 331.3, 1122.7 331.3, 1122.7 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 342.5 C 1122.7 353.8, 1144.2 353.8, 1144.2 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1144.2 365.0 C 1144.2 376.2, 1144.2 376.2, 1144.2 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 342.5 C 1122.7 353.8, 1101.1 353.8, 1101.1 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 365.0 C 1101.1 376.2, 1101.1 376.2, 1101.1 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 387.4 C 1101.1 398.7, 1122.7 398.7, 1122.7 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1144.2 387.4 C 1144.2 398.7, 1122.7 398.7, 1122.7 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 409.9 C 1122.7 421.1, 1122.7 421.1, 1122.7 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 320.1 C 1101.1 331.3, 972.0 331.3, 972.0 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 320.1 C 842.9 331.3, 972.0 331.3, 972.0 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 342.5 C 972.0 365.0, 972.0 365.0, 972.0 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 387.4 C 972.0 398.7, 993.5 398.7, 993.5 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 387.4 C 972.0 398.7, 950.5 398.7, 950.5 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 950.5 409.9 C 950.5 421.1, 972.0 421.1, 972.0 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 993.5 409.9 C 993.5 421.1, 972.0 421.1, 972.0 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 320.1 C 1101.1 342.5, 1036.6 342.5, 1036.6 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 320.1 C 842.9 342.5, 1036.6 342.5, 1036.6 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1036.6 365.0 C 1036.6 376.2, 1058.1 376.2, 1058.1 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 387.4 C 1058.1 409.9, 1058.1 409.9, 1058.1 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 387.4 C 1058.1 398.7, 1079.6 398.7, 1079.6 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 387.4 C 1058.1 398.7, 1036.6 398.7, 1036.6 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 320.1 C 1101.1 342.5, 907.4 342.5, 907.4 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 320.1 C 842.9 342.5, 907.4 342.5, 907.4 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 907.4 365.0 C 907.4 376.2, 885.9 376.2, 885.9 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 387.4 C 885.9 398.7, 864.4 398.7, 864.4 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 387.4 C 885.9 398.7, 907.4 398.7, 907.4 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 387.4 C 885.9 409.9, 885.9 409.9, 885.9 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 297.6 C 972.0 308.8, 842.9 308.8, 842.9 320.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 320.1 C 842.9 331.3, 821.3 331.3, 821.3 342.5" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 342.5 C 821.3 353.8, 799.8 353.8, 799.8 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 799.8 365.0 C 799.8 376.2, 799.8 376.2, 799.8 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 342.5 C 821.3 353.8, 842.9 353.8, 842.9 365.0" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 365.0 C 842.9 376.2, 842.9 376.2, 842.9 387.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 799.8 387.4 C 799.8 398.7, 821.3 398.7, 821.3 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 387.4 C 842.9 398.7, 821.3 398.7, 821.3 409.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 409.9 C 821.3 421.1, 821.3 421.1, 821.3 432.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 197.1 151.7, 197.1 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 162.9 C 197.1 174.1, 132.6 174.1, 132.6 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 185.4 C 132.6 196.6, 111.0 196.6, 111.0 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 185.4 C 132.6 196.6, 154.1 196.6, 154.1 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 207.8 C 111.0 219.0, 132.6 219.0, 132.6 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 207.8 C 154.1 219.0, 132.6 219.0, 132.6 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 230.3 C 132.6 241.5, 111.0 241.5, 111.0 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 230.3 C 132.6 241.5, 154.1 241.5, 154.1 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 162.9 C 197.1 174.1, 261.7 174.1, 261.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 326.3 162.9 C 326.3 174.1, 261.7 174.1, 261.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 185.4 C 261.7 196.6, 261.7 196.6, 261.7 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 207.8 C 261.7 219.0, 240.2 219.0, 240.2 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 240.2 230.3 C 240.2 241.5, 240.2 241.5, 240.2 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 207.8 C 261.7 219.0, 283.2 219.0, 283.2 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 230.3 C 283.2 241.5, 283.2 241.5, 283.2 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 197.1 162.9 C 197.1 174.1, 197.1 174.1, 197.1 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 197.1 185.4 C 197.1 196.6, 197.1 196.6, 197.1 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 197.1 207.8 C 197.1 219.0, 197.1 219.0, 197.1 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 197.1 230.3 C 197.1 241.5, 197.1 241.5, 197.1 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 326.3 151.7, 326.3 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 326.3 162.9 C 326.3 174.1, 326.3 174.1, 326.3 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 326.3 185.4 C 326.3 196.6, 326.3 196.6, 326.3 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 326.3 207.8 C 326.3 219.0, 326.3 219.0, 326.3 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 326.3 230.3 C 326.3 241.5, 326.3 241.5, 326.3 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 326.3 162.9 C 326.3 174.1, 412.4 174.1, 412.4 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 498.5 162.9 C 498.5 174.1, 412.4 174.1, 412.4 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 185.4 C 412.4 196.6, 390.9 196.6, 390.9 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 412.4 185.4 C 412.4 196.6, 433.9 196.6, 433.9 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 390.9 207.8 C 390.9 219.0, 412.4 219.0, 412.4 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 207.8 C 433.9 219.0, 412.4 219.0, 412.4 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 390.9 207.8 C 390.9 219.0, 369.3 219.0, 369.3 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 390.9 207.8 C 390.9 230.3, 390.9 230.3, 390.9 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 207.8 C 433.9 230.3, 433.9 230.3, 433.9 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 207.8 C 433.9 219.0, 455.4 219.0, 455.4 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 627.6 151.7, 627.6 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 162.9 C 627.6 174.1, 627.6 174.1, 627.6 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 185.4 C 627.6 196.6, 627.6 196.6, 627.6 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 207.8 C 627.6 219.0, 627.6 219.0, 627.6 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 230.3 C 627.6 241.5, 627.6 241.5, 627.6 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 162.9 C 627.6 174.1, 670.7 174.1, 670.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 162.9 C 756.8 174.1, 670.7 174.1, 670.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 162.9 C 627.6 174.1, 713.7 174.1, 713.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 162.9 C 756.8 174.1, 713.7 174.1, 713.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 185.4 C 713.7 196.6, 692.2 196.6, 692.2 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 185.4 C 670.7 196.6, 692.2 196.6, 692.2 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 207.8 C 692.2 219.0, 692.2 219.0, 692.2 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 230.3 C 692.2 241.5, 670.7 241.5, 670.7 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 230.3 C 692.2 241.5, 713.7 241.5, 713.7 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 756.8 151.7, 756.8 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 162.9 C 756.8 174.1, 842.9 174.1, 842.9 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 929.0 162.9 C 929.0 174.1, 842.9 174.1, 842.9 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 185.4 C 842.9 196.6, 821.3 196.6, 821.3 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 842.9 185.4 C 842.9 196.6, 864.4 196.6, 864.4 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 864.4 207.8 C 864.4 219.0, 885.9 219.0, 885.9 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 207.8 C 821.3 230.3, 821.3 230.3, 821.3 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 207.8 C 821.3 219.0, 799.8 219.0, 799.8 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 864.4 207.8 C 864.4 230.3, 864.4 230.3, 864.4 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 207.8 C 821.3 219.0, 842.9 219.0, 842.9 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 864.4 207.8 C 864.4 219.0, 842.9 219.0, 842.9 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 162.9 C 756.8 174.1, 756.8 174.1, 756.8 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 756.8 185.4 C 756.8 196.6, 756.8 196.6, 756.8 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 756.8 207.8 C 756.8 219.0, 756.8 219.0, 756.8 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 756.8 230.3 C 756.8 241.5, 756.8 241.5, 756.8 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 498.5 151.7, 498.5 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 498.5 162.9 C 498.5 174.1, 498.5 174.1, 498.5 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 498.5 185.4 C 498.5 196.6, 498.5 196.6, 498.5 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 498.5 207.8 C 498.5 219.0, 498.5 219.0, 498.5 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 498.5 230.3 C 498.5 241.5, 498.5 241.5, 498.5 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 498.5 162.9 C 498.5 174.1, 541.5 174.1, 541.5 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 162.9 C 627.6 174.1, 541.5 174.1, 541.5 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 498.5 162.9 C 498.5 174.1, 584.6 174.1, 584.6 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 162.9 C 627.6 174.1, 584.6 174.1, 584.6 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 541.5 185.4 C 541.5 196.6, 563.0 196.6, 563.0 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 185.4 C 584.6 196.6, 563.0 196.6, 563.0 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 541.5 185.4 C 541.5 207.8, 563.0 207.8, 563.0 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 207.8 C 563.0 219.0, 563.0 219.0, 563.0 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 230.3 C 563.0 241.5, 541.5 241.5, 541.5 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 230.3 C 563.0 241.5, 584.6 241.5, 584.6 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 929.0 151.7, 929.0 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 929.0 162.9 C 929.0 174.1, 929.0 174.1, 929.0 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 929.0 185.4 C 929.0 196.6, 929.0 196.6, 929.0 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 929.0 207.8 C 929.0 219.0, 929.0 219.0, 929.0 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 929.0 230.3 C 929.0 241.5, 929.0 241.5, 929.0 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 929.0 162.9 C 929.0 174.1, 993.5 174.1, 993.5 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 162.9 C 1058.1 174.1, 993.5 174.1, 993.5 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 993.5 185.4 C 993.5 196.6, 993.5 196.6, 993.5 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 993.5 207.8 C 993.5 219.0, 1015.0 219.0, 1015.0 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1015.0 230.3 C 1015.0 241.5, 1015.0 241.5, 1015.0 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 993.5 207.8 C 993.5 219.0, 972.0 219.0, 972.0 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 230.3 C 972.0 241.5, 972.0 241.5, 972.0 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 140.5 C 627.6 151.7, 1058.1 151.7, 1058.1 162.9" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 162.9 C 1058.1 174.1, 1058.1 174.1, 1058.1 185.4" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 1058.1 185.4 C 1058.1 196.6, 1058.1 196.6, 1058.1 207.8" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 1058.1 207.8 C 1058.1 219.0, 1058.1 219.0, 1058.1 230.3" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 1058.1 230.3 C 1058.1 241.5, 1058.1 241.5, 1058.1 252.7" fill="none" stroke="#3b4d5c" stroke-width="0.8" opacity="0.42"/><path d="M 1058.1 162.9 C 1058.1 174.1, 1122.7 174.1, 1122.7 185.4" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 185.4 C 1122.7 196.6, 1144.2 196.6, 1144.2 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 185.4 C 1122.7 196.6, 1101.1 196.6, 1101.1 207.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1101.1 207.8 C 1101.1 219.0, 1122.7 219.0, 1122.7 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1144.2 207.8 C 1144.2 219.0, 1122.7 219.0, 1122.7 230.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 230.3 C 1122.7 241.5, 1144.2 241.5, 1144.2 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 230.3 C 1122.7 241.5, 1101.1 241.5, 1101.1 252.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 409.9 C 132.6 432.3, 218.7 432.3, 218.7 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 409.9 C 433.9 432.3, 218.7 432.3, 218.7 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 387.4 C 283.2 421.1, 218.7 421.1, 218.7 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 409.9 C 132.6 432.3, 304.8 432.3, 304.8 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 409.9 C 433.9 432.3, 304.8 432.3, 304.8 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 387.4 C 283.2 421.1, 304.8 421.1, 304.8 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 409.9 C 433.9 432.3, 390.9 432.3, 390.9 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 283.2 432.3 C 283.2 443.6, 390.9 443.6, 390.9 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 218.7 454.8 C 218.7 466.0, 261.7 466.0, 261.7 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 304.8 454.8 C 304.8 466.0, 261.7 466.0, 261.7 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 427.8 C 584.6 452.5, 498.5 452.5, 498.5 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 427.8 C 584.6 452.5, 541.5 452.5, 541.5 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 498.5 477.2 C 498.5 488.5, 520.0 488.5, 520.0 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 541.5 477.2 C 541.5 488.5, 520.0 488.5, 520.0 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 427.8 C 627.6 439.1, 670.7 439.1, 670.7 450.3" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 427.8 C 670.7 441.3, 756.8 441.3, 756.8 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 405.4 C 584.6 430.1, 756.8 430.1, 756.8 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 450.3 C 584.6 463.8, 606.1 463.8, 606.1 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 450.3 C 627.6 463.8, 606.1 463.8, 606.1 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 450.3 C 670.7 463.8, 606.1 463.8, 606.1 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 454.8 C 756.8 466.0, 606.1 466.0, 606.1 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 450.3 C 584.6 463.8, 692.2 463.8, 692.2 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 450.3 C 627.6 463.8, 692.2 463.8, 692.2 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 450.3 C 670.7 463.8, 692.2 463.8, 692.2 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 454.8 C 756.8 466.0, 692.2 466.0, 692.2 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 477.2 C 606.1 488.5, 584.6 488.5, 584.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 477.2 C 692.2 488.5, 584.6 488.5, 584.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 477.2 C 606.1 488.5, 627.6 488.5, 627.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 477.2 C 692.2 488.5, 627.6 488.5, 627.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 477.2 C 606.1 488.5, 670.7 488.5, 670.7 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 477.2 C 692.2 488.5, 670.7 488.5, 670.7 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 477.2 C 606.1 488.5, 713.7 488.5, 713.7 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 477.2 C 692.2 488.5, 713.7 488.5, 713.7 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 432.3 C 972.0 443.6, 972.0 443.6, 972.0 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 409.9 C 1122.7 432.3, 972.0 432.3, 972.0 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 409.9 C 821.3 432.3, 972.0 432.3, 972.0 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 454.8 C 972.0 466.0, 929.0 466.0, 929.0 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 454.8 C 972.0 466.0, 1015.0 466.0, 1015.0 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 432.3 C 132.6 443.6, 111.0 443.6, 111.0 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 432.3 C 132.6 443.6, 154.1 443.6, 154.1 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 454.8 C 111.0 466.0, 132.6 466.0, 132.6 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 454.8 C 154.1 466.0, 132.6 466.0, 132.6 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 454.8 C 111.0 466.0, 175.6 466.0, 175.6 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 154.1 454.8 C 154.1 466.0, 175.6 466.0, 175.6 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 432.3 C 433.9 443.6, 433.9 443.6, 433.9 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 433.9 432.3 C 433.9 443.6, 477.0 443.6, 477.0 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 369.3 432.3 C 369.3 454.8, 412.4 454.8, 412.4 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 369.3 432.3 C 369.3 454.8, 455.4 454.8, 455.4 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 454.8 C 756.8 466.0, 756.8 466.0, 756.8 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 756.8 454.8 C 756.8 466.0, 799.8 466.0, 799.8 477.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 499.7 C 584.6 510.9, 563.0 510.9, 563.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 499.7 C 627.6 510.9, 563.0 510.9, 563.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 499.7 C 670.7 510.9, 563.0 510.9, 563.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 499.7 C 713.7 510.9, 563.0 510.9, 563.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 499.7 C 584.6 510.9, 606.1 510.9, 606.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 499.7 C 627.6 510.9, 606.1 510.9, 606.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 499.7 C 670.7 510.9, 606.1 510.9, 606.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 499.7 C 713.7 510.9, 606.1 510.9, 606.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 499.7 C 584.6 510.9, 649.1 510.9, 649.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 499.7 C 627.6 510.9, 649.1 510.9, 649.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 499.7 C 670.7 510.9, 649.1 510.9, 649.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 499.7 C 713.7 510.9, 649.1 510.9, 649.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 499.7 C 584.6 510.9, 692.2 510.9, 692.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 499.7 C 627.6 510.9, 692.2 510.9, 692.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 499.7 C 670.7 510.9, 692.2 510.9, 692.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 499.7 C 713.7 510.9, 692.2 510.9, 692.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 499.7 C 584.6 510.9, 735.2 510.9, 735.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 499.7 C 627.6 510.9, 735.2 510.9, 735.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 670.7 499.7 C 670.7 510.9, 735.2 510.9, 735.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 713.7 499.7 C 713.7 510.9, 735.2 510.9, 735.2 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 522.2 C 563.0 533.4, 606.1 533.4, 606.1 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 649.1 522.2 C 649.1 533.4, 606.1 533.4, 606.1 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 522.2 C 692.2 533.4, 606.1 533.4, 606.1 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 563.0 522.2 C 563.0 533.4, 692.2 533.4, 692.2 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 649.1 522.2 C 649.1 533.4, 692.2 533.4, 692.2 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 522.2 C 692.2 533.4, 692.2 533.4, 692.2 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 544.6 C 606.1 555.8, 649.1 555.8, 649.1 567.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 544.6 C 692.2 555.8, 649.1 555.8, 649.1 567.1" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 821.3 432.3 C 821.3 443.6, 842.9 443.6, 842.9 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 432.3 C 885.9 443.6, 885.9 443.6, 885.9 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 432.3 C 1058.1 443.6, 1079.6 443.6, 1079.6 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 432.3 C 1122.7 443.6, 1079.6 443.6, 1079.6 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1122.7 432.3 C 1122.7 443.6, 1122.7 443.6, 1122.7 454.8" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 454.8 C 885.9 477.2, 885.9 477.2, 885.9 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 929.0 477.2 C 929.0 488.5, 885.9 488.5, 885.9 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 929.0 477.2 C 929.0 488.5, 972.0 488.5, 972.0 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1015.0 477.2 C 1015.0 488.5, 1058.1 488.5, 1058.1 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1079.6 454.8 C 1079.6 477.2, 1058.1 477.2, 1058.1 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 477.2 C 132.6 488.5, 111.0 488.5, 111.0 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 175.6 477.2 C 175.6 488.5, 111.0 488.5, 111.0 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 132.6 477.2 C 132.6 488.5, 175.6 488.5, 175.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 175.6 477.2 C 175.6 488.5, 175.6 488.5, 175.6 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 111.0 499.7 C 111.0 510.9, 154.1 510.9, 154.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 175.6 499.7 C 175.6 510.9, 154.1 510.9, 154.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 218.7 454.8 C 218.7 477.2, 240.2 477.2, 240.2 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 477.2 C 261.7 488.5, 240.2 488.5, 240.2 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 304.8 454.8 C 304.8 477.2, 304.8 477.2, 304.8 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 261.7 477.2 C 261.7 488.5, 304.8 488.5, 304.8 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 390.9 454.8 C 390.9 477.2, 369.3 477.2, 369.3 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 455.4 477.2 C 455.4 488.5, 369.3 488.5, 369.3 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 390.9 454.8 C 390.9 477.2, 433.9 477.2, 433.9 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 455.4 477.2 C 455.4 488.5, 433.9 488.5, 433.9 499.7" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 799.8 477.2 C 799.8 499.7, 821.3 499.7, 821.3 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 405.4 C 584.6 463.8, 821.3 463.8, 821.3 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 799.8 477.2 C 799.8 499.7, 885.9 499.7, 885.9 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 405.4 C 584.6 463.8, 885.9 463.8, 885.9 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 885.9 499.7 C 885.9 510.9, 972.0 510.9, 972.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 584.6 405.4 C 584.6 463.8, 972.0 463.8, 972.0 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 972.0 499.7 C 972.0 510.9, 1058.1 510.9, 1058.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 627.6 427.8 C 627.6 475.0, 1058.1 475.0, 1058.1 522.2" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 735.2 522.2 C 735.2 533.4, 821.3 533.4, 821.3 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 735.2 522.2 C 735.2 533.4, 885.9 533.4, 885.9 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 499.7 C 1058.1 522.2, 972.0 522.2, 972.0 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 692.2 477.2 C 692.2 510.9, 972.0 510.9, 972.0 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 1058.1 499.7 C 1058.1 522.2, 1058.1 522.2, 1058.1 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><path d="M 606.1 477.2 C 606.1 510.9, 1058.1 510.9, 1058.1 544.6" fill="none" stroke="#486177" stroke-width="1.0" opacity="0.42"/><circle cx="627.6" cy="297.6" r="10.5" fill="none" stroke="#f4f7fa" stroke-width="1.6" opacity="0.95"/><circle cx="627.6" cy="297.6" r="7.5" fill="none" stroke="#50b09d" stroke-width="2.2" opacity="0.95"/><rect x="622.8" y="293.6" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="515.2" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="558.2" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="601.3" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="644.3" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="730.4" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="345.3" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="378.9" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="401.4" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="423.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="401.4" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="423.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="536.7" y="401.4" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="536.7" y="423.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="708.9" y="401.4" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="708.9" y="423.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="401.4" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="423.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="446.3" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="446.3" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><circle cx="283.2" cy="297.6" r="10.5" fill="none" stroke="#f4f7fa" stroke-width="1.6" opacity="0.95"/><circle cx="283.2" cy="297.6" r="7.5" fill="none" stroke="#d4a548" stroke-width="2.2" opacity="0.95"/><rect x="278.4" y="293.6" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="278.4" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="278.4" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="256.9" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="300.0" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="278.4" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="343.0" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="364.5" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="343.0" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="364.5" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="386.1" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="213.9" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="192.3" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="170.8" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="192.3" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="213.9" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="450.6" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="450.6" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><circle cx="972.0" cy="297.6" r="10.5" fill="none" stroke="#f4f7fa" stroke-width="1.6" opacity="0.95"/><circle cx="972.0" cy="297.6" r="7.5" fill="none" stroke="#d85c5c" stroke-width="2.2" opacity="0.95"/><rect x="967.2" y="293.6" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1096.3" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1139.4" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1139.4" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1096.3" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1096.3" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="988.7" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="945.7" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1031.8" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1074.8" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1031.8" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="902.6" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="859.6" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="902.6" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="316.1" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="338.5" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="795.0" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="795.0" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="361.0" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="383.4" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="405.9" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="428.3" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><circle cx="627.6" cy="140.5" r="10.5" fill="none" stroke="#f4f7fa" stroke-width="1.6" opacity="0.95"/><circle cx="627.6" cy="140.5" r="7.5" fill="none" stroke="#5c8fc7" stroke-width="2.2" opacity="0.95"/><rect x="622.8" y="136.5" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="192.3" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="256.9" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="256.9" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="235.4" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="235.4" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="278.4" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="278.4" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="321.5" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="386.1" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="364.5" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="386.1" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="450.6" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="708.9" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="708.9" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="752.0" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="859.6" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="795.0" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="859.6" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="493.7" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="536.7" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="558.2" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="558.2" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="536.7" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="924.2" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="988.7" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="988.7" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1010.2" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1010.2" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="158.9" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="181.4" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1139.4" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1096.3" y="203.8" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="226.3" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1139.4" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="1096.3" y="248.7" width="9.6" height="8.0" rx="2.2" fill="#5c8fc7" stroke="#0c1720" stroke-width="0.6"/><rect x="213.9" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="300.0" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="386.1" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="256.9" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="493.7" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="536.7" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="515.2" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="446.3" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="752.0" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="601.3" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="579.8" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="622.8" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="665.9" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="708.9" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="924.2" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1010.2" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="127.8" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="170.8" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="472.2" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="407.6" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="450.6" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="752.0" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="795.0" y="473.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="558.2" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="601.3" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="644.3" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="730.4" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="601.3" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="687.4" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="644.3" y="563.1" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="838.1" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1074.8" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1117.9" y="450.8" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d85c5c" stroke="#0c1720" stroke-width="0.6"/><rect x="106.2" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="170.8" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="149.3" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="235.4" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="300.0" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="364.5" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="429.1" y="495.7" width="9.6" height="8.0" rx="2.2" fill="#d4a548" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#b98bd8" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="518.2" width="9.6" height="8.0" rx="2.2" fill="#b98bd8" stroke="#0c1720" stroke-width="0.6"/><rect x="816.5" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="881.1" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#50b09d" stroke="#0c1720" stroke-width="0.6"/><rect x="967.2" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#b98bd8" stroke="#0c1720" stroke-width="0.6"/><rect x="1053.3" y="540.6" width="9.6" height="8.0" rx="2.2" fill="#b98bd8" stroke="#0c1720" stroke-width="0.6"/><rect x="1054.1" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="925.0" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="322.3" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="925.0" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="322.3" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="752.8" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="193.1" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="925.0" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="623.6" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="752.8" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="322.3" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="623.6" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="752.8" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="494.5" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="1054.1" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="193.1" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="193.1" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="623.6" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="925.0" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="494.5" y="204.2" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="322.3" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="1054.1" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="193.1" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="494.5" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="752.8" y="181.8" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="494.5" y="249.1" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="1054.1" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="623.6" y="226.7" width="8.0" height="7.2" rx="2.0" fill="#0c1720" stroke="#c6d5e2" stroke-width="1.0" opacity="0.85"/><rect x="1214" y="108" width="238" height="410" rx="12" fill="#0d1a25" stroke="#1e3648" stroke-width="1"/><text x="1230" y="138" class="side-head">Startpunkte</text><circle cx="1236" cy="160" r="5" fill="#5c8fc7"/><text x="1248" y="164" class="side-bold">A · GER_appoint_the_okw</text><text x="1248" y="180" class="side">x=18, y=0 · Wurzel ohne Vorgänger</text><circle cx="1236" cy="206" r="5" fill="#d4a548"/><text x="1248" y="210" class="side-bold">B · GER_four_year_plan</text><text x="1248" y="226" class="side">x=2, y=7 · Wurzel ohne Vorgänger</text><circle cx="1236" cy="252" r="5" fill="#50b09d"/><text x="1248" y="256" class="side-bold">C · GER_rhineland</text><text x="1248" y="272" class="side">x=18, y=7 · Wurzel ohne Vorgänger</text><circle cx="1236" cy="298" r="5" fill="#d85c5c"/><text x="1248" y="302" class="side-bold">D · GER_totaler_krieg</text><text x="1248" y="318" class="side">x=34, y=7 · Wurzel ohne Vorgänger</text><line x1="1230" y1="338" x2="1430" y2="338" stroke="#1e3648" stroke-width="1"/><rect x="1230" y="350" width="11" height="10" rx="2" fill="none" stroke="#c6d5e2" stroke-width="1"/><text x="1248" y="360" class="side-bold">28 OKW-Karten</text><text x="1248" y="376" class="side">90–180 Tage, im Baum verstreut</text><circle cx="1236" cy="406" r="5" fill="#b98bd8"/><text x="1248" y="410" class="side-bold">Mehrfach-Wurzeln</text><text x="1248" y="426" class="side">verbindet Totaler Krieg &amp; Expansion</text><line x1="1230" y1="450" x2="1430" y2="450" stroke="#1e3648" stroke-width="1"/><text x="1230" y="468" class="side-head" style="font-size:12px">Befund</text><text x="1230" y="490" class="side">• 4 Wurzeln, 3 davon auf y=7</text><text x="1230" y="509" class="side">• 7-Berater-Fächer über 40 Spalten</text><text x="1230" y="528" class="side">• 0 dynamische Zweige</text><text x="1230" y="547" class="side">• 0 Bypässe · 0 Suchfilter</text><text x="1230" y="566" class="side">• 38 Custom-Tooltips · 31 Event-Aufrufe</text><text x="1230" y="585" class="side">• 1 Inlay-Fenster</text><text x="68" y="101" class="small-note">y = Fokus-Ebene (0 oben) · x = Fokus-Spalte · 231 Fokusblöcke, 203 Hauptbaum + 28 OKW-Karten · Konturgröße x=-6..42, y=0..19</text><text x="68" y="636" class="small-note">Der Baum ist bereits inhaltlich dicht – aber visuell in vier unverbundene Inseln zerfallen. Die OKW-Karten liegen als zweite, graue Ebene über dem Hauptbaum.</text>
+</svg>
+    </div>
+    <div class="boardmeta"><span>Alle 203 Hauptbaum-Fokusse plus 28 OKW-Karten, aufgelöst über relative_position_id; Wurzeln weiß umringt.</span><a href="ist_zustand.svg">SVG separat öffnen</a></div>
+  </div>
+  <div class="card-grid">
+    <div class="card"><div class="tagname">Befund 01</div><h3>Vier Startpunkte, drei auf y=7</h3><p class="small">Der einzige obere Root ist <span class="mono">GER_appoint_the_okw</span>. <span class="mono">GER_four_year_plan</span>, <span class="mono">GER_rhineland</span> und <span class="mono">GER_totaler_krieg</span> beginnen auf halber Höhe und sind mit keinem oberen Fokus verbunden.</p></div>
+    <div class="card"><div class="tagname">Befund 02</div><h3>Der OKW-Beraterfächer dominiert</h3><p class="small">Sieben Beraterzweige auf x = −2…38 laufen als breiter Fächer durch y=1…5. Die 28 grauen OKW-Karten liegen als zweite Ebene dazwischen und konkurrieren mit dem Hauptbaum um Aufmerksamkeit.</p></div>
+    <div class="card"><div class="tagname">Befund 03</div><h3>Keine asynchronen Werkzeuge</h3><p class="small">0 dynamische Zweige, 0 Bypässe, 0 Suchfilter, nur 1 Inlay. Historische Fokusse können hängen bleiben, wenn die Welt ihnen zuvorkommt; Spieler finden Schwerpunkte nur durch Scrollen.</p></div>
+    <div class="card"><div class="tagname">Befund 04</div><h3>Substanz ist da</h3><p class="small">203 reale Fokusse, 67 Mehrfach-Voraussetzungen, 46 MX-Paare, 24 Country-Event- und 7 News-Event-Aufrufe, 38 Custom-Tooltips. Die Basis für einen der größten Bäume der Referenzfamilie ist bereits gelegt.</p></div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<section id="varianten-einleitung">
+  <h2>Drei Varianten, drei Arten von Schönheit</h2>
+  <p class="lead">Jede Variante erhält alle 203 bestehenden Fokus-IDs, die 28 OKW-Karten und die vorhandenen Events, Decisions, Ideen, Dynamic Modifiers und Balance-of-Power-Helfer. Geändert werden nur Positionen, Voraussetzungen und die neuen Module. Die Boards zeigen die Modulebene – keine 1:1-Fokuskoordinaten; die Diagramme sind für die Lesbarkeit verdichtet.</p>
+</section>
+
+<section class="variant" id="variante-a">
+  <div class="variant-head">
+    <div class="letters">
+      <div class="letterbox">A</div>
+      <div>
+        <h2>Drei-Flügel-Triptychon</h2>
+        <div class="subline">Der BFFU-Hybrid: ein neuer Root, vier Flügel, drei asynchrone Inseln.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chiprow">
+    <span class="chip"><strong>1</strong> neuer Root</span><span class="chip"><strong>4</strong> Flügel</span><span class="chip gold"><strong>+25–33</strong> neue Fokusse</span><span class="chip"><strong>3</strong> Async-Inseln</span><span class="chip"><strong>8</strong> Bypässe</span><span class="chip"><strong>Aufwand:</strong> mittel</span>
+  </div>
+  <p class="variant-lead">Ein neuer zentraler Root <span class="mono">GER_auftrag_des_fuehrers</span> verbindet die vier bisherigen Inhaltswelten: Parteistaat/Reichsreform, Vierjahresplan, OKW und Außenpolitik. Der OKW-Beraterfächer wird in zwei Staffelreihen geteilt, der 90–180-Tage-Kartenberg wandert in ein neues Führungsstab-Inlay, und drei asynchrone Inseln bringen Bewegung in den Baum.</p>
+  <div class="boardblock">
+    <div class="boardframe">
+      <svg viewBox="0 0 1500 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Variante A · Drei-Flügel-Triptychon">
+<defs>
+  <pattern id="A-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#142432" stroke-width="1"/>
+  </pattern>
+  <filter id="A-shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="A-glow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#d4a548" flood-opacity="0.18"/>
+  </filter>
+  <marker id="A-arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c83a3"/>
+  </marker>
+  <marker id="A-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d4a548"/>
+  </marker>
+  <marker id="A-arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d85c5c"/>
+  </marker>
+  <linearGradient id="A-line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4a548"/>
+    <stop offset="1" stop-color="#50b09d"/>
+  </linearGradient>
+</defs>
+<style>
+  .board-title { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 27px; font-weight: 700; fill: #e7eff7; letter-spacing: 0.2px; }
+  .board-sub { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #90a7b9; }
+  .t { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1px; }
+  .s { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.6px; font-weight: 400; }
+  .legend { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #86a0b3; }
+  .footer { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.5px; fill: #5f7b90; }
+</style>
+<rect width="1500" height="750" fill="#08121b"/>
+<rect width="1500" height="750" fill="url(#A-grid)" opacity="0.55"/>
+<rect x="0" y="0" width="1500" height="4" fill="url(#A-line)" opacity="0.9"/>
+<text x="48" y="48" class="board-title">Variante A · Drei-Flügel-Triptychon</text>
+<text x="48" y="74" class="board-sub">BFFU-Hybrid: ein neuer Root, vier Flügel, drei asynchrone Inseln – 203 bestehende Fokusse bleiben erhalten.</text>
+<path d="M 740.0 149.0 L 740.0 180.0 L 160.0 180.0" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9"/>
+<path d="M 740.0 180.0 L 1120.0 180.0" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9"/>
+<path d="M 160.0 180.0 L 160.0 198" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#A-arr-g)"/>
+<path d="M 440.0 180.0 L 440.0 198" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#A-arr-g)"/>
+<path d="M 760.0 180.0 L 760.0 198" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#A-arr-g)"/>
+<path d="M 1120.0 180.0 L 1120.0 198" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#A-arr-g)"/>
+<circle cx="740.0" cy="180.0" r="2.6" fill="#d4a548" opacity="0.95"/>
+<path d="M 160.0 255 C 160.0 280.2, 160.0 289.8, 160.0 313" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 160.0 370 C 160.0 388.0, 160.0 387.0, 160.0 403" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 160.0 473 C 160.0 491.0, 160.0 477.0, 160.0 493" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 440.0 255 C 440.0 280.2, 440.0 289.8, 440.0 313" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 440.0 370 C 440.0 388.0, 382.5 387.0, 382.5 403" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 440.0 370 C 440.0 388.0, 497.5 387.0, 497.5 403" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 382.5 460 C 382.5 478.0, 440.0 482.0, 440.0 498" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 760.0 255 C 760.0 278.1, 760.0 286.9, 760.0 308" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 760.0 365 C 760.0 383.0, 702.5 382.0, 702.5 398" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 760.0 365 C 760.0 383.0, 817.5 382.0, 817.5 398" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 702.5 468 C 702.5 486.0, 702.5 472.0, 702.5 488" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 817.5 472 C 817.5 490.0, 817.5 472.0, 817.5 488" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 1120.0 255 C 1120.0 280.2, 1120.0 289.8, 1120.0 313" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 1120.0 387 C 1120.0 405.0, 1120.0 392.0, 1120.0 408" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 1120.0 465 C 1120.0 483.0, 1062.5 482.0, 1062.5 498" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 1120.0 465 C 1120.0 483.0, 1177.5 482.0, 1177.5 498" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#A-arr-b)" opacity="0.95"/>
+<path d="M 1230 437.5 L 1270 517.5" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<path d="M 1230 437.5 L 1270 602.5" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#A-arr-g)" opacity="0.95"/>
+<g class="node node-new_root">
+<rect x="614" y="101" width="260" height="55" rx="14" fill="#000000" opacity="0.28" filter="url(#A-shadow)"/>
+<rect x="610" y="94" width="260" height="55" rx="12" fill="#2d2010" stroke="#f0bb55" stroke-width="2.4"/>
+<rect x="621" y="104" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="632" y="117.5" class="t" fill="#ffe7b4">Der Führerauftrag</text>
+<text x="632" y="135.3" class="s" fill="#d3b889">NEUER ROOT · verbindet alle vier Flügel</text>
+</g>
+<g class="node node-new">
+<rect x="43" y="205" width="240" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="40" y="200" width="240" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="51" y="210" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="62" y="223.5" class="t" fill="#ffe1a6">Parteistaat &amp; Reichsreform</text>
+<text x="62" y="241.3" class="s" fill="#c3ad83">NEU · linker Flügel</text>
+</g>
+<g class="node node-existing">
+<rect x="330" y="200" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="341" y="210" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="352" y="223.5" class="t" fill="#dbe8f3">Vierjahresplan</text>
+<text x="352" y="241.3" class="s" fill="#8fa7ba">GER_four_year_plan · BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="650" y="200" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="661" y="210" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="672" y="223.5" class="t" fill="#dbe8f3">Appoint the OKW</text>
+<text x="672" y="241.3" class="s" fill="#8fa7ba">GER_appoint_the_okw · BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="1010" y="200" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1021" y="210" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1032" y="223.5" class="t" fill="#dbe8f3">Rhineland &amp; Expansion</text>
+<text x="1032" y="241.3" class="s" fill="#8fa7ba">GER_rhineland · BESTAND</text>
+</g>
+<g class="node node-inlay">
+<rect x="1300" y="200" width="180" height="99" rx="12" fill="#10222c" stroke="#4e7d97" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="1311" y="210" width="3" height="79" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="1322" y="223.5" class="t" fill="#cfe5f2">INLAY</text>
+<text x="1322" y="240.7" class="t" fill="#cfe5f2">Führungsstab</text>
+<text x="1322" y="258.5" class="s" fill="#93b4c6">7 Beraterkarten</text>
+<text x="1322" y="271.9" class="s" fill="#93b4c6">28 OKW-Tracker</text>
+<text x="1322" y="285.3" class="s" fill="#93b4c6">Timer &amp; BOP-Brücke</text>
+</g>
+<g class="node node-new">
+<rect x="43" y="320" width="240" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="40" y="315" width="240" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="51" y="325" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="62" y="338.5" class="t" fill="#ffe1a6">Reichsreform-Konferenz</text>
+<text x="62" y="356.3" class="s" fill="#c3ad83">NEU · Event + Decision</text>
+</g>
+<g class="node node-new">
+<rect x="43" y="410" width="240" height="68" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="40" y="405" width="240" height="68" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="51" y="415" width="3" height="48" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="62" y="428.5" class="t" fill="#ffe1a6">Drei Weichen</text>
+<text x="62" y="446.3" class="s" fill="#c3ad83">Parteistaat · Wehrstaat</text>
+<text x="62" y="459.7" class="s" fill="#c3ad83">Verwaltungsstaat</text>
+</g>
+<g class="node node-new">
+<rect x="43" y="500" width="240" height="68" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="40" y="495" width="240" height="68" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="51" y="505" width="3" height="48" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="62" y="518.5" class="t" fill="#ffe1a6">Führerstaat konsolidiert</text>
+<text x="62" y="536.3" class="s" fill="#c3ad83">NEU · OR-Gate</text>
+<text x="62" y="549.7" class="s" fill="#c3ad83">BOP-Schub + Dynamic Modifier</text>
+</g>
+<g class="node node-existing">
+<rect x="330" y="315" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="341" y="325" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="352" y="338.5" class="t" fill="#dbe8f3">MEFO · Autarkie · Ruhr</text>
+<text x="352" y="356.3" class="s" fill="#8fa7ba">BESTAND · 51 Fokusse</text>
+</g>
+<g class="node node-existing">
+<rect x="330" y="405" width="105" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="338" y="415" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="352" y="428.5" class="t" fill="#dbe8f3">MEFO</text>
+<text x="352" y="446.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="445" y="405" width="105" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="453" y="415" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="467" y="428.5" class="t" fill="#dbe8f3">Autarkie</text>
+<text x="467" y="446.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-async">
+<rect x="333" y="505" width="220" height="82" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="330" y="500" width="220" height="82" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="341" y="510" width="3" height="62" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="352" y="523.5" class="t" fill="#ffe1a6">MEFO-Krise</text>
+<text x="352" y="541.3" class="s" fill="#c3ad83">NEU · Async-Modul ab</text>
+<text x="352" y="554.7" class="s" fill="#c3ad83">GER_expand_mefo_bills</text>
+<text x="352" y="568.1" class="s" fill="#c3ad83">Events + Decisions</text>
+</g>
+<g class="node node-existing">
+<rect x="650" y="310" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="661" y="320" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="672" y="333.5" class="t" fill="#dbe8f3">7 OKW-Berater</text>
+<text x="672" y="351.3" class="s" fill="#8fa7ba">BESTAND · zwei Staffelreihen</text>
+</g>
+<g class="node node-new">
+<rect x="653" y="405" width="105" height="68" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="650" y="400" width="105" height="68" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="658" y="410" width="3" height="48" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="672" y="423.5" class="t" fill="#ffe1a6">Heer</text>
+<text x="672" y="441.3" class="s" fill="#c3ad83">NEU ·</text>
+<text x="672" y="454.7" class="s" fill="#c3ad83">Inspektion</text>
+</g>
+<g class="node node-new">
+<rect x="768" y="405" width="105" height="72" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="765" y="400" width="105" height="72" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="773" y="410" width="3" height="52" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="787" y="423.5" class="t" fill="#ffe1a6">Luftwaffe</text>
+<text x="787" y="440.7" class="t" fill="#ffe1a6">&amp; Rüstung</text>
+<text x="787" y="458.5" class="s" fill="#c3ad83">NEU</text>
+</g>
+<g class="node node-existing">
+<rect x="650" y="490" width="105" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="658" y="500" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="672" y="513.5" class="t" fill="#dbe8f3">Panzer</text>
+<text x="672" y="531.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="765" y="490" width="105" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="773" y="500" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="787" y="513.5" class="t" fill="#dbe8f3">Industrie</text>
+<text x="787" y="531.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="1010" y="315" width="220" height="72" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1021" y="325" width="3" height="52" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1032" y="338.5" class="t" fill="#dbe8f3">Anschluss → München →</text>
+<text x="1032" y="355.7" class="t" fill="#dbe8f3">Polen</text>
+<text x="1032" y="373.5" class="s" fill="#8fa7ba">BESTAND · Expansion</text>
+</g>
+<g class="node node-new">
+<rect x="1013" y="415" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="1010" y="410" width="220" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="1021" y="420" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1032" y="433.5" class="t" fill="#ffe1a6">Kriegswende-Gate</text>
+<text x="1032" y="451.3" class="s" fill="#c3ad83">NEU · Krieg/1940+ · bypassfähig</text>
+</g>
+<g class="node node-existing">
+<rect x="1010" y="500" width="105" height="72" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1018" y="510" width="3" height="52" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="1032" y="523.5" class="t" fill="#dbe8f3">Totaler</text>
+<text x="1032" y="540.7" class="t" fill="#dbe8f3">Krieg</text>
+<text x="1032" y="558.5" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="1125" y="500" width="105" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1133" y="510" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1147" y="523.5" class="t" fill="#dbe8f3">Ostkrieg</text>
+<text x="1147" y="541.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-async">
+<rect x="1273" y="495" width="130" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="1270" y="490" width="130" height="55" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="1281" y="500" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="1292" y="513.5" class="t" fill="#ffe1a6">Seelöwe</text>
+<text x="1292" y="531.3" class="s" fill="#c3ad83">NEU · async</text>
+</g>
+<g class="node node-async">
+<rect x="1273" y="580" width="130" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#A-glow)"/>
+<rect x="1270" y="575" width="130" height="55" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="1281" y="585" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1292" y="598.5" class="t" fill="#ffe1a6">Mittelmeer</text>
+<text x="1292" y="616.3" class="s" fill="#c3ad83">NEU · async</text>
+</g>
+<line x1="48" y1="696" x2="1452" y2="696" stroke="#203443" stroke-width="1"/>
+<line x1="48" y1="714" x2="74" y2="714" stroke="#5c8fc7" stroke-width="2" /><text x="82" y="718" class="legend">bestand / bestehender Fluss</text><line x1="278" y1="714" x2="304" y2="714" stroke="#d4a548" stroke-width="2" /><text x="312" y="718" class="legend">neu / neuer Fluss</text><line x1="508" y1="714" x2="534" y2="714" stroke="#d4a548" stroke-width="2" stroke-dasharray="6 5"/><text x="542" y="718" class="legend">ASYNC / optional</text>
+<text x="1452" y="718" text-anchor="end" class="footer">Konzeptboard · 203 Bestands-Fokusse + 28 OKW-Karten · Zielkorridor 228–236 reale Fokusse</text>
+</svg>
+    </div>
+    <div class="boardmeta"><span>Modulboard A · Ein Root speist vier Flügel; gold = neu, gestrichelt = asynchron/optional.</span><a href="variante_a_triptychon.svg">SVG in voller Größe öffnen</a></div>
+  </div>
+  <div class="notes">
+    <div class="card">
+      <div class="note-title">Aufbau & asynchrone Pfade</div>
+      <ul class="clean">
+        <li><strong>Reichsreform:</strong> <span class="mono">Reichsreform-Konferenz → drei Weichen (Parteistaat / Wehrstaat / Verwaltungsstaat) → Führerstaat konsolidiert</span>. Die drei Weichen sind mutually exclusive und laufen in einem OR-Gate zusammen.</li>
+        <li><strong>MEFO-Krise:</strong> startet asynchron an <span class="mono">GER_expand_mefo_bills</span>; Events und Decisions erzeugen Druck, während die bestehenden Ausgänge <span class="mono">GER_redeem_mefo_bills</span> / <span class="mono">GER_roll_over_mefo_bills</span> erhalten bleiben.</li>
+        <li><strong>Kriegswende:</strong> neues Spätkriegs-Gate für <span class="mono">GER_totaler_krieg</span> und die Tiefenpfade; optionale Inseln <span class="mono">Seelöwe</span> und <span class="mono">Mittelmeer</span> hängen seitlich daran.</li>
+        <li>Die drei alten unteren Roots werden Kindern des neuen Roots; <span class="mono">GER_kriegswende</span> hängt unter der Expansionskette.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Neue Inhalte</div>
+      <ul class="clean teal">
+        <li><span class="mono">GER_parteistaat_grundstein</span>, <span class="mono">GER_reichsreform_konferenz</span>, drei Reformpfade, <span class="mono">GER_fuehrerstaat_konsolidiert</span>.</li>
+        <li><span class="mono">GER_heeresinspektion</span> und <span class="mono">GER_luftwaffe_und_ruestung</span> als neue OKW-Gates; 28 OKW-Karten in ein neues Inlay.</li>
+        <li><span class="mono">GER_kriegswende</span>; optionale Alternativpfade <span class="mono">GER_operation_seeloewe</span> (3 Fokusse) und <span class="mono">GER_mittelmeer_offensive</span> (2–3 Fokusse).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Systeme & Mechaniken</div>
+      <ul class="clean blue">
+        <li>BOP: jede Reformweiche verschiebt <span class="mono">GER_power_balance</span> über die vorhandenen <span class="mono">GER_bop_shift_*</span>-Helfer; neuer dynamischer Fokus mit BOP-abhängigem Icon.</li>
+        <li>Neue Eventkette ab <span class="mono">lfr_ger.43</span> (Reichsreform-Konferenz, Führerstaat, Bankultimatum) und zwei Decision-Kategorien.</li>
+        <li>8 Bypässe für historische Fokusse (u. a. Rheinland, Anschluss, Sudetenland, Memel) verhindern Sackgassen; Suchfilter und Custom-Tooltips für alle neuen Knoten.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px"><span class="tag gold">Stärke</span> bester Kompromiss aus BFFU-Optik, Erhalt des Bestands und Umsetzungsrisiko. <span class="tag">Schwäche</span> nur ein neuer Root; die Mehrfachwurzel-DNA von BFFU wird nur angedeutet.</p>
+  <div class="divider"></div>
+</section>
+
+<section class="variant" id="variante-b">
+  <div class="variant-head">
+    <div class="letters">
+      <div class="letterbox teal">B</div>
+      <div>
+        <h2>Doppelkern &amp; Kriegskabinett-Hub</h2>
+        <div class="subline">Die maximale BFFU-Variante: zwei Startkerne, ein Hub, vier Theaterschienen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chiprow">
+    <span class="chip"><strong>2</strong> neue Kerne</span><span class="chip"><strong>1</strong> Kriegskabinett-Hub</span><span class="chip"><strong>4</strong> Theaterstäbe</span><span class="chip gold"><strong>+52–65</strong> neue Fokusse</span><span class="chip"><strong>Aufwand:</strong> hoch</span>
+  </div>
+  <p class="variant-lead">Statt einen künstlichen Common Root über alles zu setzen, bekommt der Baum zwei ehrliche Startachsen: <strong>Aufrüstung 1936</strong> (Wehrwirtschaft + OKW) und <strong>Revision 1936</strong> (Außenpolitik + Partei). Beide speisen ein neues <strong>Kriegskabinett</strong>, das vier Theaterschienen aufspannt. Das ist die Variante, die einem BFFU- oder OAK-Baum am nächsten kommt – und die meisten neuen Inhalte braucht.</p>
+  <div class="boardblock">
+    <div class="boardframe">
+      <svg viewBox="0 0 1500 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Variante B · Doppelkern &amp; Kriegskabinett-Hub">
+<defs>
+  <pattern id="B-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#142432" stroke-width="1"/>
+  </pattern>
+  <filter id="B-shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="B-glow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#d4a548" flood-opacity="0.18"/>
+  </filter>
+  <marker id="B-arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c83a3"/>
+  </marker>
+  <marker id="B-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d4a548"/>
+  </marker>
+  <marker id="B-arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d85c5c"/>
+  </marker>
+  <linearGradient id="B-line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4a548"/>
+    <stop offset="1" stop-color="#50b09d"/>
+  </linearGradient>
+</defs>
+<style>
+  .board-title { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 27px; font-weight: 700; fill: #e7eff7; letter-spacing: 0.2px; }
+  .board-sub { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #90a7b9; }
+  .t { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1px; }
+  .s { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.6px; font-weight: 400; }
+  .legend { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #86a0b3; }
+  .footer { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.5px; fill: #5f7b90; }
+</style>
+<rect width="1500" height="900" fill="#08121b"/>
+<rect width="1500" height="900" fill="url(#B-grid)" opacity="0.55"/>
+<rect x="0" y="0" width="1500" height="4" fill="url(#B-line)" opacity="0.9"/>
+<text x="48" y="48" class="board-title">Variante B · Doppelkern &amp; Kriegskabinett-Hub</text>
+<text x="48" y="74" class="board-sub">Zwei neue Startkerne, ein zentraler Hub, vier Theaterschienen – die maximale BFFU-Erweiterung.</text>
+<path d="M 440 107.5 L 610 107.5" fill="none" stroke="#d4a548" stroke-width="1.8" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 1060 107.5 L 890 107.5" fill="none" stroke="#d4a548" stroke-width="1.8" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 290.0 135 C 290.0 160.2, 200.0 169.8, 200.0 193" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 290.0 135 C 290.0 160.2, 460.0 169.8, 460.0 193" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 1210.0 135 C 1210.0 160.2, 1040.0 169.8, 1040.0 193" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 1210.0 135 C 1210.0 160.2, 1300.0 169.8, 1300.0 193" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 200.0 250 C 200.0 268.0, 200.0 272.0, 200.0 288" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 200.0 345 C 200.0 363.0, 200.0 347.0, 200.0 363" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 460.0 250 C 460.0 268.0, 460.0 272.0, 460.0 288" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 460.0 345 C 460.0 363.0, 460.0 347.0, 460.0 363" fill="none" stroke="#4e7d97" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 1040.0 250 C 1040.0 268.0, 1040.0 272.0, 1040.0 288" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 1040.0 345 C 1040.0 363.0, 1040.0 347.0, 1040.0 363" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 1300.0 250 C 1300.0 268.0, 1300.0 272.0, 1300.0 288" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 1300.0 345 C 1300.0 363.0, 1300.0 347.0, 1300.0 363" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 750.0 135.0 L 750.0 480.0 L 140.0 480.0" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9"/>
+<path d="M 750.0 480.0 L 895.0 480.0" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9"/>
+<path d="M 140.0 480.0 L 140.0 498" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#B-arr-g)"/>
+<path d="M 390.0 480.0 L 390.0 498" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#B-arr-g)"/>
+<path d="M 640.0 480.0 L 640.0 498" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#B-arr-g)"/>
+<path d="M 895.0 480.0 L 895.0 498" fill="none" stroke="#d4a548" stroke-width="1.6" opacity="0.9" marker-end="url(#B-arr-g)"/>
+<circle cx="750.0" cy="480.0" r="2.6" fill="#d4a548" opacity="0.95"/>
+<path d="M 140.0 555 C 140.0 578.1, 140.0 586.9, 140.0 608" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 140.0 665 C 140.0 683.0, 140.0 662.0, 140.0 678" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 390.0 555 C 390.0 578.1, 390.0 586.9, 390.0 608" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 390.0 665 C 390.0 683.0, 390.0 662.0, 390.0 678" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 640.0 555 C 640.0 578.1, 640.0 586.9, 640.0 608" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 640.0 665 C 640.0 683.0, 640.0 662.0, 640.0 678" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<path d="M 895.0 555 C 895.0 578.1, 895.0 586.9, 895.0 608" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-b)" opacity="0.95"/>
+<path d="M 895.0 682 C 895.0 700.0, 895.0 672.0, 895.0 688" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#B-arr-g)" opacity="0.95"/>
+<g class="node node-new_root">
+<rect x="144" y="87" width="300" height="55" rx="14" fill="#000000" opacity="0.28" filter="url(#B-shadow)"/>
+<rect x="140" y="80" width="300" height="55" rx="12" fill="#2d2010" stroke="#f0bb55" stroke-width="2.4"/>
+<rect x="151" y="90" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="162" y="103.5" class="t" fill="#ffe7b4">Aufrüstung 1936</text>
+<text x="162" y="121.3" class="s" fill="#d3b889">NEUER KERN · Wehrwirtschaft &amp; OKW</text>
+</g>
+<g class="node node-new_root">
+<rect x="614" y="87" width="280" height="55" rx="14" fill="#000000" opacity="0.28" filter="url(#B-shadow)"/>
+<rect x="610" y="80" width="280" height="55" rx="12" fill="#2d2010" stroke="#f0bb55" stroke-width="2.4"/>
+<rect x="621" y="90" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="632" y="103.5" class="t" fill="#ffe7b4">Kriegskabinett</text>
+<text x="632" y="121.3" class="s" fill="#d3b889">NEU · HUB · beide Kerne</text>
+</g>
+<g class="node node-new_root">
+<rect x="1064" y="87" width="300" height="55" rx="14" fill="#000000" opacity="0.28" filter="url(#B-shadow)"/>
+<rect x="1060" y="80" width="300" height="55" rx="12" fill="#2d2010" stroke="#f0bb55" stroke-width="2.4"/>
+<rect x="1071" y="90" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1082" y="103.5" class="t" fill="#ffe7b4">Revision 1936</text>
+<text x="1082" y="121.3" class="s" fill="#d3b889">NEUER KERN · Außenpolitik &amp; Partei</text>
+</g>
+<g class="node node-existing">
+<rect x="100" y="195" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="111" y="205" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="122" y="218.5" class="t" fill="#dbe8f3">Vierjahresplan</text>
+<text x="122" y="236.3" class="s" fill="#8fa7ba">GER_four_year_plan · BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="360" y="195" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="371" y="205" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="382" y="218.5" class="t" fill="#dbe8f3">Appoint the OKW</text>
+<text x="382" y="236.3" class="s" fill="#8fa7ba">GER_appoint_the_okw · BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="940" y="195" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="951" y="205" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="962" y="218.5" class="t" fill="#dbe8f3">Rhineland &amp; Expansion</text>
+<text x="962" y="236.3" class="s" fill="#8fa7ba">GER_rhineland · BESTAND</text>
+</g>
+<g class="node node-new">
+<rect x="1203" y="200" width="200" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="1200" y="195" width="200" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="1211" y="205" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="1222" y="218.5" class="t" fill="#ffe1a6">Parteistaat</text>
+<text x="1222" y="236.3" class="s" fill="#c3ad83">NEU · Parteiführung</text>
+</g>
+<g class="node node-existing">
+<rect x="100" y="290" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="111" y="300" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="122" y="313.5" class="t" fill="#dbe8f3">MEFO · Autarkie</text>
+<text x="122" y="331.3" class="s" fill="#8fa7ba">BESTAND · 51 Fokusse</text>
+</g>
+<g class="node node-async">
+<rect x="103" y="370" width="200" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="100" y="365" width="200" height="55" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="111" y="375" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="122" y="388.5" class="t" fill="#ffe1a6">MEFO-Krise</text>
+<text x="122" y="406.3" class="s" fill="#c3ad83">NEU · async · Events/Decisions</text>
+</g>
+<g class="node node-existing">
+<rect x="360" y="290" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="371" y="300" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="382" y="313.5" class="t" fill="#dbe8f3">OKW-Berater</text>
+<text x="382" y="331.3" class="s" fill="#8fa7ba">BESTAND · 7 Äste</text>
+</g>
+<g class="node node-inlay">
+<rect x="360" y="365" width="200" height="72" rx="12" fill="#10222c" stroke="#4e7d97" stroke-width="1.5" stroke-dasharray="4 5"/>
+<rect x="371" y="375" width="3" height="52" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="382" y="388.5" class="t" fill="#cfe5f2">INLAY</text>
+<text x="382" y="405.7" class="t" fill="#cfe5f2">Führungsstab</text>
+<text x="382" y="423.5" class="s" fill="#93b4c6">NEU · 28 OKW-Karten + Timer</text>
+</g>
+<g class="node node-existing">
+<rect x="940" y="290" width="200" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="951" y="300" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="962" y="313.5" class="t" fill="#dbe8f3">Rhineland → Polen</text>
+<text x="962" y="331.3" class="s" fill="#8fa7ba">BESTAND · Expansion</text>
+</g>
+<g class="node node-new">
+<rect x="943" y="370" width="200" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="940" y="365" width="200" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="951" y="375" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="962" y="388.5" class="t" fill="#ffe1a6">Kriegswende-Gate</text>
+<text x="962" y="406.3" class="s" fill="#c3ad83">NEU · async · bypassfähig</text>
+</g>
+<g class="node node-new">
+<rect x="1203" y="295" width="200" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="1200" y="290" width="200" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="1211" y="300" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="1222" y="313.5" class="t" fill="#ffe1a6">Reichsreform</text>
+<text x="1222" y="331.3" class="s" fill="#c3ad83">NEU · 3 Weichen</text>
+</g>
+<g class="node node-new">
+<rect x="1203" y="370" width="200" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="1200" y="365" width="200" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="1211" y="375" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="1222" y="388.5" class="t" fill="#ffe1a6">Führerstaat</text>
+<text x="1222" y="406.3" class="s" fill="#c3ad83">NEU · OR-Gate · BOP</text>
+</g>
+<g class="node node-new">
+<rect x="33" y="505" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="30" y="500" width="220" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="41" y="510" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="52" y="523.5" class="t" fill="#ffe1a6">Theaterstab West</text>
+<text x="52" y="541.3" class="s" fill="#c3ad83">NEU · Seelöwe &amp; Atlantik</text>
+</g>
+<g class="node node-new">
+<rect x="283" y="505" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="280" y="500" width="220" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="291" y="510" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="302" y="523.5" class="t" fill="#ffe1a6">Theaterstab Ost</text>
+<text x="302" y="541.3" class="s" fill="#c3ad83">NEU · Barbarossa &amp; Ostpolitik</text>
+</g>
+<g class="node node-new">
+<rect x="533" y="505" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="530" y="500" width="220" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="541" y="510" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="552" y="523.5" class="t" fill="#ffe1a6">Theaterstab Süd</text>
+<text x="552" y="541.3" class="s" fill="#c3ad83">NEU · Mittelmeer &amp; Balkan</text>
+</g>
+<g class="node node-new">
+<rect x="783" y="505" width="230" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="780" y="500" width="230" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="791" y="510" width="3" height="35" rx="1.5" fill="#c88a52" opacity="0.95"/>
+<text x="802" y="523.5" class="t" fill="#ffe1a6">Theaterstab Heimat</text>
+<text x="802" y="541.3" class="s" fill="#c3ad83">NEU · Totaler Krieg &amp; Heimatfront</text>
+</g>
+<g class="node node-existing">
+<rect x="30" y="610" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="41" y="620" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="52" y="633.5" class="t" fill="#dbe8f3">Fall Gelb &amp; Weserübung</text>
+<text x="52" y="651.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-async">
+<rect x="33" y="685" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="30" y="680" width="220" height="55" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="41" y="690" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="52" y="703.5" class="t" fill="#ffe1a6">Seelöwe</text>
+<text x="52" y="721.3" class="s" fill="#c3ad83">NEU · async · Alternativpfad</text>
+</g>
+<g class="node node-existing">
+<rect x="280" y="610" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="291" y="620" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="302" y="633.5" class="t" fill="#dbe8f3">Barbarossa &amp; Ostpolitik</text>
+<text x="302" y="651.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="280" y="680" width="220" height="72" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="291" y="690" width="3" height="52" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="302" y="703.5" class="t" fill="#dbe8f3">Generalplan Ost &amp;</text>
+<text x="302" y="720.7" class="t" fill="#dbe8f3">Besatzung</text>
+<text x="302" y="738.5" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-existing">
+<rect x="530" y="610" width="220" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="541" y="620" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="552" y="633.5" class="t" fill="#dbe8f3">Balkan &amp; Italien</text>
+<text x="552" y="651.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-new">
+<rect x="533" y="685" width="220" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="530" y="680" width="220" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="541" y="690" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="552" y="703.5" class="t" fill="#ffe1a6">Mittelmeer-Offensive</text>
+<text x="552" y="721.3" class="s" fill="#c3ad83">NEU · Afrika &amp; Südraum</text>
+</g>
+<g class="node node-existing">
+<rect x="780" y="610" width="230" height="72" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="791" y="620" width="3" height="52" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="802" y="633.5" class="t" fill="#dbe8f3">Totaler Krieg &amp;</text>
+<text x="802" y="650.7" class="t" fill="#dbe8f3">Wunderwaffen</text>
+<text x="802" y="668.5" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-new">
+<rect x="783" y="695" width="230" height="72" rx="12" fill="#000000" opacity="0.22" filter="url(#B-glow)"/>
+<rect x="780" y="690" width="230" height="72" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="791" y="700" width="3" height="52" rx="1.5" fill="#c88a52" opacity="0.95"/>
+<text x="802" y="713.5" class="t" fill="#ffe1a6">Heimatfront &amp;</text>
+<text x="802" y="730.7" class="t" fill="#ffe1a6">Kriegshilfsdienst</text>
+<text x="802" y="748.5" class="s" fill="#c3ad83">NEU · Volkssturm-Basis</text>
+</g>
+<line x1="48" y1="846" x2="1452" y2="846" stroke="#203443" stroke-width="1"/>
+<line x1="48" y1="864" x2="74" y2="864" stroke="#5c8fc7" stroke-width="2" /><text x="82" y="868" class="legend">bestand / bestehender Fluss</text><line x1="278" y1="864" x2="304" y2="864" stroke="#d4a548" stroke-width="2" /><text x="312" y="868" class="legend">neu / neuer Fluss</text><line x1="508" y1="864" x2="534" y2="864" stroke="#d4a548" stroke-width="2" stroke-dasharray="6 5"/><text x="542" y="868" class="legend">ASYNC / optional</text>
+<text x="1452" y="868" text-anchor="end" class="footer">Konzeptboard · Zielkorridor: 255–268 reale Fokusse + 28 OKW-Karten</text>
+</svg>
+    </div>
+    <div class="boardmeta"><span>Modulboard B · Zwei Kerne → zentraler Hub → West / Ost / Süd / Heimat.</span><a href="variante_b_doppelkern.svg">SVG in voller Größe öffnen</a></div>
+  </div>
+  <div class="notes">
+    <div class="card">
+      <div class="note-title">Aufbau & asynchrone Pfade</div>
+      <ul class="clean">
+        <li><strong>Zwei Kerne:</strong> <span class="mono">GER_aufruestung_1936</span> trägt Vierjahresplan und OKW; <span class="mono">GER_revision_1936</span> trägt Rheinland-Expansion und den neuen Parteistaat.</li>
+        <li><strong>Hub:</strong> <span class="mono">GER_kriegskabinett</span> wird von beiden Kernen gespeist und öffnet die vier Theaterschienen. Jede Schiene hat ihren eigenen Staff-Fokus mit Entscheidungen und Missionen.</li>
+        <li><strong>Inseln:</strong> Reichsreform (Parteistaat), MEFO-Krise, Kriegswende sowie optionale Pfade Seelöwe, Mittelmeer-Offensive, Heimatfront/Kriegshilfsdienst.</li>
+        <li>Theaterstäbe können asynchron zum Hauptbaum laufen: West/Ost/Süd/Heimat werden über vorhandene Pfade wie <span class="mono">GER_fall_gelb</span>, <span class="mono">GER_unternehmen_barbarossa</span> und <span class="mono">GER_totaler_krieg</span> verzahnt.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Neue Inhalte</div>
+      <ul class="clean teal">
+        <li><span class="mono">GER_kriegskabinett</span> + <span class="mono">GER_theaterstab_west / _ost / _sued / _heimat</span>.</li>
+        <li>Die gesamte Reichsreform-Kette, MEFO-Krisen-Events/Decisions, neues Führungsstab-Inlay, <span class="mono">GER_kriegswende</span>.</li>
+        <li>Optionale Inseln: <span class="mono">GER_operation_seeloewe</span> (3), <span class="mono">GER_mittelmeer_offensive</span> (3), <span class="mono">GER_kriegshilfsdienst</span> und Heimatfront-Erweiterung.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Systeme & Mechaniken</div>
+      <ul class="clean blue">
+        <li>5–6 neue Events ab <span class="mono">lfr_ger.43</span> (Reichsreform, Führerstaat, Bankultimatum, Kriegswende, Theaterstäbe, Heimatkrieg).</li>
+        <li>~14 Decisions in drei Kategorien; 4 neue zeitkritische Missionen für die Theaterschienen über <span class="mono">activate_mission</span>.</li>
+        <li>Zwei neue Dynamic Modifier (Führerstaat, Kriegskabinett), BOP- und MEFO-Kopplung; 12 Bypässe; Suchfilter, Custom-Tooltips, 1 neues Inlay.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px"><span class="tag gold">Stärke</span> maximale BFFU-DNA, echte Mehrfachwurzeln, klare Theaterstruktur. <span class="tag">Schwäche</span> höchster Aufwand, größte Layoutfläche, meiste neue Lokalisierung und Balancing.</p>
+  <div class="divider"></div>
+</section>
+
+<section class="variant" id="variante-c">
+  <div class="variant-head">
+    <div class="letters">
+      <div class="letterbox blue">C</div>
+      <div>
+        <h2>OAK-Tiefenachse</h2>
+        <div class="subline">Die kompakte Variante: ein Root, eine Tiefenachse, fünf Zeitebenen.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chiprow">
+    <span class="chip"><strong>1</strong> Root</span><span class="chip"><strong>1</strong> Tiefenachse</span><span class="chip"><strong>5</strong> Zeitebenen</span><span class="chip gold"><strong>+12–22</strong> neue Fokusse</span><span class="chip"><strong>Aufwand:</strong> niedrig–mittel</span>
+  </div>
+  <p class="variant-lead">Die OAK-Schule: Der Baum bleibt schmal und tief, die Erzählung läuft an einer zentralen Achse entlang. Von <strong>Machtübernahme 1936</strong> über <strong>Aufrüstung</strong>, <strong>Reichsreform</strong>, <strong>Kriegskabinett</strong> und <strong>Kriegswende</strong> hängt die Variante die vorhandenen Cluster alternierend links und rechts an. Das gibt dem Spieler eine klare Reihenfolge, ohne die vertraute BFFU-Breite zu brauchen.</p>
+  <div class="boardblock">
+    <div class="boardframe">
+      <svg viewBox="0 0 1500 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Variante C · OAK-Tiefenachse">
+<defs>
+  <pattern id="C-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#142432" stroke-width="1"/>
+  </pattern>
+  <filter id="C-shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="C-glow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#d4a548" flood-opacity="0.18"/>
+  </filter>
+  <marker id="C-arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c83a3"/>
+  </marker>
+  <marker id="C-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d4a548"/>
+  </marker>
+  <marker id="C-arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#d85c5c"/>
+  </marker>
+  <linearGradient id="C-line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#d4a548"/>
+    <stop offset="1" stop-color="#50b09d"/>
+  </linearGradient>
+</defs>
+<style>
+  .board-title { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 27px; font-weight: 700; fill: #e7eff7; letter-spacing: 0.2px; }
+  .board-sub { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; fill: #90a7b9; }
+  .t { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1px; }
+  .s { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.6px; font-weight: 400; }
+  .legend { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #86a0b3; }
+  .footer { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10.5px; fill: #5f7b90; }
+</style>
+<rect width="1500" height="1000" fill="#08121b"/>
+<rect width="1500" height="1000" fill="url(#C-grid)" opacity="0.55"/>
+<rect x="0" y="0" width="1500" height="4" fill="url(#C-line)" opacity="0.9"/>
+<text x="48" y="48" class="board-title">Variante C · OAK-Tiefenachse</text>
+<text x="48" y="74" class="board-sub">Ein Root, eine klare Tiefenachse, fünf Zeitebenen – kompakt, lesbar, OAK-inspiriert.</text>
+<path d="M 750.0 147 C 750.0 178.5, 750.0 190.5, 750.0 220" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 750.0 277 C 750.0 310.2, 750.0 322.8, 750.0 354" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 750.0 411 C 750.0 450.5, 750.0 465.5, 750.0 503" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 750.0 560 C 750.0 608.7, 750.0 627.3, 750.0 674" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 750.0 731 C 750.0 775.9, 750.0 793.1, 750.0 836" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 620 119.5 L 500 127.5" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 880 119.5 L 1000 127.5" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 620 249.5 L 500 268.0" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 880 249.5 L 1000 259.5" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 620 383.5 L 520 399.0" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 880 383.5 L 1000 392.5" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<path d="M 620 532.5 L 500 542.5" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 880 532.5 L 1000 542.5" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 620 703.5 L 500 713.5" fill="none" stroke="#4d6d87" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-b)" opacity="0.95"/>
+<path d="M 880 703.5 L 1000 713.5" fill="none" stroke="#d4a548" stroke-width="1.7" stroke-linecap="round" marker-end="url(#C-arr-g)" opacity="0.95"/>
+<g class="node node-new_root">
+<rect x="624" y="99" width="260" height="55" rx="14" fill="#000000" opacity="0.28" filter="url(#C-shadow)"/>
+<rect x="620" y="92" width="260" height="55" rx="12" fill="#2d2010" stroke="#f0bb55" stroke-width="2.4"/>
+<rect x="631" y="102" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="642" y="115.5" class="t" fill="#ffe7b4">Machtübernahme 1936</text>
+<text x="642" y="133.3" class="s" fill="#d3b889">NEUER ROOT · Einzelachse</text>
+</g>
+<g class="node node-new">
+<rect x="253" y="105" width="250" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="250" y="100" width="250" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="261" y="110" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="272" y="123.5" class="t" fill="#ffe1a6">Parteistaat &amp; BOP</text>
+<text x="272" y="141.3" class="s" fill="#c3ad83">NEU · Parteiführung</text>
+</g>
+<g class="node node-existing">
+<rect x="1000" y="100" width="250" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1011" y="110" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1022" y="123.5" class="t" fill="#dbe8f3">Rhineland &amp; Revision</text>
+<text x="1022" y="141.3" class="s" fill="#8fa7ba">BESTAND · 46 Fokusse</text>
+</g>
+<g class="node node-new">
+<rect x="623" y="227" width="260" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="620" y="222" width="260" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="631" y="232" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="642" y="245.5" class="t" fill="#ffe1a6">Aufrüstungsprogramm 1937</text>
+<text x="642" y="263.3" class="s" fill="#c3ad83">NEU · bündelt Wirtschaft &amp; OKW</text>
+</g>
+<g class="node node-existing">
+<rect x="250" y="232" width="250" height="72" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="261" y="242" width="3" height="52" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="272" y="255.5" class="t" fill="#dbe8f3">Vierjahresplan · MEFO ·</text>
+<text x="272" y="272.7" class="t" fill="#dbe8f3">Autarkie</text>
+<text x="272" y="290.5" class="s" fill="#8fa7ba">BESTAND · 51 Fokusse</text>
+</g>
+<g class="node node-existing">
+<rect x="1000" y="232" width="250" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1011" y="242" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="1022" y="255.5" class="t" fill="#dbe8f3">Appoint the OKW</text>
+<text x="1022" y="273.3" class="s" fill="#8fa7ba">BESTAND · 7 Berater &amp; 28 Karten</text>
+</g>
+<g class="node node-new">
+<rect x="623" y="361" width="260" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="620" y="356" width="260" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="631" y="366" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="642" y="379.5" class="t" fill="#ffe1a6">Reichsreform 1938</text>
+<text x="642" y="397.3" class="s" fill="#c3ad83">NEU · BOP-Weiche</text>
+</g>
+<g class="node node-new">
+<rect x="213" y="370" width="310" height="68" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="210" y="365" width="310" height="68" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="221" y="375" width="3" height="48" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="232" y="388.5" class="t" fill="#ffe1a6">Reichsreform-Pfade</text>
+<text x="232" y="406.3" class="s" fill="#c3ad83">NEU · Parteistaat · Wehrstaat</text>
+<text x="232" y="419.7" class="s" fill="#c3ad83">Verwaltungsstaat</text>
+</g>
+<g class="node node-async">
+<rect x="1003" y="370" width="250" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="1000" y="365" width="250" height="55" rx="12" fill="#241b0f" stroke="#d4a548" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="1011" y="375" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="1022" y="388.5" class="t" fill="#ffe1a6">MEFO-Krise</text>
+<text x="1022" y="406.3" class="s" fill="#c3ad83">NEU · async · Events/Decisions</text>
+</g>
+<g class="node node-new">
+<rect x="623" y="510" width="260" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="620" y="505" width="260" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="631" y="515" width="3" height="35" rx="1.5" fill="#d85c5c" opacity="0.95"/>
+<text x="642" y="528.5" class="t" fill="#ffe1a6">Kriegskabinett 1940</text>
+<text x="642" y="546.3" class="s" fill="#c3ad83">NEU · bündelt die Kriegsschauplätze</text>
+</g>
+<g class="node node-existing">
+<rect x="250" y="515" width="250" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="261" y="525" width="3" height="35" rx="1.5" fill="#d4a548" opacity="0.95"/>
+<text x="272" y="538.5" class="t" fill="#dbe8f3">Totaler Krieg</text>
+<text x="272" y="556.3" class="s" fill="#8fa7ba">BESTAND · Rüstung &amp; Endsieg</text>
+</g>
+<g class="node node-existing">
+<rect x="1000" y="515" width="250" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="1011" y="525" width="3" height="35" rx="1.5" fill="#50b09d" opacity="0.95"/>
+<text x="1022" y="538.5" class="t" fill="#dbe8f3">Ostkrieg &amp; Barbarossa</text>
+<text x="1022" y="556.3" class="s" fill="#8fa7ba">BESTAND · Ostpolitik &amp; Doktrinen</text>
+</g>
+<g class="node node-new">
+<rect x="623" y="681" width="260" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="620" y="676" width="260" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="631" y="686" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="642" y="699.5" class="t" fill="#ffe1a6">Kriegswende 1942</text>
+<text x="642" y="717.3" class="s" fill="#c3ad83">NEU · späte Async-Stufe</text>
+</g>
+<g class="node node-existing">
+<rect x="250" y="686" width="250" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="261" y="696" width="3" height="35" rx="1.5" fill="#7ea5d9" opacity="0.95"/>
+<text x="272" y="709.5" class="t" fill="#dbe8f3">Wunderwaffen &amp; Luftwaffe</text>
+<text x="272" y="727.3" class="s" fill="#8fa7ba">BESTAND</text>
+</g>
+<g class="node node-new">
+<rect x="1003" y="691" width="250" height="55" rx="12" fill="#000000" opacity="0.22" filter="url(#C-glow)"/>
+<rect x="1000" y="686" width="250" height="55" rx="12" fill="#2a2112" stroke="#d4a548" stroke-width="1.5"/>
+<rect x="1011" y="696" width="3" height="35" rx="1.5" fill="#c88a52" opacity="0.95"/>
+<text x="1022" y="709.5" class="t" fill="#ffe1a6">Heimatfront &amp; Volkssturm</text>
+<text x="1022" y="727.3" class="s" fill="#c3ad83">BESTAND + NEU · Kriegshilfsdienst</text>
+</g>
+<g class="node node-existing">
+<rect x="620" y="838" width="260" height="55" rx="12" fill="#142330" stroke="#36536b" stroke-width="1.5"/>
+<rect x="631" y="848" width="3" height="35" rx="1.5" fill="#5c8fc7" opacity="0.95"/>
+<text x="642" y="861.5" class="t" fill="#dbe8f3">Endsieg-Pfade</text>
+<text x="642" y="879.3" class="s" fill="#8fa7ba">BESTAND · letztes Aufgebot &amp; Endsieg</text>
+</g>
+<line x1="48" y1="946" x2="1452" y2="946" stroke="#203443" stroke-width="1"/>
+<line x1="48" y1="964" x2="74" y2="964" stroke="#5c8fc7" stroke-width="2" /><text x="82" y="968" class="legend">bestand / bestehender Fluss</text><line x1="278" y1="964" x2="304" y2="964" stroke="#d4a548" stroke-width="2" /><text x="312" y="968" class="legend">neu / neuer Fluss</text><line x1="508" y1="964" x2="534" y2="964" stroke="#d4a548" stroke-width="2" stroke-dasharray="6 5"/><text x="542" y="968" class="legend">ASYNC / optional</text>
+<text x="1452" y="968" text-anchor="end" class="footer">Konzeptboard · Zielkorridor: 215–225 reale Fokusse + 28 OKW-Karten</text>
+</svg>
+    </div>
+    <div class="boardmeta"><span>Modulboard C · Fünf Zeitebenen, alternierende Seitenarme, kompakte Breite.</span><a href="variante_c_tiefenachse.svg">SVG in voller Größe öffnen</a></div>
+  </div>
+  <div class="notes">
+    <div class="card">
+      <div class="note-title">Aufbau & asynchrone Pfade</div>
+      <ul class="clean">
+        <li><strong>Tiefenachse:</strong> neuer Root <span class="mono">GER_machtuebernahme</span> → <span class="mono">GER_aufruestung_1936</span> → Reichsreform → <span class="mono">GER_kriegskabinett</span> → <span class="mono">GER_kriegswende</span> → bestehende Endsieg-Pfade.</li>
+        <li><strong>Seitenarme:</strong> unten links/rechts wechseln sich Parteistaat/BOP, Rhineland/Revision, Vierjahresplan/MEFO, OKW-Berater, Reichsreform-Pfade, Totaler Krieg/Ostkrieg, Wunderwaffen/Heimatfront ab.</li>
+        <li><strong>Asynchron:</strong> MEFO-Krise und die drei Reformpfade bleiben optionale Seitenmodule; die Tiefenachse bleibt auch ohne sie begehbar.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Neue Inhalte</div>
+      <ul class="clean teal">
+        <li>Fünf schlanke Achsen-Gates (Arbeitstitel: <span class="mono">GER_machtuebernahme</span>, <span class="mono">GER_aufruestung_1936</span>, <span class="mono">GER_reichsreform_konferenz</span>, <span class="mono">GER_kriegskabinett</span>, <span class="mono">GER_kriegswende</span>).</li>
+        <li>Gekürzte Reichsreform- und MEFO-Module; kleine Heimatfront-Erweiterung (<span class="mono">GER_kriegshilfsdienst</span>).</li>
+        <li>Keine großen neuen Nebenflächen; der Fokus liegt auf Verdichtung und Lesbarkeit.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="note-title">Systeme & Mechaniken</div>
+      <ul class="clean blue">
+        <li>Die wenigsten neuen Events (2–3) und Decisions (4–6); BOP-, MEFO- und OKW-Systeme werden über die vorhandenen Fokusse und bestehende Kategorien eingebunden.</li>
+        <li>Ein neues Inlay für den OKW-Kartenstapel, 6 Bypässe, Suchfilter und Custom-Tooltips als Basispaket.</li>
+        <li>Ideal, wenn der Baum schnell aufgeräumt und „entfinselt“ werden soll, bevor neue Großmodule entstehen.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px"><span class="tag gold">Stärke</span> schnellste Umsetzung, sehr gute Lesbarkeit, geringes Risiko für Koordinatenkollisionen. <span class="tag">Schwäche</span> weniger BFFU-Optik; die neuen Inhalte bleiben bewusst schlank.</p>
+</section>
+
+<section id="vergleich">
+  <div class="divider"></div>
+  <h2>Vergleich &amp; Empfehlung</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Kriterium</th><th>A · Triptychon</th><th>B · Doppelkern &amp; Hub</th><th>C · Tiefenachse</th></tr></thead>
+      <tbody>
+        <tr><td>Leitbild</td><td>BFFU-Hybrid mit klarem Einstieg</td><td>maximale BFFU-DNA, zwei Startachsen</td><td>OAK-Tiefe, kompakt und stringent</td></tr>
+        <tr><td>Startpunkte</td><td class="num">1 neuer Root, 4 Flügel</td><td class="num">2 neue Kerne + Hub</td><td class="num">1 Root, 1 Achse</td></tr>
+        <tr><td>Neue Fokusse (Ziel)</td><td class="num">+25–33</td><td class="num">+52–65</td><td class="num">+12–22</td></tr>
+        <tr><td>Neue Gesamtzahl (real)</td><td class="num">228–236</td><td class="num">255–268</td><td class="num">215–225</td></tr>
+        <tr><td>Layout</td><td>breit, vier Flügel, mittlere Tiefe</td><td>sehr breit, zwei Kerne, Theaterfächer</td><td>schmal, tief, alternierende Seitenarme</td></tr>
+        <tr><td>Asynchrone Module</td><td>Reichsreform, MEFO-Krise, Kriegswende + optionale Inseln</td><td>zusätzlich Kriegskabinett, 4 Theaterstäbe, Heimatfront</td><td>Reichsreform, MEFO-Krise, Kriegswende</td></tr>
+        <tr><td>Neue Events</td><td class="num">3–4</td><td class="num">5–6</td><td class="num">2–3</td></tr>
+        <tr><td>Neue Decisions</td><td class="num">~8–10</td><td class="num">~14–16</td><td class="num">4–6</td></tr>
+        <tr><td>Neue Inlays</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+        <tr><td>Aufwand</td><td>mittel, 2–3 Etappen</td><td>hoch, 4–5 Etappen</td><td>niedrig–mittel, 1–2 Etappen</td></tr>
+        <tr><td>Risiko</td><td>überschaubar</td><td>hoch (Umfang, Balancing, Events)</td><td>gering</td></tr>
+        <tr><td>Empfehlung</td><td><strong>★ erste Wahl</strong></td><td>für „mehr ist mehr“</td><td>für schnellen, sauberen Umbau</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <h3>Meine Empfehlung: Variante A, mit B-Erweiterung als Option</h3>
+    <p>Variante A liefert das beste Verhältnis aus sichtbarer BFFU-Ästhetik, Erhalt des Bestands und Umsetzungsrisiko. Sie verbindet die vier Inseln mit einem einzigen, sofort verständlichen Einstieg und führt mit Reichsreform, MEFO-Krise und Kriegswende drei echte asynchrone Module ein. Wenn du den maximalen BFFU-Charakter willst, ist B die konsequente Steigerung. Der pragmatische Weg: erst A umsetzen, dann die Theaterstäbe und den Heimatfront-Zweig aus B nachrüsten.</p>
+  </div>
+  <div class="twocol">
+    <div class="card">
+      <h3>Umsetzungsleitplanken</h3>
+      <ul class="clean teal">
+        <li><strong>Bestand schützen:</strong> alle 203 Fokus-IDs und 28 OKW-Karten bleiben; keine Löschungen, keine Umbenennungen. Events/Decisions/Modifier-Referenzen bleiben gültig.</li>
+        <li><strong>Keine neuen Grafiken:</strong> ausschließlich verifizierte LFR-/Vanilla-Sprites; neue Fokusse nutzen die vorhandenen Icon-Familien. Die SVG-Boards sind Dokumentation, keine Spielassets.</li>
+        <li><strong>Immer EN + DE:</strong> jede neue Fokus-, Event-, Decision-, Ideen- und Tooltip-Zeile in beiden Sprachen, UTF-8 mit BOM; keine rohen Keys.</li>
+        <li><strong>Koordinaten &amp; IDs:</strong> relative_position_id für neue Seitenarme, Kollisionsprüfung, initial_show_position auf den neuen Root; neue Event-IDs ab <span class="mono">lfr_ger.43</span>.</li>
+        <li><strong>Validierung:</strong> Focus-Overlap-Check, Sprite-/Shine-Prüfung, Loc-Vollständigkeit, error.log, Test mit neuem Spielstand – nicht nur Hot-Reload.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Was ich als Nächstes brauche</h3>
+      <p>Die Studie ändert bewusst keine aktiven Spieledateien – der Germany-Baum wird parallel bearbeitet und du wolltest zuerst die Versionen sehen.</p>
+      <p><strong>Wähle A, B oder C</strong> (oder „A + B-Theater“). Dann setze ich die gewählte Variante schrittweise um: neue Roots/Gates, Koordinaten-Relayout, neue Fokus-Module, Events/Decisions, EN/DE-Lokalisierung, Validierung und selektiver Commit/Push.</p>
+      <div class="pillrow"><span class="pill new">A · Triptychon</span><span class="pill">B · Doppelkern</span><span class="pill">C · Tiefenachse</span><span class="pill">A + B-Theater</span></div>
+      <p class="small" style="margin-top:14px">Alle vorgeschlagenen Arbeits-IDs wurden gegen die 231 vorhandenen GER-Fokusse geprüft und sind frei. Die Boards sind Konzeptdiagramme; die konkrete Koordinatenbelegung wird bei der Umsetzung neu berechnet.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="topnote">
+      <div>LFR · Germany Focus Tree · Designstudie · Stand 15.12.2026 · Analyse: BFFU 2, BFFU-DEV, Hearts of Oak 2, aktueller LFR-Arbeitsstand</div>
+      <div><a href="KONZEPT.md">Textfassung (Markdown)</a> · <a href="ist_zustand.svg">Ist-Zustand als SVG</a></div>
+    </div>
+    <p style="margin-top:14px">Die Boards verwenden bewusst keine neuen Spielgrafiken. Farben, Kästen und Pfeile sind reine SVG-Dokumentation; die spätere Umsetzung nutzt ausschließlich die vorhandenen Sprite-Namen aus <span class="mono">interface/*.gfx</span>.</p>
+  </div>
+</footer>
+</body>
+</html>
