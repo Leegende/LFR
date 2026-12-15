@@ -1,7 +1,7 @@
 # LFR HOI4 – Projekt- & KI-Leitregeln
 
 ## 1. Projekt-Kontext & Feste Pfade (nicht neu suchen)
-- **Projekt**: HOI4 `1.20.*` Total-Conversion-Map-Mod **LFR** (`replace_path`-Isolation, reine Europa-Karte).
+- **Projekt**: HOI4 `1.20.*` TFB-/BFFU-like Total-Conversion-Map-Mod **LFR** (`replace_path`-Isolation, reine Europa-Karte).
 - **19 Spiel-Tags**: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPD`, `SPR`, `SWE`, `UAC`, `YUG` (+ dynamische Tags `D01`–`D20`).
 - **Kartenumfang**: `17.122+` Provinzen, `578+` States, `112` Strategic Regions (`4096×3072`).
 - **Feste Pfade**:
@@ -14,6 +14,7 @@
   - Lokale CLI-Tools: `rg`, `fd`, `gh`, `uv`, `jq`, `just`, `delta`, `difft`, `magick`, `ffmpeg`, `pwsh`, `texconv`, `cwtools_cli` (`~/.lfr-tools/bin/`)
 
 ## 2. Verbindliche Regeln (ohne Ausnahme)
+- **TFB-/BFFU-Design- & Balance-Standard**: LFR ist ein **TFB-/BFFU-like Mod** (`BFFU-DEV` / `BFFU 2` [`3765324616`] / `TFB` [`2559317737`]). Für Einheiten-Stats (`combat_width`, `max_organisation`, `max_strength`, `need`, `manpower`, `supply_consumption`, `supply_consumption_factor`, Terrain-Modifikatoren, `group = artillery`), Equipment-Werte, Doktrinen und Balance gelten **unskalierte BFFU-/TFB-Werte** — niemals Vanilla-HOI4-Standardwerte verwenden oder eigenmächtig runterskalieren. Bei Übernahmen aus BFFU/TFB ausschließlich IDs/Archetypes/Categories sowie `dense_urban` → `metropolis` auf LFR-Vokabular mappen.
 - **Aktive Dateien direkt bearbeiten**: Niemals `*_fixed`, `*_backup` oder `*_new` im Repo belassen.
 - **Keine neuen Grafiken ohne Auftrag**: Keine neuen `.dds`/`.png`/`.tga` erstellen, sofern nicht explizit verlangt; Sprites vorab per `lfr_quick_check.py --find-sprite` prüfen.
 - **Verifiziertes Vokabular**: Modifikatoren, Subunits (`common/units/*.txt`), Categories (`common/unit_tags/00_categories.txt`) und Terrains (`common/terrain/00_terrain.txt`) vor Verwendung per `lfr_quick_check.py --check-mod` verifizieren — niemals raten (ungültige Keys verwirft HOI4 lautlos).

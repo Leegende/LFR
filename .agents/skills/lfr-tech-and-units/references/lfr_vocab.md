@@ -5,6 +5,7 @@
 - `motorized = { ... }` -> nutze `motorised` oder `category_motorised`
 - `mechanized = { ... }` -> nutze `mechanised` oder `category_mechanised`
 - `urban = { ... }` -> nutze `town`, `metropolis` und `urban_terrain`
+- `dense_urban` -> nutze `metropolis`
 
 ## Gültige LFR-Subunits (`common/units/*.txt`)
 - **Infanterie / Spezialkräfte**: `infantry_battalion`, `light_infantry_battalion`, `motorised`, `mechanised`, `cavalry_battalion`, `camelry_battalion`, `elephants_battalion`, `mountaineer_battalion`, `marine_battalion`, `ranger_battalion`, `shocktrooper_battalion`, `sturmtruppe_battalion`, `amtrac`, `amtrac_marine`, `amtrac_mountaineer`, `amtrac_ranger`, `amtrac_shocktrooper`, `amtrac_sturmtruppe`, `blackshirt_assault_regimental`, `commandos_regimental`, `converts_battalion`, `sniper_regimental`
@@ -13,7 +14,7 @@
 - **Air**: `fighter`, `heavy_fighter`, `jet_fighter`, `cas`, `fighter_bomber`, `tac_bomber`, `jet_tac_bomber`, `strat_bomber`, `transport_plane`
 
 ## Gültige LFR-Terrains (`common/terrain/00_terrain.txt` + Kampf-Terrains)
-`plains`, `forest`, `hills`, `mountain`, `jungle`, `marsh`, `desert`, `deep_desert`, `desert_mountain`, `town`, `metropolis`, `urban_terrain`, `safari`, `safari_desert`, `amphibious`, `river`, `fort`, `night`
+`plains`, `forest`, `hills`, `mountain`, `rock`, `jungle`, `marsh`, `desert`, `deep_desert`, `desert_mountain`, `town`, `metropolis`, `urban_terrain`, `safari`, `safari_desert`, `amphibious`, `river`, `fort`, `night`
 
 ## Häufige geprüfte Modifikatoren (gegen Vanilla + LFR)
 - **Tech-Root / Armee**: `supply_consumption_factor`, `attrition`, `winter_attrition_factor`, `heat_attrition_factor`, `truck_attrition_factor`, `dig_in_speed_factor`, `max_dig_in`, `out_of_supply_factor`, `equipment_capture_factor`, `coordination_bonus`, `initiative_factor`, `land_reinforce_rate`, `org_loss_when_moving`, `army_attack_factor`, `army_defence_factor`, `breakthrough_factor`, `land_night_attack`

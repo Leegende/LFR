@@ -8,6 +8,10 @@ description: >-
 
 # LFR Tech-Tree & Units Workflow
 
+## 0. TFB-/BFFU-Standard (verbindlich)
+- LFR ist ein **TFB-/BFFU-like Mod**. Einheiten-Stats, Combat Widths (Line Art/AT/AA = `1`, SPG/TD = `2`, Infanterie/Panzer = `2`), `group = artillery` (inkl. mot/SPG/TD), Equipment-Tier-Werte und Terrain-Modifikatoren werden **unskaliert** aus `BFFU-DEV` / `BFFU 2 (3765324616)` übernommen — niemals Vanilla-Defaults verwenden.
+- Bei Übernahmen aus BFFU/TFB ausschließlich LFR-Subunit-IDs, LFR-Equipment-Archetypes (`*_archetype`), LFR-Categories (`common/unit_tags/00_categories.txt`) und LFR-Terrains (`dense_urban` → `metropolis`) beibehalten bzw. mappen.
+
 ## 1. Verbindliches LFR-Vokabular (verhindert lautlose Engine-Drops)
 - **Niemals** Vanilla-Namen raten (`infantry = {`, `motorized = {`, `urban = {` sind in LFR ungültig!).
 - Exakte LFR-Subunits, Categories und Terrains stehen in [references/lfr_vocab.md](references/lfr_vocab.md).
