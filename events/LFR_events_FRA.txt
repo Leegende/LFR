@@ -394,7 +394,7 @@ country_event = {
 	option = {
 		name = lfr_fra.15.a
 		ai_chance = { base = 55 }
-		add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis amount = 60 producer = FRA }
+		add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 60 producer = FRA }
 		mio:FRA_somua_organization = { add_mio_funds = 400 }
 		custom_effect_tooltip = fra_army_tt
 		add_to_variable = { fra_a_tspd = 0.05 tooltip = army_armor_speed_factor_tt }
@@ -402,7 +402,15 @@ country_event = {
 	option = {
 		name = lfr_fra.15.b
 		ai_chance = { base = 45 }
-		add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis amount = 45 producer = FRA }
+		if = {
+			limit = { has_tech = fra_heavy_tank_char_b1_chassis_technology }
+			hidden_effect = { fra_ensure_char_b1_variant = yes }
+			add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis variant_name = "Char B1 bis" amount = 45 producer = FRA }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = heavy_tank_char_c2_chassis variant_name = "Char 2C" amount = 45 producer = FRA }
+			add_tech_bonus = { name = FRA_char_b1_trials bonus = 1.0 uses = 1 category = cat_heavy_armor }
+		}
 		mio:FRA_renault_organization = { add_mio_funds = 400 }
 		custom_effect_tooltip = fra_army_tt
 		add_to_variable = { fra_a_tdef = 0.06 tooltip = army_armor_defence_factor_tt }
@@ -420,7 +428,15 @@ country_event = {
 		name = lfr_fra.16.a
 		ai_chance = { base = 55 }
 		add_command_power = 30
-		add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis amount = 35 producer = FRA }
+		if = {
+			limit = { has_tech = fra_heavy_tank_char_b1_chassis_technology }
+			hidden_effect = { fra_ensure_char_b1_variant = yes }
+			add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis variant_name = "Char B1 bis" amount = 35 producer = FRA }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = heavy_tank_char_c2_chassis variant_name = "Char 2C" amount = 35 producer = FRA }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FRA }
+		}
 		custom_effect_tooltip = fra_army_tt
 		add_to_variable = { fra_a_tatk = 0.05 tooltip = army_armor_attack_factor_tt }
 		add_to_variable = { fra_a_brk = 0.04 tooltip = breakthrough_factor_tt }
@@ -504,13 +520,21 @@ country_event = {
 		set_country_flag = fra_union_sacree_done
 		fra_premier_degaulle = yes
 		if = {
-			limit = { NOT = { has_country_flag = fra_gold_shipped } }
+			limit = {
+				NOT = { has_country_flag = fra_gold_shipped }
+				check_variable = { fra_gold > 1200 }
+			}
 			set_variable = { fra_gold = 1200 }
 		}
 		set_variable = { fra_unrest = 0 }
 		add_to_variable = { fra_network = 25 tooltip = fra_net_tt }
 		if = {
-			limit = { has_completed_focus = FRA_algiers_arsenal_redoubt }
+			limit = {
+				OR = {
+					has_completed_focus = FRA_algiers_arsenal_redoubt
+					has_country_flag = fra_algiers_redoubt_done
+				}
+			}
 			add_manpower = 150000
 			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = FRA }
 			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 200 producer = FRA }

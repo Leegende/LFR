@@ -116,7 +116,10 @@ focus_tree = {
 			}
 			add_manpower = 120000
 			add_to_variable = { fra_gold = 350 tooltip = fra_gold_tt }
-			hidden_effect = { fra_refresh = yes }
+			hidden_effect = {
+				set_country_flag = fra_gqg_dir_7_unlocked
+				fra_refresh = yes
+			}
 		}
 	}
 	focus = {
@@ -146,7 +149,8 @@ focus_tree = {
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 1500 producer = FRA }
-			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis amount = 60 producer = FRA }
+			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 60 producer = FRA }
+			mio:FRA_citroen_panhard_organization = { add_mio_funds = 400 }
 			custom_effect_tooltip = fra_army_tt
 			add_to_variable = { fra_a_spd = 0.08 tooltip = army_speed_factor_tt }
 			add_to_variable = { fra_a_atk = 0.06 tooltip = army_attack_factor_tt }
@@ -377,7 +381,8 @@ focus_tree = {
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			fra_spawn_2e_db_leclerc = yes
-			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis amount = 100 producer = FRA }
+			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 100 producer = FRA }
+			mio:FRA_somua_organization = { add_mio_funds = 500 }
 			custom_effect_tooltip = fra_army_tt
 			add_to_variable = { fra_a_tatk = 0.08 tooltip = army_armor_attack_factor_tt }
 			add_to_variable = { fra_a_tspd = 0.08 tooltip = army_armor_speed_factor_tt }
@@ -492,6 +497,7 @@ focus_tree = {
 			add_manpower = 150000
 			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 6000 producer = FRA }
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 150 producer = FRA }
+			mio:FRA_mas_organization = { add_mio_funds = 500 }
 			add_to_variable = { fra_network = 25 tooltip = fra_net_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
@@ -523,6 +529,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { base = 10 }
 		completion_reward = {
+			hidden_effect = { set_country_flag = fra_gqg_dir_8_unlocked }
 			custom_effect_tooltip = FRA_gqg_dir_8_unlock_tt
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 2000 producer = FRA }
 			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 180 producer = FRA }
@@ -541,8 +548,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { base = 10 }
 		completion_reward = {
+			hidden_effect = { set_country_flag = fra_gqg_dir_9_unlocked }
 			add_timed_idea = { idea = fra_gqg_dir_9_paris_idea days = 120 }
-			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis amount = 80 producer = FRA }
+			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 80 producer = FRA }
 			custom_effect_tooltip = fra_army_tt
 			add_to_variable = { fra_a_coreatk = 0.10 tooltip = army_core_attack_factor_tt }
 		}
@@ -640,9 +648,34 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { base = 10 }
 		completion_reward = {
+			hidden_effect = { set_country_flag = fra_gqg_dir_10_unlocked }
 			custom_effect_tooltip = FRA_gqg_dir_10_unlock_tt
-			add_equipment_to_stockpile = { type = heavy_tank_arl_44_chassis amount = 60 producer = FRA }
-			add_equipment_to_stockpile = { type = medium_tank_somua_s40_chassis amount = 80 producer = FRA }
+			if = {
+				limit = { has_tech = fra_heavy_tank_arl_44_chassis_technology }
+				hidden_effect = { fra_ensure_arl_44_variant = yes }
+				add_equipment_to_stockpile = { type = heavy_tank_arl_44_chassis variant_name = "ARL 44" amount = 60 producer = FRA }
+			}
+			else_if = {
+				limit = { has_tech = fra_heavy_tank_char_b1_chassis_technology }
+				hidden_effect = { fra_ensure_char_b1_variant = yes }
+				add_equipment_to_stockpile = { type = heavy_tank_char_b1_chassis variant_name = "Char B1 bis" amount = 60 producer = FRA }
+				mio:FRA_renault_organization = { add_mio_funds = 400 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = heavy_tank_char_c2_chassis variant_name = "Char 2C" amount = 60 producer = FRA }
+				add_tech_bonus = { name = FRA_ff_rhin_et_danube bonus = 1.0 uses = 1 category = cat_heavy_armor }
+				mio:FRA_renault_organization = { add_mio_funds = 400 }
+			}
+			if = {
+				limit = { has_tech = fra_medium_tank_somua_s40_chassis_technology }
+				hidden_effect = { fra_ensure_somua_s40_variant = yes }
+				add_equipment_to_stockpile = { type = medium_tank_somua_s40_chassis variant_name = "SOMUA S40" amount = 80 producer = FRA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 80 producer = FRA }
+				add_tech_bonus = { name = FRA_ff_rhin_et_danube bonus = 1.0 uses = 1 category = cat_medium_armor }
+				mio:FRA_somua_organization = { add_mio_funds = 400 }
+			}
 			custom_effect_tooltip = fra_army_tt
 			add_to_variable = { fra_a_brk = 0.05 tooltip = breakthrough_factor_tt }
 			add_to_variable = { fra_a_river = -0.10 tooltip = fra_river_crossing_tt }

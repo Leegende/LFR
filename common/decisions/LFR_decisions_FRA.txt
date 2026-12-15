@@ -37,9 +37,17 @@ FRA_republic_category = {
 	FRA_dec_decree = {
 		icon = lfr_fra_political_address
 		allowed = { original_tag = FRA }
+		visible = { check_variable = { fra_decree_uses < 3 } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_trig_decree_cap_tt
+				check_variable = { fra_decree_uses < 3 }
+			}
+		}
 		cost = 50
 		days_re_enable = 180
 		complete_effect = {
+			add_to_variable = { fra_decree_uses = 1 tooltip = fra_decree_uses_tt }
 			add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
 			hidden_effect = { fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
@@ -136,10 +144,18 @@ FRA_bank_category = {
 	FRA_dec_machine_tools = {
 		icon = lfr_fra_industry
 		allowed = { original_tag = FRA }
+		visible = { check_variable = { fra_machine_tools_uses < 3 } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_trig_machine_tools_cap_tt
+				check_variable = { fra_machine_tools_uses < 3 }
+			}
+		}
 		custom_cost_trigger = { check_variable = { fra_gold > 349 } }
 		custom_cost_text = fra_cost_gold_350
 		days_re_enable = 180
 		complete_effect = {
+			add_to_variable = { fra_machine_tools_uses = 1 tooltip = fra_machine_tools_uses_tt }
 			hidden_effect = { add_to_variable = { fra_gold = -350 } fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
 			add_to_variable = { fra_e_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
