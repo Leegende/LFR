@@ -19,6 +19,7 @@ description: >-
 ## 2. Design-, Layout- & Balance-Regeln
 - **Fokus-Layout**: Asymmetrischer BFFU2/OAK2-Stil (Waben-/Diamant-Ästhetik, Seitenäste). Mindestabstand auf derselben `y`-Zeile: `dx >= 2`. Keine blockierten Mutex-Pfeile oder sich kreuzende Linien.
 - **Keine Flavor-Descriptions (`*_desc`)**: Keine `*_desc`-Fließtexte für Fokusse, Decisions, Decision-Categories, Ideas, Concerns, Dynamic Modifiers, Raids oder Special Projects anlegen (bei Vanilla-Fallbacks oder expliziten Skript-`description =`-Keys `""` in `replace/` bzw. Loc setzen). Fokus-Tooltips bleiben über `interface/nationalfocusview.gui` ohne `desc`-Box.
+- **Events immer zuerst in `completion_reward`**: Sichtbare Event-Aufrufe (`country_event` / `news_event` inkl. direkt zugehörigem `custom_effect_tooltip = *_event_tt` sowie konditionale Event-`if`/`else`-Blöcke) stehen in Fokus-`completion_reward`-Blöcken immer ganz oben an erster Stelle (Ausnahme: unsichtbare `hidden_effect = { news_event = ... }`, die erst nach Karten-/State-Effekten feuern).
 - **Wirtschaft & Balance (Reine Europa-Karte)**:
   - Es gibt keine außereuropäischen Ressourcen-Regionen; Gummi kommt primär über Kolonien/Raffinerien.
   - Nennt der Nutzer **BFFU** oder **FFU** als Vorlage, Werte **unskaliert** übernehmen (niemals eigenmächtig auf Vanilla-Maßstab runterrechnen). Referenz-Pfade stehen in `AGENTS.md`.
