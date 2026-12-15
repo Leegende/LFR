@@ -1,6 +1,6 @@
 ###########################################################################
 # LFR - Italy (ITA) Flagship Focus Tree — Impero del Mediterraneo
-# 251 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
+# 252 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
 # 5 Original HOI4 1.20 Italian Systems:
 #   1. Gran Consiglio & The Four Pillars Inlay (Casa Savoia/PNF/IRI/Comando Supremo)
 #   2. Fabbriguerra Live Production Console Inlay (4 Live Directives + 8 IRI Contracts)
@@ -943,6 +943,7 @@ focus_tree = {
 		cost = 14
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_palazzo_chigi }
+		mutually_exclusive = { focus = ita_rome_protocols }
 		bypass = {
 			OR = {
 				NOT = { country_exists = GER }
@@ -965,6 +966,10 @@ focus_tree = {
 				add_opinion_modifier = { target = GER modifier = ita_larp_rome_berlin_axis_op }
 				GER = { add_opinion_modifier = { target = ITA modifier = ita_larp_rome_berlin_axis_op } }
 			}
+					ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_war_support = 0.04 tooltip = war_support_factor_tt }
+			add_to_variable = { ita_reg_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { ita_reg_stability = -0.04 tooltip = stability_factor_tt }
 		}
 	}
 
@@ -976,6 +981,7 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_palazzo_chigi }
+		mutually_exclusive = { focus = ita_rome_berlin_axis }
 		ai_will_do = {
 			factor = 12
 		}
@@ -989,6 +995,12 @@ focus_tree = {
 				limit = { OR = { tag = HUN tag = ROM tag = BUL } exists = yes NOT = { has_war_with = ITA } }
 				add_opinion_modifier = { target = ITA modifier = ita_larp_danubian_guarantees_op }
 			}
+					ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_stability = 0.05 tooltip = stability_factor_tt }
+			add_to_variable = { ita_reg_pp_factor = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { ita_reg_war_support = -0.02 tooltip = war_support_factor_tt }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_resources = 0.05 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1105,8 +1117,7 @@ focus_tree = {
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_rome_berlin_axis }
-		prerequisite = { focus = ita_rome_protocols }
+		prerequisite = { focus = ita_rome_berlin_axis focus = ita_rome_protocols }
 		ai_will_do = {
 			factor = 11
 		}
@@ -1250,7 +1261,6 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_pact_of_steel }
-		prerequisite = { focus = ita_brenner_accord }
 		ai_will_do = {
 			factor = 10
 		}
@@ -1270,7 +1280,6 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_brenner_accord }
 		prerequisite = { focus = ita_danube_oil_accord }
 		ai_will_do = {
 			factor = 14
@@ -1291,8 +1300,7 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_danube_oil_accord }
-		prerequisite = { focus = ita_tirana_bases }
+		prerequisite = { focus = ita_danube_oil_accord focus = ita_tirana_bases }
 		ai_will_do = {
 			factor = 10
 		}
@@ -1335,8 +1343,7 @@ focus_tree = {
 		y = 5
 		cost = 14
 		search_filters = { FOCUS_FILTER_ANNEXATION }
-		prerequisite = { focus = ita_iberian_mineral_pact }
-		prerequisite = { focus = ita_german_tech_mission }
+		prerequisite = { focus = ita_iberian_mineral_pact focus = ita_german_tech_mission }
 		bypass = {
 			OR = {
 				controls_state = 166
@@ -1370,8 +1377,7 @@ focus_tree = {
 		y = 5
 		cost = 14
 		search_filters = { FOCUS_FILTER_ANNEXATION }
-		prerequisite = { focus = ita_axis_propaganda_ex }
-		prerequisite = { focus = ita_joint_med_staff }
+		prerequisite = { focus = ita_axis_propaganda_ex focus = ita_joint_med_staff }
 		prerequisite = { focus = ita_bulgarian_accord }
 		bypass = {
 			OR = {
@@ -1490,6 +1496,9 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				add_resource = { type = aluminium amount = 80 }
 			}
+					ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_compliance = 0.06 tooltip = compliance_growth_tt }
+			add_to_variable = { ita_reg_garrison = 0.05 tooltip = ita_larp_garrison_tt }
 		}
 	}
 
@@ -1512,6 +1521,8 @@ focus_tree = {
 			131 = { add_resource = { type = chromium amount = 120 } }
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_garrison = -0.10 tooltip = ita_larp_garrison_tt }
+					add_to_variable = { ita_reg_non_core_manpower = 0.15 tooltip = ita_larp_non_core_manpower_tt }
+			add_to_variable = { ita_reg_compliance = -0.04 tooltip = compliance_growth_tt }
 		}
 	}
 
@@ -1634,6 +1645,8 @@ focus_tree = {
 			add_stability = 0.08
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_factory_output = 0.02 tooltip = industrial_capacity_factory_tt }
+					ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_non_core_manpower = -0.08 tooltip = ita_larp_non_core_manpower_tt }
 		}
 	}
 
@@ -1664,6 +1677,8 @@ focus_tree = {
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_garrison = -0.10 tooltip = ita_larp_garrison_tt }
 			add_to_variable = { ita_reg_compliance = 0.08 tooltip = compliance_growth_tt }
+					add_to_variable = { ita_reg_non_core_manpower = 0.20 tooltip = ita_larp_non_core_manpower_tt }
+			add_to_variable = { ita_reg_stability = -0.04 tooltip = stability_factor_tt }
 		}
 	}
 
@@ -1759,11 +1774,11 @@ focus_tree = {
 	focus = {
 		id = ita_quota_90_review
 		icon = GFX_focus_generic_monetary_union
-		x = 27
-		y = 1
+		x = 26
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_denounce_sanctions }
+		prerequisite = { focus = ita_deregulate_triangle }
 		ai_will_do = {
 			factor = 16
 		}
@@ -1778,7 +1793,7 @@ focus_tree = {
 	focus = {
 		id = ita_iri_permanent
 		icon = GFX_focus_ITA_northern_industry
-		x = 29
+		x = 32
 		y = 1
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1788,12 +1803,18 @@ focus_tree = {
 			factor = 16
 		}
 		completion_reward = {
+			add_ideas = limited_exports
 			106 = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_civ_speed = 0.08 tooltip = ita_larp_civ_speed_tt }
+			add_to_variable = { ita_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+			add_to_variable = { ita_eco_synth_speed = 0.10 tooltip = ita_larp_synth_speed_tt }
+			add_to_variable = { ita_eco_mil_speed = 0.08 tooltip = ita_larp_mil_speed_tt }
+			add_to_variable = { ita_eco_factory_output = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { ita_eco_consumer_goods = 0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ita_eco_civ_speed = -0.04 tooltip = ita_larp_civ_speed_tt }
 			hidden_effect = {
 				set_country_flag = ita_larp_iri_contracts_unlocked
 				set_country_flag = ita_larp_beneduce_unlocked
@@ -1806,7 +1827,7 @@ focus_tree = {
 	focus = {
 		id = ita_deregulate_triangle
 		icon = GFX_focus_generic_the_giant_wakes
-		x = 31
+		x = 28
 		y = 1
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1829,8 +1850,12 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_consumer_goods = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ita_eco_consumer_goods = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ita_eco_civ_speed = 0.08 tooltip = ita_larp_civ_speed_tt }
+			add_to_variable = { ita_eco_trade_law_cost = -0.50 tooltip = ita_larp_trade_law_cost_tt }
 			add_to_variable = { ita_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { ita_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { ita_eco_resources = -0.05 tooltip = local_resources_factor_tt }
 			hidden_effect = {
 				set_country_flag = ita_larp_iri_contracts_unlocked
 				set_country_flag = ita_larp_beneduce_unlocked
@@ -1843,11 +1868,11 @@ focus_tree = {
 	focus = {
 		id = ita_autarchia_mineral
 		icon = GFX_focus_generic_mining_industry
-		x = 33
-		y = 1
+		x = 34
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_denounce_sanctions }
+		prerequisite = { focus = ita_iri_permanent }
 		ai_will_do = {
 			factor = 15
 		}
@@ -1862,7 +1887,7 @@ focus_tree = {
 		id = ita_devaluate_lira
 		icon = GFX_focus_ITA_devaluate_the_lire
 		x = 24
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_quota_90_review }
@@ -1886,7 +1911,7 @@ focus_tree = {
 		id = ita_banking_law_1936
 		icon = GFX_focus_generic_economic_recovery
 		x = 26
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_quota_90_review }
@@ -1906,7 +1931,7 @@ focus_tree = {
 		id = ita_snia_viscosa
 		icon = GFX_focus_generic_industry_2
 		x = 28
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_quota_90_review }
@@ -1920,18 +1945,19 @@ focus_tree = {
 			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
+					107 = { add_resource = { type = rubber amount = 16 } }
+			add_to_variable = { ita_eco_synth_speed = 0.04 tooltip = ita_larp_synth_speed_tt }
 		}
 	}
 
 	focus = {
 		id = ita_industrial_triangle
 		icon = GFX_focus_ITA_northern_industry
-		x = 30
+		x = 31
 		y = 2
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_iri_permanent }
-		mutually_exclusive = { focus = ita_mezzogiorno_drive }
 		ai_will_do = {
 			factor = 15
 		}
@@ -1957,12 +1983,11 @@ focus_tree = {
 	focus = {
 		id = ita_mezzogiorno_drive
 		icon = GFX_focus_ITA_southern_industry
-		x = 32
+		x = 29
 		y = 2
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_deregulate_triangle }
-		mutually_exclusive = { focus = ita_industrial_triangle }
 		ai_will_do = {
 			factor = 12
 		}
@@ -1989,7 +2014,7 @@ focus_tree = {
 		id = ita_terni_steelworks
 		icon = GFX_focus_generic_steel
 		x = 34
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_autarchia_mineral }
@@ -2016,7 +2041,7 @@ focus_tree = {
 		id = ita_montecatini_alum
 		icon = GFX_focus_generic_aluminum
 		x = 36
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_autarchia_mineral }
@@ -2042,7 +2067,7 @@ focus_tree = {
 		id = ita_autostrade_network
 		icon = GFX_focus_generic_truck
 		x = 24
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_devaluate_lira }
@@ -2063,7 +2088,7 @@ focus_tree = {
 		id = ita_ferrovie_stato
 		icon = GFX_focus_generic_railroad
 		x = 26
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_banking_law_1936 }
@@ -2081,7 +2106,7 @@ focus_tree = {
 		id = ita_apulian_aqueduct
 		icon = GFX_focus_generic_hydroelectric_energy
 		x = 28
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_snia_viscosa }
@@ -2105,12 +2130,11 @@ focus_tree = {
 	focus = {
 		id = ita_fiat_ansaldo_reform
 		icon = GFX_focus_ITA_fiat_ansaldo_duopoly
-		x = 30
+		x = 32
 		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_industrial_triangle }
-		mutually_exclusive = { focus = ita_break_duopoly }
 		ai_will_do = {
 			factor = 14
 		}
@@ -2133,12 +2157,11 @@ focus_tree = {
 	focus = {
 		id = ita_break_duopoly
 		icon = GFX_focus_ITA_modernize_ansaldo_facilities
-		x = 32
+		x = 30
 		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_mezzogiorno_drive }
-		mutually_exclusive = { focus = ita_fiat_ansaldo_reform }
 		ai_will_do = {
 			factor = 14
 		}
@@ -2161,7 +2184,7 @@ focus_tree = {
 		id = ita_edison_alpine_dams
 		icon = GFX_focus_generic_hydroelectric_energy
 		x = 34
-		y = 3
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_terni_steelworks }
@@ -2190,7 +2213,7 @@ focus_tree = {
 		id = ita_anic_synthetic_oil
 		icon = GFX_focus_generic_rubber
 		x = 36
-		y = 3
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_montecatini_alum }
@@ -2216,7 +2239,7 @@ focus_tree = {
 		id = ita_foggia_granaries
 		icon = GFX_focus_generic_supply_line
 		x = 24
-		y = 4
+		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_autostrade_network }
@@ -2237,7 +2260,7 @@ focus_tree = {
 		id = ita_brescia_arsenals
 		icon = GFX_focus_generic_reorient_production
 		x = 26
-		y = 4
+		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_autostrade_network }
@@ -2260,7 +2283,7 @@ focus_tree = {
 		id = ita_italcementi_works
 		icon = GFX_goal_generic_fortify_city
 		x = 28
-		y = 4
+		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_ferrovie_stato }
@@ -2281,11 +2304,11 @@ focus_tree = {
 	focus = {
 		id = ita_fabbriguerra
 		icon = GFX_focus_generic_tank_assembly
-		x = 30
+		x = 31
 		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_fiat_ansaldo_reform focus = ita_break_duopoly }
+		prerequisite = { focus = ita_break_duopoly focus = ita_fiat_ansaldo_reform }
 		ai_will_do = {
 			factor = 18
 		}
@@ -2308,7 +2331,7 @@ focus_tree = {
 		id = ita_sardinian_mines
 		icon = GFX_focus_generic_steel
 		x = 34
-		y = 4
+		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_edison_alpine_dams }
@@ -2335,7 +2358,7 @@ focus_tree = {
 		id = ita_pirelli_rubber
 		icon = GFX_focus_generic_rubber
 		x = 36
-		y = 4
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_edison_alpine_dams }
@@ -2363,7 +2386,7 @@ focus_tree = {
 		id = ita_alfa_romeo_plants
 		icon = GFX_focus_ITA_redirect_alfa_romeo_production
 		x = 25
-		y = 5
+		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_foggia_granaries }
@@ -2389,7 +2412,7 @@ focus_tree = {
 		id = ita_ducati_electronics
 		icon = GFX_focus_generic_radio_communication
 		x = 27
-		y = 5
+		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_italcementi_works }
@@ -2408,7 +2431,7 @@ focus_tree = {
 	focus = {
 		id = ita_finsider_steel
 		icon = GFX_focus_generic_steel
-		x = 29
+		x = 30
 		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2438,7 +2461,7 @@ focus_tree = {
 	focus = {
 		id = ita_lancia_om_trucks
 		icon = GFX_focus_generic_truck
-		x = 31
+		x = 32
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -2464,7 +2487,7 @@ focus_tree = {
 		id = ita_azienda_carboni
 		icon = GFX_focus_generic_mining_industry
 		x = 34
-		y = 5
+		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_sardinian_mines }
@@ -2488,7 +2511,7 @@ focus_tree = {
 		id = ita_agip_refineries
 		icon = GFX_focus_generic_stockpile_fuel
 		x = 36
-		y = 5
+		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_pirelli_rubber }
@@ -2509,7 +2532,7 @@ focus_tree = {
 		id = ita_national_universities
 		icon = GFX_focus_research
 		x = 26
-		y = 6
+		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_alfa_romeo_plants }
@@ -2528,11 +2551,10 @@ focus_tree = {
 	focus = {
 		id = ita_trieste_polytechnic
 		icon = GFX_focus_research2
-		x = 28
+		x = 29
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_ducati_electronics }
 		prerequisite = { focus = ita_finsider_steel }
 		ai_will_do = {
 			factor = 12
@@ -2551,7 +2573,7 @@ focus_tree = {
 	focus = {
 		id = ita_economia_armata
 		icon = GFX_focus_generic_industrialists
-		x = 30
+		x = 31
 		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2578,12 +2600,11 @@ focus_tree = {
 	focus = {
 		id = ita_breda_foundries
 		icon = GFX_goal_generic_army_artillery2
-		x = 33
-		y = 6
+		x = 34
+		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_lancia_om_trucks }
-		prerequisite = { focus = ita_azienda_carboni }
+		prerequisite = { focus = ita_lancia_om_trucks focus = ita_azienda_carboni }
 		ai_will_do = {
 			factor = 14
 		}
@@ -2604,8 +2625,8 @@ focus_tree = {
 	focus = {
 		id = ita_synthetic_autarky
 		icon = GFX_focus_generic_rubber
-		x = 35
-		y = 6
+		x = 36
+		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_azienda_carboni }
@@ -2626,12 +2647,11 @@ focus_tree = {
 	focus = {
 		id = ita_cnr_council
 		icon = GFX_focus_generic_university_2
-		x = 27
-		y = 7
+		x = 28
+		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_national_universities }
-		prerequisite = { focus = ita_trieste_polytechnic }
+		prerequisite = { focus = ita_national_universities focus = ita_trieste_polytechnic }
 		ai_will_do = {
 			factor = 15
 		}
@@ -2669,6 +2689,7 @@ focus_tree = {
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 			add_to_variable = { ita_eco_factory_output = 0.02 tooltip = industrial_capacity_factory_tt }
+					add_to_variable = { ita_eco_eff_cap = -0.05 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -2690,6 +2711,7 @@ focus_tree = {
 			mio:ita_larp_beretta_org = { add_mio_funds = 600 }
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+					add_to_variable = { ita_eco_eff_gain = -0.06 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -2697,7 +2719,7 @@ focus_tree = {
 		id = ita_metric_tooling
 		icon = GFX_focus_generic_industry_3
 		x = 34
-		y = 7
+		y = 8
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_breda_foundries }
@@ -2718,7 +2740,7 @@ focus_tree = {
 		id = ita_civil_mobilization
 		icon = GFX_focus_generic_women_in_military
 		x = 36
-		y = 7
+		y = 8
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_synthetic_autarky }
@@ -2738,8 +2760,8 @@ focus_tree = {
 	focus = {
 		id = ita_via_panisperna
 		icon = GFX_focus_wonderweapons
-		x = 28
-		y = 8
+		x = 27
+		y = 9
 		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_cnr_council }
@@ -2758,8 +2780,8 @@ focus_tree = {
 	focus = {
 		id = ita_marconi_radar
 		icon = GFX_goal_generic_radar
-		x = 30
-		y = 8
+		x = 29
+		y = 9
 		cost = 28
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_cnr_council }
@@ -2777,7 +2799,7 @@ focus_tree = {
 	focus = {
 		id = ita_dispersed_apenines
 		icon = GFX_focus_generic_air_defense
-		x = 32
+		x = 31
 		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2804,12 +2826,11 @@ focus_tree = {
 	focus = {
 		id = ita_po_valley_grid
 		icon = GFX_focus_ITA_northern_industry
-		x = 34
-		y = 8
+		x = 32
+		y = 9
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_metric_tooling }
-		prerequisite = { focus = ita_civil_mobilization }
+		prerequisite = { focus = ita_metric_tooling focus = ita_civil_mobilization }
 		ai_will_do = {
 			factor = 15
 		}
@@ -2831,8 +2852,8 @@ focus_tree = {
 	focus = {
 		id = ita_crocco_rocketry
 		icon = GFX_focus_rocketry
-		x = 30
-		y = 9
+		x = 29
+		y = 10
 		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_via_panisperna }
@@ -2849,8 +2870,8 @@ focus_tree = {
 	focus = {
 		id = ita_total_war_industry
 		icon = GFX_focus_generic_reorient_production
-		x = 33
-		y = 9
+		x = 32
+		y = 10
 		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_dispersed_apenines }
@@ -2872,7 +2893,7 @@ focus_tree = {
 		id = ita_axis_industrial_pool
 		icon = GFX_focus_generic_industrial_experts
 		x = 35
-		y = 9
+		y = 10
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_po_valley_grid }
@@ -2894,8 +2915,8 @@ focus_tree = {
 	focus = {
 		id = ita_arsenal_of_med
 		icon = GFX_focus_ITA_modernize_ansaldo_facilities
-		x = 33
-		y = 10
+		x = 32
+		y = 11
 		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_crocco_rocketry }
@@ -2924,8 +2945,8 @@ focus_tree = {
 	focus = {
 		id = ita_hydro_supergrid
 		icon = GFX_focus_generic_electrification
-		x = 33
-		y = 11
+		x = 31
+		y = 12
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_arsenal_of_med }
@@ -2944,8 +2965,8 @@ focus_tree = {
 	focus = {
 		id = ita_atomic_rome
 		icon = GFX_focus_wonderweapons
-		x = 35
-		y = 11
+		x = 33
+		y = 12
 		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_arsenal_of_med }
@@ -2984,11 +3005,11 @@ focus_tree = {
 	focus = {
 		id = ita_comando_supremo
 		icon = GFX_focus_generic_military_mission
-		x = 43
-		y = 1
+		x = 40
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_regio_esercito }
+		prerequisite = { focus = ita_old_guard_school }
 		ai_will_do = {
 			factor = 15
 		}
@@ -3009,11 +3030,11 @@ focus_tree = {
 	focus = {
 		id = ita_infantry_rearmament
 		icon = GFX_focus_generic_fascist_troops
-		x = 48
-		y = 1
+		x = 46
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_regio_esercito }
+		prerequisite = { focus = ita_old_guard_school focus = ita_riforma_gentile }
 		ai_will_do = {
 			factor = 15
 		}
@@ -3026,11 +3047,11 @@ focus_tree = {
 	focus = {
 		id = ita_elite_corps_charter
 		icon = GFX_focus_ITA_bersaglieri
-		x = 52
-		y = 1
+		x = 54
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_regio_esercito }
+		prerequisite = { focus = ita_riforma_gentile focus = ita_rapid_war_school }
 		ai_will_do = {
 			factor = 14
 		}
@@ -3044,11 +3065,12 @@ focus_tree = {
 	focus = {
 		id = ita_celere_mechanization
 		icon = GFX_focus_generic_tank_production
-		x = 56
-		y = 1
+		x = 58
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_regio_esercito }
+		prerequisite = { focus = ita_rapid_war_school }
+		mutually_exclusive = { focus = ita_artillery_directorate }
 		ai_will_do = {
 			factor = 16
 		}
@@ -3062,11 +3084,12 @@ focus_tree = {
 	focus = {
 		id = ita_artillery_directorate
 		icon = GFX_goal_generic_army_artillery2
-		x = 59
-		y = 1
+		x = 62
+		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_regio_esercito }
+		prerequisite = { focus = ita_rapid_war_school }
+		mutually_exclusive = { focus = ita_celere_mechanization }
 		ai_will_do = {
 			factor = 15
 		}
@@ -3074,6 +3097,9 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 200 producer = ITA }
 			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 100 producer = ITA }
 			add_tech_bonus = { name = ita_artillery_directorate bonus = 1.0 uses = 1 category = artillery }
+					ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { ita_mil_defence = 0.04 tooltip = army_defence_factor_tt }
 		}
 	}
 
@@ -3081,7 +3107,7 @@ focus_tree = {
 		id = ita_modena_academy
 		icon = GFX_focus_generic_military_academy
 		x = 38
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_supremo }
@@ -3100,7 +3126,7 @@ focus_tree = {
 		id = ita_pariani_binary
 		icon = GFX_focus_generic_tank_assault
 		x = 40
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_supremo }
@@ -3113,6 +3139,7 @@ focus_tree = {
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_speed = 0.04 tooltip = army_speed_factor_tt }
 			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
+					add_to_variable = { ita_mil_org = -0.03 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -3120,7 +3147,7 @@ focus_tree = {
 		id = ita_ternary_divisions
 		icon = GFX_focus_generic_combined_arms
 		x = 42
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_supremo }
@@ -3133,6 +3160,7 @@ focus_tree = {
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_org = 0.04 tooltip = army_org_factor_tt }
 			add_to_variable = { ita_mil_inf_defence = 0.04 tooltip = army_infantry_defence_factor_tt }
+					add_to_variable = { ita_mil_supply = 0.03 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -3140,7 +3168,7 @@ focus_tree = {
 		id = ita_beretta_mab38
 		icon = GFX_goal_generic_small_arms
 		x = 44
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_infantry_rearmament }
@@ -3159,7 +3187,7 @@ focus_tree = {
 		id = ita_breda_support
 		icon = GFX_focus_generic_support_the_left_right
 		x = 46
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_infantry_rearmament }
@@ -3177,11 +3205,11 @@ focus_tree = {
 	focus = {
 		id = ita_blackshirt_legions
 		icon = GFX_focus_ITA_blackshirts
-		x = 48
+		x = 50
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_infantry_rearmament }
+		prerequisite = { focus = ita_riforma_gentile }
 		ai_will_do = {
 			factor = 11
 		}
@@ -3196,11 +3224,11 @@ focus_tree = {
 	focus = {
 		id = ita_alpini_corps
 		icon = GFX_focus_ITA_alpine_division
-		x = 50
-		y = 2
+		x = 48
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_elite_corps_charter }
+		prerequisite = { focus = ita_infantry_rearmament }
 		ai_will_do = {
 			factor = 14
 		}
@@ -3217,7 +3245,7 @@ focus_tree = {
 		id = ita_bersaglieri_primacy
 		icon = GFX_focus_ITA_bersaglieri
 		x = 52
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_elite_corps_charter }
@@ -3237,7 +3265,7 @@ focus_tree = {
 		id = ita_folgore_school
 		icon = GFX_focus_generic_paratrooper
 		x = 54
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_elite_corps_charter }
@@ -3256,7 +3284,7 @@ focus_tree = {
 		id = ita_autoblinda_recon
 		icon = GFX_goal_generic_army_motorized
 		x = 56
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_celere_mechanization }
@@ -3274,7 +3302,7 @@ focus_tree = {
 		id = ita_m13_40_program
 		icon = GFX_focus_generic_tank_production
 		x = 58
-		y = 2
+		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_celere_mechanization }
@@ -3301,7 +3329,7 @@ focus_tree = {
 		id = ita_semovente_concept
 		icon = GFX_focus_generic_self_propelled_gun
 		x = 60
-		y = 2
+		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_celere_mechanization }
@@ -3321,7 +3349,7 @@ focus_tree = {
 		id = ita_oto_howitzers
 		icon = GFX_goal_generic_army_artillery2
 		x = 62
-		y = 2
+		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_artillery_directorate }
@@ -3343,7 +3371,7 @@ focus_tree = {
 		id = ita_vallo_alpino
 		icon = GFX_goal_generic_fortify_city
 		x = 64
-		y = 2
+		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_artillery_directorate }
@@ -3363,8 +3391,8 @@ focus_tree = {
 	focus = {
 		id = ita_radio_command
 		icon = GFX_focus_generic_radio_communication
-		x = 40
-		y = 3
+		x = 38
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_modena_academy }
@@ -3382,8 +3410,8 @@ focus_tree = {
 	focus = {
 		id = ita_staff_integration
 		icon = GFX_focus_generic_army_doctrines_2
-		x = 42
-		y = 3
+		x = 41
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_pariani_binary focus = ita_ternary_divisions }
@@ -3404,7 +3432,7 @@ focus_tree = {
 		id = ita_armaguerra_rifles
 		icon = GFX_goal_generic_small_arms
 		x = 44
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_beretta_mab38 }
@@ -3423,7 +3451,7 @@ focus_tree = {
 		id = ita_arditi_tradition
 		icon = GFX_focus_ITA_banda_carita
 		x = 46
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_breda_support }
@@ -3440,7 +3468,7 @@ focus_tree = {
 	focus = {
 		id = ita_battaglioni_m
 		icon = GFX_focus_ITA_battaglioni_m
-		x = 48
+		x = 50
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -3459,8 +3487,8 @@ focus_tree = {
 	focus = {
 		id = ita_alpine_artillery
 		icon = GFX_focus_ITA_alpine_division
-		x = 50
-		y = 3
+		x = 48
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_alpini_corps }
@@ -3478,7 +3506,7 @@ focus_tree = {
 		id = ita_motorized_logistics
 		icon = GFX_focus_generic_supply_line
 		x = 52
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_bersaglieri_primacy }
@@ -3497,7 +3525,7 @@ focus_tree = {
 		id = ita_folgore_division
 		icon = GFX_focus_generic_paratrooper
 		x = 54
-		y = 3
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_folgore_school }
@@ -3518,7 +3546,7 @@ focus_tree = {
 		id = ita_sahariano_fast
 		icon = GFX_focus_generic_tank_production
 		x = 56
-		y = 3
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_autoblinda_recon }
@@ -3543,7 +3571,7 @@ focus_tree = {
 		id = ita_m13_refit_lines
 		icon = GFX_focus_generic_tank_assembly
 		x = 58
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_m13_40_program }
@@ -3567,7 +3595,7 @@ focus_tree = {
 		id = ita_ariete_armored
 		icon = GFX_focus_ITA_ferrea_mole_ferreo_cuore
 		x = 60
-		y = 3
+		y = 4
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_m13_40_program }
@@ -3589,7 +3617,7 @@ focus_tree = {
 		id = ita_cannone_90_53
 		icon = GFX_focus_generic_anti_tank_guns
 		x = 62
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_oto_howitzers }
@@ -3607,7 +3635,7 @@ focus_tree = {
 		id = ita_combat_engineers
 		icon = GFX_goal_generic_construction2
 		x = 64
-		y = 3
+		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_vallo_alpino }
@@ -3624,56 +3652,96 @@ focus_tree = {
 	focus = {
 		id = ita_old_guard_school
 		icon = GFX_focus_generic_army_doctrines_2
-		x = 42
-		y = 4
+		x = 44
+		y = 1
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_radio_command }
-		prerequisite = { focus = ita_staff_integration }
-		mutually_exclusive = { focus = ita_rapid_war_school }
+		prerequisite = { focus = ita_regio_esercito }
+		mutually_exclusive = { focus = ita_riforma_gentile focus = ita_rapid_war_school }
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
 			army_experience = 35
 			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_max_planning = 0.08 tooltip = ita_larp_max_planning_tt }
-			add_to_variable = { ita_mil_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
-			add_to_variable = { ita_mil_defence = 0.04 tooltip = army_defence_factor_tt }
+			add_to_variable = { ita_mil_max_planning = 0.12 tooltip = ita_larp_max_planning_tt }
+			add_to_variable = { ita_mil_dig_in = 0.12 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { ita_mil_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { ita_mil_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { ita_mil_morale = 0.05 tooltip = ita_larp_morale_tt }
+			add_to_variable = { ita_mil_doctrine_cost = -0.05 tooltip = ita_larp_land_doctrine_cost_tt }
+			add_to_variable = { ita_mil_speed = -0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { ita_mil_armor_speed = -0.06 tooltip = ita_larp_armor_speed_tt }
+		}
+	}
+
+	focus = {
+		id = ita_riforma_gentile
+		icon = GFX_focus_ITA_blackshirts
+		x = 52
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = ita_regio_esercito }
+		mutually_exclusive = { focus = ita_old_guard_school focus = ita_rapid_war_school }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.05
+			army_experience = 35
+			ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_conscription = 0.015 tooltip = conscription_tt }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_planning_speed = 0.08 tooltip = planning_speed_tt }
+			add_to_variable = { ita_mil_training_time = -0.12 tooltip = ita_larp_training_time_tt }
+			add_to_variable = { ita_mil_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { ita_mil_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ita_mil_sf_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { ita_mil_doctrine_cost = -0.05 tooltip = ita_larp_land_doctrine_cost_tt }
+			add_to_variable = { ita_mil_max_planning = -0.10 tooltip = ita_larp_max_planning_tt }
+			add_to_variable = { ita_mil_dig_in = -0.05 tooltip = max_dig_in_factor_tt }
 		}
 	}
 
 	focus = {
 		id = ita_rapid_war_school
 		icon = GFX_focus_generic_tank_assault
-		x = 44
-		y = 4
+		x = 60
+		y = 1
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_staff_integration }
-		prerequisite = { focus = ita_armaguerra_rifles }
-		mutually_exclusive = { focus = ita_old_guard_school }
+		prerequisite = { focus = ita_regio_esercito }
+		mutually_exclusive = { focus = ita_old_guard_school focus = ita_riforma_gentile }
 		ai_will_do = {
 			factor = 16
 		}
 		completion_reward = {
 			army_experience = 35
 			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
-			add_to_variable = { ita_mil_armor_speed = 0.06 tooltip = ita_larp_armor_speed_tt }
-			add_to_variable = { ita_mil_planning_speed = 0.05 tooltip = planning_speed_tt }
+			add_to_variable = { ita_mil_planning_speed = 0.15 tooltip = planning_speed_tt }
+			add_to_variable = { ita_mil_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ita_mil_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { ita_mil_armor_speed = 0.08 tooltip = ita_larp_armor_speed_tt }
+			add_to_variable = { ita_mil_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { ita_mil_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { ita_mil_doctrine_cost = -0.05 tooltip = ita_larp_land_doctrine_cost_tt }
+			add_to_variable = { ita_mil_max_planning = -0.10 tooltip = ita_larp_max_planning_tt }
+			add_to_variable = { ita_mil_dig_in = -0.12 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { ita_mil_supply = 0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
 	focus = {
 		id = ita_arditi_assault_corps
 		icon = GFX_focus_ITA_banda_carita
-		x = 48
-		y = 4
+		x = 46
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = ita_armaguerra_rifles }
 		prerequisite = { focus = ita_arditi_tradition }
-		prerequisite = { focus = ita_battaglioni_m }
 		ai_will_do = {
 			factor = 13
 		}
@@ -3692,8 +3760,7 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_alpine_artillery }
-		prerequisite = { focus = ita_motorized_logistics }
+		prerequisite = { focus = ita_battaglioni_m }
 		ai_will_do = {
 			factor = 12
 		}
@@ -3708,8 +3775,8 @@ focus_tree = {
 	focus = {
 		id = ita_auto_avio_sahariane
 		icon = GFX_focus_ITA_comandante_diavolo
-		x = 52
-		y = 4
+		x = 53
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_motorized_logistics }
@@ -3728,8 +3795,8 @@ focus_tree = {
 	focus = {
 		id = ita_p26_40_heavy
 		icon = GFX_focus_generic_heavy_tank
-		x = 59
-		y = 4
+		x = 58
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_sahariano_fast }
@@ -3758,7 +3825,7 @@ focus_tree = {
 		id = ita_breda_20_flak
 		icon = GFX_focus_generic_air_defense
 		x = 62
-		y = 4
+		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_cannone_90_53 }
@@ -3775,7 +3842,7 @@ focus_tree = {
 		id = ita_mobile_artillery
 		icon = GFX_focus_generic_self_propelled_gun
 		x = 64
-		y = 4
+		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_cannone_90_53 }
@@ -3795,11 +3862,12 @@ focus_tree = {
 	focus = {
 		id = ita_eight_million_bayonets
 		icon = GFX_focus_generic_manpower
-		x = 43
+		x = 39
 		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_MANPOWER }
-		prerequisite = { focus = ita_old_guard_school }
+		prerequisite = { focus = ita_radio_command }
+		prerequisite = { focus = ita_staff_integration }
 		ai_will_do = {
 			factor = 15
 		}
@@ -3813,11 +3881,11 @@ focus_tree = {
 	focus = {
 		id = ita_army_of_cannons
 		icon = GFX_goal_generic_army_artillery2
-		x = 45
+		x = 41
 		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_old_guard_school }
+		prerequisite = { focus = ita_staff_integration }
 		ai_will_do = {
 			factor = 14
 		}
@@ -3835,11 +3903,11 @@ focus_tree = {
 	focus = {
 		id = ita_appoint_messe
 		icon = GFX_focus_generic_military_mission
-		x = 47
-		y = 5
+		x = 61
+		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_rapid_war_school }
+		prerequisite = { focus = ita_ariete_armored focus = ita_breda_20_flak }
 		ai_will_do = {
 			factor = 18
 		}
@@ -3859,11 +3927,11 @@ focus_tree = {
 	focus = {
 		id = ita_granatiere_corazzato
 		icon = GFX_focus_generic_mechanized
-		x = 49
-		y = 5
+		x = 60
+		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_rapid_war_school }
+		prerequisite = { focus = ita_appoint_messe }
 		ai_will_do = {
 			factor = 14
 		}
@@ -3876,11 +3944,10 @@ focus_tree = {
 	focus = {
 		id = ita_savoia_cavalleria
 		icon = GFX_focus_ITA_cavalry_charge
-		x = 51
+		x = 50
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_arditi_assault_corps }
 		prerequisite = { focus = ita_san_marco_assault }
 		ai_will_do = {
 			factor = 12
@@ -3895,12 +3962,11 @@ focus_tree = {
 	focus = {
 		id = ita_special_forces_command
 		icon = GFX_focus_generic_paratrooper
-		x = 53
-		y = 5
+		x = 50
+		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_san_marco_assault }
-		prerequisite = { focus = ita_auto_avio_sahariane }
+		prerequisite = { focus = ita_savoia_cavalleria }
 		ai_will_do = {
 			factor = 14
 		}
@@ -3915,8 +3981,8 @@ focus_tree = {
 	focus = {
 		id = ita_csir_eastern_corps
 		icon = GFX_focus_generic_winter_warfare
-		x = 55
-		y = 5
+		x = 53
+		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_auto_avio_sahariane }
@@ -3934,8 +4000,8 @@ focus_tree = {
 	focus = {
 		id = ita_p43_program
 		icon = GFX_focus_generic_heavy_tank
-		x = 59
-		y = 5
+		x = 57
+		y = 6
 		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_p26_40_heavy }
@@ -3960,8 +4026,8 @@ focus_tree = {
 	focus = {
 		id = ita_german_tiger_license
 		icon = GFX_focus_generic_tank_production
-		x = 61
-		y = 5
+		x = 59
+		y = 6
 		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_p26_40_heavy }
@@ -3987,7 +4053,7 @@ focus_tree = {
 		id = ita_fortress_artillery
 		icon = GFX_goal_generic_army_artillery2
 		x = 63
-		y = 5
+		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_breda_20_flak }
@@ -4006,11 +4072,12 @@ focus_tree = {
 	focus = {
 		id = ita_carabinieri_mp
 		icon = GFX_focus_generic_fascist_troops
-		x = 44
+		x = 40
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_eight_million_bayonets }
+		prerequisite = { focus = ita_army_of_cannons }
 		ai_will_do = {
 			factor = 10
 		}
@@ -4030,7 +4097,7 @@ focus_tree = {
 		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_eight_million_bayonets focus = ita_army_of_cannons focus = ita_appoint_messe focus = ita_granatiere_corazzato }
+		prerequisite = { focus = ita_army_of_cannons focus = ita_arditi_assault_corps }
 		ai_will_do = {
 			factor = 16
 		}
@@ -4045,12 +4112,11 @@ focus_tree = {
 	focus = {
 		id = ita_aosta_desert_hq
 		icon = GFX_focus_ITA_a_colonial_empire
-		x = 50
-		y = 6
+		x = 48
+		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_savoia_cavalleria }
-		prerequisite = { focus = ita_special_forces_command }
+		prerequisite = { focus = ita_lessons_of_1940 focus = ita_special_forces_command focus = ita_csir_eastern_corps }
 		ai_will_do = {
 			factor = 12
 		}
@@ -4065,11 +4131,10 @@ focus_tree = {
 	focus = {
 		id = ita_armir_army
 		icon = GFX_focus_generic_winter_warfare
-		x = 53
-		y = 6
+		x = 54
+		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_special_forces_command }
 		prerequisite = { focus = ita_csir_eastern_corps }
 		ai_will_do = {
 			factor = 11
@@ -4084,12 +4149,11 @@ focus_tree = {
 	focus = {
 		id = ita_ferrea_mole
 		icon = GFX_focus_ITA_ferrea_mole_ferreo_cuore
-		x = 59
-		y = 6
+		x = 58
+		y = 7
 		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_p43_program focus = ita_german_tiger_license }
-		prerequisite = { focus = ita_fortress_artillery }
 		ai_will_do = {
 			factor = 17
 		}
@@ -4106,11 +4170,12 @@ focus_tree = {
 	focus = {
 		id = ita_learn_wehrmacht
 		icon = GFX_focus_generic_combined_arms
-		x = 47
-		y = 7
+		x = 61
+		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_carabinieri_mp focus = ita_lessons_of_1940 }
+		prerequisite = { focus = ita_granatiere_corazzato }
+		prerequisite = { focus = ita_decentralized_cmd }
 		ai_will_do = {
 			factor = 15
 		}
@@ -4125,12 +4190,11 @@ focus_tree = {
 	focus = {
 		id = ita_decentralized_cmd
 		icon = GFX_focus_generic_military_mission
-		x = 49
+		x = 62
 		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_lessons_of_1940 }
-		prerequisite = { focus = ita_aosta_desert_hq }
+		prerequisite = { focus = ita_appoint_messe }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4149,8 +4213,7 @@ focus_tree = {
 		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_aosta_desert_hq }
-		prerequisite = { focus = ita_armir_army }
+		prerequisite = { focus = ita_special_forces_command }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4164,12 +4227,11 @@ focus_tree = {
 	focus = {
 		id = ita_tank_hunter_corps
 		icon = GFX_focus_generic_anti_tank_guns
-		x = 54
-		y = 7
+		x = 58
+		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_armir_army }
-		prerequisite = { focus = ita_ferrea_mole }
+		prerequisite = { focus = ita_ferrea_mole focus = ita_fortress_artillery }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4184,10 +4246,10 @@ focus_tree = {
 		id = ita_mobile_field_hospitals
 		icon = GFX_focus_generic_field_hostpital
 		x = 56
-		y = 7
+		y = 8
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_ferrea_mole }
+		prerequisite = { focus = ita_armir_army focus = ita_ferrea_mole }
 		ai_will_do = {
 			factor = 12
 		}
@@ -4201,14 +4263,11 @@ focus_tree = {
 		id = ita_modern_regio_esercito
 		icon = GFX_focus_ITA_by_blood_alone
 		x = 52
-		y = 8
+		y = 9
 		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_learn_wehrmacht }
-		prerequisite = { focus = ita_decentralized_cmd }
-		prerequisite = { focus = ita_night_assault_doctrine }
-		prerequisite = { focus = ita_tank_hunter_corps }
-		prerequisite = { focus = ita_mobile_field_hospitals }
+		prerequisite = { focus = ita_carabinieri_mp focus = ita_night_assault_doctrine focus = ita_learn_wehrmacht }
+		prerequisite = { focus = ita_aosta_desert_hq focus = ita_mobile_field_hospitals focus = ita_tank_hunter_corps }
 		ai_will_do = {
 			factor = 20
 		}
@@ -4225,11 +4284,12 @@ focus_tree = {
 	focus = {
 		id = ita_combined_axis_hq
 		icon = GFX_focus_generic_military_mission
-		x = 53
-		y = 9
+		x = 52
+		y = 10
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_modern_regio_esercito }
+		mutually_exclusive = { focus = ita_alpine_fortress_corps focus = ita_mechanized_legions }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4243,11 +4303,12 @@ focus_tree = {
 	focus = {
 		id = ita_mechanized_legions
 		icon = GFX_focus_generic_mechanized
-		x = 55
-		y = 9
+		x = 54
+		y = 10
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_modern_regio_esercito }
+		mutually_exclusive = { focus = ita_alpine_fortress_corps focus = ita_combined_axis_hq }
 		ai_will_do = {
 			factor = 15
 		}
@@ -4262,11 +4323,12 @@ focus_tree = {
 	focus = {
 		id = ita_alpine_fortress_corps
 		icon = GFX_focus_ITA_alpine_division
-		x = 57
-		y = 9
+		x = 50
+		y = 10
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_modern_regio_esercito }
+		mutually_exclusive = { focus = ita_combined_axis_hq focus = ita_mechanized_legions }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4281,13 +4343,11 @@ focus_tree = {
 	focus = {
 		id = ita_imperial_general_staff
 		icon = GFX_focus_ITA_capo_supremo
-		x = 55
-		y = 10
+		x = 52
+		y = 11
 		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_combined_axis_hq }
-		prerequisite = { focus = ita_mechanized_legions }
-		prerequisite = { focus = ita_alpine_fortress_corps }
+		prerequisite = { focus = ita_alpine_fortress_corps focus = ita_combined_axis_hq focus = ita_mechanized_legions }
 		ai_will_do = {
 			factor = 18
 		}
@@ -4368,7 +4428,7 @@ focus_tree = {
 	focus = {
 		id = ita_domestic_radials
 		icon = GFX_focus_generic_aircraft_production
-		x = 68
+		x = 70
 		y = 2
 		cost = 28
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -4383,13 +4443,14 @@ focus_tree = {
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_accidents = -0.15 tooltip = ita_larp_air_accidents_tt }
 			add_to_variable = { ita_air_defence = 0.05 tooltip = air_defence_factor_tt }
+					add_to_variable = { ita_air_agility = -0.03 tooltip = air_agility_factor_tt }
 		}
 	}
 
 	focus = {
 		id = ita_license_db601
 		icon = GFX_focus_generic_license_production
-		x = 70
+		x = 68
 		y = 2
 		cost = 28
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
@@ -4404,6 +4465,7 @@ focus_tree = {
 			add_tech_bonus = { name = ita_license_db601 bonus = 1.5 uses = 1 category = light_fighter }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_agility = 0.06 tooltip = air_agility_factor_tt }
+					add_to_variable = { ita_air_range = -0.05 tooltip = air_range_factor_tt }
 		}
 	}
 
@@ -4424,6 +4486,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 80 producer = ITA }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_strat_bombing = 0.08 tooltip = ita_larp_strat_bombing_tt }
+					add_to_variable = { ita_air_cas = -0.04 tooltip = air_cas_efficiency_tt }
 		}
 	}
 
@@ -4444,6 +4507,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = cas_1_equipment amount = 100 producer = ITA }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_cas = 0.06 tooltip = air_cas_efficiency_tt }
+					add_to_variable = { ita_air_strat_bombing = -0.05 tooltip = ita_larp_strat_bombing_tt }
 		}
 	}
 
@@ -4454,7 +4518,7 @@ focus_tree = {
 		y = 3
 		cost = 28
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_domestic_radials focus = ita_license_db601 }
+		prerequisite = { focus = ita_license_db601 }
 		ai_will_do = {
 			factor = 16
 		}
@@ -4473,7 +4537,7 @@ focus_tree = {
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_domestic_radials focus = ita_license_db601 }
+		prerequisite = { focus = ita_domestic_radials }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4492,8 +4556,7 @@ focus_tree = {
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_domestic_radials focus = ita_license_db601 }
-		prerequisite = { focus = ita_douhet_doctrine focus = ita_mecozzi_assault }
+		prerequisite = { focus = ita_domestic_radials }
 		ai_will_do = {
 			factor = 13
 		}
@@ -4550,7 +4613,6 @@ focus_tree = {
 		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_macchi_fighters }
-		prerequisite = { focus = ita_reggiane_escorts }
 		ai_will_do = {
 			factor = 18
 		}
@@ -4597,8 +4659,7 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_savoia_marchetti }
-		prerequisite = { focus = ita_piaggio_heavy focus = ita_picchiatello_stukas }
+		prerequisite = { focus = ita_piaggio_heavy }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4618,7 +4679,7 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_piaggio_heavy focus = ita_picchiatello_stukas }
+		prerequisite = { focus = ita_picchiatello_stukas }
 		ai_will_do = {
 			factor = 12
 		}
@@ -4718,8 +4779,7 @@ focus_tree = {
 		y = 6
 		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_castoldi_speed }
-		prerequisite = { focus = ita_guidonia_radio_bombs }
+		prerequisite = { focus = ita_castoldi_speed focus = ita_guidonia_radio_bombs }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4765,7 +4825,6 @@ focus_tree = {
 		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_high_octane_fuel }
 		prerequisite = { focus = ita_radar_interception }
 		ai_will_do = {
 			factor = 14
@@ -4786,8 +4845,7 @@ focus_tree = {
 		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_campini_caproni_jet }
-		prerequisite = { focus = ita_sicilian_interceptors }
-		prerequisite = { focus = ita_axis_air_umbrella }
+		prerequisite = { focus = ita_sicilian_interceptors focus = ita_axis_air_umbrella }
 		ai_will_do = {
 			factor = 18
 		}
@@ -4808,6 +4866,7 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_superaereo }
+		mutually_exclusive = { focus = ita_med_air_interdiction }
 		ai_will_do = {
 			factor = 12
 		}
@@ -4825,6 +4884,7 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_superaereo }
+		mutually_exclusive = { focus = ita_paratroop_air_wing }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4870,11 +4930,12 @@ focus_tree = {
 	focus = {
 		id = ita_quarta_sponda
 		icon = GFX_focus_ITA_a_colonial_empire
-		x = 79
+		x = 82
 		y = 1
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_ministry_africa }
+		mutually_exclusive = { focus = ita_citadel_peninsula }
 		ai_will_do = {
 			factor = 15
 		}
@@ -4892,13 +4953,17 @@ focus_tree = {
 				limit = { controls_state = 77 }
 				77 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			}
+					ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { ita_mil_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { ita_mil_core_defence = -0.05 tooltip = army_core_defence_factor_tt }
 		}
 	}
 
 	focus = {
 		id = ita_comando_operazioni
 		icon = GFX_goal_generic_special_forces
-		x = 83
+		x = 77
 		y = 1
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -4917,11 +4982,12 @@ focus_tree = {
 	focus = {
 		id = ita_citadel_peninsula
 		icon = GFX_goal_generic_fortify_city
-		x = 85
+		x = 86
 		y = 1
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_ministry_africa }
+		mutually_exclusive = { focus = ita_quarta_sponda }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4929,13 +4995,16 @@ focus_tree = {
 			add_ideas = ita_larp_gustav_fortress_readiness
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+					add_to_variable = { ita_mil_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { ita_mil_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { ita_mil_speed = -0.05 tooltip = army_speed_factor_tt }
 		}
 	}
 
 	focus = {
 		id = ita_via_balbia
 		icon = GFX_focus_generic_railroad
-		x = 76
+		x = 80
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -4955,7 +5024,7 @@ focus_tree = {
 	focus = {
 		id = ita_tripoli_supply_port
 		icon = GFX_focus_generic_supply_line
-		x = 78
+		x = 82
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
@@ -4979,7 +5048,7 @@ focus_tree = {
 	focus = {
 		id = ita_agip_libya_oil
 		icon = GFX_focus_generic_resource_extraction
-		x = 80
+		x = 84
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -5010,7 +5079,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_malta_c3
 		icon = GFX_focus_generic_paratrooper
-		x = 82
+		x = 76
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
@@ -5028,7 +5097,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_alexandria_mas
 		icon = GFX_focus_ITA_decima_flottiglia_mas
-		x = 84
+		x = 78
 		y = 2
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5098,7 +5167,7 @@ focus_tree = {
 	focus = {
 		id = ita_libyan_air_shield
 		icon = GFX_focus_generic_air_bases
-		x = 76
+		x = 80
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
@@ -5132,7 +5201,7 @@ focus_tree = {
 	focus = {
 		id = ita_benghazi_depot
 		icon = GFX_focus_generic_tank_production
-		x = 78
+		x = 82
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5150,7 +5219,7 @@ focus_tree = {
 	focus = {
 		id = ita_fezzan_oases
 		icon = GFX_goal_generic_fortify_city
-		x = 80
+		x = 84
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5170,7 +5239,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_sahariana
 		icon = GFX_focus_ITA_comandante_diavolo
-		x = 82
+		x = 76
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5188,7 +5257,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_suez_air
 		icon = GFX_goal_generic_air_bomber
-		x = 84
+		x = 78
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -5247,7 +5316,7 @@ focus_tree = {
 	focus = {
 		id = ita_op_sonnenblume
 		icon = GFX_focus_generic_tank_production
-		x = 77
+		x = 81
 		y = 4
 		cost = 14
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5271,7 +5340,7 @@ focus_tree = {
 	focus = {
 		id = ita_libya_evacuation_plan
 		icon = GFX_focus_generic_supply_line
-		x = 80
+		x = 84
 		y = 4
 		cost = 14
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -5290,7 +5359,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_gibraltar
 		icon = GFX_focus_generic_long_range_aircraft
-		x = 82
+		x = 76
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -5308,7 +5377,7 @@ focus_tree = {
 	focus = {
 		id = ita_raid_crete_drop
 		icon = GFX_focus_generic_paratrooper
-		x = 84
+		x = 78
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
@@ -5330,7 +5399,6 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_raid_suez_air }
 		prerequisite = { focus = ita_gothic_line }
 		ai_will_do = {
 			factor = 12
@@ -5369,7 +5437,7 @@ focus_tree = {
 	focus = {
 		id = ita_op_gazala
 		icon = GFX_focus_ITA_ferrea_mole_ferreo_cuore
-		x = 78
+		x = 81
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -5393,12 +5461,11 @@ focus_tree = {
 	focus = {
 		id = ita_storm_malta
 		icon = GFX_focus_generic_paratrooper
-		x = 81
+		x = 77
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_libya_evacuation_plan }
-		prerequisite = { focus = ita_raid_gibraltar }
+		prerequisite = { focus = ita_raid_gibraltar focus = ita_libya_evacuation_plan }
 		bypass = {
 			 controls_state = 169
 		}
@@ -5416,12 +5483,11 @@ focus_tree = {
 	focus = {
 		id = ita_cyprus_springboard
 		icon = GFX_goal_generic_build_airforce
-		x = 84
+		x = 79
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_raid_crete_drop }
-		prerequisite = { focus = ita_dodecanese_bastion }
+		prerequisite = { focus = ita_raid_crete_drop focus = ita_dodecanese_bastion }
 		bypass = {
 			 controls_state = 54
 		}
@@ -5458,7 +5524,7 @@ focus_tree = {
 	focus = {
 		id = ita_op_aida_cairo
 		icon = GFX_focus_ITA_a_colonial_empire
-		x = 78
+		x = 80
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
@@ -5482,12 +5548,11 @@ focus_tree = {
 	focus = {
 		id = ita_secure_suez
 		icon = GFX_focus_ITA_mare_nostrum
-		x = 80
+		x = 82
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_op_gazala }
-		prerequisite = { focus = ita_storm_malta }
 		ai_will_do = {
 			factor = 18
 		}
@@ -5507,7 +5572,7 @@ focus_tree = {
 	focus = {
 		id = ita_levant_corridor
 		icon = GFX_focus_generic_desert_training
-		x = 83
+		x = 78
 		y = 6
 		cost = 28
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
@@ -5612,7 +5677,7 @@ focus_tree = {
 	focus = {
 		id = ita_middle_east_oil
 		icon = GFX_focus_generic_stockpile_fuel
-		x = 84
+		x = 78
 		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -5653,7 +5718,7 @@ focus_tree = {
 	focus = {
 		id = ita_gates_of_empire
 		icon = GFX_focus_ITA_mare_nostrum
-		x = 82
+		x = 81
 		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
@@ -5674,12 +5739,11 @@ focus_tree = {
 	focus = {
 		id = ita_imperial_air_corridor
 		icon = GFX_focus_generic_air_bases
-		x = 84
+		x = 78
 		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_middle_east_oil }
-		prerequisite = { focus = ita_med_radar_chain }
+		prerequisite = { focus = ita_middle_east_oil focus = ita_med_radar_chain }
 		ai_will_do = {
 			factor = 14
 		}
@@ -5693,12 +5757,12 @@ focus_tree = {
 	focus = {
 		id = ita_mare_nostrum_capstone
 		icon = GFX_focus_ITA_mare_nostrum
-		x = 85
+		x = 82
 		y = 9
 		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_gates_of_empire }
 		prerequisite = { focus = ita_imperial_air_corridor }
+		prerequisite = { focus = ita_gates_of_empire focus = ita_med_radar_chain }
 		ai_will_do = {
 			factor = 20
 		}
@@ -5717,11 +5781,12 @@ focus_tree = {
 	focus = {
 		id = ita_triumph_tripoli
 		icon = GFX_focus_ITA_a_colonial_empire
-		x = 84
+		x = 80
 		y = 10
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
+		mutually_exclusive = { focus = ita_triumph_levant focus = ita_fori_imperiali }
 		ai_will_do = {
 			factor = 14
 		}
@@ -5749,11 +5814,12 @@ focus_tree = {
 	focus = {
 		id = ita_triumph_levant
 		icon = GFX_focus_ITA_imperial_recognition
-		x = 86
+		x = 82
 		y = 10
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
+		mutually_exclusive = { focus = ita_triumph_tripoli focus = ita_fori_imperiali }
 		ai_will_do = {
 			factor = 14
 		}
@@ -5772,11 +5838,12 @@ focus_tree = {
 	focus = {
 		id = ita_fori_imperiali
 		icon = GFX_focus_ITA_greater_italy
-		x = 88
+		x = 84
 		y = 10
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
+		mutually_exclusive = { focus = ita_triumph_tripoli focus = ita_triumph_levant }
 		ai_will_do = {
 			factor = 14
 		}
@@ -5794,13 +5861,11 @@ focus_tree = {
 	focus = {
 		id = ita_pax_mediterranea
 		icon = GFX_focus_ITA_italian_hegemony
-		x = 86
+		x = 82
 		y = 11
 		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
-		prerequisite = { focus = ita_triumph_tripoli }
-		prerequisite = { focus = ita_triumph_levant }
-		prerequisite = { focus = ita_fori_imperiali }
+		prerequisite = { focus = ita_triumph_tripoli focus = ita_triumph_levant focus = ita_fori_imperiali }
 		ai_will_do = {
 			factor = 20
 		}
