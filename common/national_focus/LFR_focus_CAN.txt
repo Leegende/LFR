@@ -2616,6 +2616,7 @@ focus_tree = {
 			technology = can_heavy_tank_churchill_chassis_technology
 			}
 			mio:can_angus_shops_heavy_organization = { add_mio_funds = 600 }
+			custom_effect_tooltip = CAN_mio_angus_capstone_tt
 			custom_effect_tooltip = CAN_unlock_ram_grizzly_sp_tt
 		}
 	}
@@ -3147,6 +3148,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = CAN_bcatp_air_training_plan }
 		mutually_exclusive = { focus = CAN_no6_bomber_group }
+		available = {
+			OR = {
+				has_war = yes
+				threat > 0.25
+				date > 1939.1.1
+			}
+		}
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_ideas = can_lfr_taf_fighter_wing_idea
@@ -3727,7 +3735,15 @@ focus_tree = {
 			focus = CAN_first_canadian_division_overseas
 			focus = CAN_defence_of_britain_1940
 		}
-		available = { has_war = yes }
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_entered_ww2_tt
+					has_country_flag = can_lfr_ww2_entered
+				}
+			}
+		}
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			army_experience = 35
@@ -3748,12 +3764,21 @@ focus_tree = {
 			focus = CAN_defence_of_britain_1940
 			focus = CAN_atlantic_convoy_lifeline
 		}
-		available = { has_war = yes }
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_entered_ww2_tt
+					has_country_flag = can_lfr_ww2_entered
+				}
+			}
+		}
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			air_experience = 40
 			custom_effect_tooltip = can_lfr_rcaf_change_tt
 			add_to_variable = { can_rcaf_strat_bomb = 0.08 tooltip = air_strategic_bomber_bombing_factor_tt }
+			custom_effect_tooltip = CAN_croil_chief_tt
 			custom_effect_tooltip = CAN_unlock_ruhr_raid_tt
 		}
 	}
@@ -3766,7 +3791,15 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = CAN_atlantic_convoy_lifeline }
-		available = { has_war = yes }
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_entered_ww2_tt
+					has_country_flag = can_lfr_ww2_entered
+				}
+			}
+		}
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			air_experience = 40
@@ -3820,7 +3853,15 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = CAN_lessons_of_dieppe }
-		available = { has_war = yes }
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_entered_ww2_tt
+					has_country_flag = can_lfr_ww2_entered
+				}
+			}
+		}
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			hidden_effect = { set_country_flag = can_desk_italy_unlocked can_desk_apply_italy_training = yes }
@@ -3843,7 +3884,15 @@ focus_tree = {
 			focus = CAN_lessons_of_dieppe
 			focus = CAN_allied_air_umbrella
 		}
-		available = { has_war = yes }
+		available = {
+			OR = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_entered_ww2_tt
+					has_country_flag = can_lfr_ww2_entered
+				}
+			}
+		}
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			hidden_effect = { set_country_flag = can_desk_nweurope_unlocked can_desk_apply_nweurope_planning = yes }

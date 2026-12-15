@@ -279,34 +279,57 @@ sp_can_chalk_river_tube_alloys = {
 	project_output = {
 		country_effects = {
 			if = {
-				limit = { has_full_control_of_state = 377 }
+				limit = {
+					has_full_control_of_state = 377
+					377 = { check_variable = { building_level@nuclear_reactor < 1 } }
+				}
 				377 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 				}
 			}
 			else_if = {
-				limit = { has_full_control_of_state = 1 }
+				limit = {
+					has_full_control_of_state = 1
+					1 = { check_variable = { building_level@nuclear_reactor < 1 } }
+				}
 				1 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 				}
 			}
 			else_if = {
-				limit = { has_full_control_of_state = 376 }
+				limit = {
+					has_full_control_of_state = 376
+					376 = { check_variable = { building_level@nuclear_reactor < 1 } }
+				}
 				376 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 				}
 			}
 			else_if = {
-				limit = { has_full_control_of_state = 312 }
+				limit = {
+					has_full_control_of_state = 312
+					312 = { check_variable = { building_level@nuclear_reactor < 1 } }
+				}
 				312 = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 				}
 			}
-			set_country_flag = early_nuclear_raid_unlock
+			else_if = {
+				limit = {
+					has_full_control_of_state = 351
+					351 = { check_variable = { building_level@nuclear_reactor < 1 } }
+				}
+				351 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			hidden_effect = { set_country_flag = early_nuclear_raid_unlock }
+			custom_effect_tooltip = CAN_unlock_nuclear_raids_tt
 			add_war_support = 0.10
 			add_political_power = 120
 			custom_effect_tooltip = can_lfr_eco_change_tt

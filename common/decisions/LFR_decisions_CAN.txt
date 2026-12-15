@@ -254,7 +254,13 @@ can_lfr_dms_category = {
 			377 = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				if = {
+					limit = { check_variable = { building_level@synthetic_refinery < 3 } }
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+				else = {
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
 				if = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = can_lfr_crown_hub } } }
 					add_dynamic_modifier = { modifier = can_lfr_crown_hub }
@@ -279,6 +285,7 @@ can_lfr_dms_category = {
 				376 = { is_controlled_by = ROOT }
 				1 = { is_controlled_by = ROOT }
 				312 = { is_controlled_by = ROOT }
+				351 = { is_controlled_by = ROOT }
 			}
 		}
 		complete_effect = {
@@ -299,7 +306,12 @@ can_lfr_dms_category = {
 				limit = { 312 = { is_controlled_by = ROOT } }
 				312 = { add_resource = { type = rubber amount = 18 } }
 			}
+			else_if = {
+				limit = { 351 = { is_controlled_by = ROOT } }
+				351 = { add_resource = { type = rubber amount = 18 } }
+			}
 			add_fuel = 25000
+			# Note: synthetic_refinery uses shares_slots = no (state_max = 3) in LFR 00_buildings.txt
 			if = {
 				limit = {
 					377 = {
@@ -308,7 +320,6 @@ can_lfr_dms_category = {
 					}
 				}
 				377 = {
-					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 				}
 			}
@@ -320,7 +331,6 @@ can_lfr_dms_category = {
 					}
 				}
 				376 = {
-					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 				}
 			}
@@ -332,7 +342,6 @@ can_lfr_dms_category = {
 					}
 				}
 				1 = {
-					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 				}
 			}
@@ -344,7 +353,17 @@ can_lfr_dms_category = {
 					}
 				}
 				312 = {
-					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					351 = {
+						is_controlled_by = ROOT
+						check_variable = { building_level@synthetic_refinery < 3 }
+					}
+				}
+				351 = {
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 				}
 			}
