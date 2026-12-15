@@ -227,19 +227,37 @@ uac_lfr_bop_shift_coalition_medium = {
 ### Inlay Directorate Stance Effects (Nile/Suez, Levant, Mesopotamia)
 uac_council_apply_nile_fortify = {
 	set_variable = { uac_nile_stance = 1 }
-	remove_ideas = uac_stance_nile_industry_idea
-	add_ideas = uac_stance_nile_fortify_idea
+	if = {
+		limit = { has_idea = uac_stance_nile_industry_idea }
+		remove_ideas = uac_stance_nile_industry_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_nile_fortify_idea } }
+		add_ideas = uac_stance_nile_fortify_idea
+	}
 }
 uac_council_apply_nile_industry = {
 	set_variable = { uac_nile_stance = 2 }
-	remove_ideas = uac_stance_nile_fortify_idea
-	add_ideas = uac_stance_nile_industry_idea
+	if = {
+		limit = { has_idea = uac_stance_nile_fortify_idea }
+		remove_ideas = uac_stance_nile_fortify_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_nile_industry_idea } }
+		add_ideas = uac_stance_nile_industry_idea
+	}
 }
 uac_council_trigger_nile_surge = {
 	set_variable = { uac_nile_stance = 3 }
 	set_variable = { uac_nile_meter = 0 }
-	remove_ideas = uac_stance_nile_fortify_idea
-	remove_ideas = uac_stance_nile_industry_idea
+	if = {
+		limit = { has_idea = uac_stance_nile_fortify_idea }
+		remove_ideas = uac_stance_nile_fortify_idea
+	}
+	if = {
+		limit = { has_idea = uac_stance_nile_industry_idea }
+		remove_ideas = uac_stance_nile_industry_idea
+	}
 	if = {
 		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
 		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
@@ -252,19 +270,37 @@ uac_council_trigger_nile_surge = {
 
 uac_council_apply_levant_guard = {
 	set_variable = { uac_levant_stance = 1 }
-	remove_ideas = uac_stance_levant_mobilize_idea
-	add_ideas = uac_stance_levant_guard_idea
+	if = {
+		limit = { has_idea = uac_stance_levant_mobilize_idea }
+		remove_ideas = uac_stance_levant_mobilize_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_levant_guard_idea } }
+		add_ideas = uac_stance_levant_guard_idea
+	}
 }
 uac_council_apply_levant_mobilize = {
 	set_variable = { uac_levant_stance = 2 }
-	remove_ideas = uac_stance_levant_guard_idea
-	add_ideas = uac_stance_levant_mobilize_idea
+	if = {
+		limit = { has_idea = uac_stance_levant_guard_idea }
+		remove_ideas = uac_stance_levant_guard_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_levant_mobilize_idea } }
+		add_ideas = uac_stance_levant_mobilize_idea
+	}
 }
 uac_council_trigger_levant_surge = {
 	set_variable = { uac_levant_stance = 3 }
 	set_variable = { uac_levant_meter = 0 }
-	remove_ideas = uac_stance_levant_guard_idea
-	remove_ideas = uac_stance_levant_mobilize_idea
+	if = {
+		limit = { has_idea = uac_stance_levant_guard_idea }
+		remove_ideas = uac_stance_levant_guard_idea
+	}
+	if = {
+		limit = { has_idea = uac_stance_levant_mobilize_idea }
+		remove_ideas = uac_stance_levant_mobilize_idea
+	}
 	if = {
 		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
 		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
@@ -277,19 +313,37 @@ uac_council_trigger_levant_surge = {
 
 uac_council_apply_meso_oil = {
 	set_variable = { uac_meso_stance = 1 }
-	remove_ideas = uac_stance_meso_munitions_idea
-	add_ideas = uac_stance_meso_oil_idea
+	if = {
+		limit = { has_idea = uac_stance_meso_munitions_idea }
+		remove_ideas = uac_stance_meso_munitions_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_meso_oil_idea } }
+		add_ideas = uac_stance_meso_oil_idea
+	}
 }
 uac_council_apply_meso_munitions = {
 	set_variable = { uac_meso_stance = 2 }
-	remove_ideas = uac_stance_meso_oil_idea
-	add_ideas = uac_stance_meso_munitions_idea
+	if = {
+		limit = { has_idea = uac_stance_meso_oil_idea }
+		remove_ideas = uac_stance_meso_oil_idea
+	}
+	if = {
+		limit = { NOT = { has_idea = uac_stance_meso_munitions_idea } }
+		add_ideas = uac_stance_meso_munitions_idea
+	}
 }
 uac_council_trigger_meso_surge = {
 	set_variable = { uac_meso_stance = 3 }
 	set_variable = { uac_meso_meter = 0 }
-	remove_ideas = uac_stance_meso_oil_idea
-	remove_ideas = uac_stance_meso_munitions_idea
+	if = {
+		limit = { has_idea = uac_stance_meso_oil_idea }
+		remove_ideas = uac_stance_meso_oil_idea
+	}
+	if = {
+		limit = { has_idea = uac_stance_meso_munitions_idea }
+		remove_ideas = uac_stance_meso_munitions_idea
+	}
 	if = {
 		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
 		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
@@ -330,6 +384,10 @@ uac_lfr_mukhabarat_detonate_effect = {
 				}
 				controller = { has_war_with = UAC }
 			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos } }
+				remove_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos }
+			}
 			add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 }
 			damage_building = { type = infrastructure damage = 2 }
 			controller = { add_fuel = -35000 }
@@ -338,6 +396,10 @@ uac_lfr_mukhabarat_detonate_effect = {
 	else = {
 		random_enemy_country = {
 			random_controlled_state = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos } }
+					remove_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos }
+				}
 				add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 }
 				damage_building = { type = infrastructure damage = 2 }
 			}

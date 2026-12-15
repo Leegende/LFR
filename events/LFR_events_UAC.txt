@@ -35,13 +35,27 @@ country_event = {
 	option = {
 		name = uac_lfr.2.a
 		set_country_flag = uac_farouk_crowned
-		add_country_leader_role = {
-			character = UAC_farouk_i
-			promote_leader = yes
-			country_leader = {
-				ideology = despotism
-				expire = "1965.1.1.1"
-				traits = { uac_lfr_young_monarch_trait }
+		if = {
+			limit = { has_country_flag = uac_lfr_ww2_entered }
+			add_country_leader_role = {
+				character = UAC_farouk_i
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1965.1.1.1"
+					traits = { uac_lfr_guardian_of_suez_trait }
+				}
+			}
+		}
+		else = {
+			add_country_leader_role = {
+				character = UAC_farouk_i
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1965.1.1.1"
+					traits = { uac_lfr_young_monarch_trait }
+				}
 			}
 		}
 		retire_character = UAC_fuad_i
@@ -267,8 +281,11 @@ country_event = {
 
 	option = {
 		name = uac_lfr.16.a
-		add_opinion_modifier = { target = ENG modifier = uac_lfr_anglo_arab_accord }
-		ENG = { add_opinion_modifier = { target = UAC modifier = uac_lfr_anglo_arab_accord } }
+		if = {
+			limit = { country_exists = ENG }
+			add_opinion_modifier = { target = ENG modifier = uac_lfr_anglo_arab_accord }
+			ENG = { add_opinion_modifier = { target = UAC modifier = uac_lfr_anglo_arab_accord } }
+		}
 	}
 }
 
@@ -341,6 +358,13 @@ country_event = {
 			limit = { has_country_leader_with_trait = uac_lfr_young_monarch_trait }
 			swap_ruler_traits = {
 				remove = uac_lfr_young_monarch_trait
+				add = uac_lfr_sovereign_of_arab_coalition_trait
+			}
+		}
+		else_if = {
+			limit = { has_country_leader_with_trait = uac_lfr_king_of_nile_trait }
+			swap_ruler_traits = {
+				remove = uac_lfr_king_of_nile_trait
 				add = uac_lfr_sovereign_of_arab_coalition_trait
 			}
 		}

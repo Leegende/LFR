@@ -48,15 +48,11 @@ uac_lfr_council_category = {
 				has_completed_focus = UAC_alamein_iron_wall_doctrine
 			}
 		}
-		available = {
-			has_army_experience > 99
-			NOT = { has_country_flag = uac_doctrine_respec_cd }
-		}
 		custom_cost_trigger = { has_army_experience > 99 }
 		custom_cost_text = uac_decision_cost_army_xp_100
+		days_re_enable = 365
 		complete_effect = {
-			army_experience = -100
-			set_country_flag = { flag = uac_doctrine_respec_cd days = 365 value = 1 }
+			hidden_effect = { army_experience = -100 }
 			if = {
 				limit = { has_idea = uac_lfr_mobile_corps_idea }
 				swap_ideas = { remove_idea = uac_lfr_mobile_corps_idea add_idea = uac_lfr_iron_wall_idea }
@@ -153,7 +149,8 @@ uac_lfr_mukhabarat_category = {
 			check_variable = { uac_mukhabarat_readiness > 49 }
 		}
 		complete_effect = {
-			add_to_variable = { uac_mukhabarat_readiness = -50 }
+			add_to_variable = { uac_mukhabarat_readiness = -50 tooltip = uac_mukhabarat_readiness_gain_tt }
+			clamp_variable = { var = uac_mukhabarat_readiness min = 0 max = 100 }
 			if = {
 				limit = {
 					any_state = {
@@ -166,12 +163,20 @@ uac_lfr_mukhabarat_category = {
 						OR = { state = 75 state = 77 state = 84 state = 91 state = 565 }
 						controller = { has_war_with = UAC }
 					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos } }
+						remove_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos }
+					}
 					add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
 				}
 			}
 			else = {
 				random_enemy_country = {
 					random_controlled_state = {
+						if = {
+							limit = { has_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos } }
+							remove_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos }
+						}
 						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
 					}
 				}

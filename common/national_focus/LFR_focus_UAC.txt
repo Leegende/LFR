@@ -208,8 +208,8 @@ focus_tree = {
 		prerequisite = { focus = UAC_cairo_municipal_works }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			70 = { add_extra_state_shared_building_slots = 3 }
-			464 = { add_extra_state_shared_building_slots = 2 }
+			70 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 3 } }
+			464 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 } }
 			add_stability = 0.04
 		}
 	}
@@ -360,7 +360,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			uac_lfr_cohesion_up_5_effect = yes
-			457 = { add_extra_state_shared_building_slots = 2 }
+			457 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 } }
 		}
 	}
 
@@ -804,7 +804,7 @@ focus_tree = {
 			custom_effect_tooltip = uac_lfr_7_event_tt
 			26 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
 			26 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
-			add_resource = { type = tungsten amount = 45 state = 26 }
+			if = { limit = { controls_state = 26 } add_resource = { type = tungsten amount = 45 state = 26 } }
 		}
 	}
 
@@ -822,8 +822,8 @@ focus_tree = {
 			custom_effect_tooltip = uac_lfr_8_event_tt
 			69 = { if = { limit = { is_controlled_by = ROOT steel_refinery < 1 }  add_building_construction = { type = steel_refinery level = 1 instant_build = yes } } }
 			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
-			add_resource = { type = steel amount = 60 state = 69 }
-			69 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+			if = { limit = { controls_state = 69 } add_resource = { type = steel amount = 60 state = 69 } }
+			69 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } } add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } }
 		}
 	}
 
@@ -839,7 +839,7 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = uac_lfr.6 days = 1 }
 			custom_effect_tooltip = uac_lfr_6_event_tt
-			add_resource = { type = oil amount = 180 state = 457 }
+			if = { limit = { controls_state = 457 } add_resource = { type = oil amount = 180 state = 457 } }
 			457 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
 			custom_effect_tooltip = uac_lfr_eco_change_tt
 			add_to_variable = { uac_eco_fuel_gain = 0.1 tooltip = uac_lfr_fuel_gain_tt }
@@ -860,7 +860,7 @@ focus_tree = {
 		completion_reward = {
 			64 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
 			64 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
-			64 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+			64 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } } add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } }
 		}
 	}
 
@@ -892,8 +892,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_aswan_hydroelectric_barrage }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_resource = { type = tungsten amount = 55 state = 26 }
-			add_resource = { type = chromium amount = 35 state = 26 }
+			if = { limit = { controls_state = 26 } add_resource = { type = tungsten amount = 55 state = 26 } add_resource = { type = chromium amount = 35 state = 26 } }
 			add_tech_bonus = { name = UAC_aswan_chromium_tungsten bonus = 1.0 uses = 2 technology = excavation_1_technology technology = excavation_2_technology technology = excavation_3_technology }
 		}
 	}
@@ -910,8 +909,8 @@ focus_tree = {
 		completion_reward = {
 			72 = { if = { limit = { is_controlled_by = ROOT steel_refinery < 1 }  add_building_construction = { type = steel_refinery level = 1 instant_build = yes } } }
 			72 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
-			add_resource = { type = steel amount = 55 state = 72 }
-			72 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+			if = { limit = { controls_state = 72 } add_resource = { type = steel amount = 55 state = 72 } }
+			72 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } } add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } } }
 		}
 	}
 
@@ -943,8 +942,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_mosul_kirkuk_gushers focus = UAC_baghdad_kut_barrage }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_resource = { type = aluminium amount = 75 state = 458 }
-			add_resource = { type = steel amount = 45 state = 458 }
+			if = { limit = { controls_state = 458 } add_resource = { type = aluminium amount = 75 state = 458 } add_resource = { type = steel amount = 45 state = 458 } }
 			458 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
 		}
 	}
@@ -1148,7 +1146,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_giza_machine_tools focus = UAC_baghdad_industrial_district }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			69 = { if = { limit = { is_controlled_by = ROOT land_facility < 1 } add_building_construction = { type = land_facility level = 1 instant_build = yes province = 16425 } } }
+			69 = { if = { limit = { is_controlled_by = ROOT land_facility < 1 air_facility < 1 nuclear_facility < 1 } add_building_construction = { type = land_facility level = 1 instant_build = yes province = 16425 } } }
 			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
 			mio:uac_helwan_small_arms_organization = { add_mio_funds = 400 }
 		}
@@ -1182,7 +1180,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_alexandria_radar_electronics focus = UAC_dispersed_desert_depots }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			64 = { if = { limit = { is_controlled_by = ROOT air_facility < 1 } add_building_construction = { type = air_facility level = 1 instant_build = yes province = 6470 } } }
+			64 = { if = { limit = { is_controlled_by = ROOT air_facility < 1 land_facility < 1 nuclear_facility < 1 } add_building_construction = { type = air_facility level = 1 instant_build = yes province = 6470 } } }
 			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
 			mio:uac_almaza_fighter_organization = { add_mio_funds = 400 }
 		}
@@ -1300,7 +1298,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_mediterranean_supply_hub }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_resource = { type = oil amount = 160 state = 64 }
+			if = { limit = { controls_state = 64 } add_resource = { type = oil amount = 160 state = 64 } }
 			add_fuel = 100000
 			uac_lfr_oil_pool_up_2_effect = yes
 		}
@@ -2119,7 +2117,7 @@ focus_tree = {
 			custom_effect_tooltip = uac_lfr_15_event_tt
 			578 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 2850 } } }
 			578 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
-			578 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+			578 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } } add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } }
 			custom_effect_tooltip = uac_lfr_unlock_op3_tt
 		}
 	}
@@ -2172,7 +2170,7 @@ focus_tree = {
 		completion_reward = {
 			72 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = 3668 } } }
 			72 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 3668 } } }
-			72 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+			72 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } } add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } }
 		}
 	}
 
@@ -2189,7 +2187,7 @@ focus_tree = {
 		completion_reward = {
 			87 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = 3305 } } }
 			87 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 15881 } } }
-			87 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+			87 = { if = { limit = { is_controlled_by = ROOT NOT = { has_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } } add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } } }
 			custom_effect_tooltip = uac_lfr_unlock_op5_tt
 		}
 	}
@@ -2567,7 +2565,7 @@ focus_tree = {
 		completion_reward = {
 			add_opinion_modifier = { target = ENG modifier = uac_lfr_suez_oil_pact }
 			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
-			ENG = { add_fuel = 60000 }
+			if = { limit = { is_in_faction_with = ENG } ENG = { add_fuel = 60000 } }
 		}
 	}
 
@@ -3044,8 +3042,8 @@ focus_tree = {
 		prerequisite = { focus = UAC_aswan_chromium_tungsten }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			61 = { add_extra_state_shared_building_slots = 2 }
-			65 = { add_extra_state_shared_building_slots = 2 }
+			61 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 } }
+			65 = { if = { limit = { is_controlled_by = ROOT } add_extra_state_shared_building_slots = 2 } }
 			custom_effect_tooltip = uac_lfr_eco_change_tt
 			add_to_variable = { uac_eco_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 		}
@@ -3061,7 +3059,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_beirut_damascus_munitions }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_resource = { type = oil amount = 120 state = 64 }
+			if = { limit = { controls_state = 64 } add_resource = { type = oil amount = 120 state = 64 } }
 			custom_effect_tooltip = uac_lfr_eco_change_tt
 			add_to_variable = { uac_eco_resources = 0.06 tooltip = local_resources_factor_tt }
 		}
@@ -3078,7 +3076,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			464 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
-			add_resource = { type = steel amount = 45 state = 69 }
+			if = { limit = { controls_state = 69 } add_resource = { type = steel amount = 45 state = 69 } }
 		}
 	}
 
@@ -3269,7 +3267,7 @@ focus_tree = {
 		prerequisite = { focus = UAC_allied_heavy_artillery_lend }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_resource = { type = steel amount = 50 state = 72 }
+			if = { limit = { controls_state = 72 } add_resource = { type = steel amount = 50 state = 72 } }
 			custom_effect_tooltip = uac_lfr_eco_change_tt
 			add_to_variable = { uac_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 		}
