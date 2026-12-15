@@ -1,7 +1,7 @@
 ###########################################################################
 # LFR - Greece (GRE) - on_actions
 # Startup init, OXI war-entry trigger, Demertzis 1936 succession, and
-# monthly/weekly Hellenic Supreme War Council heartbeat.
+# monthly Sacred Band & Mineral Pool heartbeat.
 ###########################################################################
 on_actions = {
 	on_startup = {
@@ -50,46 +50,6 @@ on_actions = {
 				country_event = { id = gre_lfr.2 days = 5 }
 			}
 
-			# Hellenic War Council Sector Meters
-			if = {
-				limit = { has_country_flag = gre_desk_pindus_unlocked }
-				if = {
-					limit = { check_variable = { gre_pindus_stance = 2 } }
-					add_to_variable = { gre_pindus_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { gre_pindus_stance = 1 } }
-					add_to_variable = { gre_pindus_meter = 6 }
-				}
-				clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
-			}
-
-			if = {
-				limit = { has_country_flag = gre_desk_metaxas_unlocked }
-				if = {
-					limit = { check_variable = { gre_metaxas_stance = 2 } }
-					add_to_variable = { gre_metaxas_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { gre_metaxas_stance = 1 } }
-					add_to_variable = { gre_metaxas_meter = 6 }
-				}
-				clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
-			}
-
-			if = {
-				limit = { has_country_flag = gre_desk_crete_unlocked }
-				if = {
-					limit = { check_variable = { gre_crete_stance = 2 } }
-					add_to_variable = { gre_crete_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { gre_crete_stance = 1 } }
-					add_to_variable = { gre_crete_meter = 6 }
-				}
-				clamp_variable = { var = gre_crete_meter min = 0 max = 100 }
-			}
-
 			# Strategic Mineral Pool replenishment (+1 every 3 months)
 			add_to_variable = { gre_mineral_quarter_counter = 1 }
 			if = {
@@ -114,33 +74,6 @@ on_actions = {
 					add_to_variable = { gre_sacred_readiness = 5 }
 				}
 				clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
-			}
-		}
-	}
-
-	on_weekly_GRE = {
-		effect = {
-			# Cleanly restore Stance 1 after 60d Theater Surge expires
-			if = {
-				limit = {
-					check_variable = { gre_pindus_stance = 3 }
-					NOT = { has_country_flag = gre_pindus_surge_active }
-				}
-				gre_desk_apply_pindus_hold = yes
-			}
-			if = {
-				limit = {
-					check_variable = { gre_metaxas_stance = 3 }
-					NOT = { has_country_flag = gre_metaxas_surge_active }
-				}
-				gre_desk_apply_metaxas_watch = yes
-			}
-			if = {
-				limit = {
-					check_variable = { gre_crete_stance = 3 }
-					NOT = { has_country_flag = gre_crete_surge_active }
-				}
-				gre_desk_apply_crete_guard = yes
 			}
 		}
 	}

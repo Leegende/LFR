@@ -1,6 +1,9 @@
 GER_economy_dynamic_modifier_tt = {
 	custom_effect_tooltip = GER_mefo_bills_spirit_change
 }
+GER_reichsapparat_dynamic_modifier_tt = {
+	custom_effect_tooltip = GER_reichsapparat_change
+}
 GER_failed_reform_the_okw_tt = {
 	custom_effect_tooltip = GER_reform_the_okw_change
 }
@@ -64,20 +67,95 @@ GER_bop_shift_party_large = {
 	}
 }
 
-### MEFO Bills Escalation Helper (BFFU/FFU style rising interest pressure)
+### Economy Morph & BFFU-Style Lifecycle Helpers
+GER_morph_to_kriegswirtschaft = {
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = GER_mefo_bills }
+			NOT = { has_dynamic_modifier = { modifier = GER_wirtschaftswunder } }
+		}
+		custom_effect_tooltip = GER_morph_to_kriegswirtschaft_tt
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = GER_mefo_bills }
+			add_dynamic_modifier = { modifier = GER_kriegswirtschaft }
+		}
+	}
+}
+
+GER_morph_to_wirtschaftswunder = {
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = GER_wirtschaftswunder } }
+		}
+		custom_effect_tooltip = GER_morph_to_wirtschaftswunder_tt
+		hidden_effect = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = GER_mefo_bills } }
+				remove_dynamic_modifier = { modifier = GER_mefo_bills }
+			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = GER_kriegswirtschaft } }
+				remove_dynamic_modifier = { modifier = GER_kriegswirtschaft }
+			}
+			add_dynamic_modifier = { modifier = GER_wirtschaftswunder }
+		}
+	}
+}
+
+GER_lift_speer_arms_penalty = {
+	if = {
+		limit = { has_country_flag = GER_speer_arms_factory_penalty }
+		clr_country_flag = GER_speer_arms_factory_penalty
+		GER_economy_dynamic_modifier_tt = yes
+		add_to_variable = {
+			GER_mefo_bills_production_speed_arms_factory_factor = 0.75
+			tooltip = production_speed_arms_factory_factor_tt
+		}
+	}
+}
+
+GER_lift_goring_war_civ_malus = {
+	if = {
+		limit = { has_country_flag = GER_kriegswirtschaft_war_civ_malus }
+		clr_country_flag = GER_kriegswirtschaft_war_civ_malus
+		add_to_variable = {
+			GER_mefo_bills_production_speed_industrial_complex_factor = 0.25
+			tooltip = production_speed_industrial_complex_factor_tt
+		}
+	}
+}
+
+GER_start_armaments_miracle = {
+	if = {
+		limit = { NOT = { has_country_flag = GER_armaments_miracle_started } }
+		set_country_flag = GER_armaments_miracle_started
+		set_variable = { GER_armaments_miracle_ticks = 0 }
+		custom_effect_tooltip = GER_armaments_miracle_tick_tt
+		hidden_effect = {
+			country_event = { id = lfr_ger.65 days = 90 }
+		}
+	}
+}
+
+### MEFO Bills Escalation Helper (BFFU 2 style rising rearmament debt, capped at tier 9)
 GER_mefo_escalate_effect = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
+			check_variable = { GER_mefo_bills_tier < 9 }
 		}
 		add_to_variable = { GER_mefo_bills_tier = 1 }
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = {
-			GER_mefo_bills_consumer_goods_factor = 0.04
+			GER_mefo_bills_consumer_goods_expected_value = 0.015
+			tooltip = consumer_goods_expected_value_tt
+		}
+		add_to_variable = {
+			GER_mefo_bills_consumer_goods_factor = 0.02
 			tooltip = consumer_goods_factor_tt
 		}
 		add_to_variable = {
-			GER_mefo_bills_political_power_cost = 0.05
+			GER_mefo_bills_political_power_cost = 0.08
 			tooltip = political_power_cost_tt
 		}
 	}
@@ -158,9 +236,11 @@ GER_assign_okw_slot = {
 	if = {
 		limit = {
 			NOT = {
-				check_variable = { GER_ascended_advisor_1 = okw_gen_id }
-				check_variable = { GER_ascended_advisor_2 = okw_gen_id }
-				check_variable = { GER_ascended_advisor_3 = okw_gen_id }
+				OR = {
+					check_variable = { GER_ascended_advisor_1 = okw_gen_id }
+					check_variable = { GER_ascended_advisor_2 = okw_gen_id }
+					check_variable = { GER_ascended_advisor_3 = okw_gen_id }
+				}
 			}
 		}
 		if = {

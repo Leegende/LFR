@@ -1,6 +1,6 @@
 ###########################################################################
 # LFR - Bulgaria (BUL) - on_actions
-# Lightweight startup, war-entry & monthly/weekly Crown Council heartbeat.
+# Lightweight startup, war-entry & monthly Balkan Intel / air-alarm heartbeat.
 ###########################################################################
 on_actions = {
 	on_startup = {
@@ -36,58 +36,6 @@ on_actions = {
 
 	on_monthly_BUL = {
 		effect = {
-			# Crown Council Faction Desk Readiness Meters (Charge faster in Mobilize Stance!)
-			if = {
-				limit = { has_country_flag = bul_desk_zveno_unlocked }
-				if = {
-					limit = { check_variable = { bul_zveno_stance = 2 } }
-					add_to_variable = { bul_zveno_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { bul_zveno_stance = 1 } }
-					add_to_variable = { bul_zveno_meter = 6 }
-				}
-				clamp_variable = { var = bul_zveno_meter min = 0 max = 100 }
-			}
-
-			if = {
-				limit = { has_country_flag = bul_desk_legion_unlocked }
-				if = {
-					limit = { check_variable = { bul_legion_stance = 2 } }
-					add_to_variable = { bul_legion_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { bul_legion_stance = 1 } }
-					add_to_variable = { bul_legion_meter = 6 }
-				}
-				clamp_variable = { var = bul_legion_meter min = 0 max = 100 }
-			}
-
-			if = {
-				limit = { has_country_flag = bul_desk_imro_unlocked }
-				if = {
-					limit = { check_variable = { bul_imro_stance = 2 } }
-					add_to_variable = { bul_imro_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { bul_imro_stance = 1 } }
-					add_to_variable = { bul_imro_meter = 6 }
-				}
-				clamp_variable = { var = bul_imro_meter min = 0 max = 100 }
-			}
-
-			# Crown Authority passive replenishment (+1 every 2 months during war)
-			if = {
-				limit = { has_war = yes }
-				add_to_variable = { bul_authority_counter = 1 }
-				if = {
-					limit = { check_variable = { bul_authority_counter > 1 } }
-					set_variable = { bul_authority_counter = 0 }
-					add_to_variable = { bul_crown_authority = 1 }
-					clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
-				}
-			}
-
 			# Balkan Intelligence / IMRO Readiness passive wartime growth
 			if = {
 				limit = { has_war = yes }
@@ -110,51 +58,6 @@ on_actions = {
 				}
 				set_country_flag = bul_sofia_air_alarm_fired
 				country_event = { id = bul_lfr.16 days = 5 }
-			}
-		}
-	}
-
-	on_weekly_BUL = {
-		effect = {
-			# Cleanly restore previous stance when a 60d Royal Decree Surge expires
-			if = {
-				limit = {
-					check_variable = { bul_zveno_stance = 3 }
-					NOT = { has_country_flag = bul_zveno_surge_active }
-				}
-				if = {
-					limit = { check_variable = { bul_zveno_prev_stance = 2 } }
-					bul_desk_apply_zveno_mobilize = yes
-				}
-				else = {
-					bul_desk_apply_zveno_coopt = yes
-				}
-			}
-			if = {
-				limit = {
-					check_variable = { bul_legion_stance = 3 }
-					NOT = { has_country_flag = bul_legion_surge_active }
-				}
-				if = {
-					limit = { check_variable = { bul_legion_prev_stance = 2 } }
-					bul_desk_apply_legion_mobilize = yes
-				}
-				else = {
-					bul_desk_apply_legion_coopt = yes
-				}
-			}
-			if = {
-				limit = {
-					check_variable = { bul_imro_stance = 3 }
-					NOT = { has_country_flag = bul_imro_surge_active }
-				}
-				if = {
-					limit = { check_variable = { bul_imro_prev_stance = 2 } }
-					bul_desk_apply_imro_mobilize = yes
-				}
-				else = {
-					bul_desk_apply_imro_coopt = yes
-				}
 			}
 		}
 	}

@@ -1,45 +1,11 @@
 ###########################################################################
 # LFR - Greece (GRE) - Strategic Decisions
-# Dual-Positive BoP tactical spending (0-PP), Paid Army Doctrine Respec,
+# Paid Army Doctrine Respec,
 # Strategic Mineral Pool Exports, Emergency Fortifications, Sacred Band
 # Enemy Sabotage, and Mainland-to-Crete/Cairo Continuity.
 ###########################################################################
 
 gre_lfr_state_category = {
-	### 0-PP Tactical BoP Spending (Royal Staff -> Victory Surge)
-	gre_dec_bop_fortress_mobilization = {
-		icon = generic_fortification
-		available = {
-			has_war = yes
-			power_balance_value = { id = gre_lfr_power_balance value > 0.20 }
-		}
-		cost = 0
-		days_remove = 90
-		days_re_enable = 180
-		complete_effect = {
-			add_power_balance_value = { id = gre_lfr_power_balance value = -0.15 }
-			add_timed_idea = { idea = gre_lfr_emergency_fort_drive_idea days = 90 }
-			add_command_power = 20
-		}
-		ai_will_do = { base = 8 }
-	}
-
-	### 0-PP Tactical BoP Spending (Civic State -> Industrial Boom)
-	gre_dec_bop_civic_war_bonds = {
-		icon = generic_industry
-		available = {
-			power_balance_value = { id = gre_lfr_power_balance value < -0.20 }
-		}
-		cost = 0
-		days_remove = 90
-		days_re_enable = 180
-		complete_effect = {
-			add_power_balance_value = { id = gre_lfr_power_balance value = 0.15 }
-			add_timed_idea = { idea = gre_lfr_bauxite_boom_idea days = 90 }
-		}
-		ai_will_do = { base = 8 }
-	}
-
 	### Symmetric Paid Army Doctrine Respec (100 Army XP — prevents build-brick!)
 	gre_dec_respec_to_maneuver_doctrine = {
 		icon = generic_army_support
@@ -190,8 +156,6 @@ gre_lfr_ges_category = {
 		days_re_enable = 180
 		complete_effect = {
 			add_timed_idea = { idea = gre_lfr_mountain_winter_surge_idea days = 90 }
-			add_to_variable = { gre_pindus_meter = 20 }
-			clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
 		}
 		ai_will_do = { base = 10 }
 	}
@@ -215,8 +179,6 @@ gre_lfr_ges_category = {
 				add_building_construction = { type = bunker level = 2 instant_build = yes province = 9240 }
 				add_building_construction = { type = bunker level = 2 instant_build = yes province = 13615 }
 			}
-			add_to_variable = { gre_metaxas_meter = 25 }
-			clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
 		}
 		ai_will_do = { base = 12 }
 	}

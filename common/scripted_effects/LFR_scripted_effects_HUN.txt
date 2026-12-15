@@ -1,7 +1,6 @@
 ###########################################################################
 # LFR - Hungary (HUN) Flagship Overhaul - Scripted Effects
-# Handles startup setup, Crown Unity sync, BoP shifts, Buda Castle Crown
-# Council Inlay directives, and 60d Crown Surge bursts.
+# Handles startup setup and Crown Unity sync.
 ###########################################################################
 
 hun_lfr_setup_effect = {
@@ -16,6 +15,8 @@ hun_lfr_setup_effect = {
 	set_variable = { hun_eco_supply_node_speed = 0.0 }
 	set_variable = { hun_eco_synth_speed = 0.0 }
 	set_variable = { hun_eco_aa_speed = 0.0 }
+	set_variable = { hun_eco_airbase_speed = 0.0 }
+	set_variable = { hun_eco_air_damage = 0.0 }
 	set_variable = { hun_eco_eff_cap = 0.0 }
 	set_variable = { hun_eco_eff_gain = 0.0 }
 	set_variable = { hun_eco_eff_start = 0.0 }
@@ -64,65 +65,18 @@ hun_lfr_setup_effect = {
 	set_variable = { hun_army_xp = 0.0 }
 	set_variable = { hun_army_leader_cost = 0.0 }
 	set_variable = { hun_army_vet_losses = 0.0 }
-
-	set_variable = { hun_mkhl_superiority = 0.02 }
-	set_variable = { hun_mkhl_cas = 0.0 }
-	set_variable = { hun_mkhl_cas_present = 0.0 }
-	set_variable = { hun_mkhl_intercept = 0.02 }
-	set_variable = { hun_mkhl_mission = 0.0 }
-	set_variable = { hun_mkhl_escort = 0.0 }
-	set_variable = { hun_mkhl_training_xp = 0.0 }
-	set_variable = { hun_mkhl_accidents = 0.0 }
-	set_variable = { hun_mkhl_agility = 0.0 }
-	set_variable = { hun_mkhl_defence = 0.0 }
-	set_variable = { hun_mkhl_attack = 0.0 }
-	set_variable = { hun_mkhl_range = 0.0 }
-	set_variable = { hun_mkhl_aces = 0.05 }
-	set_variable = { hun_mkhl_night = 0.0 }
-	set_variable = { hun_mkhl_weather = 0.0 }
-	set_variable = { hun_mkhl_airbase_speed = 0.0 }
-	set_variable = { hun_mkhl_static_aa = 0.0 }
-	set_variable = { hun_mkhl_xp = 0.0 }
+	set_variable = { hun_army_static_aa = 0.0 }
+	set_variable = { hun_army_cas_reduction = 0.0 }
 
 	# Crown Unity Meter (0..100, starts at 55)
 	set_variable = { hun_crown_unity = 55 }
 	hun_lfr_sync_crown_unity = yes
 
-	# Buda Castle Crown Council Inlay State
-	set_variable = { hun_treasury_pool = 2 }
-	set_variable = { hun_treasury_pool_max = 6 }
-	set_variable = { hun_treasury_quarter_counter = 0 }
-	set_variable = { hun_bauxite_quota = 35 }
-
-	# 3 Council Desks: Chancery (1), Armaments (2), General Staff (3)
-	set_variable = { hun_chancery_meter = 25 }
-	set_variable = { hun_chancery_stance = 1 }
-	set_variable = { hun_chancery_prev_stance = 1 }
-	set_variable = { hun_armaments_meter = 20 }
-	set_variable = { hun_armaments_stance = 1 }
-	set_variable = { hun_armaments_prev_stance = 1 }
-	set_variable = { hun_staff_meter = 20 }
-	set_variable = { hun_staff_stance = 1 }
-	set_variable = { hun_staff_prev_stance = 1 }
-
-	# Temporary Surge Defaults
-	set_variable = { hun_surge_attack = 0.0 }
-	set_variable = { hun_surge_breakthrough = 0.0 }
-	set_variable = { hun_surge_speed = 0.0 }
-	set_variable = { hun_surge_defence = 0.0 }
-	set_variable = { hun_surge_air = 0.0 }
-
-	# Attach Core Dynamic Modifiers & Starting Trianon Spirit + BoP
+	# Attach Core Dynamic Modifiers & Starting Trianon Spirit
 	add_dynamic_modifier = { modifier = hun_lfr_gyor_economy }
 	add_dynamic_modifier = { modifier = hun_lfr_honvedseg }
-	add_dynamic_modifier = { modifier = hun_lfr_mkhl }
 	add_dynamic_modifier = { modifier = hun_lfr_crown_unity }
 	add_ideas = hun_lfr_treaty_of_trianon_idea
-
-	set_power_balance = {
-		id = hun_lfr_power_balance
-		set_value = -0.15
-	}
 }
 
 ### Synchronize Crown of Saint Stephen Cohesion Dynamic Modifier (0..100)
@@ -134,7 +88,7 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_stability = 0.12 }
 		set_variable = { hun_unity_ws = 0.10 }
 		set_variable = { hun_unity_conscription = 0.10 }
-		set_variable = { hun_unity_output = 0.06 }
+		set_variable = { hun_unity_output = 0.04 }
 		set_variable = { hun_unity_research = 0.04 }
 	}
 	else_if = {
@@ -143,7 +97,7 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_stability = 0.08 }
 		set_variable = { hun_unity_ws = 0.06 }
 		set_variable = { hun_unity_conscription = 0.06 }
-		set_variable = { hun_unity_output = 0.04 }
+		set_variable = { hun_unity_output = 0.02 }
 		set_variable = { hun_unity_research = 0.02 }
 	}
 	else_if = {
@@ -152,7 +106,7 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_stability = 0.04 }
 		set_variable = { hun_unity_ws = 0.03 }
 		set_variable = { hun_unity_conscription = 0.02 }
-		set_variable = { hun_unity_output = 0.02 }
+		set_variable = { hun_unity_output = 0.01 }
 		set_variable = { hun_unity_research = 0.0 }
 	}
 	else = {
@@ -163,107 +117,6 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_output = 0.0 }
 		set_variable = { hun_unity_research = 0.0 }
 	}
-}
-
-### Balance of Power Helper Shifts
-hun_lfr_bop_shift_chancery_small = {
-	add_power_balance_value = {
-		id = hun_lfr_power_balance
-		value = -0.08
-		tooltip_side = hun_lfr_bop_chancery_side
-	}
-}
-hun_lfr_bop_shift_chancery_medium = {
-	add_power_balance_value = {
-		id = hun_lfr_power_balance
-		value = -0.15
-		tooltip_side = hun_lfr_bop_chancery_side
-	}
-}
-hun_lfr_bop_shift_honved_small = {
-	add_power_balance_value = {
-		id = hun_lfr_power_balance
-		value = 0.08
-		tooltip_side = hun_lfr_bop_honved_side
-	}
-}
-hun_lfr_bop_shift_honved_medium = {
-	add_power_balance_value = {
-		id = hun_lfr_power_balance
-		value = 0.15
-		tooltip_side = hun_lfr_bop_honved_side
-	}
-}
-
-### BUDA CASTLE CROWN COUNCIL INLAY — DESK 1: REGENCY CHANCERY
-hun_desk_apply_chancery_civic = {
-	set_variable = { hun_chancery_stance = 1 }
-	remove_ideas = hun_stance_chancery_diplo_idea
-	add_ideas = hun_stance_chancery_civic_idea
-}
-hun_desk_apply_chancery_diplomacy = {
-	set_variable = { hun_chancery_stance = 2 }
-	remove_ideas = hun_stance_chancery_civic_idea
-	add_ideas = hun_stance_chancery_diplo_idea
-}
-hun_desk_trigger_chancery_surge = {
-	set_variable = { hun_chancery_prev_stance = hun_chancery_stance }
-	set_variable = { hun_chancery_stance = 3 }
-	set_variable = { hun_chancery_meter = 0 }
-	set_country_flag = { flag = hun_chancery_surge_active days = 60 value = 1 }
-	add_political_power = 45
-	add_stability = 0.04
-	add_to_variable = { hun_crown_unity = 5 tooltip = hun_lfr_unity_tt }
-	hun_lfr_sync_crown_unity = yes
-}
-
-### BUDA CASTLE CROWN COUNCIL INLAY — DESK 2: GYŐR ARMAMENTS BOARD
-hun_desk_apply_armaments_civil = {
-	set_variable = { hun_armaments_stance = 1 }
-	remove_ideas = hun_stance_armaments_munitions_idea
-	add_ideas = hun_stance_armaments_civil_idea
-}
-hun_desk_apply_armaments_munitions = {
-	set_variable = { hun_armaments_stance = 2 }
-	remove_ideas = hun_stance_armaments_civil_idea
-	add_ideas = hun_stance_armaments_munitions_idea
-}
-hun_desk_trigger_armaments_surge = {
-	set_variable = { hun_armaments_prev_stance = hun_armaments_stance }
-	set_variable = { hun_armaments_stance = 3 }
-	set_variable = { hun_armaments_meter = 0 }
-	set_country_flag = { flag = hun_armaments_surge_active days = 60 value = 1 }
-	add_timed_idea = { idea = hun_gyor_treasury_surge_idea days = 60 }
-	mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 300 }
-	mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 300 }
-}
-
-### BUDA CASTLE CROWN COUNCIL INLAY — DESK 3: HONVÉD GENERAL STAFF
-hun_desk_apply_staff_defense = {
-	set_variable = { hun_staff_stance = 1 }
-	remove_ideas = hun_stance_staff_offensive_idea
-	add_ideas = hun_stance_staff_defense_idea
-}
-hun_desk_apply_staff_offensive = {
-	set_variable = { hun_staff_stance = 2 }
-	remove_ideas = hun_stance_staff_defense_idea
-	add_ideas = hun_stance_staff_offensive_idea
-}
-hun_desk_trigger_staff_surge = {
-	set_variable = { hun_staff_prev_stance = hun_staff_stance }
-	set_variable = { hun_staff_stance = 3 }
-	set_variable = { hun_staff_meter = 0 }
-	set_country_flag = { flag = hun_staff_surge_active days = 60 value = 1 }
-	set_variable = { hun_surge_attack = 0.08 }
-	set_variable = { hun_surge_breakthrough = 0.08 }
-	set_variable = { hun_surge_speed = 0.06 }
-	set_variable = { hun_surge_defence = 0.08 }
-	set_variable = { hun_surge_air = 0.10 }
-	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = hun_lfr_crown_surge } } }
-		add_dynamic_modifier = { modifier = hun_lfr_crown_surge days = 60 }
-	}
-	add_command_power = 25
 }
 
 ###########################################################################

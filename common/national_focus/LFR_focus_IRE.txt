@@ -66,8 +66,14 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			add_stability = 0.05
-			remove_country_leader_trait = ire_lfr_taoiseach_constitution_trait
-			add_country_leader_trait = ire_lfr_architect_of_bunreacht_trait
+			if = {
+				limit = { has_country_leader_with_trait = ire_lfr_taoiseach_constitution_trait }
+				remove_country_leader_trait = ire_lfr_taoiseach_constitution_trait
+			}
+			if = {
+				limit = { NOT = { has_country_leader_with_trait = ire_lfr_architect_of_bunreacht_trait } }
+				add_country_leader_trait = ire_lfr_architect_of_bunreacht_trait
+			}
 			custom_effect_tooltip = ire_lfr_state_change_tt
 			add_to_variable = { ire_state_def_stab = 0.10 tooltip = defensive_war_stability_factor_tt }
 			add_to_variable = { ire_state_consumer = -0.02 tooltip = consumer_goods_factor_tt }
@@ -961,25 +967,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = IRE_western_seaboard_air_facility
-		icon = GFX_ire_focus_radar
-		text_icon = LFR_keystone_focus_style
-		x = 16
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = IRE_cork_ford_motor_works focus = IRE_galway_rail_and_supply }
-		ai_will_do = { factor = 14 }
-		completion_reward = {
-			286 = {
-				if = { limit = { air_facility < 1 nuclear_facility < 1 land_facility < 1 } add_building_construction = { type = air_facility province = 8594 level = 1 instant_build = yes } }
-				if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
-			}
-			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
-		}
-	}
-
-	focus = {
 		id = IRE_irish_aluminium_smelters
 		icon = GFX_ire_focus_aluminum
 		text_icon = LFR_industry_focus_style
@@ -1005,7 +992,7 @@ focus_tree = {
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = IRE_trinity_nuclear_laboratory focus = IRE_munster_land_proving_grounds focus = IRE_western_seaboard_air_facility }
+		prerequisite = { focus = IRE_trinity_nuclear_laboratory focus = IRE_munster_land_proving_grounds }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			custom_effect_tooltip = IRE_upgrade_sean_lemass_tt
@@ -1039,7 +1026,7 @@ focus_tree = {
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = IRE_western_seaboard_air_facility }
+		prerequisite = { focus = IRE_cork_ford_motor_works focus = IRE_galway_rail_and_supply }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
 			country_event = { id = ire_lfr.17 }
@@ -1050,8 +1037,9 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			mio:ire_baldonnel_air_organization = { add_mio_funds = 500 }
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 30 producer = IRE }
+			286 = {
+				if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			}
 		}
 	}
 
@@ -1503,9 +1491,9 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = IRE_bofors_anti_air_batteries bonus = 1.0 uses = 1 category = artillery }
 			304 = { if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
-			add_to_variable = { ire_air_enemy_sup_red = -0.10 tooltip = ire_lfr_enemy_air_sup_tt }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
+			add_to_variable = { ire_army_enemy_sup_red = -0.10 tooltip = ire_lfr_enemy_air_sup_tt }
 		}
 	}
 
@@ -1857,6 +1845,7 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = ire_lfr.16 }
 			custom_effect_tooltip = IRE_mayne_event_tt
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_sf_cap = 0.12 tooltip = special_forces_cap_tt }
 			add_to_variable = { ire_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
@@ -1897,7 +1886,7 @@ focus_tree = {
 		prerequisite = { focus = IRE_mayne_commando_corps }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = IRE }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_sf_supply = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
 			add_to_variable = { ire_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
@@ -1940,29 +1929,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = IRE_baldonnel_air_corps
-		icon = GFX_ire_focus_airforce
-		text_icon = LFR_intel_specops_focus_style
-		x = 32
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_airborne_glider_detachments focus = IRE_shocktrooper_assault_cadres }
-		ai_will_do = { factor = 16 }
-		completion_reward = {
-			air_experience = 35
-			304 = {
-				if = { limit = { air_base < 19 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
-				else_if = { limit = { air_base < 20 } add_building_construction = { type = air_base level = 1 instant_build = yes } }
-			}
-			mio:ire_baldonnel_air_organization = { add_mio_funds = 500 }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_mission_eff = 0.06 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { ire_air_xp_gain = 0.12 tooltip = experience_gain_air_factor_tt }
-		}
-	}
-
-	focus = {
 		id = IRE_fortress_dublin_bastions
 		icon = GFX_ire_focus_fortify
 		text_icon = LFR_intel_specops_focus_style
@@ -1984,32 +1950,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = IRE_raf_hurricane_transfers
-		icon = GFX_ire_focus_fighter
-		text_icon = LFR_intel_specops_focus_style
-		x = 31
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_baldonnel_air_corps }
-		ai_will_do = { factor = 15 }
-		completion_reward = {
-			add_tech_bonus = { name = IRE_raf_hurricane_transfers bonus = 1.0 uses = 2 category = light_fighter }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_attack = 0.06 tooltip = air_attack_factor_tt }
-			add_to_variable = { ire_air_agility = 0.06 tooltip = air_agility_factor_tt }
-		}
-	}
-
-	focus = {
 		id = IRE_coastwatching_radar_chain
 		icon = GFX_ire_focus_radar
 		text_icon = LFR_intel_specops_focus_style
 		x = 33
 		y = 4
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_baldonnel_air_corps focus = IRE_fortress_dublin_bastions }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = IRE_airborne_glider_detachments focus = IRE_fortress_dublin_bastions }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			304 = { if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
@@ -2044,73 +1992,14 @@ focus_tree = {
 		y = 5
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = IRE_raf_hurricane_transfers focus = IRE_coastwatching_radar_chain focus = IRE_munster_connaught_defence_lines }
+		prerequisite = { focus = IRE_coastwatching_radar_chain focus = IRE_munster_connaught_defence_lines }
 		ai_will_do = { factor = 17 }
 		completion_reward = {
 			army_experience = 25
-			air_experience = 25
 			custom_effect_tooltip = IRE_unlock_normandy_raid_tt
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
 			add_to_variable = { ire_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
-		}
-	}
-
-	focus = {
-		id = IRE_tactical_cas_interdiction
-		icon = GFX_ire_focus_cas
-		text_icon = LFR_intel_specops_focus_style
-		x = 32
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_combined_operations_raiding_wing }
-		mutually_exclusive = { focus = IRE_home_interceptor_shield }
-		ai_will_do = { factor = 15 }
-		completion_reward = {
-			add_tech_bonus = { name = IRE_tactical_cas_interdiction bonus = 1.0 uses = 2 category = cas_bomber }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_cas_eff = 0.12 tooltip = air_cas_present_factor_tt }
-			add_to_variable = { ire_air_ground_attack = 0.10 tooltip = ground_attack_factor_tt }
-		}
-	}
-
-	focus = {
-		id = IRE_home_interceptor_shield
-		icon = GFX_ire_focus_air_defense
-		text_icon = LFR_intel_specops_focus_style
-		x = 34
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_combined_operations_raiding_wing }
-		mutually_exclusive = { focus = IRE_tactical_cas_interdiction }
-		ai_will_do = { factor = 15 }
-		completion_reward = {
-			add_tech_bonus = { name = IRE_home_interceptor_shield bonus = 1.0 uses = 2 category = light_fighter }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_int_eff = 0.12 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { ire_air_sup_eff = 0.10 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { ire_air_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
-		}
-	}
-
-	focus = {
-		id = IRE_emerald_air_ground_coordination
-		icon = GFX_ire_focus_air_doctrine
-		text_icon = LFR_intel_specops_focus_style
-		x = 31
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
-		ai_will_do = { factor = 15 }
-		completion_reward = {
-			air_experience = 35
-			custom_effect_tooltip = IRE_unlock_hamburg_raid_tt
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_weather = -0.15 tooltip = air_weather_penalty_tt }
-			add_to_variable = { ire_air_night = -0.15 tooltip = air_night_penalty_tt }
 		}
 	}
 
@@ -2122,7 +2011,7 @@ focus_tree = {
 		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
+		prerequisite = { focus = IRE_combined_operations_raiding_wing }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
 			custom_effect_tooltip = ire_lfr_army_change_tt
@@ -2140,30 +2029,12 @@ focus_tree = {
 		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = IRE_tactical_cas_interdiction focus = IRE_home_interceptor_shield }
+		prerequisite = { focus = IRE_combined_operations_raiding_wing }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			add_tech_bonus = { name = IRE_mountain_and_hill_rangers bonus = 1.0 uses = 2 technology = mountaineers_upgrade_1_technology technology = mountaineers_upgrade_2_technology technology = mountaineers_upgrade_3_technology }
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_terrain_red = 0.10 tooltip = ire_lfr_terrain_penalty_tt }
-		}
-	}
-
-	focus = {
-		id = IRE_all_weather_air_crews
-		icon = GFX_ire_focus_long_range_air
-		text_icon = LFR_intel_specops_focus_style
-		x = 32
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_emerald_air_ground_coordination focus = IRE_night_infiltration_demolitions }
-		ai_will_do = { factor = 14 }
-		completion_reward = {
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_accidents = -0.20 tooltip = air_accidents_factor_tt }
-			add_to_variable = { ire_air_fuel = -0.10 tooltip = air_fuel_consumption_factor_tt }
-			add_to_variable = { ire_air_defence = 0.08 tooltip = air_defence_factor_tt }
 		}
 	}
 
@@ -2185,23 +2056,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = IRE_shannon_radar_fighter_control
-		icon = GFX_ire_focus_radar
-		text_icon = LFR_intel_specops_focus_style
-		x = 31
-		y = 9
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = IRE_all_weather_air_crews }
-		ai_will_do = { factor = 14 }
-		completion_reward = {
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { ire_air_attack = 0.06 tooltip = air_attack_factor_tt }
-		}
-	}
-
-	focus = {
 		id = IRE_deep_strike_brigade_staff
 		icon = GFX_ire_focus_combined_arms
 		text_icon = LFR_intel_specops_focus_style
@@ -2209,7 +2063,6 @@ focus_tree = {
 		y = 9
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = IRE_all_weather_air_crews }
 		prerequisite = { focus = IRE_irish_guards_commando_school }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
@@ -2245,14 +2098,12 @@ focus_tree = {
 		y = 10
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = IRE_shannon_radar_fighter_control focus = IRE_deep_strike_brigade_staff focus = IRE_fortress_eire_home_citadel }
+		prerequisite = { focus = IRE_deep_strike_brigade_staff focus = IRE_fortress_eire_home_citadel }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { ire_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
 		}
 	}
 
@@ -2663,7 +2514,7 @@ focus_tree = {
 		x = 45
 		y = 7
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = IRE_western_bastion_lifeline }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
@@ -2675,8 +2526,8 @@ focus_tree = {
 				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
 				else_if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
 			}
-			custom_effect_tooltip = ire_lfr_air_change_tt
-			add_to_variable = { ire_air_range = 0.12 tooltip = air_range_factor_tt }
+			custom_effect_tooltip = ire_lfr_army_change_tt
+			add_to_variable = { ire_army_aa_damage = 0.10 tooltip = ire_lfr_static_aa_damage_tt }
 		}
 	}
 

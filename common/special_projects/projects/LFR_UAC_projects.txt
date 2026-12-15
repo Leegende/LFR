@@ -1,6 +1,6 @@
 ###########################################################################
-# LFR - United Arab Coalition (UAC) - 6 Historical Special Projects
-# 4 Land + 2 Air/Radar | 100% matched to UAC's LFR technologies (0% Navy!)
+# LFR - United Arab Coalition (UAC) - 5 Historical Special Projects
+# 5 Land (incl. Radar/AA) | 100% matched to UAC's LFR technologies (0% Navy, 0% Air!)
 ###########################################################################
 
 ### 1. Desert Armored Reconnaissance Car Program (Marmon-Herrington / Humber Heavy)
@@ -176,52 +176,9 @@ sp_uac_mobile_desert_artillery = {
 	}
 }
 
-### 5. Tropicalized Desert Fighter & Ground-Attack Program
-sp_uac_desert_fighter_interception = {
-	specialization = specialization_air
-	icon = GFX_sp_air_axial_jet_engine
-	project_tags = { sp_tag_aircraft }
-
-	ai_will_do = { base = 5 }
-	allowed = { original_tag = UAC }
-	available = {
-		FROM = { has_completed_focus = UAC_desert_air_force_liaison }
-	}
-
-	breakthrough_cost = { specialization_air = 1 }
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
-
-	project_output = {
-		country_effects = {
-			add_tech_bonus = {
-				name = sp_uac_desert_fighter_interception
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 2
-				technology = gen_fighter_2_technology
-				technology = gen_fighter_3_technology
-				technology = gen_cas_2_technology
-				technology = gen_fighter_bomber_2_technology
-			}
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { uac_air_cas = 0.08 tooltip = air_cas_efficiency_tt }
-			mio:uac_almaza_fighter_organization = { add_mio_funds = 600 }
-		}
-	}
-
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
-		sp_lfr_reward_test_setback
-	}
-}
-
-### 6. Suez-Alexandria Centimetric Radar & Air-Defense Grid
+### 5. Suez-Alexandria Centimetric Radar & Air-Defense Grid
 sp_uac_suez_radar_network = {
-	specialization = specialization_air
+	specialization = specialization_land
 	icon = GFX_sp_nuclear_centimetric_radar
 	project_tags = { sp_tag_radar }
 
@@ -231,7 +188,7 @@ sp_uac_suez_radar_network = {
 		FROM = { has_completed_focus = UAC_alexandria_radar_electronics }
 	}
 
-	breakthrough_cost = { specialization_air = 1 }
+	breakthrough_cost = { specialization_land = 1 }
 	prototype_time = sp_time.prototype.short
 	complexity = sp_complexity.small
 
@@ -247,17 +204,17 @@ sp_uac_suez_radar_network = {
 				technology = fire_control_2_technology
 				technology = fire_control_3_technology
 			}
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
-			add_to_variable = { uac_air_mission = 0.06 tooltip = air_mission_efficiency_tt }
-			mio:uac_habbaniya_bomber_organization = { add_mio_funds = 600 }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { uac_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			mio:uac_baghdad_anti_armor_organization = { add_mio_funds = 600 }
 		}
 	}
 
 	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_scientist_xp_land
 		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
+		sp_lfr_reward_army_xp
 		sp_lfr_reward_test_setback
 	}
 }

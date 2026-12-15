@@ -2,8 +2,7 @@
 # LFR - Greece (GRE) Flagship Focus Tree — Bastion of the Balkans
 # 156 High-Impact Focuses | 5 Organic Diamond-Honeycomb Pillars (x=0..42)
 # 0% Navy | 0% Bloated Air Tree | 17 FFU-Style Rigid Path Choices & Trade-Offs
-# Systems: Hellenic Supreme War Council Inlay (HOI4 1.20), 12-Button GES
-# Balkan Operations Board, Dual-Positive BoP, 6 MIOs, 6 Special Projects, 6 Raids.
+# Systems: 12-Button GES Balkan Operations Board, 6 MIOs, 6 Special Projects, 6 Raids.
 ###########################################################################
 focus_tree = {
 	id = GRE_focus
@@ -19,13 +18,6 @@ focus_tree = {
 	continuous_focus_position = {
 		x = 260
 		y = 1720
-	}
-	inlay_window = {
-		id = gre_war_council_inlay_window
-		position = {
-			x = 4320
-			y = 200
-		}
 	}
 
 	focus = {
@@ -114,7 +106,6 @@ focus_tree = {
 			gre_lfr_state_change_tt_effect = yes
 			add_to_variable = { gre_state_cp_mult = 0.10 tooltip = command_power_gain_mult_tt }
 			add_to_variable = { gre_state_garrison = -0.10 tooltip = gre_lfr_required_garrison_tt }
-			gre_lfr_bop_shift_staff_small = yes
 		}
 	}
 
@@ -130,9 +121,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			remove_ideas = gre_lfr_schism_legacy_idea
-			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_factory_output = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { gre_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+			add_political_power = 30
 			add_stability = 0.05
 		}
 	}
@@ -151,7 +140,7 @@ focus_tree = {
 			remove_ideas = gre_lfr_schism_legacy_idea
 			gre_lfr_eco_change_tt_effect = yes
 			add_to_variable = { gre_eco_cg = -0.04 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { gre_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { gre_eco_civ_speed = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
 			custom_effect_tooltip = gre_tsouderos_advisor_tt
 		}
 	}
@@ -169,7 +158,6 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 40
-			gre_lfr_bop_shift_civic_small = yes
 		}
 	}
 
@@ -206,7 +194,6 @@ focus_tree = {
 			remove_ideas = gre_lfr_ifc_debt_legacy_idea
 			gre_lfr_eco_change_tt_effect = yes
 			add_to_variable = { gre_eco_cg = -0.03 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { gre_eco_build_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -244,7 +231,6 @@ focus_tree = {
 			add_to_variable = { gre_state_conscription = 0.015 tooltip = conscription_tt }
 			add_to_variable = { gre_state_war_support = 0.05 tooltip = war_support_factor_tt }
 			add_to_variable = { gre_state_stability = -0.03 tooltip = stability_factor_tt }
-			gre_lfr_bop_shift_staff_small = yes
 		}
 	}
 
@@ -266,7 +252,6 @@ focus_tree = {
 			add_to_variable = { gre_state_monthly_pop = 0.15 tooltip = monthly_population_tt }
 			add_to_variable = { gre_state_war_support = -0.03 tooltip = war_support_factor_tt }
 			custom_effect_tooltip = gre_sofoulis_advisor_tt
-			gre_lfr_bop_shift_civic_small = yes
 		}
 	}
 
@@ -319,7 +304,7 @@ focus_tree = {
 			145 = { gre_lfr_add_civ_safe = yes }
 			12 = { gre_lfr_add_civ_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { gre_eco_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -378,17 +363,6 @@ focus_tree = {
 				limit = { has_country_leader = { character = GRE_emmanouil_tsouderos ruling_only = yes } }
 				swap_ruler_traits = { remove = gre_lfr_constitutional_premier_tier1_trait add = gre_lfr_constitutional_premier_tier2_trait }
 			}
-			set_country_flag = gre_desk_pindus_unlocked
-			set_country_flag = gre_desk_metaxas_unlocked
-			if = {
-				limit = { check_variable = { gre_pindus_stance = 0 } }
-				gre_desk_apply_pindus_hold = yes
-			}
-			if = {
-				limit = { check_variable = { gre_metaxas_stance = 0 } }
-				gre_desk_apply_metaxas_watch = yes
-			}
-			custom_effect_tooltip = GRE_unlock_war_council_sectors_tt
 		}
 	}
 
@@ -405,8 +379,7 @@ focus_tree = {
 		completion_reward = {
 			gre_lfr_state_change_tt_effect = yes
 			add_to_variable = { gre_state_conscription = 0.01 tooltip = conscription_tt }
-			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_factory_output = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_war_support = 0.04
 		}
 	}
 
@@ -428,7 +401,6 @@ focus_tree = {
 			gre_lfr_army_change_tt_effect = yes
 			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
 			custom_effect_tooltip = gre_maniadakis_advisor_tt
-			gre_lfr_bop_shift_staff_small = yes
 		}
 	}
 
@@ -449,7 +421,6 @@ focus_tree = {
 			add_to_variable = { gre_state_war_support = 0.05 tooltip = war_support_factor_tt }
 			add_to_variable = { gre_state_compliance = 0.06 tooltip = compliance_growth_tt }
 			custom_effect_tooltip = gre_damaskinos_advisor_tt
-			gre_lfr_bop_shift_civic_small = yes
 		}
 	}
 
@@ -536,7 +507,7 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.06
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { gre_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { gre_eco_conv_cost = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
 		}
 	}
@@ -618,8 +589,6 @@ focus_tree = {
 			add_to_variable = { gre_state_conscription = 0.025 tooltip = conscription_tt }
 			add_to_variable = { gre_state_mob_speed = 0.15 tooltip = mobilization_speed_tt }
 			add_to_variable = { gre_state_stability = -0.05 tooltip = stability_factor_tt }
-			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -658,7 +627,7 @@ focus_tree = {
 			12 = { gre_lfr_add_civ_safe = yes }
 			28 = { gre_lfr_add_civ_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_build_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { gre_eco_build_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -726,8 +695,6 @@ focus_tree = {
 			}
 			gre_lfr_eco_change_tt_effect = yes
 			add_to_variable = { gre_eco_cg = -0.04 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { gre_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
-			add_to_variable = { gre_eco_mil_speed = -0.04 tooltip = production_speed_arms_factory_factor_tt }
 			custom_effect_tooltip = gre_onassis_advisor_tt
 		}
 	}
@@ -748,8 +715,6 @@ focus_tree = {
 			custom_effect_tooltip = gre_lfr_7_event_tt
 			add_ideas = gre_lfr_autarkic_pyrkal_drive_idea
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
 			add_to_variable = { gre_eco_cg = 0.03 tooltip = consumer_goods_factor_tt }
 			custom_effect_tooltip = gre_giosmas_advisor_tt
 		}
@@ -849,7 +814,6 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = GRE }
 			gre_lfr_eco_change_tt_effect = yes
 			add_to_variable = { gre_eco_cg = -0.02 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { gre_eco_build_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -890,7 +854,7 @@ focus_tree = {
 		completion_reward = {
 			28 = { gre_lfr_add_mil_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { gre_eco_mil_speed = 0.03 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -917,8 +881,7 @@ focus_tree = {
 				}
 			}
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { gre_eco_factory_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 			add_to_variable = { gre_eco_repair = -0.08 tooltip = industry_repair_factor_tt }
 		}
 	}
@@ -939,9 +902,8 @@ focus_tree = {
 			25 = { gre_lfr_add_mil_safe = yes }
 			53 = { gre_lfr_add_mil_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_eff_start = 0.08 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { gre_eco_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
 			add_to_variable = { gre_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
-			add_to_variable = { gre_eco_eff_cap = -0.04 tooltip = production_factory_max_efficiency_factor_tt }
 			custom_effect_tooltip = gre_aete_concern_tt
 		}
 	}
@@ -1008,7 +970,7 @@ focus_tree = {
 			}
 			436 = { gre_lfr_add_civ_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_build_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { gre_eco_build_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -1310,8 +1272,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_factory_output = 0.08 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { gre_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { gre_eco_factory_output = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 			add_to_variable = { gre_eco_cg = 0.03 tooltip = consumer_goods_factor_tt }
 		}
 	}
@@ -1331,8 +1293,7 @@ focus_tree = {
 			gre_lfr_eco_change_tt_effect = yes
 			add_to_variable = { gre_eco_cg = -0.05 tooltip = consumer_goods_factor_tt }
 			add_to_variable = { gre_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
-			add_to_variable = { gre_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
-			add_to_variable = { gre_eco_factory_output = -0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1368,7 +1329,7 @@ focus_tree = {
 			12 = { gre_lfr_add_2mil_safe = yes }
 			145 = { gre_lfr_add_mil_safe = yes }
 			gre_lfr_eco_change_tt_effect = yes
-			add_to_variable = { gre_eco_factory_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { gre_eco_factory_output = 0.04 tooltip = industrial_capacity_factory_tt }
 			add_to_variable = { gre_eco_resources = 0.12 tooltip = local_resources_factor_tt }
 		}
 	}
@@ -1409,7 +1370,6 @@ focus_tree = {
 			add_to_variable = { gre_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
 			add_to_variable = { gre_army_speed = -0.04 tooltip = army_speed_factor_tt }
 			add_to_variable = { gre_army_breakthrough = -0.04 tooltip = breakthrough_factor_tt }
-			gre_lfr_bop_shift_staff_small = yes
 		}
 	}
 
@@ -1763,6 +1723,7 @@ focus_tree = {
 			country_event = { id = gre_lfr.17 days = 1 }
 			custom_effect_tooltip = gre_lfr_17_event_tt
 			set_country_flag = gre_sacred_band_unlocked
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
 			add_tech_bonus = { name = GRE_sacred_band_commandos bonus = 1.5 uses = 2 technology = shocktroops_upgrade_1_technology technology = ranger_upgrade_1_technology technology = marines_upgrade_1_technology }
 			gre_lfr_army_change_tt_effect = yes
 			add_to_variable = { gre_army_sf_attack = 0.10 tooltip = special_forces_attack_factor_tt }
@@ -2348,38 +2309,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GRE_kea_tactical_air_wing
-		icon = GFX_gre_focus_air_cas
-		text_icon = LFR_keystone_focus_style
-		x = 30
-		y = 6
-		cost = 28
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = GRE_mechanized_balkan_scouts focus = GRE_bofors_mountain_aa_nets }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			28 = {
-				if = {
-					limit = {
-						is_controlled_by = GRE
-						air_facility < 1
-					}
-					add_building_construction = {
-						type = air_facility
-						level = 1
-						instant_build = yes
-						province = 13273
-					}
-				}
-			}
-			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
-			mio:gre_kea_phaliron_organization = { add_mio_funds = 450 }
-			custom_effect_tooltip = gre_voulgaris_air_chief_tt
-			custom_effect_tooltip = gre_kea_concern_tt
-		}
-	}
-
-	focus = {
 		id = GRE_attica_crete_radar_warning
 		icon = GFX_gre_focus_radio
 		text_icon = LFR_council_focus_style
@@ -2391,46 +2320,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_tech_bonus = { name = GRE_attica_crete_radar_warning bonus = 1.25 uses = 2 technology = radar_1_technology technology = radar_2_technology technology = radio_aa_technology }
-			custom_effect_tooltip = gre_gazis_air_chief_tt
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = GRE_unlock_sp_attica_radar_tt
-		}
-	}
-
-	focus = {
-		id = GRE_tactical_mountain_cas
-		icon = GFX_gre_focus_air_cas
-		text_icon = LFR_council_focus_style
-		x = 29
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = GRE_kea_tactical_air_wing }
-		mutually_exclusive = { focus = GRE_home_air_defense_umbrellas }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_tech_bonus = { name = GRE_tactical_mountain_cas bonus = 1.0 uses = 1 category = cas_bomber }
-			gre_lfr_army_change_tt_effect = yes
-			add_to_variable = { gre_army_cas_eff = 0.12 tooltip = air_cas_efficiency_tt }
-			add_to_variable = { gre_army_static_aa = -0.04 tooltip = static_anti_air_hit_chance_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GRE_home_air_defense_umbrellas
-		icon = GFX_gre_focus_air_defense
-		text_icon = LFR_council_focus_style
-		x = 31
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = GRE_kea_tactical_air_wing }
-		mutually_exclusive = { focus = GRE_tactical_mountain_cas }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_tech_bonus = { name = GRE_home_air_defense_umbrellas bonus = 1.0 uses = 1 category = light_fighter }
-			gre_lfr_army_change_tt_effect = yes
-			add_to_variable = { gre_army_intercept_eff = 0.12 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { gre_army_static_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 
@@ -2439,10 +2330,10 @@ focus_tree = {
 		icon = GFX_gre_focus_air_bases
 		text_icon = LFR_council_focus_style
 		x = 28
-		y = 8
+		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = GRE_tactical_mountain_cas }
+		prerequisite = { focus = GRE_allied_cruiser_tank_school }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			25 = {
@@ -2468,14 +2359,9 @@ focus_tree = {
 		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = GRE_tactical_mountain_cas focus = GRE_home_air_defense_umbrellas }
+		prerequisite = { focus = GRE_forward_mountain_airstrips focus = GRE_attica_crete_radar_warning }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			set_country_flag = gre_desk_crete_unlocked
-			if = {
-				limit = { check_variable = { gre_crete_stance = 0 } }
-				gre_desk_apply_crete_guard = yes
-			}
 			53 = {
 				if = {
 					limit = { is_controlled_by = GRE }
@@ -2487,23 +2373,6 @@ focus_tree = {
 					gre_lfr_add_aa_safe = yes
 				}
 			}
-			custom_effect_tooltip = GRE_unlock_crete_sector_tt
-		}
-	}
-
-	focus = {
-		id = GRE_raf_balkan_liaison_wings
-		icon = GFX_gre_focus_air_partners
-		text_icon = LFR_council_focus_style
-		x = 32
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = GRE_home_air_defense_umbrellas }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			air_experience = 35
-			add_equipment_to_stockpile = { type = fighter_0_equipment amount = 50 producer = ENG }
 		}
 	}
 
@@ -2708,22 +2577,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = GRE_cyprus_air_staging
-		icon = GFX_gre_focus_attack_cyprus
-		text_icon = LFR_diplomacy_focus_style
-		x = 42
-		y = 2
-		cost = 14
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = GRE_british_mediterranean_staff }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			air_experience = 25
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 15 producer = ENG }
-		}
-	}
-
-	focus = {
 		id = GRE_the_oxi_defiance
 		icon = GFX_gre_focus_gre_tradition
 		text_icon = LFR_diplomacy_focus_style
@@ -2736,11 +2589,6 @@ focus_tree = {
 		ai_will_do = { factor = 25 }
 		completion_reward = {
 			add_ideas = gre_lfr_oxi_national_defiance_idea
-			set_country_flag = gre_desk_pindus_unlocked
-			if = {
-				limit = { check_variable = { gre_pindus_stance = 0 } }
-				gre_desk_apply_pindus_hold = yes
-			}
 			if = {
 				limit = { country_exists = ITA }
 				add_opinion_modifier = { target = ITA modifier = gre_lfr_oxi_defiance_op }
@@ -2815,9 +2663,6 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			army_experience = 35
-			add_to_variable = { gre_pindus_meter = 25 }
-			clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
-			custom_effect_tooltip = GRE_pindus_meter_plus_25_tt
 		}
 	}
 
@@ -2911,11 +2756,6 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = gre_lfr.15 days = 1 }
 			custom_effect_tooltip = gre_lfr_15_event_tt
-			set_country_flag = gre_desk_crete_unlocked
-			if = {
-				limit = { check_variable = { gre_crete_stance = 0 } }
-				gre_desk_apply_crete_guard = yes
-			}
 			53 = {
 				if = {
 					limit = { is_controlled_by = GRE }

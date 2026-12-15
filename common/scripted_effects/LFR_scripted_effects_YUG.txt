@@ -1,22 +1,13 @@
 ###########################################################################
 # LFR - Yugoslavia (YUG) Flagship Overhaul - Scripted Effects
 #   - yug_lfr_setup_effect (on_startup)
-#   - Federal Cohesion & BoP helpers
-#   - Supreme Defense Council & Three Banovinas Inlay stances & surges
+#   - Partisan Readiness helper
 #   - Ahead-of-Time Armored Car, Rocket Halftrack & Allied Tank Variants
 #   - Elite Mountaineer / Guard / Partisan Brigade Spawners
 ###########################################################################
 
 yug_lfr_setup_effect = {
 	set_country_flag = yug_lfr_setup_done
-
-	### Balance of Power: Banovina Federal Assembly <-> Vrhovna Komanda
-	set_power_balance = {
-		id = yug_lfr_power_balance
-		left_side = yug_lfr_bop_banovina_side
-		right_side = yug_lfr_bop_vrhovna_side
-		set_value = -0.15
-	}
 
 	### Dynamic Modifier 1: Kingdom of Yugoslavia — Federal State (initial mild ethnic drag cleared by Pillar 1)
 	set_variable = { yug_fed_stability = -0.06 }
@@ -45,6 +36,7 @@ yug_lfr_setup_effect = {
 	set_variable = { yug_eco_synth_speed = 0 }
 	set_variable = { yug_eco_aa_speed = 0 }
 	set_variable = { yug_eco_bunker_speed = 0 }
+	set_variable = { yug_eco_airbase_speed = 0 }
 	set_variable = { yug_eco_eff_cap = -0.05 }
 	set_variable = { yug_eco_eff_gain = -0.05 }
 	set_variable = { yug_eco_eff_start = 0 }
@@ -92,150 +84,15 @@ yug_lfr_setup_effect = {
 	set_variable = { yug_army_capture = 0 }
 	set_variable = { yug_army_recon = 0 }
 	set_variable = { yug_army_cas_reduction = 0 }
+	set_variable = { yug_army_enemy_sup_red = 0 }
 	add_dynamic_modifier = { modifier = yug_lfr_royal_army }
 
-	### Dynamic Modifier 4: Royal Yugoslav Air Force (VVKJ)
-	set_variable = { yug_air_sup_eff = 0 }
-	set_variable = { yug_air_cas_eff = 0 }
-	set_variable = { yug_air_intercept_eff = 0 }
-	set_variable = { yug_air_attack = 0 }
-	set_variable = { yug_air_defence = 0 }
-	set_variable = { yug_air_agility = 0 }
-	set_variable = { yug_air_range = 0 }
-	set_variable = { yug_air_mission_eff = 0 }
-	set_variable = { yug_air_xp_gain = 0 }
-	set_variable = { yug_air_ace_chance = 0 }
-	set_variable = { yug_air_enemy_sup_red = 0 }
-	add_dynamic_modifier = { modifier = yug_lfr_royal_air_force }
-
-	### Banovina Council Inlay Variables
-	set_variable = { yug_cohesion = 45 }
 	set_variable = { yug_partisan_readiness = 15 }
-	set_variable = { yug_north_meter = 20 }
-	set_variable = { yug_dinaric_meter = 25 }
-	set_variable = { yug_vardar_meter = 20 }
-	set_variable = { yug_north_stance = 1 }
-	set_variable = { yug_dinaric_stance = 1 }
-	set_variable = { yug_vardar_stance = 1 }
-}
-
-### =========================================================================
-### FEDERAL COHESION HELPERS (0..100)
-### =========================================================================
-yug_lfr_cohesion_up_5 = {
-	add_to_variable = { yug_cohesion = 5 tooltip = yug_lfr_cohesion_tt }
-	clamp_variable = { var = yug_cohesion min = 0 max = 100 }
-}
-
-yug_lfr_cohesion_up_10 = {
-	add_to_variable = { yug_cohesion = 10 tooltip = yug_lfr_cohesion_tt }
-	clamp_variable = { var = yug_cohesion min = 0 max = 100 }
 }
 
 yug_lfr_partisan_up_15 = {
 	add_to_variable = { yug_partisan_readiness = 15 tooltip = yug_lfr_partisan_readiness_tt }
 	clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
-}
-
-### =========================================================================
-### BALANCE OF POWER HELPERS
-### =========================================================================
-yug_lfr_bop_shift_banovina_small = {
-	add_power_balance_value = {
-		id = yug_lfr_power_balance
-		value = -0.10
-		tooltip_side = yug_lfr_bop_banovina_side
-	}
-}
-
-yug_lfr_bop_shift_banovina_medium = {
-	add_power_balance_value = {
-		id = yug_lfr_power_balance
-		value = -0.20
-		tooltip_side = yug_lfr_bop_banovina_side
-	}
-}
-
-yug_lfr_bop_shift_vrhovna_small = {
-	add_power_balance_value = {
-		id = yug_lfr_power_balance
-		value = 0.10
-		tooltip_side = yug_lfr_bop_vrhovna_side
-	}
-}
-
-yug_lfr_bop_shift_vrhovna_medium = {
-	add_power_balance_value = {
-		id = yug_lfr_power_balance
-		value = 0.20
-		tooltip_side = yug_lfr_bop_vrhovna_side
-	}
-}
-
-### =========================================================================
-### BANOVINA COUNCIL INLAY — STANCE & SURGE EFFECTS
-### =========================================================================
-yug_council_apply_north_fortify = {
-	set_variable = { yug_north_stance = 1 }
-	add_to_variable = { yug_north_meter = 12 tooltip = yug_north_meter_gain_tt }
-	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
-	add_command_power = 10
-}
-
-yug_council_apply_north_mobilize = {
-	set_variable = { yug_north_stance = 2 }
-	add_to_variable = { yug_north_meter = 15 tooltip = yug_north_meter_gain_tt }
-	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
-	army_experience = 10
-}
-
-yug_council_apply_north_surge = {
-	add_to_variable = { yug_north_meter = -40 tooltip = yug_north_meter_gain_tt }
-	clamp_variable = { var = yug_north_meter min = 0 max = 100 }
-	add_timed_idea = { idea = yug_banovina_north_surge_idea days = 90 }
-	army_experience = 15
-}
-
-yug_council_apply_dinaric_fortify = {
-	set_variable = { yug_dinaric_stance = 1 }
-	add_to_variable = { yug_dinaric_meter = 12 tooltip = yug_dinaric_meter_gain_tt }
-	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
-	add_command_power = 10
-}
-
-yug_council_apply_dinaric_mobilize = {
-	set_variable = { yug_dinaric_stance = 2 }
-	add_to_variable = { yug_dinaric_meter = 15 tooltip = yug_dinaric_meter_gain_tt }
-	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
-	army_experience = 10
-}
-
-yug_council_apply_dinaric_surge = {
-	add_to_variable = { yug_dinaric_meter = -40 tooltip = yug_dinaric_meter_gain_tt }
-	clamp_variable = { var = yug_dinaric_meter min = 0 max = 100 }
-	add_timed_idea = { idea = yug_banovina_dinaric_surge_idea days = 90 }
-	army_experience = 15
-}
-
-yug_council_apply_vardar_fortify = {
-	set_variable = { yug_vardar_stance = 1 }
-	add_to_variable = { yug_vardar_meter = 12 tooltip = yug_vardar_meter_gain_tt }
-	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
-	add_command_power = 10
-}
-
-yug_council_apply_vardar_mobilize = {
-	set_variable = { yug_vardar_stance = 2 }
-	add_to_variable = { yug_vardar_meter = 15 tooltip = yug_vardar_meter_gain_tt }
-	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
-	army_experience = 10
-}
-
-yug_council_apply_vardar_surge = {
-	add_to_variable = { yug_vardar_meter = -40 tooltip = yug_vardar_meter_gain_tt }
-	clamp_variable = { var = yug_vardar_meter min = 0 max = 100 }
-	add_timed_idea = { idea = yug_banovina_vardar_surge_idea days = 90 }
-	army_experience = 15
 }
 
 ### =========================================================================

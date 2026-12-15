@@ -1,0 +1,29 @@
+# Shared scripted triggers for LFR Intelligence Agency local recruitment.
+# Evaluated in target state scope (FROM) with recruiting country as ROOT.
+
+lfr_agency_valid_recruitment_state = {
+	OR = {
+		AND = {
+			is_capital = yes
+			CONTROLLER = {
+				NOT = { tag = ROOT }
+				NOT = { tag = DMZ }
+			}
+			OWNER = {
+				NOT = { tag = DMZ }
+			}
+		}
+		AND = {
+			has_variable = historical_capital_for_country
+			var:historical_capital_for_country = {
+				exists = yes
+				has_capitulated = yes
+				NOT = { tag = ROOT }
+				NOT = { tag = DMZ }
+			}
+			OWNER = {
+				NOT = { tag = DMZ }
+			}
+		}
+	}
+}

@@ -1868,7 +1868,7 @@ focus_tree = {
 		x = 16
 		y = 7
 		cost = 28
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_madrid_industrial_belt
 			focus = SPR_sevilla_pyrotechnics_ordnance
@@ -2964,34 +2964,81 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SPR_ejercito_del_aire
-		icon = GFX_spr_focus_air_force
-		text_icon = LFR_keystone_focus_style
+		id = SPR_iberian_air_defense_radar
+		icon = GFX_spr_focus_radar
+		text_icon = LFR_army_focus_style
 		x = 42
 		y = 0
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		ai_will_do = { factor = 20 }
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 16 }
 		completion_reward = {
-			air_experience = 25
 			if = {
-				limit = { 255 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
-				255 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 14921 } }
-			}
-			else_if = {
-				limit = { 451 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
-				451 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 11339 } }
-			}
-			else = {
-				random_controlled_state = {
-					limit = { air_facility < 1 land_facility < 1 nuclear_facility < 1 }
-					construct_building_in_random_province = { air_facility = 1 }
+				limit = { controls_state = 364 }
+				364 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 				}
 			}
-			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_xp = 0.10 tooltip = experience_gain_air_factor_tt }
-			add_to_variable = { spr_air_accidents = -0.12 tooltip = air_accidents_factor_tt }
+			else = {
+				362 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				358 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = SPR_unlock_cuartel_op_10_tt
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { spr_army_cas_reduction = 0.08 tooltip = cas_damage_reduction_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_airbase_network
+		icon = GFX_spr_focus_air_doctrine
+		text_icon = LFR_industry_focus_style
+		x = 42
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = {
+			focus = SPR_iberian_air_defense_radar
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 362 }
+				362 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 13 }
+				13 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_airbase_speed = 0.20 tooltip = production_speed_air_base_factor_tt }
 		}
 	}
 
@@ -3032,45 +3079,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_garcia_morato_fighter_school
-		icon = GFX_spr_focus_fighter
-		text_icon = LFR_air_focus_style
-		x = 41
-		y = 1
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_ejercito_del_aire
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_garcia_morato_fighter_school bonus = 1.0 uses = 2 category = light_fighter }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_sup = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { spr_air_agility = 0.06 tooltip = air_agility_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SPR_condor_cas_tactics
-		icon = GFX_spr_focus_cas
-		text_icon = LFR_air_focus_style
-		x = 43
-		y = 1
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_ejercito_del_aire
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_condor_cas_tactics bonus = 1.0 uses = 2 category = cas_bomber }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_cas = 0.10 tooltip = air_cas_present_factor_tt }
-			add_to_variable = { spr_air_ground = 0.08 tooltip = ground_attack_factor_tt }
-		}
-	}
 
 	focus = {
 		id = SPR_trubia_tank_proving_grounds
@@ -3113,55 +3121,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_casa_getafe_aircraft_works
-		icon = GFX_spr_focus_fighter
-		text_icon = LFR_air_focus_style
-		x = 41
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_garcia_morato_fighter_school
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			if = {
-				limit = { controls_state = 364 }
-				364 = {
-					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				362 = {
-					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			mio:spr_casa_aircraft_organization = { add_mio_funds = 500 }
-			custom_effect_tooltip = SPR_unlock_buchon_sp_tt
-		}
-	}
-
-	focus = {
-		id = SPR_hispano_aviacion_bombers
-		icon = GFX_spr_focus_bomber
-		text_icon = LFR_air_focus_style
-		x = 43
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_condor_cas_tactics
-		}
-		ai_will_do = { factor = 16 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_hispano_aviacion_bombers bonus = 1.0 uses = 2 category = tactical_bomber }
-			mio:spr_hispano_aviacion_organization = { add_mio_funds = 500 }
-			custom_effect_tooltip = SPR_unlock_pedro_sp_tt
-		}
-	}
 
 	focus = {
 		id = SPR_verdeja_75mm_gun_refit
@@ -3207,68 +3166,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_escuadrilla_azul_volunteers
-		icon = GFX_spr_focus_fighter
-		text_icon = LFR_air_focus_style
-		x = 41
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_casa_getafe_aircraft_works
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			country_event = { id = spr_lfr.20 days = 1 }
-			custom_effect_tooltip = spr_lfr_20_event_tt
-			custom_effect_tooltip = SPR_unlock_cuartel_op_10_tt
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_ace = 0.20 tooltip = air_ace_generation_chance_factor_tt }
-			add_to_variable = { spr_air_attack = 0.06 tooltip = air_attack_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SPR_iberian_airbase_network
-		icon = GFX_spr_focus_air_doctrine
-		text_icon = LFR_air_focus_style
-		x = 43
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_casa_getafe_aircraft_works
-			focus = SPR_hispano_aviacion_bombers
-		}
-		ai_will_do = { factor = 15 }
-		completion_reward = {
-			if = {
-				limit = { controls_state = 362 }
-				362 = {
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				capital_scope = {
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { controls_state = 13 }
-				13 = {
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				362 = {
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
-		}
-	}
 
 	focus = {
 		id = SPR_tank_rocket_rails_program
@@ -3314,45 +3211,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_ha1112_buchon_production
-		icon = GFX_spr_focus_fighter
-		text_icon = LFR_air_focus_style
-		x = 41
-		y = 4
-		cost = 28
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_escuadrilla_azul_volunteers
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_ha1112_buchon_production bonus = 1.25 ahead_reduction = 1.0 uses = 1 category = light_fighter }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_attack = 0.06 tooltip = air_attack_factor_tt }
-			add_to_variable = { spr_air_agility = 0.06 tooltip = air_agility_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SPR_pedro_tactical_bombardment
-		icon = GFX_spr_focus_bomber
-		text_icon = LFR_air_focus_style
-		x = 43
-		y = 4
-		cost = 28
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_iberian_airbase_network
-		}
-		ai_will_do = { factor = 16 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_pedro_tactical_bombardment bonus = 1.25 uses = 1 category = tactical_bomber }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_ground = 0.10 tooltip = ground_attack_factor_tt }
-			add_to_variable = { spr_air_range = 0.08 tooltip = air_range_factor_tt }
-		}
-	}
 
 	focus = {
 		id = SPR_panther_iberian_license
@@ -3400,46 +3258,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_iberian_air_defense_radar
-		icon = GFX_spr_focus_radar
-		text_icon = LFR_air_focus_style
-		x = 42
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_ha1112_buchon_production
-			focus = SPR_pedro_tactical_bombardment
-		}
-		ai_will_do = { factor = 16 }
-		completion_reward = {
-			if = {
-				limit = { controls_state = 364 }
-				364 = {
-					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				362 = {
-					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				}
-			}
-			if = {
-				limit = { controls_state = 167 }
-				167 = {
-					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				}
-			}
-			else = {
-				358 = {
-					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				}
-			}
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_defence = 0.08 tooltip = air_defence_factor_tt }
-		}
-	}
 
 	focus = {
 		id = SPR_tiger_heavy_at_turret_focus
@@ -3486,26 +3304,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SPR_masters_of_the_iberian_skies
-		icon = GFX_spr_focus_air_force
-		text_icon = LFR_air_focus_style
-		x = 42
-		y = 6
-		cost = 28
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		prerequisite = {
-			focus = SPR_iberian_air_defense_radar
-		}
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			add_tech_bonus = { name = SPR_masters_of_the_iberian_skies bonus = 1.25 uses = 1 category = jet_technology category = light_fighter }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_sup = 0.10 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { spr_air_cas = 0.10 tooltip = air_cas_present_factor_tt }
-			add_to_variable = { spr_air_ace = 0.15 tooltip = air_ace_generation_chance_factor_tt }
-		}
-	}
 
 	focus = {
 		id = SPR_panther_ausf_g_modernization
@@ -3695,9 +3493,7 @@ focus_tree = {
 		ai_will_do = { factor = 18 }
 		completion_reward = {
 			army_experience = 30
-			air_experience = 25
 			add_tech_bonus = { name = SPR_axis_military_staff_exchange bonus = 1.0 uses = 1 category = armor }
-			add_tech_bonus = { name = SPR_axis_military_staff_exchange bonus = 1.0 uses = 1 category = light_fighter }
 		}
 	}
 
@@ -3788,6 +3584,7 @@ focus_tree = {
 			country_event = { id = spr_lfr.17 days = 1 }
 			custom_effect_tooltip = spr_lfr_17_event_tt
 			add_state_claim = 363
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = GER }
 			custom_effect_tooltip = SPR_unlock_felix_raids_tt
 			custom_effect_tooltip = spr_lfr_ejercito_change_tt
 			add_to_variable = { spr_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
@@ -3857,7 +3654,7 @@ focus_tree = {
 		x = 52
 		y = 3
 		cost = 21
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_pyrenees_fortress_line
 		}
@@ -3950,7 +3747,7 @@ focus_tree = {
 		x = 52
 		y = 4
 		cost = 21
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_strait_of_gibraltar_batteries
 		}
@@ -4208,7 +4005,7 @@ focus_tree = {
 		x = 50
 		y = 7
 		cost = 28
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_armed_diplomatic_arbiter
 			focus = SPR_impregnable_iberia
@@ -4218,8 +4015,7 @@ focus_tree = {
 			custom_effect_tooltip = spr_lfr_ejercito_change_tt
 			add_to_variable = { spr_army_core_attack = 0.06 tooltip = army_core_attack_factor_tt }
 			add_to_variable = { spr_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
-			custom_effect_tooltip = spr_lfr_aviacion_change_tt
-			add_to_variable = { spr_air_sup = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { spr_army_static_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 

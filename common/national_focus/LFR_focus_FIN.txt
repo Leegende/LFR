@@ -1,9 +1,9 @@
 ###########################################################################
 # LFR - Finland (FIN) Flagship Focus Tree — The Northern Bastion: Sisu & Päämaja
-# 129 High-Impact Focuses | Organic 5 Pillars (x=0..46, y=0..9) | 0% Navy | FOCUS_POINT_DAYS = 1
-# Features: 9 FFU-Style Rigid Path Choices, Päämaja Mikkeli 3-Sector Inlay,
-# 12-Button Päämaja Operations Board, Forgiving Dual-Positive BoP, 6 MIOs,
-# 6 Special Projects, 6 Non-Naval Raids, 3 NSB Elite Tank Variants & 20 Events.
+# 122 High-Impact Focuses | Organic 5 Pillars (x=0..46, y=0..9) | 0% Navy | 0% Air | FOCUS_POINT_DAYS = 1
+# Features: 8 FFU-Style Rigid Path Choices, Päämaja Mikkeli 3-Sector Inlay,
+# 12-Button Päämaja Operations Board, Forgiving Dual-Positive BoP, 5 MIOs,
+# 5 Special Projects, 4 Non-Naval Raids, 3 NSB Elite Tank Variants & 20 Events.
 ###########################################################################
 focus_tree = {
 	id = FIN_focus
@@ -1033,21 +1033,6 @@ focus_tree = {
 					construct_building_in_random_province = { land_facility = 1 }
 				}
 			}
-			if = {
-				limit = {
-					controls_state = 47
-					47 = { can_construct_building = air_facility }
-				}
-				47 = {
-					add_building_construction = { type = air_facility level = 1 instant_build = yes province = 9966 }
-				}
-			}
-			else = {
-				random_owned_controlled_state = {
-					limit = { can_construct_building = air_facility }
-					construct_building_in_random_province = { air_facility = 1 }
-				}
-			}
 		}
 	}
 
@@ -1244,7 +1229,7 @@ focus_tree = {
 	}
 
 	# =========================================================================
-	# PILLAR 3: SUOMEN MAAVOIMAT & INTEGRATED ILMAVOIMAT (x = 20..30, y = 0..8)
+	# PILLAR 3: SUOMEN MAAVOIMAT & HOME AIR DEFENCE (x = 20..30, y = 0..8)
 	# =========================================================================
 	focus = {
 		id = FIN_reform_suomen_maavoimat
@@ -1308,21 +1293,19 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_suomen_ilmavoimat_command
-		icon = GFX_focus_FIN_suomen_ilmavoimat
+		id = FIN_helsinki_flak_shield
+		icon = GFX_focus_FIN_foreign_anti_air
 		text_icon = LFR_army_focus_style
 		x = 29
 		y = 1
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_reform_suomen_maavoimat }
-		ai_will_do = { factor = 12 }
+		ai_will_do = { factor = 11 }
 		completion_reward = {
-			air_experience = 35
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { fin_air_training_xp = 0.12 tooltip = air_training_xp_gain_factor_tt }
-			custom_effect_tooltip = FIN_unlock_lundqvist_air_tt
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = FIN }
+			custom_effect_tooltip = fin_lfr_army_change_tt
+			add_to_variable = { fin_army_static_aa = 0.18 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 
@@ -1428,26 +1411,44 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_kauhava_flight_academy
-		icon = GFX_focus_FIN_expand_air_force_academy
+		id = FIN_dispersed_forest_airfields
+		icon = GFX_focus_generic_armored_air_support
 		text_icon = LFR_army_focus_style
 		x = 29
 		y = 2
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_suomen_ilmavoimat_command }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = FIN_helsinki_flak_shield }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
-			air_experience = 35
-			add_tech_bonus = {
-				name = FIN_kauhava_flight_academy
-				bonus = 1.0
-				uses = 2
-				category = light_fighter
+			if = {
+				limit = { controls_state = 357 }
+				357 = {
+					if = {
+						limit = { air_base < 19 }
+						add_building_construction = { type = air_base level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { air_base < 20 }
+						add_building_construction = { type = air_base level = 1 instant_build = yes }
+					}
+				}
 			}
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_accidents = -0.15 tooltip = air_accidents_factor_tt }
-			add_to_variable = { fin_air_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+			if = {
+				limit = { controls_state = 520 }
+				520 = {
+					if = {
+						limit = { air_base < 19 }
+						add_building_construction = { type = air_base level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { air_base < 20 }
+						add_building_construction = { type = air_base level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = fin_lfr_eco_change_tt
+			add_to_variable = { fin_eco_aa_speed = 0.10 tooltip = production_speed_anti_air_building_factor_tt }
 		}
 	}
 
@@ -1494,6 +1495,7 @@ focus_tree = {
 				clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
 			}
 			add_equipment_to_stockpile = { type = special_forces_equipment amount = 450 producer = FIN }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = GER }
 			custom_effect_tooltip = FIN_unlock_tuompo_hc_tt
 		}
 	}
@@ -1540,49 +1542,37 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_brewster_and_myrsky_aces
-		icon = GFX_goal_generic_air_fighter2
+		id = FIN_radar_early_warning_net
+		icon = GFX_goal_generic_radar
 		text_icon = LFR_army_focus_style
-		x = 28
+		x = 29
 		y = 3
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_kauhava_flight_academy }
-		mutually_exclusive = { focus = FIN_lentorykmentti_4_bombers }
-		ai_will_do = { factor = 13 }
-		completion_reward = {
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 45 producer = FIN }
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_agility = 0.10 tooltip = air_agility_factor_tt }
-			add_to_variable = { fin_air_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { fin_air_cas = -0.05 tooltip = air_cas_efficiency_tt }
-		}
-	}
-
-	focus = {
-		id = FIN_lentorykmentti_4_bombers
-		icon = GFX_goal_generic_CAS
-		text_icon = LFR_army_focus_style
-		x = 30
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_kauhava_flight_academy }
-		mutually_exclusive = { focus = FIN_brewster_and_myrsky_aces }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = FIN_dispersed_forest_airfields }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			add_tech_bonus = {
-				name = FIN_lentorykmentti_4_bombers
-				bonus = 1.0
+				name = FIN_radar_early_warning_net
+				bonus = 1.25
 				uses = 2
-				category = cas_bomber
-				category = tactical_bomber
+				technology = radar_1_technology
+				technology = radar_2_technology
+				technology = radar_3_technology
 			}
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_cas = 0.12 tooltip = air_cas_efficiency_tt }
-			add_to_variable = { fin_air_cas_present = 0.08 tooltip = air_cas_present_factor_tt }
-			add_to_variable = { fin_air_agility = -0.04 tooltip = air_agility_factor_tt }
-			custom_effect_tooltip = FIN_unlock_leningrad_air_raid_tt
+			if = {
+				limit = { controls_state = 47 }
+				47 = {
+					if = {
+						limit = { radar_station < 4 }
+						add_building_construction = { type = radar_station level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { radar_station < 5 }
+						add_building_construction = { type = radar_station level = 1 instant_build = yes }
+					}
+				}
+			}
 		}
 	}
 
@@ -1715,29 +1705,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_vl_myrsky_interceptor
-		icon = GFX_focus_generic_aircraft_production
-		text_icon = LFR_army_focus_style
-		x = 30
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = FIN_brewster_and_myrsky_aces focus = FIN_lentorykmentti_4_bombers }
-		ai_will_do = { factor = 13 }
-		completion_reward = {
-			mio:fin_vl_aircraft_organization = { add_mio_funds = 500 }
-			add_tech_bonus = {
-				name = FIN_vl_myrsky_interceptor
-				bonus = 1.25
-				ahead_reduction = 0.5
-				uses = 2
-				category = light_fighter
-			}
-			custom_effect_tooltip = FIN_unlock_vl_pyorremyrsky_sp_tt
-		}
-	}
-
-	focus = {
 		id = FIN_sami_arctic_pathfinders
 		icon = GFX_focus_FIN_utilize_the_sami
 		text_icon = LFR_army_focus_style
@@ -1802,44 +1769,6 @@ focus_tree = {
 			}
 			fin_spawn_panssaridivisioona_effect = yes
 			custom_effect_tooltip = FIN_unlock_ruben_lagus_hc_tt
-		}
-	}
-
-	focus = {
-		id = FIN_lentorykmentti_24_aces
-		icon = GFX_goal_generic_air_fighter
-		text_icon = LFR_army_focus_style
-		x = 28
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_vl_myrsky_interceptor }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			air_experience = 35
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_attack = 0.10 tooltip = air_attack_factor_tt }
-			add_to_variable = { fin_air_defence = 0.08 tooltip = air_defence_factor_tt }
-			add_to_variable = { fin_air_aces = 0.20 tooltip = air_ace_generation_chance_factor_tt }
-			custom_effect_tooltip = FIN_unlock_magnusson_hc_tt
-		}
-	}
-
-	focus = {
-		id = FIN_helsinki_flak_shield
-		icon = GFX_focus_FIN_foreign_anti_air
-		text_icon = LFR_army_focus_style
-		x = 30
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_vl_myrsky_interceptor }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = FIN }
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_static_aa = 0.18 tooltip = static_anti_air_hit_chance_factor_tt }
-			custom_effect_tooltip = FIN_unlock_helminen_air_tt
 		}
 	}
 
@@ -1935,50 +1864,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_dispersed_forest_airfields
-		icon = GFX_focus_generic_armored_air_support
-		text_icon = LFR_army_focus_style
-		x = 29
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_lentorykmentti_24_aces }
-		prerequisite = { focus = FIN_helsinki_flak_shield }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			if = {
-				limit = { controls_state = 357 }
-				357 = {
-					if = {
-						limit = { air_base < 19 }
-						add_building_construction = { type = air_base level = 2 instant_build = yes }
-					}
-					else_if = {
-						limit = { air_base < 20 }
-						add_building_construction = { type = air_base level = 1 instant_build = yes }
-					}
-				}
-			}
-			if = {
-				limit = { controls_state = 520 }
-				520 = {
-					if = {
-						limit = { air_base < 19 }
-						add_building_construction = { type = air_base level = 2 instant_build = yes }
-					}
-					else_if = {
-						limit = { air_base < 20 }
-						add_building_construction = { type = air_base level = 1 instant_build = yes }
-					}
-				}
-			}
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { fin_air_weather = -0.10 tooltip = air_weather_penalty_tt }
-		}
-	}
-
-	focus = {
 		id = FIN_deep_taiga_encirclement
 		icon = GFX_focus_FIN_motti_tactics
 		text_icon = LFR_army_focus_style
@@ -2044,41 +1929,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FIN_radar_early_warning_net
-		icon = GFX_goal_generic_radar
-		text_icon = LFR_army_focus_style
-		x = 29
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = FIN_dispersed_forest_airfields }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = FIN_radar_early_warning_net
-				bonus = 1.25
-				uses = 2
-				technology = radar_1_technology
-				technology = radar_2_technology
-				technology = radar_3_technology
-			}
-			if = {
-				limit = { controls_state = 47 }
-				47 = {
-					if = {
-						limit = { radar_station < 4 }
-						add_building_construction = { type = radar_station level = 2 instant_build = yes }
-					}
-					else_if = {
-						limit = { radar_station < 5 }
-						add_building_construction = { type = radar_station level = 1 instant_build = yes }
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
 		id = FIN_masters_of_the_northern_war
 		icon = GFX_focus_FIN_suomen_maavoimat
 		text_icon = LFR_keystone_focus_style
@@ -2095,25 +1945,6 @@ focus_tree = {
 			add_to_variable = { fin_army_org = 0.06 tooltip = army_org_factor_tt }
 			add_to_variable = { fin_army_attack = 0.06 tooltip = army_attack_factor_tt }
 			add_to_variable = { fin_army_defence = 0.06 tooltip = army_defence_factor_tt }
-		}
-	}
-
-	focus = {
-		id = FIN_guardians_of_the_finnish_sky
-		icon = GFX_focus_FIN_suomen_ilmavoimat
-		text_icon = LFR_keystone_focus_style
-		x = 29
-		y = 8
-		cost = 28
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = FIN_radar_early_warning_net }
-		ai_will_do = { factor = 14 }
-		completion_reward = {
-			air_experience = 50
-			custom_effect_tooltip = fin_lfr_air_change_tt
-			add_to_variable = { fin_air_superiority = 0.10 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { fin_air_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { fin_air_range = 0.10 tooltip = air_range_factor_tt }
 		}
 	}
 
@@ -2936,7 +2767,7 @@ focus_tree = {
 		x = 44
 		y = 6
 		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_army_of_karelia_east_offensive }
 		prerequisite = { focus = FIN_salla_and_petsamo_security }
 		available = { OR = { has_war_with = SOV controls_state = 472 controls_state = 160 NOT = { country_exists = SOV } } }
@@ -2945,8 +2776,6 @@ focus_tree = {
 			472 = { add_claim_by = FIN }
 			160 = { add_claim_by = FIN }
 			army_experience = 30
-			air_experience = 25
-			custom_effect_tooltip = FIN_unlock_murmansk_air_raid_tt
 		}
 	}
 

@@ -1,7 +1,7 @@
 ###########################################################################
 # LFR - Spain (SPR) Flagship Overhaul - Dynamic Modifiers
-# 4 Consolidated Country Modifiers (Nuevo Estado, Autarquía, Ejército, Aviación)
-# + 5 State & Operational Modifiers (0% Navy).
+# 3 Consolidated Country Modifiers (Nuevo Estado, Autarquía, Ejército)
+# + 5 State & Operational Modifiers (0% Navy, 0% Active Air).
 ###########################################################################
 
 ### 1. El Nuevo Estado (Political Regime, Unity & Governance)
@@ -36,6 +36,7 @@ spr_lfr_autarquia = {
 	production_speed_steel_refinery_factor = spr_eco_steel_speed
 	production_speed_bunker_factor = spr_eco_bunker_speed
 	production_speed_anti_air_building_factor = spr_eco_aa_speed
+	production_speed_air_base_factor = spr_eco_airbase_speed
 	production_factory_max_efficiency_factor = spr_eco_eff_cap
 	production_factory_efficiency_gain_factor = spr_eco_eff_gain
 	production_factory_start_efficiency_factor = spr_eco_eff_start
@@ -92,27 +93,11 @@ spr_lfr_ejercito = {
 	command_power_gain_mult = spr_army_cp
 	experience_gain_army_factor = spr_army_xp
 	experience_loss_factor = spr_army_vet_losses
+	static_anti_air_hit_chance_factor = spr_army_static_aa
+	cas_damage_reduction = spr_army_cas_reduction
 }
 
-### 4. Ejército del Aire (Lean Tactical Support & Escuadrilla Azul)
-spr_lfr_aviacion = {
-	icon = GFX_spr_idea_aviacion
-	enable = { always = yes }
-
-	air_superiority_efficiency = spr_air_sup
-	air_cas_present_factor = spr_air_cas
-	air_attack_factor = spr_air_attack
-	air_defence_factor = spr_air_defence
-	air_agility_factor = spr_air_agility
-	air_range_factor = spr_air_range
-	air_mission_efficiency = spr_air_mission
-	air_accidents_factor = spr_air_accidents
-	air_ace_generation_chance_factor = spr_air_ace
-	experience_gain_air_factor = spr_air_xp
-	ground_attack_factor = spr_air_ground
-}
-
-### 5. State & Operational Modifiers
+### 4. State & Operational Modifiers
 spr_lfr_civil_war_push = {
 	icon = GFX_spr_idea_ejercito
 	enable = { is_controlled_by = SPR }
@@ -150,7 +135,7 @@ spr_lfr_pyrenees_bastion_dm = {
 }
 
 spr_lfr_raid_chaos_dm = {
-	icon = GFX_spr_idea_aviacion
+	icon = GFX_spr_idea_ejercito
 	enable = { controller = { has_war_with = SPR } }
 	remove_trigger = { controller = { NOT = { has_war_with = SPR } } }
 	local_org_regain = -0.18

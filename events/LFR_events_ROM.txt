@@ -30,7 +30,6 @@ country_event = {
 	option = {
 		name = rom_lfr.2.a
 		add_stability = 0.04
-		rom_lfr_bop_shift_crown_medium = yes
 	}
 }
 
@@ -45,7 +44,6 @@ country_event = {
 	option = {
 		name = rom_lfr.3.a
 		add_war_support = 0.05
-		rom_lfr_bop_shift_marshal_medium = yes
 	}
 }
 
@@ -60,7 +58,6 @@ country_event = {
 	option = {
 		name = rom_lfr.4.a
 		add_stability = 0.06
-		rom_lfr_bop_shift_crown_medium = yes
 	}
 }
 
@@ -154,16 +151,6 @@ country_event = {
 		name = rom_lfr.10.a
 		add_war_support = 0.06
 		add_command_power = 25
-		set_country_flag = rom_desk_carpathian_unlocked
-		set_country_flag = rom_desk_east_unlocked
-		if = {
-			limit = { check_variable = { rom_carpathian_stance = 0 } }
-			rom_desk_apply_carpathian_fort = yes
-		}
-		if = {
-			limit = { check_variable = { rom_east_stance = 0 } }
-			rom_desk_apply_east_mobilize = yes
-		}
 	}
 }
 
@@ -230,7 +217,6 @@ country_event = {
 		name = rom_lfr.14.b
 		add_political_power = -25
 		add_stability = 0.05
-		rom_lfr_bop_shift_crown_small = yes
 	}
 }
 
@@ -249,48 +235,18 @@ country_event = {
 	}
 }
 
-### 16. IAR-80 & IAR-81 Maiden Combat Flights
-country_event = {
-	id = rom_lfr.16
-	title = rom_lfr.16.t
-	desc = rom_lfr.16.d
-	picture = GFX_rom_event_ace
-	is_triggered_only = yes
-
-	option = {
-		name = rom_lfr.16.a
-		air_experience = 25
-		mio:rom_iar_brasov_organization = { add_mio_funds = 400 }
-	}
-}
-
 ### 17. Operation Tidal Wave: Defense of Ploesti Skies
 country_event = {
 	id = rom_lfr.17
 	title = rom_lfr.17.t
 	desc = rom_lfr.17.d
-	picture = GFX_rom_event_ace
+	picture = GFX_rom_event_soldiers
 	is_triggered_only = yes
 
 	option = {
 		name = rom_lfr.17.a
-		air_experience = 25
+		army_experience = 25
 		add_war_support = 0.05
-	}
-}
-
-### 18. Henri Coanda's Thermojet Propulsion Breakthrough
-country_event = {
-	id = rom_lfr.18
-	title = rom_lfr.18.t
-	desc = rom_lfr.18.d
-	picture = GFX_rom_event_political_4
-	is_triggered_only = yes
-
-	option = {
-		name = rom_lfr.18.a
-		air_experience = 30
-		add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
 	}
 }
 
@@ -322,5 +278,225 @@ country_event = {
 		add_stability = 0.06
 		add_war_support = 0.06
 		rom_lfr_unity_up_10_effect = yes
+	}
+}
+
+### 21. SOV Notification: Romania Defies Moscow in a 1v1 Bessarabia Regional War
+country_event = {
+	id = rom_lfr.21
+	title = rom_lfr.21.t
+	desc = rom_lfr.21.d
+	picture = GFX_rom_event_two_romanias
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.21.a
+		add_war_support = 0.03
+		add_command_power = 15
+	}
+}
+
+### 22. ROM Victory: Bessarabia Held — White Peace on the Dniester!
+country_event = {
+	id = rom_lfr.22
+	title = rom_lfr.22.t
+	desc = rom_lfr.22.d
+	picture = GFX_rom_event_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.22.a
+		add_stability = 0.08
+		add_war_support = 0.08
+		army_experience = 40
+		rom_lfr_unity_up_10_effect = yes
+	}
+}
+
+### 23. ROM Defeat/Armistice: Bessarabia Ceded — Withdrawal Behind the Prut
+country_event = {
+	id = rom_lfr.23
+	title = rom_lfr.23.t
+	desc = rom_lfr.23.d
+	picture = GFX_rom_event_two_romanias
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.23.a
+		add_stability = -0.04
+		add_war_support = 0.06
+		army_experience = 25
+	}
+}
+
+### 24. ROM Focus Event: Miracle on the Dniester
+country_event = {
+	id = rom_lfr.24
+	title = rom_lfr.24.t
+	desc = rom_lfr.24.d
+	picture = GFX_rom_event_generals
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.24.a
+		add_political_power = 40
+		rom_lfr_unity_up_10_effect = yes
+	}
+}
+
+### 25. ROM Scaling Phase 2 (1941): Axis Oil Quotas & Industrial Strain
+country_event = {
+	id = rom_lfr.25
+	title = rom_lfr.25.t
+	desc = rom_lfr.25.d
+	picture = GFX_rom_event_train
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.25.a
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = rom_lfr_boom_phase_1_idea
+				add_idea = rom_lfr_scaling_phase_2_idea
+			}
+		}
+		add_fuel = 30000
+	}
+}
+
+### 26. ROM Scaling Phase 3 (1942): Overextended War Economy
+country_event = {
+	id = rom_lfr.26
+	title = rom_lfr.26.t
+	desc = rom_lfr.26.d
+	picture = GFX_rom_event_political_2
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.26.a
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = rom_lfr_scaling_phase_2_idea
+				add_idea = rom_lfr_scaling_phase_3_idea
+			}
+		}
+		add_command_power = 15
+	}
+}
+
+### 27. ROM Scaling Phase 4 (1943): Exhausted Petroleum & Tooling Base
+country_event = {
+	id = rom_lfr.27
+	title = rom_lfr.27.t
+	desc = rom_lfr.27.d
+	picture = GFX_rom_event_political_3
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.27.a
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = rom_lfr_scaling_phase_3_idea
+				add_idea = rom_lfr_scaling_phase_4_idea
+			}
+		}
+		add_war_support = 0.03
+	}
+}
+
+### 28. ROM Focus Event: The Second Vienna Diktat — Loss of Transylvania
+country_event = {
+	id = rom_lfr.28
+	title = rom_lfr.28.t
+	desc = rom_lfr.28.d
+	picture = GFX_rom_event_two_romanias
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.28.a
+		ai_chance = { base = 40 }
+		add_war_support = 0.06
+		add_command_power = 25
+		rom_lfr_unity_up_5_effect = yes
+	}
+
+	option = {
+		name = rom_lfr.28.b
+		trigger = {
+			NOT = { has_country_flag = rom_ruler_antonescu }
+		}
+		ai_chance = { base = 60 }
+		set_country_flag = rom_ruler_antonescu
+		clr_country_flag = rom_ruler_michael
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_popularity = { ideology = fascism popularity = 0.20 }
+		if = {
+			limit = { has_idea = rom_lfr_carol_camarilla_idea }
+			remove_ideas = rom_lfr_carol_camarilla_idea
+		}
+		if = {
+			limit = { has_idea = rom_lfr_royal_front_idea }
+			swap_ideas = {
+				remove_idea = rom_lfr_royal_front_idea
+				add_idea = rom_lfr_marshal_directorate_idea
+			}
+		}
+		else_if = {
+			limit = { has_idea = rom_lfr_crown_council_idea }
+			swap_ideas = {
+				remove_idea = rom_lfr_crown_council_idea
+				add_idea = rom_lfr_marshal_directorate_idea
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_idea = rom_lfr_marshal_directorate_idea } }
+			add_ideas = rom_lfr_marshal_directorate_idea
+		}
+		add_war_support = 0.10
+		add_command_power = 30
+	}
+}
+
+### 29. ROM Focus Event: Treaty of Craiova — Dobrudjan Resettlement
+country_event = {
+	id = rom_lfr.29
+	title = rom_lfr.29.t
+	desc = rom_lfr.29.d
+	picture = GFX_rom_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.29.a
+		add_stability = 0.04
+		rom_lfr_unity_up_5_effect = yes
+	}
+}
+
+### 30. SOV Notification: Dniester White Peace Signed
+country_event = {
+	id = rom_lfr.30
+	title = rom_lfr.30.t
+	desc = rom_lfr.30.d
+	picture = GFX_rom_event_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.30.a
+		army_experience = 25
+	}
+}
+
+### 31. SOV Notification: Bessarabia Secured in Regional Armistice
+country_event = {
+	id = rom_lfr.31
+	title = rom_lfr.31.t
+	desc = rom_lfr.31.d
+	picture = GFX_rom_event_two_romanias
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.31.a
+		army_experience = 25
+		add_political_power = 25
 	}
 }

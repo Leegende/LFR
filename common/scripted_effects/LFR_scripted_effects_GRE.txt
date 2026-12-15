@@ -1,7 +1,6 @@
 ###########################################################################
 # LFR - Greece (GRE) - Scripted Effects
-# Startup initialization, BoP helpers, Cyan DM headers, War Council Inlay
-# sector stance/surge effects, and LFR cap-guarded building helpers.
+# Startup initialization, Cyan DM headers, and LFR cap-guarded building helpers.
 ###########################################################################
 
 gre_lfr_setup_effect = {
@@ -66,31 +65,13 @@ gre_lfr_setup_effect = {
 	set_variable = { gre_army_org_move = 0 }
 	set_variable = { gre_army_coord = 0 }
 	set_variable = { gre_army_static_aa = 0 }
-	set_variable = { gre_army_cas_eff = 0 }
-	set_variable = { gre_army_intercept_eff = 0 }
 
-	# Surge DM defaults
-	set_variable = { gre_surge_attack = 0 }
-	set_variable = { gre_surge_defence = 0 }
-	set_variable = { gre_surge_sf_attack = 0 }
-	set_variable = { gre_surge_art_attack = 0 }
-	set_variable = { gre_surge_breakthrough = 0 }
-	set_variable = { gre_surge_supply = 0 }
-	set_variable = { gre_surge_dig_in = 0 }
-
-	# War Council Inlay variables
-	set_variable = { gre_pindus_meter = 15 }
-	set_variable = { gre_metaxas_meter = 15 }
-	set_variable = { gre_crete_meter = 15 }
 	set_variable = { gre_sacred_readiness = 10 }
-	set_variable = { gre_pindus_stance = 0 }
-	set_variable = { gre_metaxas_stance = 0 }
-	set_variable = { gre_crete_stance = 0 }
 	set_variable = { gre_mineral_pool = 2 }
 	set_variable = { gre_mineral_pool_max = 10 }
 	set_variable = { gre_mineral_quarter_counter = 0 }
 
-	# Activate master Dynamic Modifiers, starting spirits & BoP
+	# Activate master Dynamic Modifiers & starting spirits
 	add_dynamic_modifier = { modifier = gre_lfr_hellenic_state }
 	add_dynamic_modifier = { modifier = gre_lfr_hellenic_economy }
 	add_dynamic_modifier = { modifier = gre_lfr_hellenic_army }
@@ -98,13 +79,6 @@ gre_lfr_setup_effect = {
 	add_ideas = {
 		gre_lfr_ifc_debt_legacy_idea
 		gre_lfr_schism_legacy_idea
-	}
-
-	set_power_balance = {
-		id = gre_lfr_power_balance
-		left_side = gre_lfr_bop_civic_side
-		right_side = gre_lfr_bop_staff_side
-		set_value = 0.0
 	}
 }
 
@@ -117,209 +91,6 @@ gre_lfr_eco_change_tt_effect = {
 }
 gre_lfr_army_change_tt_effect = {
 	custom_effect_tooltip = gre_lfr_army_change_tt
-}
-
-### Balance of Power Shift Helpers
-gre_lfr_bop_shift_civic_small = {
-	add_power_balance_value = {
-		id = gre_lfr_power_balance
-		value = -0.06
-		tooltip_side = gre_lfr_bop_civic_side
-	}
-}
-gre_lfr_bop_shift_civic_medium = {
-	add_power_balance_value = {
-		id = gre_lfr_power_balance
-		value = -0.12
-		tooltip_side = gre_lfr_bop_civic_side
-	}
-}
-gre_lfr_bop_shift_staff_small = {
-	add_power_balance_value = {
-		id = gre_lfr_power_balance
-		value = 0.06
-		tooltip_side = gre_lfr_bop_staff_side
-	}
-}
-gre_lfr_bop_shift_staff_medium = {
-	add_power_balance_value = {
-		id = gre_lfr_power_balance
-		value = 0.12
-		tooltip_side = gre_lfr_bop_staff_side
-	}
-}
-
-### War Council Inlay Sector Stance & Surge Effects
-gre_desk_apply_pindus_hold = {
-	set_variable = { gre_pindus_stance = 1 }
-	remove_ideas = { gre_stance_pindus_push_idea }
-	add_ideas = gre_stance_pindus_hold_idea
-}
-gre_desk_apply_pindus_push = {
-	set_variable = { gre_pindus_stance = 2 }
-	remove_ideas = { gre_stance_pindus_hold_idea }
-	add_ideas = gre_stance_pindus_push_idea
-}
-gre_desk_launch_pindus_surge = {
-	set_variable = { gre_pindus_stance = 3 }
-	subtract_from_variable = { gre_pindus_meter = 40 }
-	clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
-	set_country_flag = { flag = gre_pindus_surge_active days = 60 value = 1 }
-	set_country_flag = { flag = gre_theater_surge_cd days = 90 value = 1 }
-	set_variable = { gre_surge_attack = 0.08 }
-	set_variable = { gre_surge_defence = 0.08 }
-	set_variable = { gre_surge_sf_attack = 0.12 }
-	set_variable = { gre_surge_art_attack = 0.05 }
-	set_variable = { gre_surge_breakthrough = 0.08 }
-	set_variable = { gre_surge_supply = -0.08 }
-	set_variable = { gre_surge_dig_in = 0.06 }
-	add_dynamic_modifier = { modifier = gre_lfr_theater_surge days = 60 }
-	force_update_dynamic_modifier = yes
-}
-
-gre_desk_apply_metaxas_watch = {
-	set_variable = { gre_metaxas_stance = 1 }
-	remove_ideas = { gre_stance_metaxas_duel_idea }
-	add_ideas = gre_stance_metaxas_watch_idea
-}
-gre_desk_apply_metaxas_duel = {
-	set_variable = { gre_metaxas_stance = 2 }
-	remove_ideas = { gre_stance_metaxas_watch_idea }
-	add_ideas = gre_stance_metaxas_duel_idea
-}
-gre_desk_launch_metaxas_surge = {
-	set_variable = { gre_metaxas_stance = 3 }
-	subtract_from_variable = { gre_metaxas_meter = 40 }
-	clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
-	set_country_flag = { flag = gre_metaxas_surge_active days = 60 value = 1 }
-	set_country_flag = { flag = gre_theater_surge_cd days = 90 value = 1 }
-	set_variable = { gre_surge_attack = 0.04 }
-	set_variable = { gre_surge_defence = 0.14 }
-	set_variable = { gre_surge_sf_attack = 0.04 }
-	set_variable = { gre_surge_art_attack = 0.12 }
-	set_variable = { gre_surge_breakthrough = 0.04 }
-	set_variable = { gre_surge_supply = -0.10 }
-	set_variable = { gre_surge_dig_in = 0.14 }
-	add_dynamic_modifier = { modifier = gre_lfr_theater_surge days = 60 }
-	force_update_dynamic_modifier = yes
-}
-
-gre_desk_apply_crete_guard = {
-	set_variable = { gre_crete_stance = 1 }
-	remove_ideas = { gre_stance_crete_raids_idea }
-	add_ideas = gre_stance_crete_guard_idea
-}
-gre_desk_apply_crete_raids = {
-	set_variable = { gre_crete_stance = 2 }
-	remove_ideas = { gre_stance_crete_guard_idea }
-	add_ideas = gre_stance_crete_raids_idea
-}
-gre_desk_launch_crete_surge = {
-	set_variable = { gre_crete_stance = 3 }
-	subtract_from_variable = { gre_crete_meter = 40 }
-	clamp_variable = { var = gre_crete_meter min = 0 max = 100 }
-	set_country_flag = { flag = gre_crete_surge_active days = 60 value = 1 }
-	set_country_flag = { flag = gre_theater_surge_cd days = 90 value = 1 }
-	set_variable = { gre_surge_attack = 0.10 }
-	set_variable = { gre_surge_defence = 0.10 }
-	set_variable = { gre_surge_sf_attack = 0.14 }
-	set_variable = { gre_surge_art_attack = 0.06 }
-	set_variable = { gre_surge_breakthrough = 0.10 }
-	set_variable = { gre_surge_supply = -0.10 }
-	set_variable = { gre_surge_dig_in = 0.08 }
-	add_dynamic_modifier = { modifier = gre_lfr_theater_surge days = 60 }
-	force_update_dynamic_modifier = yes
-}
-
-### War Council Inlay Emergency Directive Effects (Mineral Pool <-> Sacred Band Loop)
-gre_desk_allocate_minerals_effect = {
-	subtract_from_variable = { gre_mineral_pool = 1 tooltip = gre_lfr_mineral_pool_var_tt }
-	clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
-	if = {
-		limit = { has_country_flag = gre_desk_pindus_unlocked }
-		add_to_variable = { gre_pindus_meter = 20 tooltip = gre_pindus_meter_var_tt }
-		clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
-	}
-	if = {
-		limit = { has_country_flag = gre_desk_metaxas_unlocked }
-		add_to_variable = { gre_metaxas_meter = 20 tooltip = gre_metaxas_meter_var_tt }
-		clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
-	}
-	if = {
-		limit = { has_country_flag = gre_desk_crete_unlocked }
-		add_to_variable = { gre_crete_meter = 20 tooltip = gre_crete_meter_var_tt }
-		clamp_variable = { var = gre_crete_meter min = 0 max = 100 }
-	}
-	if = {
-		limit = { has_country_flag = gre_sacred_band_unlocked }
-		add_to_variable = { gre_sacred_readiness = 10 tooltip = gre_sacred_readiness_var_tt }
-		clamp_variable = { var = gre_sacred_readiness min = 0 max = 100 }
-	}
-	add_command_power = 15
-	hidden_effect = { set_country_flag = { flag = gre_mineral_alloc_cd days = 45 value = 1 } }
-}
-
-gre_desk_launch_sacred_directive_effect = {
-	set_variable = { gre_sacred_readiness = 0 }
-	add_timed_idea = { idea = gre_lfr_sacred_directive_surge_idea days = 75 }
-	army_experience = 25
-	air_experience = 15
-	add_to_variable = { gre_mineral_pool = 1 tooltip = gre_lfr_mineral_pool_var_tt }
-	clamp_variable = { var = gre_mineral_pool min = 0 max = gre_mineral_pool_max }
-	if = {
-		limit = {
-			any_state = {
-				is_core_of = GRE
-				controller = { has_war_with = GRE }
-				NOT = { has_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos } }
-			}
-		}
-		random_state = {
-			limit = {
-				is_core_of = GRE
-				controller = { has_war_with = GRE }
-				NOT = { has_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos } }
-			}
-			add_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos days = 60 }
-		}
-	}
-	else_if = {
-		limit = {
-			any_state = {
-				is_core_of = GRE
-				controller = { has_war_with = GRE }
-			}
-		}
-		random_state = {
-			limit = {
-				is_core_of = GRE
-				controller = { has_war_with = GRE }
-			}
-			add_dynamic_modifier = { modifier = gre_lfr_sacred_band_chaos days = 60 }
-		}
-	}
-	if = {
-		limit = { gre_lfr_in_crete_or_exile = yes }
-		if = {
-			limit = { has_country_flag = gre_desk_crete_unlocked }
-			add_to_variable = { gre_crete_meter = 20 tooltip = gre_crete_meter_var_tt }
-			clamp_variable = { var = gre_crete_meter min = 0 max = 100 }
-		}
-	}
-	else_if = {
-		limit = { gre_lfr_holds_mainland_core = yes }
-		if = {
-			limit = { has_country_flag = gre_desk_pindus_unlocked }
-			add_to_variable = { gre_pindus_meter = 15 tooltip = gre_pindus_meter_var_tt }
-			clamp_variable = { var = gre_pindus_meter min = 0 max = 100 }
-		}
-		if = {
-			limit = { has_country_flag = gre_desk_metaxas_unlocked }
-			add_to_variable = { gre_metaxas_meter = 15 tooltip = gre_metaxas_meter_var_tt }
-			clamp_variable = { var = gre_metaxas_meter min = 0 max = 100 }
-		}
-	}
-	hidden_effect = { set_country_flag = { flag = gre_sacred_directive_cd days = 75 value = 1 } }
 }
 
 ### Cap-Guarded & Control-Guarded Building Helpers (LFR Exploit & Occupation Protection)

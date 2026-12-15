@@ -598,6 +598,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = sov_larp.35.a
+		trigger = {
+			NOT = { has_country_flag = rom_bessarabia_war_won }
+		}
 		ai_chance = {
 			base = 60
 			modifier = {
@@ -613,16 +616,55 @@ country_event = {
 			limit = { 161 = { is_owned_by = ROOT } }
 			161 = { transfer_state_to = SOV }
 		}
+		set_country_flag = rom_bessarabia_yielded
+		set_country_flag = rom_bessarabia_war_resolved
 		add_stability = -0.05
 		SOV = { country_event = { id = sov_larp.36 days = 1 } }
 	}
 	option = {
 		name = sov_larp.35.b
+		trigger = {
+			NOT = { has_country_flag = rom_bessarabia_war_won }
+		}
 		ai_chance = {
-			base = 40
+			base = 20
 		}
 		add_war_support = 0.05
 		SOV = { country_event = { id = sov_larp.38 days = 1 } }
+	}
+	option = {
+		name = sov_larp.35.c
+		trigger = {
+			original_tag = ROM
+			NOT = { has_war_with = SOV }
+			NOT = { GER = { has_war_with = SOV } }
+			NOT = { has_country_flag = rom_bessarabia_war_resolved }
+			OR = {
+				controls_state = 162
+				controls_state = 161
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 3.0
+				has_completed_focus = ROM_defy_moscow_regional_war
+			}
+		}
+		add_war_support = 0.08
+		rom_lfr_start_bessarabia_regional_war = yes
+	}
+	option = {
+		name = sov_larp.35.e
+		trigger = {
+			original_tag = ROM
+			has_country_flag = rom_bessarabia_war_won
+		}
+		ai_chance = {
+			base = 100
+		}
+		add_political_power = 25
+		add_war_support = 0.03
 	}
 }
 

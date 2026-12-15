@@ -80,6 +80,38 @@ GER_balance_of_power_category = {
 }
 
 GER_mefo_bills_category = {
+	GER_economic_direction_mission = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		activation = { always = no }
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_completed_focus = GER_short_term
+				has_completed_focus = GER_long_term
+			}
+		}
+		days_mission_timeout = 180
+		is_good = no
+		selectable_mission = no
+
+		timeout_effect = {
+			add_stability = -0.10
+			add_political_power = -75
+			GER_mefo_escalate_effect = yes
+			custom_effect_tooltip = GER_economic_direction_timeout_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_completed_focus = GER_short_term }
+						NOT = { has_completed_focus = GER_long_term }
+					}
+					activate_mission = GER_economic_direction_mission
+				}
+			}
+		}
+	}
+
 	GER_mefo_quarterly_interest = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
@@ -89,17 +121,24 @@ GER_mefo_bills_category = {
 
 		activation = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
+			check_variable = { GER_mefo_bills_tier < 9 }
 		}
 
 		available = {
-			has_country_flag = GER_mefo_redeemed
+			OR = {
+				has_country_flag = GER_mefo_redeemed
+				check_variable = { GER_mefo_bills_tier > 8 }
+			}
 		}
 
 		timeout_effect = {
 			GER_mefo_escalate_effect = yes
 			hidden_effect = {
 				if = {
-					limit = { NOT = { has_country_flag = GER_mefo_redeemed } }
+					limit = {
+						NOT = { has_country_flag = GER_mefo_redeemed }
+						check_variable = { GER_mefo_bills_tier < 9 }
+					}
 					activate_mission = GER_mefo_quarterly_interest
 				}
 			}
@@ -111,12 +150,13 @@ GER_mefo_bills_category = {
 		allowed = { original_tag = GER }
 		visible = { has_completed_focus = GER_anschluss }
 		available = { 199 = { is_controlled_by = GER } }
-		cost = 25
+		cost = 35
 		fire_only_once = yes
 		complete_effect = {
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
-			add_political_power = 25
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.01 tooltip = consumer_goods_expected_value_tt }
+			add_political_power = 20
 		}
 		ai_will_do = { base = 20 }
 	}
@@ -126,11 +166,12 @@ GER_mefo_bills_category = {
 		allowed = { original_tag = GER }
 		visible = { has_completed_focus = GER_end_of_czechoslovakia }
 		available = { 119 = { is_controlled_by = GER } }
-		cost = 25
+		cost = 35
 		fire_only_once = yes
 		complete_effect = {
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.08 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.01 tooltip = consumer_goods_expected_value_tt }
 			119 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
@@ -144,11 +185,12 @@ GER_mefo_bills_category = {
 		allowed = { original_tag = GER }
 		visible = { has_completed_focus = GER_fall_weiss }
 		available = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
-		cost = 25
+		cost = 35
 		fire_only_once = yes
 		complete_effect = {
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.01 tooltip = consumer_goods_expected_value_tt }
 		}
 		ai_will_do = { base = 20 }
 	}
@@ -161,11 +203,12 @@ GER_mefo_bills_category = {
 			333 = { is_controlled_by_ROOT_or_ally = yes }
 			317 = { is_controlled_by_ROOT_or_ally = yes }
 		}
-		cost = 25
+		cost = 35
 		fire_only_once = yes
 		complete_effect = {
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.08 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.01 tooltip = consumer_goods_expected_value_tt }
 		}
 		ai_will_do = { base = 20 }
 	}
@@ -175,12 +218,13 @@ GER_mefo_bills_category = {
 		allowed = { original_tag = GER }
 		visible = { has_completed_focus = GER_fall_gelb }
 		available = { 334 = { is_controlled_by_ROOT_or_ally = yes } }
-		cost = 25
+		cost = 40
 		fire_only_once = yes
 		complete_effect = {
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.10 tooltip = consumer_goods_factor_tt }
-			add_political_power = 50
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.02 tooltip = consumer_goods_expected_value_tt }
+			add_political_power = 35
 		}
 		ai_will_do = { base = 20 }
 	}
@@ -211,12 +255,15 @@ GER_mefo_bills_category = {
 		fire_only_once = yes
 		complete_effect = {
 			set_country_flag = GER_mefo_redeemed
+			GER_morph_to_wirtschaftswunder = yes
 			add_timed_idea = {
 				idea = GER_mefo_redemption_austerity
 				days = 240
 			}
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_political_power_cost = -0.15 tooltip = political_power_cost_tt }
+			GER_lift_goring_war_civ_malus = yes
+			add_to_variable = { GER_mefo_bills_political_power_cost = -0.20 tooltip = political_power_cost_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_expected_value = -0.03 tooltip = consumer_goods_expected_value_tt }
 			custom_effect_tooltip = GER_mefo_stops_escalation_tt
 		}
 		ai_will_do = { base = 0 }
@@ -277,7 +324,6 @@ GER_mefo_bills_category = {
 			add_stability = -0.04
 			if = {
 				limit = { NOT = { has_country_flag = GER_mefo_redeemed } }
-				add_to_variable = { GER_mefo_bills_tier = 1 }
 				GER_economy_dynamic_modifier_tt = yes
 				add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
 			}
@@ -328,12 +374,19 @@ GER_plunder_economy_category = {
 			FRA = { has_capitulated = yes }
 			has_country_flag = GER_french_reparations_unlocked
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_french_reparations_max_tt
+				check_variable = { GER_french_reparations_level < 5 }
+			}
+		}
 		cost = 35
 		days_re_enable = 180
 		complete_effect = {
+			add_to_variable = { GER_french_reparations_level = 1 }
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			every_controlled_state = {
 				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
 				add_compliance = -12
@@ -350,11 +403,19 @@ GER_plunder_economy_category = {
 			FRA = { has_capitulated = yes }
 			has_country_flag = GER_french_reparations_unlocked
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_french_reparations_min_tt
+				check_variable = { GER_french_reparations_level > 0 }
+			}
+		}
 		cost = 25
 		days_re_enable = 180
 		complete_effect = {
+			add_to_variable = { GER_french_reparations_level = -1 }
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
 			every_controlled_state = {
 				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
 				add_compliance = 15
@@ -983,7 +1044,7 @@ GER_operational_planning_category = {
 		available = { has_manpower > 10000 }
 		cost = 40
 		days_remove = 60
-		days_re_enable = 180
+		fire_only_once = yes
 		modifier = {
 			army_armor_speed_factor = 0.05
 			org_loss_when_moving = -0.05
@@ -1001,7 +1062,7 @@ GER_operational_planning_category = {
 		visible = { has_war = no }
 		cost = 40
 		days_remove = 60
-		days_re_enable = 180
+		fire_only_once = yes
 		remove_effect = {
 			air_experience = 25
 			add_tech_bonus = {
@@ -1089,7 +1150,7 @@ GER_operational_planning_category = {
 		visible = { has_war = no }
 		cost = 40
 		days_remove = 60
-		days_re_enable = 180
+		fire_only_once = yes
 		remove_effect = {
 			army_experience = 15
 			add_tech_bonus = {
@@ -1191,7 +1252,7 @@ GER_operational_planning_category = {
 				}
 			}
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_supply_factor = 0.08 tooltip = supply_factor_tt }
+			add_to_variable = { GER_barb_supply_consumption_factor = -0.08 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { GER_barb_out_of_supply_factor = -0.10 tooltip = out_of_supply_factor_tt }
 		}
 		ai_will_do = { base = 8 }
@@ -1408,8 +1469,11 @@ GER_operational_planning_category = {
 			add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = -1000 producer = GER }
 		}
 		remove_effect = {
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_production_speed_coastal_bunker_factor = 0.05 tooltip = production_speed_coastal_bunker_factor_tt }
+			if = {
+				limit = { check_variable = { GER_mefo_bills_production_speed_coastal_bunker_factor < 0.25 } }
+				GER_economy_dynamic_modifier_tt = yes
+				add_to_variable = { GER_mefo_bills_production_speed_coastal_bunker_factor = 0.05 tooltip = production_speed_coastal_bunker_factor_tt }
+			}
 			every_controlled_state = {
 				limit = {
 					OR = {
@@ -1658,6 +1722,7 @@ GER_propaganda_campaigns_category = {
 	GER_prop_winterhilfswerk = {
 		icon = GFX_decision_eng_propaganda_campaigns
 		allowed = { original_tag = GER }
+		visible = { has_war = yes }
 		cost = 35
 		days_remove = 150
 		days_re_enable = 240
@@ -1666,7 +1731,164 @@ GER_propaganda_campaigns_category = {
 			consumer_goods_factor = -0.04
 			political_power_gain = 0.10
 		}
-		ai_will_do = { base = 6 }
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.02 tooltip = production_speed_industrial_complex_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.015 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_stability < 0.65
+			}
+		}
+	}
+
+	GER_prop_kraft_durch_freude = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.10
+			production_factory_max_efficiency_factor = 0.05
+			stability_factor = 0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.025 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_factory_max_efficiency_factor = -0.015 tooltip = production_factory_max_efficiency_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_political_power_factor = -0.02 tooltip = political_power_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 3
+				has_war_with = SOV
+			}
+		}
+	}
+
+	GER_prop_volksempfaenger_broadcasts = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 30
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			war_support_factor = 0.08
+			political_power_factor = 0.10
+			drift_defence_factor = 0.25
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.02 tooltip = war_support_factor_tt }
+			add_to_variable = { GER_reichsapparat_political_power_factor = -0.02 tooltip = political_power_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_war_support < 0.70
+			}
+		}
+	}
+
+	GER_prop_arbeitsschlacht_construction = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 40
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			production_speed_buildings_factor = 0.12
+			production_speed_infrastructure_factor = 0.15
+			consumer_goods_factor = 0.03
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_speed_buildings_factor = -0.02 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { GER_mefo_bills_factory_energy_consumption = 0.03 tooltip = factory_energy_consumption_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 2
+				surrender_progress > 0.10
+			}
+		}
+	}
+
+	GER_prop_wehrertuechtigung_youth = {
+		icon = GFX_decision_ger_military_buildup
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			training_time_army_factor = -0.15
+			mobilization_speed = 0.20
+			experience_gain_army_factor = 0.10
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_org_factor = -0.015 tooltip = army_org_factor_tt }
+			add_to_variable = { GER_wehrmacht_experience_loss_factor = 0.03 tooltip = experience_loss_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.02 tooltip = war_support_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_manpower < 400000
+			}
+		}
+	}
+
+	GER_prop_die_deutsche_wochenschau = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			war_support_weekly = 0.004
+			command_power_gain_mult = 0.15
+			army_morale_factor = 0.05
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.025 tooltip = war_support_factor_tt }
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.015 tooltip = stability_factor_tt }
+			add_to_variable = { GER_reichsapparat_political_power_factor = -0.015 tooltip = political_power_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 3
+				has_war_support < 0.65
+			}
+		}
 	}
 
 	GER_prop_raeder_muessen_rollen = {
@@ -1677,11 +1899,25 @@ GER_propaganda_campaigns_category = {
 		days_remove = 150
 		days_re_enable = 240
 		modifier = {
-			supply_factor = 0.10
+			supply_consumption_factor = -0.10
 			production_speed_rail_way_factor = 0.25
 			winter_attrition_factor = -0.10
 		}
-		ai_will_do = { base = 8 }
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.02 tooltip = production_speed_industrial_complex_factor_tt }
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_attrition = 0.015 tooltip = attrition_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_war_with = SOV
+			}
+		}
 	}
 
 	GER_prop_kohlenklau_sparen = {
@@ -1696,13 +1932,146 @@ GER_propaganda_campaigns_category = {
 			industrial_capacity_factory = 0.06
 			stability_factor = -0.03
 		}
-		ai_will_do = { base = 7 }
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_factory_max_efficiency_factor = -0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { GER_mefo_bills_fuel_gain_factor = -0.02 tooltip = fuel_gain_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 3
+				fuel_ratio < 0.35
+			}
+		}
+	}
+
+	GER_prop_metallspende_des_deutschen_volkes = {
+		icon = GFX_decision_steel
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 40
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			local_resources_factor = 0.12
+			production_lack_of_resource_penalty_factor = -0.15
+			stability_factor = -0.02
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_local_resources_factor = -0.025 tooltip = local_resources_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.02 tooltip = production_speed_industrial_complex_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 3
+				has_war_with = SOV
+			}
+		}
+	}
+
+	GER_prop_luftschutz_reichsverteidigung = {
+		icon = GFX_decision_ger_military_buildup
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			industry_air_damage_factor = -0.20
+			static_anti_air_damage_factor = 0.15
+			production_speed_anti_air_building_factor = 0.25
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { GER_mefo_bills_production_factory_efficiency_gain_factor = -0.02 tooltip = production_factory_efficiency_gain_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.015 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_war_with = ENG
+				date > 1941.6.1
+			}
+		}
+	}
+
+	GER_prop_kriegsmarine_atlantic_propaganda = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			industrial_capacity_dockyard = 0.12
+			convoy_raiding_efficiency_factor = 0.12
+			repair_speed_factor = 0.15
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = -0.015 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { GER_mefo_bills_local_resources_factor = -0.02 tooltip = local_resources_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.015 tooltip = war_support_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 2
+				has_war_with = ENG
+			}
+		}
+	}
+
+	GER_prop_feind_hoert_mit = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
+		cost = 35
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			intel_network_gain_factor = 0.15
+			enemy_operative_detection_chance_factor = 0.20
+			resistance_growth = -0.10
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.025 tooltip = stability_factor_tt }
+			add_to_variable = { GER_reichsapparat_compliance_growth = -0.03 tooltip = compliance_growth_tt }
+			add_to_variable = { GER_reichsapparat_resistance_target = 0.02 tooltip = resistance_target_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 2
+				date > 1941.1.1
+			}
+		}
 	}
 
 	GER_prop_totaler_krieg_rally = {
 		icon = GFX_decision_eng_propaganda_campaigns
 		allowed = { original_tag = GER }
-		visible = { has_completed_focus = GER_totaler_krieg }
+		visible = {
+			has_war = yes
+			has_completed_focus = GER_totaler_krieg
+		}
 		cost = 50
 		days_remove = 180
 		days_re_enable = 300
@@ -1712,7 +2081,22 @@ GER_propaganda_campaigns_category = {
 			mobilization_speed = 0.25
 			consumer_goods_factor = -0.05
 		}
-		ai_will_do = { base = 10 }
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.03 tooltip = production_speed_industrial_complex_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.03 tooltip = stability_factor_tt }
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.02 tooltip = war_support_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 6
+				surrender_progress > 0.10
+			}
+		}
 	}
 
 	GER_prop_anti_bolshevik_crusade = {
@@ -1725,56 +2109,133 @@ GER_propaganda_campaigns_category = {
 		complete_effect = {
 			add_timed_idea = { idea = GER_prop_anti_bolshevik_idea days = 180 }
 		}
-		ai_will_do = { base = 10 }
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_resistance_growth = 0.03 tooltip = resistance_growth_tt }
+			add_to_variable = { GER_reichsapparat_compliance_growth = -0.03 tooltip = compliance_growth_tt }
+			add_to_variable = { GER_reichsapparat_required_garrison_factor = 0.03 tooltip = required_garrison_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 5
+				has_war_with = SOV
+			}
+		}
+	}
+
+	GER_prop_frauen_in_die_ruestung = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		visible = {
+			has_war = yes
+			OR = {
+				has_completed_focus = GER_war_economy
+				has_completed_focus = GER_appoint_speer
+				has_completed_focus = GER_totaler_krieg
+			}
+		}
+		cost = 40
+		days_remove = 150
+		days_re_enable = 240
+		modifier = {
+			industrial_capacity_factory = 0.08
+			production_factory_efficiency_gain_factor = 0.10
+			conscription_factor = 0.05
+			stability_factor = -0.03
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_factory_max_efficiency_factor = -0.025 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.025 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				has_war_with = SOV
+			}
+		}
+	}
+
+	GER_prop_festung_europa = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		visible = {
+			has_war = yes
+			OR = {
+				has_completed_focus = GER_atlantikwall_fortress
+				has_completed_focus = GER_ostwall
+			}
+		}
+		cost = 45
+		days_remove = 180
+		days_re_enable = 300
+		modifier = {
+			production_speed_bunker_factor = 0.25
+			production_speed_coastal_bunker_factor = 0.25
+			max_dig_in_factor = 0.10
+			army_core_defence_factor = 0.08
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.03 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { GER_mefo_bills_local_resources_factor = -0.02 tooltip = local_resources_factor_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_resistance_target = 0.02 tooltip = resistance_target_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 5
+				surrender_progress > 0.05
+			}
+		}
+	}
+
+	GER_prop_wunderwaffe_endsieg = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		allowed = { original_tag = GER }
+		visible = {
+			has_war = yes
+			OR = {
+				has_completed_focus = GER_wunderwaffe
+				has_completed_focus = GER_endsieg_wunderwaffen
+			}
+		}
+		cost = 45
+		days_remove = 180
+		days_re_enable = 300
+		modifier = {
+			research_speed_factor = 0.08
+			war_support_factor = 0.08
+			surrender_limit = 0.10
+		}
+		remove_effect = {
+			custom_effect_tooltip = GER_prop_long_term_strain_tt
+			GER_economy_dynamic_modifier_tt = yes
+			add_to_variable = { GER_mefo_bills_research_speed_factor = -0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { GER_mefo_bills_political_power_cost = 0.05 tooltip = political_power_cost_tt }
+			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_war_support_factor = -0.03 tooltip = war_support_factor_tt }
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 5
+				surrender_progress > 0.15
+			}
+		}
 	}
 }
 
 GER_axis_coordination_category = {
-	GER_axis_tank_shipments_ita = {
-		icon = GFX_decision_generic_factory
-		allowed = { original_tag = GER }
-		visible = { ITA = { is_in_faction_with = GER } }
-		available = { has_equipment = { medium_tank_chassis_archetype > 149 } }
-		cost = 25
-		days_re_enable = 180
-		complete_effect = {
-			send_equipment = { equipment = medium_tank_chassis_archetype amount = 150 target = ITA }
-			army_experience = 15
-			ITA = { add_war_support = 0.04 }
-		}
-		ai_will_do = { base = 3 }
-	}
-
-	GER_axis_tank_shipments_hun = {
-		icon = GFX_decision_generic_factory
-		allowed = { original_tag = GER }
-		visible = { HUN = { is_in_faction_with = GER } }
-		available = { has_equipment = { light_tank_chassis_archetype > 99 } }
-		cost = 20
-		days_re_enable = 180
-		complete_effect = {
-			send_equipment = { equipment = light_tank_chassis_archetype amount = 100 target = HUN }
-			army_experience = 10
-			HUN = { add_war_support = 0.04 }
-		}
-		ai_will_do = { base = 3 }
-	}
-
-	GER_axis_tank_shipments_rom = {
-		icon = GFX_decision_generic_factory
-		allowed = { original_tag = GER }
-		visible = { ROM = { is_in_faction_with = GER } }
-		available = { has_equipment = { light_tank_chassis_archetype > 99 } }
-		cost = 20
-		days_re_enable = 180
-		complete_effect = {
-			send_equipment = { equipment = light_tank_chassis_archetype amount = 100 target = ROM }
-			army_experience = 10
-			ROM = { add_war_support = 0.04 }
-		}
-		ai_will_do = { base = 3 }
-	}
-
 	GER_convert_french_captured_guns = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
@@ -1855,11 +2316,16 @@ GER_axis_coordination_category = {
 		}
 		available = {
 			has_equipment = { infantry_weapon_1_equipment > 3999 }
+			custom_trigger_tooltip = {
+				tooltip = GER_finnish_winter_exchange_cap_tt
+				check_variable = { GER_finnish_winter_exchange_count < 3 }
+			}
 		}
 		cost = 30
 		days_remove = 120
 		days_re_enable = 240
 		complete_effect = {
+			add_to_variable = { GER_finnish_winter_exchange_count = 1 }
 			send_equipment = { equipment = infantry_weapon_1_equipment amount = 4000 target = FIN }
 			FIN = { add_war_support = 0.04 }
 			GER_wehrmacht_dynamic_modifier_tt = yes
@@ -1880,6 +2346,11 @@ GER_axis_coordination_category = {
 		}
 		available = {
 			has_equipment = { infantry_weapon_archetype > 1999 }
+			ITA = {
+				has_war = yes
+				has_capitulated = no
+				surrender_progress > 0.55
+			}
 		}
 		cost = 40
 		fire_only_once = yes
@@ -2082,7 +2553,7 @@ GER_war_cabinet_crises_category = {
 		}
 		remove_effect = {
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_supply_factor = 0.08 tooltip = supply_factor_tt }
+			add_to_variable = { GER_barb_supply_consumption_factor = -0.08 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { GER_barb_supply_node_range = 0.15 tooltip = supply_node_range_tt }
 			add_to_variable = { GER_barb_out_of_supply_factor = -0.08 tooltip = out_of_supply_factor_tt }
 		}

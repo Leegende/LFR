@@ -2,12 +2,10 @@
 # LFR - Yugoslavia (YUG) Flagship Focus Tree — Shield of the Balkans
 # 152 High-Impact Focuses | Organic 5 Diamond-Honeycomb Pillars (x=0..60)
 # 0% Navy | Compact VVKJ Air Wing | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
-# 5 Original HOI4 1.20 Yugoslav Systems:
-#   1. Supreme Defense Council & Three Banovinas Inlay (HOI4 1.20)
-#   2. Dual-Positive BoP: Banovina Federal Assembly <-> Vrhovna Komanda
-#   3. 12-Operation Balkan Operations Command Board (Native 60x68 Scripted GUI)
-#   4. 7 Yugoslav MIOs + 6 Special Projects + Ahead-of-Time Rocket Variants
-#   5. 6 Non-Naval Balkan Air & Commando Raids
+# 4 Original HOI4 1.20 Yugoslav Systems:
+#   1. 12-Operation Balkan Operations Command Board (Native 60x68 Scripted GUI)
+#   2. 7 Yugoslav MIOs + 6 Special Projects + Ahead-of-Time Rocket Variants
+#   3. 6 Non-Naval Balkan Air & Commando Raids
 ###########################################################################
 focus_tree = {
 	id = YUG_focus
@@ -23,13 +21,6 @@ focus_tree = {
 	continuous_focus_position = {
 		x = 300
 		y = 1650
-	}
-	inlay_window = {
-		id = yug_banovina_council_inlay_window
-		position = {
-			x = 6048
-			y = 180
-		}
 	}
 
 	# =====================================================================
@@ -49,7 +40,6 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_1_event_tt
 			add_political_power = 25
 			add_stability = 0.04
-			yug_lfr_cohesion_up_5 = yes
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_pp = 0.04 tooltip = political_power_factor_tt }
 			add_to_variable = { yug_fed_stability = 0.03 tooltip = stability_factor_tt }
@@ -68,8 +58,6 @@ focus_tree = {
 		ai_will_do = { factor = 9 }
 		completion_reward = {
 			add_ideas = yug_lfr_orthodox_civic_harmony_idea
-			yug_lfr_cohesion_up_5 = yes
-			yug_lfr_bop_shift_banovina_small = yes
 		}
 	}
 
@@ -136,7 +124,6 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_4_event_tt
 			add_ideas = yug_lfr_belgrade_centralism_idea
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
 			add_to_variable = { yug_eco_resources = 0.10 tooltip = local_resources_factor_tt }
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_conscription_factor = -0.04 tooltip = conscription_factor_tt }
@@ -174,7 +161,6 @@ focus_tree = {
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			add_stability = 0.05
-			yug_lfr_cohesion_up_10 = yes
 			if = {
 				limit = { controls_state = 129 }
 				129 = {
@@ -203,7 +189,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_cvetkovic_macek_sporazum }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			yug_lfr_cohesion_up_5 = yes
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_conscription_factor = 0.06 tooltip = conscription_factor_tt }
 			add_to_variable = { yug_fed_research = 0.03 tooltip = research_speed_factor_tt }
@@ -230,7 +215,6 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_command_power = 25
-			yug_lfr_bop_shift_vrhovna_small = yes
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_org = 0.05 tooltip = army_org_factor_tt }
 			add_to_variable = { yug_army_cp_gain = 0.12 tooltip = command_power_gain_mult_tt }
@@ -269,8 +253,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
 			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { yug_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
-			add_political_power = 20
+			add_political_power = 45
 		}
 	}
 
@@ -311,7 +294,6 @@ focus_tree = {
 					add_building_construction = { type = coastal_bunker level = 2 province = 14668 instant_build = yes }
 				}
 			}
-			yug_lfr_cohesion_up_5 = yes
 		}
 	}
 
@@ -327,7 +309,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_slovenian_alpine_charter }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
-			yug_lfr_cohesion_up_10 = yes
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_stability = 0.05 tooltip = stability_factor_tt }
 			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
@@ -379,7 +360,6 @@ focus_tree = {
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { yug_eco_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
 			if = {
 				limit = { controls_state = 136 }
@@ -429,8 +409,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_bosnian_civic_charter }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
-			yug_lfr_cohesion_up_10 = yes
-			yug_lfr_bop_shift_banovina_small = yes
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_pp = 0.08 tooltip = political_power_factor_tt }
 			add_to_variable = { yug_fed_consumer = -0.02 tooltip = consumer_goods_factor_tt }
@@ -488,7 +466,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_triune_federal_assembly }
 		ai_will_do = { factor = 9 }
 		completion_reward = {
-			yug_lfr_cohesion_up_5 = yes
 			if = {
 				limit = { controls_state = 142 }
 				142 = {
@@ -542,9 +519,8 @@ focus_tree = {
 			else = {
 				add_political_power = 25
 			}
-			yug_lfr_bop_shift_vrhovna_small = yes
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -583,9 +559,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_royal_emergency_powers }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
-			set_country_flag = yug_council_north_unlocked
-			set_country_flag = yug_council_dinaric_unlocked
-			set_country_flag = yug_council_vardar_unlocked
 			custom_effect_tooltip = YUG_unlock_council_and_board_tt
 			add_command_power = 30
 			custom_effect_tooltip = yug_lfr_fed_change_tt
@@ -604,7 +577,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_supreme_defense_council }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			yug_lfr_cohesion_up_10 = yes
 			add_stability = 0.06
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_pp = 0.08 tooltip = political_power_factor_tt }
@@ -628,8 +600,6 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_conscription = 0.02 tooltip = conscription_tt }
 			add_to_variable = { yug_fed_mob_speed = 0.15 tooltip = mobilization_speed_tt }
-			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -645,7 +615,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_buildings_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
 			add_to_variable = { yug_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
 			add_manpower = 40000
 		}
@@ -664,8 +634,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_fed_change_tt
 			add_to_variable = { yug_fed_conscription = 0.015 tooltip = conscription_tt }
-			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_war_support = 0.04
 		}
 	}
 
@@ -682,7 +651,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
 			add_to_variable = { yug_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { yug_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { yug_eco_civ_speed = 0.02 tooltip = production_speed_industrial_complex_factor_tt }
 		}
 	}
 
@@ -750,9 +719,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_stability = 0.05
-			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
-			add_to_variable = { yug_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_political_power = 40
 		}
 	}
 
@@ -792,9 +759,9 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { yug_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { yug_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { yug_eco_mil_speed = 0.03 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
 			add_tech_bonus = {
 				name = YUG_industrial_directorate
 				bonus = 1.0
@@ -846,8 +813,6 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_7_event_tt
 			add_ideas = yug_lfr_drzavna_industrija_idea
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
 			add_to_variable = { yug_eco_consumer = 0.02 tooltip = consumer_goods_factor_tt }
 		}
 	}
@@ -869,7 +834,6 @@ focus_tree = {
 			add_ideas = yug_lfr_bor_trepca_exports_idea
 			custom_effect_tooltip = yug_lfr_eco_change_tt
 			add_to_variable = { yug_eco_resources = 0.15 tooltip = local_resources_factor_tt }
-			add_to_variable = { yug_eco_civ_speed = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
 			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
 		}
 	}
@@ -976,7 +940,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1136,7 +1100,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { yug_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -1159,20 +1123,7 @@ focus_tree = {
 					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-			if = {
-				limit = {
-					controls_state = 129
-					NOT = { has_country_flag = yug_air_fac_built }
-				}
-				129 = {
-					if = {
-						limit = { free_building_slots = { building = air_facility size > 0 province = 12781 } }
-						add_building_construction = { type = air_facility level = 1 province = 12781 instant_build = yes }
-					}
-				}
-				set_country_flag = yug_air_fac_built
-			}
-			mio:yug_ikarus_organization = { add_mio_funds = 450 }
+			mio:yug_skoda_armor_organization = { add_mio_funds = 350 }
 		}
 	}
 
@@ -1219,7 +1170,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { yug_eco_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1310,7 +1261,8 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_output = 0.03 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1383,7 +1335,7 @@ focus_tree = {
 				set_country_flag = yug_land_fac_built
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_line_change = 0.12 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { yug_eco_line_change = 0.07 tooltip = line_change_production_efficiency_factor_tt }
 		}
 	}
 
@@ -1425,8 +1377,8 @@ focus_tree = {
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_eff_start = 0.10 tooltip = production_factory_start_efficiency_factor_tt }
-			add_to_variable = { yug_eco_equip_conv = 0.20 tooltip = equipment_conversion_speed_tt }
+			add_to_variable = { yug_eco_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { yug_eco_equip_conv = 0.08 tooltip = equipment_conversion_speed_tt }
 			add_tech_bonus = {
 				name = YUG_dispersed_mountain_workshops
 				bonus = 1.0
@@ -1500,8 +1452,8 @@ focus_tree = {
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { yug_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_output = 0.03 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -1589,8 +1541,8 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { yug_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { yug_eco_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_mil_speed = 0.06 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -1656,8 +1608,8 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { yug_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { yug_eco_output = 0.03 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { yug_eco_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1676,9 +1628,6 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = yug_lfr.9 days = 1 }
 			custom_effect_tooltip = yug_lfr_9_event_tt
-			set_country_flag = yug_council_north_unlocked
-			set_country_flag = yug_council_dinaric_unlocked
-			set_country_flag = yug_council_vardar_unlocked
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_org = 0.04 tooltip = army_org_factor_tt }
 			add_to_variable = { yug_army_xp_gain = 0.12 tooltip = experience_gain_army_factor_tt }
@@ -1781,41 +1730,34 @@ focus_tree = {
 	}
 
 	focus = {
-		id = YUG_ikarus_ik3_squadrons
-		icon = GFX_yug_focus_ikarus
+		id = YUG_belgrade_radar_warning_net
+		icon = GFX_yug_focus_radar
 		text_icon = LFR_army_focus_style
 		x = 40
 		y = 1
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = YUG_vrhovna_komanda_reform }
-		ai_will_do = { factor = 12 }
+		ai_will_do = { factor = 10 }
 		completion_reward = {
-			country_event = { id = yug_lfr.11 days = 1 }
-			custom_effect_tooltip = yug_lfr_11_event_tt
-			add_ideas = yug_lfr_allied_air_umbrella_idea
-			if = {
-				limit = {
-					controls_state = 129
-					NOT = { has_country_flag = yug_air_fac_built }
-				}
-				129 = {
-					if = {
-						limit = { free_building_slots = { building = air_facility size > 0 province = 12781 } }
-						add_building_construction = { type = air_facility level = 1 province = 12781 instant_build = yes }
-					}
-				}
-				set_country_flag = yug_air_fac_built
-			}
 			add_tech_bonus = {
-				name = YUG_ikarus_ik3_squadrons
+				name = YUG_belgrade_radar_warning_net
 				bonus = 1.25
 				uses = 2
-				category = light_fighter
+				category = electronics
 			}
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_agility = 0.08 tooltip = air_agility_factor_tt }
-			add_to_variable = { yug_air_intercept_eff = 0.10 tooltip = air_intercept_efficiency_tt }
+			if = {
+				limit = { controls_state = 136 }
+				136 = {
+					if = {
+						limit = { free_building_slots = { building = radar_station size > 0 } }
+						add_building_construction = { type = radar_station level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = yug_lfr_army_change_tt
+			add_to_variable = { yug_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { yug_army_enemy_sup_red = -0.08 tooltip = yug_lfr_enemy_air_sup_tt }
 		}
 	}
 
@@ -1999,30 +1941,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = YUG_rogozarski_assault_wings
-		icon = GFX_yug_focus_rogozarski
-		text_icon = LFR_army_focus_style
-		x = 40
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = YUG_ikarus_ik3_squadrons }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_rogozarski_assault_wings
-				bonus = 1.25
-				uses = 2
-				category = cas_bomber
-			}
-			mio:yug_rogozarski_organization = { add_mio_funds = 450 }
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_cas_eff = 0.10 tooltip = air_cas_present_factor_tt }
-			add_to_variable = { yug_air_attack = 0.06 tooltip = air_attack_factor_tt }
-		}
-	}
-
-	focus = {
 		id = YUG_vardar_gorge_fortifications
 		icon = GFX_yug_focus_defence
 		text_icon = LFR_army_focus_style
@@ -2136,31 +2054,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = YUG_zmaj_bomber_command
-		icon = GFX_yug_focus_zmaj
-		text_icon = LFR_army_focus_style
-		x = 40
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = YUG_rogozarski_assault_wings }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_zmaj_bomber_command
-				bonus = 1.25
-				uses = 2
-				category = tactical_bomber
-				category = air_transport
-			}
-			mio:yug_zmaj_organization = { add_mio_funds = 450 }
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_range = 0.12 tooltip = air_range_factor_tt }
-			add_to_variable = { yug_air_mission_eff = 0.08 tooltip = air_mission_efficiency_tt }
-		}
-	}
-
-	focus = {
 		id = YUG_belgrade_flak_ring
 		icon = GFX_yug_focus_air_def
 		text_icon = LFR_army_focus_style
@@ -2174,8 +2067,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 180 producer = YUG }
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_cas_reduction = 0.12 tooltip = cas_damage_reduction_tt }
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_enemy_sup_red = -0.10 tooltip = yug_lfr_enemy_air_sup_tt }
+			add_to_variable = { yug_army_enemy_sup_red = -0.10 tooltip = yug_lfr_enemy_air_sup_tt }
 		}
 	}
 
@@ -2238,25 +2130,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = YUG_balkan_tactical_strike_wings
-		icon = GFX_yug_focus_cas
-		text_icon = LFR_keystone_focus_style
-		x = 39
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = YUG_zmaj_bomber_command }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			air_experience = 40
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_sup_eff = 0.10 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { yug_air_defence = 0.08 tooltip = air_defence_factor_tt }
-			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
-		}
-	}
-
-	focus = {
 		id = YUG_belgrade_military_academy
 		icon = GFX_yug_focus_academy
 		text_icon = LFR_army_focus_style
@@ -2289,56 +2162,6 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_inf_attack = 0.08 tooltip = army_infantry_attack_factor_tt }
 			add_to_variable = { yug_army_org_regain = 0.10 tooltip = army_org_regain_tt }
-		}
-	}
-
-	focus = {
-		id = YUG_belgrade_radar_warning_net
-		icon = GFX_yug_focus_radar
-		text_icon = LFR_army_focus_style
-		x = 36
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = YUG_balkan_tactical_strike_wings }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_belgrade_radar_warning_net
-				bonus = 1.25
-				uses = 2
-				category = electronics
-			}
-			if = {
-				limit = { controls_state = 136 }
-				136 = {
-					if = {
-						limit = { free_building_slots = { building = radar_station size > 0 } }
-						add_building_construction = { type = radar_station level = 1 instant_build = yes }
-					}
-				}
-			}
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_intercept_eff = 0.12 tooltip = air_intercept_efficiency_tt }
-		}
-	}
-
-	focus = {
-		id = YUG_deep_balkan_interdiction
-		icon = GFX_yug_focus_long_air
-		text_icon = LFR_army_focus_style
-		x = 40
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = YUG_balkan_tactical_strike_wings }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			air_experience = 45
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_attack = 0.08 tooltip = air_attack_factor_tt }
-			add_to_variable = { yug_air_ace_chance = 0.25 tooltip = air_ace_generation_chance_factor_tt }
-			custom_effect_tooltip = YUG_unlock_ploiesti_raid_tt
 		}
 	}
 
@@ -2386,29 +2209,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = YUG_zemun_aeronautical_school
-		icon = GFX_yug_focus_aero_inst
-		text_icon = LFR_army_focus_style
-		x = 38
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = YUG_belgrade_radar_warning_net focus = YUG_deep_balkan_interdiction }
-		ai_will_do = { factor = 11 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_zemun_aeronautical_school
-				bonus = 1.25
-				uses = 2
-				category = jet_technology
-				category = light_fighter
-			}
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_xp_gain = 0.15 tooltip = experience_gain_air_factor_tt }
-		}
-	}
-
-	focus = {
 		id = YUG_balkan_commando_detachments
 		icon = GFX_yug_focus_para
 		text_icon = LFR_army_focus_style
@@ -2420,6 +2220,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = special_forces_equipment amount = 1200 producer = YUG }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { yug_army_night_attack = 0.10 tooltip = land_night_attack_tt }
@@ -2888,7 +2689,7 @@ focus_tree = {
 		prerequisite = { focus = YUG_unified_resistance_command }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
-			add_equipment_to_stockpile = { type = transport_plane_equipment amount = 35 producer = YUG }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 35 producer = YUG }
 			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = YUG }
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
@@ -2909,7 +2710,7 @@ focus_tree = {
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_capture = 0.20 tooltip = equipment_capture_factor_tt }
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+			add_to_variable = { yug_eco_equip_conv = 0.06 tooltip = equipment_conversion_speed_tt }
 		}
 	}
 
@@ -3127,7 +2928,7 @@ focus_tree = {
 				name = YUG_british_war_mission
 				bonus = 1.0
 				uses = 2
-				category = air_equipment
+				category = infantry_weapons
 				category = electronics
 			}
 		}
@@ -3205,7 +3006,7 @@ focus_tree = {
 		x = 54
 		y = 3
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = YUG_salonika_corridor_accord }
 		prerequisite = { focus = YUG_british_war_mission }
 		ai_will_do = { factor = 11 }
@@ -3218,8 +3019,8 @@ focus_tree = {
 				limit = { controls_state = 141 }
 				141 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			}
-			custom_effect_tooltip = yug_lfr_air_change_tt
-			add_to_variable = { yug_air_sup_eff = 0.08 tooltip = air_superiority_efficiency_tt }
+			custom_effect_tooltip = yug_lfr_eco_change_tt
+			add_to_variable = { yug_eco_airbase_speed = 0.15 tooltip = yug_lfr_airbase_speed_tt }
 		}
 	}
 
@@ -3237,8 +3038,7 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = CAN }
 			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = CAN }
-			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			army_experience = 15
 		}
 	}
 
@@ -3281,8 +3081,6 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
-			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -3293,12 +3091,11 @@ focus_tree = {
 		x = 54
 		y = 4
 		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = YUG_adriatic_allied_airfields }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			army_experience = 30
-			air_experience = 30
 			add_command_power = 25
 			custom_effect_tooltip = yug_lfr_army_change_tt
 			add_to_variable = { yug_army_max_planning = 0.08 tooltip = yug_lfr_max_planning_tt }
@@ -3448,7 +3245,6 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.06
 			custom_effect_tooltip = yug_lfr_eco_change_tt
-			add_to_variable = { yug_eco_buildings_speed = 0.10 tooltip = production_speed_buildings_factor_tt }
 			add_to_variable = { yug_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
 		}
 	}

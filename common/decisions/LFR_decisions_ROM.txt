@@ -1,33 +1,9 @@
 ###########################################################################
 # LFR - Romania (ROM) Flagship Overhaul - Decisions
-# Balanced, non-exploitable PP/Oil/BoP decisions across 5 categories.
+# Balanced, non-exploitable PP/Oil decisions across 6 categories (5 ROM + SOV mirror).
 ###########################################################################
 
 rom_lfr_crown_council_category = {
-	rom_bop_royal_audience = {
-		icon = rom_dec_crown
-		cost = 25
-		days_re_enable = 120
-		complete_effect = {
-			rom_lfr_bop_shift_crown_medium = yes
-			add_stability = 0.03
-			rom_lfr_unity_up_5_effect = yes
-		}
-		ai_will_do = { base = 2 }
-	}
-
-	rom_bop_general_staff_briefing = {
-		icon = rom_dec_msm
-		cost = 25
-		days_re_enable = 120
-		complete_effect = {
-			rom_lfr_bop_shift_marshal_medium = yes
-			add_command_power = 20
-			army_experience = 10
-		}
-		ai_will_do = { base = 3 }
-	}
-
 	rom_patriarchate_unity_blessing = {
 		icon = rom_dec_crown
 		visible = { has_completed_focus = ROM_orthodox_patriarchate_accord }
@@ -74,7 +50,11 @@ rom_lfr_ploesti_oil_category = {
 		cost = 15
 		days_re_enable = 120
 		complete_effect = {
-			subtract_from_variable = { rom_oil_pool = 2 }
+			custom_effect_tooltip = rom_lfr_oil_pool_down_2_tt
+			hidden_effect = {
+				subtract_from_variable = { rom_oil_pool = 2 }
+				clamp_variable = { var = rom_oil_pool min = 0 max = rom_oil_pool_max }
+			}
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 75 producer = ROM }
 			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 60 producer = ROM }
 			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 45 producer = ROM }
@@ -86,11 +66,24 @@ rom_lfr_ploesti_oil_category = {
 	rom_ploesti_refinery_expansion_dec = {
 		icon = rom_dec_oil
 		available = {
-			controls_state = 157
-			157 = {
-				free_building_slots = {
-					building = synthetic_refinery
-					size > 0
+			OR = {
+				AND = {
+					controls_state = 157
+					157 = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 0
+						}
+					}
+				}
+				AND = {
+					controls_state = 256
+					256 = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 0
+						}
+					}
 				}
 			}
 		}
@@ -98,14 +91,31 @@ rom_lfr_ploesti_oil_category = {
 		days_remove = 60
 		fire_only_once = yes
 		remove_effect = {
-			157 = {
-				if = {
-					limit = {
+			if = {
+				limit = {
+					controls_state = 157
+					157 = {
 						free_building_slots = {
 							building = synthetic_refinery
 							size > 0
 						}
 					}
+				}
+				157 = {
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					controls_state = 256
+					256 = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 0
+						}
+					}
+				}
+				256 = {
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 				}
 			}
@@ -172,7 +182,6 @@ rom_lfr_ssi_intel_category = {
 		complete_effect = {
 			add_timed_idea = { idea = rom_lfr_ssi_counter_op_idea days = 90 }
 			army_experience = 15
-			air_experience = 10
 		}
 		ai_will_do = { base = 3 }
 	}
@@ -186,8 +195,6 @@ rom_lfr_ssi_intel_category = {
 		days_re_enable = 180
 		complete_effect = {
 			add_stability = 0.04
-			add_to_variable = { rom_ploesti_quota = 20 }
-			clamp_variable = { var = rom_ploesti_quota min = 0 max = 100 }
 		}
 		ai_will_do = { base = 3 }
 	}
@@ -277,8 +284,8 @@ rom_lfr_frontier_category = {
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			if = {
-				limit = { controls_state = 156 }
-				156 = {
+				limit = { controls_state = 256 }
+				256 = {
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
@@ -291,5 +298,224 @@ rom_lfr_frontier_category = {
 			}
 		}
 		ai_will_do = { base = 8 }
+	}
+
+	###########################################################################
+	### BESSARABIA 1v1 REGIONAL WAR VS. SOVIET UNION (WINTER-WAR-STYLE)
+	###########################################################################
+	rom_launch_bessarabia_regional_war = {
+		icon = rom_dec_frontier
+		visible = {
+			has_completed_focus = ROM_defy_moscow_regional_war
+			NOT = { has_country_flag = rom_bessarabia_war_resolved }
+			NOT = { has_country_flag = rom_bessarabia_regional_war_active }
+			NOT = { has_war_with = SOV }
+			SOV = { exists = yes }
+		}
+		available = {
+			OR = {
+				controls_state = 162
+				controls_state = 161
+			}
+			OR = {
+				date > 1940.5.1
+				SOV = { has_completed_focus = SOV_bessarabian_question }
+			}
+			NOT = { GER = { has_war_with = SOV } }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			rom_lfr_start_bessarabia_regional_war = yes
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	rom_bessarabia_regional_war_mission = {
+		icon = rom_dec_frontier
+		allowed = { original_tag = ROM }
+		activation = { always = no }
+		available = {
+			162 = { is_controlled_by = SOV }
+			161 = { is_controlled_by = SOV }
+			OR = {
+				NOT = { controls_state = 159 }
+				NOT = { controls_state = 430 }
+				surrender_progress > 0.15
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 120
+		cancel_trigger = {
+			OR = {
+				NOT = { has_country_flag = rom_bessarabia_regional_war_active }
+				NOT = { has_war_with = SOV }
+				GER = { has_war_with = SOV }
+			}
+		}
+		complete_effect = {
+			rom_lfr_bessarabia_defeat_peace_effect = yes
+		}
+		timeout_effect = {
+			if = {
+				limit = {
+					OR = {
+						controls_state = 162
+						controls_state = 161
+					}
+				}
+				rom_lfr_bessarabia_victory_peace_effect = yes
+			}
+			else = {
+				rom_lfr_bessarabia_defeat_peace_effect = yes
+			}
+		}
+		cancel_effect = {
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = rom_bessarabia_regional_war_active }
+					rom_lfr_end_bessarabia_regional_war_cleanup = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rom_bessarabia_negotiate_white_peace = {
+		icon = rom_dec_frontier
+		visible = {
+			has_country_flag = rom_bessarabia_regional_war_active
+			has_war_with = SOV
+		}
+		available = {
+			NOT = { GER = { has_war_with = SOV } }
+			controls_state = 162
+			controls_state = 161
+			OR = {
+				233 = { is_controlled_by = ROM }
+				custom_trigger_tooltip = {
+					tooltip = rom_bessarabia_75d_held_tt
+					NOT = { has_country_flag = rom_bessarabia_early_peace_lock }
+				}
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		complete_effect = {
+			rom_lfr_bessarabia_victory_peace_effect = yes
+		}
+		ai_will_do = { base = 100 }
+	}
+
+	rom_bessarabia_cede_for_peace = {
+		icon = rom_dec_frontier
+		visible = {
+			has_country_flag = rom_bessarabia_regional_war_active
+			has_war_with = SOV
+		}
+		available = {
+			has_war_with = SOV
+			NOT = { GER = { has_war_with = SOV } }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			rom_lfr_bessarabia_defeat_peace_effect = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				NOT = { controls_state = 162 }
+				NOT = { controls_state = 161 }
+			}
+		}
+	}
+}
+
+###########################################################################
+### SOVIET-SIDE MIRROR MISSION & ARMISTICE ENFORCEMENT (BESSARABIA 1v1 WAR)
+###########################################################################
+sov_bessarabia_regional_war_category = {
+	sov_bessarabia_regional_war_mission = {
+		icon = rom_dec_frontier
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			162 = { is_controlled_by = ROOT }
+			161 = { is_controlled_by = ROOT }
+			ROM = {
+				OR = {
+					NOT = { controls_state = 159 }
+					NOT = { controls_state = 430 }
+					surrender_progress > 0.15
+				}
+			}
+		}
+		is_good = no
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 120
+		cancel_trigger = {
+			OR = {
+				NOT = { ROM = { has_country_flag = rom_bessarabia_regional_war_active } }
+				NOT = { has_war_with = ROM }
+				GER = { has_war_with = SOV }
+			}
+		}
+		complete_effect = {
+			ROM = { rom_lfr_bessarabia_defeat_peace_effect = yes }
+		}
+		timeout_effect = {
+			if = {
+				limit = {
+					ROM = {
+						NOT = { controls_state = 162 }
+						NOT = { controls_state = 161 }
+					}
+				}
+				ROM = { rom_lfr_bessarabia_defeat_peace_effect = yes }
+			}
+			else = {
+				ROM = { rom_lfr_bessarabia_victory_peace_effect = yes }
+			}
+		}
+		cancel_effect = { }
+		ai_will_do = { factor = 1 }
+	}
+
+	sov_enforce_bessarabia_armistice = {
+		icon = rom_dec_frontier
+		allowed = { original_tag = SOV }
+		visible = {
+			ROM = { has_country_flag = rom_bessarabia_regional_war_active }
+			has_war_with = ROM
+		}
+		available = {
+			NOT = { GER = { has_war_with = SOV } }
+			162 = { is_controlled_by = ROOT }
+			161 = { is_controlled_by = ROOT }
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = sov_bessarabia_75d_elapsed_tt
+					NOT = { ROM = { has_country_flag = rom_bessarabia_early_peace_lock } }
+				}
+				ROM = {
+					OR = {
+						NOT = { controls_state = 159 }
+						NOT = { controls_state = 430 }
+						surrender_progress > 0.15
+					}
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			ROM = { rom_lfr_bessarabia_defeat_peace_effect = yes }
+		}
+		ai_will_do = { base = 100 }
 	}
 }

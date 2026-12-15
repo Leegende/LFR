@@ -3,61 +3,8 @@
 # Forgiving, high-agency decisions across 5 categories (0% Navy).
 ###########################################################################
 
-### CATEGORY 1: ROYAL CROWN, BOP & DOMESTIC CONSOLIDATION
+### CATEGORY 1: ROYAL CROWN & DOMESTIC CONSOLIDATION
 bul_lfr_crown_category = {
-	bul_dec_royal_audience = {
-		icon = bul_dec_crown
-		cost = 35
-		days_re_enable = 90
-		allowed = { original_tag = BUL }
-		available = {
-			power_balance_value = { id = bul_lfr_power_balance value > -0.90 }
-		}
-		complete_effect = {
-			bul_lfr_bop_shift_crown_medium = yes
-			add_stability = 0.03
-			bul_lfr_authority_up_1 = yes
-		}
-		ai_will_do = { factor = 2 }
-	}
-
-	bul_dec_empower_war_directorate = {
-		icon = bul_dec_theater
-		cost = 35
-		days_re_enable = 90
-		allowed = { original_tag = BUL }
-		available = {
-			power_balance_value = { id = bul_lfr_power_balance value < 0.90 }
-		}
-		complete_effect = {
-			bul_lfr_bop_shift_directorate_medium = yes
-			army_experience = 15
-			add_command_power = 20
-		}
-		ai_will_do = {
-			factor = 2
-			modifier = { factor = 3 has_war = yes }
-		}
-	}
-
-	bul_dec_bop_crown_war_push = {
-		icon = bul_dec_crown
-		cost = 0
-		days_re_enable = 120
-		allowed = { original_tag = BUL }
-		visible = { has_war = yes }
-		available = {
-			power_balance_value = { id = bul_lfr_power_balance value < -0.25 }
-		}
-		complete_effect = {
-			bul_lfr_bop_shift_directorate_medium = yes
-			add_war_support = 0.05
-			add_command_power = 25
-			add_timed_idea = { idea = bul_war_bonds_idea days = 90 }
-		}
-		ai_will_do = { factor = 3 }
-	}
-
 	bul_dec_tsar_tour_provinces = {
 		icon = bul_dec_crown
 		cost = 25
@@ -73,7 +20,6 @@ bul_lfr_crown_category = {
 		complete_effect = {
 			add_stability = 0.04
 			add_war_support = 0.03
-			bul_lfr_bop_shift_crown_small = yes
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -90,7 +36,6 @@ bul_lfr_economy_category = {
 		available = { controls_state = 149 controls_state = 150 }
 		complete_effect = {
 			add_timed_idea = { idea = bul_war_bonds_idea days = 120 }
-			bul_lfr_authority_up_1 = yes
 		}
 		ai_will_do = { factor = 4 }
 	}
@@ -294,23 +239,6 @@ bul_lfr_axis_arms_category = {
 			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 120 producer = GER }
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 250 producer = GER }
 			army_experience = 15
-		}
-		ai_will_do = { factor = 4 }
-	}
-
-	bul_dec_request_luftwaffe_fighters = {
-		icon = bul_dec_axis
-		cost = 45
-		days_re_enable = 180
-		allowed = { original_tag = BUL }
-		visible = { has_completed_focus = BUL_luftwaffe_bf109_licenses }
-		available = {
-			is_in_faction_with = GER
-			GER = { exists = yes NOT = { has_war_with = BUL } }
-		}
-		complete_effect = {
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 60 producer = GER }
-			air_experience = 20
 		}
 		ai_will_do = { factor = 4 }
 	}

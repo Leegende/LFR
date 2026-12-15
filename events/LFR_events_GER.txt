@@ -360,7 +360,7 @@ country_event = {
 		GER_bop_shift_party_medium = yes
 		set_country_flag = GER_schacht_retired
 		GER_economy_dynamic_modifier_tt = yes
-		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
 		add_to_variable = { GER_mefo_bills_political_power_cost = 0.08 tooltip = political_power_cost_tt }
 	}
 
@@ -368,7 +368,7 @@ country_event = {
 		name = lfr_ger.3.b
 		add_stability = -0.08
 		GER_economy_dynamic_modifier_tt = yes
-		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.06 tooltip = consumer_goods_factor_tt }
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
 	}
 
 	option = {
@@ -499,9 +499,9 @@ country_event = {
 	option = {
 		name = lfr_ger.7.a
 		GER_bop_shift_wehrmacht_medium = yes
-		GER_economy_dynamic_modifier_tt = yes
-		add_to_variable = { GER_mefo_bills_resistance_target = -0.08 tooltip = resistance_target_tt }
-		add_to_variable = { GER_mefo_bills_compliance_growth = 0.10 tooltip = compliance_growth_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_resistance_target = -0.08 tooltip = resistance_target_tt }
+		add_to_variable = { GER_reichsapparat_compliance_growth = 0.10 tooltip = compliance_growth_tt }
 	}
 
 	option = {
@@ -509,7 +509,8 @@ country_event = {
 		GER_bop_shift_party_medium = yes
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = { GER_mefo_bills_local_resources_factor = 0.08 tooltip = local_resources_factor_tt }
-		add_to_variable = { GER_mefo_bills_resistance_target = 0.10 tooltip = resistance_target_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_resistance_target = 0.10 tooltip = resistance_target_tt }
 		set_country_flag = GER_plunder_enabled
 	}
 }
@@ -570,7 +571,11 @@ country_event = {
 
 	option = {
 		name = lfr_ger.10.a
-		add_ideas = GER_heat_shells_idea
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		custom_effect_tooltip = GER_wehrmacht_heat_shells_tt
+		hidden_effect = {
+			add_ideas = GER_hidden_heat_shells
+		}
 		add_tech_bonus = {
 			name = GER_heat_or_ap
 			bonus = 1.0
@@ -581,7 +586,11 @@ country_event = {
 
 	option = {
 		name = lfr_ger.10.b
-		add_ideas = GER_apcr_shells_idea
+		GER_wehrmacht_dynamic_modifier_tt = yes
+		custom_effect_tooltip = GER_wehrmacht_apcr_shells_tt
+		hidden_effect = {
+			add_ideas = GER_hidden_apcr_shells
+		}
 		add_tech_bonus = {
 			name = GER_heat_or_ap
 			bonus = 1.0
@@ -903,7 +912,7 @@ country_event = {
 	option = {
 		name = lfr_ger.21.a
 		GER_economy_dynamic_modifier_tt = yes
-		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.04 tooltip = consumer_goods_factor_tt }
+		add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
 		add_political_power = 40
 	}
 
@@ -1142,7 +1151,8 @@ country_event = {
 		add_political_power = -50
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = { GER_mefo_bills_production_speed_arms_factory_factor = 0.06 tooltip = production_speed_arms_factory_factor_tt }
-		add_to_variable = { GER_mefo_bills_stability_factor = -0.04 tooltip = stability_factor_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_stability_factor = -0.04 tooltip = stability_factor_tt }
 		add_to_variable = { GER_mefo_bills_tier = 1 }
 	}
 
@@ -1152,7 +1162,8 @@ country_event = {
 		add_political_power = 50
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.04 tooltip = consumer_goods_factor_tt }
-		add_to_variable = { GER_mefo_bills_stability_factor = 0.04 tooltip = stability_factor_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_stability_factor = 0.04 tooltip = stability_factor_tt }
 	}
 }
 
@@ -1278,7 +1289,7 @@ country_event = {
 		add_political_power = -40
 		GER_bop_shift_wehrmacht_small = yes
 		GER_barbarossa_dynamic_modifier_tt = yes
-		add_to_variable = { GER_barb_supply_factor = 0.05 tooltip = supply_factor_tt }
+		add_to_variable = { GER_barb_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
 	}
 
 	option = {
@@ -1415,7 +1426,7 @@ country_event = {
 	option = {
 		name = lfr_ger.41.b
 		GER_barbarossa_dynamic_modifier_tt = yes
-		add_to_variable = { GER_barb_supply_factor = 0.06 tooltip = supply_factor_tt }
+		add_to_variable = { GER_barb_supply_consumption_factor = -0.06 tooltip = supply_consumption_factor_tt }
 		add_fuel = 85000
 	}
 }
@@ -1433,8 +1444,8 @@ country_event = {
 		GER_bop_shift_wehrmacht_medium = yes
 		add_manpower = 120000
 		add_political_power = -75
-		GER_wehrmacht_dynamic_modifier_tt = yes
-		add_to_variable = { GER_wehrmacht_resistance_target = -0.06 tooltip = resistance_target_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_resistance_target = -0.06 tooltip = resistance_target_tt }
 	}
 
 	option = {
@@ -1443,7 +1454,8 @@ country_event = {
 		add_political_power = 60
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-		add_to_variable = { GER_mefo_bills_resistance_target = 0.08 tooltip = resistance_target_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_resistance_target = 0.08 tooltip = resistance_target_tt }
 	}
 }
 
@@ -1670,8 +1682,8 @@ country_event = {
 	option = {
 		name = lfr_ger.60.b
 		add_stability = 0.05
-		GER_wehrmacht_dynamic_modifier_tt = yes
-		add_to_variable = { GER_wehrmacht_resistance_target = -0.05 tooltip = resistance_target_tt }
+		GER_reichsapparat_dynamic_modifier_tt = yes
+		add_to_variable = { GER_reichsapparat_resistance_target = -0.05 tooltip = resistance_target_tt }
 		GER_bop_shift_wehrmacht_small = yes
 	}
 }
@@ -1755,6 +1767,28 @@ country_event = {
 		add_political_power = 100
 		add_stability = 0.05
 		add_war_support = 0.05
+	}
+}
+
+# 65: BFFU-Style Ticking Armaments Miracle (hidden monthly +1.5% Factory Output x 10 ticks)
+country_event = {
+	id = lfr_ger.65
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { check_variable = { GER_armaments_miracle_ticks < 10 } }
+			add_to_variable = {
+				GER_mefo_bills_industrial_capacity_factory = 0.015
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = { GER_armaments_miracle_ticks = 1 }
+			if = {
+				limit = { check_variable = { GER_armaments_miracle_ticks < 10 } }
+				country_event = { id = lfr_ger.65 days = 30 }
+			}
+		}
 	}
 }
 

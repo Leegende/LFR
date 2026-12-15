@@ -1,5 +1,5 @@
 ###########################################################################
-# LFR - Canada (CAN) - 7 Historical Special Projects (Land, Air, Nuclear)
+# LFR - Canada (CAN) - 5 Historical Special Projects (Land & Nuclear)
 # 0% Navy | Unlocked via Focuses + Matching Facility in Quebec / Ontario.
 ###########################################################################
 
@@ -134,7 +134,7 @@ sp_can_sexton_spg_program = {
 }
 
 sp_can_camp_x_wireless_radar = {
-	specialization = specialization_air
+	specialization = specialization_land
 	icon = GFX_sp_nuclear_centimetric_radar
 	project_tags = { sp_tag_radar }
 
@@ -144,7 +144,7 @@ sp_can_camp_x_wireless_radar = {
 		FROM = { has_completed_focus = CAN_camp_x_intrepid }
 	}
 
-	breakthrough_cost = { specialization_air = 1 }
+	breakthrough_cost = { specialization_land = 1 }
 	prototype_time = sp_time.prototype.short
 	complexity = sp_complexity.small
 
@@ -160,100 +160,17 @@ sp_can_camp_x_wireless_radar = {
 				technology = computing_2_technology
 				technology = computing_3_technology
 			}
-			custom_effect_tooltip = can_lfr_rcaf_change_tt
-			add_to_variable = { can_rcaf_intercept = 0.08 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { can_rcaf_night = -0.08 tooltip = air_night_penalty_tt }
+			custom_effect_tooltip = can_lfr_army_change_tt
+			add_to_variable = { can_army_recon = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { can_army_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { can_army_cas_red = 0.08 tooltip = cas_damage_reduction_tt }
 		}
 	}
 
 	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_scientist_xp_land
 		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
-		sp_lfr_reward_test_setback
-	}
-}
-
-sp_can_avro_lancaster_mosquito = {
-	specialization = specialization_air
-	icon = GFX_sp_air_intercontinental_bomber
-	project_tags = { sp_tag_aircraft }
-
-	ai_will_do = { base = 5 }
-	allowed = { original_tag = CAN }
-	available = {
-		FROM = { has_completed_focus = CAN_defence_of_britain_1940 }
-	}
-
-	breakthrough_cost = { specialization_air = 1 }
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
-
-	project_output = {
-		country_effects = {
-			add_tech_bonus = {
-				name = sp_can_avro_lancaster_mosquito
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 2
-				category = cat_strategic_bomber
-				category = tactical_bomber
-			}
-			custom_effect_tooltip = can_lfr_rcaf_change_tt
-			add_to_variable = { can_rcaf_strat_bomb = 0.10 tooltip = air_strategic_bomber_bombing_factor_tt }
-			add_to_variable = { can_rcaf_range = 0.08 tooltip = air_range_factor_tt }
-			mio:can_victory_aircraft_organization = { add_mio_funds = 600 }
-		}
-	}
-
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
-		sp_lfr_reward_test_setback
-	}
-}
-
-sp_can_avro_jet_interceptor = {
-	specialization = specialization_air
-	icon = GFX_sp_air_axial_jet_engine
-	project_tags = { sp_tag_jet sp_tag_aircraft }
-
-	ai_will_do = { base = 3 }
-	allowed = { original_tag = CAN }
-	available = {
-		FROM = {
-			OR = {
-				has_completed_focus = CAN_canadian_university_war_labs
-				has_completed_focus = CAN_allied_air_umbrella
-			}
-		}
-	}
-
-	breakthrough_cost = { specialization_air = 2 }
-	prototype_time = sp_time.prototype.long
-	complexity = sp_complexity.large
-
-	project_output = {
-		country_effects = {
-			add_tech_bonus = {
-				name = sp_can_avro_jet_interceptor
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 2
-				category = jet_technology
-			}
-			custom_effect_tooltip = can_lfr_rcaf_change_tt
-			add_to_variable = { can_rcaf_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { can_rcaf_agility = 0.08 tooltip = air_agility_factor_tt }
-			mio:can_dehavilland_canadair_organization = { add_mio_funds = 600 }
-		}
-	}
-
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
+		sp_lfr_reward_army_xp
 		sp_lfr_reward_test_setback
 	}
 }

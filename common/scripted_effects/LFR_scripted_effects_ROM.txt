@@ -1,7 +1,6 @@
 ###########################################################################
 # LFR - Romania (ROM) - Scripted Effects
-# Startup initialization, National Unity updater, BoP helpers,
-# and Bucharest Crown Council & Ploesti Oil Command Inlay Stance Effects.
+# Startup initialization and National Unity / Oil Pool helpers.
 ###########################################################################
 
 rom_lfr_setup_effect = {
@@ -10,11 +9,11 @@ rom_lfr_setup_effect = {
 	# Starting Spirits
 	add_ideas = rom_lfr_carol_camarilla_idea
 	add_ideas = rom_lfr_agrarian_bottleneck_idea
+	add_ideas = rom_lfr_boom_phase_1_idea
 
-	# Attach 4 Consolidated Dynamic Modifiers
+	# Attach 3 Consolidated Dynamic Modifiers
 	add_dynamic_modifier = { modifier = rom_lfr_economy }
 	add_dynamic_modifier = { modifier = rom_lfr_army }
-	add_dynamic_modifier = { modifier = rom_lfr_farr }
 	add_dynamic_modifier = { modifier = rom_lfr_state_spirit }
 
 	# Attach Ploesti State Modifier on Muntenia (157)
@@ -34,6 +33,8 @@ rom_lfr_setup_effect = {
 	set_variable = { rom_eco_supply_node_speed = 0 }
 	set_variable = { rom_eco_synth_speed = 0 }
 	set_variable = { rom_eco_aa_speed = 0 }
+	set_variable = { rom_eco_airbase_speed = 0 }
+	set_variable = { rom_eco_air_damage = 0 }
 	set_variable = { rom_eco_bunker_speed = 0 }
 	set_variable = { rom_eco_eff_cap = 0 }
 	set_variable = { rom_eco_eff_gain = 0 }
@@ -89,51 +90,16 @@ rom_lfr_setup_effect = {
 	set_variable = { rom_army_xp = 0 }
 	set_variable = { rom_army_capture = 0 }
 	set_variable = { rom_army_vet_losses = 0 }
+	set_variable = { rom_army_static_aa = 0.05 }
+	set_variable = { rom_army_cas_reduction = 0 }
 
-	set_variable = { rom_farr_superiority = 0 }
-	set_variable = { rom_farr_cas = 0 }
-	set_variable = { rom_farr_cas_present = 0 }
-	set_variable = { rom_farr_intercept = 0 }
-	set_variable = { rom_farr_mission = 0 }
-	set_variable = { rom_farr_escort = 0 }
-	set_variable = { rom_farr_training_xp = 0 }
-	set_variable = { rom_farr_accidents = 0 }
-	set_variable = { rom_farr_agility = 0 }
-	set_variable = { rom_farr_defence = 0 }
-	set_variable = { rom_farr_attack = 0 }
-	set_variable = { rom_farr_range = 0 }
-	set_variable = { rom_farr_aces = 0 }
-	set_variable = { rom_farr_night = 0 }
-	set_variable = { rom_farr_weather = 0 }
-	set_variable = { rom_farr_airbase_speed = 0 }
-	set_variable = { rom_farr_static_aa = 0.05 }
-	set_variable = { rom_farr_air_damage = 0 }
-	set_variable = { rom_farr_xp = 0 }
-
-	# National Unity & Inlay Variables
+	# National Unity & Oil Pool Variables
 	set_variable = { rom_unity = 55 }
 	rom_lfr_update_unity_effect = yes
 
 	set_variable = { rom_oil_pool = 3 }
 	set_variable = { rom_oil_pool_max = 12 }
 	set_variable = { rom_oil_quarter_counter = 0 }
-	set_variable = { rom_ploesti_quota = 35 }
-
-	set_variable = { rom_ploesti_meter = 20 }
-	set_variable = { rom_carpathian_meter = 15 }
-	set_variable = { rom_east_meter = 10 }
-
-	set_variable = { rom_ploesti_stance = 1 }
-	set_variable = { rom_carpathian_stance = 0 }
-	set_variable = { rom_east_stance = 0 }
-	set_country_flag = rom_desk_ploesti_unlocked
-	add_ideas = rom_desk_ploesti_refinery_idea
-
-	# Activate Dual-Positive BoP
-	set_power_balance = {
-		id = rom_lfr_power_balance
-		set_value = -0.10
-	}
 }
 
 ### National Unity -> Dynamic Modifier Scaling (0..100, always forgiving!)
@@ -145,7 +111,7 @@ rom_lfr_update_unity_effect = {
 		set_variable = { rom_state_stability = 0.10 }
 		set_variable = { rom_state_ws = 0.08 }
 		set_variable = { rom_state_conscription = 0.08 }
-		set_variable = { rom_state_output = 0.06 }
+		set_variable = { rom_state_output = 0.03 }
 		set_variable = { rom_state_research = 0.04 }
 	}
 	else_if = {
@@ -154,7 +120,7 @@ rom_lfr_update_unity_effect = {
 		set_variable = { rom_state_stability = 0.06 }
 		set_variable = { rom_state_ws = 0.05 }
 		set_variable = { rom_state_conscription = 0.05 }
-		set_variable = { rom_state_output = 0.03 }
+		set_variable = { rom_state_output = 0.02 }
 		set_variable = { rom_state_research = 0.02 }
 	}
 	else_if = {
@@ -206,98 +172,6 @@ rom_lfr_oil_pool_up_2_effect = {
 		add_to_variable = { rom_oil_pool = 2 }
 		clamp_variable = { var = rom_oil_pool min = 0 max = rom_oil_pool_max }
 	}
-}
-
-### Balance of Power Shift Helpers (Single-Line Tooltips)
-rom_lfr_bop_shift_crown_small = {
-	add_power_balance_value = {
-		id = rom_lfr_power_balance
-		value = -0.08
-	}
-}
-rom_lfr_bop_shift_crown_medium = {
-	add_power_balance_value = {
-		id = rom_lfr_power_balance
-		value = -0.15
-	}
-}
-rom_lfr_bop_shift_marshal_small = {
-	add_power_balance_value = {
-		id = rom_lfr_power_balance
-		value = 0.08
-	}
-}
-rom_lfr_bop_shift_marshal_medium = {
-	add_power_balance_value = {
-		id = rom_lfr_power_balance
-		value = 0.15
-	}
-}
-
-### Inlay Sector 1: Ploesti Oil & Flak Command
-rom_desk_apply_ploesti_refinery = {
-	set_variable = { rom_ploesti_stance = 1 }
-	remove_ideas = rom_desk_ploesti_flak_idea
-	remove_ideas = rom_desk_ploesti_surge_idea
-	add_ideas = rom_desk_ploesti_refinery_idea
-}
-rom_desk_apply_ploesti_flak = {
-	set_variable = { rom_ploesti_stance = 2 }
-	remove_ideas = rom_desk_ploesti_refinery_idea
-	remove_ideas = rom_desk_ploesti_surge_idea
-	add_ideas = rom_desk_ploesti_flak_idea
-}
-rom_desk_apply_ploesti_surge = {
-	set_variable = { rom_ploesti_stance = 3 }
-	set_variable = { rom_ploesti_meter = 0 }
-	remove_ideas = rom_desk_ploesti_refinery_idea
-	remove_ideas = rom_desk_ploesti_flak_idea
-	add_timed_idea = { idea = rom_desk_ploesti_surge_idea days = 60 }
-	add_fuel = 35000
-}
-
-### Inlay Sector 2: Carpathian & Prut Frontier
-rom_desk_apply_carpathian_fort = {
-	set_variable = { rom_carpathian_stance = 1 }
-	remove_ideas = rom_desk_carpathian_mountain_idea
-	remove_ideas = rom_desk_carpathian_surge_idea
-	add_ideas = rom_desk_carpathian_fort_idea
-}
-rom_desk_apply_carpathian_mountain = {
-	set_variable = { rom_carpathian_stance = 2 }
-	remove_ideas = rom_desk_carpathian_fort_idea
-	remove_ideas = rom_desk_carpathian_surge_idea
-	add_ideas = rom_desk_carpathian_mountain_idea
-}
-rom_desk_apply_carpathian_surge = {
-	set_variable = { rom_carpathian_stance = 3 }
-	set_variable = { rom_carpathian_meter = 0 }
-	remove_ideas = rom_desk_carpathian_fort_idea
-	remove_ideas = rom_desk_carpathian_mountain_idea
-	add_timed_idea = { idea = rom_desk_carpathian_surge_idea days = 60 }
-	add_command_power = 25
-}
-
-### Inlay Sector 3: Eastern Crusade Sector
-rom_desk_apply_east_mobilize = {
-	set_variable = { rom_east_stance = 1 }
-	remove_ideas = rom_desk_east_spearhead_idea
-	remove_ideas = rom_desk_east_surge_idea
-	add_ideas = rom_desk_east_mobilize_idea
-}
-rom_desk_apply_east_spearhead = {
-	set_variable = { rom_east_stance = 2 }
-	remove_ideas = rom_desk_east_mobilize_idea
-	remove_ideas = rom_desk_east_surge_idea
-	add_ideas = rom_desk_east_spearhead_idea
-}
-rom_desk_apply_east_surge = {
-	set_variable = { rom_east_stance = 3 }
-	set_variable = { rom_east_meter = 0 }
-	remove_ideas = rom_desk_east_mobilize_idea
-	remove_ideas = rom_desk_east_spearhead_idea
-	add_timed_idea = { idea = rom_desk_east_surge_idea days = 60 }
-	army_experience = 25
 }
 
 ###########################################################################
@@ -452,6 +326,203 @@ lfr_rom_spawn_tiger_regiment1_variant = {
 			variant_name = "Tiger I (Divizia 1 Blindata)"
 			amount = 60
 			producer = ROM
+		}
+	}
+}
+
+###########################################################################
+# Early Tank Import Variants (OAK2 / TFB / BFFU2 Procurement Paths)
+###########################################################################
+
+lfr_rom_spawn_r2_r35_import_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_r2_r35_import_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_light_tank_panzer_38t_chassis_technology } }
+			set_technology = { ger_light_tank_panzer_38t_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_r2_r35_import } }
+			set_country_flag = lfr_var_rom_r2_r35_import
+			create_equipment_variant = {
+				name = "R-2 / Renault R-35 Brigade"
+				type = light_tank_panzer_38t_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = light_turret_2_module
+					main_armament_slot = light_soft_cannon_2_module
+					suspension_type_slot = bogie_suspension_module
+					armor_type_slot = riveted_armor_module
+					engine_type_slot = gasoline_engine_module
+					special_type_slot_1 = tank_radio_1_module
+					special_type_slot_2 = extra_ammo_storage_module
+					special_type_slot_3 = smoke_launchers_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_panzer_38t_chassis
+			variant_name = "R-2 / Renault R-35 Brigade"
+			amount = 120
+			producer = ROM
+		}
+	}
+}
+
+lfr_rom_spawn_t3_panzer_import_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_t3_panzer_import_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_3_ausf_a_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_3_ausf_a_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_t3_panzer_import } }
+			set_country_flag = lfr_var_rom_t3_panzer_import
+			create_equipment_variant = {
+				name = "T-3 (PzKpfw III) Axis Import"
+				type = medium_tank_panzer_3_ausf_a_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = medium_turret_1_module
+					main_armament_slot = medium_hard_cannon_1_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = gasoline_engine_module
+					special_type_slot_1 = tank_radio_2_module
+					special_type_slot_2 = armor_skirts_module
+					special_type_slot_3 = extra_ammo_storage_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_panzer_3_ausf_a_chassis
+			variant_name = "T-3 (PzKpfw III) Axis Import"
+			amount = 85
+			producer = ROM
+		}
+	}
+}
+
+###########################################################################
+# Bessarabia 1v1 Regional War vs. SOV (Winter-War-Style Temporary Axis Exit)
+###########################################################################
+
+rom_lfr_start_bessarabia_regional_war = {
+	custom_effect_tooltip = rom_lfr_start_bessarabia_regional_war_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				SOV = { exists = yes }
+				OR = {
+					controls_state = 162
+					controls_state = 161
+				}
+				NOT = { has_war_with = SOV }
+				NOT = { GER = { has_war_with = SOV } }
+				NOT = { has_country_flag = rom_bessarabia_war_resolved }
+			}
+			set_country_flag = LFR_allow_leave_faction
+			set_country_flag = rom_bessarabia_regional_war_active
+			set_country_flag = rom_bessarabia_war_fought
+			set_country_flag = { flag = rom_bessarabia_early_peace_lock days = 75 value = 1 }
+			set_country_flag = { flag = rom_bessarabia_war_grace days = 10 value = 1 }
+			if = {
+				limit = { is_in_faction_with = GER }
+				set_country_flag = rom_rejoin_axis_after_bessarabia
+				GER = {
+					if = {
+						limit = { is_faction_leader = yes }
+						remove_from_faction = ROM
+					}
+				}
+			}
+			add_timed_idea = { idea = rom_lfr_dniester_regional_defense_idea days = 180 }
+			SOV = {
+				declare_war_on = {
+					target = ROM
+					type = take_state_focus
+					generator = { 162 161 }
+				}
+				activate_mission = sov_bessarabia_regional_war_mission
+				country_event = { id = rom_lfr.21 hours = 6 }
+			}
+			activate_mission = rom_bessarabia_regional_war_mission
+		}
+	}
+}
+
+rom_lfr_end_bessarabia_regional_war_cleanup = {
+	clr_country_flag = rom_bessarabia_regional_war_active
+	clr_country_flag = LFR_allow_leave_faction
+	clr_country_flag = rom_bessarabia_early_peace_lock
+	clr_country_flag = rom_bessarabia_war_grace
+	set_country_flag = rom_bessarabia_war_resolved
+	if = {
+		limit = { has_idea = rom_lfr_dniester_regional_defense_idea }
+		remove_ideas = rom_lfr_dniester_regional_defense_idea
+	}
+	if = {
+		limit = {
+			has_country_flag = rom_rejoin_axis_after_bessarabia
+			NOT = { is_in_faction_with = GER }
+			GER = {
+				exists = yes
+				is_faction_leader = yes
+				NOT = { has_war_with = ROM }
+			}
+		}
+		GER = { add_to_faction = ROM }
+	}
+	clr_country_flag = rom_rejoin_axis_after_bessarabia
+}
+
+rom_lfr_bessarabia_victory_peace_effect = {
+	custom_effect_tooltip = rom_lfr_bessarabia_victory_peace_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = rom_bessarabia_regional_war_active
+				NOT = { has_country_flag = rom_bessarabia_war_resolved }
+			}
+			set_country_flag = rom_bessarabia_war_won
+			if = {
+				limit = { has_war_with = SOV }
+				white_peace = { tag = SOV }
+			}
+			rom_lfr_end_bessarabia_regional_war_cleanup = yes
+			country_event = { id = rom_lfr.22 hours = 4 }
+			SOV = { country_event = { id = rom_lfr.30 hours = 6 } }
+		}
+	}
+}
+
+rom_lfr_bessarabia_defeat_peace_effect = {
+	custom_effect_tooltip = rom_lfr_bessarabia_defeat_peace_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				has_country_flag = rom_bessarabia_regional_war_active
+				NOT = { has_country_flag = rom_bessarabia_war_resolved }
+			}
+			set_country_flag = rom_bessarabia_war_lost
+			if = {
+				limit = { 162 = { is_owned_by = ROM } }
+				162 = { transfer_state_to = SOV }
+			}
+			if = {
+				limit = { 161 = { is_owned_by = ROM } }
+				161 = { transfer_state_to = SOV }
+			}
+			if = {
+				limit = { has_war_with = SOV }
+				white_peace = { tag = SOV }
+			}
+			rom_lfr_end_bessarabia_regional_war_cleanup = yes
+			country_event = { id = rom_lfr.23 hours = 4 }
+			SOV = { country_event = { id = rom_lfr.31 hours = 6 } }
 		}
 	}
 }

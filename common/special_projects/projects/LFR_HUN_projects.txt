@@ -1,6 +1,6 @@
 ###########################################################################
-# LFR - Hungary (HUN) - 6 Historical Special Projects (Land, Air, Nuclear)
-# 0% Navy | Unlocked via Focuses + Matching Facility in Budapest / Győr.
+# LFR - Hungary (HUN) - 4 Historical Special Projects (Land, Nuclear)
+# 0% Navy, 0% Active Air | Unlocked via Focuses + Matching Facility in Budapest / Győr.
 ###########################################################################
 
 sp_hun_44m_tas_panther = {
@@ -90,53 +90,8 @@ sp_hun_44m_buzoganyveto = {
 	}
 }
 
-sp_hun_wm23_ezust_nyil = {
-	specialization = specialization_air
-	icon = GFX_sp_air_jet_engine
-	project_tags = { sp_tag_aircraft }
-
-	ai_will_do = { base = 6 }
-	allowed = { original_tag = HUN }
-	available = {
-		FROM = {
-			OR = {
-				has_completed_focus = HUN_wm23_ezust_nyil_program
-				has_completed_focus = HUN_danube_messerschmitt_plants
-			}
-		}
-	}
-
-	breakthrough_cost = { specialization_air = 1 }
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
-
-	project_output = {
-		country_effects = {
-			add_tech_bonus = {
-				name = sp_hun_wm23_ezust_nyil
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 2
-				category = light_fighter
-				category = cat_heavy_fighter
-			}
-			custom_effect_tooltip = hun_lfr_mkhl_change_tt
-			add_to_variable = { hun_mkhl_agility = 0.06 tooltip = air_agility_factor_tt }
-			add_to_variable = { hun_mkhl_attack = 0.06 tooltip = air_attack_factor_tt }
-			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 600 }
-		}
-	}
-
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
-		sp_lfr_reward_test_setback
-	}
-}
-
 sp_hun_zoltan_bay_radar = {
-	specialization = specialization_air
+	specialization = specialization_land
 	icon = GFX_sp_nuclear_centimetric_radar
 	project_tags = { sp_tag_radar }
 
@@ -146,12 +101,12 @@ sp_hun_zoltan_bay_radar = {
 		FROM = {
 			OR = {
 				has_completed_focus = HUN_zoltan_bay_radar_net
-				has_completed_focus = HUN_night_interceptor_command
+				has_completed_focus = HUN_orion_radio_electronics
 			}
 		}
 	}
 
-	breakthrough_cost = { specialization_air = 1 }
+	breakthrough_cost = { specialization_land = 1 }
 	prototype_time = sp_time.prototype.short
 	complexity = sp_complexity.small
 
@@ -168,56 +123,17 @@ sp_hun_zoltan_bay_radar = {
 				technology = computing_2_technology
 				technology = computing_3_technology
 			}
-			custom_effect_tooltip = hun_lfr_mkhl_change_tt
-			add_to_variable = { hun_mkhl_intercept = 0.08 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { hun_mkhl_night = -0.10 tooltip = air_night_penalty_tt }
+			custom_effect_tooltip = hun_lfr_army_change_tt
+			add_to_variable = { hun_army_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { hun_army_cas_reduction = 0.08 tooltip = cas_damage_reduction_tt }
+			add_to_variable = { hun_army_recon = 0.08 tooltip = recon_factor_tt }
 		}
 	}
 
 	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_scientist_xp_land
 		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
-		sp_lfr_reward_test_setback
-	}
-}
-
-sp_hun_danube_jet_turbine = {
-	specialization = specialization_air
-	icon = GFX_sp_air_jet_engine
-	project_tags = { sp_tag_jet }
-
-	ai_will_do = { base = 4 }
-	allowed = { original_tag = HUN }
-	available = {
-		FROM = { has_completed_focus = HUN_rmi_jet_propulsion }
-	}
-
-	breakthrough_cost = { specialization_air = 2 }
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.large
-
-	project_output = {
-		country_effects = {
-			add_tech_bonus = {
-				name = sp_hun_danube_jet_turbine
-				bonus = 1.75
-				ahead_reduction = 1.5
-				uses = 2
-				technology = gen_jet_fighter_1_technology
-				technology = gen_jet_fighter_2_technology
-				technology = gen_jet_tac_bomber_1_technology
-			}
-			custom_effect_tooltip = hun_lfr_mkhl_change_tt
-			add_to_variable = { hun_mkhl_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { hun_mkhl_range = 0.08 tooltip = air_range_factor_tt }
-		}
-	}
-
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
+		sp_lfr_reward_army_xp
 		sp_lfr_reward_test_setback
 	}
 }

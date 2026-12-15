@@ -1,5 +1,5 @@
 ###########################################################################
-# LFR - Ireland (IRE) - 5 Verified Non-Naval Commando & Air Raids
+# LFR - Ireland (IRE) - 4 Verified Non-Naval Commando & Airborne Raids
 # All target states & provinces verified on the LFR Europe map!
 ###########################################################################
 
@@ -381,95 +381,6 @@ types = {
 					raid_add_unit_experience = 0.50
 					var:actor_country = {
 						army_experience = 60
-						add_war_support = 0.05
-					}
-				}
-			}
-		}
-	}
-
-	### 5. Emerald Wing Air Strike on Hamburg (Hamburg: State 493 / Prov 7220)
-	IRE_hamburg_emerald_air_raid = {
-		days_to_prepare = 25
-		category = air_raids
-		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
-		ai_will_do = { base = 15 }
-		command_power = 20
-
-		allowed = { original_tag = IRE }
-		fire_only_once = yes
-
-		show_target = {
-			493 = { controller = { has_war_with = IRE } }
-		}
-		available = {
-			has_completed_focus = IRE_emerald_air_ground_coordination
-		}
-		launchable = { has_war = yes }
-
-		target_type = { province = 7220 }
-		target_icon = GFX_air_target_icon
-		launch_sound = raid_launch_air
-		arrow = { type = air }
-
-		unit_requirements = {
-			equipment = {
-				type = { tactical_bomber strategic_bomber }
-				amount = { min = 20 }
-			}
-		}
-		starting_point = { types = { air_base } }
-
-		success_factors = {
-			success = {
-				base = 0.75
-				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
-				intel = { reference = 100 weight = 0.25 }
-			}
-			critical = { base = 0.20 }
-		}
-
-		success_levels = {
-			failure = {
-				actor_effects = {
-					var:actor_country = { air_experience = 25 }
-				}
-			}
-			limited_success = {
-				victim_effects = {
-					var:target_state = {
-						damage_building = { type = industrial_complex damage = 2 }
-					}
-				}
-				actor_effects = {
-					var:actor_country = { air_experience = 35 }
-				}
-			}
-			success = {
-				victim_effects = {
-					var:target_state = {
-						damage_building = { type = industrial_complex damage = 4 }
-						damage_building = { type = arms_factory damage = 2 }
-					}
-				}
-				actor_effects = {
-					var:actor_country = {
-						air_experience = 45
-						add_war_support = 0.03
-					}
-				}
-			}
-			critical_success = {
-				victim_effects = {
-					var:target_state = {
-						damage_building = { type = industrial_complex damage = 5 }
-						damage_building = { type = arms_factory damage = 4 }
-						add_dynamic_modifier = { modifier = ire_lfr_g2_sabotage_chaos days = 90 }
-					}
-				}
-				actor_effects = {
-					var:actor_country = {
-						air_experience = 60
 						add_war_support = 0.05
 					}
 				}

@@ -1,6 +1,6 @@
 ###########################################################################
 # LFR - Romania (ROM) - on_actions
-# Lightweight startup, war-entry, Vrancea 1940 event & monthly Inlay heartbeat.
+# Lightweight startup, war-entry, Vrancea 1940 event & monthly Oil Pool heartbeat.
 ###########################################################################
 on_actions = {
 	on_startup = {
@@ -36,61 +36,9 @@ on_actions = {
 
 	on_monthly_ROM = {
 		effect = {
-			# Sector 1: Ploesti Oil & Air Defense Readiness
-			if = {
-				limit = { has_country_flag = rom_desk_ploesti_unlocked }
-				if = {
-					limit = { check_variable = { rom_ploesti_stance = 2 } }
-					add_to_variable = { rom_ploesti_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { rom_ploesti_stance = 1 } }
-					add_to_variable = { rom_ploesti_meter = 8 }
-				}
-				clamp_variable = { var = rom_ploesti_meter min = 0 max = 100 }
-			}
-
-			# Sector 2: Carpathian & Prut Frontier Readiness
-			if = {
-				limit = { has_country_flag = rom_desk_carpathian_unlocked }
-				if = {
-					limit = { check_variable = { rom_carpathian_stance = 2 } }
-					add_to_variable = { rom_carpathian_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { rom_carpathian_stance = 1 } }
-					add_to_variable = { rom_carpathian_meter = 7 }
-				}
-				clamp_variable = { var = rom_carpathian_meter min = 0 max = 100 }
-			}
-
-			# Sector 3: Eastern Crusade Readiness
-			if = {
-				limit = { has_country_flag = rom_desk_east_unlocked }
-				if = {
-					limit = { check_variable = { rom_east_stance = 2 } }
-					add_to_variable = { rom_east_meter = 12 }
-				}
-				else_if = {
-					limit = { check_variable = { rom_east_stance = 1 } }
-					add_to_variable = { rom_east_meter = 7 }
-				}
-				clamp_variable = { var = rom_east_meter min = 0 max = 100 }
-			}
-
-			# Ploesti Oil Quota Gauge (+10/mo if controlling Muntenia 157, +14 at war)
+			# Oil Pool passive replenishment (+1 every 2 months while controlling Muntenia 157)
 			if = {
 				limit = { controls_state = 157 }
-				if = {
-					limit = { has_war = yes }
-					add_to_variable = { rom_ploesti_quota = 14 }
-				}
-				else = {
-					add_to_variable = { rom_ploesti_quota = 9 }
-				}
-				clamp_variable = { var = rom_ploesti_quota min = 0 max = 100 }
-
-				# Oil Pool passive replenishment (+1 every 2 months)
 				add_to_variable = { rom_oil_quarter_counter = 1 }
 				if = {
 					limit = { check_variable = { var = rom_oil_quarter_counter value = 2 compare = greater_than_or_equals } }
@@ -109,32 +57,95 @@ on_actions = {
 				set_country_flag = rom_vrancea_earthquake_fired
 				country_event = { id = rom_lfr.14 days = 8 }
 			}
+
+			# Early-IC Boom -> Late-Scaling Structural Brake Phases (1941 / 1942 / 1943)
+			if = {
+				limit = {
+					NOT = { has_country_flag = rom_scaling_phase_2_fired }
+					date > 1940.12.31
+				}
+				set_country_flag = rom_scaling_phase_2_fired
+				if = {
+					limit = { has_idea = rom_lfr_boom_phase_1_idea }
+					swap_ideas = {
+						remove_idea = rom_lfr_boom_phase_1_idea
+						add_idea = rom_lfr_scaling_phase_2_idea
+					}
+				}
+				else = {
+					add_ideas = rom_lfr_scaling_phase_2_idea
+				}
+				country_event = { id = rom_lfr.25 days = 3 }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = rom_scaling_phase_3_fired }
+					date > 1941.12.31
+				}
+				set_country_flag = rom_scaling_phase_3_fired
+				if = {
+					limit = { has_idea = rom_lfr_scaling_phase_2_idea }
+					swap_ideas = {
+						remove_idea = rom_lfr_scaling_phase_2_idea
+						add_idea = rom_lfr_scaling_phase_3_idea
+					}
+				}
+				else = {
+					if = { limit = { has_idea = rom_lfr_boom_phase_1_idea } remove_ideas = rom_lfr_boom_phase_1_idea }
+					add_ideas = rom_lfr_scaling_phase_3_idea
+				}
+				country_event = { id = rom_lfr.26 days = 3 }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = rom_scaling_phase_4_fired }
+					date > 1942.12.31
+				}
+				set_country_flag = rom_scaling_phase_4_fired
+				if = {
+					limit = { has_idea = rom_lfr_scaling_phase_3_idea }
+					swap_ideas = {
+						remove_idea = rom_lfr_scaling_phase_3_idea
+						add_idea = rom_lfr_scaling_phase_4_idea
+					}
+				}
+				else = {
+					if = { limit = { has_idea = rom_lfr_boom_phase_1_idea } remove_ideas = rom_lfr_boom_phase_1_idea }
+					if = { limit = { has_idea = rom_lfr_scaling_phase_2_idea } remove_ideas = rom_lfr_scaling_phase_2_idea }
+					add_ideas = rom_lfr_scaling_phase_4_idea
+				}
+				country_event = { id = rom_lfr.27 days = 3 }
+			}
 		}
 	}
 
 	on_weekly_ROM = {
 		effect = {
-			# Cleanly restore default ongoing Stance 1 when a 60d Sector Surge expires
+			# Bessarabia Regional War Failsafe: rejoin Axis if Barbarossa begins or war ends externally
 			if = {
 				limit = {
-					check_variable = { rom_ploesti_stance = 3 }
-					NOT = { has_idea = rom_desk_ploesti_surge_idea }
+					has_country_flag = rom_bessarabia_regional_war_active
+					NOT = { has_country_flag = rom_bessarabia_war_grace }
+					OR = {
+						NOT = { has_war_with = SOV }
+						GER = { has_war_with = SOV }
+					}
 				}
-				rom_desk_apply_ploesti_refinery = yes
-			}
-			if = {
-				limit = {
-					check_variable = { rom_carpathian_stance = 3 }
-					NOT = { has_idea = rom_desk_carpathian_surge_idea }
+				if = {
+					limit = {
+						NOT = { has_war_with = SOV }
+						NOT = { has_country_flag = rom_bessarabia_war_won }
+						NOT = { has_country_flag = rom_bessarabia_war_lost }
+					}
+					if = {
+						limit = { OR = { controls_state = 162 controls_state = 161 } }
+						set_country_flag = rom_bessarabia_war_won
+					}
+					else = {
+						set_country_flag = rom_bessarabia_war_lost
+					}
 				}
-				rom_desk_apply_carpathian_fort = yes
-			}
-			if = {
-				limit = {
-					check_variable = { rom_east_stance = 3 }
-					NOT = { has_idea = rom_desk_east_surge_idea }
-				}
-				rom_desk_apply_east_mobilize = yes
+				rom_lfr_end_bessarabia_regional_war_cleanup = yes
 			}
 		}
 	}

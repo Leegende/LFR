@@ -1,34 +1,9 @@
 ###########################################################################
 # LFR - Hungary (HUN) Flagship Overhaul - Decisions
-# 0-PP BoP Tactical Shifts, Győr Contracts, VKF-2 Intel & Axis Coordination
+# Győr Contracts, VKF-2 Intel & Axis Coordination
 ###########################################################################
 
 hun_lfr_regency_category = {
-	hun_dec_bop_consult_chancery = {
-		icon = generic_political_discourse
-		cost = 0
-		days_re_enable = 90
-		ai_will_do = { base = 1 }
-		complete_effect = {
-			hun_lfr_bop_shift_chancery_medium = yes
-			add_stability = 0.02
-			add_to_variable = { hun_crown_unity = 4 tooltip = hun_lfr_unity_tt }
-			hun_lfr_sync_crown_unity = yes
-		}
-	}
-
-	hun_dec_bop_empower_honved = {
-		icon = generic_army_support
-		cost = 0
-		days_re_enable = 90
-		ai_will_do = { base = 1 }
-		complete_effect = {
-			hun_lfr_bop_shift_honved_medium = yes
-			add_command_power = 20
-			add_war_support = 0.02
-		}
-	}
-
 	hun_dec_vitez_land_grants = {
 		icon = generic_nationalism
 		available = {
@@ -91,8 +66,6 @@ hun_lfr_gyor_board_category = {
 		ai_will_do = { base = 8 }
 		remove_effect = {
 			add_resource = { type = aluminium amount = 90 state = 254 }
-			add_to_variable = { hun_bauxite_quota = 35 tooltip = hun_bauxite_quota_gain_tt }
-			clamp_variable = { var = hun_bauxite_quota min = 0 max = 100 }
 		}
 	}
 
@@ -138,8 +111,6 @@ hun_lfr_gyor_board_category = {
 		ai_will_do = { base = 4 }
 		complete_effect = {
 			add_timed_idea = { idea = hun_gyor_treasury_surge_idea days = 75 }
-			add_to_variable = { hun_treasury_pool = 1 tooltip = hun_lfr_treasury_tt }
-			clamp_variable = { var = hun_treasury_pool min = 0 max = hun_treasury_pool_max }
 		}
 	}
 
@@ -198,7 +169,6 @@ hun_lfr_vkf2_intel_category = {
 		ai_will_do = { base = 5 }
 		complete_effect = {
 			army_experience = 20
-			air_experience = 20
 			add_command_power = 20
 		}
 	}
@@ -245,26 +215,6 @@ hun_lfr_axis_coordination_category = {
 			}
 			mio:hun_weiss_manfred_tank_organization = { add_mio_funds = 400 }
 			mio:hun_mavag_heavy_organization = { add_mio_funds = 400 }
-		}
-	}
-
-	hun_dec_axis_air_controller_liaison = {
-		icon = generic_air
-		available = {
-			is_in_faction_with = GER
-			OR = {
-				has_completed_focus = HUN_axis_air_controller_wings
-				has_completed_focus = HUN_close_air_support_liaison
-			}
-			has_war = yes
-		}
-		cost = 30
-		days_re_enable = 180
-		ai_will_do = { base = 6 }
-		complete_effect = {
-			air_experience = 35
-			add_command_power = 25
-			mio:hun_dunai_repulo_fighter_organization = { add_mio_funds = 350 }
 		}
 	}
 

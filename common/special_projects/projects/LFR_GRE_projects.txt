@@ -195,7 +195,7 @@ sp_gre_evzones_winter_gear = {
 
 ### 5. Attica & Crete Acoustic-Radar Early Warning Net
 sp_gre_attica_radar_net = {
-	specialization = specialization_air
+	specialization = specialization_land
 	icon = GFX_sp_nuclear_centimetric_radar
 	project_tags = { sp_tag_radar }
 
@@ -203,14 +203,11 @@ sp_gre_attica_radar_net = {
 	allowed = { original_tag = GRE }
 	available = {
 		FROM = {
-			OR = {
-				has_completed_focus = GRE_attica_crete_radar_warning
-				has_completed_focus = GRE_kea_tactical_air_wing
-			}
+			has_completed_focus = GRE_attica_crete_radar_warning
 		}
 	}
 
-	breakthrough_cost = { specialization_air = 1 }
+	breakthrough_cost = { specialization_land = 1 }
 	prototype_time = sp_time.prototype.short
 	complexity = sp_complexity.small
 
@@ -227,15 +224,14 @@ sp_gre_attica_radar_net = {
 			}
 			gre_lfr_army_change_tt_effect = yes
 			add_to_variable = { gre_army_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
-			add_to_variable = { gre_army_intercept_eff = 0.08 tooltip = air_intercept_efficiency_tt }
-			mio:gre_kea_phaliron_organization = { add_mio_funds = 500 }
+			add_to_variable = { gre_army_recon = 0.08 tooltip = recon_factor_tt }
 		}
 	}
 
 	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_scientist_xp_land
 		sp_lfr_reward_major_progress
-		sp_lfr_reward_air_xp
+		sp_lfr_reward_army_xp
 		sp_lfr_reward_test_setback
 	}
 }

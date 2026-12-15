@@ -1,13 +1,13 @@
 ###########################################################################
 # LFR - United Arab Coalition (UAC) Flagship Focus Tree
-# 189 High-Impact Focuses | 5 Organic Diamond-Honeycomb Pillars (x=0..52, y=0..10)
-# 0% Navy | 0% Standalone Air Bloat | 7 FFU Rigid Path Choices | FOCUS_POINT_DAYS = 1
+# 182 High-Impact Focuses | 5 Organic Diamond-Honeycomb Pillars (x=0..52, y=0..10)
+# 0% Navy | 0% Air | 7 FFU Rigid Path Choices | FOCUS_POINT_DAYS = 1
 # 5 Original HOI4 1.20 Systems:
 #   1. Cairo Coalition Council Inlay (3 Regional Directorates + Oil Pool + Mukhabarat)
 #   2. Al-Qahira War Room 12-Button Operations Board (Native 60x68 Hitboxes)
 #   3. Dual-Positive Balance of Power (Royal Cairo Court <-> Wafd Parliament)
-#   4. 7 Custom UAC MIOs & 6 Special Projects (100% UAC LFR Tech Matched)
-#   5. 6 Non-Naval Desert & Mediterranean Raids (Libya & Dodecanese)
+#   4. 5 Custom UAC MIOs & 5 Special Projects (100% UAC LFR Tech Matched)
+#   5. 2 Non-Naval Desert Commando Raids (Libya)
 ###########################################################################
 focus_tree = {
 	id = UAC_focus
@@ -1234,23 +1234,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = UAC_habbaniya_aero_research_lab
-		icon = GFX_uac_focus_radar
-		text_icon = LFR_keystone_focus_style
-		x = 20
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = UAC_alexandria_radar_electronics focus = UAC_dispersed_desert_depots }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			64 = { if = { limit = { is_controlled_by = ROOT air_facility < 1 land_facility < 1 nuclear_facility < 1 } add_building_construction = { type = air_facility level = 1 instant_build = yes province = 6470 } } }
-			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
-			mio:uac_almaza_fighter_organization = { add_mio_funds = 400 }
-		}
-	}
-
-	focus = {
 		id = UAC_euphrates_heavy_grid
 		icon = GFX_uac_focus_industry_1
 		text_icon = LFR_industry_focus_style
@@ -1293,7 +1276,7 @@ focus_tree = {
 		y = 7
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = UAC_cairo_munitions_ministry focus = UAC_habbaniya_aero_research_lab }
+		prerequisite = { focus = UAC_cairo_munitions_ministry focus = UAC_alexandria_radar_electronics focus = UAC_dispersed_desert_depots }
 		mutually_exclusive = { focus = UAC_arsenal_of_the_levant }
 		available = { OR = { has_war = yes threat > 0.35 } }
 		ai_will_do = { factor = 10 }
@@ -1312,7 +1295,7 @@ focus_tree = {
 		y = 7
 		cost = 21
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = UAC_habbaniya_aero_research_lab focus = UAC_qatar_bahrain_refineries }
+		prerequisite = { focus = UAC_dispersed_desert_depots focus = UAC_qatar_bahrain_refineries }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			43 = { if = { limit = { is_controlled_by = ROOT synthetic_refinery < 2 }  add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } } }
@@ -1514,17 +1497,14 @@ focus_tree = {
 		x = 34
 		y = 1
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = UAC_arab_high_command }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			air_experience = 30
 			69 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
 			64 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_airbase_speed = 0.15 tooltip = production_speed_air_base_factor_tt }
-			add_to_variable = { uac_air_mission = 0.06 tooltip = air_mission_efficiency_tt }
-			custom_effect_tooltip = UAC_ali_islam_chief_tt
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_airbase_speed = 0.15 tooltip = production_speed_air_base_factor_tt }
 		}
 	}
 
@@ -1596,27 +1576,6 @@ focus_tree = {
 			add_tech_bonus = { name = UAC_25pdr_desert_batteries bonus = 1.0 uses = 2 category = artillery }
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = UAC }
 			mio:uac_alexandria_ordnance_organization = { add_mio_funds = 450 }
-		}
-	}
-
-	focus = {
-		id = UAC_desert_air_force_liaison
-		icon = GFX_uac_focus_airforce_irq
-		text_icon = LFR_army_focus_style
-		x = 34
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_habbaniya_almaza_airfields }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			country_event = { id = uac_lfr.12 days = 1 }
-			custom_effect_tooltip = uac_lfr_12_event_tt
-			add_tech_bonus = { name = UAC_desert_air_force_liaison bonus = 1.0 uses = 2 category = light_fighter category = cas_bomber }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { uac_air_cas = 0.08 tooltip = air_cas_efficiency_tt }
-			custom_effect_tooltip = UAC_kamal_air_chief_tt
 		}
 	}
 
@@ -1699,18 +1658,16 @@ focus_tree = {
 		icon = GFX_uac_focus_air_bomber
 		text_icon = LFR_army_focus_style
 		x = 34
-		y = 3
+		y = 2
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_desert_air_force_liaison }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_habbaniya_almaza_airfields }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			578 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
 			396 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			add_tech_bonus = { name = UAC_air_supply_and_desert_strips bonus = 1.0 uses = 2 category = tactical_bomber category = air_transport }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_range = 0.1 tooltip = air_range_factor_tt }
-			add_to_variable = { uac_air_weather = -0.1 tooltip = uac_lfr_air_weather_tt }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -1728,6 +1685,7 @@ focus_tree = {
 			country_event = { id = uac_lfr.11 days = 1 }
 			custom_effect_tooltip = uac_lfr_11_event_tt
 			uac_lfr_spawn_desert_commandos_effect = yes
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
 			custom_effect_tooltip = uac_lfr_army_change_tt
 			add_to_variable = { uac_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
 			add_to_variable = { uac_army_sf_attack = 0.1 tooltip = uac_lfr_sf_attack_tt }
@@ -1806,8 +1764,8 @@ focus_tree = {
 			87 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
 			72 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
 			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 100 producer = UAC }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
 			custom_effect_tooltip = UAC_riad_hc_tt
 		}
 	}
@@ -1900,8 +1858,6 @@ focus_tree = {
 			custom_effect_tooltip = uac_lfr_army_change_tt
 			add_to_variable = { uac_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
 			add_to_variable = { uac_army_attack = 0.05 tooltip = army_attack_factor_tt }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_night = -0.1 tooltip = uac_lfr_air_night_tt }
 		}
 	}
 
@@ -1989,24 +1945,6 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = uac_lfr_mass_nile_levy_idea
 			add_manpower = 120000
-		}
-	}
-
-	focus = {
-		id = UAC_desert_cas_close_support
-		icon = GFX_uac_focus_air_fighter
-		text_icon = LFR_army_focus_style
-		x = 33
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_royal_nile_guard_divisions }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_tech_bonus = { name = UAC_desert_cas_close_support bonus = 1.0 uses = 2 category = cas_bomber }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_cas = 0.1 tooltip = air_cas_efficiency_tt }
-			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
 		}
 	}
 
@@ -2520,25 +2458,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = UAC_desert_air_interdiction
-		icon = GFX_uac_focus_air_bomber
-		text_icon = LFR_intel_specops_focus_style
-		x = 41
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_break_the_afrika_korps focus = UAC_fezzan_oasis_envelopment }
-		available = { has_war = yes }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			air_experience = 35
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_cas = 0.08 tooltip = air_cas_efficiency_tt }
-			add_to_variable = { uac_air_range = 0.08 tooltip = air_range_factor_tt }
-		}
-	}
-
-	focus = {
 		id = UAC_bedouin_libyan_partisans
 		icon = GFX_uac_focus_tribes
 		text_icon = LFR_intel_specops_focus_style
@@ -2565,7 +2484,7 @@ focus_tree = {
 		cost = 28
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = UAC_el_agheila_breakthrough }
-		prerequisite = { focus = UAC_desert_air_interdiction }
+		prerequisite = { focus = UAC_fezzan_oasis_envelopment focus = UAC_bedouin_libyan_partisans }
 		available = { has_war = yes }
 		bypass = { controls_state = 91 }
 		ai_will_do = { factor = 10 }
@@ -2746,24 +2665,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = UAC_commonwealth_air_training
-		icon = GFX_uac_focus_air_doctrine
-		text_icon = LFR_diplomacy_focus_style
-		x = 51
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_commonwealth_training_mission focus = UAC_suez_iraq_fuel_pact }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			air_experience = 35
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
-		}
-	}
-
-	focus = {
 		id = UAC_canadian_truck_shipments
 		icon = GFX_uac_focus_armor_car
 		text_icon = LFR_diplomacy_focus_style
@@ -2790,9 +2691,9 @@ focus_tree = {
 		prerequisite = { focus = UAC_british_ordnance_licenses focus = UAC_free_france_levant_accord }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = UAC }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_range = 0.1 tooltip = air_range_factor_tt }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = ENG }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.03 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -2804,7 +2705,7 @@ focus_tree = {
 		y = 3
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = UAC_free_france_levant_accord focus = UAC_commonwealth_air_training }
+		prerequisite = { focus = UAC_free_france_levant_accord }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_ideas = uac_lfr_bletchley_cairo_idea
@@ -2820,7 +2721,7 @@ focus_tree = {
 		y = 3
 		cost = 14
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = UAC_commonwealth_air_training }
+		prerequisite = { focus = UAC_suez_iraq_fuel_pact }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			custom_effect_tooltip = uac_lfr_army_change_tt
@@ -3041,24 +2942,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = UAC_allied_aviation_modernization
-		icon = GFX_uac_focus_scientific
-		text_icon = LFR_diplomacy_focus_style
-		x = 50
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = UAC_arab_expeditionary_corps focus = UAC_suez_allied_war_treasury }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_tech_bonus = { name = UAC_allied_aviation_modernization bonus = 1.0 uses = 2 category = jet_technology category = light_fighter }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { uac_air_mission = 0.06 tooltip = air_mission_efficiency_tt }
-		}
-	}
-
-	focus = {
 		id = UAC_cairo_summit_allied_leaders
 		icon = GFX_uac_focus_callout
 		text_icon = LFR_diplomacy_focus_style
@@ -3083,7 +2966,7 @@ focus_tree = {
 		y = 9
 		cost = 21
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = UAC_joint_italian_campaign focus = UAC_allied_aviation_modernization }
+		prerequisite = { focus = UAC_joint_italian_campaign focus = UAC_suez_allied_war_treasury }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_stability = 0.06
@@ -3101,7 +2984,7 @@ focus_tree = {
 		y = 9
 		cost = 21
 		search_filters = { FOCUS_FILTER_STABILITY }
-		prerequisite = { focus = UAC_allied_aviation_modernization }
+		prerequisite = { focus = UAC_arab_expeditionary_corps focus = UAC_suez_allied_war_treasury }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			uac_lfr_cohesion_up_10_effect = yes
@@ -3331,8 +3214,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = UAC }
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_static_aa = 0.1 tooltip = static_anti_air_hit_chance_factor_tt }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_static_aa = 0.1 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 
@@ -3386,24 +3269,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = UAC_med_airborne_strikes
-		icon = GFX_uac_focus_air_fighter
-		text_icon = LFR_keystone_focus_style
-		x = 42
-		y = 10
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = UAC_cross_the_mediterranean }
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			air_experience = 30
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_range = 0.08 tooltip = air_range_factor_tt }
-			add_to_variable = { uac_air_cas = 0.06 tooltip = air_cas_efficiency_tt }
-		}
-	}
-
-	focus = {
 		id = UAC_anglo_egyptian_treaty_rev
 		icon = GFX_uac_focus_treaty
 		text_icon = LFR_diplomacy_focus_style
@@ -3427,14 +3292,13 @@ focus_tree = {
 		x = 52
 		y = 5
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = UAC_gulf_red_sea_lifeline }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			458 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			air_experience = 25
-			custom_effect_tooltip = uac_lfr_air_change_tt
-			add_to_variable = { uac_air_airbase_speed = 0.1 tooltip = production_speed_air_base_factor_tt }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_airbase_speed = 0.10 tooltip = production_speed_air_base_factor_tt }
 		}
 	}
 
@@ -3462,7 +3326,7 @@ focus_tree = {
 		x = 52
 		y = 8
 		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = UAC_suez_allied_war_treasury }
 		ai_will_do = { factor = 10 }
 		completion_reward = {

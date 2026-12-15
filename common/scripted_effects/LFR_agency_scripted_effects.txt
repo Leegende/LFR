@@ -1,0 +1,21 @@
+# Shared scripted effects for LFR Intelligence Agency local recruitment.
+# Evaluated in recruiting country scope (ROOT) with target state as FROM.
+
+lfr_agency_recruit_operative_from_state = {
+	if = {
+		limit = {
+			num_of_operatives < num_operative_slots
+		}
+		custom_effect_tooltip = recruit_in_state_tt
+	}
+	else = {
+		custom_effect_tooltip = recruit_in_state_to_pool_tt
+	}
+	hidden_effect = {
+		create_operative_leader = {
+			bypass_recruitment = yes
+			nationalities = { FROM.OWNER }
+			portrait_tag_override = FROM.OWNER
+		}
+	}
+}

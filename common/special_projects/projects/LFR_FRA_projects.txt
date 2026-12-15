@@ -1,5 +1,5 @@
 ###########################################################################
-# LFR France (FRA) — 7 Historical Special Projects (Land, Air, Nuclear)
+# LFR France (FRA) — 6 Historical Special Projects (Land & Nuclear)
 ###########################################################################
 
 sp_fra_arl_44 = {
@@ -107,54 +107,29 @@ sp_fra_sncf_armored_trains = {
 	}
 }
 
-sp_fra_leduc_ramjet = {
-	specialization = specialization_air
-	icon = GFX_sp_rockets_rocket_interceptor
-	project_tags = { sp_tag_jet }
-	ai_will_do = { base = 6 }
-	allowed = { original_tag = FRA }
-	available = { FROM = { OR = { has_completed_focus = FRA_chalais_meudon has_country_flag = fra_chalais_unlocked } } }
-	breakthrough_cost = { specialization_air = 1 }
-	prototype_time = sp_time.prototype.long
-	complexity = sp_complexity.large
-	project_output = {
-		country_effects = {
-			add_tech_bonus = { name = sp_fra_leduc_ramjet bonus = 1.5 uses = 2 category = jet_technology }
-			custom_effect_tooltip = fra_air_tt
-			add_to_variable = { fra_l_sup = 0.06 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { fra_l_agi = 0.05 tooltip = air_agility_factor_tt }
-			mio:FRA_dewoitine_organization = { add_mio_funds = 600 }
-		}
-	}
-	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
-		sp_lfr_reward_major_progress
-		sp_lfr_reward_test_setback
-	}
-}
-
 sp_fra_david_radar = {
-	specialization = specialization_air
+	specialization = specialization_land
 	icon = GFX_sp_nuclear_centimetric_radar
 	project_tags = { sp_tag_radar }
 	ai_will_do = { base = 6 }
 	allowed = { original_tag = FRA }
-	available = { FROM = { OR = { has_completed_focus = FRA_chalais_meudon has_country_flag = fra_chalais_unlocked } } }
-	breakthrough_cost = { specialization_air = 1 }
+	available = { FROM = { OR = { has_completed_focus = FRA_republican_radio_net has_completed_focus = FRA_passive_defence_network has_completed_focus = FRA_sncf_national_telecom } } }
+	breakthrough_cost = { specialization_land = 1 }
 	prototype_time = sp_time.prototype.short
 	complexity = sp_complexity.small
 	project_output = {
 		country_effects = {
 			add_tech_bonus = { name = sp_fra_david_radar bonus = 1.5 uses = 2 category = electronics }
-			custom_effect_tooltip = fra_air_tt
-			add_to_variable = { fra_l_int = 0.08 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { fra_l_dfn = 0.06 tooltip = air_defence_factor_tt }
-			add_to_variable = { fra_l_aa = 0.10 tooltip = static_anti_air_hit_chance_factor_tt }
+			custom_effect_tooltip = fra_army_tt
+			add_to_variable = { fra_a_recon = 0.10 tooltip = recon_factor_tt }
+			add_to_variable = { fra_a_coord = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { fra_a_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 	generic_prototype_rewards = {
-		sp_lfr_reward_scientist_xp_air
+		sp_lfr_reward_scientist_xp_land
 		sp_lfr_reward_major_progress
+		sp_lfr_reward_army_xp
 		sp_lfr_reward_test_setback
 	}
 }
