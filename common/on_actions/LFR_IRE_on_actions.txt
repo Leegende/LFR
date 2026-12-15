@@ -34,8 +34,18 @@ on_actions = {
 		}
 	}
 
+	on_weekly_IRE = {
+		effect = {
+			# Promptly restore previous sector stance when a 120d Surge expires
+			ire_desk_restore_expired_surges = yes
+		}
+	}
+
 	on_monthly_IRE = {
 		effect = {
+			# Restore any expired Surge before calculating monthly readiness gains
+			ire_desk_restore_expired_surges = yes
+
 			# Emergency Desk Readiness Meters
 			if = {
 				limit = { has_country_flag = ire_desk_atlantic_unlocked }
@@ -46,13 +56,6 @@ on_actions = {
 				else_if = {
 					limit = { check_variable = { ire_atlantic_stance = 1 } }
 					add_to_variable = { ire_atlantic_meter = 6 }
-				}
-				else_if = {
-					limit = {
-						check_variable = { ire_atlantic_stance = 3 }
-						NOT = { has_idea = ire_desk_atlantic_surge_idea }
-					}
-					ire_desk_apply_atlantic_active = yes
 				}
 				clamp_variable = { var = ire_atlantic_meter min = 0 max = 100 }
 			}
@@ -67,13 +70,6 @@ on_actions = {
 					limit = { check_variable = { ire_brigade_stance = 1 } }
 					add_to_variable = { ire_brigade_meter = 6 }
 				}
-				else_if = {
-					limit = {
-						check_variable = { ire_brigade_stance = 3 }
-						NOT = { has_idea = ire_desk_brigade_surge_idea }
-					}
-					ire_desk_apply_brigade_deploy = yes
-				}
 				clamp_variable = { var = ire_brigade_meter min = 0 max = 100 }
 			}
 
@@ -86,13 +82,6 @@ on_actions = {
 				else_if = {
 					limit = { check_variable = { ire_home_stance = 1 } }
 					add_to_variable = { ire_home_meter = 6 }
-				}
-				else_if = {
-					limit = {
-						check_variable = { ire_home_stance = 3 }
-						NOT = { has_idea = ire_desk_home_surge_idea }
-					}
-					ire_desk_apply_home_fortify = yes
 				}
 				clamp_variable = { var = ire_home_meter min = 0 max = 100 }
 			}

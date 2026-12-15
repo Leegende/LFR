@@ -12,11 +12,9 @@ fin_lfr_war_economy = {
 	production_speed_buildings_factor = fin_eco_buildings_speed
 	production_speed_industrial_complex_factor = fin_eco_civ_speed
 	production_speed_arms_factory_factor = fin_eco_mil_speed
-	production_speed_infrastructure_factor = fin_eco_infra_speed
 	production_speed_rail_way_factor = fin_eco_rail_speed
 	production_speed_supply_node_factor = fin_eco_supply_node_speed
 	production_speed_bunker_factor = fin_eco_bunker_speed
-	production_speed_synthetic_refinery_factor = fin_eco_synth_speed
 	production_speed_anti_air_building_factor = fin_eco_aa_speed
 	production_factory_max_efficiency_factor = fin_eco_eff_cap
 	production_factory_efficiency_gain_factor = fin_eco_eff_gain
@@ -70,7 +68,6 @@ fin_lfr_maavoimat = {
 	army_morale_factor = fin_army_morale
 	special_forces_cap = fin_army_sf_cap
 	special_forces_attack_factor = fin_army_sf_attack
-	special_forces_defence_factor = fin_army_sf_defence
 	river_crossing_factor = fin_army_river
 	command_power_gain_mult = fin_army_cp
 	experience_gain_army_factor = fin_army_xp
@@ -94,11 +91,8 @@ fin_lfr_ilmavoimat = {
 	air_attack_factor = fin_air_attack
 	air_range_factor = fin_air_range
 	air_ace_generation_chance_factor = fin_air_aces
-	air_night_penalty = fin_air_night
 	air_weather_penalty = fin_air_weather
-	production_speed_air_base_factor = fin_air_base_speed
 	static_anti_air_hit_chance_factor = fin_air_static_aa
-	experience_gain_air_factor = fin_air_xp
 }
 
 ### Sisu & Republic Cohesion (Driven dynamically by fin_sisu 0..100)
@@ -153,7 +147,20 @@ fin_lfr_karelian_shield_state = {
 ### Operational State Modifier: Kaukopartio Long-Range Patrol Chaos (Enemy Rear)
 fin_lfr_kaukopartio_chaos = {
 	icon = GFX_modifiers_FIN_motti_tactics_modifier
-	enable = { always = yes }
+	enable = {
+		controller = {
+			has_war_with = FIN
+		}
+	}
+	remove_trigger = {
+		controller = {
+			OR = {
+				tag = FIN
+				is_in_faction_with = FIN
+				NOT = { has_war_with = FIN }
+			}
+		}
+	}
 
 	local_org_regain = -0.22
 	attrition = 0.18
@@ -164,7 +171,20 @@ fin_lfr_kaukopartio_chaos = {
 ### Operational State Modifier: Motti Forest Encirclement Zone (Enemy Assault Disruption)
 fin_lfr_motti_encirclement_zone = {
 	icon = GFX_modifiers_FIN_motti_tactics_modifier
-	enable = { always = yes }
+	enable = {
+		controller = {
+			has_war_with = FIN
+		}
+	}
+	remove_trigger = {
+		controller = {
+			OR = {
+				tag = FIN
+				is_in_faction_with = FIN
+				NOT = { has_war_with = FIN }
+			}
+		}
+	}
 
 	local_org_regain = -0.25
 	attrition = 0.22

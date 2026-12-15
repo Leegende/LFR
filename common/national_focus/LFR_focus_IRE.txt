@@ -556,10 +556,10 @@ focus_tree = {
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			304 = {
-				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+				if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
 			}
 			331 = {
-				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+				if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
 			}
 			custom_effect_tooltip = ire_lfr_eco_change_tt
 			add_to_variable = { ire_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
@@ -878,6 +878,7 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+				else_if = { limit = { infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			}
 			add_equipment_to_stockpile = { type = train_1_equipment amount = 25 producer = IRE }
 		}
@@ -933,7 +934,7 @@ focus_tree = {
 		completion_reward = {
 			286 = {
 				if = { limit = { air_facility < 1 nuclear_facility < 1 land_facility < 1 naval_facility < 1 } add_building_construction = { type = air_facility province = 8594 level = 1 instant_build = yes } }
-				if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+				if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
 			}
 			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
 		}
@@ -1002,7 +1003,8 @@ focus_tree = {
 			country_event = { id = ire_lfr.17 }
 			custom_effect_tooltip = IRE_airbridge_event_tt
 			331 = {
-				if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+				if = { limit = { air_base < 19 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+				else_if = { limit = { air_base < 20 } add_building_construction = { type = air_base level = 1 instant_build = yes } }
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
@@ -1181,8 +1183,14 @@ focus_tree = {
 		prerequisite = { focus = IRE_war_conversion_programme focus = IRE_atlantic_fuel_depots }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
-			304 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
-			331 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			304 = {
+				if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+				else_if = { limit = { infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			331 = {
+				if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+				else_if = { limit = { infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
 			custom_effect_tooltip = ire_lfr_eco_change_tt
 			add_to_variable = { ire_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
 			add_to_variable = { ire_eco_infra_speed = 0.15 tooltip = production_speed_infrastructure_factor_tt }
@@ -1430,7 +1438,7 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			add_tech_bonus = { name = IRE_bofors_anti_air_batteries bonus = 1.0 uses = 1 category = artillery }
-			304 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
+			304 = { if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } } }
 			custom_effect_tooltip = ire_lfr_air_change_tt
 			add_to_variable = { ire_air_aa_damage = 0.12 tooltip = ire_lfr_static_aa_damage_tt }
 			add_to_variable = { ire_air_enemy_sup_red = -0.10 tooltip = ire_lfr_enemy_air_sup_tt }
@@ -1855,7 +1863,10 @@ focus_tree = {
 		ai_will_do = { factor = 16 }
 		completion_reward = {
 			air_experience = 35
-			304 = { if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			304 = {
+				if = { limit = { air_base < 19 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+				else_if = { limit = { air_base < 20 } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
 			mio:ire_baldonnel_air_organization = { add_mio_funds = 500 }
 			custom_effect_tooltip = ire_lfr_air_change_tt
 			add_to_variable = { ire_air_mission_eff = 0.06 tooltip = air_mission_efficiency_tt }
@@ -1910,8 +1921,8 @@ focus_tree = {
 		prerequisite = { focus = IRE_baldonnel_air_corps focus = IRE_fortress_dublin_bastions }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
-			304 = { if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
-			331 = { if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			304 = { if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			331 = { if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
 			add_tech_bonus = { name = IRE_coastwatching_radar_chain bonus = 1.0 uses = 1 technology = radar_1_technology technology = radar_2_technology }
 		}
 	}
@@ -2534,8 +2545,14 @@ focus_tree = {
 		prerequisite = { focus = IRE_western_bastion_lifeline }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
-			286 = { if = { limit = { air_base < 8 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			331 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			286 = {
+				if = { limit = { air_base < 19 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+				else_if = { limit = { air_base < 20 } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
+			331 = {
+				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+				else_if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
 			custom_effect_tooltip = ire_lfr_air_change_tt
 			add_to_variable = { ire_air_range = 0.12 tooltip = air_range_factor_tt }
 		}

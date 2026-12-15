@@ -16,6 +16,9 @@ ire_lfr_setup_effect = {
 	set_variable = { ire_atlantic_stance = 0 }
 	set_variable = { ire_brigade_stance = 0 }
 	set_variable = { ire_home_stance = 0 }
+	set_variable = { ire_atlantic_prev_stance = 1 }
+	set_variable = { ire_brigade_prev_stance = 1 }
+	set_variable = { ire_home_prev_stance = 1 }
 	set_variable = { ire_reserve_quarter_counter = 0 }
 
 	# Initialize Consolidated Dynamic Modifier baseline variables
@@ -164,6 +167,7 @@ ire_desk_apply_atlantic_active = {
 	set_variable = { ire_atlantic_stance = 2 }
 }
 ire_desk_apply_atlantic_surge = {
+	set_variable = { ire_atlantic_prev_stance = ire_atlantic_stance }
 	ire_desk_clear_atlantic = yes
 	add_timed_idea = { idea = ire_desk_atlantic_surge_idea days = 120 }
 	set_variable = { ire_atlantic_stance = 3 }
@@ -190,6 +194,7 @@ ire_desk_apply_brigade_deploy = {
 	set_variable = { ire_brigade_stance = 2 }
 }
 ire_desk_apply_brigade_surge = {
+	set_variable = { ire_brigade_prev_stance = ire_brigade_stance }
 	ire_desk_clear_brigade = yes
 	add_timed_idea = { idea = ire_desk_brigade_surge_idea days = 120 }
 	set_variable = { ire_brigade_stance = 3 }
@@ -216,6 +221,7 @@ ire_desk_apply_home_fortify = {
 	set_variable = { ire_home_stance = 2 }
 }
 ire_desk_apply_home_surge = {
+	set_variable = { ire_home_prev_stance = ire_home_stance }
 	ire_desk_clear_home = yes
 	add_timed_idea = { idea = ire_desk_home_surge_idea days = 120 }
 	set_variable = { ire_home_stance = 3 }
@@ -224,6 +230,51 @@ ire_desk_apply_home_surge = {
 	subtract_from_variable = { ire_reserve_pool = 1 }
 	clamp_variable = { var = ire_reserve_pool min = 0 max = ire_reserve_pool_max }
 	set_country_flag = { flag = ire_theater_surge_active days = 120 value = 1 }
+}
+
+ire_desk_restore_expired_surges = {
+	if = {
+		limit = {
+			has_country_flag = ire_desk_atlantic_unlocked
+			check_variable = { ire_atlantic_stance = 3 }
+			NOT = { has_idea = ire_desk_atlantic_surge_idea }
+		}
+		if = {
+			limit = { check_variable = { ire_atlantic_prev_stance = 1 } }
+			ire_desk_apply_atlantic_standby = yes
+		}
+		else = {
+			ire_desk_apply_atlantic_active = yes
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = ire_desk_brigade_unlocked
+			check_variable = { ire_brigade_stance = 3 }
+			NOT = { has_idea = ire_desk_brigade_surge_idea }
+		}
+		if = {
+			limit = { check_variable = { ire_brigade_prev_stance = 1 } }
+			ire_desk_apply_brigade_train = yes
+		}
+		else = {
+			ire_desk_apply_brigade_deploy = yes
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = ire_desk_home_unlocked
+			check_variable = { ire_home_stance = 3 }
+			NOT = { has_idea = ire_desk_home_surge_idea }
+		}
+		if = {
+			limit = { check_variable = { ire_home_prev_stance = 1 } }
+			ire_desk_apply_home_watch = yes
+		}
+		else = {
+			ire_desk_apply_home_fortify = yes
+		}
+	}
 }
 
 # =========================================================================
