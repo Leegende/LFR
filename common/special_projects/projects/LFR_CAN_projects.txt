@@ -11,7 +11,12 @@ sp_can_ram_grizzly_program = {
 	ai_will_do = { base = 6 }
 	allowed = { original_tag = CAN }
 	available = {
-		FROM = { has_completed_focus = CAN_ram_grizzly_cruisers }
+		FROM = {
+			OR = {
+				has_completed_focus = CAN_ram_grizzly_cruisers
+				has_completed_focus = CAN_churchill_assault_doctrine
+			}
+		}
 	}
 
 	breakthrough_cost = { specialization_land = 1 }
@@ -177,7 +182,12 @@ sp_can_avro_lancaster_mosquito = {
 	ai_will_do = { base = 5 }
 	allowed = { original_tag = CAN }
 	available = {
-		FROM = { has_completed_focus = CAN_victory_aircraft_malton }
+		FROM = {
+			OR = {
+				has_completed_focus = CAN_victory_aircraft_malton
+				has_completed_focus = CAN_dehavilland_mosquito_lines
+			}
+		}
 	}
 
 	breakthrough_cost = { specialization_air = 1 }
@@ -275,6 +285,28 @@ sp_can_chalk_river_tube_alloys = {
 					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 				}
 			}
+			else_if = {
+				limit = { has_full_control_of_state = 1 }
+				1 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 376 }
+				376 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { has_full_control_of_state = 312 }
+				312 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
+				}
+			}
+			set_country_flag = early_nuclear_raid_unlock
 			add_war_support = 0.10
 			add_political_power = 120
 			custom_effect_tooltip = can_lfr_eco_change_tt

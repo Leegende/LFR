@@ -129,7 +129,10 @@ can_lfr_cmhq_category = {
 		days_re_enable = 180
 		allowed = { original_tag = CAN }
 		visible = { has_war = yes }
-		available = { has_manpower > 30000 }
+		available = {
+			has_manpower > 30000
+			any_controlled_state = { is_owned_by = ROOT }
+		}
 		complete_effect = {
 			can_spawn_reinforcement_corps_effect = yes
 			add_command_power = 20
@@ -275,6 +278,7 @@ can_lfr_dms_category = {
 				377 = { is_controlled_by = ROOT }
 				376 = { is_controlled_by = ROOT }
 				1 = { is_controlled_by = ROOT }
+				312 = { is_controlled_by = ROOT }
 			}
 		}
 		complete_effect = {
@@ -283,22 +287,66 @@ can_lfr_dms_category = {
 				limit = { 377 = { is_controlled_by = ROOT } }
 				377 = { add_resource = { type = rubber amount = 18 } }
 			}
+			else_if = {
+				limit = { 376 = { is_controlled_by = ROOT } }
+				376 = { add_resource = { type = rubber amount = 18 } }
+			}
+			else_if = {
+				limit = { 1 = { is_controlled_by = ROOT } }
+				1 = { add_resource = { type = rubber amount = 18 } }
+			}
+			else_if = {
+				limit = { 312 = { is_controlled_by = ROOT } }
+				312 = { add_resource = { type = rubber amount = 18 } }
+			}
 			add_fuel = 25000
 			if = {
-				limit = { 377 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
-				377 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				limit = {
+					377 = {
+						is_controlled_by = ROOT
+						check_variable = { building_level@synthetic_refinery < 3 }
+					}
+				}
+				377 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
 			}
 			else_if = {
-				limit = { 376 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
-				376 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				limit = {
+					376 = {
+						is_controlled_by = ROOT
+						check_variable = { building_level@synthetic_refinery < 3 }
+					}
+				}
+				376 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
 			}
 			else_if = {
-				limit = { 1 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
-				1 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				limit = {
+					1 = {
+						is_controlled_by = ROOT
+						check_variable = { building_level@synthetic_refinery < 3 }
+					}
+				}
+				1 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
 			}
 			else_if = {
-				limit = { 312 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
-				312 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+				limit = {
+					312 = {
+						is_controlled_by = ROOT
+						check_variable = { building_level@synthetic_refinery < 3 }
+					}
+				}
+				312 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
 			}
 		}
 		ai_will_do = { factor = 5 }
