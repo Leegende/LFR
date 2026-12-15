@@ -381,6 +381,10 @@ def validate_infantry_tech(
 
     raw = inf_path.read_text(encoding="utf-8", errors="replace")
     clean = strip_comments_and_strings(raw)
+    tech_vars: Dict[str, int] = {
+        m.group(1): int(m.group(2))
+        for m in re.finditer(r"(@[A-Za-z0-9_]+)\s*=\s*(-?\d+)", clean)
+    }
     top = parse_top_blocks(clean)
     tech_entries: Dict[str, dict] = {}
 
@@ -421,9 +425,15 @@ def validate_infantry_tech(
             for sk, sbody in parse_top_blocks(tbody):
                 if sk == "folder":
                     nm = re.search(r"\bname\s*=\s*([A-Za-z0-9_]+)", sbody)
-                    pm = re.search(r"\bposition\s*=\s*\{\s*x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)\s*\}", sbody)
+                    pm = re.search(r"\bposition\s*=\s*\{\s*x\s*=\s*(-?\d+|@[A-Za-z0-9_]+)\s+y\s*=\s*(-?\d+|@[A-Za-z0-9_]+)\s*\}", sbody)
                     if nm and pm:
-                        folders.append((nm.group(1), int(pm.group(1)), int(pm.group(2))))
+                        x_tok, y_tok = pm.group(1), pm.group(2)
+                        if (x_tok.startswith("@") and x_tok not in tech_vars) or (y_tok.startswith("@") and y_tok not in tech_vars):
+                            errors.append(f"Tech '{tid}': unresolved folder position variable ({x_tok}, {y_tok})")
+                        else:
+                            fx = tech_vars[x_tok] if x_tok in tech_vars else int(x_tok)
+                            fy = tech_vars[y_tok] if y_tok in tech_vars else int(y_tok)
+                            folders.append((nm.group(1), fx, fy))
                 elif sk == "path":
                     lm = re.search(r"\bleads_to_tech\s*=\s*([A-Za-z0-9_]+)", sbody)
                     if lm:
