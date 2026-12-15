@@ -52,6 +52,21 @@ on_actions = {
 		}
 	}
 
+	on_annex = {
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = SPD }
+					SPR = {
+						exists = yes
+						has_capitulated = no
+					}
+				}
+				SPR = { spr_remove_republican_cores_effect = yes }
+			}
+		}
+	}
+
 	on_monthly_SPR = {
 		effect = {
 			# Auto-detect Spanish Civil War Victory cleanly (Anti-Softlock)
@@ -65,6 +80,7 @@ on_actions = {
 					}
 				}
 				set_country_flag = spr_civil_war_victorious
+				spr_remove_republican_cores_effect = yes
 				if = {
 					limit = { has_idea = spr_lfr_civil_war_mobilization_idea }
 					remove_ideas = spr_lfr_civil_war_mobilization_idea
