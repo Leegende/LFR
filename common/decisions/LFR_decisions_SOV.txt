@@ -216,10 +216,13 @@ sov_larp_design_bureaus_category = {
 		fire_only_once = yes
 		allowed = { original_tag = SOV }
 		available = {
-			has_country_flag = sov_larp_sharashka_unlocked
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_sharashka_unlocked_tt
+				has_country_flag = sov_larp_sharashka_unlocked
+			}
 		}
 		complete_effect = {
-			set_country_flag = sov_larp_korolev_unlocked
+			hidden_effect = { set_country_flag = sov_larp_korolev_unlocked }
 			add_power_balance_value = { id = sov_larp_power_balance value = -0.02 tooltip_side = sov_larp_bop_party_side }
 			custom_effect_tooltip = sov_larp_korolev_unlocked_tt
 		}
@@ -234,10 +237,13 @@ sov_larp_design_bureaus_category = {
 		fire_only_once = yes
 		allowed = { original_tag = SOV }
 		available = {
-			has_country_flag = sov_larp_sharashka_unlocked
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_sharashka_unlocked_tt
+				has_country_flag = sov_larp_sharashka_unlocked
+			}
 		}
 		complete_effect = {
-			set_country_flag = sov_larp_stechkin_unlocked
+			hidden_effect = { set_country_flag = sov_larp_stechkin_unlocked }
 			add_power_balance_value = { id = sov_larp_power_balance value = -0.02 tooltip_side = sov_larp_bop_party_side }
 			custom_effect_tooltip = sov_larp_stechkin_unlocked_tt
 		}
@@ -255,11 +261,14 @@ sov_larp_design_bureaus_category = {
 			has_country_flag = sov_larp_tupolev_arrested
 		}
 		available = {
-			has_country_flag = sov_larp_sharashka_established
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_sharashka_unlocked_tt
+				has_country_flag = sov_larp_sharashka_established
+			}
 			date > 1941.7.1
 		}
 		complete_effect = {
-			set_country_flag = sov_larp_tupolev_rehabilitated
+			hidden_effect = { set_country_flag = sov_larp_tupolev_rehabilitated }
 			custom_effect_tooltip = sov_larp_tupolev_rehabilitated_tt
 			mio:sov_larp_tupolev_organization = { add_mio_funds = 250 }
 			add_power_balance_value = { id = sov_larp_power_balance value = 0.03 tooltip_side = sov_larp_bop_stavka_side }
@@ -334,10 +343,13 @@ sov_larp_defence_category = {
 			has_country_flag = sov_larp_stalin_line_unlocked
 		}
 		available = {
-			NOT = { has_country_flag = sov_larp_molotov_line_started }
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_not_molotov_line_tt
+				NOT = { has_country_flag = sov_larp_molotov_line_started }
+			}
 		}
 		complete_effect = {
-			set_country_flag = sov_larp_stalin_line_started
+			hidden_effect = { set_country_flag = sov_larp_stalin_line_started }
 			custom_effect_tooltip = sov_larp_stalin_line_tt
 		}
 		remove_effect = {
@@ -2117,7 +2129,10 @@ sov_larp_stavka_directives_category = {
 			}
 		}
 		available = {
-			check_variable = { sov_partisan_readiness < 100 }
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_partisan_under_100_tt
+				check_variable = { sov_partisan_readiness < 100 }
+			}
 		}
 		complete_effect = {
 			add_to_variable = { sov_partisan_readiness = 20 tooltip = sov_partisan_readiness_tt }
@@ -2139,12 +2154,18 @@ sov_larp_stavka_directives_category = {
 			}
 		}
 		available = {
-			check_variable = { sov_partisan_readiness > 59 }
-			NOT = { has_country_flag = sov_phone_railwar_cd }
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_partisan_60_tt
+				check_variable = { sov_partisan_readiness > 59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_trig_phone_railwar_ready_tt
+				NOT = { has_country_flag = sov_phone_railwar_cd }
+			}
 		}
 		complete_effect = {
 			sov_stavka_detonate_rail_war_effect = yes
-			set_country_flag = { flag = sov_phone_railwar_cd days = 150 value = 1 }
+			hidden_effect = { set_country_flag = { flag = sov_phone_railwar_cd days = 150 value = 1 } }
 		}
 		ai_will_do = { factor = 6 }
 	}

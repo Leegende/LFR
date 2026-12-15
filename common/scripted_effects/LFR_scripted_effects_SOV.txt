@@ -747,3 +747,162 @@ sov_tass_pin_poster_effect = {
 		add_country_leader_trait = sov_larp_supreme_commander_gko_trait
 	}
 }
+
+###########################################################################
+# High-Impact Focus Unit Spawners (Verified LFR Subunits!)
+###########################################################################
+sov_spawn_guards_rifle_corps_effect = {
+	custom_effect_tooltip = sov_spawn_guards_rifle_corps_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Guards Rifle Division" } }
+			division_template = {
+				name = "Guards Rifle Division"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					infantry_battalion = { x = 2 y = 2 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+					artillery_battalion = { x = 3 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = {
+				create_unit = { division = "name = \"1st Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 300 = { is_controlled_by = ROOT } }
+			300 = {
+				create_unit = { division = "name = \"1st Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"3rd Guards Rifle Division\" division_template = \"Guards Rifle Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+sov_spawn_guards_tank_corps_effect = {
+	custom_effect_tooltip = sov_spawn_guards_tank_corps_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Guards Tank Corps" } }
+			division_template = {
+				name = "Guards Tank Corps"
+				regiments = {
+					medium_tank_battalion = { x = 0 y = 0 }
+					medium_tank_battalion = { x = 0 y = 1 }
+					medium_tank_battalion = { x = 0 y = 2 }
+					medium_tank_battalion = { x = 1 y = 0 }
+					medium_tank_battalion = { x = 1 y = 1 }
+					motorised = { x = 2 y = 0 }
+					motorised = { x = 2 y = 1 }
+					motorised = { x = 2 y = 2 }
+					motorised = { x = 3 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = {
+				create_unit = { division = "name = \"1st Guards Tank Corps\" division_template = \"Guards Tank Corps\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Guards Tank Corps\" division_template = \"Guards Tank Corps\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 218 = { is_controlled_by = ROOT } }
+			218 = {
+				create_unit = { division = "name = \"1st Guards Tank Corps\" division_template = \"Guards Tank Corps\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Guards Tank Corps\" division_template = \"Guards Tank Corps\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+sov_spawn_hero_city_militia_effect = {
+	# Must be called inside a controlled state scope (e.g. 55 = { sov_spawn_hero_city_militia_effect = yes })
+	custom_effect_tooltip = sov_spawn_hero_city_militia_tt
+	hidden_effect = {
+		ROOT = {
+			if = {
+				limit = { NOT = { has_template = "People's Opolcheniye" } }
+				division_template = {
+					name = "People's Opolcheniye"
+					regiments = {
+						infantry_battalion = { x = 0 y = 0 }
+						infantry_battalion = { x = 0 y = 1 }
+						infantry_battalion = { x = 0 y = 2 }
+						infantry_battalion = { x = 1 y = 0 }
+						infantry_battalion = { x = 1 y = 1 }
+						infantry_battalion = { x = 1 y = 2 }
+						artillery_battalion = { x = 2 y = 0 }
+					}
+					support = {
+						engineers_support = { x = 0 y = 0 }
+					}
+				}
+			}
+		}
+		create_unit = { division = "name = \"1st People's Opolcheniye Division\" division_template = \"People's Opolcheniye\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+		create_unit = { division = "name = \"2nd People's Opolcheniye Division\" division_template = \"People's Opolcheniye\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = ROOT }
+	}
+}
+
+sov_spawn_ski_brigade_effect = {
+	custom_effect_tooltip = sov_spawn_ski_brigade_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Karelian Ski Brigade" } }
+			division_template = {
+				name = "Karelian Ski Brigade"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+					artillery_battalion = { x = 2 y = 1 }
+				}
+				support = {
+					recon_support = { x = 0 y = 0 }
+					engineers_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 55 = { is_controlled_by = ROOT } }
+			55 = {
+				create_unit = { division = "name = \"1st Karelian Ski Brigade\" division_template = \"Karelian Ski Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Karelian Ski Brigade\" division_template = \"Karelian Ski Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 209 = { is_controlled_by = ROOT } }
+			209 = {
+				create_unit = { division = "name = \"1st Karelian Ski Brigade\" division_template = \"Karelian Ski Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"2nd Karelian Ski Brigade\" division_template = \"Karelian Ski Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}

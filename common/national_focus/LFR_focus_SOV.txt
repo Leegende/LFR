@@ -1,6 +1,6 @@
 ###########################################################################
-# LFR - Soviet Union (SOV) Flagship Focus Tree — Kreml-Koloss v2
-# 254 Focuses | 0% Navy | dx >= 2 Zero-Overlap Geometry | FOCUS_POINT_DAYS = 1
+# LFR - Soviet Union (SOV) Flagship Focus Tree — Kreml-Koloss v2.5
+# 254 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
 # Features: Fine-Grained Upper 'A New Red Army' (14 Lanes), STAVKA 3-Front
 # Command Desk & Red Telephone Inlay (HOI4 1.20 scripted_buttons/progressbars),
 # TASS 26-Poster Corkboard, OKB Kubinka Trials, Trans-Ural Rail Lift, 6 Raids.
@@ -39,10 +39,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.05
-			sov_larp_bop_shift_party_small = yes
-			set_country_flag = sov_larp_politburo_unlocked
+			add_political_power = 120
+			add_stability = 0.08
+			add_war_support = 0.04
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_pp = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.02 tooltip = production_speed_buildings_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_politburo_unlocked }
 			custom_effect_tooltip = sov_larp_unlock_politburo_decisions_tt
 		}
 	}
@@ -59,13 +66,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 1 }
-			custom_effect_tooltip = sov_larp_purge_stage_1_tt
 			add_political_power = 100
-			sov_larp_bop_shift_party_medium = yes
-			set_country_flag = sov_larp_show_trials_started
+			add_stability = 0.06
 			sov_larp_paranoia_up_10_effect = yes
-			country_event = { id = sov_larp.1 days = 3 }
+			sov_larp_bop_shift_party_small = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_pp = 0.03 tooltip = political_power_factor_tt }
+			add_to_variable = { sov_larp_plan_civ_speed = 0.03 tooltip = production_speed_industrial_complex_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_show_trials_started }
+			country_event = { id = sov_larp.1 days = 1 }
 			custom_effect_tooltip = sov_larp_1_event_tt
 		}
 	}
@@ -83,11 +92,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 2 }
-			add_political_power = 80
-			add_stability = 0.04
-			sov_larp_paranoia_up_10_effect = yes
+			add_political_power = 100
+			add_stability = 0.06
+			sov_larp_paranoia_down_10_effect = yes
 			sov_larp_bop_shift_party_medium = yes
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.02 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -104,11 +120,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 3 }
-			add_stability = 0.05
-			add_war_support = 0.04
-			sov_larp_paranoia_down_10_effect = yes
-			sov_larp_bop_shift_stavka_small = yes
+			add_political_power = 60
+			add_stability = 0.08
+			army_experience = 30
+			sov_larp_paranoia_down_15_effect = yes
+			sov_larp_bop_shift_stavka_medium = yes
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.06 tooltip = experience_gain_army_factor_tt }
 		}
 	}
 
@@ -124,11 +144,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 60
-			add_stability = 0.03
-			sov_larp_paranoia_up_5_effect = yes
+			add_political_power = 75
+			sov_larp_paranoia_down_10_effect = yes
+			263 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 16 }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_resources = 0.04 tooltip = local_resources_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.03 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -144,9 +169,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 75
-			sov_larp_army_purge_wave_effect = yes
-			country_event = { id = sov_larp.3 days = 2 }
+			add_political_power = 120
+			add_command_power = 40
+			sov_larp_paranoia_down_15_effect = yes
+			sov_larp_bop_shift_party_medium = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			country_event = { id = sov_larp.3 days = 1 }
 			custom_effect_tooltip = sov_larp_3_event_tt
 		}
 	}
@@ -163,10 +193,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 25
-			sov_larp_paranoia_down_5_effect = yes
+			army_experience = 35
+			air_experience = 25
+			add_command_power = 30
+			sov_larp_paranoia_down_10_effect = yes
+			sov_larp_bop_shift_stavka_small = yes
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.03 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.03 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_leader_cost = -0.11 tooltip = army_leader_cost_factor_tt }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.01 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -182,11 +219,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 35
+			army_experience = 50
+			add_command_power = 45
+			sov_larp_paranoia_down_10_effect = yes
 			sov_larp_bop_shift_stavka_medium = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_planning = 0.05 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.02 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.05 tooltip = experience_loss_factor_tt }
 		}
 	}
 
@@ -203,11 +244,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 3 }
-			add_political_power = 120
-			add_stability = 0.06
-			sov_larp_paranoia_up_5_effect = yes
-			sov_larp_bop_shift_party_small = yes
+			add_political_power = 150
+			add_stability = 0.08
+			add_war_support = 0.05
+			sov_larp_paranoia_down_20_effect = yes
+			sov_larp_bop_shift_party_large = yes
+			336 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_pp = 0.05 tooltip = political_power_factor_tt }
 		}
 	}
 
@@ -223,11 +271,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 40
-			add_command_power = 25
+			add_command_power = 40
+			add_war_support = 0.06
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_morale = 0.04 tooltip = army_morale_factor_tt }
-			add_to_variable = { sov_larp_ra_reinforce = 0.02 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.02 tooltip = army_core_defence_factor_tt }
 		}
 	}
 
@@ -244,9 +295,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_stability = 0.05
-			add_war_support = 0.05
-			sov_larp_paranoia_down_15_effect = yes
+			add_stability = 0.10
+			add_political_power = 75
+			sov_larp_paranoia_down_20_effect = yes
+			sov_larp_bop_shift_stavka_medium = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -262,10 +319,13 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 4 }
+			add_political_power = 120
+			add_stability = 0.10
 			sov_larp_paranoia_down_20_effect = yes
-			add_stability = 0.05
-			country_event = { id = sov_larp.4 days = 2 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.02 tooltip = production_speed_buildings_factor_tt }
+			country_event = { id = sov_larp.4 days = 1 }
 			custom_effect_tooltip = sov_larp_4_event_tt
 		}
 	}
@@ -282,19 +342,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 4 }
-			set_country_flag = sov_larp_rokossovsky_unlocked
-			set_country_flag = sov_larp_gorbatov_unlocked
+			army_experience = 50
+			add_command_power = 45
+			sov_larp_rehabilitation_step_effect = yes
+			sov_larp_bop_shift_stavka_medium = yes
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.03 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_leader_cost = -0.11 tooltip = army_leader_cost_factor_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_rokossovsky_unlocked
+				set_country_flag = sov_larp_gorbatov_unlocked
+			}
 			custom_effect_tooltip = sov_larp_rokossovsky_advisor_tt
-			if = {
-				limit = { check_variable = { sov_larp_officers_purged > 0 } }
-				sov_larp_rehabilitation_step_effect = yes
-			}
-			else = {
-				army_experience = 35
-				custom_effect_tooltip = sov_larp_red_army_change_tt
-				add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
-			}
 		}
 	}
 
@@ -310,9 +370,20 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			263 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_resource = { type = steel amount = 24 }
+				add_resource = { type = chromium amount = 16 }
+			}
+			218 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_resources = 0.08 tooltip = local_resources_factor_tt }
-			add_to_variable = { sov_larp_plan_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -328,9 +399,13 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.06
-			sov_larp_paranoia_down_15_effect = yes
+			add_political_power = 125
+			add_stability = 0.10
+			add_war_support = 0.06
+			sov_larp_paranoia_down_20_effect = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.01 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -346,12 +421,17 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_variable = { sov_larp_purge_stage = 4 }
-			sov_larp_paranoia_down_20_effect = yes
-			add_political_power = 75
-			add_stability = 0.05
+			add_political_power = 100
+			army_experience = 25
+			add_command_power = 30
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_pp = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.01 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -367,10 +447,23 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			add_stability = 0.06
 			add_war_support = 0.06
-			add_political_power = 50
-			set_country_flag = sov_larp_tass_unlocked
-			custom_effect_tooltip = sov_larp_tass_corkboard_unlock_tt
+			add_political_power = 75
+			209 = {
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			55 = {
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_all_union_radio
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			hidden_effect = { set_country_flag = sov_larp_tass_unlocked }
+			custom_effect_tooltip = sov_larp_tass_unlock_tt
 		}
 	}
 
@@ -386,10 +479,16 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_stability = 0.06
-			add_war_support = 0.06
-			add_political_power = 50
-			add_ideas = sov_larp_socialist_realism_idea
+			add_country_leader_trait = sov_larp_vozhd_of_the_union_trait
+			add_political_power = 150
+			add_stability = 0.08
+			add_war_support = 0.08
+			sov_larp_bop_shift_party_medium = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_pp = 0.05 tooltip = political_power_factor_tt }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -406,9 +505,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_comintern_dissolved_idea
-			add_political_power = 50
-			ENG = { add_opinion_modifier = { target = SOV modifier = large_increase } }
-			FRA = { add_opinion_modifier = { target = SOV modifier = large_increase } }
+			add_political_power = 100
+			add_stability = 0.06
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.01 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -424,10 +527,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_tass_unlocked
-			set_country_flag = sov_larp_tass_extra_posters
-			add_political_power = 50
-			custom_effect_tooltip = sov_larp_tass_extra_posters_tt
+			add_political_power = 100
+			add_war_support = 0.08
+			add_stability = 0.05
+			sov_larp_bop_shift_party_small = yes
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_tass_unlocked
+				set_country_flag = sov_larp_tass_extra_posters
+			}
+			custom_effect_tooltip = sov_larp_pravda_posters_tt
 		}
 	}
 
@@ -445,8 +556,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_orthodox_conciliation_idea
-			add_stability = 0.06
-			add_war_support = 0.06
+			add_stability = 0.10
+			add_war_support = 0.08
+			add_manpower = 150000
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -464,7 +579,17 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_militant_atheism_idea
-			add_political_power = 75
+			add_political_power = 100
+			add_tech_bonus = {
+				name = sov_larp_militant_atheism_league
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = industry
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -481,7 +606,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_peoples_democracies_idea
-			add_political_power = 75
+			add_political_power = 120
+			add_stability = 0.06
+			242 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -501,13 +634,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			209 = {
-				add_extra_state_shared_building_slots = 3
 				add_dynamic_modifier = { modifier = sov_larp_palace_of_soviets_state }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 			}
-			add_stability = 0.08
-			add_political_power = 100
-			country_event = { id = sov_larp.133 hours = 6 }
-			custom_effect_tooltip = sov_larp_133_event_tt
+			add_political_power = 150
+			add_stability = 0.12
+			add_war_support = 0.08
+			country_event = { id = sov_larp.134 days = 1 }
 		}
 	}
 
@@ -524,7 +659,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_smersh_idea
-			add_command_power = 25
+			add_political_power = 80
+			add_command_power = 35
+			army_experience = 25
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_recon = 0.06 tooltip = recon_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -541,8 +681,17 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_comecon_idea
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			219 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -558,10 +707,15 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_war_support = 0.08
-			army_experience = 40
+			add_political_power = 120
+			army_experience = 50
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.03 tooltip = coordination_bonus_tt }
 		}
 	}
 
@@ -577,10 +731,13 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 60
-			add_to_variable = { sov_partisan_readiness = 15 tooltip = sov_partisan_readiness_tt }
-			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
-			add_war_support = 0.05
+			add_manpower = 300000
+			add_war_support = 0.08
+			add_political_power = 80
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_conscription = 0.07 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
 		}
 	}
 
@@ -606,10 +763,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_victory_parade_idea
-			add_stability = 0.10
-			add_war_support = 0.10
-			country_event = { id = sov_larp.134 hours = 6 }
-			custom_effect_tooltip = sov_larp_134_event_tt
+			add_political_power = 250
+			add_stability = 0.15
+			add_war_support = 0.15
+			army_experience = 75
+			air_experience = 50
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -625,8 +788,13 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_war_support = 0.06
-			add_stability = 0.04
+			add_war_support = 0.10
+			add_stability = 0.06
+			add_manpower = 150000
+			add_political_power = 60
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -643,8 +811,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_komsomol_idea
+			add_manpower = 200000
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_infra_speed = 0.08 tooltip = production_speed_infrastructure_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -660,13 +834,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_stability = 0.04
+			add_stability = 0.06
+			add_manpower = 250000
 			add_tech_bonus = {
 				name = sov_larp_medicine_of_the_people
 				bonus = 1.0
 				uses = 2
 				category = support_tech
 			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
+			add_to_variable = { sov_larp_ra_conscription = 0.04 tooltip = conscription_factor_tt }
 		}
 	}
 
@@ -684,8 +862,9 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_research_slot = 1
+			add_stability = 0.04
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -701,14 +880,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_research = 0.04 tooltip = research_speed_factor_tt }
 			add_tech_bonus = {
 				name = sov_larp_learning_over_ideology
 				bonus = 1.0
 				uses = 2
+				category = industry
 				category = electronics
 			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
 		}
 	}
 
@@ -724,10 +906,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 45
+			add_command_power = 35
+			add_manpower = 200000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_xp = 0.10 tooltip = experience_gain_army_factor_tt }
-			add_to_variable = { sov_larp_ra_training = -0.05 tooltip = sov_larp_training_time_army_tt }
+			add_to_variable = { sov_larp_ra_training = -0.06 tooltip = sov_larp_training_time_army_tt }
+			add_to_variable = { sov_larp_ra_conscription = 0.04 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.06 tooltip = experience_gain_army_factor_tt }
 		}
 	}
 
@@ -743,7 +929,19 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_political_power = 60
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_command_power = 30
+			add_tech_bonus = {
+				name = sov_larp_narkomindel
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_pp = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.01 tooltip = research_speed_factor_tt }
 			custom_effect_tooltip = sov_larp_foreign_choice_tt
 		}
 	}
@@ -760,9 +958,19 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 30
-			air_experience = 25
-			add_command_power = 25
+			army_experience = 50
+			air_experience = 40
+			add_command_power = 40
+			add_tech_bonus = {
+				name = sov_larp_spain_advisors
+				bonus = 1.0
+				uses = 2
+				category = armor
+				category = air_equipment
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_xp = 0.07 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { sov_larp_ra_recon = 0.05 tooltip = recon_factor_tt }
 		}
 	}
 
@@ -778,10 +986,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = sov_larp_spanish_gold_idea
-				days = 365
+			add_ideas = sov_larp_spanish_gold_idea
+			add_political_power = 80
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_civ_speed = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
 		}
 	}
 
@@ -798,10 +1011,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 60
-			FRA = { add_opinion_modifier = { target = SOV modifier = large_increase } }
-			ENG = { add_opinion_modifier = { target = SOV modifier = large_increase } }
+			hidden_effect = { set_country_flag = sov_larp_collective_security_path }
+			add_political_power = 90
+			add_war_support = 0.06
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
 			sov_larp_raise_readiness_effect = yes
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_defence = 0.03 tooltip = army_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.02 tooltip = sov_larp_planning_speed_tt }
+			custom_effect_tooltip = sov_larp_collective_security_tt
 		}
 	}
 
@@ -817,13 +1036,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
+			add_political_power = 75
 			add_tech_bonus = {
 				name = sov_larp_franco_soviet_pact
 				bonus = 1.0
-				uses = 1
-				category = industry
+				uses = 2
+				category = armor
+				category = artillery
 			}
-			add_political_power = 40
+			223 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 600 }
 		}
 	}
 
@@ -839,9 +1065,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_war_support = 0.05
-			add_command_power = 25
+			add_war_support = 0.08
+			add_command_power = 35
+			army_experience = 30
+			if = {
+				limit = { country_exists = POL NOT = { has_war_with = POL } }
+				POL = { add_opinion_modifier = { target = ROOT modifier = sov_larp_collective_security_opinion } }
+			}
 			sov_larp_raise_readiness_effect = yes
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 120 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -858,10 +1093,23 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 50
-			ENG = { add_opinion_modifier = { target = SOV modifier = large_increase } }
-			country_event = { id = sov_larp.40 days = 2 }
-			custom_effect_tooltip = sov_larp_40_event_tt
+			add_political_power = 80
+			add_tech_bonus = {
+				name = sov_larp_tripartite_talks
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+				category = electronics
+			}
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = ENG NOT = { has_war_with = ENG } }
+				ENG = { country_event = { id = sov_larp.40 days = 1 } }
+				custom_effect_tooltip = sov_larp_40_event_tt
+			}
 		}
 	}
 
@@ -877,9 +1125,17 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_war_support = 0.08
-			sov_larp_raise_readiness_effect = yes
-			add_ideas = sov_larp_lend_lease_idea
+			if = {
+				limit = { country_exists = GER NOT = { has_war_with = GER } }
+				create_wargoal = { type = topple_government target = GER }
+			}
+			add_war_support = 0.10
+			add_command_power = 50
+			army_experience = 40
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -896,8 +1152,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_political_power = 75
-			GER = { add_opinion_modifier = { target = SOV modifier = medium_increase } }
+			add_political_power = 100
+			add_war_support = 0.05
+			GER = { add_opinion_modifier = { target = ROOT modifier = sov_larp_trade_partner } }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_civ_speed = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.01 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -913,13 +1173,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			GER = { add_opinion_modifier = { target = ROOT modifier = sov_larp_trade_partner } }
+			add_political_power = 60
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			add_tech_bonus = {
 				name = sov_larp_ger_sov_trade_agreement
 				bonus = 1.0
 				uses = 2
 				category = industry
 			}
-			add_political_power = 35
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -935,12 +1202,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			209 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			add_tech_bonus = {
+				name = sov_larp_ger_ind_cooperation
+				bonus = 1.25
+				uses = 2
+				category = industry
+				category = armor
+			}
+			313 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -961,8 +1236,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			sov_larp_sign_pact_effect = yes
-			add_political_power = 50
+			add_political_power = 100
+			add_fuel = 120000
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			if = {
+				limit = { GER = { has_completed_focus = GER_molotov_ribbentrop_pact } }
+				sov_larp_sign_pact_effect = yes
+			}
+			else = {
+				GER = { country_event = { id = sov_larp.30 days = 1 } }
+				custom_effect_tooltip = sov_larp_30_event_tt
+			}
 		}
 	}
 
@@ -978,9 +1263,29 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 50
-			add_war_support = 0.04
-			set_country_flag = sov_larp_secret_protocol_signed
+			add_political_power = 80
+			add_command_power = 40
+			army_experience = 30
+			sov_larp_raise_readiness_effect = yes
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 150 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.03 tooltip = sov_larp_planning_speed_tt }
+			custom_effect_tooltip = sov_larp_secret_protocol_tt
+			hidden_effect = {
+				set_country_flag = sov_larp_secret_protocol_signed
+				if = { limit = { 3 = { is_owned_by = POL } } 3 = { add_claim_by = SOV } }
+				if = { limit = { 21 = { is_owned_by = POL } } 21 = { add_claim_by = SOV } }
+				if = { limit = { 24 = { is_owned_by = POL } } 24 = { add_claim_by = SOV } }
+				if = { limit = { 45 = { is_owned_by = POL } } 45 = { add_claim_by = SOV } }
+				if = { limit = { 46 = { is_owned_by = POL } } 46 = { add_claim_by = SOV } }
+				if = { limit = { 48 = { is_owned_by = POL } } 48 = { add_claim_by = SOV } }
+				if = { limit = { 63 = { is_owned_by = POL } } 63 = { add_claim_by = SOV } }
+				if = { limit = { 89 = { is_owned_by = POL } } 89 = { add_claim_by = SOV } }
+				if = { limit = { 454 = { is_owned_by = POL } } 454 = { add_claim_by = SOV } }
+				if = { limit = { 455 = { is_owned_by = POL } } 455 = { add_claim_by = SOV } }
+				if = { limit = { 456 = { is_owned_by = POL } } 456 = { add_claim_by = SOV } }
+			}
 		}
 	}
 
@@ -996,9 +1301,26 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 35
-			add_command_power = 20
-			country_event = { id = sov_larp.37 days = 2 }
+			if = {
+				limit = { 127 = { is_owned_by = DMZ } }
+				127 = {
+					transfer_state_to = SOV
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 103 = { is_owned_by = DMZ } }
+				103 = {
+					transfer_state_to = SOV
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			add_named_threat = { threat = 2 name = sov_larp_baltic_bases }
+			add_political_power = 50
+			custom_effect_tooltip = sov_larp_baltic_bases_tt
 		}
 	}
 
@@ -1014,10 +1336,15 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 50
-			add_war_support = 0.04
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_civ_speed = 0.04 tooltip = production_speed_industrial_complex_factor_tt }
+			add_political_power = 75
+			add_manpower = 100000
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			country_event = { id = sov_larp.37 days = 1 }
+			custom_effect_tooltip = sov_larp_37_event_tt
 		}
 	}
 
@@ -1029,15 +1356,24 @@ focus_tree = {
 		cost = 14
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = sov_larp_secret_protocol focus = sov_larp_honor_the_guarantees }
-		available = {
-			country_exists = FIN
-		}
 		ai_will_do = {
 			factor = 5
 		}
 		completion_reward = {
-			FIN = { country_event = { id = sov_larp.20 days = 2 } }
-			custom_effect_tooltip = sov_larp_20_event_tt
+			army_experience = 25
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 350 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_finnish_demands
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			if = {
+				limit = { country_exists = FIN NOT = { has_war_with = FIN } 2 = { is_owned_by = FIN } }
+				FIN = { country_event = { id = sov_larp.20 days = 1 } }
+				custom_effect_tooltip = sov_larp_20_event_tt
+			}
 		}
 	}
 
@@ -1054,12 +1390,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			160 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = air_base level = 3 instant_build = yes }
 				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				add_resource = { type = steel amount = 20 }
 			}
-			55 = {
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_winter = -0.05 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_cold_acclim = 0.10 tooltip = acclimatization_cold_climate_gain_factor_tt }
 		}
 	}
 
@@ -1075,13 +1415,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 50
-			add_war_support = 0.04
-			add_state_claim = 89
-			add_state_claim = 455
-			add_state_claim = 456
-			add_state_claim = 21
-			add_state_claim = 46
+			if = {
+				limit = { country_exists = POL NOT = { has_war_with = POL } }
+				create_wargoal = {
+					type = take_state_focus
+					target = POL
+					generator = { 3 21 24 45 46 48 63 89 454 455 456 }
+				}
+			}
+			add_war_support = 0.06
+			army_experience = 30
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 120 producer = SOV }
+			custom_effect_tooltip = sov_larp_poland_invasion_tt
 		}
 	}
 
@@ -1099,9 +1445,17 @@ focus_tree = {
 		}
 		completion_reward = {
 			218 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
+			263 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 250 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 45 producer = SOV }
 		}
 	}
 
@@ -1119,13 +1473,18 @@ focus_tree = {
 		}
 		completion_reward = {
 			242 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				add_building_construction = { type = air_base level = 2 instant_build = yes }
 			}
 			219 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				add_building_construction = { type = air_base level = 2 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_infra_speed = 0.12 tooltip = production_speed_infrastructure_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.03 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1137,15 +1496,22 @@ focus_tree = {
 		cost = 14
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = sov_larp_secret_protocol focus = sov_larp_honor_the_guarantees }
-		available = {
-			country_exists = ROM
-		}
 		ai_will_do = {
 			factor = 5
 		}
 		completion_reward = {
-			ROM = { country_event = { id = sov_larp.35 days = 2 } }
-			custom_effect_tooltip = sov_larp_35_event_tt
+			add_political_power = 60
+			add_war_support = 0.06
+			add_fuel = 100000
+			237 = {
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = ROM NOT = { has_war_with = ROM } 162 = { is_owned_by = ROM } }
+				ROM = { country_event = { id = sov_larp.35 days = 1 } }
+				custom_effect_tooltip = sov_larp_35_event_tt
+			}
 		}
 	}
 
@@ -1161,11 +1527,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_stalin_line_unlocked
-			set_country_flag = sov_larp_molotov_line_unlocked
 			sov_larp_raise_readiness_effect = yes
+			add_command_power = 40
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+			add_to_variable = { sov_larp_plan_bunker_speed = 0.20 tooltip = production_speed_bunker_factor_tt }
+			add_to_variable = { sov_larp_plan_rail_speed = 0.09 tooltip = production_speed_rail_way_factor_tt }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_stalin_line_unlocked
+				set_country_flag = sov_larp_molotov_line_unlocked
+			}
 		}
 	}
 
@@ -1182,10 +1555,21 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_stalin_line_unlocked
-			242 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } } }
-			219 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } } }
-			243 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } } }
+			242 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			219 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			243 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in_speed = 0.15 tooltip = dig_in_speed_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_stalin_line_unlocked }
 		}
 	}
 
@@ -1202,10 +1586,20 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_molotov_line_unlocked
+			55 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			242 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
+			237 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
-			add_to_variable = { sov_larp_ra_dig_in_speed = 0.10 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_molotov_line_unlocked }
 		}
 	}
 
@@ -1220,9 +1614,14 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
-			add_to_variable = { sov_larp_plan_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
 			activate_mission = sov_larp_mission_quota_civ
 		}
 	}
@@ -1239,9 +1638,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			add_political_power = 60
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_line_change = 0.10 tooltip = line_change_production_efficiency_factor_tt }
-			add_to_variable = { sov_larp_plan_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_line_change = 0.07 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -1257,12 +1662,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			209 = {
+			220 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.03 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1278,9 +1686,19 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_national_specialists
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+			313 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.04 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { sov_larp_plan_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1296,9 +1714,18 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			218 = {
+				add_resource = { type = steel amount = 24 }
+				add_resource = { type = aluminium amount = 16 }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			263 = {
+				add_resource = { type = chromium amount = 18 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_resources = 0.08 tooltip = local_resources_factor_tt }
-			add_to_variable = { sov_larp_plan_infra_speed = 0.08 tooltip = production_speed_infrastructure_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
+			add_to_variable = { sov_larp_plan_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
 		}
 	}
 
@@ -1314,9 +1741,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_stability = 0.06
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
-			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 		}
 	}
 
@@ -1333,9 +1765,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_political_power = 90
+			219 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_consumer = -0.04 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { sov_larp_plan_resources = 0.06 tooltip = local_resources_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.04 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1352,16 +1789,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			209 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
 			add_tech_bonus = {
 				name = sov_larp_foreign_concessions
 				bonus = 1.0
 				uses = 2
 				category = industry
+				category = electronics
 			}
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
 		}
 	}
 
@@ -1378,13 +1819,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			219 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			242 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 		}
 	}
 
@@ -1402,10 +1846,16 @@ focus_tree = {
 		completion_reward = {
 			271 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			223 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_conversion = -0.20 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { sov_larp_plan_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { sov_larp_plan_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
 		}
 	}
 
@@ -1422,10 +1872,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			218 = {
-				add_resource = { type = steel amount = 48 }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 36 }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -1443,12 +1897,16 @@ focus_tree = {
 		completion_reward = {
 			300 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
 			}
 			276 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -1465,9 +1923,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			15 = {
-				add_resource = { type = oil amount = 40 }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+				add_resource = { type = oil amount = 50 }
 			}
+			add_fuel = 180000
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_resources = 0.03 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1484,9 +1947,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_stability = 0.06
+			add_stability = 0.10
+			add_war_support = 0.06
+			add_manpower = 150000
+			add_political_power = 75
+			sov_larp_paranoia_down_10_effect = yes
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1503,8 +1971,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			300 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_consumer = -0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -1521,7 +1998,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_research_slot = 1
-			add_political_power = 40
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -1538,9 +2018,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			220 = {
-				add_resource = { type = steel amount = 36 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 40 }
+			}
+			231 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -1558,10 +2044,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			55 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 			}
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 400 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 750 }
 		}
 	}
 
@@ -1577,12 +2065,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_evacuation_plans_prepared
-			set_country_flag = sov_larp_trans_ural_lift_unlocked
-			add_to_variable = { sov_larp_evac_efficiency = 0.15 }
-			clamp_variable = { var = sov_larp_evac_efficiency max = 0.95 }
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 60 producer = SOV }
-			custom_effect_tooltip = sov_larp_trans_ural_lift_unlock_tt
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 90 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 200 producer = SOV }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_rail_speed = 0.11 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { sov_larp_plan_repair = 0.08 tooltip = industry_repair_factor_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_evacuation_plans_prepared
+				set_country_flag = sov_larp_trans_ural_lift_unlocked
+			}
+			custom_effect_tooltip = sov_larp_evac_council_tt
 		}
 	}
 
@@ -1600,9 +2092,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			263 = {
-				add_resource = { type = aluminium amount = 36 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = aluminium amount = 42 }
+			}
+			217 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_resource = { type = aluminium amount = 24 }
 			}
 		}
 	}
@@ -1621,9 +2118,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			218 = {
-				add_resource = { type = steel amount = 24 }
-				add_resource = { type = chromium amount = 20 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 32 }
+				add_resource = { type = chromium amount = 24 }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_resources = 0.04 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -1641,8 +2143,12 @@ focus_tree = {
 		completion_reward = {
 			336 = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
+			add_stability = 0.05
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1659,8 +2165,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_stakhanovite_idea
+			add_political_power = 60
+			220 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1679,18 +2191,14 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = sov_larp_narrow_research
-				bonus = 1.0
-				ahead_reduction = 1.0
+				bonus = 1.5
 				uses = 2
 				category = armor
-			}
-			add_tech_bonus = {
-				name = sov_larp_narrow_research
-				bonus = 1.0
-				ahead_reduction = 1.0
-				uses = 1
 				category = artillery
 			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.60 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -1707,8 +2215,19 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_tech_bonus = {
+				name = sov_larp_broad_research
+				bonus = 1.0
+				uses = 3
+				category = industry
+				category = electronics
+				category = support_tech
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.40 }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.40 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_research = 0.07 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1726,10 +2245,17 @@ focus_tree = {
 		}
 		completion_reward = {
 			223 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = land_facility level = 1 instant_build = yes }
 			}
-			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 450 }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 900 }
+			add_tech_bonus = {
+				name = sov_larp_kharkov_tank_works
+				bonus = 1.0
+				uses = 1
+				category = cat_medium_armor
+			}
 		}
 	}
 
@@ -1745,12 +2271,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_east_path
-			218 = { add_extra_state_shared_building_slots = 4 }
-			263 = { add_extra_state_shared_building_slots = 4 }
-			217 = { add_extra_state_shared_building_slots = 4 }
+			218 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			263 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 75 producer = SOV }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_rail_speed = 0.10 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_east_path }
+			custom_effect_tooltip = sov_larp_east_path_tt
 		}
 	}
 
@@ -1767,8 +2301,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			218 = { add_resource = { type = oil amount = 36 } }
-			300 = { add_resource = { type = oil amount = 18 } }
+			217 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				add_resource = { type = oil amount = 45 }
+			}
+			300 = {
+				add_resource = { type = oil amount = 25 }
+			}
+			add_fuel = 150000
 		}
 	}
 
@@ -1786,10 +2328,19 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = sov_larp_popovs_radio_legacy
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = electronics
 			}
+			209 = {
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			219 = {
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_coordination = 0.02 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_recon = 0.05 tooltip = recon_factor_tt }
 		}
 	}
 
@@ -1806,9 +2357,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			300 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { sov_larp_plan_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 			activate_mission = sov_larp_mission_quota_mil
 		}
 	}
@@ -1827,10 +2388,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			sov_trans_ural_rail_upgrade_effect = yes
-			add_to_variable = { sov_larp_evac_efficiency = 0.10 }
-			clamp_variable = { var = sov_larp_evac_efficiency max = 0.95 }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 120 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { sov_larp_plan_rail_speed = 0.11 tooltip = production_speed_rail_way_factor_tt }
 			add_to_variable = { sov_larp_plan_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
 		}
 	}
@@ -1848,9 +2409,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			313 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_pc_mechanical_engineering
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_eff_gain = 0.10 tooltip = production_factory_efficiency_gain_factor_tt }
-			add_to_variable = { sov_larp_plan_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_start = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
 		}
 	}
 
@@ -1867,12 +2438,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			209 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			218 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			168 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
 		}
 	}
 
@@ -1889,12 +2466,20 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			300 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -1910,13 +2495,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
-			add_tech_bonus = {
-				name = sov_larp_trans_volga_logistics
-				bonus = 1.0
-				uses = 1
-				category = train_tech
+			add_ideas = sov_larp_kaganovich_rails_idea
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 100 producer = SOV }
+			if = {
+				limit = { 271 = { is_controlled_by = ROOT } 276 = { is_controlled_by = ROOT } }
+				build_railway = { level = 4 start_province = 13216 target_province = 12051 }
 			}
+			if = {
+				limit = { 276 = { is_controlled_by = ROOT } 300 = { is_controlled_by = ROOT } }
+				build_railway = { level = 4 start_province = 12051 target_province = 11357 }
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -1933,14 +2523,20 @@ focus_tree = {
 		}
 		completion_reward = {
 			336 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = synthetic_refinery level = 3 instant_build = yes }
+				add_resource = { type = rubber amount = 24 }
+			}
+			272 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
 				add_resource = { type = rubber amount = 16 }
 			}
-			217 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
-				add_resource = { type = rubber amount = 16 }
+			add_tech_bonus = {
+				name = sov_larp_synthetic_rubber
+				bonus = 1.0
+				uses = 1
+				category = industry
 			}
 		}
 	}
@@ -1959,6 +2555,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_work_smarter_idea
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_line_change = 0.09 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.01 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -1976,6 +2576,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_work_harder_idea
+			263 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -1991,8 +2598,14 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_assembly_mode_unlocked
 			add_ideas = sov_larp_asm_mass_idea
+			300 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			hidden_effect = { set_country_flag = sov_larp_assembly_mode_unlocked }
 			custom_effect_tooltip = sov_larp_assembly_mode_unlock_tt
 		}
 	}
@@ -2010,6 +2623,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_voznesensky_plan_idea
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_resources = 0.03 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -2027,10 +2648,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			300 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = air_base level = 3 instant_build = yes }
+				add_building_construction = { type = air_facility level = 1 instant_build = yes }
 			}
-			mio:sov_larp_ilyushin_organization = { add_mio_funds = 450 }
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 900 }
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 100 producer = SOV }
 		}
 	}
 
@@ -2046,9 +2670,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			231 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			276 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
-			add_to_variable = { sov_larp_plan_repair = 0.15 tooltip = industry_repair_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -2065,6 +2699,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_women_industry_idea
+			add_manpower = 300000
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_gain = 0.04 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -2082,9 +2724,11 @@ focus_tree = {
 		completion_reward = {
 			218 = {
 				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1000 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
 		}
 	}
 
@@ -2101,10 +2745,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			263 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 32 }
 			}
-			mio:sov_larp_grabin_organization = { add_mio_funds = 450 }
+			mio:sov_larp_grabin_organization = { add_mio_funds = 900 }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 200 producer = SOV }
 		}
 	}
 
@@ -2120,9 +2767,17 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			218 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			263 = {
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_air_dmg = -0.30 tooltip = industry_air_damage_factor_tt }
-			add_to_variable = { sov_larp_plan_repair = 0.15 tooltip = industry_repair_factor_tt }
+			add_to_variable = { sov_larp_plan_air_dmg = -0.25 tooltip = industry_air_damage_factor_tt }
+			add_to_variable = { sov_larp_plan_repair = 0.11 tooltip = industry_repair_factor_tt }
 		}
 	}
 
@@ -2141,12 +2796,16 @@ focus_tree = {
 		completion_reward = {
 			218 = {
 				add_dynamic_modifier = { modifier = sov_larp_tankograd_hub }
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_resource = { type = steel amount = 30 }
 			}
-			263 = { add_dynamic_modifier = { modifier = sov_larp_tankograd_hub } }
-			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 500 }
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1200 }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 1200 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -2163,13 +2822,15 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 2500 producer = SOV }
-			add_tech_bonus = {
-				name = sov_larp_standardize_zis_gaz
-				bonus = 1.0
-				uses = 2
-				category = motorized_equipment
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
+			336 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_eff_start = 0.06 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_line_change = 0.09 tooltip = line_change_production_efficiency_factor_tt }
 		}
 	}
 
@@ -2185,9 +2846,20 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			209 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			219 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.10 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { sov_larp_plan_buildings_speed = 0.10 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_repair = 0.13 tooltip = industry_repair_factor_tt }
 			activate_mission = sov_larp_mission_quota_total_war
 		}
 	}
@@ -2204,12 +2876,16 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			217 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 7806 }
+			add_tech_bonus = {
+				name = sov_larp_closed_cities_network
+				bonus = 1.5
+				uses = 2
+				category = electronics
+				category = industry
 			}
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.75 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -2225,8 +2901,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			300 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_automated_assembly_lines
+				bonus = 1.5
+				uses = 2
+				category = industry
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_eff_cap = 0.12 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -2244,14 +2931,18 @@ focus_tree = {
 		completion_reward = {
 			263 = {
 				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 30 }
+				add_resource = { type = aluminium amount = 24 }
 			}
-			217 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			218 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_resources = 0.05 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -2267,11 +2958,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_nuclear
-				value = 1.0
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = nuclear_facility level = 1 instant_build = yes }
 			}
-			custom_effect_tooltip = sov_larp_atomic_sp_unlock_tt
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+			add_tech_bonus = {
+				name = sov_larp_laboratory_no_2
+				bonus = 1.5
+				uses = 2
+				category = electronics
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.02 tooltip = research_speed_factor_tt }
 		}
 	}
 
@@ -2287,15 +2986,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_air
-				value = 1.0
+			300 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = rocket_site level = 2 instant_build = yes }
 			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.85 }
 			add_tech_bonus = {
 				name = sov_larp_okb1_rocketry_complex
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = jet_technology
+				category = electronics
 			}
 		}
 	}
@@ -2313,12 +3015,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_nuclear
-				value = 0.75
+			218 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = chromium amount = 24 }
+				add_resource = { type = tungsten amount = 24 }
 			}
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_resources = 0.08 tooltip = local_resources_factor_tt }
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+			add_tech_bonus = {
+				name = sov_larp_uranium_mines
+				bonus = 1.5
+				uses = 1
+				category = industry
+			}
 		}
 	}
 
@@ -2333,11 +3042,13 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			army_experience = 35
-			sov_larp_bop_shift_stavka_small = yes
+			army_experience = 50
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.04 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_xp = 0.08 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.03 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.07 tooltip = experience_gain_army_factor_tt }
 		}
 	}
 
@@ -2353,10 +3064,13 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_command_power = 30
+			army_experience = 40
+			add_command_power = 45
+			sov_larp_bop_shift_stavka_small = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_planning = 0.08 tooltip = sov_larp_planning_speed_tt }
-			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.04 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.04 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_cp = 0.08 tooltip = command_power_gain_mult_tt }
 		}
 	}
 
@@ -2372,9 +3086,13 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 35
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_attack = 0.03 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_defence = 0.04 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -2390,13 +3108,13 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			army_experience = 30
-			add_doctrine_cost_reduction = {
-				name = sov_larp_pu36_field_manual
-				cost_reduction = 0.5
-				uses = 2
-				category = land_doctrine
-			}
+			army_experience = 55
+			add_command_power = 40
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.02 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.02 tooltip = army_speed_factor_tt }
 		}
 	}
 
@@ -2413,12 +3131,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			209 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = land_facility level = 1 instant_build = yes province = 6733 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = land_facility level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			set_country_flag = sov_larp_kubinka_unlocked
-			country_event = { id = sov_larp.130 days = 3 }
-			custom_effect_tooltip = sov_larp_130_event_tt
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			add_tech_bonus = {
+				name = sov_larp_kubinka_proving_grounds
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			hidden_effect = { set_country_flag = sov_larp_kubinka_unlocked }
+			custom_effect_tooltip = sov_larp_kubinka_unlock_tt
 		}
 	}
 
@@ -2434,13 +3159,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			mio:sov_larp_grabin_organization = { add_mio_funds = 400 }
+			army_experience = 35
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_artillery_directorate
 				bonus = 1.0
 				uses = 2
 				category = artillery
 			}
+			mio:sov_larp_grabin_organization = { add_mio_funds = 750 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.03 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
@@ -2456,9 +3185,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			army_experience = 45
+			add_command_power = 40
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_leader_cost = -0.15 tooltip = army_leader_cost_factor_tt }
-			add_to_variable = { sov_larp_ra_xp = 0.10 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.04 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.04 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_xp = 0.07 tooltip = experience_gain_army_factor_tt }
 		}
 	}
 
@@ -2474,9 +3207,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_command_power = 50
+			army_experience = 30
+			add_war_support = 0.05
+			sov_larp_bop_shift_stavka_small = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.04 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_org_regain = 0.06 tooltip = army_org_regain_tt }
+			add_to_variable = { sov_larp_ra_leader_cost = -0.13 tooltip = army_leader_cost_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.02 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -2493,6 +3231,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_officer_standards_idea
+			army_experience = 35
+			add_command_power = 30
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_training = -0.05 tooltip = sov_larp_training_time_army_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.06 tooltip = experience_loss_factor_tt }
 		}
 	}
 
@@ -2509,14 +3252,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			313 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			168 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 450 }
+			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 900 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = SOV }
 		}
 	}
 
@@ -2534,12 +3278,14 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = sov_larp_svt_semi_auto_rifles
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = infantry_weapons
 			}
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4500 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
 			add_to_variable = { sov_larp_ra_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -2555,9 +3301,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 350 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 220 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 450 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_regimental_mortar_units
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.02 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
@@ -2573,14 +3327,19 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 40
-			air_experience = 25
-			add_doctrine_cost_reduction = {
+			army_experience = 50
+			air_experience = 35
+			add_command_power = 35
+			add_tech_bonus = {
 				name = sov_larp_lessons_of_spain
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
+				bonus = 1.0
+				uses = 2
+				category = armor
+				category = infantry_weapons
 			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.02 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.02 tooltip = coordination_bonus_tt }
 		}
 	}
 
@@ -2596,9 +3355,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			army_experience = 50
+			add_command_power = 40
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_coordination = 0.08 tooltip = coordination_bonus_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.04 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.03 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -2614,14 +3377,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = light_tank_bt7_chassis amount = 180 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_voroshilov_bt_corps
-				bonus = 1.0
+				bonus = 1.25
 				uses = 2
 				category = cat_light_armor
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.03 tooltip = army_speed_factor_tt }
 		}
 	}
 
@@ -2637,13 +3402,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = SOV }
+			add_equipment_to_stockpile = { type = light_tank_t26_chassis amount = 150 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_mechanised_corps
-				bonus = 1.0
+				bonus = 1.25
 				uses = 2
+				category = motorized_equipment
 				category = cat_mechanized_equipment
 			}
-			army_experience = 25
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_org_loss_move = -0.06 tooltip = sov_larp_org_loss_when_moving_tt }
 		}
 	}
 
@@ -2659,10 +3429,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 350 }
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 350 }
+			276 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_grabin_organization = { add_mio_funds = 750 }
+			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 750 }
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.04 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -2678,9 +3453,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			mio:sov_larp_grabin_organization = { add_mio_funds = 500 }
+			263 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_grabin_organization = { add_mio_funds = 1000 }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 300 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
 		}
 	}
 
@@ -2696,14 +3477,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 120 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_single_purpose_artillery
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = artillery
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -2719,10 +3502,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			242 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
+			219 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
+			55 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
-			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
 		}
 	}
 
@@ -2740,10 +3531,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			sov_larp_bop_shift_party_small = yes
+			add_political_power = 90
+			add_war_support = 0.06
+			sov_larp_bop_shift_party_medium = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_morale = 0.08 tooltip = army_morale_factor_tt }
-			add_to_variable = { sov_larp_ra_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.04 tooltip = army_morale_factor_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
 		}
 	}
 
@@ -2761,10 +3555,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			sov_larp_bop_shift_stavka_small = yes
+			army_experience = 45
+			add_command_power = 50
+			sov_larp_bop_shift_stavka_medium = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.06 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_max_planning = 0.08 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.04 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.05 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_org_regain = 0.06 tooltip = army_org_regain_tt }
 		}
 	}
 
@@ -2781,6 +3578,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_positive_heroism_idea
+			add_war_support = 0.06
+			add_manpower = 150000
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -2797,10 +3599,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 7500 producer = SOV }
+			313 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 800 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.04 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_attack = 0.05 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -2817,14 +3624,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 300 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_ptrd_antitank_rifles
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = cat_anti_tank
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.03 tooltip = army_defence_factor_tt }
 		}
 	}
 
@@ -2841,6 +3650,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_simplify_schematics_idea
+			168 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_eff_start = 0.06 tooltip = production_factory_start_efficiency_factor_tt }
 		}
 	}
 
@@ -2857,10 +3673,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 45
+			army_experience = 60
+			add_command_power = 45
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_vet_losses = -0.10 tooltip = experience_loss_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_winter = -0.08 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.03 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -2876,9 +3695,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			sov_spawn_ski_brigade_effect = yes
+			add_tech_bonus = {
+				name = sov_larp_ski_brigades_winter
+				bonus = 1.5
+				uses = 1
+				category = infantry_weapons
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_winter = -0.25 tooltip = winter_attrition_factor_tt }
-			add_to_variable = { sov_larp_ra_speed = 0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_winter = -0.08 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_cold_acclim = 0.16 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { sov_larp_ra_sf_cap = 0.07 tooltip = special_forces_cap_tt }
 		}
 	}
 
@@ -2896,7 +3723,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_morozov_school_idea
-			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 400 }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 1000 }
+			223 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_morozov_kharkov_school
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = cat_medium_armor
+			}
+			country_event = { id = sov_larp.130 days = 1 }
 		}
 	}
 
@@ -2912,13 +3751,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			army_experience = 40
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 250 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_gun_caliber_debate
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = cat_anti_tank
+				category = artillery
 			}
-			army_experience = 25
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.02 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
@@ -2936,7 +3780,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_kotin_okmo_idea
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 400 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1000 }
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_kotin_okmo_school
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = cat_heavy_armor
+			}
+			country_event = { id = sov_larp.131 days = 1 }
 		}
 	}
 
@@ -2952,9 +3808,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 220 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 180 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_dual_purpose_artillery
+				bonus = 1.25
+				uses = 2
+				category = artillery
+				category = cat_anti_tank
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_art_defence = 0.05 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_art_defence = 0.07 tooltip = army_artillery_defence_factor_tt }
 		}
 	}
 
@@ -2971,9 +3835,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			add_tech_bonus = {
+				name = sov_larp_sound_flash_ranging
+				bonus = 1.5
+				uses = 2
+				category = support_tech
+				category = artillery
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_recon = 0.12 tooltip = recon_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_recon = 0.07 tooltip = recon_factor_tt }
 		}
 	}
 
@@ -2990,14 +3862,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_amphibious_river_crossings
-				bonus = 1.0
-				uses = 1
-				technology = bridging_columns_technology
+				bonus = 1.5
+				uses = 2
+				category = support_tech
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_river = -0.10 tooltip = sov_larp_river_crossing_tt }
+			add_to_variable = { sov_larp_ra_river = -0.09 tooltip = sov_larp_river_crossing_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3014,9 +3888,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			sov_spawn_guards_rifle_corps_effect = yes
+			army_experience = 45
+			add_war_support = 0.06
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_sf_cap = 0.10 tooltip = special_forces_cap_tt }
-			add_to_variable = { sov_larp_ra_attack = 0.04 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.04 tooltip = army_defence_factor_tt }
 		}
 	}
 
@@ -3032,14 +3910,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 700 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_assault_pioneers_shisbr
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
 				category = support_tech
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_sf_cap = 0.08 tooltip = special_forces_cap_tt }
 		}
 	}
 
@@ -3056,9 +3937,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			army_experience = 40
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_defence = 0.05 tooltip = army_defence_factor_tt }
 			add_to_variable = { sov_larp_ra_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3075,9 +3959,11 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_cold_acclim = 0.40 tooltip = acclimatization_cold_climate_gain_factor_tt }
-			add_to_variable = { sov_larp_ra_winter = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_winter = -0.12 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_cold_acclim = 0.19 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { sov_larp_ra_out_of_supply = -0.06 tooltip = out_of_supply_factor_tt }
 		}
 	}
 
@@ -3093,9 +3979,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_signal_radio_corps
+				bonus = 1.5
+				uses = 2
+				category = support_tech
+				category = electronics
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_coordination = 0.08 tooltip = coordination_bonus_tt }
-			add_to_variable = { sov_larp_ra_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.04 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.03 tooltip = coordination_bonus_tt }
 		}
 	}
 
@@ -3112,16 +4006,21 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			223 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 1000 }
 			add_tech_bonus = {
 				name = sov_larp_t34_program
-				bonus = 1.5
-				ahead_reduction = 1.0
+				bonus = 2.0
+				ahead_reduction = 1.5
 				uses = 2
-				technology = sov_medium_tank_t34_57_chassis_technology
-				technology = sov_t34_turret_refit_technology
-				technology = sov_t34_armor_refit_technology
+				category = cat_medium_armor
 			}
-			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
 		}
 	}
 
@@ -3137,10 +4036,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			add_tech_bonus = {
+				name = sov_larp_tank_crew_intercoms
+				bonus = 1.5
+				uses = 1
+				category = electronics
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_defence = 0.05 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_coordination = 0.03 tooltip = coordination_bonus_tt }
 		}
 	}
 
@@ -3157,16 +4063,21 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			55 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1000 }
 			add_tech_bonus = {
 				name = sov_larp_kv_program
-				bonus = 1.5
-				ahead_reduction = 1.0
+				bonus = 2.0
+				ahead_reduction = 1.5
 				uses = 2
-				technology = sov_heavy_tank_kv1_chassis_technology
-				technology = sov_kv1_armor_refit_technology
-				technology = sov_heavy_tank_kv2_chassis_technology
+				category = cat_heavy_armor
 			}
-			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3183,15 +4094,21 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
+			add_equipment_to_stockpile = { type = motorised_rocket_artillery_1_equipment amount = 180 producer = SOV }
+			272 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			add_tech_bonus = {
 				name = sov_larp_katyusha
-				bonus = 1.5
+				bonus = 2.0
+				ahead_reduction = 1.5
 				uses = 2
 				category = artillery
 			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3208,9 +4125,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 300 producer = SOV }
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 100 producer = SOV }
+			mio:sov_larp_grabin_organization = { add_mio_funds = 900 }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3226,10 +4146,13 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			sov_larp_bop_shift_stavka_medium = yes
+			army_experience = 60
+			add_command_power = 60
+			sov_larp_bop_shift_stavka_large = yes
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_max_planning = 0.10 tooltip = sov_larp_max_planning_tt }
-			add_to_variable = { sov_larp_ra_planning = 0.10 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.06 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.06 tooltip = sov_larp_max_planning_tt }
+			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
 		}
 	}
 
@@ -3246,9 +4169,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 650 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_motorized_rifle_divisions
+				bonus = 1.5
+				uses = 2
+				category = motorized_equipment
+				category = cat_mechanized_equipment
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_org_loss_move = -0.08 tooltip = sov_larp_org_loss_when_moving_tt }
+			add_to_variable = { sov_larp_ra_inf_attack = 0.03 tooltip = army_infantry_attack_factor_tt }
 		}
 	}
 
@@ -3266,8 +4198,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_maskirovka_idea
-			set_country_flag = sov_larp_maskirovka_boosted
-			custom_effect_tooltip = sov_larp_maskirovka_desk_boost_tt
+			army_experience = 40
+			add_command_power = 35
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_recon = 0.07 tooltip = recon_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.04 tooltip = sov_larp_planning_speed_tt }
+			hidden_effect = { set_country_flag = sov_larp_maskirovka_boosted }
+			custom_effect_tooltip = sov_larp_maskirovka_boost_tt
 		}
 	}
 
@@ -3283,9 +4220,17 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_motorized_logistics
+				bonus = 1.5
+				uses = 1
+				category = support_tech
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_supply = -0.10 tooltip = supply_consumption_factor_tt }
-			add_to_variable = { sov_larp_ra_out_of_supply = -0.15 tooltip = out_of_supply_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { sov_larp_ra_out_of_supply = -0.07 tooltip = out_of_supply_factor_tt }
 		}
 	}
 
@@ -3302,10 +4247,15 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			country_event = { id = sov_larp.131 days = 2 }
-			custom_effect_tooltip = sov_larp_131_event_tt
-			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_defence = 0.06 tooltip = army_armor_defence_factor_tt }
+			218 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 900 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 900 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_equip_conv = 0.20 tooltip = equipment_conversion_speed_tt }
 		}
 	}
 
@@ -3323,6 +4273,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_zveroboy_spg_idea
+			263 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_zveroboy_assault_guns
+				bonus = 1.5
+				uses = 2
+				category = cat_heavy_armor
+				category = cat_anti_tank
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
 		}
 	}
 
@@ -3341,7 +4304,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_doc_deep_operation_idea
-			army_experience = 40
+			army_experience = 65
+			add_command_power = 50
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_org_loss_move = -0.08 tooltip = sov_larp_org_loss_when_moving_tt }
 		}
 	}
 
@@ -3360,7 +4329,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_doc_artillery_offensive_idea
-			army_experience = 40
+			army_experience = 65
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 350 producer = SOV }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_defence = 0.09 tooltip = army_artillery_defence_factor_tt }
 		}
 	}
 
@@ -3379,7 +4354,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_doc_shock_armies_idea
-			army_experience = 40
+			army_experience = 65
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
 		}
 	}
 
@@ -3396,6 +4378,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_shock_tank_corps_idea
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -3411,9 +4398,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			sov_spawn_guards_tank_corps_effect = yes
+			army_experience = 50
+			add_command_power = 40
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
 		}
 	}
 
@@ -3429,14 +4419,15 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_breakthrough_progress = { specialization = specialization_land value = 0.5 }
 			add_tech_bonus = {
 				name = sov_larp_assault_rifle_trials
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 1
+				bonus = 2.0
+				ahead_reduction = 1.5
+				uses = 2
 				category = infantry_weapons
 			}
+			mio:sov_larp_tula_izhevsk_organization = { add_mio_funds = 900 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
 			add_to_variable = { sov_larp_ra_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
 		}
@@ -3455,6 +4446,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_field_blood_plasma_idea
+			add_manpower = 250000
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
+			add_to_variable = { sov_larp_ra_org_regain = 0.06 tooltip = army_org_regain_tt }
 		}
 	}
 
@@ -3471,13 +4467,21 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 1000 }
 			add_tech_bonus = {
 				name = sov_larp_t34_85_modernization
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 1
-				technology = sov_medium_tank_t35_85_chassis_technology
+				bonus = 2.0
+				ahead_reduction = 1.5
+				uses = 2
+				category = cat_medium_armor
 			}
+			218 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3494,9 +4498,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			mio:sov_larp_grabin_organization = { add_mio_funds = 1000 }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 300 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_su100_isu152
+				bonus = 2.0
+				uses = 2
+				category = cat_heavy_armor
+				category = cat_anti_tank
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_attack = 0.06 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
@@ -3513,13 +4526,21 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1100 }
 			add_tech_bonus = {
 				name = sov_larp_is_heavy_armor
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 1
-				technology = sov_heavy_tank_is2_chassis_technology
+				bonus = 2.0
+				ahead_reduction = 1.5
+				uses = 2
+				category = cat_heavy_armor
 			}
+			263 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3535,13 +4556,13 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_doctrine_respec_unlocked
-			add_doctrine_cost_reduction = {
-				name = sov_larp_reassess_armor_doctrine
-				cost_reduction = 0.5
-				uses = 2
-				category = land_doctrine
-			}
+			army_experience = 60
+			add_command_power = 45
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_coordination = 0.03 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_doctrine_respec_unlocked }
 			custom_effect_tooltip = sov_larp_doctrine_respec_unlock_tt
 		}
 	}
@@ -3560,11 +4581,17 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = sov_larp_t44_next_gen_medium
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 1
-				technology = sov_medium_tank_t44_chassis_technology
+				bonus = 2.0
+				ahead_reduction = 2.0
+				uses = 2
+				category = cat_medium_armor
 			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.80 }
+			mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 1000 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			country_event = { id = sov_larp.132 days = 1 }
 		}
 	}
 
@@ -3582,12 +4609,17 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = sov_larp_is3_pike_nose
-				bonus = 1.5
-				ahead_reduction = 1.0
+				bonus = 2.0
+				ahead_reduction = 2.0
 				uses = 2
-				technology = sov_heavy_tank_is3_chassis_technology
-				technology = sov_heavy_tank_is4_chassis_technology
+				category = cat_heavy_armor
 			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.80 }
+			mio:sov_larp_kirov_chtz_organization = { add_mio_funds = 1000 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_defence = 0.09 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			country_event = { id = sov_larp.132 days = 1 }
 		}
 	}
 
@@ -3604,7 +4636,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_guards_tank_armies_idea
-			army_experience = 50
+			sov_spawn_guards_tank_corps_effect = yes
+			army_experience = 75
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.04 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
 		}
 	}
 
@@ -3619,12 +4656,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			air_experience = 35
+			air_experience = 55
+			209 = {
+				add_building_construction = { type = air_base level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = fighter_0_equipment amount = 120 producer = SOV }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_accidents = -0.10 tooltip = air_accidents_factor_tt }
+			add_to_variable = { sov_larp_vvs_accidents = -0.15 tooltip = air_accidents_factor_tt }
 			add_to_variable = { sov_larp_vvs_mission = 0.05 tooltip = air_mission_efficiency_tt }
-			country_event = { id = sov_larp.132 days = 3 }
-			custom_effect_tooltip = sov_larp_132_event_tt
+			add_to_variable = { sov_larp_vvs_xp = 0.15 tooltip = experience_gain_air_factor_tt }
 		}
 	}
 
@@ -3640,9 +4680,11 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			add_ideas = sov_larp_yakovlev_priority_idea
+			add_equipment_to_stockpile = { type = fighter_0_equipment amount = 120 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_pvo_fighter_defence
-				bonus = 1.0
+				bonus = 1.25
 				uses = 2
 				category = light_fighter
 			}
@@ -3663,10 +4705,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			mio:sov_larp_ilyushin_organization = { add_mio_funds = 500 }
+			add_ideas = sov_larp_ilyushin_priority_idea
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 900 }
+			272 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			add_tech_bonus = {
 				name = sov_larp_ilyushin_bureau
-				bonus = 1.0
+				bonus = 1.25
 				uses = 2
 				category = cas_bomber
 			}
@@ -3685,10 +4732,15 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			mio:sov_larp_tupolev_organization = { add_mio_funds = 400 }
+			add_ideas = sov_larp_petlyakov_priority_idea
+			mio:sov_larp_tupolev_organization = { add_mio_funds = 900 }
+			217 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			add_tech_bonus = {
 				name = sov_larp_petlyakov_command
-				bonus = 1.0
+				bonus = 1.25
 				uses = 2
 				category = tactical_bomber
 			}
@@ -3707,14 +4759,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_agility = 0.08 tooltip = air_agility_factor_tt }
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 150 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_yakovlev_agility
-				bonus = 1.0
-				uses = 1
-				technology = sov_fighter_2_technology
+				bonus = 1.5
+				ahead_reduction = 1.0
+				uses = 2
+				category = light_fighter
 			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_agility = 0.07 tooltip = air_agility_factor_tt }
+			add_to_variable = { sov_larp_vvs_superiority = 0.05 tooltip = air_superiority_efficiency_tt }
 		}
 	}
 
@@ -3730,14 +4785,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			276 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 120 producer = SOV }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
 			add_to_variable = { sov_larp_vvs_attack = 0.06 tooltip = air_attack_factor_tt }
-			add_tech_bonus = {
-				name = sov_larp_lavochkin_wood_fighters
-				bonus = 1.0
-				uses = 1
-				technology = sov_fighter_3_technology
-			}
+			add_to_variable = { sov_larp_vvs_defence = 0.06 tooltip = air_defence_factor_tt }
 		}
 	}
 
@@ -3753,14 +4808,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_cas = 0.10 tooltip = air_cas_efficiency_tt }
-			add_tech_bonus = {
-				name = sov_larp_ground_attack_lines
-				bonus = 1.5
-				uses = 1
-				technology = sov_cas_3_technology
+			272 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 180 producer = SOV }
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 1000 }
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_cas = 0.06 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_cas_present = 0.10 tooltip = air_cas_present_factor_tt }
 		}
 	}
 
@@ -3776,9 +4832,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			air_experience = 50
+			add_manpower = 100000
+			55 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			219 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_training_xp = 0.20 tooltip = air_training_xp_gain_factor_tt }
-			add_to_variable = { sov_larp_vvs_xp = 0.15 tooltip = experience_gain_air_factor_tt }
+			add_to_variable = { sov_larp_vvs_training_xp = 0.25 tooltip = air_training_xp_gain_factor_tt }
+			add_to_variable = { sov_larp_vvs_aces = 0.14 tooltip = air_ace_generation_chance_factor_tt }
 		}
 	}
 
@@ -3794,13 +4854,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 120 producer = SOV }
 			add_tech_bonus = {
 				name = sov_larp_pe2_dive_bombers
-				bonus = 1.0
+				bonus = 1.5
 				uses = 2
-				technology = sov_tac_bomber_1_technology
-				technology = sov_tac_bomber_2_technology
+				category = tactical_bomber
 			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_cas = 0.05 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_mission = 0.05 tooltip = air_mission_efficiency_tt }
 		}
 	}
 
@@ -3816,8 +4879,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 100 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_long_range_bombers
+				bonus = 1.5
+				uses = 2
+				category = cat_strategic_bomber
+				category = tactical_bomber
+			}
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_range = 0.12 tooltip = air_range_factor_tt }
+			add_to_variable = { sov_larp_vvs_range = 0.10 tooltip = air_range_factor_tt }
 			add_to_variable = { sov_larp_vvs_strat_bomb = 0.10 tooltip = air_strategic_bomber_bombing_factor_tt }
 		}
 	}
@@ -3835,9 +4906,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			air_experience = 65
+			add_command_power = 35
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { sov_larp_vvs_aces = 0.20 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { sov_larp_vvs_superiority = 0.07 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_agility = 0.07 tooltip = air_agility_factor_tt }
+			add_to_variable = { sov_larp_vvs_aces = 0.17 tooltip = air_ace_generation_chance_factor_tt }
 		}
 	}
 
@@ -3853,9 +4927,21 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			mio:sov_larp_mig_organization = { add_mio_funds = 500 }
+			mio:sov_larp_mig_organization = { add_mio_funds = 1000 }
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = sov_larp_mig_bureau
+				bonus = 1.5
+				uses = 2
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_intercept = 0.08 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
+			country_event = { id = sov_larp.133 days = 1 }
 		}
 	}
 
@@ -3871,9 +4957,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 150 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_ptab_cluster_bombs
+				bonus = 1.5
+				uses = 1
+				category = cas_bomber
+			}
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_cas = 0.08 tooltip = air_cas_efficiency_tt }
-			add_to_variable = { sov_larp_vvs_cas_present = 0.10 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { sov_larp_vvs_cas = 0.07 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_attack = 0.06 tooltip = air_attack_factor_tt }
 		}
 	}
 
@@ -3890,10 +4983,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			209 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = air_facility level = 1 instant_build = yes province = 6733 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = air_facility level = 1 instant_build = yes }
 			}
-			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.85 }
+			add_tech_bonus = {
+				name = sov_larp_tsagi_institute
+				bonus = 1.5
+				uses = 2
+				category = air_equipment
+			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_agility = 0.06 tooltip = air_agility_factor_tt }
+			add_to_variable = { sov_larp_vvs_range = 0.06 tooltip = air_range_factor_tt }
 		}
 	}
 
@@ -3910,8 +5012,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_night_witches_idea
+			air_experience = 40
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 100 producer = SOV }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_night = -0.20 tooltip = air_night_penalty_tt }
+			add_to_variable = { sov_larp_vvs_night = -0.14 tooltip = air_night_penalty_tt }
+			add_to_variable = { sov_larp_vvs_aces = 0.14 tooltip = air_ace_generation_chance_factor_tt }
 		}
 	}
 
@@ -3927,13 +5032,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			217 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			mio:sov_larp_tupolev_organization = { add_mio_funds = 900 }
 			add_tech_bonus = {
 				name = sov_larp_pe8_heavy_raiders
 				bonus = 1.5
 				uses = 2
-				technology = sov_strat_bomber_1_technology
-				technology = sov_strat_bomber_2_technology
+				category = cat_strategic_bomber
 			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_strat_bomb = 0.10 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { sov_larp_vvs_defence = 0.07 tooltip = air_defence_factor_tt }
 		}
 	}
 
@@ -3950,9 +5062,20 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_sharashka_unlocked
-			set_country_flag = sov_larp_sharashka_established
-			mio:sov_larp_tupolev_organization = { add_mio_funds = 400 }
+			add_tech_bonus = {
+				name = sov_larp_sharashka_system
+				bonus = 1.5
+				uses = 2
+				category = air_equipment
+				category = electronics
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.60 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_research = 0.03 tooltip = research_speed_factor_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_sharashka_unlocked
+				set_country_flag = sov_larp_sharashka_established
+			}
 			custom_effect_tooltip = sov_larp_sharashka_unlock_tt
 		}
 	}
@@ -3970,10 +5093,14 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			air_experience = 45
+			air_experience = 65
+			209 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+			271 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
+			223 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_mission = 0.10 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { sov_larp_vvs_defence = 0.08 tooltip = air_defence_factor_tt }
+			add_to_variable = { sov_larp_vvs_mission = 0.07 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_cas = 0.05 tooltip = air_cas_efficiency_tt }
 		}
 	}
 
@@ -3990,9 +5117,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+			55 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			209 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			219 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			add_tech_bonus = {
+				name = sov_larp_redut_radar
+				bonus = 1.5
+				uses = 2
+				category = electronics
+			}
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_intercept = 0.12 tooltip = air_intercept_efficiency_tt }
 		}
 	}
 
@@ -4011,8 +5146,10 @@ focus_tree = {
 		completion_reward = {
 			209 = { add_building_construction = { type = anti_air_building level = 3 instant_build = yes } }
 			55 = { add_building_construction = { type = anti_air_building level = 3 instant_build = yes } }
+			271 = { add_building_construction = { type = anti_air_building level = 3 instant_build = yes } }
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 250 producer = SOV }
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { sov_larp_vvs_static_aa = 0.25 tooltip = static_anti_air_hit_chance_factor_tt }
 		}
 	}
 
@@ -4029,13 +5166,22 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 200 producer = SOV }
+			300 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			mio:sov_larp_ilyushin_organization = { add_mio_funds = 1000 }
 			add_tech_bonus = {
 				name = sov_larp_il10_armored_assault
-				bonus = 1.5
-				ahead_reduction = 1.0
-				uses = 1
-				technology = sov_cas_4_technology
+				bonus = 2.0
+				ahead_reduction = 1.5
+				uses = 2
+				category = cas_bomber
 			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_cas = 0.06 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { sov_larp_vvs_defence = 0.09 tooltip = air_defence_factor_tt }
 		}
 	}
 
@@ -4051,10 +5197,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			air_experience = 35
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 220 producer = SOV }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 50 producer = SOV }
+			air_experience = 40
 			custom_effect_tooltip = sov_larp_vvs_change_tt
-			add_to_variable = { sov_larp_vvs_agility = 0.06 tooltip = air_agility_factor_tt }
 			add_to_variable = { sov_larp_vvs_attack = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { sov_larp_vvs_superiority = 0.05 tooltip = air_superiority_efficiency_tt }
 		}
 	}
 
@@ -4071,8 +5219,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_ploiesti_unlocked
-			air_experience = 25
+			air_experience = 40
+			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 120 producer = SOV }
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_strat_bomb = 0.10 tooltip = air_strategic_bomber_bombing_factor_tt }
+			add_to_variable = { sov_larp_vvs_range = 0.08 tooltip = air_range_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_raid_ploiesti_unlocked }
 			custom_effect_tooltip = sov_larp_raid_ploiesti_unlock_tt
 		}
 	}
@@ -4089,14 +5241,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			mio:sov_larp_mig_organization = { add_mio_funds = 1200 }
+			add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
 			add_tech_bonus = {
 				name = sov_larp_rnii_rocketry
-				bonus = 1.5
-				ahead_reduction = 1.0
+				bonus = 2.0
+				ahead_reduction = 2.0
 				uses = 2
-				technology = sov_jet_fighter_1_technology
-				technology = sov_jet_fighter_2_technology
+				category = jet_technology
+				category = air_equipment
 			}
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_attack = 0.07 tooltip = air_attack_factor_tt }
+			add_to_variable = { sov_larp_vvs_agility = 0.07 tooltip = air_agility_factor_tt }
 		}
 	}
 
@@ -4113,9 +5270,11 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
+			air_experience = 50
 			custom_effect_tooltip = sov_larp_vvs_change_tt
 			add_to_variable = { sov_larp_vvs_weather = -0.30 tooltip = air_weather_penalty_tt }
-			add_to_variable = { sov_larp_vvs_night = -0.15 tooltip = air_night_penalty_tt }
+			add_to_variable = { sov_larp_vvs_night = -0.14 tooltip = air_night_penalty_tt }
+			add_to_variable = { sov_larp_vvs_mission = 0.07 tooltip = air_mission_efficiency_tt }
 		}
 	}
 
@@ -4129,18 +5288,23 @@ focus_tree = {
 		available = {
 			OR = {
 				has_war = yes
-				threat > 0.70
+				threat > 0.65
 			}
 		}
 		ai_will_do = {
 			factor = 12
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_gpw_declared
-			add_war_support = 0.12
-			add_political_power = 75
-			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
-			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			add_war_support = 0.15
+			add_stability = 0.08
+			add_manpower = 400000
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.04 tooltip = army_morale_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_gpw_declared }
+			custom_effect_tooltip = sov_larp_gpw_unlock_tt
 		}
 	}
 
@@ -4156,10 +5320,16 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_political_power = 75
-			add_command_power = 35
+			add_country_leader_trait = sov_larp_supreme_commander_gko_trait
+			add_political_power = 120
+			add_command_power = 50
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
 
@@ -4175,12 +5345,27 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_stability = 0.08
-			add_war_support = 0.08
+			add_political_power = 100
+			add_command_power = 45
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_manpower = 150000
 			if = {
 				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
-				remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
+				custom_effect_tooltip = sov_larp_halve_invasion_shock_tt
+				hidden_effect = {
+					multiply_variable = { sov_larp_shock_org = 0.5 }
+					multiply_variable = { sov_larp_shock_defence = 0.5 }
+					multiply_variable = { sov_larp_shock_planning = 0.5 }
+					multiply_variable = { sov_larp_shock_cp = 0.5 }
+					multiply_variable = { sov_larp_shock_air = 0.5 }
+					force_update_dynamic_modifier = yes
+				}
 			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_morale = 0.03 tooltip = army_morale_factor_tt }
 		}
 	}
 
@@ -4197,7 +5382,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_lend_lease_idea
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
+			add_fuel = 180000
 		}
 	}
 
@@ -4213,8 +5401,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_scorched_earth_unlocked
-			custom_effect_tooltip = sov_larp_scorched_earth_unlock_tt
+			add_war_support = 0.06
+			add_command_power = 30
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = SOV }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_repair = 0.08 tooltip = industry_repair_factor_tt }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_scorched_earth_unlocked }
+			custom_effect_tooltip = sov_larp_scorched_earth_tt
 		}
 	}
 
@@ -4231,9 +5426,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_dynamic_modifier = { modifier = sov_larp_partisan_movement }
-			set_country_flag = sov_larp_partisans_active
-			add_to_variable = { sov_partisan_readiness = 25 tooltip = sov_partisan_readiness_tt }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = SOV }
+			add_to_variable = { sov_partisan_readiness = 30 tooltip = sov_partisan_readiness_tt }
 			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+			hidden_effect = { set_country_flag = sov_larp_partisans_active }
 		}
 	}
 
@@ -4250,9 +5447,17 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
+			218 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			300 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = sov_larp_gosplan_change_tt
-			add_to_variable = { sov_larp_plan_output = 0.10 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { sov_larp_plan_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { sov_larp_plan_output = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { sov_larp_plan_consumer = -0.03 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -4269,6 +5474,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_shtrafbats_idea
+			add_manpower = 300000
+			add_war_support = 0.06
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_reinforce = 0.04 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -4284,9 +5494,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_manpower = 150000
+			add_manpower = 200000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 5000 producer = SOV }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 200 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_core_defence = 0.04 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
 		}
 	}
 
@@ -4302,9 +5515,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			160 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
-			add_fuel = 100000
+			160 = {
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			15 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 100 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 450 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -4329,8 +5551,13 @@ focus_tree = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
 					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
 				}
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = 9985 }
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				sov_spawn_hero_city_militia_effect = yes
 			}
+			add_war_support = 0.05
+			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
 		}
 	}
 
@@ -4356,8 +5583,13 @@ focus_tree = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
 					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
 				}
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = 6733 }
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+				sov_spawn_hero_city_militia_effect = yes
 			}
+			add_war_support = 0.06
+			add_to_variable = { sov_center_meter = 25 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
 		}
 	}
 
@@ -4382,8 +5614,13 @@ focus_tree = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = sov_larp_city_fortress } } }
 					add_dynamic_modifier = { modifier = sov_larp_city_fortress }
 				}
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = 13216 }
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				sov_spawn_hero_city_militia_effect = yes
 			}
+			add_war_support = 0.06
+			add_to_variable = { sov_south_meter = 25 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
 		}
 	}
 
@@ -4402,6 +5639,9 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = sov_larp_siberian_reserves_idea
 			sov_stavka_spawn_siberian_corps_effect = yes
+			add_manpower = 250000
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
 		}
 	}
 
@@ -4418,7 +5658,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_kuybyshev_reserve_capital_idea
-			300 = { add_extra_state_shared_building_slots = 3 }
+			300 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_political_power = 80
+			add_stability = 0.08
 		}
 	}
 
@@ -4434,9 +5681,11 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 3500 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 900 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_rocket_artillery_1_equipment amount = 120 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.04 tooltip = army_speed_factor_tt }
 		}
 	}
 
@@ -4452,9 +5701,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			55 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-			add_war_support = 0.05
-			add_stability = 0.05
+			55 = {
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_building_construction = { type = supply_node level = 1 instant_build = yes province = 9985 }
+			}
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
+			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_out_of_supply = -0.09 tooltip = out_of_supply_factor_tt }
 		}
 	}
 
@@ -4471,8 +5727,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_dynamic_modifier = { modifier = sov_larp_winter_offensive days = 90 }
-			army_experience = 35
+			add_dynamic_modifier = { modifier = sov_larp_winter_offensive days = 120 }
+			army_experience = 45
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_winter = -0.08 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
 		}
 	}
 
@@ -4489,7 +5750,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_order_227_idea
-			add_war_support = 0.06
+			add_manpower = 350000
+			add_war_support = 0.10
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -4505,10 +5770,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_manpower = 350000
+			add_manpower = 600000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_training = -0.12 tooltip = sov_larp_training_time_army_tt }
-			add_to_variable = { sov_larp_ra_conscription = 0.10 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_conscription = 0.08 tooltip = conscription_factor_tt }
+			add_to_variable = { sov_larp_ra_training = -0.08 tooltip = sov_larp_training_time_army_tt }
 		}
 	}
 
@@ -4524,10 +5792,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			army_experience = 50
+			army_experience = 65
+			air_experience = 45
+			if = {
+				limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
+				remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
+			}
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_org = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = { sov_larp_ra_planning = 0.08 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { sov_larp_ra_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { sov_larp_ra_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
 		}
 	}
 
@@ -4543,8 +5817,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_fuel = 150000
-			217 = { add_resource = { type = rubber amount = 20 } }
+			160 = {
+				add_resource = { type = rubber amount = 36 }
+				add_resource = { type = aluminium amount = 24 }
+			}
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 600 producer = SOV }
+			add_fuel = 200000
 		}
 	}
 
@@ -4561,8 +5840,14 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_spark_leningrad_idea days = 120 }
-			add_war_support = 0.05
+			add_timed_idea = { idea = sov_larp_op_spark_leningrad_idea days = 150 }
+			army_experience = 40
+			add_stability = 0.06
+			add_war_support = 0.06
+			add_to_variable = { sov_north_meter = 35 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -4579,8 +5864,14 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_uranus_encirclement_idea days = 120 }
-			army_experience = 40
+			add_timed_idea = { idea = sov_larp_op_uranus_encirclement_idea days = 150 }
+			army_experience = 55
+			add_command_power = 45
+			add_to_variable = { sov_south_meter = 40 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -4598,7 +5889,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_kursk_defence_idea
-			274 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = 11941 } }
+			274 = {
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 350 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_dig_in = 0.07 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { sov_larp_ra_defence = 0.06 tooltip = army_defence_factor_tt }
 		}
 	}
 
@@ -4615,9 +5913,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_rail_war_unlocked
-			add_to_variable = { sov_partisan_readiness = 30 tooltip = sov_partisan_readiness_tt }
+			add_timed_idea = { idea = sov_larp_partisan_offensive_idea days = 90 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 450 producer = SOV }
+			add_to_variable = { sov_partisan_readiness = 35 tooltip = sov_partisan_readiness_tt }
 			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+			hidden_effect = { set_country_flag = sov_larp_raid_rail_war_unlocked }
 			custom_effect_tooltip = sov_larp_raid_rail_war_unlock_tt
 		}
 	}
@@ -4635,7 +5936,14 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_timed_idea = { idea = sov_larp_op_dnieper_crossing_idea days = 120 }
+			add_timed_idea = { idea = sov_larp_op_dnieper_crossing_idea days = 150 }
+			army_experience = 45
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
+			add_to_variable = { sov_south_meter = 35 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_river = -0.09 tooltip = sov_larp_river_crossing_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.02 tooltip = army_attack_factor_tt }
 		}
 	}
 
@@ -4652,8 +5960,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = sov_larp_trophy_depots_idea
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 400 producer = SOV }
-			add_equipment_to_stockpile = { type = motorised_equipment amount = 1200 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 400 producer = SOV }
+			add_fuel = 180000
 		}
 	}
 
@@ -4670,9 +5980,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_concert_unlocked
-			add_to_variable = { sov_partisan_readiness = 25 tooltip = sov_partisan_readiness_tt }
+			add_timed_idea = { idea = sov_larp_partisan_offensive_idea days = 90 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
+			add_to_variable = { sov_partisan_readiness = 35 tooltip = sov_partisan_readiness_tt }
 			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+			hidden_effect = { set_country_flag = sov_larp_raid_concert_unlocked }
 			custom_effect_tooltip = sov_larp_raid_concert_unlock_tt
 		}
 	}
@@ -4691,8 +6004,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_timed_idea = { idea = sov_larp_op_bagration_maskirovka_idea days = 150 }
-			army_experience = 45
-			air_experience = 30
+			army_experience = 60
+			air_experience = 45
+			add_command_power = 50
+			add_to_variable = { sov_center_meter = 45 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.03 tooltip = army_armor_speed_factor_tt }
 		}
 	}
 
@@ -4710,8 +6030,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_timed_idea = { idea = sov_larp_op_vistula_oder_idea days = 150 }
+			army_experience = 55
+			add_fuel = 200000
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 600 producer = SOV }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -4731,7 +6056,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_timed_idea = { idea = sov_larp_op_berlin_storm_idea days = 180 }
+			army_experience = 75
+			air_experience = 50
 			add_war_support = 0.10
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 150 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -4746,11 +6077,19 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_stavka_desk_unlocked
-			add_command_power = 35
-			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			add_command_power = 50
+			army_experience = 40
+			209 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_to_variable = { sov_stavka_reserves = 4 tooltip = sov_stavka_reserves_gain_tt }
 			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
-			custom_effect_tooltip = sov_larp_stavka_desk_unlock_tt
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_planning = 0.03 tooltip = sov_larp_planning_speed_tt }
+			add_to_variable = { sov_larp_ra_max_planning = 0.04 tooltip = sov_larp_max_planning_tt }
+			hidden_effect = { set_country_flag = sov_larp_stavka_desk_unlocked }
+			custom_effect_tooltip = sov_stavka_desk_unlock_tt
 		}
 	}
 
@@ -4766,8 +6105,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_north_unlocked
-			sov_stavka_apply_north_dig_in = yes
+			55 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_to_variable = { sov_north_meter = 45 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_winter = -0.05 tooltip = winter_attrition_factor_tt }
+			hidden_effect = { set_country_flag = sov_stavka_north_unlocked }
 			custom_effect_tooltip = sov_stavka_north_unlock_tt
 		}
 	}
@@ -4784,8 +6132,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_center_unlocked
-			sov_stavka_apply_center_dig_in = yes
+			243 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_to_variable = { sov_center_meter = 45 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_org = 0.01 tooltip = army_org_factor_tt }
+			hidden_effect = { set_country_flag = sov_stavka_center_unlocked }
 			custom_effect_tooltip = sov_stavka_center_unlock_tt
 		}
 	}
@@ -4802,8 +6159,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_south_unlocked
-			sov_stavka_apply_south_dig_in = yes
+			219 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			add_to_variable = { sov_south_meter = 45 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_speed = 0.03 tooltip = army_speed_factor_tt }
+			hidden_effect = { set_country_flag = sov_stavka_south_unlocked }
 			custom_effect_tooltip = sov_stavka_south_unlock_tt
 		}
 	}
@@ -4820,9 +6186,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
+			55 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 80 producer = SOV }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = SOV }
+			add_to_variable = { sov_north_meter = 30 tooltip = sov_north_meter_gain_tt }
 			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
-			55 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_supply = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -4838,9 +6211,18 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_to_variable = { sov_center_meter = 25 tooltip = sov_center_meter_gain_tt }
+			209 = {
+				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			245 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 250 producer = SOV }
+			add_to_variable = { sov_center_meter = 30 tooltip = sov_center_meter_gain_tt }
 			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
-			209 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 6733 } }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_core_defence = 0.04 tooltip = army_core_defence_factor_tt }
 		}
 	}
 
@@ -4856,9 +6238,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			add_to_variable = { sov_south_meter = 25 tooltip = sov_south_meter_gain_tt }
+			271 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_victory_point > 0 } }
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 250 producer = SOV }
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 80 producer = SOV }
+			add_to_variable = { sov_south_meter = 30 tooltip = sov_south_meter_gain_tt }
 			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
-			271 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 13216 } }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.03 tooltip = army_artillery_attack_factor_tt }
 		}
 	}
 
@@ -4874,10 +6263,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_north_upgraded
-			add_to_variable = { sov_north_meter = 25 tooltip = sov_north_meter_gain_tt }
+			army_experience = 40
+			add_to_variable = { sov_north_meter = 35 tooltip = sov_north_meter_gain_tt }
 			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
-			army_experience = 25
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_river = -0.06 tooltip = sov_larp_river_crossing_tt }
+			hidden_effect = { set_country_flag = sov_stavka_north_upgraded }
 		}
 	}
 
@@ -4893,10 +6287,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_center_upgraded
-			add_to_variable = { sov_center_meter = 25 tooltip = sov_center_meter_gain_tt }
+			army_experience = 40
+			add_to_variable = { sov_center_meter = 35 tooltip = sov_center_meter_gain_tt }
 			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
-			army_experience = 25
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_recon = 0.07 tooltip = recon_factor_tt }
+			add_to_variable = { sov_larp_ra_planning = 0.04 tooltip = sov_larp_planning_speed_tt }
+			hidden_effect = { set_country_flag = sov_stavka_center_upgraded }
 		}
 	}
 
@@ -4912,10 +6311,15 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_south_upgraded
-			add_to_variable = { sov_south_meter = 25 tooltip = sov_south_meter_gain_tt }
+			army_experience = 40
+			add_to_variable = { sov_south_meter = 35 tooltip = sov_south_meter_gain_tt }
 			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
-			army_experience = 25
+			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_armor_speed = 0.04 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			hidden_effect = { set_country_flag = sov_stavka_south_upgraded }
 		}
 	}
 
@@ -4932,9 +6336,13 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_red_phone_unlocked
-			add_to_variable = { sov_stavka_reserves = 2 tooltip = sov_stavka_reserves_gain_tt }
+			add_command_power = 60
+			add_to_variable = { sov_stavka_reserves = 4 tooltip = sov_stavka_reserves_gain_tt }
 			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { sov_larp_ra_reinforce = 0.04 tooltip = land_reinforce_rate_tt }
+			hidden_effect = { set_country_flag = sov_stavka_red_phone_unlocked }
 			custom_effect_tooltip = sov_stavka_red_phone_unlock_tt
 		}
 	}
@@ -4951,9 +6359,16 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_tass_unlocked
-			set_country_flag = sov_larp_tass_3_slots
-			add_political_power = 60
+			add_political_power = 120
+			add_stability = 0.08
+			add_war_support = 0.08
+			add_timed_idea = { idea = sov_larp_prop_tanks_for_front_idea days = 180 }
+			custom_effect_tooltip = sov_larp_gosplan_change_tt
+			add_to_variable = { sov_larp_plan_output = 0.01 tooltip = industrial_capacity_factory_tt }
+			hidden_effect = {
+				set_country_flag = sov_larp_tass_unlocked
+				set_country_flag = sov_larp_tass_3_slots
+			}
 			custom_effect_tooltip = sov_stavka_tass_wall_unlock_tt
 		}
 	}
@@ -4971,9 +6386,12 @@ focus_tree = {
 			factor = 8
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_partisan_detonator_unlocked
-			add_to_variable = { sov_partisan_readiness = 35 tooltip = sov_partisan_readiness_tt }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4500 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 500 producer = SOV }
+			army_experience = 35
+			add_to_variable = { sov_partisan_readiness = 45 tooltip = sov_partisan_readiness_tt }
 			clamp_variable = { var = sov_partisan_readiness min = 0 max = 100 }
+			hidden_effect = { set_country_flag = sov_stavka_partisan_detonator_unlocked }
 			custom_effect_tooltip = sov_stavka_behind_lines_unlock_tt
 		}
 	}
@@ -4991,10 +6409,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_variable = { sov_stavka_reserves_max = 12 }
-			add_to_variable = { sov_stavka_reserves = 3 tooltip = sov_stavka_reserves_gain_tt }
+			add_manpower = 300000
+			sov_stavka_spawn_siberian_corps_effect = yes
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4500 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = SOV }
+			hidden_effect = {
+				set_variable = { sov_stavka_reserves_max = 12 }
+				set_country_flag = sov_stavka_fast_red_phone
+			}
+			add_to_variable = { sov_stavka_reserves = 4 tooltip = sov_stavka_reserves_gain_tt }
 			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
-			set_country_flag = sov_stavka_fast_red_phone
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_training = -0.06 tooltip = sov_larp_training_time_army_tt }
 			custom_effect_tooltip = sov_stavka_reserve_fronts_tt
 		}
 	}
@@ -5012,8 +6438,18 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_stavka_dual_offensives
-			add_command_power = 35
+			add_command_power = 60
+			army_experience = 45
+			add_to_variable = { sov_north_meter = 30 tooltip = sov_north_meter_gain_tt }
+			clamp_variable = { var = sov_north_meter min = 0 max = 100 }
+			add_to_variable = { sov_center_meter = 30 tooltip = sov_center_meter_gain_tt }
+			clamp_variable = { var = sov_center_meter min = 0 max = 100 }
+			add_to_variable = { sov_south_meter = 30 tooltip = sov_south_meter_gain_tt }
+			clamp_variable = { var = sov_south_meter min = 0 max = 100 }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_coordination = 0.04 tooltip = coordination_bonus_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			hidden_effect = { set_country_flag = sov_stavka_dual_offensives }
 			custom_effect_tooltip = sov_stavka_dual_offensives_tt
 		}
 	}
@@ -5032,11 +6468,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_country_leader_trait = sov_larp_marshal_ussr_trait
-			add_to_variable = { sov_stavka_reserves = 3 tooltip = sov_stavka_reserves_gain_tt }
+			add_political_power = 120
+			add_war_support = 0.10
+			army_experience = 60
+			add_to_variable = { sov_stavka_reserves = 6 tooltip = sov_stavka_reserves_gain_tt }
 			clamp_variable = { var = sov_stavka_reserves min = 0 max = sov_stavka_reserves_max }
 			custom_effect_tooltip = sov_larp_red_army_change_tt
-			add_to_variable = { sov_larp_ra_attack = 0.05 tooltip = army_attack_factor_tt }
-			add_to_variable = { sov_larp_ra_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { sov_larp_ra_org = 0.02 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -5052,8 +6492,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_night_witches_unlocked
-			air_experience = 25
+			air_experience = 45
+			add_equipment_to_stockpile = { type = cas_1_equipment amount = 150 producer = SOV }
+			custom_effect_tooltip = sov_larp_vvs_change_tt
+			add_to_variable = { sov_larp_vvs_night = -0.11 tooltip = air_night_penalty_tt }
+			add_to_variable = { sov_larp_vvs_cas = 0.05 tooltip = air_cas_efficiency_tt }
+			hidden_effect = { set_country_flag = sov_larp_raid_night_witches_unlocked }
 			custom_effect_tooltip = sov_larp_raid_night_witches_unlock_tt
 		}
 	}
@@ -5070,8 +6514,19 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_vyazma_unlocked
-			army_experience = 25
+			army_experience = 45
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 80 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SOV }
+			add_tech_bonus = {
+				name = sov_larp_raid_vyazma_vdv
+				bonus = 1.5
+				uses = 2
+				category = air_transport
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			hidden_effect = { set_country_flag = sov_larp_raid_vyazma_unlocked }
 			custom_effect_tooltip = sov_larp_raid_vyazma_unlock_tt
 		}
 	}
@@ -5088,8 +6543,12 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sov_larp_raid_konigsberg_unlocked
-			army_experience = 25
+			army_experience = 50
+			add_equipment_to_stockpile = { type = heavy_artillery_1_equipment amount = 150 producer = SOV }
+			custom_effect_tooltip = sov_larp_red_army_change_tt
+			add_to_variable = { sov_larp_ra_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { sov_larp_ra_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
+			hidden_effect = { set_country_flag = sov_larp_raid_konigsberg_unlocked }
 			custom_effect_tooltip = sov_larp_raid_konigsberg_unlock_tt
 		}
 	}
