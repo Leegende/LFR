@@ -509,11 +509,11 @@ VertexShader =
 			float heightFlex = 0.28f + 0.72f * ( h * h );
 			float ribbonScale = ( ribbonId > 2.5f ) ? 0.35f : 1.0f;
 
-			float w1 = sin( u * 7.2f - t * 0.38f + worldSeed );
-			float w2 = sin( u * 14.5f + t * 0.24f - h * 2.1f + worldSeed * 1.63f );
-			float w3 = cos( u * 4.1f - t * 0.17f + worldSeed * 0.71f );
-			float dispN = ( w1 * 2.40f + w2 * 0.85f + w3 * 1.25f ) * heightFlex * ( 0.30f + 0.70f * endPin ) * ribbonScale;
-			float dispY = ( sin( u * 5.8f - t * 0.29f + worldSeed ) * 1.10f + cos( u * 10.5f + t * 0.19f + worldSeed ) * 0.40f ) * heightFlex * endPin * ribbonScale;
+			float w1 = sin( u * 6.8f - t * 0.34f + worldSeed );
+			float w2 = sin( u * 13.0f + t * 0.22f - h * 1.9f + worldSeed * 1.63f );
+			float w3 = cos( u * 3.8f - t * 0.16f + worldSeed * 0.71f );
+			float dispN = ( w1 * 4.80f + w2 * 1.65f + w3 * 2.50f ) * heightFlex * ( 0.30f + 0.70f * endPin ) * ribbonScale;
+			float dispY = ( sin( u * 5.2f - t * 0.26f + worldSeed ) * 2.10f + cos( u * 9.5f + t * 0.18f + worldSeed ) * 0.80f ) * heightFlex * endPin * ribbonScale;
 
 			float3 vLocalPos = v.vPosition.xyz + vDisplaceDir * dispN + float3( 0.0f, dispY, 0.0f );
 			float4 vPosition = float4( vLocalPos, 1.0f );
@@ -554,8 +554,8 @@ VertexShader =
 			float endPin = sin( u * 3.14159265f );
 			float heightFlex = 0.28f + 0.72f * ( h * h );
 			float ribbonScale = ( ribbonId > 2.5f ) ? 0.35f : 1.0f;
-			float dispN = ( sin( u * 7.2f - t * 0.38f + worldSeed ) * 2.40f + sin( u * 14.5f + t * 0.24f - h * 2.1f + worldSeed * 1.63f ) * 0.85f ) * heightFlex * ( 0.30f + 0.70f * endPin ) * ribbonScale;
-			float dispY = sin( u * 5.8f - t * 0.29f + worldSeed ) * 1.10f * heightFlex * endPin * ribbonScale;
+			float dispN = ( sin( u * 6.8f - t * 0.34f + worldSeed ) * 4.80f + sin( u * 13.0f + t * 0.22f - h * 1.9f + worldSeed * 1.63f ) * 1.65f ) * heightFlex * ( 0.30f + 0.70f * endPin ) * ribbonScale;
+			float dispY = sin( u * 5.2f - t * 0.26f + worldSeed ) * 2.10f * heightFlex * endPin * ribbonScale;
 
 			float4 vPosition = float4( v.vPosition.xyz + vDisplaceDir * dispN + float3( 0.0f, dispY, 0.0f ), 1.0f );
 			float4 vSkinnedPosition = float4( 0, 0, 0, 0 );
@@ -1291,14 +1291,13 @@ PixelShader =
 			float botEdge = smoothstep( 0.0f, 0.13f, hEff ) * smoothstep( 0.0f, 0.04f, h );
 			float topEdge = pow( max( 1.0f - hEff, 0.0001f ), 1.45f ) * smoothstep( 1.0f, 0.70f, hEff ) * smoothstep( 1.0f, 0.93f, h );
 
-			// Multi-scale vertical geomagnetic curtain rays
-			float uRay = u + hEff * 0.035f;
-			float rBroad = 0.5f + 0.5f * sin( uRay * 18.0f - t * 0.48f + worldSeed );
-			float rMid   = 0.5f + 0.5f * sin( uRay * 44.0f + t * 0.72f - hEff * 1.2f + worldSeed * 1.7f );
-			float rFine  = 0.5f + 0.5f * sin( uRay * 96.0f - t * 1.05f + worldSeed * 2.3f );
-			float rMicro = 0.5f + 0.5f * cos( uRay * 158.0f + t * 0.86f + worldSeed * 0.9f );
-			float rayPattern = 0.38f + 0.26f * rBroad + 0.20f * rMid + 0.16f * ( rFine * 0.65f + rMicro * 0.35f );
-			float substorm = 0.64f + 0.36f * sin( u * 5.2f - t * 0.34f + worldSeed * 0.8f );
+			// Silky multi-scale vertical geomagnetic curtain drapes (no high-frequency moire streaks)
+			float uRay = u + hEff * 0.025f;
+			float rBroad = 0.5f + 0.5f * sin( uRay * 14.0f - t * 0.42f + worldSeed );
+			float rMid   = 0.5f + 0.5f * sin( uRay * 30.0f + t * 0.58f - hEff * 1.0f + worldSeed * 1.7f );
+			float rFine  = 0.5f + 0.5f * sin( uRay * 56.0f - t * 0.78f + worldSeed * 2.3f );
+			float rayPattern = 0.46f + 0.26f * rBroad + 0.18f * rMid + 0.10f * rFine;
+			float substorm = 0.68f + 0.32f * sin( u * 4.8f - t * 0.30f + worldSeed * 0.8f );
 
 			// Physical Nordic Aurora Borealis emission palette (O2 557.7nm emerald -> N2 cyan/blue -> O2/N2 violet-magenta)
 			float3 colPink    = float3( 0.98f, 0.24f, 0.62f );
@@ -1341,13 +1340,13 @@ PixelShader =
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float foldDepth = ( ribbonId > 2.5f ) ? lerp( 0.70f, 1.06f, NdotV ) : lerp( 1.24f, 0.76f, pow( max( NdotV, 0.0001f ), 0.72f ) );
 
-			float zoomFade = 1.0f - 0.94f * smoothstep( 460.0f, 1380.0f, vCamPos.y );
+			float zoomFade = 1.0f - 0.88f * smoothstep( 780.0f, 2200.0f, vCamPos.y );
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
-			float fowAtten = 1.0f - 0.14f * min( FogAlphaFactor, NegFogMultiplier );
+			float fowAtten = 1.0f - 0.10f * min( FogAlphaFactor, NegFogMultiplier );
 
-			float ribbonAlphaScale = ( ribbonId > 2.5f ) ? 0.24f : ( ( ribbonId > 1.5f ) ? 0.34f : 0.44f );
+			float ribbonAlphaScale = ( ribbonId > 2.5f ) ? 0.32f : ( ( ribbonId > 1.5f ) ? 0.42f : 0.54f );
 			float finalAlpha = saturate( uFade * botEdge * topEdge * rayPattern * substorm * foldDepth * ribbonAlphaScale * zoomFade * fowAtten );
 			clip( finalAlpha - 0.003f );
 
@@ -1376,14 +1375,14 @@ PixelShader =
 			float lowerRim = exp( -( rimDelta * rimDelta ) ) * smoothstep( 0.0f, 0.07f, hEff ) * smoothstep( 0.0f, 0.04f, h );
 			float upperRays = smoothstep( 0.04f, 0.15f, hEff ) * pow( max( 1.0f - hEff, 0.0001f ), 1.12f ) * smoothstep( 1.0f, 0.62f, hEff ) * smoothstep( 1.0f, 0.93f, h );
 
-			// Crisp shimmering vertical light pillars dancing along the magnetic curtain
-			float uRay = u + hEff * 0.035f;
-			float r1 = pow( max( 0.5f + 0.5f * sin( uRay * 52.0f - t * 0.92f + worldSeed * 1.3f ), 0.0001f ), 3.0f );
-			float r2 = pow( max( 0.5f + 0.5f * sin( uRay * 112.0f + t * 1.28f - hEff * 1.4f + worldSeed * 2.1f ), 0.0001f ), 3.8f );
-			float r3 = pow( max( 0.5f + 0.5f * cos( uRay * 24.0f - t * 0.52f + worldSeed ), 0.0001f ), 2.0f );
-			float substorm = 0.58f + 0.42f * sin( u * 5.2f - t * 0.34f + worldSeed * 0.8f );
+			// Silky glowing vertical light drapes dancing smoothly along the magnetic curtain
+			float uRay = u + hEff * 0.025f;
+			float r1 = pow( max( 0.5f + 0.5f * sin( uRay * 34.0f - t * 0.74f + worldSeed * 1.3f ), 0.0001f ), 2.2f );
+			float r2 = pow( max( 0.5f + 0.5f * sin( uRay * 62.0f + t * 0.94f - hEff * 1.1f + worldSeed * 2.1f ), 0.0001f ), 2.6f );
+			float r3 = pow( max( 0.5f + 0.5f * cos( uRay * 18.0f - t * 0.44f + worldSeed ), 0.0001f ), 1.7f );
+			float substorm = 0.62f + 0.38f * sin( u * 4.8f - t * 0.30f + worldSeed * 0.8f );
 
-			float pillarGlow = upperRays * ( 0.24f * r3 + 0.48f * r1 + 0.42f * r2 ) + lowerRim * ( 0.62f + 0.42f * r3 );
+			float pillarGlow = upperRays * ( 0.30f * r3 + 0.44f * r1 + 0.34f * r2 ) + lowerRim * ( 0.72f + 0.42f * r3 );
 
 			float3 colRimCore = float3( 0.36f, 1.00f, 0.68f );
 			float3 colCyanRay = float3( 0.16f, 0.92f, 1.00f );
@@ -1409,13 +1408,13 @@ PixelShader =
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float foldBoost = lerp( 1.32f, 0.78f, pow( max( NdotV, 0.0001f ), 0.70f ) );
 
-			float zoomFade = 1.0f - 0.94f * smoothstep( 460.0f, 1380.0f, vCamPos.y );
+			float zoomFade = 1.0f - 0.88f * smoothstep( 780.0f, 2200.0f, vCamPos.y );
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
-			float fowAtten = 1.0f - 0.16f * min( FogAlphaFactor, NegFogMultiplier );
+			float fowAtten = 1.0f - 0.12f * min( FogAlphaFactor, NegFogMultiplier );
 
-			float ribbonStrength = ( ribbonId > 1.5f ) ? 0.28f : 0.36f;
+			float ribbonStrength = ( ribbonId > 1.5f ) ? 0.36f : 0.46f;
 			float finalAlpha = saturate( uFade * pillarGlow * substorm * foldBoost * ribbonStrength * zoomFade * fowAtten );
 			clip( finalAlpha - 0.003f );
 
