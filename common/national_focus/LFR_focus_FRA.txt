@@ -1,0 +1,809 @@
+focus_tree = {
+	id = lfr_france_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 50
+		y = 900
+	}
+	focus = {
+		id = FRA_crisis_of_the_republic
+		icon = GFX_lfr_fra_fra_fascist_threat
+		x = 5
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 120
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = FRA_popular_front
+		icon = GFX_lfr_fra_fra_liberte
+		x = 2
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_crisis_of_the_republic }
+		mutually_exclusive = { focus = FRA_national_union }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = FRA_popular_front_idea
+			add_stability = 0.05
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = FRA_national_union
+		icon = GFX_lfr_fra_generic_suffrage
+		x = 8
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_crisis_of_the_republic }
+		mutually_exclusive = { focus = FRA_popular_front }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = FRA_national_union_idea
+			add_political_power = 100
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = FRA_matignon_agreements
+		icon = GFX_lfr_fra_fra_marianne
+		x = 1
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_popular_front }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.08
+			FRA = { add_political_power = 50 }
+		}
+	}
+	focus = {
+		id = FRA_nationalise_arms_industry
+		icon = GFX_lfr_fra_mil_industry
+		x = 3
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_popular_front }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 334 = { is_owned_and_controlled_by = ROOT } } 334 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 356 = { is_owned_and_controlled_by = ROOT } } 356 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = FRA_ban_the_leagues
+		icon = GFX_lfr_fra_fra_fascist_threat
+		x = 7
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_national_union }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = fascism popularity = -0.01 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = FRA_decree_laws
+		icon = GFX_lfr_fra_political_pressure
+		x = 9
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_national_union }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = -0.03
+		}
+	}
+	focus = {
+		id = FRA_restore_order
+		icon = GFX_lfr_fra_national_unity
+		x = 5
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_matignon_agreements focus = FRA_nationalise_arms_industry focus = FRA_ban_the_leagues focus = FRA_decree_laws }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { has_idea = FRA_political_instability } remove_ideas = FRA_political_instability }
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = FRA_union_sacree
+		icon = GFX_lfr_fra_national_unity
+		x = 5
+		y = 4
+		cost = 70
+		prerequisite = { focus = FRA_restore_order }
+		available = { date > 1939.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.15
+			add_ideas = FRA_union_sacree_idea
+		}
+	}
+	focus = {
+		id = FRA_economic_recovery
+		icon = GFX_lfr_fra_construction
+		x = 18
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 334 = { is_owned_and_controlled_by = ROOT } } 334 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			if = { limit = { 97 = { is_owned_and_controlled_by = ROOT } } 97 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = FRA_devalue_the_franc
+		icon = GFX_lfr_fra_fra_franc
+		x = 14
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_economic_recovery }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 348 = { is_owned_and_controlled_by = ROOT } } 348 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			if = { limit = { 349 = { is_owned_and_controlled_by = ROOT } } 349 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_rural_electrification
+		icon = GFX_lfr_fra_infrastructure
+		x = 18
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_economic_recovery }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 321 = { is_owned_and_controlled_by = ROOT } } 321 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 320 = { is_owned_and_controlled_by = ROOT } } 320 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 343 = { is_owned_and_controlled_by = ROOT } } 343 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 321 = { is_owned_and_controlled_by = ROOT } } 321 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_rearmament_programme
+		icon = GFX_lfr_fra_mil_factory
+		x = 22
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_economic_recovery }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 345 = { is_owned_and_controlled_by = ROOT } } 345 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 299 = { is_owned_and_controlled_by = ROOT } } 299 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = FRA_lorraine_steel
+		icon = GFX_lfr_fra_production
+		x = 15
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_devalue_the_franc }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			441 = { add_resource = { type = steel amount = 12 } }
+			if = { limit = { 441 = { is_owned_and_controlled_by = ROOT } } 441 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = FRA_lorraine_steel bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+	focus = {
+		id = FRA_machine_tools
+		icon = GFX_lfr_fra_production2
+		x = 17
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_devalue_the_franc focus = FRA_rural_electrification }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = FRA_machine_tools bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = FRA_alpine_aluminium
+		icon = GFX_lfr_fra_production
+		x = 20
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_rural_electrification }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			356 = { add_resource = { type = aluminium amount = 10 } }
+			if = { limit = { 356 = { is_owned_and_controlled_by = ROOT } } 356 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_armaments_factories
+		icon = GFX_lfr_fra_mil_factory
+		x = 22
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_rearmament_programme }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 216 = { is_owned_and_controlled_by = ROOT } } 216 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 295 = { is_owned_and_controlled_by = ROOT } } 295 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_synthetic_fuels
+		icon = GFX_lfr_fra_oil
+		x = 15
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_lorraine_steel }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 97 = { is_owned_and_controlled_by = ROOT } } 97 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } } }
+			if = { limit = { 354 = { is_owned_and_controlled_by = ROOT } } 354 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_research_institutes
+		icon = GFX_lfr_fra_science
+		x = 18
+		y = 3
+		cost = 70
+		prerequisite = { focus = FRA_machine_tools }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = FRA_war_economy_mobilisation
+		icon = GFX_lfr_fra_war_economy
+		x = 22
+		y = 3
+		cost = 70
+		prerequisite = { focus = FRA_armaments_factories }
+		available = { date > 1939.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 334 = { is_owned_and_controlled_by = ROOT } } 334 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 348 = { is_owned_and_controlled_by = ROOT } } 348 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 258 = { is_owned_and_controlled_by = ROOT } } 258 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_ideas = FRA_war_economy_idea
+		}
+	}
+	focus = {
+		id = FRA_army_modernisation
+		icon = GFX_lfr_fra_army_doctrines
+		x = 30
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { name = FRA_army_modernisation bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = FRA_maginot_line
+		icon = GFX_lfr_fra_fra_border
+		x = 27
+		y = 1
+		cost = 70
+		prerequisite = { focus = FRA_army_modernisation }
+		mutually_exclusive = { focus = FRA_armoured_divisions }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = FRA_maginot_idea
+			if = { limit = { 298 = { is_owned_and_controlled_by = ROOT } } 298 = { add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 441 = { is_owned_and_controlled_by = ROOT } } 441 = { add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 499 = { is_owned_and_controlled_by = ROOT } } 499 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+		}
+	}
+	focus = {
+		id = FRA_armoured_divisions
+		icon = GFX_lfr_fra_army_tanks
+		x = 33
+		y = 1
+		cost = 70
+		prerequisite = { focus = FRA_army_modernisation }
+		mutually_exclusive = { focus = FRA_maginot_line }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = FRA_mobile_war_idea
+			add_tech_bonus = { name = FRA_armoured_divisions bonus = 1.5 uses = 2 category = armor }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = FRA_infantry_equipment
+		icon = GFX_lfr_fra_small_arms
+		x = 26
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_maginot_line focus = FRA_armoured_divisions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 12000 producer = FRA }
+			add_tech_bonus = { name = FRA_infantry_equipment bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = FRA_artillery_modernisation
+		icon = GFX_lfr_fra_artillery
+		x = 30
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_maginot_line focus = FRA_armoured_divisions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = FRA_artillery_modernisation bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 1000 producer = FRA }
+		}
+	}
+	focus = {
+		id = FRA_motorisation
+		icon = GFX_lfr_fra_motorised
+		x = 34
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_maginot_line focus = FRA_armoured_divisions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 1000 producer = FRA }
+			add_tech_bonus = { name = FRA_motorisation bonus = 1.0 uses = 1 category = motorized_equipment }
+		}
+	}
+	focus = {
+		id = FRA_border_forts
+		icon = GFX_lfr_fra_fra_border
+		x = 26
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_infantry_equipment }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 97 = { is_owned_and_controlled_by = ROOT } } 97 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 499 = { is_owned_and_controlled_by = ROOT } } 499 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 166 = { is_owned_and_controlled_by = ROOT } } 166 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+		}
+	}
+	focus = {
+		id = FRA_conscription_reform
+		icon = GFX_lfr_fra_military_academy
+		x = 30
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_artillery_modernisation }
+		available = { date > 1938.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 120000
+			add_ideas = FRA_two_year_service
+		}
+	}
+	focus = {
+		id = FRA_officer_school
+		icon = GFX_lfr_fra_military_academy
+		x = 34
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_motorisation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 40
+			add_command_power = 25
+		}
+	}
+	focus = {
+		id = FRA_army_of_the_republic
+		icon = GFX_lfr_fra_major_war
+		x = 30
+		y = 4
+		cost = 70
+		prerequisite = { focus = FRA_border_forts focus = FRA_conscription_reform focus = FRA_officer_school }
+		available = { date > 1939.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = FRA_army_morale_idea
+		}
+	}
+	focus = {
+		id = FRA_air_ministry
+		icon = GFX_lfr_fra_build_air
+		x = 40
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = { name = FRA_air_ministry bonus = 1.0 uses = 1 category = light_fighter }
+		}
+	}
+	focus = {
+		id = FRA_nationalise_aviation
+		icon = GFX_lfr_fra_air_production
+		x = 40
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_air_ministry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 334 = { is_owned_and_controlled_by = ROOT } } 334 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 354 = { is_owned_and_controlled_by = ROOT } } 354 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_modern_fighters
+		icon = GFX_lfr_fra_air_fighter
+		x = 38
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_nationalise_aviation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = FRA_modern_fighters bonus = 1.0 uses = 2 category = light_fighter }
+			air_experience = 15
+		}
+	}
+	focus = {
+		id = FRA_bomber_force
+		icon = GFX_lfr_fra_air_bomber
+		x = 42
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_nationalise_aviation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = FRA_bomber_force bonus = 1.0 uses = 2 category = tactical_bomber }
+			air_experience = 15
+		}
+	}
+	focus = {
+		id = FRA_air_bases
+		icon = GFX_lfr_fra_air_bases
+		x = 40
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_modern_fighters focus = FRA_bomber_force }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 334 = { is_owned_and_controlled_by = ROOT } } 334 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
+			if = { limit = { 441 = { is_owned_and_controlled_by = ROOT } } 441 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
+			if = { limit = { 298 = { is_owned_and_controlled_by = ROOT } } 298 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_army_of_the_air
+		icon = GFX_lfr_fra_air_doctrine
+		x = 40
+		y = 4
+		cost = 70
+		prerequisite = { focus = FRA_air_bases }
+		available = { date > 1939.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = FRA_air_army_idea
+			air_experience = 30
+		}
+	}
+	focus = {
+		id = FRA_french_union
+		icon = GFX_lfr_fra_fra_union
+		x = 48
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			if = { limit = { 42 = { is_owned_and_controlled_by = ROOT } } 42 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_north_african_industry
+		icon = GFX_lfr_fra_africa_industry
+		x = 46
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_french_union }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { 57 = { is_owned_and_controlled_by = ROOT } } 57 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 42 = { is_owned_and_controlled_by = ROOT } } 42 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 39 = { is_owned_and_controlled_by = ROOT } } 39 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 554 = { is_owned_and_controlled_by = ROOT } } 554 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_colonial_recruits
+		icon = GFX_lfr_fra_fra_regiment
+		x = 50
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_french_union }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 150000
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = FRA_desert_oil
+		icon = GFX_lfr_fra_oil
+		x = 46
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_north_african_industry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			99 = { add_resource = { type = oil amount = 8 } }
+			if = { limit = { 99 = { is_owned_and_controlled_by = ROOT } } 99 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = FRA_colonial_resources
+		icon = GFX_lfr_fra_positive_trade
+		x = 50
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_colonial_recruits }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			57 = { add_resource = { type = chromium amount = 6 } }
+			36 = { add_resource = { type = steel amount = 6 } }
+		}
+	}
+	focus = {
+		id = FRA_security_of_france
+		icon = GFX_lfr_fra_fra_border
+		x = 58
+		y = 0
+		cost = 35
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = FRA_rhineland_response
+		icon = GFX_lfr_fra_war_with_germany
+		x = 54
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_security_of_france }
+		available = { GER = { has_completed_focus = GER_rhineland } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.1
+			army_experience = 20
+			add_ideas = FRA_german_threat_idea
+		}
+	}
+	focus = {
+		id = FRA_entente_cordiale
+		icon = GFX_lfr_fra_alliance
+		x = 58
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_security_of_france }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			ENG = { add_political_power = 50 }
+		}
+	}
+	focus = {
+		id = FRA_franco_soviet_pact
+		icon = GFX_lfr_fra_fra_stalin
+		x = 62
+		y = 1
+		cost = 35
+		prerequisite = { focus = FRA_security_of_france }
+		mutually_exclusive = { focus = FRA_eastern_allies }
+		available = { country_exists = SOV NOT = { has_war_with = SOV } }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			diplomatic_relation = { country = SOV relation = non_aggression_pact active = yes }
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = FRA_eastern_allies
+		icon = GFX_lfr_fra_fra_stresa
+		x = 64
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_security_of_france }
+		mutually_exclusive = { focus = FRA_franco_soviet_pact }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = { limit = { country_exists = YUG NOT = { has_war_with = YUG } } give_guarantee = YUG }
+			add_political_power = 50
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = FRA_british_staff_talks
+		icon = GFX_lfr_fra_intel
+		x = 56
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_entente_cordiale }
+		available = { date > 1938.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 20
+			air_experience = 20
+			add_tech_bonus = { name = FRA_british_staff_talks bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+	focus = {
+		id = FRA_guarantee_poland
+		icon = GFX_lfr_fra_guarantee
+		x = 60
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_entente_cordiale }
+		available = { date > 1939.3.1 country_exists = POL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { NOT = { has_war_with = POL } } give_guarantee = POL }
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = FRA_spanish_question
+		icon = GFX_lfr_fra_fra_spain
+		x = 54
+		y = 2
+		cost = 35
+		prerequisite = { focus = FRA_rhineland_response }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 15
+			air_experience = 15
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = FRA_no_appeasement
+		icon = GFX_lfr_fra_attack_germany
+		x = 56
+		y = 3
+		cost = 70
+		prerequisite = { focus = FRA_british_staff_talks focus = FRA_spanish_question }
+		available = { date > 1939.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.1
+			if = { limit = { has_idea = FRA_german_threat_idea } remove_ideas = FRA_german_threat_idea }
+			add_ideas = FRA_resolve_idea
+		}
+	}
+	focus = {
+		id = FRA_phoney_war
+		icon = GFX_lfr_fra_war_position
+		x = 70
+		y = 0
+		cost = 21
+		available = { has_war_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = FRA_phoney_war_idea
+		}
+	}
+	focus = {
+		id = FRA_mandel_resolve
+		icon = GFX_lfr_fra_fra_resistance
+		x = 68
+		y = 1
+		cost = 21
+		prerequisite = { focus = FRA_phoney_war }
+		available = { has_war_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.1
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = FRA_arsenal_of_the_west
+		icon = GFX_lfr_fra_positive_trade
+		x = 72
+		y = 1
+		cost = 21
+		prerequisite = { focus = FRA_phoney_war }
+		available = { has_war_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 8000 producer = FRA }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 800 producer = FRA }
+			add_fuel = 30000
+		}
+	}
+	focus = {
+		id = FRA_hold_the_line
+		icon = GFX_lfr_fra_defence
+		x = 70
+		y = 2
+		cost = 21
+		prerequisite = { focus = FRA_mandel_resolve focus = FRA_arsenal_of_the_west }
+		available = { has_war_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_timed_idea = { idea = FRA_hold_the_line_idea days = 180 }
+		}
+	}
+	focus = {
+		id = FRA_miracle_of_the_marne
+		icon = GFX_lfr_fra_major_war
+		x = 68
+		y = 3
+		cost = 35
+		prerequisite = { focus = FRA_hold_the_line }
+		available = { has_war_with = GER date > 1940.6.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_ideas = FRA_counteroffensive_idea
+		}
+	}
+	focus = {
+		id = FRA_free_france
+		icon = GFX_lfr_fra_fra_resistance
+		x = 72
+		y = 3
+		cost = 21
+		prerequisite = { focus = FRA_hold_the_line }
+		available = { has_war_with = GER surrender_progress > 0.35 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 80000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = FRA }
+			add_war_support = 0.1
+		}
+	}
+	focus = {
+		id = FRA_maquis
+		icon = GFX_lfr_fra_fra_maquis
+		x = 72
+		y = 4
+		cost = 21
+		prerequisite = { focus = FRA_free_france }
+		available = { has_war_with = GER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_dynamic_modifier = { modifier = FRA_maquis_modifier }
+		}
+	}
+	focus = {
+		id = FRA_liberation
+		icon = GFX_lfr_fra_fra_resistance
+		x = 70
+		y = 5
+		cost = 35
+		prerequisite = { focus = FRA_miracle_of_the_marne focus = FRA_maquis }
+		available = { has_war_with = GER date > 1941.1.1 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			every_owned_state = { limit = { is_core_of = GER } add_claim_by = FRA }
+			army_experience = 30
+		}
+	}
+}
