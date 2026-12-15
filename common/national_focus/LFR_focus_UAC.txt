@@ -1,0 +1,3294 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) Flagship Focus Tree
+# 189 High-Impact Focuses | 5 Organic Diamond-Honeycomb Pillars (x=0..68, y=0..10)
+# 0% Navy | 0% Standalone Air Bloat | 7 FFU Rigid Path Choices | FOCUS_POINT_DAYS = 1
+# 5 Original HOI4 1.20 Systems:
+#   1. Cairo Coalition Council Inlay (3 Regional Directorates + Oil Pool + Mukhabarat)
+#   2. Al-Qahira War Room 12-Button Operations Board (Native 60x68 Hitboxes)
+#   3. Dual-Positive Balance of Power (Royal Cairo Court <-> Wafd Parliament)
+#   4. 7 Custom UAC MIOs & 6 Special Projects (100% UAC LFR Tech Matched)
+#   5. 6 Non-Naval Desert & Mediterranean Raids (Libya & Dodecanese)
+###########################################################################
+focus_tree = {
+	id = UAC_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = UAC
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1650
+	}
+	inlay_window = {
+		id = uac_coalition_council_inlay_window
+		position = {
+			x = 7168
+			y = 200
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_coalition_charter
+		icon = GFX_uac_focus_charter
+		x = 7
+		y = 0
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = uac_lfr.1 days = 1 }
+			custom_effect_tooltip = uac_lfr_1_event_tt
+			add_political_power = 55
+			add_stability = 0.05
+			uac_lfr_cohesion_up_5_effect = yes
+			hidden_effect = {
+				set_country_flag = uac_council_nile_unlocked
+				uac_council_apply_nile_fortify = yes
+			}
+			custom_effect_tooltip = uac_lfr_unlock_nile_council_tt
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { uac_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_royal_cabinet_reform
+		icon = GFX_uac_focus_palace
+		x = 1
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_cairo_coalition_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 40
+			uac_lfr_bop_shift_crown_small = yes
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.05 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_royal_hashemite_compact
+		icon = GFX_uac_focus_royal_pact
+		x = 5
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_cairo_coalition_charter }
+		mutually_exclusive = { focus = UAC_wafd_constitutional_pact }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = uac_lfr.3 days = 1 }
+			custom_effect_tooltip = uac_lfr_3_event_tt
+			add_ideas = uac_lfr_royal_hashemite_idea
+			add_command_power = 30
+			uac_lfr_bop_shift_crown_medium = yes
+			custom_effect_tooltip = UAC_ali_maher_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_wafd_constitutional_pact
+		icon = GFX_uac_focus_wafd_pact
+		x = 9
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_cairo_coalition_charter }
+		mutually_exclusive = { focus = UAC_royal_hashemite_compact }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = uac_lfr.4 days = 1 }
+			custom_effect_tooltip = uac_lfr_4_event_tt
+			add_ideas = uac_lfr_wafd_constitutional_idea
+			add_stability = 0.06
+			uac_lfr_bop_shift_coalition_medium = yes
+			custom_effect_tooltip = UAC_nahhas_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_municipal_works
+		icon = GFX_uac_focus_admin
+		x = 13
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_cairo_coalition_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = UAC_al_azhar_national_unity
+		icon = GFX_uac_focus_national_unity
+		x = 0
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_royal_cabinet_reform }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_al_azhar_unity_idea
+			uac_lfr_cohesion_up_10_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_court_of_cassation
+		icon = GFX_uac_focus_court
+		x = 3
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_royal_cabinet_reform focus = UAC_royal_hashemite_compact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { uac_eco_pp = 0.04 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_tripartite_coalition_assembly
+		icon = GFX_uac_focus_arab_unity
+		x = 7
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_royal_hashemite_compact focus = UAC_wafd_constitutional_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_cohesion_up_10_effect = yes
+			add_political_power = 40
+			hidden_effect = {
+				set_country_flag = uac_council_levant_unlocked
+				uac_council_apply_levant_guard = yes
+			}
+			custom_effect_tooltip = uac_lfr_unlock_levant_council_tt
+		}
+	}
+
+	focus = {
+		id = UAC_parliamentary_budget_office
+		icon = GFX_uac_focus_bazaari
+		x = 11
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_wafd_constitutional_pact focus = UAC_cairo_municipal_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { uac_eco_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+			70 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_nile_delta_land_reform
+		icon = GFX_uac_focus_feudal
+		x = 14
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_cairo_municipal_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			70 = { add_extra_state_shared_building_slots = 3 }
+			464 = { add_extra_state_shared_building_slots = 2 }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = UAC_farouk_royal_coronation
+		icon = GFX_uac_focus_const_monarchy
+		x = 1
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_al_azhar_national_unity focus = UAC_court_of_cassation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_command_power = 25
+			uac_lfr_bop_shift_crown_small = yes
+		}
+	}
+
+	focus = {
+		id = UAC_amman_hashemite_assembly
+		icon = GFX_uac_focus_tribes
+		x = 4
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_court_of_cassation }
+		prerequisite = { focus = UAC_tripartite_coalition_assembly }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			62 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			uac_lfr_cohesion_up_5_effect = yes
+			custom_effect_tooltip = UAC_abdullah_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_damascus_beirut_civic_compact
+		icon = GFX_uac_focus_levant_pact
+		x = 7
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_tripartite_coalition_assembly }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			43 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			460 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			uac_lfr_cohesion_up_5_effect = yes
+			custom_effect_tooltip = UAC_atassi_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_regency_council
+		icon = GFX_uac_focus_greater_iraq
+		x = 10
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_tripartite_coalition_assembly }
+		prerequisite = { focus = UAC_parliamentary_budget_office }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			hidden_effect = {
+				set_country_flag = uac_council_meso_unlocked
+				uac_council_apply_meso_oil = yes
+			}
+			custom_effect_tooltip = uac_lfr_unlock_meso_council_tt
+			custom_effect_tooltip = UAC_nuri_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_royal_university
+		icon = GFX_uac_focus_university
+		x = 13
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_parliamentary_budget_office focus = UAC_nile_delta_land_reform }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_upper_egypt_governorate
+		icon = GFX_uac_focus_public_works
+		x = 0
+		y = 4
+		cost = 14
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_farouk_royal_coronation }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			61 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			94 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_jerusalem_haifa_accord
+		icon = GFX_uac_focus_palestine
+		x = 3
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_amman_hashemite_assembly }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			73 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			73 = { if = { limit = { is_controlled_by = ROOT infrastructure < 10 }  add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_aleppo_northern_governorate
+		icon = GFX_uac_focus_self_mgmt
+		x = 6
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_damascus_beirut_civic_compact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			461 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			462 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = UAC_mosul_tribal_pacification
+		icon = GFX_uac_focus_quami
+		x = 9
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_baghdad_regency_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			uac_lfr_cohesion_up_5_effect = yes
+			457 = { add_extra_state_shared_building_slots = 2 }
+		}
+	}
+
+	focus = {
+		id = UAC_gulf_emirs_accord
+		icon = GFX_uac_focus_gulf
+		x = 12
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_baghdad_regency_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_oil_pool_up_2_effect = yes
+			add_fuel = 50000
+			247 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = UAC_sabah_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_engineering_college
+		icon = GFX_uac_focus_university_alt
+		x = 14
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_cairo_royal_university }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_baghdad_engineering_college bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_census_and_conscription_rolls
+		icon = GFX_uac_focus_nufus
+		x = 2
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = UAC_jerusalem_haifa_accord }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_conscription = 0.1 tooltip = conscription_factor_tt }
+			add_to_variable = { uac_army_training = -0.05 tooltip = uac_lfr_training_time_tt }
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_wartime_radio
+		icon = GFX_uac_focus_propaganda
+		x = 5
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_jerusalem_haifa_accord focus = UAC_aleppo_northern_governorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_cairo_radio_idea
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = UAC_al_mukhabarat_bureau
+		icon = GFX_uac_focus_intel
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_aleppo_northern_governorate focus = UAC_mosul_tribal_pacification }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			hidden_effect = { set_country_flag = uac_mukhabarat_unlocked }
+			custom_effect_tooltip = uac_lfr_unlock_mukhabarat_tt
+			custom_effect_tooltip = UAC_kailani_advisor_tt
+			add_to_variable = { uac_mukhabarat_readiness = 35 tooltip = uac_mukhabarat_readiness_gain_tt }
+			clamp_variable = { var = uac_mukhabarat_readiness min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = UAC_treaty_of_arab_brotherhood
+		icon = GFX_uac_focus_saadabad
+		x = 11
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_mosul_tribal_pacification focus = UAC_gulf_emirs_accord }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_cohesion_up_10_effect = yes
+			add_stability = 0.05
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = UAC_literacy_and_technical_cadres
+		icon = GFX_uac_focus_education
+		x = 0
+		y = 6
+		cost = 14
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_census_and_conscription_rolls }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_research = 0.03 tooltip = research_speed_factor_tt }
+			add_to_variable = { uac_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_counter_espionage
+		icon = GFX_uac_focus_intel
+		x = 4
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_cairo_wartime_radio }
+		prerequisite = { focus = UAC_al_mukhabarat_bureau }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_decryption = { target = ITA amount = 25 }
+			add_decryption = { target = GER amount = 15 }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_recon = 0.06 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_bedouin_loyalty_grants
+		icon = GFX_uac_focus_tribes
+		x = 8
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_al_mukhabarat_bureau focus = UAC_treaty_of_arab_brotherhood }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_heat_attrition = -0.08 tooltip = heat_attrition_factor_tt }
+			add_to_variable = { uac_army_supply = -0.04 tooltip = supply_consumption_factor_tt }
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_unified_currency_dinar
+		icon = GFX_uac_focus_decouple
+		x = 12
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_treaty_of_arab_brotherhood }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { uac_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_red_crescent_home_front
+		icon = GFX_uac_focus_national_unity
+		x = 1
+		y = 7
+		cost = 14
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_desert_counter_espionage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_vet_losses = -0.1 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_pan_arab_war_emergency
+		icon = GFX_uac_focus_manpower
+		x = 4
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_desert_counter_espionage }
+		mutually_exclusive = { focus = UAC_civilian_mobilization_act }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_pan_arab_emergency_idea
+			add_manpower = 80000
+			uac_lfr_bop_shift_crown_medium = yes
+		}
+	}
+
+	focus = {
+		id = UAC_civilian_mobilization_act
+		icon = GFX_uac_focus_admin
+		x = 8
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_bedouin_loyalty_grants }
+		mutually_exclusive = { focus = UAC_pan_arab_war_emergency }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_civilian_mobilization_idea
+			uac_lfr_cohesion_up_10_effect = yes
+			uac_lfr_bop_shift_coalition_medium = yes
+		}
+	}
+
+	focus = {
+		id = UAC_arab_merchant_guild
+		icon = GFX_uac_focus_bazaari
+		x = 13
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_unified_currency_dinar }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			460 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_resources = 0.06 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_wartime_censorship_board
+		icon = GFX_uac_focus_propaganda
+		x = 2
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_pan_arab_war_emergency }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_morale = 0.08 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_supreme_coalition_council
+		icon = GFX_uac_focus_expand_member
+		x = 6
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_pan_arab_war_emergency focus = UAC_civilian_mobilization_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_cohesion_up_10_effect = yes
+			add_political_power = 45
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { uac_eco_stability = 0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_home_front_labour_corps
+		icon = GFX_uac_focus_public_works
+		x = 10
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_civilian_mobilization_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { uac_eco_repair = 0.1 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_pan_african_solidarity_congress
+		icon = GFX_uac_focus_african_union
+		x = 4
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_wartime_censorship_board focus = UAC_supreme_coalition_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			uac_lfr_cohesion_up_5_effect = yes
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = UAC_charter_of_alexandria
+		icon = GFX_uac_focus_oau
+		x = 8
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_supreme_coalition_council focus = UAC_home_front_labour_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { uac_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_permanent_arab_federation
+		icon = GFX_uac_focus_pan_africa
+		x = 6
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_pan_african_solidarity_congress }
+		prerequisite = { focus = UAC_charter_of_alexandria }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.22 days = 1 }
+			custom_effect_tooltip = uac_lfr_22_event_tt
+			uac_lfr_cohesion_up_10_effect = yes
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { uac_eco_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { uac_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_nile_tigris_economic_council
+		icon = GFX_uac_focus_modern_eco
+		x = 23
+		y = 0
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = uac_lfr.5 days = 1 }
+			custom_effect_tooltip = uac_lfr_5_event_tt
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { uac_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			custom_effect_tooltip = UAC_talaat_harb_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_bank_misr_industrial_group
+		icon = GFX_uac_focus_bank
+		x = 16
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_tigris_economic_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+			custom_effect_tooltip = UAC_bank_misr_concern_tt
+		}
+	}
+
+	focus = {
+		id = UAC_sovereign_oil_autarky
+		icon = GFX_uac_focus_oil_nat
+		x = 20
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_tigris_economic_council }
+		mutually_exclusive = { focus = UAC_anglo_arab_petroleum_syndicate }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_ideas = uac_lfr_sovereign_oil_idea
+			uac_lfr_oil_pool_up_1_effect = yes
+			custom_effect_tooltip = UAC_ismail_sidqi_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_anglo_arab_petroleum_syndicate
+		icon = GFX_uac_focus_oil_exp
+		x = 26
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_tigris_economic_council }
+		mutually_exclusive = { focus = UAC_sovereign_oil_autarky }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_ideas = uac_lfr_anglo_arab_oil_idea
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			uac_lfr_oil_pool_up_1_effect = yes
+			custom_effect_tooltip = UAC_makram_ebeid_advisor_tt
+		}
+	}
+
+	focus = {
+		id = UAC_suez_canal_logistics_zone
+		icon = GFX_uac_focus_industry_3
+		x = 30
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_tigris_economic_council }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			87 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			87 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_infra_speed = 0.08 tooltip = production_speed_infrastructure_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_aswan_hydroelectric_barrage
+		icon = GFX_uac_focus_dam
+		x = 17
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_bank_misr_industrial_group focus = UAC_sovereign_oil_autarky }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.7 days = 1 }
+			custom_effect_tooltip = uac_lfr_7_event_tt
+			26 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
+			26 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			add_resource = { type = tungsten amount = 45 state = 26 }
+		}
+	}
+
+	focus = {
+		id = UAC_helwan_royal_steel_works
+		icon = GFX_uac_focus_steel
+		x = 20
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_sovereign_oil_autarky }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.8 days = 1 }
+			custom_effect_tooltip = uac_lfr_8_event_tt
+			69 = { if = { limit = { is_controlled_by = ROOT steel_refinery < 1 }  add_building_construction = { type = steel_refinery level = 1 instant_build = yes } } }
+			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			add_resource = { type = steel amount = 60 state = 69 }
+			69 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+		}
+	}
+
+	focus = {
+		id = UAC_mosul_kirkuk_gushers
+		icon = GFX_uac_focus_oil_fields
+		x = 23
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_sovereign_oil_autarky focus = UAC_anglo_arab_petroleum_syndicate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.6 days = 1 }
+			custom_effect_tooltip = uac_lfr_6_event_tt
+			add_resource = { type = oil amount = 180 state = 457 }
+			457 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_fuel_gain = 0.1 tooltip = uac_lfr_fuel_gain_tt }
+			add_to_variable = { uac_eco_max_fuel = 0.15 tooltip = uac_lfr_max_fuel_tt }
+			custom_effect_tooltip = UAC_ipc_concern_tt
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_kut_barrage
+		icon = GFX_uac_focus_river_auth
+		x = 26
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_anglo_arab_petroleum_syndicate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			64 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+		}
+	}
+
+	focus = {
+		id = UAC_haifa_suez_oil_pipeline
+		icon = GFX_uac_focus_opec
+		x = 29
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_anglo_arab_petroleum_syndicate focus = UAC_suez_canal_logistics_zone }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			73 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			87 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			62 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_fuel_silo_speed = 0.15 tooltip = production_speed_fuel_silo_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_aswan_chromium_tungsten
+		icon = GFX_uac_focus_tungsten
+		x = 16
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_aswan_hydroelectric_barrage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = tungsten amount = 55 state = 26 }
+			add_resource = { type = chromium amount = 35 state = 26 }
+			add_tech_bonus = { name = UAC_aswan_chromium_tungsten bonus = 1.0 uses = 2 technology = excavation_1_technology technology = excavation_2_technology technology = excavation_3_technology }
+		}
+	}
+
+	focus = {
+		id = UAC_alexandria_coal_foundries
+		icon = GFX_uac_focus_steel_alt
+		x = 19
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_aswan_hydroelectric_barrage focus = UAC_helwan_royal_steel_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			72 = { if = { limit = { is_controlled_by = ROOT steel_refinery < 1 }  add_building_construction = { type = steel_refinery level = 1 instant_build = yes } } }
+			72 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			add_resource = { type = steel amount = 55 state = 72 }
+			72 = { add_dynamic_modifier = { modifier = uac_lfr_oil_industrial_hub } }
+		}
+	}
+
+	focus = {
+		id = UAC_helwan_industrial_district
+		icon = GFX_uac_focus_industry_1
+		x = 22
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_helwan_royal_steel_works focus = UAC_mosul_kirkuk_gushers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_district < 2 }  add_building_construction = { type = industrial_district level = 2 instant_build = yes } } }
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { uac_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_basrah_aluminium_smelters
+		icon = GFX_uac_focus_aluminum
+		x = 25
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_mosul_kirkuk_gushers focus = UAC_baghdad_kut_barrage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = aluminium amount = 75 state = 458 }
+			add_resource = { type = steel amount = 45 state = 458 }
+			458 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_aleppo_baghdad_express
+		icon = GFX_uac_focus_railways
+		x = 28
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_baghdad_kut_barrage focus = UAC_haifa_suez_oil_pipeline }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			461 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			463 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			459 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_rail_speed = 0.12 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { uac_eco_supply_node_speed = 0.12 tooltip = production_speed_supply_node_factor_tt }
+			custom_effect_tooltip = UAC_railways_concern_tt
+		}
+	}
+
+	focus = {
+		id = UAC_beirut_damascus_munitions
+		icon = GFX_uac_focus_industry_2
+		x = 30
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_haifa_suez_oil_pipeline }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			43 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			460 = { if = { limit = { is_controlled_by = ROOT arms_factory < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_nile_delta_electrification
+		icon = GFX_uac_focus_energy
+		x = 18
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_alexandria_coal_foundries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			70 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
+			70 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_synthetic_rubber
+		icon = GFX_uac_focus_rubber
+		x = 21
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_alexandria_coal_foundries focus = UAC_helwan_industrial_district }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT synthetic_refinery < 2 }  add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT synthetic_refinery < 2 }  add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } } }
+			add_tech_bonus = { name = UAC_desert_synthetic_rubber bonus = 1.0 uses = 2 technology = rubber_processing_1_technology technology = rubber_processing_2_technology technology = rubber_processing_3_technology }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_synth_speed = 0.15 tooltip = production_speed_synthetic_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_polytechnic_institute
+		icon = GFX_uac_focus_research
+		x = 24
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_helwan_industrial_district focus = UAC_basrah_aluminium_smelters }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = uac_lfr.21 days = 1 }
+			custom_effect_tooltip = uac_lfr_21_event_tt
+			add_research_slot = 1
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_trans_arabian_rail_grid
+		icon = GFX_uac_focus_railways_alt
+		x = 27
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_basrah_aluminium_smelters focus = UAC_aleppo_baghdad_express }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			88 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			69 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 35 producer = UAC }
+			add_tech_bonus = { name = UAC_trans_arabian_rail_grid bonus = 1.0 uses = 2 category = train_tech }
+		}
+	}
+
+	focus = {
+		id = UAC_giza_machine_tools
+		icon = GFX_uac_focus_production
+		x = 16
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_delta_electrification }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_giza_machine_tools bonus = 1.0 uses = 2 technology = tools_1_technology technology = tools_2_technology technology = tools_3_technology }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { uac_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_industrial_district
+		icon = GFX_uac_focus_qorkhaneh
+		x = 19
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_delta_electrification focus = UAC_desert_synthetic_rubber }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_district < 2 }  add_building_construction = { type = industrial_district level = 2 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			uac_lfr_oil_pool_up_1_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_alexandria_radar_electronics
+		icon = GFX_uac_focus_radar
+		x = 23
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_desert_synthetic_rubber focus = UAC_cairo_polytechnic_institute }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_alexandria_radar_electronics bonus = 1.0 uses = 2 category = electronics }
+			72 = { if = { limit = { is_controlled_by = ROOT radar_station < 4 }  add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			custom_effect_tooltip = UAC_electronics_concern_tt
+		}
+	}
+
+	focus = {
+		id = UAC_dispersed_desert_depots
+		icon = GFX_uac_focus_production2
+		x = 26
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_cairo_polytechnic_institute focus = UAC_trans_arabian_rail_grid }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			65 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			66 = { if = { limit = { is_controlled_by = ROOT arms_factory < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_line_change = 0.1 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { uac_eco_repair = 0.1 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_qatar_bahrain_refineries
+		icon = GFX_uac_focus_refinery
+		x = 29
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_trans_arabian_rail_grid }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			100 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			382 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			add_fuel = 60000
+			uac_lfr_oil_pool_up_1_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_helwan_land_proving_ground
+		icon = GFX_uac_focus_research2
+		x = 18
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_giza_machine_tools focus = UAC_baghdad_industrial_district }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT land_facility < 1 } add_building_construction = { type = land_facility level = 1 instant_build = yes province = 16425 } } }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			mio:uac_helwan_small_arms_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_munitions_ministry
+		icon = GFX_uac_focus_eco_recovery
+		x = 22
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_baghdad_industrial_district focus = UAC_alexandria_radar_electronics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { uac_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			uac_lfr_oil_pool_up_2_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_habbaniya_aero_research_lab
+		icon = GFX_uac_focus_radar
+		x = 26
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_alexandria_radar_electronics focus = UAC_dispersed_desert_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT air_facility < 1 } add_building_construction = { type = air_facility level = 1 instant_build = yes province = 6470 } } }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+			mio:uac_almaza_fighter_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = UAC_euphrates_heavy_grid
+		icon = GFX_uac_focus_industry_1
+		x = 16
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_helwan_land_proving_ground }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_infrastructure < 1 }  add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes } } }
+			458 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_arsenal_of_the_levant
+		icon = GFX_uac_focus_industry_2
+		x = 20
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_helwan_land_proving_ground focus = UAC_cairo_munitions_ministry }
+		mutually_exclusive = { focus = UAC_mediterranean_supply_hub }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_arsenal_levant_idea
+			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			72 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_mediterranean_supply_hub
+		icon = GFX_uac_focus_rail_train
+		x = 24
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_cairo_munitions_ministry focus = UAC_habbaniya_aero_research_lab }
+		mutually_exclusive = { focus = UAC_arsenal_of_the_levant }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_med_supply_hub_idea
+			87 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			add_fuel = 80000
+		}
+	}
+
+	focus = {
+		id = UAC_levant_synthetic_plants
+		icon = GFX_uac_focus_rubber
+		x = 29
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_habbaniya_aero_research_lab focus = UAC_qatar_bahrain_refineries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			43 = { if = { limit = { is_controlled_by = ROOT synthetic_refinery < 2 }  add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } } }
+			461 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_wartime_arms_conversion
+		icon = GFX_uac_focus_production
+		x = 18
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_arsenal_of_the_levant }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			43 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
+			add_to_variable = { uac_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_nile_industrial_corridor
+		icon = GFX_uac_focus_industry_1
+		x = 22
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_arsenal_of_the_levant focus = UAC_mediterranean_supply_hub }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_infrastructure < 1 }  add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes } } }
+			70 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_eff_start = 0.1 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { uac_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_strategic_oil_reserves
+		icon = GFX_uac_focus_opec
+		x = 26
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_mediterranean_supply_hub }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = oil amount = 160 state = 64 }
+			add_fuel = 100000
+			uac_lfr_oil_pool_up_2_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_ordnance_complex
+		icon = GFX_uac_focus_qorkhaneh
+		x = 20
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_wartime_arms_conversion focus = UAC_nile_industrial_corridor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			64 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			mio:uac_baghdad_anti_armor_organization = { add_mio_funds = 500 }
+			mio:uac_alexandria_ordnance_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_suez_super_grid
+		icon = GFX_uac_focus_energy
+		x = 24
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_nile_industrial_corridor focus = UAC_strategic_oil_reserves }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			72 = { if = { limit = { is_controlled_by = ROOT energy_infrastructure < 1 }  add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } } }
+			72 = { if = { limit = { is_controlled_by = ROOT industrial_district < 2 }  add_building_construction = { type = industrial_district level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { uac_eco_resources = 0.1 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_industrial_titan_of_the_east
+		icon = GFX_uac_focus_modern_eco
+		x = 22
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_baghdad_ordnance_complex }
+		prerequisite = { focus = UAC_cairo_suez_super_grid }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 30 }  add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { uac_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { uac_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_arab_high_command
+		icon = GFX_uac_focus_doctrine
+		x = 39
+		y = 0
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = uac_lfr.9 days = 1 }
+			custom_effect_tooltip = uac_lfr_9_event_tt
+			army_experience = 35
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { uac_army_xp = 0.1 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { uac_army_planning = 0.08 tooltip = uac_lfr_planning_speed_tt }
+			custom_effect_tooltip = UAC_al_masri_chief_tt
+		}
+	}
+
+	focus = {
+		id = UAC_desert_acclimatization_drills
+		icon = GFX_uac_focus_desert_train
+		x = 32
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_arab_high_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_heat_attrition = -0.15 tooltip = heat_attrition_factor_tt }
+			add_to_variable = { uac_army_hot_acclim = 0.25 tooltip = uac_lfr_hot_acclim_tt }
+			add_to_variable = { uac_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+			add_tech_bonus = { name = UAC_desert_acclimatization_drills bonus = 1.0 uses = 2 technology = survival_training_technology technology = field_equipment_technology }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_mobile_corps_doctrine
+		icon = GFX_uac_focus_motorized
+		x = 36
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_arab_high_command }
+		mutually_exclusive = { focus = UAC_alamein_iron_wall_doctrine }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_ideas = uac_lfr_mobile_corps_idea
+			army_experience = 25
+			custom_effect_tooltip = UAC_bakr_sidqi_chief_tt
+		}
+	}
+
+	focus = {
+		id = UAC_alamein_iron_wall_doctrine
+		icon = GFX_uac_focus_artillery
+		x = 42
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_arab_high_command }
+		mutually_exclusive = { focus = UAC_desert_mobile_corps_doctrine }
+		ai_will_do = { factor = 11 }
+		completion_reward = {
+			add_ideas = uac_lfr_iron_wall_idea
+			army_experience = 25
+			custom_effect_tooltip = UAC_atallah_chief_tt
+		}
+	}
+
+	focus = {
+		id = UAC_habbaniya_almaza_airfields
+		icon = GFX_uac_focus_habbaniya
+		x = 46
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_arab_high_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 30
+			69 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_airbase_speed = 0.15 tooltip = production_speed_air_base_factor_tt }
+			add_to_variable = { uac_air_mission = 0.06 tooltip = air_mission_efficiency_tt }
+			custom_effect_tooltip = UAC_ali_islam_chief_tt
+		}
+	}
+
+	focus = {
+		id = UAC_transjordan_arab_legion
+		icon = GFX_uac_focus_arab_legion
+		x = 32
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_acclimatization_drills }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.10 days = 1 }
+			custom_effect_tooltip = uac_lfr_10_event_tt
+			add_ideas = uac_lfr_arab_legion_spirit_idea
+			uac_lfr_spawn_arab_legion_effect = yes
+			custom_effect_tooltip = UAC_glubb_hc_tt
+		}
+	}
+
+	focus = {
+		id = UAC_marmon_humber_desert_cars
+		icon = GFX_uac_focus_armor_car
+		x = 35
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_mobile_corps_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_marmon_humber_desert_cars bonus = 1.0 uses = 2 category = armored_car }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 120 producer = UAC }
+			mio:uac_cairo_desert_vehicles_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = UAC_haidar_hc_tt
+		}
+	}
+
+	focus = {
+		id = UAC_helwan_small_arms_standard
+		icon = GFX_uac_focus_small_arms
+		x = 39
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_mobile_corps_doctrine focus = UAC_alamein_iron_wall_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_helwan_small_arms_standard bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4500 producer = UAC }
+			mio:uac_helwan_small_arms_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = UAC_25pdr_desert_batteries
+		icon = GFX_uac_focus_artillery2
+		x = 43
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_alamein_iron_wall_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_25pdr_desert_batteries bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = UAC }
+			mio:uac_alexandria_ordnance_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_air_force_liaison
+		icon = GFX_uac_focus_airforce_irq
+		x = 46
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_habbaniya_almaza_airfields }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.12 days = 1 }
+			custom_effect_tooltip = uac_lfr_12_event_tt
+			add_tech_bonus = { name = UAC_desert_air_force_liaison bonus = 1.0 uses = 2 category = light_fighter category = cas_bomber }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { uac_air_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			custom_effect_tooltip = UAC_kamal_air_chief_tt
+		}
+	}
+
+	focus = {
+		id = UAC_mechanized_camelry_brigades
+		icon = GFX_uac_focus_cavalry
+		x = 33
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_transjordan_arab_legion focus = UAC_marmon_humber_desert_cars }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_cav_attack = 0.12 tooltip = uac_lfr_cav_attack_tt }
+			add_to_variable = { uac_army_cav_defence = 0.1 tooltip = uac_lfr_cav_defence_tt }
+			add_to_variable = { uac_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = UAC_nile_tigris_truck_columns
+		icon = GFX_uac_focus_motorized
+		x = 36
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_marmon_humber_desert_cars }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_nile_tigris_truck_columns bonus = 1.0 uses = 2 category = motorized_equipment category = cat_mechanized_equipment }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 450 producer = UAC }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_mot_attack = 0.08 tooltip = motorized_attack_factor_tt }
+			add_to_variable = { uac_army_mot_defence = 0.06 tooltip = uac_lfr_mot_defence_tt }
+			add_to_variable = { uac_army_org_loss_move = -0.1 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_mortars_and_snipers
+		icon = GFX_uac_focus_small_arms
+		x = 39
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_helwan_small_arms_standard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_desert_mortars_and_snipers bonus = 1.0 uses = 2 technology = infantry_mortar_1_technology technology = sniper_training_1_technology technology = soft_attack_infantry_weapon_2_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_inf_attack = 0.08 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { uac_army_inf_defence = 0.06 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_panzer_killer_batteries
+		icon = GFX_uac_focus_anti_tank
+		x = 42
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_25pdr_desert_batteries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_panzer_killer_batteries bonus = 1.0 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 140 producer = UAC }
+			mio:uac_baghdad_anti_armor_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = UAC_air_supply_and_desert_strips
+		icon = GFX_uac_focus_air_bomber
+		x = 45
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_desert_air_force_liaison }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			578 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			396 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			add_tech_bonus = { name = UAC_air_supply_and_desert_strips bonus = 1.0 uses = 2 category = tactical_bomber category = air_transport }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_range = 0.1 tooltip = air_range_factor_tt }
+			add_to_variable = { uac_air_weather = -0.1 tooltip = uac_lfr_air_weather_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_long_range_desert_patrols
+		icon = GFX_uac_focus_special_forces
+		x = 32
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_mechanized_camelry_brigades }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.11 days = 1 }
+			custom_effect_tooltip = uac_lfr_11_event_tt
+			uac_lfr_spawn_desert_commandos_effect = yes
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { uac_army_sf_attack = 0.1 tooltip = uac_lfr_sf_attack_tt }
+			add_to_variable = { uac_army_recon = 0.08 tooltip = recon_factor_tt }
+			custom_effect_tooltip = UAC_sirri_amer_hc_tt
+		}
+	}
+
+	focus = {
+		id = UAC_mechanized_halftrack_regiments
+		icon = GFX_uac_focus_army_tanks
+		x = 35
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_mechanized_camelry_brigades focus = UAC_nile_tigris_truck_columns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_mechanized_halftrack_regiments bonus = 1.0 uses = 2 category = cat_mechanized_equipment }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_mech_attack = 0.1 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { uac_army_mech_defence = 0.08 tooltip = uac_lfr_mech_defence_tt }
+			add_to_variable = { uac_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_jerrycan_and_desert_logistics
+		icon = GFX_uac_focus_supply_lines
+		x = 38
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_nile_tigris_truck_columns focus = UAC_desert_mortars_and_snipers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_jerrycan_and_desert_logistics bonus = 1.0 uses = 2 technology = jerrycan_technology technology = logistics_company_2_technology technology = truck_supply_routes_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { uac_army_out_of_supply = -0.12 tooltip = out_of_supply_factor_tt }
+			add_to_variable = { uac_army_fuel_use = -0.1 tooltip = uac_lfr_fuel_use_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_levant_mountain_and_pack_guns
+		icon = GFX_uac_focus_mountain_train
+		x = 41
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_mortars_and_snipers focus = UAC_panzer_killer_batteries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_levant_mountain_and_pack_guns bonus = 1.0 uses = 2 technology = pack_artillery_1_equipment_technology technology = pack_artillery_2_equipment_technology technology = mountaineers_upgrade_1_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { uac_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_suez_anti_air_umbrella
+		icon = GFX_uac_focus_air_def
+		x = 44
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_panzer_killer_batteries focus = UAC_air_supply_and_desert_strips }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			87 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			72 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 100 producer = UAC }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			custom_effect_tooltip = UAC_riad_hc_tt
+		}
+	}
+
+	focus = {
+		id = UAC_bedouin_scout_companies
+		icon = GFX_uac_focus_special_unit
+		x = 33
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_long_range_desert_patrols focus = UAC_mechanized_halftrack_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_bedouin_scout_companies bonus = 1.0 uses = 2 technology = recon_company_2_technology technology = motorcycle_scouts_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_recon = 0.1 tooltip = recon_factor_tt }
+			add_to_variable = { uac_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_sapper_and_mine_corps
+		icon = GFX_uac_focus_border_guards
+		x = 37
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_mechanized_halftrack_regiments focus = UAC_jerrycan_and_desert_logistics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_desert_sapper_and_mine_corps bonus = 1.0 uses = 2 technology = engineering_company_2_technology technology = field_fortifications_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_dig_in = 0.1 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { uac_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_signals_and_field_med
+		icon = GFX_uac_focus_combined_arms
+		x = 41
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_jerrycan_and_desert_logistics focus = UAC_levant_mountain_and_pack_guns }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_desert_signals_and_field_med bonus = 1.0 uses = 2 technology = signal_company_2_technology technology = field_hospital_2_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { uac_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { uac_army_vet_losses = -0.08 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_heavy_barrage_regiments
+		icon = GFX_uac_focus_artillery
+		x = 45
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_levant_mountain_and_pack_guns focus = UAC_suez_anti_air_umbrella }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_heavy_barrage_regiments bonus = 1.0 uses = 2 technology = heavy_artillery_1_equipment_technology technology = heavy_artillery_2_equipment_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_night_desert_assault_tactics
+		icon = GFX_uac_focus_expand_unique
+		x = 35
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_bedouin_scout_companies focus = UAC_desert_sapper_and_mine_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_night_desert_assault_tactics bonus = 1.0 uses = 2 technology = night_vision_1_technology technology = shocktroops_upgrade_1_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { uac_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_night = -0.1 tooltip = uac_lfr_air_night_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_forward_recovery_workshops
+		icon = GFX_uac_focus_supply_lines
+		x = 39
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_sapper_and_mine_corps focus = UAC_desert_signals_and_field_med }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_forward_recovery_workshops bonus = 1.0 uses = 2 technology = maintenance_company_2_technology technology = recovery_vehicles_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { uac_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_royal_nile_guard_divisions
+		icon = GFX_uac_focus_imperial_guard
+		x = 43
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_desert_signals_and_field_med focus = UAC_heavy_barrage_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_spawn_alamein_guards_effect = yes
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { uac_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { uac_army_core_attack = 0.05 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_arab_free_legion_volunteers
+		icon = GFX_uac_focus_arab_free_legion
+		x = 33
+		y = 7
+		cost = 14
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = UAC_night_desert_assault_tactics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 45000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = UAC_elite_desert_commandos
+		icon = GFX_uac_focus_special_forces
+		x = 37
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_night_desert_assault_tactics focus = UAC_forward_recovery_workshops }
+		mutually_exclusive = { focus = UAC_mass_nile_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_elite_commandos_idea
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = UAC_mass_nile_mobilization
+		icon = GFX_uac_focus_levy
+		x = 41
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = UAC_forward_recovery_workshops focus = UAC_royal_nile_guard_divisions }
+		mutually_exclusive = { focus = UAC_elite_desert_commandos }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_mass_nile_levy_idea
+			add_manpower = 120000
+		}
+	}
+
+	focus = {
+		id = UAC_desert_cas_close_support
+		icon = GFX_uac_focus_air_fighter
+		x = 45
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_royal_nile_guard_divisions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_desert_cas_close_support bonus = 1.0 uses = 2 category = cas_bomber }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_cas = 0.1 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_military_academy
+		icon = GFX_uac_focus_military_school
+		x = 35
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_elite_desert_commandos }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_max_planning = 0.1 tooltip = uac_lfr_max_planning_tt }
+			add_to_variable = { uac_army_leader_cost = -0.2 tooltip = army_leader_cost_factor_tt }
+			add_to_variable = { uac_army_cp = 0.15 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_unified_arab_general_staff
+		icon = GFX_uac_focus_combined_arms
+		x = 39
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_elite_desert_commandos focus = UAC_mass_nile_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_unified_arab_general_staff bonus = 1.0 uses = 2 technology = general_staff_technology technology = headquarter_infantry_technology technology = headquarter_motorised_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { uac_army_planning = 0.12 tooltip = uac_lfr_planning_speed_tt }
+			add_to_variable = { uac_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_iraqi_mountain_guards
+		icon = GFX_uac_focus_peshmerga
+		x = 43
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_mass_nile_mobilization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_defence = 0.05 tooltip = army_defence_factor_tt }
+			add_to_variable = { uac_army_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+			add_manpower = 35000
+		}
+	}
+
+	focus = {
+		id = UAC_combined_desert_arms
+		icon = GFX_uac_focus_kebur_guard
+		x = 37
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_cairo_military_academy focus = UAC_unified_arab_general_staff }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { uac_army_sf_defence = 0.08 tooltip = uac_lfr_sf_defence_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_shaped_charge_and_heavy_at
+		icon = GFX_uac_focus_anti_tank
+		x = 41
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_unified_arab_general_staff focus = UAC_iraqi_mountain_guards }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_shaped_charge_and_heavy_at bonus = 1.0 uses = 2 technology = shaped_charge_technology technology = heavy_anti_tank_2_equipment_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { uac_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_sword_of_the_crescent
+		icon = GFX_uac_focus_victory
+		x = 39
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_combined_desert_arms }
+		prerequisite = { focus = UAC_shaped_charge_and_heavy_at }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { uac_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { uac_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { uac_army_heat_attrition = -0.1 tooltip = heat_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_western_desert_command
+		icon = GFX_uac_focus_position_armies
+		x = 53
+		y = 0
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = uac_lfr.13 days = 1 }
+			custom_effect_tooltip = uac_lfr_13_event_tt
+			add_command_power = 30
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { uac_army_dig_in = 0.06 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_warroom_tt
+		}
+	}
+
+	focus = {
+		id = UAC_tobruk_fortress_perimeter
+		icon = GFX_uac_focus_fortify
+		x = 49
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_western_desert_command }
+		bypass = { NOT = { controls_state = 396 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			396 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = 16562 } } }
+			396 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 17083 } } }
+			396 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_unlock_op1_tt
+		}
+	}
+
+	focus = {
+		id = UAC_sidi_barrani_screen
+		icon = GFX_uac_focus_defence
+		x = 53
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_western_desert_command }
+		bypass = { NOT = { controls_state = 576 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			576 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 4401 } } }
+			95 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 3804 } } }
+			95 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_unlock_op2_tt
+		}
+	}
+
+	focus = {
+		id = UAC_levant_coastal_watch
+		icon = GFX_uac_focus_coastal_def
+		x = 57
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_western_desert_command }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			460 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 15680 } } }
+			462 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 15534 } } }
+			73 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 2479 } } }
+			custom_effect_tooltip = uac_lfr_unlock_op6_tt
+		}
+	}
+
+	focus = {
+		id = UAC_tobruk_coastal_rail
+		icon = GFX_uac_focus_railways
+		x = 48
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_tobruk_fortress_perimeter }
+		bypass = { NOT = { controls_state = 95 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			396 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			576 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_bunker_speed = 0.12 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_el_alamein_iron_line
+		icon = GFX_uac_focus_wall
+		x = 51
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_tobruk_fortress_perimeter focus = UAC_sidi_barrani_screen }
+		bypass = { NOT = { controls_state = 578 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.15 days = 1 }
+			custom_effect_tooltip = uac_lfr_15_event_tt
+			578 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 2850 } } }
+			578 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			578 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+			custom_effect_tooltip = uac_lfr_unlock_op3_tt
+		}
+	}
+
+	focus = {
+		id = UAC_qattara_siwa_flank_guard
+		icon = GFX_uac_focus_desert_train
+		x = 55
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_sidi_barrani_screen focus = UAC_levant_coastal_watch }
+		bypass = { NOT = { controls_state = 577 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			577 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 325 } } }
+			575 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 15749 } } }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_out_of_supply = -0.1 tooltip = out_of_supply_factor_tt }
+			add_to_variable = { uac_army_heat_attrition = -0.08 tooltip = heat_attrition_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_op4_tt
+		}
+	}
+
+	focus = {
+		id = UAC_haifa_beirut_air_watch
+		icon = GFX_uac_focus_air_def
+		x = 58
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_levant_coastal_watch }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			460 = { if = { limit = { is_controlled_by = ROOT radar_station < 4 }  add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			73 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = UAC_alexandria_harbor_bastion
+		icon = GFX_uac_focus_coastal_def
+		x = 49
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_tobruk_coastal_rail focus = UAC_el_alamein_iron_line }
+		bypass = { NOT = { controls_state = 72 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			72 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = 3668 } } }
+			72 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 3668 } } }
+			72 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+		}
+	}
+
+	focus = {
+		id = UAC_suez_canal_fortress_belt
+		icon = GFX_uac_focus_fortify
+		x = 53
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_el_alamein_iron_line focus = UAC_qattara_siwa_flank_guard }
+		bypass = { NOT = { controls_state = 87 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			87 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 3 instant_build = yes province = 3305 } } }
+			87 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = bunker level = 2 instant_build = yes province = 15881 } } }
+			87 = { add_dynamic_modifier = { modifier = uac_lfr_suez_fortress_zone } }
+			custom_effect_tooltip = uac_lfr_unlock_op5_tt
+		}
+	}
+
+	focus = {
+		id = UAC_sinai_fallback_depots
+		icon = GFX_uac_focus_supply_lines
+		x = 57
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_qattara_siwa_flank_guard focus = UAC_haifa_beirut_air_watch }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			88 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			88 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_western_desert_minefields
+		icon = GFX_uac_focus_border_guards
+		x = 48
+		y = 4
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_alexandria_harbor_bastion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_western_desert_minefields bonus = 1.0 uses = 2 technology = basic_fortification_technology technology = land_fort_1_technology technology = land_fort_2_technology }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_civil_defense
+		icon = GFX_uac_focus_air_def
+		x = 51
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_alexandria_harbor_bastion focus = UAC_suez_canal_fortress_belt }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			69 = { if = { limit = { is_controlled_by = ROOT radar_station < 4 }  add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_stability = 0.04
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_mosul_oil_field_defense
+		icon = GFX_uac_focus_defence
+		x = 55
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_suez_canal_fortress_belt focus = UAC_sinai_fallback_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			457 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			64 = { if = { limit = { is_controlled_by = ROOT anti_air_building < 4 }  add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			add_fuel = 40000
+		}
+	}
+
+	focus = {
+		id = UAC_red_sea_convoy_ports
+		icon = GFX_uac_focus_industry_3
+		x = 58
+		y = 4
+		cost = 14
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_sinai_fallback_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			67 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = UAC }
+		}
+	}
+
+	focus = {
+		id = UAC_operation_compass_counterstroke
+		icon = GFX_uac_focus_offense
+		x = 53
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_cairo_civil_defense }
+		prerequisite = { focus = UAC_mosul_oil_field_defense }
+		available = { OR = { has_war = yes threat > 0.55 } }
+		bypass = { uac_lfr_controls_libya_coast = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.18 days = 1 }
+			custom_effect_tooltip = uac_lfr_18_event_tt
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_compass_raids_tt
+		}
+	}
+
+	focus = {
+		id = UAC_cyrenaica_coastal_advance
+		icon = GFX_uac_focus_northern_thrust
+		x = 49
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_operation_compass_counterstroke }
+		available = { has_war = yes }
+		bypass = { controls_state = 75 controls_state = 77 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { uac_army_mot_attack = 0.06 tooltip = motorized_attack_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_op8_tt
+		}
+	}
+
+	focus = {
+		id = UAC_break_the_afrika_korps
+		icon = GFX_uac_focus_clash_titans
+		x = 53
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_operation_compass_counterstroke }
+		available = { has_war = yes }
+		bypass = { uac_lfr_controls_libya_coast = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.19 days = 1 }
+			custom_effect_tooltip = uac_lfr_19_event_tt
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { uac_army_defence = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_sirte_raid_tt
+		}
+	}
+
+	focus = {
+		id = UAC_fezzan_oasis_envelopment
+		icon = GFX_uac_focus_wildfire
+		x = 57
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_operation_compass_counterstroke }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { uac_army_sf_attack = 0.08 tooltip = uac_lfr_sf_attack_tt }
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = UAC_benghazi_forward_hub
+		icon = GFX_uac_focus_supply_lines
+		x = 48
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_cyrenaica_coastal_advance }
+		available = { OR = { controls_state = 77 has_war = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { controls_state = 77 } 77 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } } }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_el_agheila_breakthrough
+		icon = GFX_uac_focus_graveyard
+		x = 51
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_cyrenaica_coastal_advance focus = UAC_break_the_afrika_korps }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { uac_army_org_loss_move = -0.08 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_air_interdiction
+		icon = GFX_uac_focus_air_bomber
+		x = 55
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_break_the_afrika_korps focus = UAC_fezzan_oasis_envelopment }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_cas = 0.08 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { uac_air_range = 0.08 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_bedouin_libyan_partisans
+		icon = GFX_uac_focus_tribes
+		x = 58
+		y = 7
+		cost = 14
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_fezzan_oasis_envelopment }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { uac_mukhabarat_readiness = 40 tooltip = uac_mukhabarat_readiness_gain_tt }
+			clamp_variable = { var = uac_mukhabarat_readiness min = 0 max = 100 }
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = UAC_drive_to_tripoli
+		icon = GFX_uac_focus_lib_north_africa
+		x = 53
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_el_agheila_breakthrough }
+		prerequisite = { focus = UAC_desert_air_interdiction }
+		available = { has_war = yes }
+		bypass = { controls_state = 91 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { uac_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			custom_effect_tooltip = uac_lfr_unlock_tripoli_raid_tt
+		}
+	}
+
+	focus = {
+		id = UAC_liberate_tripolitania
+		icon = GFX_uac_focus_african_union
+		x = 50
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_drive_to_tripoli }
+		available = { OR = { controls_state = 91 has_war = yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.20 days = 1 }
+			custom_effect_tooltip = uac_lfr_20_event_tt
+			add_ideas = uac_lfr_liberation_north_africa_idea
+		}
+	}
+
+	focus = {
+		id = UAC_cross_the_mediterranean
+		icon = GFX_uac_focus_boots_shore
+		x = 56
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_drive_to_tripoli }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { uac_army_planning = 0.1 tooltip = uac_lfr_planning_speed_tt }
+			custom_effect_tooltip = uac_lfr_unlock_rhodes_raid_tt
+		}
+	}
+
+	focus = {
+		id = UAC_mediterranean_airborne_assault
+		icon = GFX_uac_focus_paratroop
+		x = 53
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_liberate_tripolitania }
+		prerequisite = { focus = UAC_cross_the_mediterranean }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			army_experience = 40
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_sf_attack = 0.1 tooltip = uac_lfr_sf_attack_tt }
+			add_to_variable = { uac_army_attack = 0.06 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_commonwealth_war_accord
+		icon = GFX_uac_focus_brit_coop
+		x = 64
+		y = 0
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		bypass = { NOT = { is_in_faction_with = ENG } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = uac_lfr.16 days = 1 }
+			custom_effect_tooltip = uac_lfr_16_event_tt
+			add_political_power = 40
+			add_stability = 0.04
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_middle_east_supply_centre
+		icon = GFX_uac_focus_trade
+		x = 60
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_commonwealth_war_accord }
+		bypass = { NOT = { is_in_faction_with = ENG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = uac_lfr.17 days = 1 }
+			custom_effect_tooltip = uac_lfr_17_event_tt
+			add_ideas = uac_lfr_mesc_pipeline_idea
+		}
+	}
+
+	focus = {
+		id = UAC_commonwealth_training_mission
+		icon = GFX_uac_focus_dominions
+		x = 64
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_commonwealth_war_accord }
+		bypass = { NOT = { is_in_faction_with = ENG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_xp = 0.1 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { uac_army_org = 0.04 tooltip = army_org_factor_tt }
+			if = { limit = { is_in_faction_with = CAN } add_opinion_modifier = { target = CAN modifier = uac_lfr_commonwealth_training_bond } }
+		}
+	}
+
+	focus = {
+		id = UAC_suez_iraq_fuel_pact
+		icon = GFX_uac_focus_oil_exp
+		x = 68
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_commonwealth_war_accord }
+		bypass = { NOT = { is_in_faction_with = ENG } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_opinion_modifier = { target = ENG modifier = uac_lfr_suez_oil_pact }
+			69 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			ENG = { add_fuel = 60000 }
+		}
+	}
+
+	focus = {
+		id = UAC_british_ordnance_licenses
+		icon = GFX_uac_focus_small_arms
+		x = 61
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_middle_east_supply_centre focus = UAC_commonwealth_training_mission }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_british_ordnance_licenses bonus = 1.0 uses = 2 category = infantry_weapons category = artillery }
+			mio:uac_helwan_small_arms_organization = { add_mio_funds = 400 }
+			mio:uac_alexandria_ordnance_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = UAC_free_france_levant_accord
+		icon = GFX_uac_focus_fra_coop
+		x = 64
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_commonwealth_training_mission }
+		bypass = { NOT = { country_exists = FRA } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { country_exists = FRA } add_opinion_modifier = { target = FRA modifier = uac_lfr_free_france_levant_accord } FRA = { add_opinion_modifier = { target = UAC modifier = uac_lfr_free_france_levant_accord } } }
+			army_experience = 20
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_commonwealth_air_training
+		icon = GFX_uac_focus_air_doctrine
+		x = 67
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_commonwealth_training_mission focus = UAC_suez_iraq_fuel_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_canadian_truck_shipments
+		icon = GFX_uac_focus_armor_car
+		x = 60
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_british_ordnance_licenses }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 500 producer = ENG }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 100 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = UAC_cyprus_malta_air_bridge
+		icon = GFX_uac_focus_arabic_base
+		x = 63
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_british_ordnance_licenses focus = UAC_free_france_levant_accord }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 25 producer = UAC }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_range = 0.1 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_bletchley_outpost
+		icon = GFX_uac_focus_intel
+		x = 66
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_free_france_levant_accord focus = UAC_commonwealth_air_training }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_bletchley_cairo_idea
+			add_tech_bonus = { name = UAC_cairo_bletchley_outpost bonus = 1.0 uses = 2 technology = radio_intercept_technology technology = cipher_machines_technology }
+		}
+	}
+
+	focus = {
+		id = UAC_allied_medical_corps
+		icon = GFX_uac_focus_peacekeeping
+		x = 68
+		y = 3
+		cost = 14
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_commonwealth_air_training }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_vet_losses = -0.1 tooltip = experience_loss_factor_tt }
+			add_to_variable = { uac_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_allied_radar_exchange
+		icon = GFX_uac_focus_scientific
+		x = 61
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_canadian_truck_shipments focus = UAC_cyprus_malta_air_bridge }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_allied_radar_exchange bonus = 1.0 uses = 2 category = electronics }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_joint_mediterranean_staff
+		icon = GFX_uac_focus_allies_deal
+		x = 64
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_cyprus_malta_air_bridge focus = UAC_cairo_bletchley_outpost }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 30
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_coordination = 0.08 tooltip = coordination_bonus_tt }
+			add_to_variable = { uac_army_planning = 0.08 tooltip = uac_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_gulf_red_sea_lifeline
+		icon = GFX_uac_focus_gulf
+		x = 67
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_cairo_bletchley_outpost focus = UAC_allied_medical_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			458 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			247 = { if = { limit = { is_controlled_by = ROOT fuel_silo < 9 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_fuel_gain = 0.1 tooltip = uac_lfr_fuel_gain_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_imperial_commonwealth_integration
+		icon = GFX_uac_focus_sun_never_sets
+		x = 62
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_allied_radar_exchange focus = UAC_joint_mediterranean_staff }
+		mutually_exclusive = { focus = UAC_sovereign_arab_alliance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_imperial_integration_idea
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 100 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = UAC_sovereign_arab_alliance
+		icon = GFX_uac_focus_charter
+		x = 66
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_joint_mediterranean_staff focus = UAC_gulf_red_sea_lifeline }
+		mutually_exclusive = { focus = UAC_imperial_commonwealth_integration }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_sovereign_alliance_idea
+			uac_lfr_cohesion_up_10_effect = yes
+			add_political_power = 45
+		}
+	}
+
+	focus = {
+		id = UAC_greek_balkans_relief
+		icon = GFX_uac_focus_diplomacy
+		x = 60
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_imperial_commonwealth_integration }
+		bypass = { NOT = { country_exists = GRE } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 25
+			if = { limit = { country_exists = GRE is_in_faction_with = GRE } GRE = { add_fuel = 30000 } }
+		}
+	}
+
+	focus = {
+		id = UAC_allied_oil_for_arms_deal
+		icon = GFX_uac_focus_trade
+		x = 64
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_imperial_commonwealth_integration focus = UAC_sovereign_arab_alliance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			69 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4000 producer = ENG }
+			uac_lfr_oil_pool_up_2_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_levant_free_corps
+		icon = GFX_uac_focus_lib_levant
+		x = 68
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = UAC_sovereign_arab_alliance }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 50000
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_allied_heavy_artillery_lend
+		icon = GFX_uac_focus_artillery2
+		x = 61
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_greek_balkans_relief focus = UAC_allied_oil_for_arms_deal }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 200 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = UAC_arab_expeditionary_corps
+		icon = GFX_uac_focus_boots_shore
+		x = 64
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_allied_oil_for_arms_deal }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = uac_lfr_arab_expeditionary_europe_idea
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = UAC_suez_allied_war_treasury
+		icon = GFX_uac_focus_bank
+		x = 67
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_allied_oil_for_arms_deal focus = UAC_levant_free_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			72 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { uac_eco_repair = 0.1 tooltip = industry_repair_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_joint_italian_campaign
+		icon = GFX_uac_focus_offense
+		x = 62
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_allied_heavy_artillery_lend focus = UAC_arab_expeditionary_corps }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { uac_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = UAC_allied_aviation_modernization
+		icon = GFX_uac_focus_scientific
+		x = 66
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = UAC_arab_expeditionary_corps focus = UAC_suez_allied_war_treasury }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UAC_allied_aviation_modernization bonus = 1.0 uses = 2 category = jet_technology category = light_fighter }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { uac_air_mission = 0.06 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_summit_allied_leaders
+		icon = GFX_uac_focus_callout
+		x = 60
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_joint_italian_campaign }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.05
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_postwar_suez_sovereignty
+		icon = GFX_uac_focus_treaty
+		x = 64
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_joint_italian_campaign focus = UAC_allied_aviation_modernization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.06 tooltip = political_power_factor_tt }
+			add_to_variable = { uac_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_arab_league_founding_charter
+		icon = GFX_uac_focus_league
+		x = 68
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_allied_aviation_modernization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			uac_lfr_cohesion_up_10_effect = yes
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = UAC_pillar_of_the_allied_world
+		icon = GFX_uac_focus_oau
+		x = 64
+		y = 10
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_cairo_summit_allied_leaders }
+		prerequisite = { focus = UAC_postwar_suez_sovereignty }
+		prerequisite = { focus = UAC_arab_league_founding_charter }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.08
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { uac_eco_research = 0.05 tooltip = research_speed_factor_tt }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_alexandria_royal_palace
+		icon = GFX_uac_focus_palace
+		x = 11
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_unified_currency_dinar }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.04
+			uac_lfr_bop_shift_crown_small = yes
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_pp = 0.04 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_press_syndicate
+		icon = GFX_uac_focus_admin
+		x = 0
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_wartime_censorship_board }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			uac_lfr_bop_shift_coalition_small = yes
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_stability = 0.03 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_levant_agricultural_boards
+		icon = GFX_uac_focus_public_works
+		x = 14
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_gulf_emirs_accord }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			461 = { if = { limit = { is_controlled_by = ROOT industrial_complex < 32 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_baghdad_civic_guards
+		icon = GFX_uac_focus_court
+		x = 12
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_STABILITY }
+		prerequisite = { focus = UAC_home_front_labour_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 25000
+		}
+	}
+
+	focus = {
+		id = UAC_nile_irrigation_canals
+		icon = GFX_uac_focus_river_auth
+		x = 16
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_aswan_chromium_tungsten }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			61 = { add_extra_state_shared_building_slots = 2 }
+			65 = { add_extra_state_shared_building_slots = 2 }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_euphrates_oil_survey
+		icon = GFX_uac_focus_oil_fields
+		x = 30
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_beirut_damascus_munitions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = oil amount = 120 state = 64 }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_resources = 0.06 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_cairo_steel_expansion
+		icon = GFX_uac_focus_steel
+		x = 16
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_wartime_arms_conversion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			464 = { if = { limit = { is_controlled_by = ROOT arms_factory < 31 }  add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			add_resource = { type = steel amount = 45 state = 69 }
+		}
+	}
+
+	focus = {
+		id = UAC_basrah_petrochemicals
+		icon = GFX_uac_focus_refinery
+		x = 28
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_strategic_oil_reserves }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			458 = { if = { limit = { is_controlled_by = ROOT synthetic_refinery < 2 }  add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } } }
+			add_fuel = 60000
+		}
+	}
+
+	focus = {
+		id = UAC_royal_staff_college_cairo
+		icon = GFX_uac_focus_military_school
+		x = 32
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_bedouin_scout_companies }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_leader_cost = -0.15 tooltip = army_leader_cost_factor_tt }
+			add_to_variable = { uac_army_planning = 0.06 tooltip = uac_lfr_planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_logistics_school
+		icon = GFX_uac_focus_supply_lines
+		x = 46
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_heavy_barrage_regiments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = UAC }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.04 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_camelry_border_riders
+		icon = GFX_uac_focus_cavalry
+		x = 33
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_cairo_military_academy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_cav_attack = 0.08 tooltip = uac_lfr_cav_attack_tt }
+			add_to_variable = { uac_army_cav_defence = 0.08 tooltip = uac_lfr_cav_defence_tt }
+			add_to_variable = { uac_army_recon = 0.06 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_heavy_aa_guns
+		icon = GFX_uac_focus_air_def
+		x = 45
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		prerequisite = { focus = UAC_iraqi_mountain_guards }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = UAC }
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_static_aa = 0.1 tooltip = static_anti_air_hit_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_desert_water_pipelines
+		icon = GFX_uac_focus_supply_lines
+		x = 48
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_benghazi_forward_hub }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			578 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_heat_attrition = -0.08 tooltip = heat_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_damascus_reserve_depots
+		icon = GFX_uac_focus_defence
+		x = 58
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_bedouin_libyan_partisans }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			43 = { if = { limit = { is_controlled_by = ROOT infrastructure < 9 }  add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = UAC }
+		}
+	}
+
+	focus = {
+		id = UAC_tripoli_coastal_forts
+		icon = GFX_uac_focus_coastal_def
+		x = 48
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = UAC_liberate_tripolitania }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = { limit = { controls_state = 91 } 91 = { if = { limit = { is_controlled_by = ROOT } add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 16004 } } } }
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = UAC_med_airborne_strikes
+		icon = GFX_uac_focus_air_fighter
+		x = 58
+		y = 10
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_cross_the_mediterranean }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 30
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_range = 0.08 tooltip = air_range_factor_tt }
+			add_to_variable = { uac_air_cas = 0.06 tooltip = air_cas_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_anglo_egyptian_treaty_rev
+		icon = GFX_uac_focus_treaty
+		x = 60
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = UAC_allied_radar_exchange }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = 0.04
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = UAC_anglo_iraqi_air_bases
+		icon = GFX_uac_focus_habbaniya
+		x = 68
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_gulf_red_sea_lifeline }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			458 = { if = { limit = { is_controlled_by = ROOT air_base < 19 }  add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			air_experience = 25
+			custom_effect_tooltip = uac_lfr_air_change_tt
+			add_to_variable = { uac_air_airbase_speed = 0.1 tooltip = production_speed_air_base_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_commonwealth_steel_imports
+		icon = GFX_uac_focus_steel_alt
+		x = 60
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = UAC_allied_heavy_artillery_lend }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = steel amount = 50 state = 72 }
+			custom_effect_tooltip = uac_lfr_eco_change_tt
+			add_to_variable = { uac_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = UAC_allied_desert_transport
+		icon = GFX_uac_focus_air_bomber
+		x = 68
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		prerequisite = { focus = UAC_suez_allied_war_treasury }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 30 producer = ENG }
+			custom_effect_tooltip = uac_lfr_army_change_tt
+			add_to_variable = { uac_army_supply = -0.04 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+}

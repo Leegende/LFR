@@ -1,0 +1,234 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) - Cairo Coalition Council Inlay Window
+# HOI4 1.20 Focus-Tree Inlay (scripted_buttons + scripted_progressbars)
+# Tracks 3 Regional Directorates (Nile/Suez, Levant, Mesopotamia),
+# Oil Reserve Pool & Al-Mukhabarat Readiness.
+###########################################################################
+uac_coalition_council_inlay_window = {
+	window_name = uac_coalition_council_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		uac_nile_meter_bar = { progress = uac_nile_meter }
+		uac_levant_meter_bar = { progress = uac_levant_meter }
+		uac_meso_meter_bar = { progress = uac_meso_meter }
+		uac_mukhabarat_meter_bar = { progress = uac_mukhabarat_readiness }
+	}
+
+	scripted_images = {
+		uac_monarch_portrait = {
+			GFX_uac_inlay_portrait_farouk = { has_country_flag = uac_farouk_crowned }
+			GFX_uac_inlay_portrait_fuad = yes
+		}
+
+		# Nile & Suez Directorate Pips
+		uac_nile_fortify_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_nile_unlocked
+				check_variable = { uac_nile_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_nile_industry_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_nile_unlocked
+				check_variable = { uac_nile_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_nile_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_nile_unlocked
+				check_variable = { uac_nile_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Levant Command Directorate Pips
+		uac_levant_guard_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_levant_unlocked
+				check_variable = { uac_levant_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_levant_mobilize_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_levant_unlocked
+				check_variable = { uac_levant_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_levant_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_levant_unlocked
+				check_variable = { uac_levant_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Mesopotamian Oil Council Pips
+		uac_meso_oil_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_meso_unlocked
+				check_variable = { uac_meso_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_meso_munitions_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_meso_unlocked
+				check_variable = { uac_meso_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		uac_meso_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = uac_council_meso_unlocked
+				check_variable = { uac_meso_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### SECTOR 1: NILE & SUEZ DIRECTORATE
+		uac_nile_fortify_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_nile_unlocked_tt has_country_flag = uac_council_nile_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_nile_stance = 1 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_nile_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_nile_not_cd_tt NOT = { has_country_flag = uac_nile_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_nile_fortify = yes
+				hidden_effect = { set_country_flag = { flag = uac_nile_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_nile_industry_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_nile_unlocked_tt has_country_flag = uac_council_nile_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_nile_stance = 2 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_nile_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_nile_not_cd_tt NOT = { has_country_flag = uac_nile_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_nile_industry = yes
+				hidden_effect = { set_country_flag = { flag = uac_nile_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_nile_surge_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_nile_unlocked_tt has_country_flag = uac_council_nile_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_meter_full_tt check_variable = { uac_nile_meter > 99 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_nile_stance = 3 } } }
+			}
+			click_effect = { uac_council_trigger_nile_surge = yes }
+		}
+
+		### SECTOR 2: LEVANT COMMAND DIRECTORATE
+		uac_levant_guard_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_levant_unlocked_tt has_country_flag = uac_council_levant_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_levant_stance = 1 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_levant_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_levant_not_cd_tt NOT = { has_country_flag = uac_levant_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_levant_guard = yes
+				hidden_effect = { set_country_flag = { flag = uac_levant_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_levant_mobilize_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_levant_unlocked_tt has_country_flag = uac_council_levant_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_levant_stance = 2 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_levant_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_levant_not_cd_tt NOT = { has_country_flag = uac_levant_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_levant_mobilize = yes
+				hidden_effect = { set_country_flag = { flag = uac_levant_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_levant_surge_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_levant_unlocked_tt has_country_flag = uac_council_levant_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_meter_full_tt check_variable = { uac_levant_meter > 99 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_levant_stance = 3 } } }
+			}
+			click_effect = { uac_council_trigger_levant_surge = yes }
+		}
+
+		### SECTOR 3: MESOPOTAMIAN OIL COUNCIL
+		uac_meso_oil_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_meso_unlocked_tt has_country_flag = uac_council_meso_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_meso_stance = 1 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_meso_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_meso_not_cd_tt NOT = { has_country_flag = uac_meso_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_meso_oil = yes
+				hidden_effect = { set_country_flag = { flag = uac_meso_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_meso_munitions_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_meso_unlocked_tt has_country_flag = uac_council_meso_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_already_stance_tt NOT = { check_variable = { uac_meso_stance = 2 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_meso_stance = 3 } } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_meso_not_cd_tt NOT = { has_country_flag = uac_meso_stance_cd } }
+			}
+			click_effect = {
+				uac_council_apply_meso_munitions = yes
+				hidden_effect = { set_country_flag = { flag = uac_meso_stance_cd days = 45 value = 1 } }
+			}
+		}
+		uac_meso_surge_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_meso_unlocked_tt has_country_flag = uac_council_meso_unlocked }
+				custom_trigger_tooltip = { tooltip = UAC_trig_meter_full_tt check_variable = { uac_meso_meter > 99 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_not_surge_active_tt NOT = { check_variable = { uac_meso_stance = 3 } } }
+			}
+			click_effect = { uac_council_trigger_meso_surge = yes }
+		}
+
+		### BOTTOM BAR: 3 CAIRO EMERGENCY DIRECTIVES
+		uac_dir_nile_reserves_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_oil_pool_2_tt check_variable = { uac_oil_pool > 1 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_dir_reserves_cd_tt NOT = { has_country_flag = uac_dir_reserves_cd } }
+			}
+			click_effect = {
+				add_to_variable = { uac_oil_pool = -2 }
+				add_timed_idea = { idea = uac_dir_nile_reserves_idea days = 90 }
+				add_manpower = 30000
+				hidden_effect = { set_country_flag = { flag = uac_dir_reserves_cd days = 120 value = 1 } }
+			}
+		}
+
+		uac_dir_oil_blitz_btn = {
+			available = {
+				custom_trigger_tooltip = { tooltip = UAC_trig_oil_pool_2_tt check_variable = { uac_oil_pool > 1 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_dir_blitz_cd_tt NOT = { has_country_flag = uac_dir_blitz_cd } }
+			}
+			click_effect = {
+				add_to_variable = { uac_oil_pool = -2 }
+				add_timed_idea = { idea = uac_dir_oil_blitz_idea days = 90 }
+				add_fuel = 50000
+				hidden_effect = { set_country_flag = { flag = uac_dir_blitz_cd days = 120 value = 1 } }
+			}
+		}
+
+		uac_dir_mukhabarat_detonate_btn = {
+			available = {
+				has_war = yes
+				custom_trigger_tooltip = { tooltip = UAC_trig_mukhabarat_full_tt check_variable = { uac_mukhabarat_readiness > 99 } }
+				custom_trigger_tooltip = { tooltip = UAC_trig_mukhabarat_cd_tt NOT = { has_country_flag = uac_mukhabarat_detonate_cd } }
+			}
+			click_effect = { uac_lfr_mukhabarat_detonate_effect = yes }
+		}
+	}
+}

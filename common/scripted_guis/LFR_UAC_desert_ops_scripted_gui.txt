@@ -1,0 +1,161 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) - Al-Qahira War Room 12-Button Board
+# Native 60x68 hitboxes, one-shot ops + 60d offensive cooldown, wartime gated.
+###########################################################################
+scripted_gui = {
+	UAC_desert_ops_decision_ui = {
+		context_type = decision_category
+		window_name = "UAC_desert_ops_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			UAC_op_1_tobruk_btn_click = {
+				set_country_flag = uac_op_1_done
+				add_timed_idea = { idea = uac_op_tobruk_perimeter_idea days = 120 }
+				add_command_power = 25
+				army_experience = 25
+				uac_lfr_bop_shift_crown_small = yes
+			}
+			UAC_op_2_sidi_barrani_btn_click = {
+				set_country_flag = uac_op_2_done
+				add_timed_idea = { idea = uac_op_sidi_barrani_idea days = 120 }
+				army_experience = 25
+				add_war_support = 0.04
+			}
+			UAC_op_3_el_alamein_btn_click = {
+				set_country_flag = uac_op_3_done
+				add_timed_idea = { idea = uac_op_el_alamein_wall_idea days = 150 }
+				add_command_power = 30
+				custom_effect_tooltip = uac_lfr_army_change_tt
+				add_to_variable = { uac_army_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
+			}
+			UAC_op_4_qattara_btn_click = {
+				set_country_flag = uac_op_4_done
+				add_timed_idea = { idea = uac_op_qattara_siwa_idea days = 120 }
+				army_experience = 30
+				add_fuel = 30000
+			}
+			UAC_op_5_suez_umbrella_btn_click = {
+				set_country_flag = uac_op_5_done
+				add_timed_idea = { idea = uac_op_suez_umbrella_idea days = 120 }
+				air_experience = 35
+				add_war_support = 0.04
+			}
+			UAC_op_6_levant_shield_btn_click = {
+				set_country_flag = uac_op_6_done
+				add_timed_idea = { idea = uac_op_levant_shield_idea days = 120 }
+				add_stability = 0.04
+				uac_lfr_cohesion_up_5_effect = yes
+			}
+			UAC_op_7_compass_btn_click = {
+				set_country_flag = uac_op_7_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_compass_derna_idea days = 120 }
+				army_experience = 40
+				uac_lfr_bop_shift_crown_small = yes
+			}
+			UAC_op_8_benghazi_btn_click = {
+				set_country_flag = uac_op_8_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_benghazi_breakout_idea days = 120 }
+				custom_effect_tooltip = uac_lfr_army_change_tt
+				add_to_variable = { uac_army_speed = 0.03 tooltip = army_speed_factor_tt }
+			}
+			UAC_op_9_desert_rat_btn_click = {
+				set_country_flag = uac_op_9_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_desert_rat_raid_idea days = 120 }
+				add_command_power = 30
+				army_experience = 35
+			}
+			UAC_op_10_sirte_btn_click = {
+				set_country_flag = uac_op_10_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_battle_sirte_idea days = 120 }
+				custom_effect_tooltip = uac_lfr_army_change_tt
+				add_to_variable = { uac_army_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+			}
+			UAC_op_11_tripoli_btn_click = {
+				set_country_flag = uac_op_11_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_liberate_tripoli_idea days = 150 }
+				add_war_support = 0.06
+				uac_lfr_cohesion_up_10_effect = yes
+			}
+			UAC_op_12_med_crossing_btn_click = {
+				set_country_flag = uac_op_12_done
+				set_country_flag = { flag = uac_ops_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = uac_op_med_crossing_idea days = 150 }
+				army_experience = 45
+				air_experience = 35
+				add_political_power = 60
+			}
+		}
+
+		triggers = {
+			UAC_op_1_tobruk_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_1_done }
+				has_completed_focus = UAC_tobruk_fortress_perimeter
+				has_war = yes
+			}
+			UAC_op_2_sidi_barrani_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_2_done }
+				has_completed_focus = UAC_sidi_barrani_screen
+				has_war = yes
+			}
+			UAC_op_3_el_alamein_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_3_done }
+				has_completed_focus = UAC_el_alamein_iron_line
+				has_war = yes
+			}
+			UAC_op_4_qattara_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_4_done }
+				has_completed_focus = UAC_qattara_siwa_flank_guard
+				has_war = yes
+			}
+			UAC_op_5_suez_umbrella_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_5_done }
+				OR = {
+					has_completed_focus = UAC_suez_anti_air_umbrella
+					has_completed_focus = UAC_suez_canal_fortress_belt
+				}
+				has_war = yes
+			}
+			UAC_op_6_levant_shield_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_6_done }
+				has_completed_focus = UAC_levant_coastal_watch
+				has_war = yes
+			}
+			UAC_op_7_compass_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_7_done }
+				has_completed_focus = UAC_operation_compass_counterstroke
+				uac_lfr_ops_ready = yes
+			}
+			UAC_op_8_benghazi_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_8_done }
+				has_completed_focus = UAC_cyrenaica_coastal_advance
+				uac_lfr_ops_ready = yes
+			}
+			UAC_op_9_desert_rat_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_9_done }
+				has_completed_focus = UAC_long_range_desert_patrols
+				uac_lfr_ops_ready = yes
+			}
+			UAC_op_10_sirte_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_10_done }
+				has_completed_focus = UAC_break_the_afrika_korps
+				uac_lfr_ops_ready = yes
+			}
+			UAC_op_11_tripoli_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_11_done }
+				has_completed_focus = UAC_drive_to_tripoli
+				uac_lfr_ops_ready = yes
+			}
+			UAC_op_12_med_crossing_btn_click_enabled = {
+				NOT = { has_country_flag = uac_op_12_done }
+				has_completed_focus = UAC_cross_the_mediterranean
+				uac_lfr_ops_ready = yes
+			}
+		}
+	}
+}

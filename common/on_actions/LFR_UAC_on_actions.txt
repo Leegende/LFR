@@ -1,0 +1,142 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) - on_actions
+# Startup setup, war entry, Fuad I -> Farouk I succession, monthly inlay
+# heartbeat & weekly surge expiration cleanup.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			UAC = {
+				if = {
+					limit = { NOT = { has_country_flag = uac_lfr_setup_done } }
+					uac_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = UAC
+						FROM = { original_tag = UAC }
+					}
+				}
+				UAC = {
+					if = {
+						limit = { NOT = { has_country_flag = uac_lfr_ww2_entered } }
+						set_country_flag = uac_lfr_ww2_entered
+						country_event = { id = uac_lfr.14 days = 2 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_UAC = {
+		effect = {
+			# 3 Regional Directorate Meters (charge faster in Stance 2!)
+			if = {
+				limit = { has_country_flag = uac_council_nile_unlocked }
+				if = {
+					limit = { check_variable = { uac_nile_stance = 2 } }
+					add_to_variable = { uac_nile_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { uac_nile_stance = 1 } }
+					add_to_variable = { uac_nile_meter = 6 }
+				}
+				clamp_variable = { var = uac_nile_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = uac_council_levant_unlocked }
+				if = {
+					limit = { check_variable = { uac_levant_stance = 2 } }
+					add_to_variable = { uac_levant_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { uac_levant_stance = 1 } }
+					add_to_variable = { uac_levant_meter = 6 }
+				}
+				clamp_variable = { var = uac_levant_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = uac_council_meso_unlocked }
+				if = {
+					limit = { check_variable = { uac_meso_stance = 2 } }
+					add_to_variable = { uac_meso_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { uac_meso_stance = 1 } }
+					add_to_variable = { uac_meso_meter = 6 }
+				}
+				clamp_variable = { var = uac_meso_meter min = 0 max = 100 }
+			}
+
+			# Oil & Munitions Reserve passive wartime replenishment (+1 every 2 months)
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { uac_oil_quarter_counter = 1 }
+				if = {
+					limit = { check_variable = { uac_oil_quarter_counter > 1 } }
+					set_variable = { uac_oil_quarter_counter = 0 }
+					add_to_variable = { uac_oil_pool = 1 }
+					clamp_variable = { var = uac_oil_pool min = 0 max = uac_oil_pool_max }
+				}
+			}
+
+			# Al-Mukhabarat Readiness passive growth during war
+			if = {
+				limit = { has_war = yes }
+				if = {
+					limit = { has_country_flag = uac_mukhabarat_unlocked }
+					add_to_variable = { uac_mukhabarat_readiness = 12 }
+				}
+				else = {
+					add_to_variable = { uac_mukhabarat_readiness = 5 }
+				}
+				clamp_variable = { var = uac_mukhabarat_readiness min = 0 max = 100 }
+			}
+
+			# Historical King Fuad I -> King Farouk I Succession (April 1936)
+			if = {
+				limit = {
+					NOT = { has_country_flag = uac_farouk_succession_fired }
+					date > 1936.4.25
+				}
+				set_country_flag = uac_farouk_succession_fired
+				country_event = { id = uac_lfr.2 days = 3 }
+			}
+		}
+	}
+
+	on_weekly_UAC = {
+		effect = {
+			if = {
+				limit = {
+					check_variable = { uac_nile_stance = 3 }
+					NOT = { has_country_flag = uac_nile_surge_active }
+				}
+				uac_council_apply_nile_fortify = yes
+			}
+			if = {
+				limit = {
+					check_variable = { uac_levant_stance = 3 }
+					NOT = { has_country_flag = uac_levant_surge_active }
+				}
+				uac_council_apply_levant_guard = yes
+			}
+			if = {
+				limit = {
+					check_variable = { uac_meso_stance = 3 }
+					NOT = { has_country_flag = uac_meso_surge_active }
+				}
+				uac_council_apply_meso_oil = yes
+			}
+		}
+	}
+}

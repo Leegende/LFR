@@ -1,0 +1,411 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) - 6 Non-Naval Desert & Mediterranean Raids
+# All target states & provinces verified on LFR map (ITA Libya & Dodecanese)!
+###########################################################################
+types = {
+	### 1. Derna Airfield Commando Raid (Derna: 75 / Prov 6143)
+	UAC_derna_airfield_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 75 = { controller = { has_war_with = UAC } } }
+		available = {
+			has_completed_focus = UAC_operation_compass_counterstroke
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 6143 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = { shocktrooper_battalion = { min = 4 } }
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = air_base damage = 2 } }
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 90 }
+						damage_building = { type = air_base damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. Benghazi Supply Depot Air Strike (Benghazi: 77 / Prov 16565)
+	UAC_benghazi_depot_strike = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 77 = { controller = { has_war_with = UAC } } }
+		available = { has_completed_focus = UAC_operation_compass_counterstroke }
+		launchable = { has_war = yes }
+
+		target_type = { province = 16565 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber cas }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 20 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { var:actor_country = { air_experience = 35 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 50 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 3. Gialo Oasis Long-Range Desert Raid (Gialo: 573 / Prov 16647)
+	UAC_gialo_oasis_commando_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 573 = { controller = { has_war_with = UAC } } }
+		available = {
+			has_completed_focus = UAC_long_range_desert_patrols
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 16647 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = { shocktrooper_battalion = { min = 4 } }
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.25 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.30 }
+			}
+			critical = { base = 0.22 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { army_experience = 25 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 45 } }
+				}
+				actor_effects = { var:actor_country = { army_experience = 40 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = { add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 } }
+					var:victim_country = { add_fuel = -40000 }
+				}
+				actor_effects = { var:actor_country = { army_experience = 55 add_fuel = 25000 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = { add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 105 } }
+					var:victim_country = { add_fuel = -75000 }
+				}
+				actor_effects = { var:actor_country = { army_experience = 75 add_fuel = 40000 } }
+			}
+		}
+	}
+
+	### 4. Sirte Coastal Fuel Convoy Strike (Sirte: 84 / Prov 16034)
+	UAC_sirte_fuel_convoy_strike = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 84 = { controller = { has_war_with = UAC } } }
+		available = { has_completed_focus = UAC_break_the_afrika_korps }
+		launchable = { has_war = yes }
+
+		target_type = { province = 16034 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber cas }
+				amount = { min = 30 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 20 } }
+			}
+			limited_success = {
+				victim_effects = { var:victim_country = { add_fuel = -30000 } }
+				actor_effects = { var:actor_country = { air_experience = 35 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = { add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 } }
+					var:victim_country = { add_fuel = -60000 }
+				}
+				actor_effects = { var:actor_country = { air_experience = 50 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = { add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 90 } }
+					var:victim_country = { add_fuel = -90000 }
+				}
+				actor_effects = { var:actor_country = { air_experience = 70 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 5. Tripoli Port & Axis Logistics Bombing Raid (Tripolitania: 91 / Prov 16004)
+	UAC_tripoli_harbor_bomber_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 91 = { controller = { has_war_with = UAC } } }
+		available = { has_completed_focus = UAC_drive_to_tripoli }
+		launchable = { has_war = yes }
+
+		target_type = { province = 16004 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 40 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 25 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { var:actor_country = { air_experience = 40 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 55 add_war_support = 0.05 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 105 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 75 add_war_support = 0.07 } }
+			}
+		}
+	}
+
+	### 6. Rhodes & Dodecanese Airfield Strike (Dodecanese: 147 / Prov 7274)
+	UAC_rhodes_airbase_strike = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = UAC }
+		fire_only_once = yes
+
+		show_target = { 147 = { controller = { has_war_with = UAC } } }
+		available = { has_completed_focus = UAC_cross_the_mediterranean }
+		launchable = { has_war = yes }
+
+		target_type = { province = 7274 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber cas }
+				amount = { min = 30 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 20 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = air_base damage = 2 } }
+				}
+				actor_effects = { var:actor_country = { air_experience = 35 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 50 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 90 }
+						damage_building = { type = air_base damage = 4 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 70 add_war_support = 0.06 } }
+			}
+		}
+	}
+}

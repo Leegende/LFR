@@ -1,0 +1,236 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) Flagship Overhaul - Decisions
+# Strictly guarded against infinite modifier stacking & PP loops!
+###########################################################################
+
+uac_lfr_council_category = {
+	uac_dec_royal_audience = {
+		icon = uac_dec_council
+		cost = 35
+		days_re_enable = 150
+		complete_effect = {
+			uac_lfr_bop_shift_crown_medium = yes
+			add_command_power = 25
+			add_war_support = 0.03
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	uac_dec_parliamentary_charter = {
+		icon = uac_dec_council
+		cost = 35
+		days_re_enable = 150
+		complete_effect = {
+			uac_lfr_bop_shift_coalition_medium = yes
+			add_stability = 0.03
+			uac_lfr_cohesion_up_5_effect = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	uac_dec_tripartite_summit = {
+		icon = uac_dec_council
+		cost = 45
+		days_re_enable = 180
+		available = { check_variable = { uac_cohesion < 95 } }
+		complete_effect = {
+			uac_lfr_cohesion_up_10_effect = yes
+			add_stability = 0.03
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	uac_dec_army_doctrine_respec = {
+		icon = uac_dec_warroom
+		visible = {
+			OR = {
+				has_completed_focus = UAC_desert_mobile_corps_doctrine
+				has_completed_focus = UAC_alamein_iron_wall_doctrine
+			}
+		}
+		available = {
+			has_army_experience > 99
+			NOT = { has_country_flag = uac_doctrine_respec_cd }
+		}
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = uac_decision_cost_army_xp_100
+		complete_effect = {
+			army_experience = -100
+			set_country_flag = { flag = uac_doctrine_respec_cd days = 365 value = 1 }
+			if = {
+				limit = { has_idea = uac_lfr_mobile_corps_idea }
+				swap_ideas = { remove_idea = uac_lfr_mobile_corps_idea add_idea = uac_lfr_iron_wall_idea }
+			}
+			else_if = {
+				limit = { has_idea = uac_lfr_iron_wall_idea }
+				swap_ideas = { remove_idea = uac_lfr_iron_wall_idea add_idea = uac_lfr_mobile_corps_idea }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}
+
+uac_lfr_oil_ministry_category = {
+	uac_dec_oil_export_surge = {
+		icon = uac_dec_oil
+		cost = 40
+		days_re_enable = 180
+		available = {
+			controls_state = 64
+			controls_state = 457
+		}
+		complete_effect = {
+			add_fuel = 75000
+			uac_lfr_oil_pool_up_2_effect = yes
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	uac_dec_emergency_desert_trucks = {
+		icon = uac_dec_oil
+		cost = 35
+		days_re_enable = 150
+		available = { has_completed_focus = UAC_nile_tigris_truck_columns }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = UAC }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 60 producer = UAC }
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	uac_dec_helwan_rifle_drive = {
+		icon = uac_dec_oil
+		cost = 35
+		days_re_enable = 150
+		available = { has_completed_focus = UAC_helwan_small_arms_standard }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3500 producer = UAC }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 180 producer = UAC }
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	uac_dec_alexandria_shell_shipment = {
+		icon = uac_dec_oil
+		cost = 40
+		days_re_enable = 160
+		available = { has_completed_focus = UAC_25pdr_desert_batteries }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 160 producer = UAC }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 80 producer = UAC }
+		}
+		ai_will_do = { base = 5 }
+	}
+}
+
+uac_lfr_mukhabarat_category = {
+	uac_dec_libya_bedouin_intel = {
+		icon = uac_dec_intel
+		cost = 30
+		days_re_enable = 150
+		available = { has_war = yes }
+		complete_effect = {
+			add_to_variable = { uac_mukhabarat_readiness = 25 tooltip = uac_mukhabarat_readiness_gain_tt }
+			clamp_variable = { var = uac_mukhabarat_readiness min = 0 max = 100 }
+			if = {
+				limit = { has_war_with = ITA }
+				add_decryption = { target = ITA amount = 20 }
+			}
+			if = {
+				limit = { has_war_with = GER }
+				add_decryption = { target = GER amount = 15 }
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	uac_dec_desert_supply_interdiction = {
+		icon = uac_dec_intel
+		cost = 40
+		days_re_enable = 150
+		available = {
+			has_war = yes
+			check_variable = { uac_mukhabarat_readiness > 49 }
+		}
+		complete_effect = {
+			add_to_variable = { uac_mukhabarat_readiness = -50 }
+			if = {
+				limit = {
+					any_state = {
+						OR = { state = 75 state = 77 state = 84 state = 91 state = 565 }
+						controller = { has_war_with = UAC }
+					}
+				}
+				random_state = {
+					limit = {
+						OR = { state = 75 state = 77 state = 84 state = 91 state = 565 }
+						controller = { has_war_with = UAC }
+					}
+					add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
+				}
+			}
+			else = {
+				random_enemy_country = {
+					random_controlled_state = {
+						add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 60 }
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+}
+
+uac_lfr_mesc_allied_category = {
+	uac_dec_mesc_british_rifles = {
+		icon = uac_dec_allies
+		cost = 35
+		days_re_enable = 160
+		visible = {
+			is_in_faction_with = ENG
+			has_completed_focus = UAC_middle_east_supply_centre
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ENG }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 120 producer = ENG }
+			ENG = { add_fuel = 40000 }
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	uac_dec_commonwealth_staff_drills = {
+		icon = uac_dec_allies
+		cost = 35
+		days_re_enable = 180
+		visible = {
+			is_in_faction_with = ENG
+			has_completed_focus = UAC_commonwealth_training_mission
+		}
+		complete_effect = {
+			army_experience = 30
+			air_experience = 20
+			add_command_power = 20
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	uac_dec_suez_allied_oil_exchange = {
+		icon = uac_dec_allies
+		cost = 40
+		days_re_enable = 180
+		visible = {
+			is_in_faction_with = ENG
+			has_completed_focus = UAC_suez_iraq_fuel_pact
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 80 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 200 producer = ENG }
+			ENG = { add_fuel = 50000 }
+			if = {
+				limit = { is_in_faction_with = CAN }
+				CAN = { add_fuel = 25000 }
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+}

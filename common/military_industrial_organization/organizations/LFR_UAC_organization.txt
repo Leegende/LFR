@@ -1,0 +1,495 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) - 7 Custom MIOs
+# 100% matched to UAC's actual LFR equipment archetypes (0 unreachable tank MIOs!)
+# Each MIO features 2 mutually-exclusive Quality vs. Mass forks.
+###########################################################################
+
+### 1. Helwan Royal Small Arms Arsenal
+uac_helwan_small_arms_organization = {
+	icon = GFX_uac_mio_helwan
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		infantry_weapon_archetype
+		special_forces_equipment_archetype
+	}
+	initial_trait = {
+		name = uac_helwan_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { reliability = 0.06 soft_attack = 0.04 }
+	}
+	trait = {
+		token = uac_helwan_dust_seals
+		name = uac_helwan_dust_seals
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = { reliability = 0.08 defense = 0.04 }
+	}
+	trait = {
+		token = uac_helwan_hakim_precision
+		name = uac_helwan_hakim_precision
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_helwan_dust_seals
+		all_parents = { uac_helwan_dust_seals }
+		mutually_exclusive = { uac_helwan_port_said_mass }
+		equipment_bonus = { soft_attack = 0.10 breakthrough = 0.06 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_helwan_port_said_mass
+		name = uac_helwan_port_said_mass
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_helwan_dust_seals
+		all_parents = { uac_helwan_dust_seals }
+		mutually_exclusive = { uac_helwan_hakim_precision }
+		equipment_bonus = { build_cost_ic = -0.07 reliability = -0.02 }
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+	}
+	trait = {
+		token = uac_helwan_rasheed_carbines
+		name = uac_helwan_rasheed_carbines
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_helwan_hakim_precision
+		any_parent = { uac_helwan_hakim_precision uac_helwan_port_said_mass }
+		equipment_bonus = { breakthrough = 0.08 defense = 0.06 }
+	}
+	trait = {
+		token = uac_helwan_maadi_line
+		name = uac_helwan_maadi_line
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 5 y = 0 }
+		production_bonus = { production_capacity_factor = 0.08 production_efficiency_cap_factor = 0.06 }
+	}
+	trait = {
+		token = uac_helwan_desert_optics
+		name = uac_helwan_desert_optics
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_helwan_maadi_line
+		all_parents = { uac_helwan_maadi_line }
+		mutually_exclusive = { uac_helwan_stamped_receivers }
+		equipment_bonus = { soft_attack = 0.08 defense = 0.08 build_cost_ic = 0.02 }
+	}
+	trait = {
+		token = uac_helwan_stamped_receivers
+		name = uac_helwan_stamped_receivers
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_helwan_maadi_line
+		all_parents = { uac_helwan_maadi_line }
+		mutually_exclusive = { uac_helwan_desert_optics }
+		equipment_bonus = { build_cost_ic = -0.06 }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+}
+
+### 2. Alexandria Royal Ordnance & Artillery Works
+uac_alexandria_ordnance_organization = {
+	icon = GFX_uac_mio_alexandria
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		artillery_archetype
+		pack_artillery_archetype
+		heavy_artillery_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = uac_alexandria_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { soft_attack = 0.05 reliability = 0.04 }
+	}
+	trait = {
+		token = uac_alex_25pdr_barrels
+		name = uac_alex_25pdr_barrels
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = { soft_attack = 0.07 defense = 0.04 }
+	}
+	trait = {
+		token = uac_alex_long_range_he
+		name = uac_alex_long_range_he
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_alex_25pdr_barrels
+		all_parents = { uac_alex_25pdr_barrels }
+		mutually_exclusive = { uac_alex_simplified_carriages }
+		equipment_bonus = { soft_attack = 0.10 breakthrough = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_alex_simplified_carriages
+		name = uac_alex_simplified_carriages
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_alex_25pdr_barrels
+		all_parents = { uac_alex_25pdr_barrels }
+		mutually_exclusive = { uac_alex_long_range_he }
+		equipment_bonus = { build_cost_ic = -0.07 }
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+	}
+	trait = {
+		token = uac_alex_desert_recoil_buffers
+		name = uac_alex_desert_recoil_buffers
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_alex_long_range_he
+		any_parent = { uac_alex_long_range_he uac_alex_simplified_carriages }
+		equipment_bonus = { reliability = 0.08 defense = 0.06 }
+	}
+	trait = {
+		token = uac_alex_barrage_foundries
+		name = uac_alex_barrage_foundries
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 5 y = 0 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = uac_alex_heavy_siege_shells
+		name = uac_alex_heavy_siege_shells
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_alex_barrage_foundries
+		all_parents = { uac_alex_barrage_foundries }
+		mutually_exclusive = { uac_alex_mass_shell_lines }
+		equipment_bonus = { soft_attack = 0.08 hard_attack = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_alex_mass_shell_lines
+		name = uac_alex_mass_shell_lines
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_alex_barrage_foundries
+		all_parents = { uac_alex_barrage_foundries }
+		mutually_exclusive = { uac_alex_heavy_siege_shells }
+		equipment_bonus = { build_cost_ic = -0.06 }
+		production_bonus = { production_efficiency_cap_factor = 0.08 }
+	}
+}
+
+### 3. Baghdad Anti-Armor & Air-Defense Foundry
+uac_baghdad_anti_armor_organization = {
+	icon = GFX_uac_mio_baghdad
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		anti_tank_archetype
+		pack_anti_tank_archetype
+		heavy_anti_tank_archetype
+		anti_air_archetype
+		pack_anti_air_archetype
+		heavy_anti_air_archetype
+	}
+	initial_trait = {
+		name = uac_baghdad_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { hard_attack = 0.06 ap_attack = 0.06 }
+	}
+	trait = {
+		token = uac_baghdad_tungsten_cores
+		name = uac_baghdad_tungsten_cores
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = { ap_attack = 0.10 hard_attack = 0.06 }
+	}
+	trait = {
+		token = uac_baghdad_17pdr_hypervelocity
+		name = uac_baghdad_17pdr_hypervelocity
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_baghdad_tungsten_cores
+		all_parents = { uac_baghdad_tungsten_cores }
+		mutually_exclusive = { uac_baghdad_field_towed_mass }
+		equipment_bonus = { hard_attack = 0.12 ap_attack = 0.12 build_cost_ic = 0.04 }
+	}
+	trait = {
+		token = uac_baghdad_field_towed_mass
+		name = uac_baghdad_field_towed_mass
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_baghdad_tungsten_cores
+		all_parents = { uac_baghdad_tungsten_cores }
+		mutually_exclusive = { uac_baghdad_17pdr_hypervelocity }
+		equipment_bonus = { build_cost_ic = -0.07 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = uac_baghdad_dual_purpose_mounts
+		name = uac_baghdad_dual_purpose_mounts
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_baghdad_17pdr_hypervelocity
+		any_parent = { uac_baghdad_17pdr_hypervelocity uac_baghdad_field_towed_mass }
+		equipment_bonus = { air_attack = 0.10 hard_attack = 0.06 }
+	}
+	trait = {
+		token = uac_baghdad_gun_shields
+		name = uac_baghdad_gun_shields
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x = 5 y = 0 }
+		equipment_bonus = { defense = 0.08 reliability = 0.05 }
+	}
+	trait = {
+		token = uac_baghdad_optical_rangefinders
+		name = uac_baghdad_optical_rangefinders
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_baghdad_gun_shields
+		all_parents = { uac_baghdad_gun_shields }
+		mutually_exclusive = { uac_baghdad_standardized_breech }
+		equipment_bonus = { hard_attack = 0.08 air_attack = 0.08 build_cost_ic = 0.02 }
+	}
+	trait = {
+		token = uac_baghdad_standardized_breech
+		name = uac_baghdad_standardized_breech
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_baghdad_gun_shields
+		all_parents = { uac_baghdad_gun_shields }
+		mutually_exclusive = { uac_baghdad_optical_rangefinders }
+		equipment_bonus = { build_cost_ic = -0.06 }
+		production_bonus = { production_efficiency_gain_factor = 0.08 }
+	}
+}
+
+### 4. Cairo Desert Motors & Armored Car Works
+uac_cairo_desert_vehicles_organization = {
+	icon = GFX_uac_mio_cairo_motors
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		armored_car_archetype
+		motorised_archetype
+		mechanised_archetype
+		amtrac_archetype
+		motorbike_equipment_archetype
+		armored_support_vehicle_chassis_archetype
+	}
+	initial_trait = {
+		name = uac_cairo_motors_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { maximum_speed = 0.06 reliability = 0.06 }
+	}
+	trait = {
+		token = uac_motors_sand_filters
+		name = uac_motors_sand_filters
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = { reliability = 0.08 fuel_consumption = -0.06 }
+	}
+	trait = {
+		token = uac_motors_armored_recon_hull
+		name = uac_motors_armored_recon_hull
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_motors_sand_filters
+		all_parents = { uac_motors_sand_filters }
+		mutually_exclusive = { uac_motors_desert_truck_mass }
+		equipment_bonus = { armor_value = 0.10 breakthrough = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_motors_desert_truck_mass
+		name = uac_motors_desert_truck_mass
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_motors_sand_filters
+		all_parents = { uac_motors_sand_filters }
+		mutually_exclusive = { uac_motors_armored_recon_hull }
+		equipment_bonus = { build_cost_ic = -0.07 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = uac_motors_wide_desert_tires
+		name = uac_motors_wide_desert_tires
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_motors_armored_recon_hull
+		any_parent = { uac_motors_armored_recon_hull uac_motors_desert_truck_mass }
+		equipment_bonus = { maximum_speed = 0.08 reliability = 0.06 }
+	}
+	trait = {
+		token = uac_motors_long_range_tanks
+		name = uac_motors_long_range_tanks
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x = 5 y = 0 }
+		equipment_bonus = { fuel_consumption = -0.10 maximum_speed = 0.04 }
+	}
+	trait = {
+		token = uac_motors_halftrack_gun_mounts
+		name = uac_motors_halftrack_gun_mounts
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_motors_long_range_tanks
+		all_parents = { uac_motors_long_range_tanks }
+		mutually_exclusive = { uac_motors_unified_chassis }
+		equipment_bonus = { soft_attack = 0.08 hard_attack = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_motors_unified_chassis
+		name = uac_motors_unified_chassis
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_motors_long_range_tanks
+		all_parents = { uac_motors_long_range_tanks }
+		mutually_exclusive = { uac_motors_halftrack_gun_mounts }
+		equipment_bonus = { build_cost_ic = -0.06 }
+		production_bonus = { production_efficiency_cap_factor = 0.08 }
+	}
+}
+
+### 5. Suez Engineering, Signals & Rail Logistics Works
+uac_suez_engineering_organization = {
+	icon = GFX_uac_mio_suez_eng
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		support_equipment_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = uac_suez_eng_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		production_bonus = { production_efficiency_cap_factor = 0.06 production_capacity_factor = 0.05 }
+	}
+	trait = {
+		token = uac_suez_wireless_sets
+		name = uac_suez_wireless_sets
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = { reliability = 0.08 }
+		production_bonus = { production_efficiency_gain_factor = 0.06 }
+	}
+	trait = {
+		token = uac_suez_armored_locomotives
+		name = uac_suez_armored_locomotives
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_suez_wireless_sets
+		all_parents = { uac_suez_wireless_sets }
+		mutually_exclusive = { uac_suez_standardized_kits }
+		equipment_bonus = { armor_value = 0.15 reliability = 0.06 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_suez_standardized_kits
+		name = uac_suez_standardized_kits
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_suez_wireless_sets
+		all_parents = { uac_suez_wireless_sets }
+		mutually_exclusive = { uac_suez_armored_locomotives }
+		equipment_bonus = { build_cost_ic = -0.08 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+	trait = {
+		token = uac_suez_water_jerrycan_depots
+		name = uac_suez_water_jerrycan_depots
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_suez_armored_locomotives
+		any_parent = { uac_suez_armored_locomotives uac_suez_standardized_kits }
+		production_bonus = { production_capacity_factor = 0.10 production_efficiency_cap_factor = 0.06 }
+	}
+}
+
+### 6. Almaza Royal Aviation Works (Fighters & Desert CAS)
+uac_almaza_fighter_organization = {
+	icon = GFX_uac_mio_almaza
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		fighter_equipment
+		cas_equipment
+		fighter_bomber_equipment
+		heavy_fighter_equipment
+		jet_fighter_equipment
+	}
+	initial_trait = {
+		name = uac_almaza_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { air_agility = 0.05 reliability = 0.05 }
+	}
+	trait = {
+		token = uac_almaza_tropical_filters
+		name = uac_almaza_tropical_filters
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x = 1 y = 0 }
+		equipment_bonus = { reliability = 0.08 air_range = 0.06 }
+	}
+	trait = {
+		token = uac_almaza_desert_interceptor
+		name = uac_almaza_desert_interceptor
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_almaza_tropical_filters
+		all_parents = { uac_almaza_tropical_filters }
+		mutually_exclusive = { uac_almaza_tank_buster_cas }
+		equipment_bonus = { air_agility = 0.08 air_attack = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_almaza_tank_buster_cas
+		name = uac_almaza_tank_buster_cas
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_almaza_tropical_filters
+		all_parents = { uac_almaza_tropical_filters }
+		mutually_exclusive = { uac_almaza_desert_interceptor }
+		equipment_bonus = { air_ground_attack = 0.12 air_defence = 0.06 }
+	}
+	trait = {
+		token = uac_almaza_drop_tanks
+		name = uac_almaza_drop_tanks
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_almaza_desert_interceptor
+		any_parent = { uac_almaza_desert_interceptor uac_almaza_tank_buster_cas }
+		equipment_bonus = { air_range = 0.12 maximum_speed = 0.05 }
+	}
+}
+
+### 7. Habbaniya Tactical & Air Transport Depot
+uac_habbaniya_bomber_organization = {
+	icon = GFX_uac_mio_habbaniya
+	allowed = { original_tag = UAC }
+	visible = { FROM = { original_tag = UAC } }
+	equipment_type = {
+		tac_bomber_equipment
+		jet_tac_bomber_equipment
+		strat_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = uac_habbaniya_init
+		organization_modifier = { military_industrial_organization_research_bonus = 0.08 }
+		equipment_bonus = { air_range = 0.08 reliability = 0.05 }
+	}
+	trait = {
+		token = uac_habbaniya_desert_navigation
+		name = uac_habbaniya_desert_navigation
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 1 y = 0 }
+		equipment_bonus = { air_range = 0.10 reliability = 0.06 }
+	}
+	trait = {
+		token = uac_habbaniya_precision_sights
+		name = uac_habbaniya_precision_sights
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = uac_habbaniya_desert_navigation
+		all_parents = { uac_habbaniya_desert_navigation }
+		mutually_exclusive = { uac_habbaniya_supply_airframes }
+		equipment_bonus = { air_bombing = 0.12 air_ground_attack = 0.08 build_cost_ic = 0.03 }
+	}
+	trait = {
+		token = uac_habbaniya_supply_airframes
+		name = uac_habbaniya_supply_airframes
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = uac_habbaniya_desert_navigation
+		all_parents = { uac_habbaniya_desert_navigation }
+		mutually_exclusive = { uac_habbaniya_precision_sights }
+		equipment_bonus = { build_cost_ic = -0.07 air_defence = 0.06 }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+}

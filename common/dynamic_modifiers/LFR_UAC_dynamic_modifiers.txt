@@ -1,0 +1,158 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) Flagship Overhaul - Dynamic Modifiers
+# 4 Consolidated Core Modifiers (Nile-Tigris Economy, Coalition Army,
+# Desert Air Wing, Coalition Cohesion) + 4 State & Operational Modifiers.
+###########################################################################
+
+### 1. Nile-Tigris Oil & Industrial Economy
+uac_lfr_nile_tigris_economy = {
+	icon = GFX_uac_idea_oil_economy
+	enable = { always = yes }
+
+	production_speed_buildings_factor = uac_eco_buildings_speed
+	production_speed_industrial_complex_factor = uac_eco_civ_speed
+	production_speed_arms_factory_factor = uac_eco_mil_speed
+	production_speed_infrastructure_factor = uac_eco_infra_speed
+	production_speed_rail_way_factor = uac_eco_rail_speed
+	production_speed_supply_node_factor = uac_eco_supply_node_speed
+	production_speed_synthetic_refinery_factor = uac_eco_synth_speed
+	production_speed_fuel_silo_factor = uac_eco_fuel_silo_speed
+	production_speed_bunker_factor = uac_eco_bunker_speed
+	production_speed_anti_air_building_factor = uac_eco_aa_speed
+	production_factory_max_efficiency_factor = uac_eco_eff_cap
+	production_factory_efficiency_gain_factor = uac_eco_eff_gain
+	production_factory_start_efficiency_factor = uac_eco_eff_start
+	line_change_production_efficiency_factor = uac_eco_line_change
+	equipment_conversion_speed = uac_eco_equip_conv
+	industrial_capacity_factory = uac_eco_output
+	industry_repair_factor = uac_eco_repair
+	consumer_goods_factor = uac_eco_consumer
+	local_resources_factor = uac_eco_resources
+	fuel_gain_factor_from_states = uac_eco_fuel_gain
+	max_fuel_factor = uac_eco_max_fuel
+	conversion_cost_civ_to_mil_factor = uac_eco_conversion
+	research_speed_factor = uac_eco_research
+	stability_factor = uac_eco_stability
+	political_power_factor = uac_eco_pp
+}
+
+### 2. Royal Arab Coalition Army (Egyptian, Iraqi & Transjordan Forces)
+uac_lfr_coalition_army = {
+	icon = GFX_uac_idea_coalition_army
+	enable = { always = yes }
+
+	army_org_factor = uac_army_org
+	army_org_regain = uac_army_org_regain
+	army_attack_factor = uac_army_attack
+	army_defence_factor = uac_army_defence
+	army_core_attack_factor = uac_army_core_attack
+	army_core_defence_factor = uac_army_core_defence
+	army_infantry_attack_factor = uac_army_inf_attack
+	army_infantry_defence_factor = uac_army_inf_defence
+	army_artillery_attack_factor = uac_army_art_attack
+	army_artillery_defence_factor = uac_army_art_defence
+	cavalry_attack_factor = uac_army_cav_attack
+	cavalry_defence_factor = uac_army_cav_defence
+	motorized_attack_factor = uac_army_mot_attack
+	motorized_defence_factor = uac_army_mot_defence
+	mechanized_attack_factor = uac_army_mech_attack
+	mechanized_defence_factor = uac_army_mech_defence
+	army_speed_factor = uac_army_speed
+	breakthrough_factor = uac_army_breakthrough
+	coordination_bonus = uac_army_coordination
+	recon_factor = uac_army_recon
+	org_loss_when_moving = uac_army_org_loss_move
+	planning_speed = uac_army_planning
+	max_planning = uac_army_max_planning
+	max_dig_in_factor = uac_army_dig_in
+	dig_in_speed_factor = uac_army_dig_in_speed
+	conscription_factor = uac_army_conscription
+	training_time_army_factor = uac_army_training
+	land_reinforce_rate = uac_army_reinforce
+	supply_consumption_factor = uac_army_supply
+	out_of_supply_factor = uac_army_out_of_supply
+	heat_attrition_factor = uac_army_heat_attrition
+	acclimatization_hot_climate_gain_factor = uac_army_hot_acclim
+	army_fuel_consumption_factor = uac_army_fuel_use
+	army_morale_factor = uac_army_morale
+	special_forces_cap = uac_army_sf_cap
+	special_forces_attack_factor = uac_army_sf_attack
+	special_forces_defence_factor = uac_army_sf_defence
+	command_power_gain_mult = uac_army_cp
+	experience_gain_army_factor = uac_army_xp
+	army_leader_cost_factor = uac_army_leader_cost
+	experience_loss_factor = uac_army_vet_losses
+}
+
+### 3. Desert Air Wing (Almaza, Habbaniya & RAF Middle East Liaison)
+uac_lfr_desert_air_wing = {
+	icon = GFX_uac_idea_desert_air
+	enable = { always = yes }
+
+	air_superiority_efficiency = uac_air_superiority
+	air_cas_efficiency = uac_air_cas
+	air_mission_efficiency = uac_air_mission
+	air_range_factor = uac_air_range
+	air_weather_penalty = uac_air_weather
+	air_night_penalty = uac_air_night
+	production_speed_air_base_factor = uac_air_airbase_speed
+	static_anti_air_hit_chance_factor = uac_air_static_aa
+}
+
+### 4. Pan-Arab Coalition Cohesion (Driven dynamically by uac_cohesion 0..100)
+uac_lfr_coalition_cohesion = {
+	icon = GFX_uac_idea_cohesion
+	enable = { always = yes }
+
+	political_power_factor = uac_coh_pp
+	stability_factor = uac_coh_stability
+	war_support_factor = uac_coh_ws
+	conscription_factor = uac_coh_conscription
+	industrial_capacity_factory = uac_coh_output
+	research_speed_factor = uac_coh_research
+}
+
+### State Modifier: Oil & Industrial Hub (Cairo / Baghdad / Alexandria / Mosul)
+uac_lfr_oil_industrial_hub = {
+	icon = GFX_uac_idea_oil_economy
+	enable = { is_controlled_by = UAC }
+
+	local_building_slots_factor = 0.25
+	state_production_speed_arms_factory_factor = 0.15
+	state_production_speed_industrial_complex_factor = 0.15
+	state_resources_factor = 0.20
+}
+
+### State Modifier: Suez & El Alamein Desert Fortress Zone
+uac_lfr_suez_fortress_zone = {
+	icon = GFX_uac_idea_suez_shield
+	enable = { is_controlled_by = UAC }
+
+	local_supplies = 0.25
+	state_production_speed_air_base_factor = 0.20
+	state_production_speed_infrastructure_factor = 0.20
+	local_org_regain = 0.15
+}
+
+### State Modifier: Al-Mukhabarat & LRDG Desert Sabotage (Enemy Libya/Med States)
+uac_lfr_desert_commando_chaos = {
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	enable = { controller = { has_war_with = UAC } }
+	remove_trigger = { controller = { NOT = { has_war_with = UAC } } }
+
+	local_supplies = -0.30
+	army_defence_factor = -0.15
+	state_production_speed_buildings_factor = -0.30
+	attrition = 0.18
+}
+
+### Timed Operational Modifier: Regional Directorate Surge
+uac_lfr_regional_surge = {
+	icon = GFX_uac_idea_coalition_army
+	enable = { always = yes }
+
+	army_attack_factor = 0.06
+	army_defence_factor = 0.06
+	industrial_capacity_factory = 0.06
+	supply_consumption_factor = -0.08
+}

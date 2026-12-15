@@ -1,0 +1,492 @@
+###########################################################################
+# LFR - United Arab Coalition (UAC) Flagship Overhaul - Scripted Effects
+# - uac_lfr_setup_effect (on_startup, incl. safe conditional base industry)
+# - Coalition Cohesion 0..100 dynamic modifier recomputation
+# - Balance of Power shift helpers
+# - Cairo Coalition Council Inlay stance/surge & emergency directive effects
+# - Al-Mukhabarat sabotage detonation & Veteran Desert Division spawners
+###########################################################################
+
+uac_lfr_setup_effect = {
+	set_country_flag = uac_lfr_setup_done
+
+	### Conditional Baseline Industry (only if states currently have < 8 CIV)
+	### Ensures UAC starts playable without overwriting parallel history/states/* edits!
+	if = {
+		limit = { num_of_civilian_factories < 8 }
+		69 = {
+			add_extra_state_shared_building_slots = 7
+			add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		72 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		64 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		43 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		73 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+
+	### Balance of Power: Royal Cairo Court <-> Wafd Parliament & Technocrats
+	set_power_balance = {
+		id = uac_lfr_power_balance
+		left_side = uac_lfr_bop_crown_side
+		right_side = uac_lfr_bop_coalition_side
+		set_value = -0.15
+	}
+
+	### Dynamic Modifier 1: Nile-Tigris Economy
+	set_variable = { uac_eco_buildings_speed = 0 }
+	set_variable = { uac_eco_civ_speed = 0 }
+	set_variable = { uac_eco_mil_speed = -0.05 }
+	set_variable = { uac_eco_infra_speed = 0 }
+	set_variable = { uac_eco_rail_speed = 0 }
+	set_variable = { uac_eco_supply_node_speed = 0 }
+	set_variable = { uac_eco_synth_speed = 0 }
+	set_variable = { uac_eco_fuel_silo_speed = 0 }
+	set_variable = { uac_eco_bunker_speed = 0 }
+	set_variable = { uac_eco_aa_speed = 0 }
+	set_variable = { uac_eco_eff_cap = -0.05 }
+	set_variable = { uac_eco_eff_gain = -0.05 }
+	set_variable = { uac_eco_eff_start = 0 }
+	set_variable = { uac_eco_line_change = 0 }
+	set_variable = { uac_eco_equip_conv = 0 }
+	set_variable = { uac_eco_output = 0 }
+	set_variable = { uac_eco_repair = 0 }
+	set_variable = { uac_eco_consumer = 0.05 }
+	set_variable = { uac_eco_resources = 0.05 }
+	set_variable = { uac_eco_fuel_gain = 0.05 }
+	set_variable = { uac_eco_max_fuel = 0.10 }
+	set_variable = { uac_eco_conversion = 0 }
+	set_variable = { uac_eco_research = 0 }
+	set_variable = { uac_eco_stability = 0 }
+	set_variable = { uac_eco_pp = 0 }
+	add_dynamic_modifier = { modifier = uac_lfr_nile_tigris_economy }
+
+	### Dynamic Modifier 2: Royal Arab Coalition Army
+	set_variable = { uac_army_org = -0.04 }
+	set_variable = { uac_army_org_regain = 0 }
+	set_variable = { uac_army_attack = 0 }
+	set_variable = { uac_army_defence = 0 }
+	set_variable = { uac_army_core_attack = 0 }
+	set_variable = { uac_army_core_defence = 0 }
+	set_variable = { uac_army_inf_attack = 0 }
+	set_variable = { uac_army_inf_defence = 0 }
+	set_variable = { uac_army_art_attack = 0 }
+	set_variable = { uac_army_art_defence = 0 }
+	set_variable = { uac_army_cav_attack = 0.05 }
+	set_variable = { uac_army_cav_defence = 0.05 }
+	set_variable = { uac_army_mot_attack = 0 }
+	set_variable = { uac_army_mot_defence = 0 }
+	set_variable = { uac_army_mech_attack = 0 }
+	set_variable = { uac_army_mech_defence = 0 }
+	set_variable = { uac_army_speed = 0 }
+	set_variable = { uac_army_breakthrough = 0 }
+	set_variable = { uac_army_coordination = 0 }
+	set_variable = { uac_army_recon = 0 }
+	set_variable = { uac_army_org_loss_move = 0 }
+	set_variable = { uac_army_planning = 0 }
+	set_variable = { uac_army_max_planning = 0 }
+	set_variable = { uac_army_dig_in = 0 }
+	set_variable = { uac_army_dig_in_speed = 0 }
+	set_variable = { uac_army_conscription = -0.08 }
+	set_variable = { uac_army_training = 0 }
+	set_variable = { uac_army_reinforce = 0 }
+	set_variable = { uac_army_supply = 0 }
+	set_variable = { uac_army_out_of_supply = 0 }
+	set_variable = { uac_army_heat_attrition = -0.10 }
+	set_variable = { uac_army_hot_acclim = 0.15 }
+	set_variable = { uac_army_fuel_use = 0 }
+	set_variable = { uac_army_morale = 0 }
+	set_variable = { uac_army_sf_cap = 0 }
+	set_variable = { uac_army_sf_attack = 0 }
+	set_variable = { uac_army_sf_defence = 0 }
+	set_variable = { uac_army_cp = 0 }
+	set_variable = { uac_army_xp = -0.05 }
+	set_variable = { uac_army_leader_cost = 0 }
+	set_variable = { uac_army_vet_losses = 0 }
+	add_dynamic_modifier = { modifier = uac_lfr_coalition_army }
+
+	### Dynamic Modifier 3: Desert Air Wing
+	set_variable = { uac_air_superiority = 0 }
+	set_variable = { uac_air_cas = 0 }
+	set_variable = { uac_air_mission = 0 }
+	set_variable = { uac_air_range = 0 }
+	set_variable = { uac_air_weather = -0.05 }
+	set_variable = { uac_air_night = 0 }
+	set_variable = { uac_air_airbase_speed = 0 }
+	set_variable = { uac_air_static_aa = 0 }
+	add_dynamic_modifier = { modifier = uac_lfr_desert_air_wing }
+
+	### Dynamic Modifier 4: Coalition Cohesion (0..100, starts at 55)
+	set_variable = { uac_cohesion = 55 }
+	uac_lfr_update_cohesion_effect = yes
+	add_dynamic_modifier = { modifier = uac_lfr_coalition_cohesion }
+
+	### Cairo Coalition Council Inlay Variables
+	set_variable = { uac_oil_pool = 3 }
+	set_variable = { uac_oil_pool_max = 10 }
+	set_variable = { uac_nile_meter = 30 }
+	set_variable = { uac_levant_meter = 20 }
+	set_variable = { uac_meso_meter = 25 }
+	set_variable = { uac_nile_stance = 1 }
+	set_variable = { uac_levant_stance = 1 }
+	set_variable = { uac_meso_stance = 1 }
+	set_variable = { uac_mukhabarat_readiness = 15 }
+	set_variable = { uac_oil_quarter_counter = 0 }
+}
+
+### Coalition Cohesion Recompute (Forgiving, purely positive above 40)
+uac_lfr_update_cohesion_effect = {
+	clamp_variable = { var = uac_cohesion min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { uac_cohesion > 84 } }
+		set_variable = { uac_coh_pp = 0.14 }
+		set_variable = { uac_coh_stability = 0.12 }
+		set_variable = { uac_coh_ws = 0.10 }
+		set_variable = { uac_coh_conscription = 0.12 }
+		set_variable = { uac_coh_output = 0.08 }
+		set_variable = { uac_coh_research = 0.05 }
+	}
+	else_if = {
+		limit = { check_variable = { uac_cohesion > 64 } }
+		set_variable = { uac_coh_pp = 0.09 }
+		set_variable = { uac_coh_stability = 0.08 }
+		set_variable = { uac_coh_ws = 0.06 }
+		set_variable = { uac_coh_conscription = 0.06 }
+		set_variable = { uac_coh_output = 0.04 }
+		set_variable = { uac_coh_research = 0.03 }
+	}
+	else_if = {
+		limit = { check_variable = { uac_cohesion > 39 } }
+		set_variable = { uac_coh_pp = 0.04 }
+		set_variable = { uac_coh_stability = 0.04 }
+		set_variable = { uac_coh_ws = 0.02 }
+		set_variable = { uac_coh_conscription = 0 }
+		set_variable = { uac_coh_output = 0 }
+		set_variable = { uac_coh_research = 0 }
+	}
+	else = {
+		set_variable = { uac_coh_pp = -0.04 }
+		set_variable = { uac_coh_stability = -0.04 }
+		set_variable = { uac_coh_ws = 0 }
+		set_variable = { uac_coh_conscription = -0.05 }
+		set_variable = { uac_coh_output = 0 }
+		set_variable = { uac_coh_research = 0 }
+	}
+}
+
+uac_lfr_cohesion_up_5_effect = {
+	add_to_variable = { uac_cohesion = 5 tooltip = uac_lfr_cohesion_tt }
+	uac_lfr_update_cohesion_effect = yes
+}
+
+uac_lfr_cohesion_up_10_effect = {
+	add_to_variable = { uac_cohesion = 10 tooltip = uac_lfr_cohesion_tt }
+	uac_lfr_update_cohesion_effect = yes
+}
+
+uac_lfr_oil_pool_up_1_effect = {
+	add_to_variable = { uac_oil_pool = 1 tooltip = uac_lfr_oil_pool_tt }
+	clamp_variable = { var = uac_oil_pool min = 0 max = uac_oil_pool_max }
+}
+
+uac_lfr_oil_pool_up_2_effect = {
+	add_to_variable = { uac_oil_pool = 2 tooltip = uac_lfr_oil_pool_tt }
+	clamp_variable = { var = uac_oil_pool min = 0 max = uac_oil_pool_max }
+}
+
+### Balance of Power Shift Helpers
+uac_lfr_bop_shift_crown_small = {
+	add_power_balance_value = { id = uac_lfr_power_balance value = -0.08 }
+}
+uac_lfr_bop_shift_crown_medium = {
+	add_power_balance_value = { id = uac_lfr_power_balance value = -0.15 }
+}
+uac_lfr_bop_shift_coalition_small = {
+	add_power_balance_value = { id = uac_lfr_power_balance value = 0.08 }
+}
+uac_lfr_bop_shift_coalition_medium = {
+	add_power_balance_value = { id = uac_lfr_power_balance value = 0.15 }
+}
+
+### Inlay Directorate Stance Effects (Nile/Suez, Levant, Mesopotamia)
+uac_council_apply_nile_fortify = {
+	set_variable = { uac_nile_stance = 1 }
+	remove_ideas = uac_stance_nile_industry_idea
+	add_ideas = uac_stance_nile_fortify_idea
+}
+uac_council_apply_nile_industry = {
+	set_variable = { uac_nile_stance = 2 }
+	remove_ideas = uac_stance_nile_fortify_idea
+	add_ideas = uac_stance_nile_industry_idea
+}
+uac_council_trigger_nile_surge = {
+	set_variable = { uac_nile_stance = 3 }
+	set_variable = { uac_nile_meter = 0 }
+	remove_ideas = uac_stance_nile_fortify_idea
+	remove_ideas = uac_stance_nile_industry_idea
+	if = {
+		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
+		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
+	}
+	add_dynamic_modifier = { modifier = uac_lfr_regional_surge days = 60 }
+	add_command_power = 25
+	army_experience = 20
+	set_country_flag = { flag = uac_nile_surge_active days = 60 value = 1 }
+}
+
+uac_council_apply_levant_guard = {
+	set_variable = { uac_levant_stance = 1 }
+	remove_ideas = uac_stance_levant_mobilize_idea
+	add_ideas = uac_stance_levant_guard_idea
+}
+uac_council_apply_levant_mobilize = {
+	set_variable = { uac_levant_stance = 2 }
+	remove_ideas = uac_stance_levant_guard_idea
+	add_ideas = uac_stance_levant_mobilize_idea
+}
+uac_council_trigger_levant_surge = {
+	set_variable = { uac_levant_stance = 3 }
+	set_variable = { uac_levant_meter = 0 }
+	remove_ideas = uac_stance_levant_guard_idea
+	remove_ideas = uac_stance_levant_mobilize_idea
+	if = {
+		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
+		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
+	}
+	add_dynamic_modifier = { modifier = uac_lfr_regional_surge days = 60 }
+	add_manpower = 25000
+	army_experience = 20
+	set_country_flag = { flag = uac_levant_surge_active days = 60 value = 1 }
+}
+
+uac_council_apply_meso_oil = {
+	set_variable = { uac_meso_stance = 1 }
+	remove_ideas = uac_stance_meso_munitions_idea
+	add_ideas = uac_stance_meso_oil_idea
+}
+uac_council_apply_meso_munitions = {
+	set_variable = { uac_meso_stance = 2 }
+	remove_ideas = uac_stance_meso_oil_idea
+	add_ideas = uac_stance_meso_munitions_idea
+}
+uac_council_trigger_meso_surge = {
+	set_variable = { uac_meso_stance = 3 }
+	set_variable = { uac_meso_meter = 0 }
+	remove_ideas = uac_stance_meso_oil_idea
+	remove_ideas = uac_stance_meso_munitions_idea
+	if = {
+		limit = { has_dynamic_modifier = { modifier = uac_lfr_regional_surge } }
+		remove_dynamic_modifier = { modifier = uac_lfr_regional_surge }
+	}
+	add_dynamic_modifier = { modifier = uac_lfr_regional_surge days = 60 }
+	add_fuel = 60000
+	add_political_power = 25
+	set_country_flag = { flag = uac_meso_surge_active days = 60 value = 1 }
+}
+
+### Al-Mukhabarat Sabotage Detonation (Enemy Libya/Mediterranean States, with enemy fallback)
+uac_lfr_mukhabarat_detonate_effect = {
+	set_variable = { uac_mukhabarat_readiness = 0 }
+	set_country_flag = { flag = uac_mukhabarat_detonate_cd days = 90 value = 1 }
+	if = {
+		limit = {
+			any_state = {
+				OR = {
+					state = 75
+					state = 77
+					state = 84
+					state = 91
+					state = 565
+					state = 147
+				}
+				controller = { has_war_with = UAC }
+			}
+		}
+		random_state = {
+			limit = {
+				OR = {
+					state = 75
+					state = 77
+					state = 84
+					state = 91
+					state = 565
+					state = 147
+				}
+				controller = { has_war_with = UAC }
+			}
+			add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 }
+			damage_building = { type = infrastructure damage = 2 }
+			controller = { add_fuel = -35000 }
+		}
+	}
+	else = {
+		random_enemy_country = {
+			random_controlled_state = {
+				add_dynamic_modifier = { modifier = uac_lfr_desert_commando_chaos days = 75 }
+				damage_building = { type = infrastructure damage = 2 }
+			}
+			add_fuel = -35000
+		}
+	}
+	army_experience = 25
+	add_command_power = 20
+}
+
+### Veteran Desert Division Spawners (with safe capital/controller guards)
+uac_lfr_spawn_arab_legion_effect = {
+	if = {
+		limit = { NOT = { has_template = "Arab Legion Mechanized Column" } }
+		division_template = {
+			name = "Arab Legion Mechanized Column"
+			regiments = {
+				camelry_battalion = { x = 0 y = 0 }
+				camelry_battalion = { x = 0 y = 1 }
+				camelry_battalion = { x = 0 y = 2 }
+				camelry_battalion = { x = 1 y = 0 }
+				camelry_battalion = { x = 1 y = 1 }
+				camelry_battalion = { x = 1 y = 2 }
+				motorised = { x = 2 y = 0 }
+				motorised = { x = 2 y = 1 }
+			}
+			support = {
+				armored_car_recon_support = { x = 0 y = 0 }
+				engineers_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 62 }
+		62 = {
+			create_unit = {
+				division = "name = \"1st Arab Legion Desert Brigade\" division_template = \"Arab Legion Mechanized Column\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Arab Legion Desert Brigade\" division_template = \"Arab Legion Mechanized Column\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1st Arab Legion Desert Brigade\" division_template = \"Arab Legion Mechanized Column\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Arab Legion Desert Brigade\" division_template = \"Arab Legion Mechanized Column\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+}
+
+uac_lfr_spawn_desert_commandos_effect = {
+	if = {
+		limit = { NOT = { has_template = "Long Range Desert Patrol" } }
+		division_template = {
+			name = "Long Range Desert Patrol"
+			regiments = {
+				shocktrooper_battalion = { x = 0 y = 0 }
+				shocktrooper_battalion = { x = 0 y = 1 }
+				shocktrooper_battalion = { x = 0 y = 2 }
+				shocktrooper_battalion = { x = 1 y = 0 }
+				shocktrooper_battalion = { x = 1 y = 1 }
+				shocktrooper_battalion = { x = 1 y = 2 }
+			}
+			support = {
+				armored_car_recon_support = { x = 0 y = 0 }
+				engineers_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 69 }
+		69 = {
+			create_unit = {
+				division = "name = \"1st Long Range Desert Group (Arab)\" division_template = \"Long Range Desert Patrol\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Qattara Commando Force\" division_template = \"Long Range Desert Patrol\" start_experience_factor = 0.60 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1st Long Range Desert Group (Arab)\" division_template = \"Long Range Desert Patrol\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Qattara Commando Force\" division_template = \"Long Range Desert Patrol\" start_experience_factor = 0.60 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+}
+
+uac_lfr_spawn_alamein_guards_effect = {
+	if = {
+		limit = { NOT = { has_template = "Royal Nile Guard Division" } }
+		division_template = {
+			name = "Royal Nile Guard Division"
+			regiments = {
+				infantry_battalion = { x = 0 y = 0 }
+				infantry_battalion = { x = 0 y = 1 }
+				infantry_battalion = { x = 0 y = 2 }
+				infantry_battalion = { x = 1 y = 0 }
+				infantry_battalion = { x = 1 y = 1 }
+				infantry_battalion = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+				artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { controls_state = 72 }
+		72 = {
+			create_unit = {
+				division = "name = \"1st Royal Nile Guard Division\" division_template = \"Royal Nile Guard Division\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Suez Fortress Division\" division_template = \"Royal Nile Guard Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1st Royal Nile Guard Division\" division_template = \"Royal Nile Guard Division\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+			create_unit = {
+				division = "name = \"2nd Suez Fortress Division\" division_template = \"Royal Nile Guard Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0"
+				owner = UAC
+			}
+		}
+	}
+}
