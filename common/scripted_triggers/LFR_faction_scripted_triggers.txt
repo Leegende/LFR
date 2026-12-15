@@ -33,3 +33,39 @@ LFR_is_comintern_country = {
 		is_subject_of = SOV
 	}
 }
+
+# Country scope: true if the country is the United Kingdom, in its faction (Allies), or a subject of it
+LFR_is_allies_country = {
+	OR = {
+		original_tag = ENG
+		is_in_faction_with = ENG
+		is_subject_of = ENG
+	}
+}
+
+# Country scope (THIS vs FROM): true if one country is Axis and the other is Allies
+LFR_is_axis_allies_diplomacy_pair = {
+	OR = {
+		AND = {
+			LFR_is_axis_country = yes
+			FROM = { LFR_is_allies_country = yes }
+		}
+		AND = {
+			LFR_is_allies_country = yes
+			FROM = { LFR_is_axis_country = yes }
+		}
+	}
+}
+
+# Country scope (THIS vs FROM): blocks diplomatic actions between Axis and Allies with a clean tooltip
+LFR_not_axis_allies_diplomacy_blocked = {
+	if = {
+		limit = {
+			LFR_is_axis_allies_diplomacy_pair = yes
+		}
+		custom_trigger_tooltip = {
+			tooltip = LFR_DIPLOMACY_AXIS_ALLIES_BLOCKED_TT
+			always = no
+		}
+	}
+}
