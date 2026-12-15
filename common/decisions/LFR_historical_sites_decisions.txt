@@ -394,4 +394,332 @@ LFR_historical_sites_category = {
 			base = 10
 		}
 	}
+
+	# === MONTE CASSINO & GUSTAV LINE ===
+	LFR_AXIS_fortify_gustav_line = {
+		icon = GFX_decision_generic_fortification
+		allowed = {
+			OR = {
+				original_tag = ITA
+				original_tag = GER
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 111 state = 438 }
+		}
+		visible = {
+			NOT = { has_global_flag = LFR_gustav_line_fortified_flag }
+			OR = {
+				111 = { is_controlled_by_ROOT_or_ally = yes }
+				438 = { is_controlled_by_ROOT_or_ally = yes }
+			}
+		}
+		available = {
+			OR = {
+				111 = { is_controlled_by_ROOT_or_ally = yes }
+				438 = { is_controlled_by_ROOT_or_ally = yes }
+			}
+			OR = {
+				has_war_with = ENG
+				has_war_with = FRA
+				has_war_with = CAN
+				date > 1942.1.1
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 25
+
+		complete_effect = {
+			set_global_flag = LFR_gustav_line_fortified_flag
+		}
+
+		remove_effect = {
+			if = {
+				limit = { 111 = { is_controlled_by_ROOT_or_ally = yes } }
+				111 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 14958
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 12511
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 8177
+					}
+				}
+			}
+			if = {
+				limit = { 438 = { is_controlled_by_ROOT_or_ally = yes } }
+				438 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = 12516
+					}
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = 5885
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 7105
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 7105
+					}
+				}
+			}
+			army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = {
+				factor = 4
+				OR = {
+					114 = { NOT = { is_controlled_by_ROOT_or_ally = yes } }
+					505 = { NOT = { is_controlled_by_ROOT_or_ally = yes } }
+				}
+			}
+		}
+	}
+
+	LFR_ALLIES_operation_diadem_cassino = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = {
+			OR = {
+				original_tag = ENG
+				original_tag = FRA
+				original_tag = CAN
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 111 state = 438 }
+		}
+		visible = {
+			NOT = { has_global_flag = LFR_operation_diadem_launched }
+			OR = {
+				has_war_with = ITA
+				has_war_with = GER
+			}
+			111 = { NOT = { is_controlled_by_ROOT_or_ally = yes } }
+		}
+		available = {
+			OR = {
+				has_war_with = ITA
+				has_war_with = GER
+			}
+			OR = {
+				114 = { is_controlled_by_ROOT_or_ally = yes }
+				111 = {
+					any_neighbor_state = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+				438 = {
+					any_neighbor_state = {
+						is_controlled_by_ROOT_or_ally = yes
+					}
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+
+		complete_effect = {
+			set_global_flag = LFR_operation_diadem_launched
+			country_event = { id = lfr_hist.10 days = 1 }
+			if = {
+				limit = { ITA = { has_war_with = ROOT } }
+				ITA = { country_event = { id = lfr_hist.11 days = 1 } }
+			}
+			if = {
+				limit = { GER = { has_war_with = ROOT } }
+				GER = { country_event = { id = lfr_hist.11 days = 1 } }
+			}
+			custom_effect_tooltip = lfr_hist_10_11_event_tt
+		}
+
+		modifier = {
+			army_attack_factor = 0.08
+			breakthrough_factor = 0.10
+			army_artillery_attack_factor = 0.10
+		}
+
+		remove_effect = {
+			111 = {
+				damage_building = {
+					type = bunker
+					damage = 2
+				}
+				add_dynamic_modifier = {
+					modifier = LFR_gustav_line_battered_modifier
+					days = 60
+				}
+			}
+			438 = {
+				damage_building = {
+					type = bunker
+					damage = 2
+				}
+				add_dynamic_modifier = {
+					modifier = LFR_gustav_line_battered_modifier
+					days = 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
+
+	# === MANNERHEIM LINE (KARELIAN ISTHMUS) ===
+	LFR_FIN_reinforce_mannerheim_line = {
+		icon = GFX_decision_generic_fortification
+		allowed = { original_tag = FIN }
+		highlight_states = {
+			highlight_state_targets = { state = 2 }
+		}
+		visible = {
+			2 = { is_controlled_by = FIN }
+		}
+		available = {
+			2 = { is_controlled_by = FIN }
+			OR = {
+				has_war_with = SOV
+				date > 1938.6.1
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 25
+
+		remove_effect = {
+			2 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 2342
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = 9949
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 9404
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 1
+					instant_build = yes
+					province = 9404
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 3703
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 9943
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = 1879
+				}
+			}
+			army_experience = 15
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 4
+				has_war_with = SOV
+			}
+		}
+	}
+
+	LFR_SOV_artillery_assault_mannerheim_line = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = { state = 2 }
+		}
+		visible = {
+			has_war_with = FIN
+			2 = { is_controlled_by = FIN }
+		}
+		available = {
+			has_war_with = FIN
+			2 = {
+				any_neighbor_state = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 21
+
+		modifier = {
+			army_artillery_attack_factor = 0.12
+			breakthrough_factor = 0.08
+		}
+
+		remove_effect = {
+			2 = {
+				damage_building = {
+					type = bunker
+					damage = 2
+				}
+				damage_building = {
+					type = coastal_bunker
+					damage = 1
+				}
+				add_dynamic_modifier = {
+					modifier = LFR_mannerheim_line_battered_modifier
+					days = 60
+				}
+			}
+			SOV = { country_event = { id = lfr_hist.14 days = 1 } }
+			FIN = { country_event = { id = lfr_hist.15 days = 1 } }
+			custom_effect_tooltip = lfr_hist_14_15_event_tt
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
 }

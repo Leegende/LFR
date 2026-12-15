@@ -19,6 +19,24 @@ on_actions = {
 					add_dynamic_modifier = { modifier = LFR_kursk_chernozem_heartland_modifier }
 				}
 			}
+			111 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_monte_cassino_gustav_line_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_monte_cassino_gustav_line_modifier }
+				}
+			}
+			438 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_gustav_line_sangro_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_gustav_line_sangro_modifier }
+				}
+			}
+			2 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LFR_mannerheim_line_modifier } } }
+					add_dynamic_modifier = { modifier = LFR_mannerheim_line_modifier }
+				}
+			}
 		}
 	}
 
@@ -79,6 +97,52 @@ on_actions = {
 				set_global_flag = LFR_kursk_clash_event_fired
 				GER = { country_event = { id = lfr_hist.5 days = 1 } }
 				SOV = { country_event = { id = lfr_hist.6 days = 1 } }
+			}
+			# Monte Cassino & Gustav Line breached by Allies
+			else_if = {
+				limit = {
+					FROM.FROM = { state = 111 }
+					NOT = { has_global_flag = LFR_gustav_line_breached_event_fired }
+					ROOT = {
+						OR = {
+							has_war_with = ITA
+							has_war_with = GER
+						}
+						OR = {
+							original_tag = ENG
+							original_tag = FRA
+							original_tag = CAN
+							is_in_faction_with = ENG
+						}
+					}
+				}
+				set_global_flag = LFR_gustav_line_breached_event_fired
+				ROOT = { country_event = { id = lfr_hist.12 days = 1 } }
+				if = {
+					limit = { ITA = { has_war_with = ROOT } }
+					ITA = { country_event = { id = lfr_hist.13 days = 1 } }
+				}
+				if = {
+					limit = { GER = { has_war_with = ROOT } }
+					GER = { country_event = { id = lfr_hist.13 days = 1 } }
+				}
+			}
+			# Mannerheim Line breached by Soviet Union
+			else_if = {
+				limit = {
+					FROM.FROM = { state = 2 }
+					NOT = { has_global_flag = LFR_mannerheim_line_breached_event_fired }
+					ROOT = {
+						has_war_with = FIN
+						OR = {
+							original_tag = SOV
+							is_in_faction_with = SOV
+						}
+					}
+				}
+				set_global_flag = LFR_mannerheim_line_breached_event_fired
+				SOV = { country_event = { id = lfr_hist.16 days = 1 } }
+				FIN = { country_event = { id = lfr_hist.17 days = 1 } }
 			}
 		}
 	}
