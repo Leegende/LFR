@@ -406,9 +406,9 @@ VertexShader =
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
 			float localY = max( v.vPosition.y, 0.0f );
-			float hNorm = saturate( localY / 2.65f );
-			float swayPhase = vGlobalTime * 2.15f - hNorm * 3.40f;
-			float swayAmp = 0.045f * hNorm * hNorm;
+			float hNorm = saturate( localY / 3.55f );
+			float swayPhase = vGlobalTime * 2.25f - hNorm * 3.60f;
+			float swayAmp = 0.065f * hNorm * hNorm;
 			float3 vLocalPos = v.vPosition.xyz;
 			vLocalPos.x += sin( swayPhase ) * swayAmp;
 			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
@@ -439,9 +439,9 @@ VertexShader =
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
 			float localY = max( v.vPosition.y, 0.0f );
-			float hNorm = saturate( localY / 2.65f );
-			float swayPhase = vGlobalTime * 2.15f - hNorm * 3.40f;
-			float swayAmp = 0.045f * hNorm * hNorm;
+			float hNorm = saturate( localY / 3.55f );
+			float swayPhase = vGlobalTime * 2.25f - hNorm * 3.60f;
+			float swayAmp = 0.065f * hNorm * hNorm;
 			float3 vLocalPos = v.vPosition.xyz;
 			vLocalPos.x += sin( swayPhase ) * swayAmp;
 			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
@@ -808,40 +808,40 @@ PixelShader =
 			float hNorm = saturate( In.vUV1.x );
 
 			// Exact integer horizontal UV scales (1.0 and 2.0) guarantee ZERO vertical wrap seam!
-			// Negative V scroll moves swirling billowing dust clouds UPWARD into the sky.
-			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.34f, uvBase.y - vGlobalTime * 0.24f );
-			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.56f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.42f + 0.19f );
+			// Fast swirling horizontal spin + upward spiral lift.
+			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.44f, uvBase.y - vGlobalTime * 0.28f );
+			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.72f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.46f + 0.19f );
 
 			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
 			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
-			float3 vColor = lerp( vDiff1.rgb, vDiff2.rgb, 0.34f );
-			float swirlDensity = saturate( vDiff1.a * 0.64f + vDiff2.a * 0.46f );
+			float3 vAlbedo = lerp( vDiff1.rgb, vDiff2.rgb, 0.35f );
+			float swirlDensity = saturate( vDiff1.a * 0.62f + vDiff2.a * 0.48f );
 
-			// Layer-specific volumetric depth tinting (rich grounded Sahara sand contrast)
+			// Layer-specific clean warm Sahara sand grading (NO muddy dark grey!)
 			if ( layerId < 0.5f )
 			{
-				// Layer 0: Warm deep-umber shadowed swirling inner vortex eye
-				vColor *= lerp( 0.64f, 0.88f, layerT );
+				// Layer 0: Warm amber-ochre swirling upper vortex eye
+				vAlbedo *= lerp( 0.76f, 0.96f, layerT );
 			}
 			else if ( layerId < 1.5f )
 			{
-				// Layer 1: Dense sculpted inner funnel core (rich ochre base -> sunlit golden sand crown)
-				vColor *= lerp( 0.86f, 1.12f, hNorm );
+				// Layer 1: Bold sculpted 3D main funnel cone
+				vAlbedo *= lerp( 0.92f, 1.12f, hNorm );
 			}
 			else if ( layerId < 2.5f )
 			{
-				// Layer 2: Ground-hugging sand kick-up collar (grounded shadow near center)
-				vColor *= lerp( 0.94f, 0.82f, layerT );
+				// Layer 2: Compact sleek ground touchdown swirl collar
+				vAlbedo *= lerp( 0.96f, 0.90f, layerT );
 			}
 			else if ( layerId < 3.5f )
 			{
-				// Layer 3: Soft sunlit outer dust veil
-				vColor *= lerp( 0.98f, 1.14f, hNorm );
+				// Layer 3: Sleek sunlit 3D helical wind-vortex ribbons
+				vAlbedo *= lerp( 1.04f, 1.18f, hNorm );
 			}
 			else
 			{
-				// Layer 4: Hugging spiral billowing dust plumes
-				vColor *= lerp( 0.96f, 1.08f, hNorm );
+				// Layer 4: Soft sunlit outer atmospheric dust halo
+				vAlbedo *= lerp( 1.00f, 1.12f, hNorm );
 			}
 
 			float3 vPos = In.vPos_Height.xyz;
@@ -870,8 +870,8 @@ PixelShader =
 
 			float SpecRemapped = vProperties.g * vProperties.g * 0.25f;
 			float MetalnessRemapped = 0.0f;
-			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vColor );
-			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vColor, SpecRemapped );
+			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vAlbedo );
+			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vAlbedo, SpecRemapped );
 
 			float3 diffuseLight = vec3( 0.0 );
 			float3 specularLight = vec3( 0.0 );
@@ -879,14 +879,17 @@ PixelShader =
 			float vDayNightFactor = DayNightFactor( vGlobalNormal );
 
 			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
-			vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
+			float3 vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
 
-			// Subtle sunlit powdery dust scattering on sunlit billowing crests (NO glowing neon rim!)
+			// Warm desert-sand bounce keeps shaded side clean golden-ochre (never cold muddy grey!)
+			float3 warmBounce = vAlbedo * float3( 0.56f, 0.45f, 0.32f ) * vDayNightFactor;
+			vColor = max( vColor, warmBounce );
+
+			// Sunlit golden-sand wind crest scatter ONLY on sunlit side (NO white neon glass rim!)
 			float sunLit = saturate( dot( diffuseLight, float3( 0.30f, 0.59f, 0.11f ) ) );
-			float crestLift = vCrestHighlight * sunLit * ( 0.11f + 0.06f * hNorm );
-			vColor += float3( 0.90f, 0.76f, 0.56f ) * crestLift * vDayNightFactor;
+			vColor += float3( 0.96f, 0.82f, 0.58f ) * ( 0.16f * vCrestHighlight * sunLit + 0.07f * hNorm * sunLit ) * vDayNightFactor;
 
-			// True volumetric soft-edge silhouette & organic cloud-eroded top/bottom dissolve
+			// Crisp, readable 3D tornado silhouette with clean anti-aliased atmospheric edges
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float fadeBot = 1.0f;
 			float fadeTop = 1.0f;
@@ -896,51 +899,52 @@ PixelShader =
 
 			if ( layerId < 0.5f )
 			{
-				// Inner vortex throat (solid warm shadowed cavity, silky soft upper lip)
-				fadeBot = smoothstep( 0.0f, 0.24f, layerT + ( swirlDensity - 0.5f ) * 0.14f );
-				fadeTop = smoothstep( 1.0f, 0.60f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
-				silSoft = smoothstep( 0.10f, 0.48f, NdotV );
-				densityCore = lerp( 0.52f, 1.0f, swirlDensity );
-				layerOpacity = 0.88f;
+				// Layer 0: Swirling inner vortex eye
+				fadeBot = smoothstep( 0.0f, 0.24f, layerT + ( swirlDensity - 0.5f ) * 0.12f );
+				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.06f, 0.34f, NdotV );
+				densityCore = lerp( 0.62f, 1.0f, swirlDensity );
+				layerOpacity = 0.86f;
 			}
 			else if ( layerId < 1.5f )
 			{
-				// Dense sculpted inner funnel core (rich substantial 3D dust column!)
-				fadeBot = smoothstep( 0.0f, 0.12f, layerT + ( swirlDensity - 0.5f ) * 0.12f );
-				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
-				silSoft = smoothstep( 0.04f, 0.34f, NdotV );
-				densityCore = lerp( 0.56f, 1.0f, swirlDensity );
+				// Layer 1: Bold sculpted 3D main funnel cone (unmistakable tornado silhouette!)
+				fadeBot = smoothstep( 0.0f, 0.06f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.02f, 0.20f, NdotV );
+				densityCore = lerp( 0.72f, 1.0f, swirlDensity );
 				layerOpacity = 0.96f;
 			}
 			else if ( layerId < 2.5f )
 			{
-				// Ground dust kick-up collar (lush billowing base, seamless ground fade)
-				fadeBot = smoothstep( 0.0f, 0.32f, layerT + ( swirlDensity - 0.5f ) * 0.22f );
-				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.20f );
-				silSoft = smoothstep( 0.02f, 0.20f, NdotV );
-				densityCore = lerp( 0.42f, 1.0f, swirlDensity );
-				layerOpacity = 0.92f;
+				// Layer 2: Compact velvety ground touchdown swirl collar
+				fadeBot = smoothstep( 0.0f, 0.36f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
+				fadeTop = smoothstep( 1.0f, 0.55f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.02f, 0.18f, NdotV );
+				densityCore = lerp( 0.48f, 1.0f, swirlDensity );
+				layerOpacity = 0.78f;
 			}
 			else if ( layerId < 3.5f )
 			{
-				// Volumetric outer dust veil (soft atmospheric halo wrapping the core)
-				fadeBot = smoothstep( 0.0f, 0.20f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
-				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.24f );
-				silSoft = smoothstep( 0.12f, 0.56f, NdotV );
-				densityCore = lerp( 0.26f, 1.0f, swirlDensity );
-				layerOpacity = 0.58f;
+				// Layer 3: 4 sleek 3D aerodynamic helical wind-vortex ribbons
+				float ribbonWidthFade = smoothstep( 0.0f, 0.34f, uvBase.x ) * smoothstep( 1.0f, 0.66f, uvBase.x );
+				fadeBot = smoothstep( 0.0f, 0.20f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.68f, layerT );
+				silSoft = smoothstep( 0.04f, 0.26f, NdotV );
+				densityCore = lerp( 0.56f, 1.0f, swirlDensity ) * ribbonWidthFade;
+				layerOpacity = 0.86f;
 			}
 			else
 			{
-				// Sculpted 3D hugging spiral dust plumes (soft blended wisps)
-				fadeBot = smoothstep( 0.0f, 0.28f, layerT + ( swirlDensity - 0.5f ) * 0.16f );
-				fadeTop = smoothstep( 1.0f, 0.68f, layerT + ( 0.5f - swirlDensity ) * 0.18f );
-				silSoft = smoothstep( 0.14f, 0.58f, NdotV );
-				densityCore = swirlDensity;
-				layerOpacity = 0.42f;
+				// Layer 4: Soft atmospheric outer sunlit dust halo
+				fadeBot = smoothstep( 0.0f, 0.22f, layerT + ( swirlDensity - 0.5f ) * 0.16f );
+				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
+				silSoft = smoothstep( 0.10f, 0.52f, NdotV );
+				densityCore = lerp( 0.30f, 1.0f, swirlDensity );
+				layerOpacity = 0.36f;
 			}
 
-			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * layerOpacity * 1.18f );
+			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * layerOpacity * 1.15f );
 
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
