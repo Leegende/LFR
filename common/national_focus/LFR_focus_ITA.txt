@@ -1,12 +1,11 @@
-###########################################################################
+﻿###########################################################################
 # LFR - Italy (ITA) Flagship Focus Tree — Impero del Mediterraneo
-# 252 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
-# 5 Original HOI4 1.20 Italian Systems:
-#   1. Gran Consiglio & The Four Pillars Inlay (Casa Savoia/PNF/IRI/Comando Supremo)
-#   2. Fabbriguerra Live Production Console Inlay (4 Live Directives + 8 IRI Contracts)
-#   3. Missiolini 2.0 (Win-Win Strategic Contracts, Zero -20% Stability Trap)
-#   4. Mare Nostrum Theater Board (6x 3-Plan Ops + DAK Co-op + 1-Click Libya Evacuation)
-#   5. 6 Non-Naval Mediterranean Raids (Paratrooper & Air Raids)
+# 201 High-Impact Focuses | 0% Navy | dx >= 2 Zero-Overlap | FOCUS_POINT_DAYS = 1
+# 4 Original HOI4 1.20 Italian Systems:
+#   1. Fabbriguerra Live Production Console Inlay (4 Live Directives + 8 IRI Contracts)
+#   2. Missiolini 2.0 (Win-Win Strategic Contracts, Zero -20% Stability Trap)
+#   3. Mare Nostrum Theater Board (6x 3-Plan Ops + DAK Co-op + 1-Click Libya Evacuation)
+#   4. 6 Non-Naval Mediterranean Raids (Paratrooper & Air Raids)
 ###########################################################################
 focus_tree = {
 	id = ITA_focus
@@ -24,13 +23,6 @@ focus_tree = {
 		y = 1780
 	}
 	inlay_window = {
-		id = ita_four_pillars_inlay_window
-		position = {
-			x = 6376
-			y = 1240
-		}
-	}
-	inlay_window = {
 		id = ita_fabbriguerra_inlay_window
 		position = {
 			x = 8736
@@ -44,7 +36,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 12
 		y = 0
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 20
@@ -55,12 +47,6 @@ focus_tree = {
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_pp_factor = 0.08 tooltip = political_power_factor_tt }
 			add_to_variable = { ita_reg_stability = 0.04 tooltip = stability_factor_tt }
-			hidden_effect = {
-				set_country_flag = ita_larp_four_pillars_unlocked
-				add_to_variable = { ita_patronage_points = 20 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
-			custom_effect_tooltip = ita_larp_unlock_four_pillars_tt
 		}
 	}
 
@@ -70,7 +56,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 8
 		y = 1
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_palazzo_venezia }
 		ai_will_do = {
@@ -81,7 +67,6 @@ focus_tree = {
 			custom_effect_tooltip = lfr_ita_1_event_tt
 			add_political_power = 40
 			add_stability = 0.04
-			hidden_effect = { add_to_variable = { ita_patronage_points = 15 } }
 		}
 	}
 
@@ -91,7 +76,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 5
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = ita_convene_grand_council }
 		mutually_exclusive = { focus = ita_defy_the_duce }
@@ -108,8 +93,6 @@ focus_tree = {
 			hidden_effect = {
 				set_country_flag = ita_larp_missiolini_unlocked
 				set_country_flag = ita_larp_scorza_unlocked
-				add_to_variable = { ita_pillar_pnf = 15 }
-				ita_larp_recompute_four_pillars_effect = yes
 			}
 			custom_effect_tooltip = ita_larp_unlock_missiolini_tt
 			custom_effect_tooltip = ita_larp_scorza_advisor_tt
@@ -122,7 +105,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 7
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_convene_grand_council }
 		mutually_exclusive = { focus = ita_culto_del_duce }
@@ -144,9 +127,6 @@ focus_tree = {
 			add_to_variable = { ita_reg_research = 0.02 tooltip = research_speed_factor_tt }
 			hidden_effect = {
 				set_country_flag = ita_larp_missiolini_unlocked
-				add_to_variable = { ita_pillar_savoia = 10 }
-				add_to_variable = { ita_pillar_iri = 10 }
-				ita_larp_recompute_four_pillars_effect = yes
 			}
 			custom_effect_tooltip = ita_larp_unlock_missiolini_tt
 		}
@@ -158,7 +138,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 2
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = ita_culto_del_duce }
 		ai_will_do = {
@@ -166,35 +146,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_war_support = 0.06
+			add_command_power = 25
+			ita_larp_spawn_blackshirt_legion = yes
 			ita_larp_bop_shift_duce_small = yes
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_war_support = 0.05 tooltip = war_support_factor_tt }
 			add_to_variable = { ita_reg_conscription = 0.015 tooltip = conscription_tt }
-			hidden_effect = {
-				add_to_variable = { ita_pillar_pnf = 15 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
-		}
-	}
-
-	focus = {
-		id = ita_moschettieri_duce
-		icon = GFX_focus_ITA_moschettieri_del_duce
-		text_icon = LFR_imperial_roman_focus_style
-		x = 4
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = ita_culto_del_duce }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_command_power = 25
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = ITA }
-			ita_larp_spawn_blackshirt_legion = yes
-			ita_larp_spawn_blackshirt_legion = yes
-			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_res_dmg = -0.10 tooltip = resistance_damage_to_garrison_tt }
 			add_to_variable = { ita_reg_cp_gain = 0.10 tooltip = command_power_gain_mult_tt }
 		}
@@ -206,7 +163,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 6
 		y = 3
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_defy_the_duce }
 		mutually_exclusive = { focus = ita_empower_grandi }
@@ -228,11 +185,6 @@ focus_tree = {
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_mission_eff = 0.04 tooltip = air_mission_efficiency_tt }
 			add_to_variable = { ita_air_range = 0.03 tooltip = air_range_factor_tt }
-			hidden_effect = {
-				set_country_flag = ita_larp_balbo_leader
-				add_to_variable = { ita_pillar_comando = 15 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
 		}
 	}
 
@@ -242,7 +194,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 8
 		y = 3
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_defy_the_duce }
 		mutually_exclusive = { focus = ita_empower_balbo }
@@ -261,10 +213,7 @@ focus_tree = {
 			add_to_variable = { ita_reg_stability = 0.05 tooltip = stability_factor_tt }
 			add_to_variable = { ita_reg_research = 0.03 tooltip = research_speed_factor_tt }
 			hidden_effect = {
-				set_country_flag = ita_larp_grandi_leader
 				set_country_flag = ita_larp_einaudi_unlocked
-				add_to_variable = { ita_pillar_iri = 15 }
-				ita_larp_recompute_four_pillars_effect = yes
 			}
 			custom_effect_tooltip = ita_larp_einaudi_advisor_tt
 		}
@@ -276,7 +225,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 0
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_to_live_as_a_lion }
 		ai_will_do = {
@@ -287,12 +236,19 @@ focus_tree = {
 			custom_effect_tooltip = lfr_ita_3_event_tt
 			add_stability = 0.08
 			add_ideas = ita_larp_lateran_concordat_spirit
+			add_tech_bonus = {
+				name = ita_lateran_accord
+				bonus = 1.0
+				uses = 1
+				category = support_tech
+			}
 			111 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ita_eco_pop = 0.15 tooltip = monthly_population_tt }
 		}
 	}
 
@@ -302,10 +258,9 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 2
 		y = 4
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_to_live_as_a_lion }
-		prerequisite = { focus = ita_moschettieri_duce }
 		ai_will_do = {
 			factor = 18
 		}
@@ -320,9 +275,6 @@ focus_tree = {
 			}
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
-			hidden_effect = {
-				add_to_variable = { ita_patronage_points = 20 }
-			}
 		}
 	}
 
@@ -332,22 +284,38 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 4
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_empower_balbo }
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
-			91 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_compliance = 15
+			if = {
+				limit = { controls_state = 91 }
+				91 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
 			}
-			77 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_compliance = 15
+			else = {
+				114 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 77 }
+				77 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				115 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
 			}
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_compliance = 0.08 tooltip = compliance_growth_tt }
@@ -360,7 +328,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 6
 		y = 4
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_empower_balbo }
 		ai_will_do = {
@@ -385,7 +353,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 8
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_empower_grandi }
 		ai_will_do = {
@@ -400,8 +368,6 @@ focus_tree = {
 			hidden_effect = {
 				set_country_flag = ita_larp_acquarone_unlocked
 				set_country_flag = ita_larp_savoy_crown_advisor_unlocked
-				add_to_variable = { ita_pillar_savoia = 20 }
-				ita_larp_recompute_four_pillars_effect = yes
 			}
 			custom_effect_tooltip = ita_larp_acquarone_advisor_tt
 			custom_effect_tooltip = ita_larp_savoy_advisor_tt
@@ -414,7 +380,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 10
 		y = 4
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_empower_grandi }
 		ai_will_do = {
@@ -432,38 +398,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_vatican_relief
-		icon = GFX_focus_generic_field_hostpital
-		text_icon = LFR_imperial_roman_focus_style
-		x = 1
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
-		prerequisite = { focus = ita_lateran_accord }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_stability = 0.06
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ITA }
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_pop = 0.15 tooltip = monthly_population_tt }
-			add_tech_bonus = {
-				name = ita_vatican_relief
-				bonus = 1.0
-				uses = 1
-				category = support_tech
-			}
-		}
-	}
-
-	focus = {
 		id = ita_minculpop
 		icon = GFX_focus_generic_fascist_propaganda
 		text_icon = LFR_imperial_roman_focus_style
 		x = 4
 		y = 5
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = ita_man_of_providence focus = ita_air_desert_doctrine focus = ita_reformed_corporatism }
 		ai_will_do = {
@@ -487,24 +427,19 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 11
 		y = 5
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_man_of_providence focus = ita_air_desert_doctrine focus = ita_reformed_corporatism }
 		ai_will_do = {
 			factor = 12
 		}
 		completion_reward = {
-			add_political_power = 35
-			hidden_effect = {
-				set_country_flag = ita_larp_pillars_upgraded
-				add_to_variable = { ita_pillar_savoia = 15 }
-				add_to_variable = { ita_pillar_pnf = 15 }
-				add_to_variable = { ita_pillar_iri = 15 }
-				add_to_variable = { ita_pillar_comando = 15 }
-				add_to_variable = { ita_patronage_points = 30 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
-			custom_effect_tooltip = ita_larp_pillars_charter_tt
+			add_political_power = 50
+			ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_stability = 0.03 tooltip = stability_factor_tt }
+			add_to_variable = { ita_reg_war_support = 0.03 tooltip = war_support_factor_tt }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_buildings_speed = 0.03 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -514,16 +449,20 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 2
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_vatican_relief focus = ita_minculpop }
+		prerequisite = { focus = ita_lateran_accord focus = ita_minculpop }
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			army_experience = 25
 			add_ideas = ita_larp_dopolavoro_welfare
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_core_defence = 0.02 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { ita_mil_morale = 0.05 tooltip = ita_larp_morale_tt }
 		}
 	}
 
@@ -533,7 +472,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 4
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_minculpop }
 		ai_will_do = {
@@ -556,7 +495,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 6
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_minculpop }
 		mutually_exclusive = { focus = ita_battaglia_terra }
@@ -588,7 +527,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 8
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_minculpop }
 		mutually_exclusive = { focus = ita_battaglia_grano }
@@ -613,17 +552,20 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 10
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_minculpop }
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
+			add_stability = 0.05
 			army_experience = 25
 			add_ideas = ita_larp_gil_youth_corps
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_training_time = -0.08 tooltip = ita_larp_training_time_tt }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_infra_speed = 0.12 tooltip = ita_larp_infra_speed_tt }
 		}
 	}
 
@@ -633,7 +575,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 12
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_four_pillars_charter }
 		ai_will_do = {
@@ -641,35 +583,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 30
+			add_tech_bonus = {
+				name = ita_ovra_sim
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_garrison = -0.07 tooltip = ita_larp_garrison_tt }
 			add_to_variable = { ita_reg_res_dmg = -0.07 tooltip = resistance_damage_to_garrison_tt }
+			ita_larp_aeronautica_change_tt_effect = yes
+			add_to_variable = { ita_air_intercept = 0.05 tooltip = ita_larp_air_intercept_tt }
 			hidden_effect = { set_country_flag = ita_larp_sim_unlocked }
 			custom_effect_tooltip = ita_larp_roatta_sim_advisor_tt
-		}
-	}
-
-	focus = {
-		id = ita_monte_grappa
-		icon = GFX_focus_generic_mountain_fortification
-		text_icon = LFR_imperial_roman_focus_style
-		x = 3
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_dopolavoro }
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			add_war_support = 0.06
-			army_experience = 25
-			109 = {
-				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-			}
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_core_defence = 0.02 tooltip = army_core_defence_factor_tt }
-			add_to_variable = { ita_mil_morale = 0.05 tooltip = ita_larp_morale_tt }
 		}
 	}
 
@@ -679,7 +605,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 6
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_istituto_luce }
 		prerequisite = { focus = ita_battaglia_grano focus = ita_battaglia_terra }
@@ -702,66 +628,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_fascist_syndicates
-		icon = GFX_focus_generic_industry_2
-		text_icon = LFR_imperial_roman_focus_style
-		x = 8
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
-		prerequisite = { focus = ita_battaglia_grano focus = ita_battaglia_terra }
-		prerequisite = { focus = ita_opera_balilla }
-		ai_will_do = {
-			factor = 9
-		}
-		completion_reward = {
-			add_stability = 0.05
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_infra_speed = 0.12 tooltip = ita_larp_infra_speed_tt }
-			hidden_effect = {
-				add_to_variable = { ita_pillar_iri = 15 }
-				add_to_variable = { ita_patronage_points = 20 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
-		}
-	}
-
-	focus = {
-		id = ita_decipher_med
-		icon = GFX_focus_generic_cryptologic_bomb
-		text_icon = LFR_imperial_roman_focus_style
-		x = 10
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_ovra_sim }
-		ai_will_do = {
-			factor = 9
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ita_decipher_med
-				bonus = 1.0
-				uses = 2
-				category = electronics
-			}
-			add_decryption = { target = ENG amount = 30 }
-			add_decryption = { target = UAC amount = 30 }
-			add_decryption = { target = FRA amount = 25 }
-			ita_larp_aeronautica_change_tt_effect = yes
-			add_to_variable = { ita_air_intercept = 0.05 tooltip = ita_larp_air_intercept_tt }
-		}
-	}
-
-	focus = {
 		id = ita_anti_mafia
 		icon = GFX_focus_generic_court
 		text_icon = LFR_imperial_roman_focus_style
 		x = 5
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_monte_grappa }
+		prerequisite = { focus = ita_dopolavoro }
 		prerequisite = { focus = ita_carta_del_lavoro }
 		mutually_exclusive = { focus = ita_sicilian_compromise }
 		ai_will_do = {
@@ -790,7 +664,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 7
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_carta_del_lavoro }
 		mutually_exclusive = { focus = ita_anti_mafia }
@@ -819,21 +693,23 @@ focus_tree = {
 		icon = GFX_focus_ITA_the_social_republic_prevails
 		text_icon = LFR_imperial_roman_focus_style
 		x = 9
-		y = 8
-		cost = 28
+		y = 7
+		cost = 35
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
-		prerequisite = { focus = ita_fascist_syndicates }
-		prerequisite = { focus = ita_decipher_med }
+		prerequisite = { focus = ita_opera_balilla }
+		prerequisite = { focus = ita_ovra_sim }
 		ai_will_do = {
 			factor = 11
 		}
 		completion_reward = {
 			add_war_support = 0.08
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 45 producer = ITA }
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_war_support = 0.05 tooltip = war_support_factor_tt }
 			add_to_variable = { ita_reg_mob_speed = 0.12 tooltip = ita_larp_mob_speed_tt }
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_core_defence = 0.02 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -843,7 +719,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 7
 		y = 9
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_anti_mafia focus = ita_sicilian_compromise }
 		available = {
@@ -871,40 +747,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_all_roads_rome
-		icon = GFX_focus_generic_railroad
-		text_icon = LFR_imperial_roman_focus_style
-		x = 9
-		y = 9
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_believing_obeying }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			every_owned_state = {
-				limit = {
-					OR = { state = 106 state = 107 state = 108 state = 109 state = 110 state = 111 state = 114 state = 115 }
-				}
-				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-			}
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 45 producer = ITA }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_colosseum_triumph
 		icon = GFX_focus_ITA_greater_italy
 		text_icon = LFR_imperial_roman_focus_style
 		x = 9
 		y = 10
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = ita_roma_eur }
-		prerequisite = { focus = ita_all_roads_rome }
+		prerequisite = { focus = ita_believing_obeying }
 		available = {
 			OR = {
 				has_war = yes
@@ -920,11 +771,17 @@ focus_tree = {
 			country_event = { id = lfr_ita.5 days = 1 }
 			custom_effect_tooltip = lfr_ita_5_event_tt
 			add_political_power = 80
+			add_stability = 0.06
 			add_war_support = 0.08
 			army_experience = 50
+			ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_pp_factor = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { ita_reg_stability = 0.03 tooltip = stability_factor_tt }
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
 			add_to_variable = { ita_mil_attack = 0.03 tooltip = army_attack_factor_tt }
+			add_to_variable = { ita_mil_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { ita_mil_planning_speed = 0.05 tooltip = planning_speed_tt }
 		}
 	}
 
@@ -934,7 +791,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 1
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_palazzo_venezia }
 		ai_will_do = {
@@ -944,7 +801,6 @@ focus_tree = {
 			add_political_power = 55
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_pp_gain = 0.15 tooltip = political_power_gain_tt }
-			hidden_effect = { add_to_variable = { ita_patronage_points = 15 } }
 		}
 	}
 
@@ -954,7 +810,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 14
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_palazzo_chigi }
 		available = {
@@ -997,7 +853,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_palazzo_chigi }
 		mutually_exclusive = { focus = ita_rome_protocols }
@@ -1015,6 +871,8 @@ focus_tree = {
 				has_war_with = GER
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 18
 		}
@@ -1026,12 +884,16 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
+			116 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = ITA }
 			if = {
 				limit = { country_exists = GER NOT = { has_war_with = GER } }
 				add_opinion_modifier = { target = GER modifier = ita_larp_rome_berlin_axis_op }
 				GER = { add_opinion_modifier = { target = ITA modifier = ita_larp_rome_berlin_axis_op } }
 			}
-					ita_larp_regno_change_tt_effect = yes
+			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_war_support = 0.04 tooltip = war_support_factor_tt }
 			add_to_variable = { ita_reg_research = 0.03 tooltip = research_speed_factor_tt }
 			add_to_variable = { ita_reg_stability = -0.04 tooltip = stability_factor_tt }
@@ -1044,7 +906,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 18
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_palazzo_chigi }
 		mutually_exclusive = { focus = ita_rome_berlin_axis }
@@ -1107,6 +969,8 @@ focus_tree = {
 			controls_state = 423
 			controls_state = 424
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 18
 		}
@@ -1143,7 +1007,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 12
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_ctv_spain }
 		ai_will_do = {
@@ -1158,9 +1022,15 @@ focus_tree = {
 				category = cas_bomber
 				category = light_fighter
 			}
+			117 = {
+				add_resource = { type = tungsten amount = 40 }
+				add_resource = { type = steel amount = 40 }
+			}
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_cas = 0.04 tooltip = air_cas_efficiency_tt }
 			add_to_variable = { ita_air_ace = 0.10 tooltip = air_ace_generation_chance_factor_tt }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -1170,7 +1040,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 14
 		y = 3
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_rome_berlin_axis }
 		available = {
@@ -1190,6 +1060,8 @@ focus_tree = {
 				has_war_with = GER
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 18
 		}
@@ -1197,6 +1069,7 @@ focus_tree = {
 			country_event = { id = lfr_ita.7 days = 1 }
 			custom_effect_tooltip = lfr_ita_7_event_tt
 			add_political_power = 35
+			add_war_support = 0.05
 			107 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
@@ -1210,33 +1083,9 @@ focus_tree = {
 				add_opinion_modifier = { target = GER modifier = ita_larp_pact_of_steel_op }
 				GER = { add_opinion_modifier = { target = ITA modifier = ita_larp_pact_of_steel_op } }
 			}
-		}
-	}
-
-	focus = {
-		id = ita_brenner_accord
-		icon = GFX_focus_generic_railroad
-		text_icon = LFR_imperial_roman_focus_style
-		x = 16
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_rome_berlin_axis focus = ita_rome_protocols }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			116 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-			}
-			291 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-			}
-			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = ITA }
+			ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_research = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { ita_reg_war_support = 0.03 tooltip = war_support_factor_tt }
 		}
 	}
 
@@ -1246,7 +1095,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 18
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_rome_protocols }
 		ai_will_do = {
@@ -1260,6 +1109,12 @@ focus_tree = {
 				add_resource = { type = oil amount = 60 }
 				add_resource = { type = aluminium amount = 60 }
 			}
+			115 = { add_resource = { type = chromium amount = 60 } }
+			if = {
+				limit = { country_exists = BUL NOT = { has_war_with = BUL } }
+				add_opinion_modifier = { target = BUL modifier = ita_larp_balkan_accord_op }
+				BUL = { add_opinion_modifier = { target = ITA modifier = ita_larp_balkan_accord_op } }
+			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
 			add_to_variable = { ita_eco_fuel_gain = 0.08 tooltip = ita_larp_fuel_gain_tt }
@@ -1272,7 +1127,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 20
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_albanian_protectorate }
 		ai_will_do = {
@@ -1300,7 +1155,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 22
 		y = 3
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = ita_albanian_protectorate }
 		ai_will_do = {
@@ -1317,34 +1172,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_iberian_mineral_pact
-		icon = GFX_focus_generic_steel
-		text_icon = LFR_imperial_roman_focus_style
-		x = 12
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_aviazione_legionaria }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			117 = {
-				add_resource = { type = tungsten amount = 40 }
-				add_resource = { type = steel amount = 40 }
-			}
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_german_tech_mission
 		icon = GFX_focus_generic_license_production
 		text_icon = LFR_imperial_roman_focus_style
 		x = 14
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_pact_of_steel }
 		available = {
@@ -1372,33 +1205,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_axis_propaganda_ex
-		icon = GFX_focus_generic_fascist_propaganda
-		text_icon = LFR_imperial_roman_focus_style
-		x = 16
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_pact_of_steel }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_political_power = 30
-			add_war_support = 0.06
-			ita_larp_regno_change_tt_effect = yes
-			add_to_variable = { ita_reg_research = 0.02 tooltip = research_speed_factor_tt }
-			add_to_variable = { ita_reg_war_support = 0.03 tooltip = war_support_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_joint_med_staff
 		icon = GFX_focus_generic_military_mission
 		text_icon = LFR_imperial_roman_focus_style
 		x = 18
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_danube_oil_accord }
 		available = {
@@ -1423,35 +1235,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_bulgarian_accord
-		icon = GFX_focus_generic_balkan_diplomacy
-		text_icon = LFR_imperial_roman_focus_style
-		x = 20
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_danube_oil_accord focus = ita_tirana_bases }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_political_power = 20
-			115 = { add_resource = { type = chromium amount = 60 } }
-			if = {
-				limit = { country_exists = BUL NOT = { has_war_with = BUL } }
-				add_opinion_modifier = { target = BUL modifier = ita_larp_balkan_accord_op }
-				BUL = { add_opinion_modifier = { target = ITA modifier = ita_larp_balkan_accord_op } }
-			}
-		}
-	}
-
-	focus = {
 		id = ita_trieste_free_port
 		icon = GFX_focus_generic_industry_3
 		text_icon = LFR_imperial_roman_focus_style
 		x = 22
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_tirana_bases focus = ita_adriatic_claims }
 		ai_will_do = {
@@ -1472,9 +1261,9 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 13
 		y = 5
-		cost = 7
+		cost = 14
 		search_filters = { FOCUS_FILTER_ANNEXATION }
-		prerequisite = { focus = ita_iberian_mineral_pact focus = ita_german_tech_mission }
+		prerequisite = { focus = ita_aviazione_legionaria focus = ita_german_tech_mission }
 		available = {
 			OR = {
 				AND = {
@@ -1495,6 +1284,8 @@ focus_tree = {
 				NOT = { country_exists = FRA }
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -1520,9 +1311,9 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 18
 		y = 5
-		cost = 7
+		cost = 14
 		search_filters = { FOCUS_FILTER_ANNEXATION }
-		prerequisite = { focus = ita_axis_propaganda_ex focus = ita_joint_med_staff focus = ita_bulgarian_accord }
+		prerequisite = { focus = ita_pact_of_steel focus = ita_joint_med_staff focus = ita_tirana_bases }
 		available = {
 			OR = {
 				GER = { has_completed_focus = GER_balkan_directive }
@@ -1541,6 +1332,8 @@ focus_tree = {
 				controls_state = 128
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 12
 		}
@@ -1562,9 +1355,9 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 21
 		y = 5
-		cost = 7
+		cost = 14
 		search_filters = { FOCUS_FILTER_ANNEXATION }
-		prerequisite = { focus = ita_bulgarian_accord focus = ita_trieste_free_port }
+		prerequisite = { focus = ita_danube_oil_accord focus = ita_tirana_bases focus = ita_trieste_free_port }
 		available = {
 			OR = {
 				GER = { has_completed_focus = GER_balkan_directive }
@@ -1584,6 +1377,8 @@ focus_tree = {
 				controls_state = 12
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 12
 		}
@@ -1605,7 +1400,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 14
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_alpine_front_france }
 		available = {
@@ -1618,10 +1413,6 @@ focus_tree = {
 				date > 1941.1.1
 			}
 		}
-		bypass = {
-			controls_state = 118
-			controls_state = 36
-		}
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		ai_will_do = {
@@ -1632,7 +1423,7 @@ focus_tree = {
 			add_state_claim = 36
 			add_state_claim = 561
 			if = {
-				limit = { controls_state = 118 }
+				limit = { 118 = { is_controlled_by_ROOT_or_ally = yes } }
 				118 = { add_building_construction = { type = air_base level = 3 instant_build = yes } }
 			}
 			if = {
@@ -1655,7 +1446,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_balkan_ultimatum }
 		mutually_exclusive = { focus = ita_croatian_client }
@@ -1678,7 +1469,10 @@ focus_tree = {
 			custom_effect_tooltip = lfr_ita_10_event_tt
 			every_controlled_state = {
 				limit = { OR = { state = 128 state = 133 state = 434 state = 141 } }
-				add_compliance = 20
+				if = {
+					limit = { has_resistance = yes }
+					add_compliance = 20
+				}
 				add_dynamic_modifier = { modifier = ita_larp_italianisation_state }
 			}
 			131 = {
@@ -1698,7 +1492,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 18
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_balkan_ultimatum }
 		mutually_exclusive = { focus = ita_dalmatian_governorate }
@@ -1734,7 +1528,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 20
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_war_with_greece }
 		available = {
@@ -1760,49 +1554,28 @@ focus_tree = {
 				add_resource = { type = chromium amount = 100 }
 				add_resource = { type = aluminium amount = 80 }
 			}
-			if = {
-				limit = { controls_state = 28 }
-				28 = { add_building_construction = { type = air_base level = 4 instant_build = yes } }
+			131 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 2 instant_build = yes }
 			}
-			hidden_effect = { ita_larp_update_mare_nostrum_anchors_effect = yes }
-		}
-	}
-
-	focus = {
-		id = ita_aegean_bulwark
-		icon = GFX_focus_generic_air_defense
-		text_icon = LFR_imperial_roman_focus_style
-		x = 22
-		y = 6
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_war_with_greece }
-		available = {
-			OR = {
-				has_war = yes
-				GRE = { has_capitulated = yes }
-				53 = { is_controlled_by_ROOT_or_ally = yes }
-				date > 1940.6.1
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
 			147 = {
-				add_building_construction = { type = air_base level = 4 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+				add_building_construction = { type = air_base level = 3 instant_build = yes }
 				add_building_construction = { type = radar_station level = 2 instant_build = yes }
 			}
 			if = {
-				limit = { controls_state = 53 }
+				limit = { 28 = { is_controlled_by_ROOT_or_ally = yes } }
+				28 = { add_building_construction = { type = air_base level = 4 instant_build = yes } }
+			}
+			if = {
+				limit = { 53 = { is_controlled_by_ROOT_or_ally = yes } }
 				53 = {
 					add_building_construction = { type = air_base level = 4 instant_build = yes }
 					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 				}
 			}
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_resources = 0.06 tooltip = local_resources_factor_tt }
+			hidden_effect = { ita_larp_update_mare_nostrum_anchors_effect = yes }
 		}
 	}
 
@@ -1812,7 +1585,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_demand_tunisia focus = ita_dalmatian_governorate focus = ita_croatian_client }
 		available = {
@@ -1839,36 +1612,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_balkan_resources
-		icon = GFX_focus_generic_resource_extraction
-		text_icon = LFR_imperial_roman_focus_style
-		x = 20
-		y = 7
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_triumph_greece }
-		prerequisite = { focus = ita_aegean_bulwark }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			131 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = steel_refinery level = 2 instant_build = yes }
-			}
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_resources = 0.06 tooltip = local_resources_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_greater_italy
 		icon = GFX_focus_ITA_greater_italy
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 8
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_italianisation_policy }
 		mutually_exclusive = { focus = ita_mare_nostrum_order }
@@ -1900,9 +1649,9 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 18
 		y = 8
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = ita_italianisation_policy focus = ita_balkan_resources }
+		prerequisite = { focus = ita_italianisation_policy focus = ita_triumph_greece }
 		mutually_exclusive = { focus = ita_greater_italy }
 		available = {
 			OR = {
@@ -1940,7 +1689,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 16
 		y = 9
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_greater_italy focus = ita_mare_nostrum_order }
 		ai_will_do = {
@@ -1960,7 +1709,7 @@ focus_tree = {
 		text_icon = LFR_imperial_roman_focus_style
 		x = 13
 		y = 10
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_imperial_auxiliaries }
 		available = {
@@ -1986,47 +1735,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_four_pillars_harmony
-		icon = GFX_focus_ITA_italian_hegemony
-		text_icon = LFR_keystone_focus_style
-		x = 11
-		y = 11
-		cost = 21
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = ita_colosseum_triumph focus = ita_by_blood_alone }
-		available = {
-			OR = {
-				has_war = yes
-				date > 1941.6.1
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 16
-		}
-		completion_reward = {
-			add_political_power = 55
-			add_stability = 0.06
-			add_war_support = 0.06
-			hidden_effect = {
-				set_variable = { ita_pillar_savoia = 100 }
-				set_variable = { ita_pillar_pnf = 100 }
-				set_variable = { ita_pillar_iri = 100 }
-				set_variable = { ita_pillar_comando = 100 }
-				ita_larp_recompute_four_pillars_effect = yes
-			}
-			custom_effect_tooltip = ita_larp_pillars_harmony_tt
-		}
-	}
-
-	focus = {
 		id = ita_denounce_sanctions
 		icon = GFX_focus_generic_industry_1
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 0
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 20
@@ -2044,31 +1758,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_quota_90_review
-		icon = GFX_focus_generic_monetary_union
-		text_icon = LFR_industry_focus_style
-		x = 26
-		y = 2
-		cost = 14
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_deregulate_triangle }
-		ai_will_do = {
-			factor = 16
-		}
-		completion_reward = {
-			add_political_power = 30
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_iri_permanent
 		icon = GFX_focus_ITA_northern_industry
 		text_icon = LFR_industry_focus_style
 		x = 32
 		y = 1
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_denounce_sanctions }
 		mutually_exclusive = { focus = ita_deregulate_triangle }
@@ -2118,7 +1813,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 28
 		y = 1
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_denounce_sanctions }
 		mutually_exclusive = { focus = ita_iri_permanent }
@@ -2126,6 +1821,7 @@ focus_tree = {
 			factor = 14
 		}
 		completion_reward = {
+			add_political_power = 30
 			106 = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
@@ -2139,7 +1835,7 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_consumer_goods = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ita_eco_consumer_goods = -0.04 tooltip = consumer_goods_factor_tt }
 			add_to_variable = { ita_eco_civ_speed = 0.05 tooltip = ita_larp_civ_speed_tt }
 			add_to_variable = { ita_eco_trade_law_cost = -0.50 tooltip = ita_larp_trade_law_cost_tt }
 			add_to_variable = { ita_eco_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
@@ -2160,7 +1856,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_iri_permanent }
 		ai_will_do = {
@@ -2178,10 +1874,10 @@ focus_tree = {
 		icon = GFX_focus_ITA_devaluate_the_lire
 		text_icon = LFR_industry_focus_style
 		x = 24
-		y = 3
-		cost = 21
+		y = 2
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
-		prerequisite = { focus = ita_quota_90_review }
+		prerequisite = { focus = ita_deregulate_triangle }
 		ai_will_do = {
 			factor = 20
 		}
@@ -2191,29 +1887,19 @@ focus_tree = {
 				remove_ideas = ita_larp_quota_90_lira
 			}
 			add_stability = 0.06
+			108 = { add_extra_state_shared_building_slots = 2 }
+			109 = { add_extra_state_shared_building_slots = 2 }
+			110 = { add_extra_state_shared_building_slots = 2 }
 			111 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
-		}
-	}
-
-	focus = {
-		id = ita_banking_law_1936
-		icon = GFX_focus_generic_economic_recovery
-		text_icon = LFR_industry_focus_style
-		x = 26
-		y = 3
-		cost = 14
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_quota_90_review }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			108 = { add_extra_state_shared_building_slots = 2 }
-			109 = { add_extra_state_shared_building_slots = 2 }
-			110 = { add_extra_state_shared_building_slots = 2 }
+			every_owned_state = {
+				limit = { OR = { state = 106 state = 107 state = 108 state = 109 state = 110 state = 111 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_infra_speed = 0.10 tooltip = ita_larp_infra_speed_tt }
 		}
 	}
 
@@ -2223,9 +1909,9 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 28
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_quota_90_review }
+		prerequisite = { focus = ita_deregulate_triangle }
 		ai_will_do = {
 			factor = 12
 		}
@@ -2233,11 +1919,16 @@ focus_tree = {
 			107 = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_resource = { type = rubber amount = 16 }
+			}
+			115 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_consumer_goods = -0.01 tooltip = consumer_goods_factor_tt }
-					107 = { add_resource = { type = rubber amount = 16 } }
 			add_to_variable = { ita_eco_synth_speed = 0.04 tooltip = ita_larp_synth_speed_tt }
+			add_to_variable = { ita_eco_pop = 0.12 tooltip = monthly_population_tt }
 		}
 	}
 
@@ -2247,7 +1938,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 31
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_iri_permanent }
 		ai_will_do = {
@@ -2278,7 +1969,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 29
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_deregulate_triangle }
 		ai_will_do = {
@@ -2309,7 +2000,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_autarchia_mineral }
 		ai_will_do = {
@@ -2352,7 +2043,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 36
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_autarchia_mineral }
 		ai_will_do = {
@@ -2374,36 +2065,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_autostrade_network
-		icon = GFX_focus_generic_truck
-		text_icon = LFR_industry_focus_style
-		x = 24
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_devaluate_lira }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			every_owned_state = {
-				limit = { OR = { state = 106 state = 107 state = 108 state = 109 state = 110 state = 111 } }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-			}
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_infra_speed = 0.10 tooltip = ita_larp_infra_speed_tt }
-		}
-	}
-
-	focus = {
 		id = ita_ferrovie_stato
 		icon = GFX_focus_generic_railroad
 		text_icon = LFR_industry_focus_style
 		x = 26
-		y = 4
-		cost = 21
+		y = 2
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_banking_law_1936 }
+		prerequisite = { focus = ita_deregulate_triangle }
 		ai_will_do = {
 			factor = 10
 		}
@@ -2430,38 +2099,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_apulian_aqueduct
-		icon = GFX_focus_generic_hydroelectric_energy
-		text_icon = LFR_industry_focus_style
-		x = 28
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		prerequisite = { focus = ita_snia_viscosa }
-		ai_will_do = {
-			factor = 9
-		}
-		completion_reward = {
-			115 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			9 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_pop = 0.12 tooltip = monthly_population_tt }
-		}
-	}
-
-	focus = {
 		id = ita_fiat_ansaldo_reform
 		icon = GFX_focus_ITA_fiat_ansaldo_duopoly
 		text_icon = LFR_industry_focus_style
 		x = 32
 		y = 3
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_industrial_triangle }
 		ai_will_do = {
@@ -2491,7 +2134,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 3
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_mezzogiorno_drive }
 		ai_will_do = {
@@ -2518,7 +2161,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_terni_steelworks }
 		ai_will_do = {
@@ -2537,6 +2180,12 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = energy_infrastructure level = 2 instant_build = yes }
 			}
+			117 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 100 }
+				add_resource = { type = tungsten amount = 60 }
+			}
 		}
 	}
 
@@ -2546,7 +2195,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 36
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_montecatini_alum }
 		ai_will_do = {
@@ -2568,36 +2217,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_foggia_granaries
-		icon = GFX_focus_generic_supply_line
-		text_icon = LFR_industry_focus_style
-		x = 24
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_autostrade_network }
-		ai_will_do = {
-			factor = 9
-		}
-		completion_reward = {
-			115 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_brescia_arsenals
 		icon = GFX_focus_generic_reorient_production
 		text_icon = LFR_industry_focus_style
 		x = 26
-		y = 5
-		cost = 21
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_autostrade_network }
+		prerequisite = { focus = ita_devaluate_lira }
 		prerequisite = { focus = ita_ferrovie_stato }
 		ai_will_do = {
 			factor = 14
@@ -2607,9 +2234,15 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
+			115 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = ITA }
 			mio:ita_larp_beretta_org = { add_mio_funds = 1000 }
 			mio:ita_larp_breda_org = { add_mio_funds = 1000 }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
 		}
 	}
 
@@ -2618,11 +2251,11 @@ focus_tree = {
 		icon = GFX_goal_generic_fortify_city
 		text_icon = LFR_industry_focus_style
 		x = 28
-		y = 5
-		cost = 21
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_ferrovie_stato }
-		prerequisite = { focus = ita_apulian_aqueduct }
+		prerequisite = { focus = ita_snia_viscosa }
 		ai_will_do = {
 			factor = 10
 		}
@@ -2657,7 +2290,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 31
 		y = 4
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_break_duopoly focus = ita_fiat_ansaldo_reform }
 		ai_will_do = {
@@ -2679,40 +2312,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_sardinian_mines
-		icon = GFX_focus_generic_steel
-		text_icon = LFR_industry_focus_style
-		x = 34
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_edison_alpine_dams }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			117 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				add_resource = { type = steel amount = 100 }
-				add_resource = { type = tungsten amount = 60 }
-			}
-			506 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
 		id = ita_pirelli_rubber
 		icon = GFX_focus_generic_rubber
 		text_icon = LFR_industry_focus_style
 		x = 36
 		y = 5
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_edison_alpine_dams }
 		prerequisite = { focus = ita_anic_synthetic_oil }
@@ -2740,10 +2345,9 @@ focus_tree = {
 		icon = GFX_focus_ITA_redirect_alfa_romeo_production
 		text_icon = LFR_industry_focus_style
 		x = 25
-		y = 6
-		cost = 21
+		y = 5
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_foggia_granaries }
 		prerequisite = { focus = ita_brescia_arsenals }
 		ai_will_do = {
 			factor = 14
@@ -2768,7 +2372,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 27
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_italcementi_works }
 		ai_will_do = {
@@ -2804,7 +2408,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 5
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_fabbriguerra }
 		ai_will_do = {
@@ -2834,7 +2438,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 32
 		y = 5
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_fabbriguerra }
 		ai_will_do = {
@@ -2860,9 +2464,8 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_sardinian_mines }
 		prerequisite = { focus = ita_pirelli_rubber }
 		ai_will_do = {
 			factor = 11
@@ -2885,7 +2488,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 36
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_pirelli_rubber }
 		ai_will_do = {
@@ -2922,40 +2525,21 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_alfa_romeo_plants focus = ita_ducati_electronics }
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
-			ita_larp_regno_change_tt_effect = yes
-			add_to_variable = { ita_reg_research = 0.05 tooltip = research_speed_factor_tt }
-			add_tech_bonus = { name = ita_national_universities bonus = 1.0 uses = 1 category = electronics }
-			add_tech_bonus = { name = ita_national_universities bonus = 1.0 uses = 1 category = industry }
-		}
-	}
-
-	focus = {
-		id = ita_trieste_polytechnic
-		icon = GFX_focus_research2
-		text_icon = LFR_industry_focus_style
-		x = 29
-		y = 6
-		cost = 21
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_finsider_steel }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
 			131 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			ita_larp_regno_change_tt_effect = yes
-			add_to_variable = { ita_reg_research = 0.03 tooltip = research_speed_factor_tt }
-			add_tech_bonus = { name = ita_trieste_polytechnic bonus = 1.0 uses = 1 category = industry }
+			add_to_variable = { ita_reg_research = 0.07 tooltip = research_speed_factor_tt }
+			add_tech_bonus = { name = ita_national_universities bonus = 1.0 uses = 1 category = electronics }
+			add_tech_bonus = { name = ita_national_universities bonus = 1.0 uses = 1 category = industry }
 		}
 	}
 
@@ -2965,7 +2549,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 31
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_finsider_steel }
 		prerequisite = { focus = ita_lancia_om_trucks }
@@ -3002,7 +2586,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 33
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_lancia_om_trucks focus = ita_azienda_carboni }
 		ai_will_do = {
@@ -3010,8 +2594,8 @@ focus_tree = {
 		}
 		completion_reward = {
 			107 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
 			507 = {
 				add_extra_state_shared_building_slots = 2
@@ -3019,6 +2603,8 @@ focus_tree = {
 			}
 			mio:ita_larp_breda_org = { add_mio_funds = 1200 }
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = ITA }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_eff_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
 
@@ -3028,7 +2614,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 36
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_azienda_carboni }
 		prerequisite = { focus = ita_agip_refineries }
@@ -3051,9 +2637,9 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 28
 		y = 8
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_national_universities focus = ita_trieste_polytechnic }
+		prerequisite = { focus = ita_national_universities focus = ita_finsider_steel }
 		ai_will_do = {
 			factor = 20
 		}
@@ -3084,7 +2670,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 29
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_economia_armata }
 		mutually_exclusive = { focus = ita_craftsman_precision }
@@ -3113,7 +2699,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 31
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_economia_armata }
 		mutually_exclusive = { focus = ita_mass_standardization }
@@ -3127,48 +2713,6 @@ focus_tree = {
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
 					add_to_variable = { ita_eco_eff_gain = -0.04 tooltip = production_factory_efficiency_gain_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_metric_tooling
-		icon = GFX_focus_generic_industry_3
-		text_icon = LFR_industry_focus_style
-		x = 34
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_breda_foundries }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			107 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_eff_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_civil_mobilization
-		icon = GFX_focus_generic_women_in_military
-		text_icon = LFR_industry_focus_style
-		x = 36
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_synthetic_autarky }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			111 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
 		}
 	}
 
@@ -3212,7 +2756,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 29
 		y = 9
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_cnr_council }
 		ai_will_do = {
@@ -3232,7 +2776,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 8
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_mass_standardization focus = ita_craftsman_precision }
 		ai_will_do = {
@@ -3259,10 +2803,10 @@ focus_tree = {
 		icon = GFX_focus_ITA_northern_industry
 		text_icon = LFR_industry_focus_style
 		x = 34
-		y = 9
-		cost = 21
+		y = 8
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_metric_tooling focus = ita_civil_mobilization }
+		prerequisite = { focus = ita_breda_foundries focus = ita_synthetic_autarky }
 		ai_will_do = {
 			factor = 15
 		}
@@ -3277,6 +2821,10 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			111 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -3348,8 +2896,8 @@ focus_tree = {
 		icon = GFX_focus_generic_industrial_experts
 		text_icon = LFR_industry_focus_style
 		x = 35
-		y = 10
-		cost = 21
+		y = 9
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_po_valley_grid }
 		available = {
@@ -3403,10 +2951,19 @@ focus_tree = {
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
+			107 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+			108 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
 			114 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
 			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_eff_cap = 0.03 tooltip = production_factory_max_efficiency_factor_tt }
@@ -3415,29 +2972,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_hydro_supergrid
-		icon = GFX_focus_generic_electrification
-		text_icon = LFR_keystone_focus_style
-		x = 31
-		y = 12
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_arsenal_of_med }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			107 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
-			108 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
-			114 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
 		id = ita_atomic_rome
 		icon = GFX_focus_wonderweapons
 		text_icon = LFR_keystone_focus_style
-		x = 33
+		x = 32
 		y = 12
 		cost = 35
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -3461,7 +2999,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 0
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 20
@@ -3480,7 +3018,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 40
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_old_guard_school }
 		ai_will_do = {
@@ -3491,10 +3029,11 @@ focus_tree = {
 			add_command_power = 30
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_cp_gain = 0.10 tooltip = command_power_gain_mult_tt }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_planning_speed = 0.04 tooltip = planning_speed_tt }
+			add_to_variable = { ita_mil_org = 0.03 tooltip = army_org_factor_tt }
 			hidden_effect = {
 				set_country_flag = ita_larp_cavallero_chief_unlocked
-				add_to_variable = { ita_pillar_comando = 15 }
-				ita_larp_recompute_four_pillars_effect = yes
 			}
 			custom_effect_tooltip = ita_larp_cavallero_advisor_tt
 		}
@@ -3506,7 +3045,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 46
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_old_guard_school focus = ita_riforma_gentile }
 		ai_will_do = {
@@ -3524,7 +3063,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 54
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_riforma_gentile focus = ita_rapid_war_school }
 		ai_will_do = {
@@ -3543,7 +3082,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 58
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_rapid_war_school }
 		mutually_exclusive = { focus = ita_artillery_directorate }
@@ -3563,7 +3102,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 62
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_rapid_war_school }
 		mutually_exclusive = { focus = ita_celere_mechanization }
@@ -3574,29 +3113,14 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 200 producer = ITA }
 			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 100 producer = ITA }
 			add_tech_bonus = { name = ita_artillery_directorate bonus = 1.0 uses = 1 category = artillery }
-					ita_larp_esercito_change_tt_effect = yes
+			every_owned_state = {
+				limit = { OR = { state = 106 state = 116 state = 291 state = 508 } }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+			}
+			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
 			add_to_variable = { ita_mil_defence = 0.04 tooltip = army_defence_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_modena_academy
-		icon = GFX_focus_generic_military_academy
-		text_icon = LFR_army_focus_style
-		x = 38
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_comando_supremo }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			army_experience = 25
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_planning_speed = 0.04 tooltip = planning_speed_tt }
-			add_to_variable = { ita_mil_org = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { ita_mil_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
 		}
 	}
 
@@ -3606,7 +3130,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 40
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_supremo }
 		mutually_exclusive = { focus = ita_ternary_divisions }
@@ -3628,7 +3152,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 42
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_supremo }
 		mutually_exclusive = { focus = ita_pariani_binary }
@@ -3650,17 +3174,17 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 44
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_infantry_rearmament }
 		ai_will_do = {
 			factor = 13
 		}
 		completion_reward = {
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = ITA }
-			mio:ita_larp_beretta_org = { add_mio_funds = 1000 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 4500 producer = ITA }
+			mio:ita_larp_beretta_org = { add_mio_funds = 1800 }
 			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { ita_mil_inf_attack = 0.07 tooltip = army_infantry_attack_factor_tt }
 		}
 	}
 
@@ -3670,7 +3194,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 46
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_infantry_rearmament }
 		ai_will_do = {
@@ -3690,7 +3214,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_riforma_gentile }
 		ai_will_do = {
@@ -3701,6 +3225,8 @@ focus_tree = {
 			ita_larp_spawn_blackshirt_legion = yes
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_conscription = 0.01 tooltip = conscription_tt }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3710,7 +3236,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 48
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_infantry_rearmament }
 		ai_will_do = {
@@ -3731,7 +3257,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_elite_corps_charter }
 		ai_will_do = {
@@ -3752,7 +3278,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 54
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_elite_corps_charter }
 		ai_will_do = {
@@ -3772,7 +3298,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 56
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_celere_mechanization }
 		ai_will_do = {
@@ -3791,7 +3317,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 58
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_celere_mechanization }
 		available = {
@@ -3817,7 +3343,16 @@ focus_tree = {
 				uses = 1
 				technology = ita_medium_tank_m13_40_chassis_technology
 			}
+			add_tech_bonus = {
+				name = ita_m13_40_program
+				bonus = 1.5
+				uses = 2
+				technology = ita_m13_turret_refit_technology
+				technology = ita_m13_armor_refit_technology
+				technology = ita_medium_tank_m15_42_chassis_technology
+			}
 			lfr_ita_spawn_m13_ariete_variant = yes
+			lfr_ita_spawn_m15_centauro_variant = yes
 		}
 	}
 
@@ -3827,7 +3362,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 60
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_celere_mechanization }
 		ai_will_do = {
@@ -3848,7 +3383,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 62
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_artillery_directorate }
 		ai_will_do = {
@@ -3866,54 +3401,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_vallo_alpino
-		icon = GFX_goal_generic_fortify_city
-		text_icon = LFR_army_focus_style
-		x = 64
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_artillery_directorate }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			every_owned_state = {
-				limit = { OR = { state = 106 state = 116 state = 291 state = 508 } }
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-			}
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_radio_command
-		icon = GFX_focus_generic_radio_communication
-		text_icon = LFR_army_focus_style
-		x = 38
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_modena_academy }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = ITA }
-			add_tech_bonus = { name = ita_radio_command bonus = 1.0 uses = 1 category = support_tech }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_reinforce = 0.03 tooltip = ita_larp_reinforce_tt }
-		}
-	}
-
-	focus = {
 		id = ita_staff_integration
 		icon = GFX_focus_generic_army_doctrines_2
 		text_icon = LFR_army_focus_style
 		x = 41
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_pariani_binary focus = ita_ternary_divisions }
 		ai_will_do = {
@@ -3922,69 +3415,13 @@ focus_tree = {
 		completion_reward = {
 			add_command_power = 25
 			army_experience = 25
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 250 producer = ITA }
+			add_tech_bonus = { name = ita_staff_integration bonus = 1.0 uses = 1 category = support_tech }
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_max_planning = 0.05 tooltip = ita_larp_max_planning_tt }
+			add_to_variable = { ita_mil_reinforce = 0.03 tooltip = ita_larp_reinforce_tt }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_cas_present = 0.06 tooltip = ita_larp_cas_present_tt }
-		}
-	}
-
-	focus = {
-		id = ita_armaguerra_rifles
-		icon = GFX_goal_generic_small_arms
-		text_icon = LFR_army_focus_style
-		x = 44
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_beretta_mab38 }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = ITA }
-			mio:ita_larp_beretta_org = { add_mio_funds = 800 }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_inf_attack = 0.03 tooltip = army_infantry_attack_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_arditi_tradition
-		icon = GFX_focus_ITA_banda_carita
-		text_icon = LFR_army_focus_style
-		x = 46
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_breda_support }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			army_experience = 25
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_battaglioni_m
-		icon = GFX_focus_ITA_battaglioni_m
-		text_icon = LFR_army_focus_style
-		x = 50
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_blackshirt_legions }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			ita_larp_spawn_blackshirt_legion = yes
-			ita_larp_spawn_blackshirt_legion = yes
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -3994,7 +3431,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 48
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_alpini_corps }
 		ai_will_do = {
@@ -4013,7 +3450,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_bersaglieri_primacy }
 		ai_will_do = {
@@ -4033,7 +3470,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 54
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_folgore_school }
 		ai_will_do = {
@@ -4055,7 +3492,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 56
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_autoblinda_recon }
 		available = {
@@ -4077,40 +3514,15 @@ focus_tree = {
 				uses = 1
 				technology = ita_light_tank_sahariano_chassis_technology
 			}
-			add_equipment_to_stockpile = { type = light_tank_l6_40_chassis amount = 100 producer = ITA }
+			if = {
+				limit = { has_tech = ita_light_tank_l6_40_chassis_technology }
+				add_equipment_to_stockpile = { type = light_tank_l6_40_chassis amount = 100 producer = ITA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = light_tank_l3_33_chassis amount = 100 producer = ITA }
+			}
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_armor_speed = 0.05 tooltip = ita_larp_armor_speed_tt }
-		}
-	}
-
-	focus = {
-		id = ita_m13_refit_lines
-		icon = GFX_focus_generic_tank_assembly
-		text_icon = LFR_army_focus_style
-		x = 58
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_m13_40_program }
-		available = {
-			OR = {
-				date > 1939.1.1
-				has_tech = ita_medium_tank_m13_40_chassis_technology
-			}
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ita_m13_refit_lines
-				bonus = 1.5
-				uses = 2
-				technology = ita_m13_turret_refit_technology
-				technology = ita_m13_armor_refit_technology
-				technology = ita_medium_tank_m15_42_chassis_technology
-			}
-			lfr_ita_spawn_m15_centauro_variant = yes
 		}
 	}
 
@@ -4120,7 +3532,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 60
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_m13_40_program }
 		prerequisite = { focus = ita_semovente_concept }
@@ -4143,7 +3555,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 62
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_oto_howitzers }
 		ai_will_do = {
@@ -4151,27 +3563,9 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 140 producer = ITA }
-			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = ITA }
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 280 producer = ITA }
 			add_tech_bonus = { name = ita_cannone_90_53 bonus = 1.0 uses = 2 category = cat_anti_tank }
-		}
-	}
-
-	focus = {
-		id = ita_combat_engineers
-		icon = GFX_goal_generic_construction2
-		text_icon = LFR_army_focus_style
-		x = 64
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_vallo_alpino }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ITA }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			add_tech_bonus = { name = ita_cannone_90_53 bonus = 1.0 uses = 1 category = artillery }
 		}
 	}
 
@@ -4181,7 +3575,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 44
 		y = 1
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_regio_esercito }
 		mutually_exclusive = { focus = ita_riforma_gentile focus = ita_rapid_war_school }
@@ -4212,7 +3606,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 1
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_regio_esercito }
 		mutually_exclusive = { focus = ita_old_guard_school focus = ita_rapid_war_school }
@@ -4247,7 +3641,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 58
 		y = 1
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_regio_esercito }
 		mutually_exclusive = { focus = ita_old_guard_school focus = ita_riforma_gentile }
@@ -4278,20 +3672,22 @@ focus_tree = {
 		id = ita_arditi_assault_corps
 		icon = GFX_focus_ITA_banda_carita
 		text_icon = LFR_army_focus_style
-		x = 46
-		y = 5
-		cost = 28
+		x = 45
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_armaguerra_rifles }
-		prerequisite = { focus = ita_arditi_tradition }
+		prerequisite = { focus = ita_beretta_mab38 }
+		prerequisite = { focus = ita_breda_support }
 		ai_will_do = {
 			factor = 13
 		}
 		completion_reward = {
+			army_experience = 25
 			add_equipment_to_stockpile = { type = special_forces_equipment amount = 1500 producer = ITA }
 			ita_larp_spawn_folgore_division = yes
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_sf_attack = 0.04 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { ita_mil_breakthrough = 0.02 tooltip = breakthrough_factor_tt }
 		}
 	}
 
@@ -4300,18 +3696,20 @@ focus_tree = {
 		icon = GFX_focus_ITA_decima_flottiglia_mas
 		text_icon = LFR_army_focus_style
 		x = 50
-		y = 4
-		cost = 21
+		y = 3
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_battaglioni_m }
+		prerequisite = { focus = ita_blackshirt_legions }
 		ai_will_do = {
 			factor = 12
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = { type = special_forces_equipment amount = 1200 producer = ITA }
 			ita_larp_spawn_folgore_division = yes
+			ita_larp_spawn_bersaglieri_division = yes
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_sf_cap = 0.04 tooltip = special_forces_cap_tt }
+			add_to_variable = { ita_mil_speed = 0.04 tooltip = army_speed_factor_tt }
 		}
 	}
 
@@ -4321,7 +3719,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 5
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_motorized_logistics }
 		prerequisite = { focus = ita_folgore_division }
@@ -4342,9 +3740,9 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 58
 		y = 5
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_sahariano_fast focus = ita_m13_refit_lines focus = ita_ariete_armored }
+		prerequisite = { focus = ita_sahariano_fast focus = ita_m13_40_program focus = ita_ariete_armored }
 		available = {
 			OR = {
 				date > 1939.6.1
@@ -4368,25 +3766,17 @@ focus_tree = {
 				uses = 1
 				technology = ita_heavy_tank_p26_40_chassis_technology
 			}
-			add_equipment_to_stockpile = { type = heavy_tank_p26_40_chassis amount = 60 producer = ITA }
-		}
-	}
-
-	focus = {
-		id = ita_breda_20_flak
-		icon = GFX_focus_generic_air_defense
-		text_icon = LFR_army_focus_style
-		x = 62
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_cannone_90_53 }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 160 producer = ITA }
-			add_tech_bonus = { name = ita_breda_20_flak bonus = 1.0 uses = 1 category = artillery }
+			if = {
+				limit = { has_tech = ita_heavy_tank_p26_40_chassis_technology }
+				add_equipment_to_stockpile = { type = heavy_tank_p26_40_chassis amount = 60 producer = ITA }
+			}
+			else_if = {
+				limit = { has_tech = ita_medium_tank_m13_40_chassis_technology }
+				add_equipment_to_stockpile = { type = medium_tank_m13_40_chassis amount = 60 producer = ITA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_m11_39_chassis amount = 60 producer = ITA }
+			}
 		}
 	}
 
@@ -4396,19 +3786,20 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 64
 		y = 5
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_cannone_90_53 }
-		prerequisite = { focus = ita_combat_engineers }
 		ai_will_do = {
 			factor = 13
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 150 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ITA }
 			mio:ita_larp_oto_heavy_org = { add_mio_funds = 800 }
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
 			add_to_variable = { ita_mil_breakthrough = 0.01 tooltip = breakthrough_factor_tt }
+			add_to_variable = { ita_mil_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
 		}
 	}
 
@@ -4418,17 +3809,20 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 39
 		y = 5
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER }
-		prerequisite = { focus = ita_radio_command }
 		prerequisite = { focus = ita_staff_integration }
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 6000 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 200 producer = ITA }
 			ita_larp_regno_change_tt_effect = yes
 			add_to_variable = { ita_reg_conscription = 0.015 tooltip = conscription_tt }
+			add_to_variable = { ita_reg_res_dmg = -0.07 tooltip = resistance_damage_to_garrison_tt }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_morale = 0.05 tooltip = ita_larp_morale_tt }
 		}
 	}
 
@@ -4438,7 +3832,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 41
 		y = 5
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_staff_integration }
 		ai_will_do = {
@@ -4461,13 +3855,14 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 61
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_ariete_armored focus = ita_breda_20_flak }
+		prerequisite = { focus = ita_ariete_armored focus = ita_cannone_90_53 }
 		ai_will_do = {
 			factor = 18
 		}
 		completion_reward = {
+			army_experience = 25
 			ITA_giovanni_messe = {
 				add_skill_level = 1
 				add_attack = 1
@@ -4477,6 +3872,8 @@ focus_tree = {
 			custom_effect_tooltip = ita_larp_messe_chief_advisor_tt
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_armor_attack = 0.04 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { ita_mil_morale = 0.06 tooltip = ita_larp_morale_tt }
+			add_to_variable = { ita_mil_reinforce = 0.03 tooltip = ita_larp_reinforce_tt }
 		}
 	}
 
@@ -4486,7 +3883,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 62
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_appoint_messe }
 		ai_will_do = {
@@ -4499,33 +3896,14 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_savoia_cavalleria
-		icon = GFX_focus_ITA_cavalry_charge
-		text_icon = LFR_army_focus_style
-		x = 50
-		y = 5
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_san_marco_assault }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			ita_larp_spawn_bersaglieri_division = yes
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_speed = 0.04 tooltip = army_speed_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_special_forces_command
 		icon = GFX_focus_generic_paratrooper
 		text_icon = LFR_army_focus_style
 		x = 50
-		y = 6
-		cost = 28
+		y = 5
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_savoia_cavalleria }
+		prerequisite = { focus = ita_san_marco_assault }
 		ai_will_do = {
 			factor = 14
 		}
@@ -4543,7 +3921,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_auto_avio_sahariane }
 		available = {
@@ -4572,7 +3950,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 57
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_p26_40_heavy }
 		mutually_exclusive = { focus = ita_german_tiger_license }
@@ -4605,7 +3983,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 59
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_p26_40_heavy }
 		mutually_exclusive = { focus = ita_p43_program }
@@ -4642,9 +4020,8 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 64
 		y = 6
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_breda_20_flak }
 		prerequisite = { focus = ita_mobile_artillery }
 		ai_will_do = {
 			factor = 12
@@ -4658,34 +4035,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_carabinieri_mp
-		icon = GFX_focus_generic_fascist_troops
-		text_icon = LFR_army_focus_style
-		x = 40
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_eight_million_bayonets }
-		prerequisite = { focus = ita_army_of_cannons }
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 200 producer = ITA }
-			ita_larp_regno_change_tt_effect = yes
-			add_to_variable = { ita_reg_res_dmg = -0.07 tooltip = resistance_damage_to_garrison_tt }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_morale = 0.05 tooltip = ita_larp_morale_tt }
-		}
-	}
-
-	focus = {
 		id = ita_lessons_of_1940
 		icon = GFX_focus_generic_army_doctrines_2
 		text_icon = LFR_army_focus_style
 		x = 46
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_army_of_cannons focus = ita_arditi_assault_corps }
 		available = {
@@ -4701,28 +4056,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			army_experience = 50
+			add_command_power = 25
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_org = 0.04 tooltip = army_org_factor_tt }
 			add_to_variable = { ita_mil_planning_speed = 0.04 tooltip = planning_speed_tt }
-		}
-	}
-
-	focus = {
-		id = ita_aosta_desert_hq
-		icon = GFX_focus_ITA_a_colonial_empire
-		text_icon = LFR_army_focus_style
-		x = 48
-		y = 7
-		cost = 14
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_lessons_of_1940 focus = ita_special_forces_command focus = ita_csir_eastern_corps }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			army_experience = 25
-			add_command_power = 25
-			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
 		}
 	}
@@ -4733,7 +4070,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 54
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_csir_eastern_corps }
 		available = {
@@ -4752,6 +4089,8 @@ focus_tree = {
 			ita_larp_spawn_alpini_division = yes
 			ita_larp_spawn_alpini_division = yes
 			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 150 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ITA }
+			add_tech_bonus = { name = ita_armir_army bonus = 1.0 uses = 1 category = support_tech }
 		}
 	}
 
@@ -4761,7 +4100,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 58
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_p43_program focus = ita_german_tiger_license }
 		ai_will_do = {
@@ -4783,10 +4122,9 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 61
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_granatiere_corazzato }
-		prerequisite = { focus = ita_decentralized_cmd }
 		available = {
 			OR = {
 				has_war = yes
@@ -4808,32 +4146,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_decentralized_cmd
-		icon = GFX_focus_generic_military_mission
-		text_icon = LFR_army_focus_style
-		x = 60
-		y = 7
-		cost = 14
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_appoint_messe }
-		ai_will_do = {
-			factor = 13
-		}
-		completion_reward = {
-			army_experience = 25
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_morale = 0.06 tooltip = ita_larp_morale_tt }
-			add_to_variable = { ita_mil_reinforce = 0.03 tooltip = ita_larp_reinforce_tt }
-		}
-	}
-
-	focus = {
 		id = ita_night_assault_doctrine
 		icon = GFX_goal_generic_special_forces
 		text_icon = LFR_army_focus_style
 		x = 50
-		y = 7
-		cost = 28
+		y = 6
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_special_forces_command }
 		ai_will_do = {
@@ -4852,7 +4170,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 64
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_granatiere_corazzato focus = ita_fortress_artillery }
 		ai_will_do = {
@@ -4866,33 +4184,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_mobile_field_hospitals
-		icon = GFX_focus_generic_field_hostpital
-		text_icon = LFR_army_focus_style
-		x = 56
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_armir_army focus = ita_ferrea_mole }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ITA }
-			add_tech_bonus = { name = ita_mobile_field_hospitals bonus = 1.0 uses = 1 category = support_tech }
-		}
-	}
-
-	focus = {
 		id = ita_modern_regio_esercito
 		icon = GFX_focus_ITA_by_blood_alone
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 9
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_carabinieri_mp focus = ita_night_assault_doctrine focus = ita_learn_wehrmacht }
-		prerequisite = { focus = ita_aosta_desert_hq focus = ita_mobile_field_hospitals focus = ita_tank_hunter_corps }
+		prerequisite = { focus = ita_eight_million_bayonets focus = ita_night_assault_doctrine focus = ita_learn_wehrmacht }
+		prerequisite = { focus = ita_lessons_of_1940 focus = ita_armir_army focus = ita_ferrea_mole focus = ita_tank_hunter_corps }
 		available = {
 			OR = {
 				has_war = yes
@@ -4920,7 +4220,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 10
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_modern_regio_esercito }
 		mutually_exclusive = { focus = ita_alpine_fortress_corps focus = ita_mechanized_legions }
@@ -4940,7 +4240,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 54
 		y = 10
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_modern_regio_esercito }
 		mutually_exclusive = { focus = ita_alpine_fortress_corps focus = ita_combined_axis_hq }
@@ -4961,7 +4261,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 10
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_modern_regio_esercito }
 		mutually_exclusive = { focus = ita_combined_axis_hq focus = ita_mechanized_legions }
@@ -5005,7 +4305,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 70
 		y = 0
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		ai_will_do = {
 			factor = 18
@@ -5026,7 +4326,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 69
 		y = 1
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_regia_aeronautica }
 		ai_will_do = {
@@ -5055,7 +4355,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 72
 		y = 1
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_regia_aeronautica }
 		ai_will_do = {
@@ -5080,7 +4380,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 70
 		y = 2
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_guidonia_center }
 		mutually_exclusive = { focus = ita_license_db601 }
@@ -5099,12 +4399,15 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			add_equipment_to_stockpile = { type = heavy_fighter_1_equipment amount = 100 producer = ITA }
 			mio:ita_larp_fiat_aviazione_org = { add_mio_funds = 900 }
 			mio:ita_larp_piaggio_org = { add_mio_funds = 600 }
+			mio:ita_larp_imam_org = { add_mio_funds = 800 }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_accidents = -0.15 tooltip = ita_larp_air_accidents_tt }
 			add_to_variable = { ita_air_defence = 0.05 tooltip = air_defence_factor_tt }
-					add_to_variable = { ita_air_agility = -0.03 tooltip = air_agility_factor_tt }
+			add_to_variable = { ita_air_agility = -0.03 tooltip = air_agility_factor_tt }
+			add_to_variable = { ita_air_range = 0.05 tooltip = air_range_factor_tt }
 		}
 	}
 
@@ -5114,7 +4417,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 68
 		y = 2
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_guidonia_center }
 		mutually_exclusive = { focus = ita_domestic_radials }
@@ -5148,7 +4451,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 72
 		y = 2
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_programma_r }
 		mutually_exclusive = { focus = ita_mecozzi_assault }
@@ -5170,7 +4473,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 74
 		y = 2
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_programma_r }
 		mutually_exclusive = { focus = ita_douhet_doctrine }
@@ -5192,7 +4495,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 66
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_license_db601 }
 		ai_will_do = {
@@ -5207,32 +4510,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_reggiane_escorts
-		icon = GFX_goal_generic_air_fighter2
-		text_icon = LFR_air_focus_style
-		x = 68
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_domestic_radials }
-		ai_will_do = {
-			factor = 13
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = heavy_fighter_1_equipment amount = 100 producer = ITA }
-			mio:ita_larp_imam_org = { add_mio_funds = 800 }
-			ita_larp_aeronautica_change_tt_effect = yes
-			add_to_variable = { ita_air_range = 0.05 tooltip = air_range_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_savoia_marchetti
 		icon = GFX_goal_generic_air_bomber
 		text_icon = LFR_air_focus_style
 		x = 70
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_domestic_radials }
 		ai_will_do = {
@@ -5241,8 +4524,10 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 100 producer = ITA }
 			mio:ita_larp_savoia_marchetti_org = { add_mio_funds = 1000 }
+			mio:ita_larp_imam_org = { add_mio_funds = 900 }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_range = 0.03 tooltip = air_range_factor_tt }
+			add_to_variable = { ita_air_intercept = 0.06 tooltip = ita_larp_air_intercept_tt }
 		}
 	}
 
@@ -5252,14 +4537,17 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 72
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_douhet_doctrine }
 		ai_will_do = {
 			factor = 12
 		}
 		completion_reward = {
+			29 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			117 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			add_equipment_to_stockpile = { type = strat_bomber_1_equipment amount = 60 producer = ITA }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 80 producer = ITA }
 			add_tech_bonus = { name = ita_piaggio_heavy bonus = 1.5 uses = 1 category = cat_strategic_bomber }
 			mio:ita_larp_piaggio_org = { add_mio_funds = 1000 }
 		}
@@ -5271,17 +4559,22 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 74
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_mecozzi_assault }
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
+			if = { limit = { controls_state = 75 } 75 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
+			if = { limit = { controls_state = 84 } 84 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
+			147 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
 			add_equipment_to_stockpile = { type = cas_1_equipment amount = 100 producer = ITA }
 			mio:ita_larp_caproni_org = { add_mio_funds = 1000 }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_cas_present = 0.06 tooltip = ita_larp_cas_present_tt }
+			add_to_variable = { ita_air_accidents = -0.15 tooltip = ita_larp_air_accidents_tt }
+			add_to_variable = { ita_air_range = 0.04 tooltip = air_range_factor_tt }
 		}
 	}
 
@@ -5291,7 +4584,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 67
 		y = 4
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
 		prerequisite = { focus = ita_macchi_fighters }
 		available = {
@@ -5320,76 +4613,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_imam_recon
-		icon = GFX_goal_generic_build_airforce
-		text_icon = LFR_air_focus_style
-		x = 69
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_reggiane_escorts }
-		prerequisite = { focus = ita_savoia_marchetti }
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = { type = heavy_fighter_1_equipment amount = 80 producer = ITA }
-			mio:ita_larp_imam_org = { add_mio_funds = 900 }
-			ita_larp_aeronautica_change_tt_effect = yes
-			add_to_variable = { ita_air_intercept = 0.06 tooltip = ita_larp_air_intercept_tt }
-		}
-	}
-
-	focus = {
-		id = ita_med_air_bridges
-		icon = GFX_focus_generic_air_bases
-		text_icon = LFR_air_focus_style
-		x = 72
-		y = 4
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_piaggio_heavy }
-		ai_will_do = {
-			factor = 14
-		}
-		completion_reward = {
-			29 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
-			117 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
-			if = { limit = { controls_state = 91 } 91 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			if = { limit = { controls_state = 77 } 77 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 80 producer = ITA }
-		}
-	}
-
-	focus = {
-		id = ita_desert_airfields
-		icon = GFX_focus_generic_air_bases
-		text_icon = LFR_air_focus_style
-		x = 74
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_picchiatello_stukas }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			if = { limit = { controls_state = 75 } 75 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
-			if = { limit = { controls_state = 84 } 84 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
-			147 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
-			ita_larp_aeronautica_change_tt_effect = yes
-			add_to_variable = { ita_air_accidents = -0.15 tooltip = ita_larp_air_accidents_tt }
-			add_to_variable = { ita_air_range = 0.04 tooltip = air_range_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_castoldi_speed
 		icon = GFX_goal_generic_air_fighter2
 		text_icon = LFR_air_focus_style
 		x = 68
 		y = 5
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_serie_5_fighters }
 		ai_will_do = {
@@ -5408,10 +4637,10 @@ focus_tree = {
 		icon = GFX_focus_generic_cas_aircraft
 		text_icon = LFR_keystone_focus_style
 		x = 70
-		y = 5
-		cost = 21
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		prerequisite = { focus = ita_imam_recon }
+		prerequisite = { focus = ita_savoia_marchetti }
 		ai_will_do = {
 			factor = 13
 		}
@@ -5427,10 +4656,10 @@ focus_tree = {
 		icon = GFX_focus_generic_stockpile_fuel
 		text_icon = LFR_air_focus_style
 		x = 72
-		y = 5
-		cost = 21
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_med_air_bridges }
+		prerequisite = { focus = ita_piaggio_heavy }
 		ai_will_do = {
 			factor = 14
 		}
@@ -5440,6 +4669,17 @@ focus_tree = {
 				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
+			29 = {
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			505 = {
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 100 producer = ITA }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_mission_eff = 0.06 tooltip = air_mission_efficiency_tt }
 		}
@@ -5450,10 +4690,10 @@ focus_tree = {
 		icon = GFX_goal_generic_radar
 		text_icon = LFR_air_focus_style
 		x = 74
-		y = 5
-		cost = 14
+		y = 4
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_desert_airfields }
+		prerequisite = { focus = ita_picchiatello_stukas }
 		ai_will_do = {
 			factor = 12
 		}
@@ -5494,39 +4734,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_sicilian_interceptors
-		icon = GFX_focus_generic_air_defense
-		text_icon = LFR_air_focus_style
-		x = 72
-		y = 6
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_high_octane_fuel }
-		ai_will_do = {
-			factor = 14
-		}
-		completion_reward = {
-			29 = {
-				add_building_construction = { type = air_base level = 2 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				add_building_construction = { type = radar_station level = 1 instant_build = yes }
-			}
-			505 = {
-				add_building_construction = { type = air_base level = 2 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-				add_building_construction = { type = radar_station level = 1 instant_build = yes }
-			}
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 100 producer = ITA }
-		}
-	}
-
-	focus = {
 		id = ita_axis_air_umbrella
 		icon = GFX_goal_generic_build_airforce
 		text_icon = LFR_air_focus_style
 		x = 74
-		y = 6
-		cost = 21
+		y = 5
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_radar_interception }
 		available = {
@@ -5555,9 +4768,9 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 72
 		y = 7
-		cost = 28
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_campini_caproni_jet focus = ita_sicilian_interceptors focus = ita_axis_air_umbrella }
+		prerequisite = { focus = ita_campini_caproni_jet focus = ita_high_octane_fuel focus = ita_axis_air_umbrella }
 		available = {
 			OR = {
 				has_war = yes
@@ -5584,7 +4797,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 72
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_superaereo }
 		mutually_exclusive = { focus = ita_med_air_interdiction }
@@ -5603,7 +4816,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 74
 		y = 8
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_superaereo }
 		mutually_exclusive = { focus = ita_paratroop_air_wing }
@@ -5623,7 +4836,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
 		y = 0
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 18
@@ -5656,7 +4869,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
 		y = 1
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_ministry_africa }
 		available = {
@@ -5672,20 +4885,26 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			add_fuel = 15000
 			every_controlled_state = {
 				limit = { OR = { state = 91 state = 77 state = 565 state = 84 } }
 				add_dynamic_modifier = { modifier = ita_larp_quarta_sponda_state }
-				add_compliance = 15
 			}
 			if = {
 				limit = { controls_state = 91 }
-				91 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+				91 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = 16004 }
+					add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+				}
 			}
 			if = {
 				limit = { controls_state = 77 }
 				77 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			}
-					ita_larp_esercito_change_tt_effect = yes
+			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_speed = 0.06 tooltip = army_speed_factor_tt }
 			add_to_variable = { ita_mil_supply = -0.06 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { ita_mil_core_defence = -0.05 tooltip = army_core_defence_factor_tt }
@@ -5698,7 +4917,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 77
 		y = 1
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_ministry_africa }
 		ai_will_do = {
@@ -5718,7 +4937,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 86
 		y = 1
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_ministry_africa }
 		available = {
@@ -5769,7 +4988,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 80
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_quarta_sponda }
 		available = {
@@ -5793,42 +5012,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_tripoli_supply_port
-		icon = GFX_focus_generic_supply_line
-		text_icon = LFR_diplomacy_focus_style
-		x = 82
-		y = 2
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_quarta_sponda }
-		available = {
-			controls_state = 91
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_fuel = 15000
-			if = {
-				limit = { controls_state = 91 }
-				91 = {
-					add_building_construction = { type = air_base level = 3 instant_build = yes }
-					add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = 16004 }
-					add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
 		id = ita_agip_libya_oil
 		icon = GFX_focus_generic_resource_extraction
 		text_icon = LFR_diplomacy_focus_style
 		x = 84
 		y = 2
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_quarta_sponda }
 		available = {
@@ -5857,6 +5046,11 @@ focus_tree = {
 					add_resource = { type = tungsten amount = 60 }
 				}
 			}
+			if = { limit = { controls_state = 84 } 84 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { controls_state = 571 } 571 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			if = { limit = { controls_state = 573 } 573 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
 			hidden_effect = { set_country_flag = ita_larp_agip_drilling_unlocked }
 			custom_effect_tooltip = ita_larp_unlock_agip_drilling_tt
 		}
@@ -5868,7 +5062,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 76
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_comando_operazioni }
 		ai_will_do = {
@@ -5887,7 +5081,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 78
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_comando_operazioni }
 		ai_will_do = {
@@ -5906,7 +5100,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 86
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_citadel_peninsula }
 		ai_will_do = {
@@ -5934,7 +5128,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 88
 		y = 2
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_citadel_peninsula }
 		available = {
@@ -5959,6 +5153,10 @@ focus_tree = {
 			438 = {
 				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
 			}
+			107 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			109 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			ita_larp_spawn_alpini_division = yes
+			ita_larp_spawn_alpini_division = yes
 			ita_larp_spawn_alpini_division = yes
 		}
 	}
@@ -5969,7 +5167,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 80
 		y = 3
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_via_balbia }
 		available = {
@@ -6011,10 +5209,10 @@ focus_tree = {
 		icon = GFX_focus_generic_tank_production
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
-		y = 3
-		cost = 21
+		y = 2
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_tripoli_supply_port }
+		prerequisite = { focus = ita_quarta_sponda }
 		available = {
 			77 = { is_controlled_by_ROOT_or_ally = yes }
 			OR = {
@@ -6041,41 +5239,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_fezzan_oases
-		icon = GFX_goal_generic_fortify_city
-		text_icon = LFR_diplomacy_focus_style
-		x = 84
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_agip_libya_oil }
-		available = {
-			OR = {
-				controls_state = 91
-				controls_state = 77
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			if = { limit = { controls_state = 84 } 84 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
-			if = { limit = { controls_state = 571 } 571 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			if = { limit = { controls_state = 573 } 573 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_supply = -0.02 tooltip = supply_consumption_factor_tt }
-		}
-	}
-
-	focus = {
 		id = ita_raid_sahariana
 		icon = GFX_focus_ITA_comandante_diavolo
 		text_icon = LFR_diplomacy_focus_style
 		x = 76
 		y = 3
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_raid_malta_c3 }
 		ai_will_do = {
@@ -6094,7 +5263,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 78
 		y = 3
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_raid_alexandria_mas }
 		ai_will_do = {
@@ -6113,7 +5282,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 86
 		y = 3
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_fortify_sicily }
 		available = {
@@ -6140,41 +5309,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_alpine_redoubt
-		icon = GFX_focus_ITA_alpine_division
-		text_icon = LFR_diplomacy_focus_style
-		x = 88
-		y = 3
-		cost = 21
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_gustav_line_integration }
-		available = {
-			OR = {
-				has_war = yes
-				surrender_progress > 0.05
-				date > 1941.6.1
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			ita_larp_spawn_alpini_division = yes
-			ita_larp_spawn_alpini_division = yes
-			107 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
-			109 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
 		id = ita_op_sonnenblume
 		icon = GFX_focus_generic_tank_production
 		text_icon = LFR_diplomacy_focus_style
 		x = 81
 		y = 4
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_libyan_air_shield focus = ita_benghazi_depot }
 		available = {
@@ -6215,10 +5355,10 @@ focus_tree = {
 		icon = GFX_focus_generic_supply_line
 		text_icon = LFR_diplomacy_focus_style
 		x = 84
-		y = 4
-		cost = 7
+		y = 3
+		cost = 14
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_benghazi_depot focus = ita_fezzan_oases }
+		prerequisite = { focus = ita_benghazi_depot focus = ita_agip_libya_oil }
 		available = {
 			OR = {
 				has_war = yes
@@ -6243,7 +5383,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 76
 		y = 4
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_raid_sahariana }
 		ai_will_do = {
@@ -6262,7 +5402,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 78
 		y = 4
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = ita_raid_suez_air }
 		ai_will_do = {
@@ -6276,36 +5416,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_dodecanese_bastion
-		icon = GFX_focus_generic_air_bases
-		text_icon = LFR_diplomacy_focus_style
-		x = 86
-		y = 4
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_gothic_line }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			147 = {
-				add_building_construction = { type = air_base level = 4 instant_build = yes }
-				add_building_construction = { type = radar_station level = 2 instant_build = yes }
-			}
-			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 40 producer = ITA }
-		}
-	}
-
-	focus = {
 		id = ita_guardia_nazionale
 		icon = GFX_focus_ITA_guardia_nazionale_repubblicana
 		text_icon = LFR_diplomacy_focus_style
 		x = 88
 		y = 4
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		prerequisite = { focus = ita_gothic_line }
-		prerequisite = { focus = ita_alpine_redoubt }
+		prerequisite = { focus = ita_gustav_line_integration }
 		available = {
 			OR = {
 				has_war = yes
@@ -6334,7 +5453,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 81
 		y = 5
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_op_sonnenblume }
 		available = {
@@ -6383,7 +5502,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 77
 		y = 5
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_raid_gibraltar focus = ita_op_sonnenblume }
 		available = {
@@ -6411,9 +5530,9 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 79
 		y = 5
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_raid_crete_drop focus = ita_dodecanese_bastion }
+		prerequisite = { focus = ita_raid_crete_drop focus = ita_gothic_line }
 		available = {
 			has_war = yes
 		}
@@ -6427,7 +5546,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_state_claim = 54
-			147 = { add_resource = { type = chromium amount = 50 } }
+			147 = {
+				add_resource = { type = chromium amount = 50 }
+				add_building_construction = { type = air_base level = 4 instant_build = yes }
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 40 producer = ITA }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_superiority = 0.04 tooltip = air_superiority_efficiency_tt }
 		}
@@ -6439,7 +5563,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 87
 		y = 5
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_guardia_nazionale }
 		ai_will_do = {
@@ -6447,9 +5571,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			111 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			29 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			505 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			if = { limit = { 36 = { is_controlled_by_ROOT_or_ally = yes } } 36 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
+			if = { limit = { 169 = { is_controlled_by_ROOT_or_ally = yes } } 169 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 40 producer = ITA }
 			ita_larp_esercito_change_tt_effect = yes
 			add_to_variable = { ita_mil_core_defence = 0.03 tooltip = army_core_defence_factor_tt }
 			add_to_variable = { ita_mil_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			ita_larp_aeronautica_change_tt_effect = yes
+			add_to_variable = { ita_air_intercept = 0.06 tooltip = ita_larp_air_intercept_tt }
 		}
 	}
 
@@ -6459,7 +5590,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 80
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_op_gazala }
 		available = {
@@ -6495,7 +5626,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
 		y = 6
-		cost = 14
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_op_gazala }
 		available = {
@@ -6519,6 +5650,18 @@ focus_tree = {
 			add_political_power = 55
 			add_war_support = 0.08
 			add_fuel = 30000
+			if = {
+				limit = { controls_state = 26 }
+				26 = {
+					add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_resource = { type = tungsten amount = 50 }
+				}
+			}
+			else = {
+				115 = { add_resource = { type = tungsten amount = 50 } }
+			}
+			ita_larp_esercito_change_tt_effect = yes
+			add_to_variable = { ita_mil_defence = 0.04 tooltip = army_defence_factor_tt }
 			hidden_effect = { ita_larp_update_mare_nostrum_anchors_effect = yes }
 		}
 	}
@@ -6529,7 +5672,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 78
 		y = 6
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_storm_malta }
 		prerequisite = { focus = ita_cyprus_springboard }
@@ -6557,39 +5700,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ita_tunis_bridgehead
-		icon = GFX_focus_generic_air_bases
-		text_icon = LFR_diplomacy_focus_style
-		x = 86
-		y = 6
-		cost = 14
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_fortress_italy_triumph }
-		available = {
-			OR = {
-				has_war = yes
-				36 = { is_controlled_by_ROOT_or_ally = yes }
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 13
-		}
-		completion_reward = {
-			29 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
-			if = { limit = { controls_state = 36 } 36 = { add_building_construction = { type = air_base level = 3 instant_build = yes } } }
-			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 40 producer = ITA }
-		}
-	}
-
-	focus = {
 		id = ita_develop_egypt
 		icon = GFX_focus_generic_industry_3
 		text_icon = LFR_diplomacy_focus_style
 		x = 80
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_op_aida_cairo }
 		available = {
@@ -6604,6 +5720,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			add_fuel = 25000
 			if = {
 				limit = { controls_state = 69 }
 				69 = {
@@ -6627,43 +5744,13 @@ focus_tree = {
 					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-		}
-	}
-
-	focus = {
-		id = ita_aswan_line
-		icon = GFX_goal_generic_fortify_city
-		text_icon = LFR_diplomacy_focus_style
-		x = 82
-		y = 7
-		cost = 14
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_secure_suez }
-		available = {
-			OR = {
-				26 = { is_controlled_by_ROOT_or_ally = yes }
-				69 = { is_controlled_by_ROOT_or_ally = yes }
-				87 = { is_controlled_by_ROOT_or_ally = yes }
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 11
-		}
-		completion_reward = {
-			if = {
-				limit = { controls_state = 26 }
-				26 = {
-					add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-					add_resource = { type = tungsten amount = 50 }
-				}
-			}
-			else = {
-				115 = { add_resource = { type = tungsten amount = 50 } }
-			}
-			ita_larp_esercito_change_tt_effect = yes
-			add_to_variable = { ita_mil_defence = 0.04 tooltip = army_defence_factor_tt }
+			if = { limit = { 87 = { is_controlled_by_ROOT_or_ally = yes } } 87 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			if = { limit = { 363 = { is_controlled_by_ROOT_or_ally = yes } } 363 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			ita_larp_regno_change_tt_effect = yes
+			add_to_variable = { ita_reg_pp_factor = 0.04 tooltip = political_power_factor_tt }
+			ita_larp_autarchia_change_tt_effect = yes
+			add_to_variable = { ita_eco_fuel_gain = 0.06 tooltip = ita_larp_fuel_gain_tt }
+			hidden_effect = { ita_larp_update_mare_nostrum_anchors_effect = yes }
 		}
 	}
 
@@ -6673,7 +5760,7 @@ focus_tree = {
 		text_icon = LFR_diplomacy_focus_style
 		x = 78
 		y = 7
-		cost = 21
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = ita_levant_corridor }
 		available = {
@@ -6695,79 +5782,12 @@ focus_tree = {
 				add_building_construction = { type = synthetic_refinery level = 3 instant_build = yes }
 				add_resource = { type = oil amount = 160 }
 			}
+			111 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
 			ita_larp_autarchia_change_tt_effect = yes
 			add_to_variable = { ita_eco_resources = 0.05 tooltip = local_resources_factor_tt }
-		}
-	}
-
-	focus = {
-		id = ita_med_radar_chain
-		icon = GFX_goal_generic_radar
-		text_icon = LFR_diplomacy_focus_style
-		x = 86
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		prerequisite = { focus = ita_tunis_bridgehead }
-		ai_will_do = {
-			factor = 12
-		}
-		completion_reward = {
-			505 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
-			if = { limit = { controls_state = 169 } 169 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
-			ita_larp_aeronautica_change_tt_effect = yes
-			add_to_variable = { ita_air_intercept = 0.06 tooltip = ita_larp_air_intercept_tt }
-		}
-	}
-
-	focus = {
-		id = ita_gates_of_empire
-		icon = GFX_focus_ITA_mare_nostrum
-		text_icon = LFR_diplomacy_focus_style
-		x = 81
-		y = 8
-		cost = 21
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = ita_develop_egypt }
-		prerequisite = { focus = ita_aswan_line }
-		available = {
-			OR = {
-				87 = { is_controlled_by_ROOT_or_ally = yes }
-				363 = { is_controlled_by_ROOT_or_ally = yes }
-			}
-		}
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_political_power = 40
-			add_fuel = 25000
-			if = { limit = { controls_state = 87 } 87 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
-			if = { limit = { controls_state = 363 } 363 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
-			ita_larp_regno_change_tt_effect = yes
-			add_to_variable = { ita_reg_pp_factor = 0.04 tooltip = political_power_factor_tt }
-			ita_larp_autarchia_change_tt_effect = yes
-			add_to_variable = { ita_eco_fuel_gain = 0.06 tooltip = ita_larp_fuel_gain_tt }
-			hidden_effect = { ita_larp_update_mare_nostrum_anchors_effect = yes }
-		}
-	}
-
-	focus = {
-		id = ita_imperial_air_corridor
-		icon = GFX_focus_generic_air_bases
-		text_icon = LFR_diplomacy_focus_style
-		x = 78
-		y = 9
-		cost = 21
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_middle_east_oil focus = ita_med_radar_chain }
-		ai_will_do = {
-			factor = 14
-		}
-		completion_reward = {
-			111 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
 			ita_larp_aeronautica_change_tt_effect = yes
 			add_to_variable = { ita_air_mission_eff = 0.06 tooltip = air_mission_efficiency_tt }
 		}
@@ -6778,11 +5798,11 @@ focus_tree = {
 		icon = GFX_focus_ITA_mare_nostrum
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
-		y = 10
-		cost = 28
+		y = 8
+		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = ita_imperial_air_corridor }
-		prerequisite = { focus = ita_gates_of_empire focus = ita_med_radar_chain }
+		prerequisite = { focus = ita_middle_east_oil focus = ita_fortress_italy_triumph }
+		prerequisite = { focus = ita_develop_egypt focus = ita_secure_suez focus = ita_fortress_italy_triumph }
 		available = {
 			OR = {
 				custom_trigger_tooltip = {
@@ -6821,8 +5841,8 @@ focus_tree = {
 		icon = GFX_focus_ITA_a_colonial_empire
 		text_icon = LFR_diplomacy_focus_style
 		x = 80
-		y = 11
-		cost = 14
+		y = 9
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
 		mutually_exclusive = { focus = ita_triumph_levant focus = ita_fori_imperiali }
@@ -6838,7 +5858,6 @@ focus_tree = {
 				91 = {
 					add_extra_state_shared_building_slots = 3
 					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-					add_compliance = 20
 				}
 			}
 			else = {
@@ -6855,8 +5874,8 @@ focus_tree = {
 		icon = GFX_focus_ITA_imperial_recognition
 		text_icon = LFR_diplomacy_focus_style
 		x = 82
-		y = 11
-		cost = 14
+		y = 9
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
 		mutually_exclusive = { focus = ita_triumph_tripoli focus = ita_fori_imperiali }
@@ -6880,8 +5899,8 @@ focus_tree = {
 		icon = GFX_focus_ITA_greater_italy
 		text_icon = LFR_diplomacy_focus_style
 		x = 84
-		y = 11
-		cost = 14
+		y = 9
+		cost = 35
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_mare_nostrum_capstone }
 		mutually_exclusive = { focus = ita_triumph_tripoli focus = ita_triumph_levant }
@@ -6904,7 +5923,7 @@ focus_tree = {
 		icon = GFX_focus_ITA_italian_hegemony
 		text_icon = LFR_keystone_focus_style
 		x = 82
-		y = 12
+		y = 10
 		cost = 35
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = { focus = ita_triumph_tripoli focus = ita_triumph_levant focus = ita_fori_imperiali }
