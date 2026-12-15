@@ -73,7 +73,7 @@ ENG_combined_operations_category = {
 			NOT = { has_country_flag = eng_doctrine_respec_done }
 		}
 		available = {
-			has_army_experience > 99
+			NOT = { has_army_experience < 100 }
 		}
 		cost = 25
 		fire_only_once = yes
@@ -238,6 +238,7 @@ ENG_war_production_category = {
 			}
 			any_owned_state = {
 				is_controlled_by = ENG
+				free_building_slots = { building = arms_factory size > 1 include_locked = yes }
 			}
 			custom_trigger_tooltip = {
 				tooltip = ENG_trig_shadow_surge_40_tt
@@ -254,12 +255,14 @@ ENG_war_production_category = {
 				limit = {
 					any_owned_state = {
 						is_controlled_by = ENG
-						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 }
+						free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 state = 449 state = 447 state = 329 state = 229 }
 					}
 				}
 				random_owned_controlled_state = {
 					limit = {
-						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 }
+						free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+						OR = { state = 327 state = 328 state = 296 state = 302 state = 76 state = 339 state = 449 state = 447 state = 329 state = 229 }
 					}
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
@@ -267,6 +270,9 @@ ENG_war_production_category = {
 			}
 			else = {
 				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					}
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
