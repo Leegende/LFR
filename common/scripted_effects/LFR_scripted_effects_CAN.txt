@@ -1,0 +1,478 @@
+###########################################################################
+# LFR - Canada (CAN) Flagship Overhaul - Scripted Effects
+# Mirrors LFR_scripted_effects_SOV.txt architecture:
+#   - can_lfr_setup_effect (on_startup)
+#   - Confederation Unity dynamic modifier recalculation (0..100, forgiving!)
+#   - Balance of Power shift helpers
+#   - Ottawa War Cabinet & Overseas Theater Desk stance/surge effects
+#   - Camp X Sabotage detonation & Canadian Division Spawners
+###########################################################################
+
+can_lfr_setup_effect = {
+	set_country_flag = can_lfr_setup_done
+
+	### Balance of Power: Parliament & Dominion Autonomy <-> War Cabinet & Imperial Crusade
+	set_power_balance = {
+		id = can_lfr_power_balance
+		left_side = can_lfr_bop_parliament_side
+		right_side = can_lfr_bop_warcabinet_side
+		set_value = -0.20
+	}
+
+	### Dynamic Modifier 1: Dominion War Economy (mild pre-war Depression drag cleared by early focuses)
+	set_variable = { can_eco_buildings_speed = 0 }
+	set_variable = { can_eco_civ_speed = 0 }
+	set_variable = { can_eco_mil_speed = -0.05 }
+	set_variable = { can_eco_infra_speed = 0 }
+	set_variable = { can_eco_rail_speed = 0 }
+	set_variable = { can_eco_supply_node_speed = 0 }
+	set_variable = { can_eco_synth_speed = 0 }
+	set_variable = { can_eco_aa_speed = 0 }
+	set_variable = { can_eco_eff_cap = -0.05 }
+	set_variable = { can_eco_eff_gain = -0.05 }
+	set_variable = { can_eco_eff_start = 0 }
+	set_variable = { can_eco_line_change = 0 }
+	set_variable = { can_eco_equip_conv = 0 }
+	set_variable = { can_eco_output = 0 }
+	set_variable = { can_eco_repair = 0 }
+	set_variable = { can_eco_consumer = 0.05 }
+	set_variable = { can_eco_resources = 0.05 }
+	set_variable = { can_eco_conversion = 0 }
+	set_variable = { can_eco_research = 0 }
+	set_variable = { can_eco_stability = 0 }
+	set_variable = { can_eco_pp = 0 }
+	add_dynamic_modifier = { modifier = can_lfr_war_economy }
+
+	### Dynamic Modifier 2: Canadian Active Service Force
+	set_variable = { can_army_org = -0.04 }
+	set_variable = { can_army_org_regain = 0 }
+	set_variable = { can_army_attack = 0 }
+	set_variable = { can_army_defence = 0 }
+	set_variable = { can_army_inf_attack = 0 }
+	set_variable = { can_army_inf_defence = 0 }
+	set_variable = { can_army_art_attack = 0 }
+	set_variable = { can_army_art_defence = 0 }
+	set_variable = { can_army_armor_attack = 0 }
+	set_variable = { can_army_armor_defence = 0 }
+	set_variable = { can_army_armor_speed = 0 }
+	set_variable = { can_army_speed = 0 }
+	set_variable = { can_army_breakthrough = 0 }
+	set_variable = { can_army_coordination = 0 }
+	set_variable = { can_army_recon = 0 }
+	set_variable = { can_army_org_loss_move = 0 }
+	set_variable = { can_army_planning = 0 }
+	set_variable = { can_army_max_planning = 0 }
+	set_variable = { can_army_dig_in = 0 }
+	set_variable = { can_army_dig_in_speed = 0 }
+	set_variable = { can_army_conscription = -0.10 }
+	set_variable = { can_army_training = 0 }
+	set_variable = { can_army_reinforce = 0 }
+	set_variable = { can_army_supply = 0 }
+	set_variable = { can_army_out_of_supply = 0 }
+	set_variable = { can_army_winter = -0.05 }
+	set_variable = { can_army_cold_acclim = 0.10 }
+	set_variable = { can_army_morale = 0 }
+	set_variable = { can_army_sf_cap = 0 }
+	set_variable = { can_army_river = 0 }
+	set_variable = { can_army_amphib = 0 }
+	set_variable = { can_army_inv_prep = 0 }
+	set_variable = { can_army_cp = 0 }
+	set_variable = { can_army_xp = -0.05 }
+	set_variable = { can_army_leader_cost = 0 }
+	set_variable = { can_army_vet_losses = 0 }
+	add_dynamic_modifier = { modifier = can_lfr_canadian_army }
+
+	### Dynamic Modifier 3: Royal Canadian Air Force
+	set_variable = { can_rcaf_superiority = 0 }
+	set_variable = { can_rcaf_cas = 0 }
+	set_variable = { can_rcaf_cas_present = 0 }
+	set_variable = { can_rcaf_intercept = 0 }
+	set_variable = { can_rcaf_mission = 0 }
+	set_variable = { can_rcaf_strat_bomb = 0 }
+	set_variable = { can_rcaf_escort = 0 }
+	set_variable = { can_rcaf_training_xp = 0 }
+	set_variable = { can_rcaf_accidents = 0.05 }
+	set_variable = { can_rcaf_agility = 0 }
+	set_variable = { can_rcaf_defence = 0 }
+	set_variable = { can_rcaf_attack = 0 }
+	set_variable = { can_rcaf_range = 0 }
+	set_variable = { can_rcaf_aces = 0 }
+	set_variable = { can_rcaf_night = 0 }
+	set_variable = { can_rcaf_weather = 0 }
+	set_variable = { can_rcaf_airbase_speed = 0 }
+	set_variable = { can_rcaf_static_aa = 0 }
+	set_variable = { can_rcaf_xp = 0 }
+	add_dynamic_modifier = { modifier = can_lfr_rcaf }
+
+	### Dynamic Modifier 4: Confederation & Quebec Unity (0..100, starts at 60)
+	set_variable = { can_unity = 60 }
+	can_lfr_update_confederation_effect = yes
+	add_dynamic_modifier = { modifier = can_lfr_confederation }
+
+	### Ottawa War Cabinet & Overseas Theater Desk Variables
+	set_variable = { can_munitions_pool = 3 }
+	set_variable = { can_munitions_pool_max = 10 }
+	set_variable = { can_atlantic_meter = 30 }
+	set_variable = { can_italy_meter = 20 }
+	set_variable = { can_nweurope_meter = 20 }
+	set_variable = { can_atlantic_stance = 1 }
+	set_variable = { can_italy_stance = 1 }
+	set_variable = { can_nweurope_stance = 1 }
+	set_variable = { can_campx_readiness = 15 }
+	set_variable = { can_munitions_quarter_counter = 0 }
+	set_variable = { can_surge_attack = 0 }
+	set_variable = { can_surge_breakthrough = 0 }
+	set_variable = { can_surge_speed = 0 }
+	set_variable = { can_surge_amphib = 0 }
+	set_variable = { can_surge_air = 0 }
+}
+
+###########################################################################
+# Confederation & Quebec Unity Recalculation (Forgiving: scales +bonuses!)
+###########################################################################
+can_lfr_update_confederation_effect = {
+	clamp_variable = { var = can_unity min = 10 max = 100 }
+	set_temp_variable = { can_u_delta = can_unity }
+	subtract_from_temp_variable = { can_u_delta = 50 }
+
+	# At 60 -> +2% PP, +2% Stab, +1% Output; at 100 -> +10% PP, +10% Stab, +10% Conscription, +5% Output, +5% Research
+	set_variable = { can_conf_pp = can_u_delta }
+	multiply_variable = { can_conf_pp = 0.002 }
+
+	set_variable = { can_conf_stability = can_u_delta }
+	multiply_variable = { can_conf_stability = 0.002 }
+
+	set_variable = { can_conf_ws = can_u_delta }
+	multiply_variable = { can_conf_ws = 0.001 }
+
+	set_variable = { can_conf_conscription = can_u_delta }
+	multiply_variable = { can_conf_conscription = 0.002 }
+
+	set_variable = { can_conf_output = can_u_delta }
+	multiply_variable = { can_conf_output = 0.001 }
+
+	set_variable = { can_conf_research = can_u_delta }
+	multiply_variable = { can_conf_research = 0.001 }
+
+	force_update_dynamic_modifier = yes
+}
+
+can_lfr_unity_up_5_effect = {
+	add_to_variable = { can_unity = 5 tooltip = can_lfr_unity_tt }
+	hidden_effect = { can_lfr_update_confederation_effect = yes }
+}
+
+can_lfr_unity_up_10_effect = {
+	add_to_variable = { can_unity = 10 tooltip = can_lfr_unity_tt }
+	hidden_effect = { can_lfr_update_confederation_effect = yes }
+}
+
+can_lfr_unity_up_15_effect = {
+	add_to_variable = { can_unity = 15 tooltip = can_lfr_unity_tt }
+	hidden_effect = { can_lfr_update_confederation_effect = yes }
+}
+
+can_lfr_unity_down_5_effect = {
+	add_to_variable = { can_unity = -5 tooltip = can_lfr_unity_tt }
+	hidden_effect = { can_lfr_update_confederation_effect = yes }
+}
+
+can_lfr_unity_down_10_effect = {
+	add_to_variable = { can_unity = -10 tooltip = can_lfr_unity_tt }
+	hidden_effect = { can_lfr_update_confederation_effect = yes }
+}
+
+can_lfr_munitions_up_1_effect = {
+	add_to_variable = { can_munitions_pool = 1 tooltip = can_lfr_munitions_tt }
+	hidden_effect = { clamp_variable = { var = can_munitions_pool min = 0 max = can_munitions_pool_max } }
+}
+
+can_lfr_munitions_up_2_effect = {
+	add_to_variable = { can_munitions_pool = 2 tooltip = can_lfr_munitions_tt }
+	hidden_effect = { clamp_variable = { var = can_munitions_pool min = 0 max = can_munitions_pool_max } }
+}
+
+###########################################################################
+# Balance of Power Shift Helpers
+###########################################################################
+can_lfr_bop_shift_parliament_small = {
+	add_power_balance_value = {
+		id = can_lfr_power_balance
+		value = -0.08
+		tooltip_side = can_lfr_bop_parliament_side
+	}
+}
+
+can_lfr_bop_shift_parliament_medium = {
+	add_power_balance_value = {
+		id = can_lfr_power_balance
+		value = -0.15
+		tooltip_side = can_lfr_bop_parliament_side
+	}
+}
+
+can_lfr_bop_shift_warcabinet_small = {
+	add_power_balance_value = {
+		id = can_lfr_power_balance
+		value = 0.08
+		tooltip_side = can_lfr_bop_warcabinet_side
+	}
+}
+
+can_lfr_bop_shift_warcabinet_medium = {
+	add_power_balance_value = {
+		id = can_lfr_power_balance
+		value = 0.15
+		tooltip_side = can_lfr_bop_warcabinet_side
+	}
+}
+
+###########################################################################
+# Ottawa War Cabinet Inlay — 3 Overseas Theater Desks
+###########################################################################
+can_desk_apply_atlantic_escort = {
+	set_variable = { can_atlantic_stance = 1 }
+	add_equipment_to_stockpile = { type = convoy_1 amount = 25 producer = CAN }
+}
+
+can_desk_apply_atlantic_ferry = {
+	set_variable = { can_atlantic_stance = 2 }
+	air_experience = 15
+}
+
+can_desk_apply_atlantic_surge = {
+	set_variable = { can_atlantic_stance = 3 }
+	subtract_from_variable = { can_atlantic_meter = 40 }
+	clamp_variable = { var = can_atlantic_meter min = 0 max = 100 }
+	set_variable = { can_surge_attack = 0.04 }
+	set_variable = { can_surge_breakthrough = 0.04 }
+	set_variable = { can_surge_speed = 0.06 }
+	set_variable = { can_surge_amphib = 0.15 }
+	set_variable = { can_surge_air = 0.15 }
+	add_dynamic_modifier = { modifier = can_lfr_theater_surge days = 60 }
+	set_country_flag = { flag = can_theater_surge_active days = 60 value = 1 }
+	set_country_flag = { flag = can_theater_surge_cd days = 90 value = 1 }
+	set_country_flag = { flag = can_atlantic_surge_active days = 60 value = 1 }
+	add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = CAN }
+	add_fuel = 40000
+}
+
+can_desk_apply_italy_training = {
+	set_variable = { can_italy_stance = 1 }
+	army_experience = 15
+}
+
+can_desk_apply_italy_assault = {
+	set_variable = { can_italy_stance = 2 }
+	add_command_power = 20
+}
+
+can_desk_apply_italy_surge = {
+	set_variable = { can_italy_stance = 3 }
+	subtract_from_variable = { can_italy_meter = 40 }
+	clamp_variable = { var = can_italy_meter min = 0 max = 100 }
+	set_variable = { can_surge_attack = 0.12 }
+	set_variable = { can_surge_breakthrough = 0.14 }
+	set_variable = { can_surge_speed = 0.08 }
+	set_variable = { can_surge_amphib = 0.15 }
+	set_variable = { can_surge_air = 0.08 }
+	add_dynamic_modifier = { modifier = can_lfr_theater_surge days = 60 }
+	set_country_flag = { flag = can_theater_surge_active days = 60 value = 1 }
+	set_country_flag = { flag = can_theater_surge_cd days = 90 value = 1 }
+	set_country_flag = { flag = can_italy_surge_active days = 60 value = 1 }
+}
+
+can_desk_apply_nweurope_planning = {
+	set_variable = { can_nweurope_stance = 1 }
+	add_command_power = 25
+}
+
+can_desk_apply_nweurope_overlord = {
+	set_variable = { can_nweurope_stance = 2 }
+	army_experience = 20
+}
+
+can_desk_apply_nweurope_surge = {
+	set_variable = { can_nweurope_stance = 3 }
+	subtract_from_variable = { can_nweurope_meter = 40 }
+	clamp_variable = { var = can_nweurope_meter min = 0 max = 100 }
+	set_variable = { can_surge_attack = 0.15 }
+	set_variable = { can_surge_breakthrough = 0.16 }
+	set_variable = { can_surge_speed = 0.12 }
+	set_variable = { can_surge_amphib = 0.25 }
+	set_variable = { can_surge_air = 0.10 }
+	add_dynamic_modifier = { modifier = can_lfr_theater_surge days = 60 }
+	set_country_flag = { flag = can_theater_surge_active days = 60 value = 1 }
+	set_country_flag = { flag = can_theater_surge_cd days = 90 value = 1 }
+	set_country_flag = { flag = can_nweurope_surge_active days = 60 value = 1 }
+}
+
+###########################################################################
+# Camp X SOE Sabotage Detonation (Inlay Emergency Button)
+###########################################################################
+can_desk_detonate_campx_effect = {
+	set_variable = { can_campx_readiness = 0 }
+	custom_effect_tooltip = CAN_campx_detonate_effect_tt
+	hidden_effect = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 342
+					state = 442
+					state = 97
+					state = 317
+					state = 415
+					state = 333
+					state = 189
+				}
+				controller = { has_war_with = ROOT }
+			}
+			add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
+			damage_building = { type = infrastructure damage = 2 }
+		}
+	}
+	army_experience = 25
+	air_experience = 20
+}
+
+###########################################################################
+# Canadian Veteran Division Spawners (100% Verified LFR Subunits!)
+###########################################################################
+can_spawn_reinforcement_corps_effect = {
+	custom_effect_tooltip = CAN_spawn_reinforcement_corps_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Canadian Overseas Infantry" } }
+			division_template = {
+				name = "Canadian Overseas Infantry"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					infantry_battalion = { x = 2 y = 0 }
+					infantry_battalion = { x = 2 y = 1 }
+					artillery_battalion = { x = 3 y = 0 }
+					artillery_battalion = { x = 3 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+					signal_company_support = { x = 0 y = 2 }
+				}
+			}
+		}
+		if = {
+			limit = { 1 = { is_controlled_by = ROOT } }
+			1 = {
+				create_unit = { division = "name = \"Canadian Overseas Brigade\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"Royal Montreal Expeditionary\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else_if = {
+			limit = { 377 = { is_controlled_by = ROOT } }
+			377 = {
+				create_unit = { division = "name = \"Canadian Overseas Brigade\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"Ontario Expeditionary Division\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+can_spawn_1st_parachute_effect = {
+	custom_effect_tooltip = CAN_spawn_1st_parachute_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "1st Canadian Parachute" } }
+			division_template = {
+				name = "1st Canadian Parachute"
+				regiments = {
+					shocktrooper_battalion = { x = 0 y = 0 }
+					shocktrooper_battalion = { x = 0 y = 1 }
+					shocktrooper_battalion = { x = 0 y = 2 }
+					shocktrooper_battalion = { x = 1 y = 0 }
+					shocktrooper_battalion = { x = 1 y = 1 }
+					shocktrooper_battalion = { x = 1 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { 377 = { is_controlled_by = ROOT } }
+			377 = {
+				create_unit = { division = "name = \"1st Canadian Parachute Battalion\" division_template = \"1st Canadian Parachute\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+can_spawn_devils_brigade_effect = {
+	custom_effect_tooltip = CAN_spawn_devils_brigade_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "First Special Service Force" } }
+			division_template = {
+				name = "First Special Service Force"
+				regiments = {
+					mountaineer_battalion = { x = 0 y = 0 }
+					mountaineer_battalion = { x = 0 y = 1 }
+					mountaineer_battalion = { x = 0 y = 2 }
+					ranger_battalion = { x = 1 y = 0 }
+					ranger_battalion = { x = 1 y = 1 }
+					ranger_battalion = { x = 1 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+					logistics_company_support = { x = 0 y = 2 }
+				}
+			}
+		}
+		if = {
+			limit = { 1 = { is_controlled_by = ROOT } }
+			1 = {
+				create_unit = { division = "name = \"The Devil's Brigade (1st SSF)\" division_template = \"First Special Service Force\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}
+
+can_spawn_5th_armoured_effect = {
+	custom_effect_tooltip = CAN_spawn_5th_armoured_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Canadian Armoured Division" } }
+			division_template = {
+				name = "Canadian Armoured Division"
+				regiments = {
+					medium_tank_battalion = { x = 0 y = 0 }
+					medium_tank_battalion = { x = 0 y = 1 }
+					medium_tank_battalion = { x = 0 y = 2 }
+					medium_tank_battalion = { x = 1 y = 0 }
+					medium_tank_battalion = { x = 1 y = 1 }
+					motorised = { x = 2 y = 0 }
+					motorised = { x = 2 y = 1 }
+					motorised = { x = 2 y = 2 }
+					motorised = { x = 2 y = 3 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					motorised_recon_support = { x = 0 y = 1 }
+					motorised_logistics_company_support = { x = 0 y = 2 }
+					signal_company_support = { x = 0 y = 3 }
+				}
+			}
+		}
+		if = {
+			limit = { 377 = { is_controlled_by = ROOT } }
+			377 = {
+				create_unit = { division = "name = \"5th Canadian (Armoured) Division\" division_template = \"Canadian Armoured Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+	}
+}

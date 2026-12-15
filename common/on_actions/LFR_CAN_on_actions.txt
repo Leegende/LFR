@@ -1,0 +1,142 @@
+###########################################################################
+# LFR - Canada (CAN) - on_actions
+# Lightweight startup, war-entry & monthly/weekly Ottawa War Cabinet heartbeat.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			CAN = {
+				if = {
+					limit = { NOT = { has_country_flag = can_lfr_setup_done } }
+					can_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = CAN
+						FROM = { original_tag = CAN }
+					}
+				}
+				CAN = {
+					if = {
+						limit = { NOT = { has_country_flag = can_lfr_ww2_entered } }
+						set_country_flag = can_lfr_ww2_entered
+						country_event = { id = can_lfr.10 days = 2 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_CAN = {
+		effect = {
+			# Overseas Theater Readiness Meters (Charge faster in Active Stance!)
+			if = {
+				limit = { has_country_flag = can_desk_atlantic_unlocked }
+				if = {
+					limit = { check_variable = { can_atlantic_stance = 2 } }
+					add_to_variable = { can_atlantic_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { can_atlantic_stance = 1 } }
+					add_to_variable = { can_atlantic_meter = 6 }
+				}
+				clamp_variable = { var = can_atlantic_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = can_desk_italy_unlocked }
+				if = {
+					limit = { check_variable = { can_italy_stance = 2 } }
+					add_to_variable = { can_italy_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { can_italy_stance = 1 } }
+					add_to_variable = { can_italy_meter = 6 }
+				}
+				clamp_variable = { var = can_italy_meter min = 0 max = 100 }
+			}
+
+			if = {
+				limit = { has_country_flag = can_desk_nweurope_unlocked }
+				if = {
+					limit = { check_variable = { can_nweurope_stance = 2 } }
+					add_to_variable = { can_nweurope_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { can_nweurope_stance = 1 } }
+					add_to_variable = { can_nweurope_meter = 6 }
+				}
+				clamp_variable = { var = can_nweurope_meter min = 0 max = 100 }
+			}
+
+			# Munitions Pool passive wartime replenishment (+1 every 2 months at war)
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { can_munitions_quarter_counter = 1 }
+				if = {
+					limit = { check_variable = { can_munitions_quarter_counter > 1 } }
+					set_variable = { can_munitions_quarter_counter = 0 }
+					add_to_variable = { can_munitions_pool = 1 }
+					clamp_variable = { var = can_munitions_pool min = 0 max = can_munitions_pool_max }
+				}
+			}
+
+			# Camp X Readiness passive growth during war
+			if = {
+				limit = { has_war = yes }
+				if = {
+					limit = { has_country_flag = can_campx_unlocked }
+					add_to_variable = { can_campx_readiness = 12 }
+				}
+				else = {
+					add_to_variable = { can_campx_readiness = 5 }
+				}
+				clamp_variable = { var = can_campx_readiness min = 0 max = 100 }
+			}
+
+			# Royal Tour of 1939 Historical Event
+			if = {
+				limit = {
+					NOT = { has_country_flag = can_royal_tour_fired }
+					date > 1939.5.1
+				}
+				set_country_flag = can_royal_tour_fired
+				country_event = { id = can_lfr.8 days = 5 }
+			}
+		}
+	}
+
+	on_weekly_CAN = {
+		effect = {
+			# Cleanly reset expired 60d Theater Surges back to default stance
+			if = {
+				limit = {
+					check_variable = { can_atlantic_stance = 3 }
+					NOT = { has_country_flag = can_atlantic_surge_active }
+				}
+				set_variable = { can_atlantic_stance = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { can_italy_stance = 3 }
+					NOT = { has_country_flag = can_italy_surge_active }
+				}
+				set_variable = { can_italy_stance = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { can_nweurope_stance = 3 }
+					NOT = { has_country_flag = can_nweurope_surge_active }
+				}
+				set_variable = { can_nweurope_stance = 1 }
+			}
+		}
+	}
+}

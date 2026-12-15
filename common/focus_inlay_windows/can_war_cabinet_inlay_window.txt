@@ -1,0 +1,332 @@
+###########################################################################
+# LFR - Canada (CAN) - Ottawa War Cabinet & Overseas Expeditionary Desk
+# HOI4 1.20 Focus-Tree Inlay Window (scripted_buttons + scripted_progressbars)
+# Mirrors SOV's STAVKA 3-Front Command Desk & GER's Inner Circle Inlay!
+###########################################################################
+can_war_cabinet_inlay_window = {
+	window_name = can_war_cabinet_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		can_atlantic_meter_bar = { progress = can_atlantic_meter }
+		can_italy_meter_bar = { progress = can_italy_meter }
+		can_nweurope_meter_bar = { progress = can_nweurope_meter }
+		can_campx_meter_bar = { progress = can_campx_readiness }
+	}
+
+	scripted_images = {
+		king_portrait = {
+			GFX_can_inlay_portrait_king = yes
+		}
+
+		# Atlantic Bridge Stance Pips
+		can_atlantic_escort_pip = {
+			GFX_trigger_yes = { check_variable = { can_atlantic_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_atlantic_ferry_pip = {
+			GFX_trigger_yes = { check_variable = { can_atlantic_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_atlantic_surge_pip = {
+			GFX_trigger_yes = { check_variable = { can_atlantic_stance = 3 } }
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Italian Campaign Stance Pips
+		can_italy_train_pip = {
+			GFX_trigger_yes = { check_variable = { can_italy_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_italy_assault_pip = {
+			GFX_trigger_yes = { check_variable = { can_italy_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_italy_surge_pip = {
+			GFX_trigger_yes = { check_variable = { can_italy_stance = 3 } }
+			GFX_blank_leader_portrait = yes
+		}
+
+		# Northwest Europe Stance Pips
+		can_nweurope_plan_pip = {
+			GFX_trigger_yes = { check_variable = { can_nweurope_stance = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_nweurope_overlord_pip = {
+			GFX_trigger_yes = { check_variable = { can_nweurope_stance = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		can_nweurope_surge_pip = {
+			GFX_trigger_yes = { check_variable = { can_nweurope_stance = 3 } }
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### SECTOR 1: ATLANTIC BRIDGE (Halifax / Ferry Command)
+		can_atlantic_escort_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_unlocked_tt
+					has_country_flag = can_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_escort_tt
+					NOT = { check_variable = { can_atlantic_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_not_cd_tt
+					NOT = { has_country_flag = can_atlantic_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_atlantic_escort = yes
+				hidden_effect = { set_country_flag = { flag = can_atlantic_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_atlantic_ferry_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_unlocked_tt
+					has_country_flag = can_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_ferry_tt
+					NOT = { check_variable = { can_atlantic_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_not_cd_tt
+					NOT = { has_country_flag = can_atlantic_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_atlantic_ferry = yes
+				hidden_effect = { set_country_flag = { flag = can_atlantic_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_atlantic_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_unlocked_tt
+					has_country_flag = can_desk_atlantic_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_atlantic_meter_40_tt
+					check_variable = { can_atlantic_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_surge_tt
+					NOT = { check_variable = { can_atlantic_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_can_launch_surge_tt
+					can_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				can_desk_apply_atlantic_surge = yes
+			}
+		}
+
+		### SECTOR 2: ITALIAN CAMPAIGN (I Canadian Corps — Sicily & Ortona)
+		can_italy_train_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_unlocked_tt
+					has_country_flag = can_desk_italy_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_train_tt
+					NOT = { check_variable = { can_italy_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_not_cd_tt
+					NOT = { has_country_flag = can_italy_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_italy_training = yes
+				hidden_effect = { set_country_flag = { flag = can_italy_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_italy_assault_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_unlocked_tt
+					has_country_flag = can_desk_italy_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_assault_tt
+					NOT = { check_variable = { can_italy_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_not_cd_tt
+					NOT = { has_country_flag = can_italy_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_italy_assault = yes
+				hidden_effect = { set_country_flag = { flag = can_italy_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_italy_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_unlocked_tt
+					has_country_flag = can_desk_italy_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_italy_meter_40_tt
+					check_variable = { can_italy_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_surge_tt
+					NOT = { check_variable = { can_italy_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_can_launch_surge_tt
+					can_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				can_desk_apply_italy_surge = yes
+			}
+		}
+
+		### SECTOR 3: NORTHWEST EUROPE (First Canadian Army — Juno, Scheldt & Rhine)
+		can_nweurope_plan_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_unlocked_tt
+					has_country_flag = can_desk_nweurope_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_plan_tt
+					NOT = { check_variable = { can_nweurope_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_not_cd_tt
+					NOT = { has_country_flag = can_nweurope_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_nweurope_planning = yes
+				hidden_effect = { set_country_flag = { flag = can_nweurope_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_nweurope_overlord_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_unlocked_tt
+					has_country_flag = can_desk_nweurope_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_overlord_tt
+					NOT = { check_variable = { can_nweurope_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_not_cd_tt
+					NOT = { has_country_flag = can_nweurope_stance_cd }
+				}
+			}
+			click_effect = {
+				can_desk_apply_nweurope_overlord = yes
+				hidden_effect = { set_country_flag = { flag = can_nweurope_stance_cd days = 45 value = 1 } }
+			}
+		}
+		can_nweurope_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_unlocked_tt
+					has_country_flag = can_desk_nweurope_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_nweurope_meter_40_tt
+					check_variable = { can_nweurope_meter > 39 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_not_already_surge_tt
+					NOT = { check_variable = { can_nweurope_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_can_launch_surge_tt
+					can_lfr_can_launch_theater_surge = yes
+				}
+			}
+			click_effect = {
+				can_desk_apply_nweurope_surge = yes
+			}
+		}
+
+		### OTTAWA WAR CABINET — INSTANT EMERGENCY DIRECTIVES
+		can_dir_reinforcements_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_cabinet_dir_unlocked_tt
+					has_country_flag = can_cabinet_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_munitions_2_tt
+					check_variable = { can_munitions_pool > 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_dir_reinf_ready_tt
+					NOT = { has_country_flag = can_dir_reinf_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { can_munitions_pool = 2 }
+				can_spawn_reinforcement_corps_effect = yes
+				hidden_effect = { set_country_flag = { flag = can_dir_reinf_cd days = 150 value = 1 } }
+			}
+		}
+
+		can_dir_howe_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_cabinet_dir_unlocked_tt
+					has_country_flag = can_cabinet_directives_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_munitions_2_tt
+					check_variable = { can_munitions_pool > 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_dir_howe_ready_tt
+					NOT = { has_country_flag = can_dir_howe_cd }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { can_munitions_pool = 2 }
+				add_timed_idea = {
+					idea = can_howe_surge_idea
+					days = 60
+				}
+				hidden_effect = { set_country_flag = { flag = can_dir_howe_cd days = 150 value = 1 } }
+			}
+		}
+
+		can_dir_campx_detonate_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_campx_unlocked_tt
+					has_country_flag = can_campx_unlocked
+				}
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_campx_60_tt
+					check_variable = { can_campx_readiness > 59 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = CAN_trig_dir_campx_ready_tt
+					NOT = { has_country_flag = can_dir_campx_cd }
+				}
+			}
+			click_effect = {
+				can_desk_detonate_campx_effect = yes
+				hidden_effect = { set_country_flag = { flag = can_dir_campx_cd days = 120 value = 1 } }
+			}
+		}
+	}
+}

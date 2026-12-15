@@ -1,0 +1,164 @@
+###########################################################################
+# LFR - Canada (CAN) - CMHQ Overseas Operations 12-Button Board
+# Mirrors LFR_GER_okw_scripted_gui.txt & LFR_SOV_stavka_scripted_gui.txt
+###########################################################################
+scripted_gui = {
+	CAN_cmhq_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "CAN_cmhq_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			CAN_op_1_first_div_btn_click = {
+				set_country_flag = can_op_1_done
+				add_timed_idea = { idea = can_op_1st_div_britain_idea days = 120 }
+				add_command_power = 25
+				army_experience = 25
+				can_lfr_bop_shift_warcabinet_small = yes
+			}
+			CAN_op_2_battle_britain_btn_click = {
+				set_country_flag = can_op_2_done
+				add_timed_idea = { idea = can_op_battle_of_britain_idea days = 120 }
+				air_experience = 35
+				add_war_support = 0.04
+			}
+			CAN_op_3_gauntlet_btn_click = {
+				set_country_flag = can_op_3_done
+				add_timed_idea = { idea = can_op_gauntlet_idea days = 120 }
+				army_experience = 25
+				add_fuel = 30000
+			}
+			CAN_op_4_dieppe_btn_click = {
+				set_country_flag = can_op_4_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_dieppe_idea days = 120 }
+				army_experience = 45
+				add_command_power = 25
+			}
+			CAN_op_5_husky_btn_click = {
+				set_country_flag = can_op_5_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_husky_idea days = 120 }
+				army_experience = 30
+				can_lfr_bop_shift_warcabinet_small = yes
+			}
+			CAN_op_6_ortona_btn_click = {
+				set_country_flag = can_op_6_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_ortona_idea days = 120 }
+				add_war_support = 0.04
+				custom_effect_tooltip = can_lfr_army_change_tt
+				add_to_variable = { can_army_breakthrough = 0.03 tooltip = breakthrough_factor_tt }
+			}
+			CAN_op_7_overlord_juno_btn_click = {
+				set_country_flag = can_op_7_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_overlord_juno_idea days = 120 }
+				army_experience = 40
+				air_experience = 30
+				can_lfr_bop_shift_warcabinet_medium = yes
+			}
+			CAN_op_8_totalize_btn_click = {
+				set_country_flag = can_op_8_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_totalize_idea days = 120 }
+				custom_effect_tooltip = can_lfr_army_change_tt
+				add_to_variable = { can_army_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+			}
+			CAN_op_9_tractable_btn_click = {
+				set_country_flag = can_op_9_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_tractable_idea days = 120 }
+				add_command_power = 35
+				army_experience = 30
+			}
+			CAN_op_10_scheldt_btn_click = {
+				set_country_flag = can_op_10_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_scheldt_idea days = 120 }
+				custom_effect_tooltip = can_lfr_army_change_tt
+				add_to_variable = { can_army_river = -0.04 tooltip = can_lfr_river_crossing_tt }
+			}
+			CAN_op_11_veritable_btn_click = {
+				set_country_flag = can_op_11_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_veritable_idea days = 120 }
+				add_command_power = 35
+				custom_effect_tooltip = can_lfr_army_change_tt
+				add_to_variable = { can_army_art_attack = 0.04 tooltip = army_artillery_attack_factor_tt }
+			}
+			CAN_op_12_netherlands_btn_click = {
+				set_country_flag = can_op_12_done
+				set_country_flag = { flag = can_cmhq_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = can_op_liberate_netherlands_idea days = 150 }
+				add_war_support = 0.08
+				add_stability = 0.06
+				add_political_power = 80
+			}
+		}
+
+		triggers = {
+			CAN_op_1_first_div_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_1_done }
+				has_completed_focus = CAN_first_canadian_division_overseas
+				has_war = yes
+			}
+			CAN_op_2_battle_britain_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_2_done }
+				has_completed_focus = CAN_no1_squadron_britain
+				has_war = yes
+			}
+			CAN_op_3_gauntlet_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_3_done }
+				has_completed_focus = CAN_operation_gauntlet_raids
+				has_war = yes
+			}
+			CAN_op_4_dieppe_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_4_done }
+				has_completed_focus = CAN_lessons_of_dieppe
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_5_husky_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_5_done }
+				has_completed_focus = CAN_operation_husky_sicily
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_6_ortona_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_6_done }
+				has_completed_focus = CAN_battle_of_ortona
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_7_overlord_juno_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_7_done }
+				has_completed_focus = CAN_operation_overlord_juno
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_8_totalize_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_8_done }
+				has_completed_focus = CAN_operation_totalize_falaise
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_9_tractable_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_9_done }
+				has_completed_focus = CAN_operation_totalize_falaise
+				has_country_flag = can_op_8_done
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_10_scheldt_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_10_done }
+				has_completed_focus = CAN_battle_of_the_scheldt
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_11_veritable_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_11_done }
+				has_completed_focus = CAN_operation_veritable_rhine
+				can_lfr_cmhq_op_ready = yes
+			}
+			CAN_op_12_netherlands_btn_click_enabled = {
+				NOT = { has_country_flag = can_op_12_done }
+				has_completed_focus = CAN_liberation_of_netherlands
+				can_lfr_cmhq_op_ready = yes
+			}
+		}
+	}
+}

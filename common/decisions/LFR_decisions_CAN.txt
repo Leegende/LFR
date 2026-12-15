@@ -1,0 +1,400 @@
+###########################################################################
+# LFR - Canada (CAN) Flagship Overhaul - Decisions
+# Forgiving, high-agency decisions across 5 categories (0% Navy).
+###########################################################################
+
+### CATEGORY 1: PARLIAMENT HILL, BOP & CONFEDERATION UNITY
+can_lfr_parliament_category = {
+	can_dec_affirm_parliamentary_autonomy = {
+		icon = can_dec_parliament
+		cost = 40
+		days_re_enable = 90
+		allowed = { original_tag = CAN }
+		available = {
+			power_balance_value = { id = can_lfr_power_balance value > -0.90 }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = can_lfr_power_balance
+				value = -0.12
+				tooltip_side = can_lfr_bop_parliament_side
+			}
+			can_lfr_unity_up_5_effect = yes
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	can_dec_empower_war_cabinet = {
+		icon = can_dec_cmhq
+		cost = 40
+		days_re_enable = 90
+		allowed = { original_tag = CAN }
+		available = {
+			power_balance_value = { id = can_lfr_power_balance value < 0.90 }
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = can_lfr_power_balance
+				value = 0.12
+				tooltip_side = can_lfr_bop_warcabinet_side
+			}
+			army_experience = 15
+			add_command_power = 20
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 3 has_war = yes }
+		}
+	}
+
+	can_dec_quebec_cultural_accord = {
+		icon = can_dec_parliament
+		cost = 35
+		days_re_enable = 120
+		allowed = { original_tag = CAN }
+		available = {
+			check_variable = { can_unity < 95 }
+		}
+		complete_effect = {
+			can_lfr_unity_up_10_effect = yes
+			add_stability = 0.03
+			can_lfr_bop_shift_parliament_small = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	can_dec_victory_loan_drive = {
+		icon = can_dec_industry
+		cost = 30
+		days_re_enable = 150
+		allowed = { original_tag = CAN }
+		visible = {
+			OR = {
+				has_completed_focus = CAN_if_day_war_bonds
+				has_completed_focus = CAN_victory_loan_drives
+			}
+		}
+		available = { has_war = yes }
+		complete_effect = {
+			add_political_power = 60
+			add_war_support = 0.04
+			can_lfr_munitions_up_1_effect = yes
+			custom_effect_tooltip = can_lfr_eco_change_tt
+			add_to_variable = { can_eco_consumer = -0.01 tooltip = consumer_goods_factor_tt }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	can_dec_royal_radio_address = {
+		icon = can_dec_parliament
+		cost = 25
+		days_re_enable = 120
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_wartime_information_board }
+		complete_effect = {
+			add_war_support = 0.04
+			add_stability = 0.03
+			can_lfr_unity_up_5_effect = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	can_dec_army_doctrine_respec = {
+		icon = can_dec_cmhq
+		cost = 0
+		custom_cost_trigger = { has_army_experience > 99 }
+		custom_cost_text = decision_cost_army_xp_100
+		days_re_enable = 365
+		allowed = { original_tag = CAN }
+		visible = {
+			OR = {
+				has_idea = can_lfr_mcnaughton_doctrine_idea
+				has_idea = can_lfr_crerar_doctrine_idea
+				has_idea = can_lfr_simonds_doctrine_idea
+			}
+		}
+		complete_effect = {
+			hidden_effect = { army_experience = -100 }
+			country_event = { id = can_lfr.24 hours = 1 }
+			custom_effect_tooltip = can_lfr_24_event_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+### CATEGORY 2: CMHQ OVERSEAS OPERATIONS (Additional Decisions alongside 12-Button Board)
+can_lfr_cmhq_category = {
+	can_dec_deploy_overseas_reinforcements = {
+		icon = can_dec_cmhq
+		cost = 50
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		visible = { has_war = yes }
+		available = { has_manpower > 30000 }
+		complete_effect = {
+			can_spawn_reinforcement_corps_effect = yes
+			add_command_power = 20
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	can_dec_atlantic_troop_convoy_surge = {
+		icon = can_dec_allies
+		cost = 35
+		days_re_enable = 120
+		allowed = { original_tag = CAN }
+		visible = { has_country_flag = can_desk_atlantic_unlocked }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = CAN }
+			add_to_variable = { can_atlantic_meter = 20 tooltip = can_atlantic_meter_gain_tt }
+			hidden_effect = { clamp_variable = { var = can_atlantic_meter min = 0 max = 100 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	can_dec_rehearse_amphibious_assaults = {
+		icon = can_dec_cmhq
+		cost = 40
+		days_re_enable = 150
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_combined_operations_training }
+		complete_effect = {
+			army_experience = 25
+			add_to_variable = { can_nweurope_meter = 20 tooltip = can_nweurope_meter_gain_tt }
+			add_to_variable = { can_italy_meter = 15 tooltip = can_italy_meter_gain_tt }
+			hidden_effect = {
+				clamp_variable = { var = can_nweurope_meter min = 0 max = 100 }
+				clamp_variable = { var = can_italy_meter min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+
+### CATEGORY 3: DEPARTMENT OF MUNITIONS & SUPPLY (C.D. HOWE)
+can_lfr_dms_category = {
+	can_dec_dual_purpose_cash_in = {
+		icon = can_dec_industry
+		cost = 30
+		fire_only_once = yes
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_dual_purpose_factories }
+		available = {
+			OR = {
+				has_war = yes
+				threat > 0.40
+			}
+		}
+		complete_effect = {
+			add_offsite_building = { type = arms_factory level = 5 }
+			1 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			377 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			can_lfr_munitions_up_2_effect = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	can_dec_expand_quebec_crown_hub = {
+		icon = can_dec_industry
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_st_lawrence_industrial_corridor }
+		available = { 1 = { is_controlled_by = ROOT } }
+		complete_effect = {
+			1 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = can_lfr_crown_hub } } }
+					add_dynamic_modifier = { modifier = can_lfr_crown_hub }
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	can_dec_expand_ontario_crown_hub = {
+		icon = can_dec_industry
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_golden_horseshoe_steelworks }
+		available = { 377 = { is_controlled_by = ROOT } }
+		complete_effect = {
+			377 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = can_lfr_crown_hub } } }
+					add_dynamic_modifier = { modifier = can_lfr_crown_hub }
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	can_dec_sarnia_rubber_expansion = {
+		icon = can_dec_industry
+		cost = 45
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_polymer_corporation_sarnia }
+		available = { 377 = { is_controlled_by = ROOT } }
+		complete_effect = {
+			377 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				add_resource = { type = rubber amount = 18 }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	can_dec_arvida_aluminium_smelt = {
+		icon = can_dec_industry
+		cost = 45
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		visible = { has_completed_focus = CAN_alcan_arvida_smelters }
+		available = { 1 = { is_controlled_by = ROOT } }
+		complete_effect = {
+			1 = {
+				add_resource = { type = aluminium amount = 35 }
+				add_resource = { type = steel amount = 25 }
+			}
+			can_lfr_munitions_up_1_effect = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	can_dec_howe_mio_fund_transfer = {
+		icon = can_dec_industry
+		cost = 35
+		days_re_enable = 120
+		allowed = { original_tag = CAN }
+		complete_effect = {
+			mio:can_mlw_tank_organization = { add_mio_funds = 350 }
+			mio:can_ford_gm_cmp_organization = { add_mio_funds = 350 }
+			mio:can_dehavilland_canadair_organization = { add_mio_funds = 350 }
+			mio:can_victory_aircraft_organization = { add_mio_funds = 350 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}
+
+### CATEGORY 4: CAMP X & ALLIED INTELLIGENCE (WILLIAM STEPHENSON "INTREPID")
+can_lfr_campx_category = {
+	can_dec_campx_agent_drop = {
+		icon = can_dec_intel
+		cost = 35
+		days_re_enable = 90
+		allowed = { original_tag = CAN }
+		available = { has_war = yes }
+		complete_effect = {
+			add_to_variable = { can_campx_readiness = 25 tooltip = can_campx_readiness_gain_tt }
+			hidden_effect = { clamp_variable = { var = can_campx_readiness min = 0 max = 100 } }
+			army_experience = 15
+			add_command_power = 20
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	can_dec_campx_hydra_cipher_sweep = {
+		icon = can_dec_intel
+		cost = 40
+		days_re_enable = 150
+		allowed = { original_tag = CAN }
+		available = { has_war = yes }
+		complete_effect = {
+			add_to_variable = { can_campx_readiness = 20 tooltip = can_campx_readiness_gain_tt }
+			hidden_effect = { clamp_variable = { var = can_campx_readiness min = 0 max = 100 } }
+			add_to_variable = { can_nweurope_meter = 15 tooltip = can_nweurope_meter_gain_tt }
+			hidden_effect = { clamp_variable = { var = can_nweurope_meter min = 0 max = 100 } }
+			air_experience = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+
+### CATEGORY 5: COMMONWEALTH MUTUAL AID & TRANS-ATLANTIC LIFELINE
+can_lfr_mutual_aid_category = {
+	can_dec_mutual_aid_britain = {
+		icon = can_dec_allies
+		cost = 30
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		available = {
+			country_exists = ENG
+			is_in_faction_with = ENG
+		}
+		complete_effect = {
+			ENG = {
+				add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = CAN }
+				add_equipment_to_stockpile = { type = motorised_equipment amount = 400 producer = CAN }
+				add_equipment_to_stockpile = { type = convoy_1 amount = 35 producer = CAN }
+				add_timed_idea = { idea = can_lfr_mutual_aid_recipient_idea days = 120 }
+				add_opinion_modifier = { target = CAN modifier = can_lfr_mutual_aid_partner }
+			}
+			add_political_power = 50
+			add_war_support = 0.03
+			army_experience = 20
+			can_lfr_munitions_up_1_effect = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	can_dec_mutual_aid_france = {
+		icon = can_dec_allies
+		cost = 30
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		available = {
+			country_exists = FRA
+			is_in_faction_with = FRA
+		}
+		complete_effect = {
+			FRA = {
+				add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = CAN }
+				add_equipment_to_stockpile = { type = artillery_0_equipment amount = 150 producer = CAN }
+				add_timed_idea = { idea = can_lfr_mutual_aid_recipient_idea days = 120 }
+				add_opinion_modifier = { target = CAN modifier = can_lfr_free_france_solidarity }
+			}
+			can_lfr_unity_up_5_effect = yes
+			army_experience = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	can_dec_mutual_aid_soviet_valentine = {
+		icon = can_dec_allies
+		cost = 35
+		days_re_enable = 180
+		allowed = { original_tag = CAN }
+		available = {
+			country_exists = SOV
+			SOV = { has_war_with = GER }
+			has_war_with = GER
+		}
+		complete_effect = {
+			SOV = {
+				add_equipment_to_stockpile = { type = motorised_equipment amount = 450 producer = CAN }
+				add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = CAN }
+				add_opinion_modifier = { target = CAN modifier = can_lfr_soviet_arctic_aid }
+			}
+			add_political_power = 40
+			army_experience = 25
+			mio:can_angus_shops_heavy_organization = { add_mio_funds = 450 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

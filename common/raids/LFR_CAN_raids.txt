@@ -1,0 +1,481 @@
+###########################################################################
+# LFR - Canada (CAN) - 6 Historical Non-Naval Air & Airborne/Commando Raids
+# Mirrors LFR_GER_raids.txt & LFR_SOV_raids.txt (HOI4 1.20 verified).
+# All target states & provinces verified on LFR map!
+###########################################################################
+
+types = {
+	### 1. Operation Jubilee — Dieppe Coastal Reconnaissance Raid (Haute-Normandie: 442 / Prov 12898)
+	CAN_dieppe_recon_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			442 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_operation_gauntlet_raids
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 12898 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				shocktrooper_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = coastal_bunker damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
+						damage_building = { type = coastal_bunker damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 90 }
+						damage_building = { type = coastal_bunker damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 70 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. RCAF No. 6 Group — Ruhr Industrial Bombing Raid (Rhineland: 189 / Prov 12390)
+	CAN_no6_group_ruhr_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			189 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_no6_group_ruhr_offensive
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 12390 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 2 }
+						damage_building = { type = industrial_complex damage = 1 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 25 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = industrial_complex damage = 2 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 4 }
+						damage_building = { type = industrial_complex damage = 3 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 3. RCAF No. 6 Group — Hamburg Strategic Air Raid (Hamburg: 493 / Prov 7220)
+	CAN_no6_group_hamburg_raid = {
+		days_to_prepare = 25
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			493 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_gomorrah_bomber_support
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 7220 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.40 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { var:actor_country = { air_experience = 15 } }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = industrial_complex damage = 2 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 25 } }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 3 }
+						damage_building = { type = industrial_complex damage = 3 }
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 45 add_war_support = 0.04 } }
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = arms_factory damage = 4 }
+						damage_building = { type = industrial_complex damage = 4 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = { var:actor_country = { air_experience = 65 add_war_support = 0.06 } }
+			}
+		}
+	}
+
+	### 4. Operation Husky — Sicily Airborne Drop (Eastern Sicily: 505 / Prov 15350)
+	CAN_sicily_airborne_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			505 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_operation_husky_sicily
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 15350 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = { shocktrooper_battalion = { min = 4 } }
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.22 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = infrastructure damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.20 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.30
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.45
+					var:actor_country = { army_experience = 50 add_war_support = 0.05 }
+				}
+			}
+		}
+	}
+
+	### 5. Operation Overlord — Juno Flank Airborne Drop (Normandy: 342 / Prov 2067)
+	CAN_juno_overlord_airborne_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 18 }
+		command_power = 15
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			342 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_operation_overlord_juno
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 2067 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = { shocktrooper_battalion = { min = 4 } }
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = coastal_bunker damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.20 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 75 }
+						damage_building = { type = coastal_bunker damage = 3 }
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 45 add_war_support = 0.05 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 105 }
+						damage_building = { type = coastal_bunker damage = 4 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.08 }
+				}
+			}
+		}
+	}
+
+	### 6. Operation Infatuate — Scheldt & Antwerp Crossing Raid (Antwerp: 415 / Prov 12205)
+	CAN_scheldt_walcheren_raid = {
+		days_to_prepare = 20
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 18 }
+		command_power = 15
+
+		allowed = { original_tag = CAN }
+		fire_only_once = yes
+
+		show_target = {
+			415 = { controller = { has_war_with = CAN } }
+		}
+		available = {
+			has_completed_focus = CAN_battle_of_the_scheldt
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 12205 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = { shocktrooper_battalion = { min = 4 } }
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.25 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = { raid_add_unit_experience = 0.10 }
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = { damage_building = { type = bunker damage = 2 } }
+				}
+				actor_effects = { raid_add_unit_experience = 0.20 }
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 75 }
+						damage_building = { type = bunker damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 45 add_war_support = 0.05 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 105 }
+						damage_building = { type = bunker damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 65 add_war_support = 0.08 }
+				}
+			}
+		}
+	}
+}

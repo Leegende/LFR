@@ -1,0 +1,405 @@
+###########################################################################
+# LFR - Canada (CAN) - Ottawa War Cabinet & Overseas Expeditionary Desk UI
+# Embedded directly inside the Focus Tree via focus_inlay_windows (HOI4 1.20)
+# bgfx-safe: fixed non-tiled background + fixed buttons + progressbartype
+###########################################################################
+guiTypes = {
+
+	containerWindowType = {
+		name = "can_war_cabinet_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 631 height = 583 }
+		clipping = no
+
+		background = {
+			name = "can_war_cabinet_desk_bg"
+			quadTextureSprite = "GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		# Title Header
+		instantTextBoxType = {
+			name = "can_desk_title"
+			orientation = upper_left
+			position = { x = 24 y = 16 }
+			font = "hoi_30header"
+			text = "CAN_desk_title_text"
+			format = center
+			maxWidth = 583
+			alwaystransparent = yes
+		}
+
+		# Top Command Bar: Mackenzie King Portrait + Munitions Pool + Camp X Gauge
+		iconType = {
+			name = "king_portrait"
+			spriteType = "GFX_can_inlay_portrait_king"
+			position = { x = 34 y = 54 }
+			scale = 0.34
+			context_aware_tooltip = CAN_desk_king_tt
+		}
+
+		instantTextBoxType = {
+			name = "can_king_header_name"
+			position = { x = 104 y = 58 }
+			font = "hoi_18mbs"
+			context_aware_text = "CAN_desk_king_header_text"
+			format = left
+			maxWidth = 260
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_munitions_txt"
+			position = { x = 104 y = 84 }
+			font = "hoi_18mbs"
+			context_aware_text = "CAN_desk_munitions_status_text"
+			format = left
+			maxWidth = 270
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_campx_label_txt"
+			position = { x = 396 y = 62 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_desk_campx_status_text"
+			format = left
+			maxWidth = 200
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "can_campx_meter_bar"
+			spriteType = "GFX_can_campx_meter_bar"
+			position = { x = 396 y = 90 }
+			context_aware_tooltip = CAN_desk_campx_bar_tt
+		}
+
+		# =====================================================================
+		# SECTOR 1: ATLANTIC BRIDGE (Halifax & Air Ferry Command) — x = 26..204
+		# =====================================================================
+		instantTextBoxType = {
+			name = "can_atlantic_title"
+			position = { x = 26 y = 140 }
+			font = "hoi_18mbs"
+			text = "CAN_sector_atlantic_title"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_atlantic_meter_txt"
+			position = { x = 26 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_atlantic_meter_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "can_atlantic_meter_bar"
+			spriteType = "GFX_can_theater_meter_bar"
+			position = { x = 38 y = 184 }
+			context_aware_tooltip = CAN_atlantic_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "can_atlantic_escort_btn"
+			position = { x = 41 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_escort"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_atlantic_escort_tt
+		}
+		iconType = {
+			name = "can_atlantic_escort_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_atlantic_ferry_btn"
+			position = { x = 41 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_ferry"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_atlantic_ferry_tt
+		}
+		iconType = {
+			name = "can_atlantic_ferry_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_atlantic_surge_btn"
+			position = { x = 41 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_atlantic_surge_tt
+		}
+		iconType = {
+			name = "can_atlantic_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_atlantic_active_txt"
+			position = { x = 26 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_atlantic_active_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 2: ITALIAN CAMPAIGN (I Canadian Corps) — x = 226..404
+		# =====================================================================
+		instantTextBoxType = {
+			name = "can_italy_title"
+			position = { x = 226 y = 140 }
+			font = "hoi_18mbs"
+			text = "CAN_sector_italy_title"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_italy_meter_txt"
+			position = { x = 226 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_italy_meter_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "can_italy_meter_bar"
+			spriteType = "GFX_can_theater_meter_bar"
+			position = { x = 238 y = 184 }
+			context_aware_tooltip = CAN_italy_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "can_italy_train_btn"
+			position = { x = 241 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_train"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_italy_train_tt
+		}
+		iconType = {
+			name = "can_italy_train_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_italy_assault_btn"
+			position = { x = 241 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_assault"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_italy_assault_tt
+		}
+		iconType = {
+			name = "can_italy_assault_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_italy_surge_btn"
+			position = { x = 241 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_italy_surge_tt
+		}
+		iconType = {
+			name = "can_italy_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_italy_active_txt"
+			position = { x = 226 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_italy_active_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 3: NORTHWEST EUROPE (First Canadian Army) — x = 426..604
+		# =====================================================================
+		instantTextBoxType = {
+			name = "can_nweurope_title"
+			position = { x = 426 y = 140 }
+			font = "hoi_18mbs"
+			text = "CAN_sector_nweurope_title"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_nweurope_meter_txt"
+			position = { x = 426 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_nweurope_meter_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "can_nweurope_meter_bar"
+			spriteType = "GFX_can_theater_meter_bar"
+			position = { x = 438 y = 184 }
+			context_aware_tooltip = CAN_nweurope_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "can_nweurope_plan_btn"
+			position = { x = 441 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_plan"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_nweurope_plan_tt
+		}
+		iconType = {
+			name = "can_nweurope_plan_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_nweurope_overlord_btn"
+			position = { x = 441 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_overlord"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_nweurope_overlord_tt
+		}
+		iconType = {
+			name = "can_nweurope_overlord_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_nweurope_surge_btn"
+			position = { x = 441 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_stance_surge"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_nweurope_surge_tt
+		}
+		iconType = {
+			name = "can_nweurope_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "can_nweurope_active_txt"
+			position = { x = 426 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_nweurope_active_text"
+			format = center
+			maxWidth = 178
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# BOTTOM BAR: OTTAWA EMERGENCY DIRECTIVES — (y = 412..555)
+		# =====================================================================
+		instantTextBoxType = {
+			name = "can_directives_header"
+			position = { x = 24 y = 412 }
+			font = "hoi_20b"
+			text = "CAN_directives_header_text"
+			format = center
+			maxWidth = 583
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "can_dir_reinforcements_btn"
+			position = { x = 41 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_dir_reinforcements"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_dir_reinforcements_tt
+		}
+
+		buttonType = {
+			name = "can_dir_howe_surge_btn"
+			position = { x = 241 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_dir_howe_surge"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_dir_howe_surge_tt
+		}
+
+		buttonType = {
+			name = "can_dir_campx_detonate_btn"
+			position = { x = 441 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "CAN_btn_dir_campx"
+			clicksound = click_ok
+			context_aware_tooltip = CAN_dir_campx_tt
+		}
+
+		instantTextBoxType = {
+			name = "can_directives_footer"
+			position = { x = 30 y = 496 }
+			font = "hoi_16mbs"
+			context_aware_text = "CAN_directives_footer_text"
+			format = center
+			maxWidth = 571
+			alwaystransparent = yes
+		}
+	}
+}

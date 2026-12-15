@@ -1,0 +1,123 @@
+###########################################################################
+# LFR - Canada (CAN) - Forgiving Dual-Positive Balance of Power
+# Left:  Parliament & Dominion Autonomy (Stability, PP, CIV, Consumer Goods)
+# Right: War Cabinet & Imperial Crusade (MIL, Output, Command Power, Assault)
+###########################################################################
+can_lfr_power_balance = {
+	initial_value = -0.20
+	left_side = can_lfr_bop_parliament_side
+	right_side = can_lfr_bop_warcabinet_side
+	decision_category = can_lfr_parliament_category
+
+	### Center: Confederation Equilibrium
+	range = {
+		id = can_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Parliament & Dominion Autonomy (Purely Rewarding Stability & Economy!)
+	side = {
+		id = can_lfr_bop_parliament_side
+		icon = GFX_bop_CAN_parliament_side
+
+		range = {
+			id = can_lfr_bop_parliament_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = can_lfr_bop_parliament_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = can_lfr_bop_parliament_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.20
+				stability_factor = 0.14
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: War Cabinet & Imperial Crusade (Purely Rewarding War Industry & Combat!)
+	side = {
+		id = can_lfr_bop_warcabinet_side
+		icon = GFX_bop_CAN_warcabinet_side
+
+		range = {
+			id = can_lfr_bop_warcabinet_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.10
+				production_speed_arms_factory_factor = 0.06
+				planning_speed = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = can_lfr_bop_warcabinet_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				planning_speed = 0.12
+				army_org_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = can_lfr_bop_warcabinet_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.28
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				industrial_capacity_factory = 0.08
+				breakthrough_factor = 0.05
+				army_org_factor = 0.05
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}
