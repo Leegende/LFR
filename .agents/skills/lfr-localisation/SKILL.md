@@ -14,7 +14,26 @@ description: >-
 - **Vanilla-Kollisionen vermeiden**: Überschreibt ein Key einen Vanilla-Key (z. B. in Overhaul-Dateien), gehört er in `localisation/english/replace/` (bzw. `localisation/german/replace/`).
 - **Keine Flavor-Descriptions (`*_desc`)**: Keine Flavor-/Fließtext-`*_desc`-Keys für Decisions, Decision-Categories, Fokusse, Ideas/Spirits/Concerns, Technologien, Dynamic/Static Modifiers, Subunits, Equipment, Raids, Special Projects, Faction Goals/Rules oder Traits anlegen. Eigene Keys weglassen; bei Vanilla-IDs oder expliziten `desc =`/`description =`-Skriptreferenzen auf `""` setzen (`replace/` bei Vanilla-Keys). Nur Events (`.d`), Game-Rule-Optionen und funktionale Effekt-/UI-Tooltips bleiben erhalten.
 
-## 2. Schnelle Prüfung & BOM-Fix
+## 2. Tooltip-Formatierungsstandard (LFR Vanilla+)
+- **Keine `\t`-Tabs**: `cg_16b` rendert `\t` mit `0 px`. Ebene-1-Bullets nutzen `   §g-§! `, Ebene-2-Bullets `       §g-§! ` (Fokus-Voraussetzungen in `replace/LFR_focus_l_english.yml`: `   ` bzw. `      `).
+- **Idea-/Law-/Spirit-/Dynamic-Modifier-Boni & Anti-Doppel-Bullet**:
+  - Alle Modifier-Display-Keys (`MODIFIER_*`, `MODIFIERS_*`, `modifier_*`, `*_research`, `*_cost_factor`, `*_speed_factor` usw. — **keine** UI-Header/Stat-Labels wie `STABILITY`, `STAT_*`) in `replace/LFR_override_*.yml` beginnen automatisch mit `   §g-§! `.
+  - `EFFECT_SHOW_IDEA_TOOLTIP_DETAILED`, `EFFECT_ADD_*_IDEA*`, `EFFECT_CHANGE_LAW_*`, `EFFECT_ADD_DYMAMIC_MODIFIER*` und `EFFECT_ADD_RELATION_MODIFIER` in `replace/LFR_tooltip_readability_l_english.yml` schließen nach `$DESC$` mit `\n` ab.
+  - Bei `$MODIFIER_*$` / `$modifier_*$` in Variablen- oder Berater-Tooltips **niemals** ein zweites `§g-§! ` voranstellen:
+    - Ebene 1 (`add_to_variable`- oder direkte Liste): `"$MODIFIER_MAX_PLANNING$: $RIGHT|+=%1$"`
+    - Ebene 2 (unter Berater/National Spirit): `"    $MODIFIER_CONSUMER_GOODS_FACTOR$: §G-4%§!"` (4 Leerzeichen + 3 Leerzeichen im Key = 7 Leerzeichen)
+  - Niemals mit Bullet versehene `$MODIFIER_*$`-Keys mitten im Fließtext oder in UI-Labels einbetten.
+- **Standard-Templates**:
+  - `Modify`-Header: `"\n£pol_idea_slot Modify §Y<Name>§! by:"`
+  - Berater-/General-Freischaltung: `"\n£pol_power §GAvailable§! as §YPolitical Advisor§!:\n   §g-§! £political_advisor_cost_modifier_texticon §Y<Name>§! §g(£pol_power 125)§!\n    $MODIFIER_STABILITY_FACTOR$: §G+8%§!"`
+  - Eigene `add_to_variable`-Tooltips ohne `$MODIFIER_*$`: `"   §g-§! £<icon> <Label>: $RIGHT|+=%1$"` (stets mit verifiziertem `: $RIGHT|...$`)
+  - Event-Vorschauen (`*_event_tt`): `"   §g-§! £<icon> <Label>: §G+X§!"` (bei Auswahloptionen: `"   §g-§! §Y<Option>§!§g:§! £<icon> §G+X§!"`)
+- **Icon-Abstände & Verifikation**:
+  - `1` Leerzeichen nach Standard-27px-Icons (`£icon Text`).
+  - `2` Leerzeichen **nur** nach 18×18px-Vanilla-Icons (`£trigger_no  `, `£trigger_yes  `), `£*_inline  `, den 4 schmalen Research-Icons (`£electronics_texticon  `, `£excavation_texticon  `, `£synthetic_resources_texticon  `, `£production_category_texticon  `) sowie `£ctrl  ` / `£b  `.
+  - Jedes verwendete `£icon` muss in `interface/**/*.gfx` existieren; bei neuen/geänderten Keys immer per Python-Expansion auf `0` doppelte `§g-§!` auf derselben Zeile und `0` `\t` prüfen.
+
+## 3. Schnelle Prüfung & BOM-Fix
 - Einzelne Datei oder ganzen `localisation/`-Ordner prüfen (BOM, Header, doppelte Keys, unescaped Quotes, EN↔DE-Parität sofern `localisation/german/` existiert):
   `python .agents/skills/lfr-localisation/scripts/check_loc.py localisation/`
 - Fehlenden UTF-8 BOM automatisch reparieren:
