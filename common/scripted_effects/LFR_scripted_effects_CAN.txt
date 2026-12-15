@@ -120,6 +120,7 @@ can_lfr_setup_effect = {
 	set_variable = { can_nweurope_stance = 1 }
 	set_variable = { can_campx_readiness = 15 }
 	set_variable = { can_munitions_quarter_counter = 0 }
+	set_variable = { can_sarnia_expansions = 0 }
 	set_variable = { can_surge_attack = 0 }
 	set_variable = { can_surge_breakthrough = 0 }
 	set_variable = { can_surge_speed = 0 }
@@ -228,16 +229,18 @@ can_lfr_bop_shift_warcabinet_medium = {
 }
 
 ###########################################################################
-# Ottawa War Cabinet Inlay — 3 Overseas Theater Desks
+# Ottawa War Cabinet Inlay — 3 Overseas Theater Desks (Ongoing Stances + Surges)
 ###########################################################################
 can_desk_apply_atlantic_escort = {
 	set_variable = { can_atlantic_stance = 1 }
-	add_equipment_to_stockpile = { type = convoy_1 amount = 25 producer = CAN }
+	remove_ideas = can_stance_atlantic_ferry_idea
+	add_ideas = can_stance_atlantic_escort_idea
 }
 
 can_desk_apply_atlantic_ferry = {
 	set_variable = { can_atlantic_stance = 2 }
-	air_experience = 15
+	remove_ideas = can_stance_atlantic_escort_idea
+	add_ideas = can_stance_atlantic_ferry_idea
 }
 
 can_desk_apply_atlantic_surge = {
@@ -253,26 +256,28 @@ can_desk_apply_atlantic_surge = {
 	set_country_flag = { flag = can_theater_surge_active days = 60 value = 1 }
 	set_country_flag = { flag = can_theater_surge_cd days = 90 value = 1 }
 	set_country_flag = { flag = can_atlantic_surge_active days = 60 value = 1 }
-	add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = CAN }
+	add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = CAN }
 	add_fuel = 40000
 }
 
 can_desk_apply_italy_training = {
 	set_variable = { can_italy_stance = 1 }
-	army_experience = 15
+	remove_ideas = can_stance_italy_assault_idea
+	add_ideas = can_stance_italy_training_idea
 }
 
 can_desk_apply_italy_assault = {
 	set_variable = { can_italy_stance = 2 }
-	add_command_power = 20
+	remove_ideas = can_stance_italy_training_idea
+	add_ideas = can_stance_italy_assault_idea
 }
 
 can_desk_apply_italy_surge = {
 	set_variable = { can_italy_stance = 3 }
 	subtract_from_variable = { can_italy_meter = 40 }
 	clamp_variable = { var = can_italy_meter min = 0 max = 100 }
-	set_variable = { can_surge_attack = 0.12 }
-	set_variable = { can_surge_breakthrough = 0.14 }
+	set_variable = { can_surge_attack = 0.10 }
+	set_variable = { can_surge_breakthrough = 0.12 }
 	set_variable = { can_surge_speed = 0.08 }
 	set_variable = { can_surge_amphib = 0.15 }
 	set_variable = { can_surge_air = 0.08 }
@@ -284,22 +289,24 @@ can_desk_apply_italy_surge = {
 
 can_desk_apply_nweurope_planning = {
 	set_variable = { can_nweurope_stance = 1 }
-	add_command_power = 25
+	remove_ideas = can_stance_nweurope_overlord_idea
+	add_ideas = can_stance_nweurope_plan_idea
 }
 
 can_desk_apply_nweurope_overlord = {
 	set_variable = { can_nweurope_stance = 2 }
-	army_experience = 20
+	remove_ideas = can_stance_nweurope_plan_idea
+	add_ideas = can_stance_nweurope_overlord_idea
 }
 
 can_desk_apply_nweurope_surge = {
 	set_variable = { can_nweurope_stance = 3 }
 	subtract_from_variable = { can_nweurope_meter = 40 }
 	clamp_variable = { var = can_nweurope_meter min = 0 max = 100 }
-	set_variable = { can_surge_attack = 0.15 }
-	set_variable = { can_surge_breakthrough = 0.16 }
-	set_variable = { can_surge_speed = 0.12 }
-	set_variable = { can_surge_amphib = 0.25 }
+	set_variable = { can_surge_attack = 0.12 }
+	set_variable = { can_surge_breakthrough = 0.14 }
+	set_variable = { can_surge_speed = 0.10 }
+	set_variable = { can_surge_amphib = 0.22 }
 	set_variable = { can_surge_air = 0.10 }
 	add_dynamic_modifier = { modifier = can_lfr_theater_surge days = 60 }
 	set_country_flag = { flag = can_theater_surge_active days = 60 value = 1 }
@@ -308,27 +315,77 @@ can_desk_apply_nweurope_surge = {
 }
 
 ###########################################################################
-# Camp X SOE Sabotage Detonation (Inlay Emergency Button)
+# Camp X SOE Sabotage Detonation (Inlay Emergency Button — NW Europe, Italy & Germany)
 ###########################################################################
 can_desk_detonate_campx_effect = {
 	set_variable = { can_campx_readiness = 0 }
 	custom_effect_tooltip = CAN_campx_detonate_effect_tt
 	hidden_effect = {
-		every_state = {
+		if = {
 			limit = {
-				OR = {
-					state = 342
-					state = 442
-					state = 97
-					state = 317
-					state = 415
-					state = 333
-					state = 189
+				any_state = {
+					OR = {
+						state = 342
+						state = 442
+						state = 97
+						state = 317
+						state = 415
+						state = 333
+						state = 189
+						state = 186
+						state = 493
+						state = 182
+						state = 505
+						state = 29
+						state = 114
+						state = 111
+						state = 438
+						state = 110
+						state = 107
+					}
+					controller = { has_war_with = ROOT }
 				}
-				controller = { has_war_with = ROOT }
 			}
-			add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
-			damage_building = { type = infrastructure damage = 2 }
+			every_state = {
+				limit = {
+					OR = {
+						state = 342
+						state = 442
+						state = 97
+						state = 317
+						state = 415
+						state = 333
+						state = 189
+						state = 186
+						state = 493
+						state = 182
+						state = 505
+						state = 29
+						state = 114
+						state = 111
+						state = 438
+						state = 110
+						state = 107
+					}
+					controller = { has_war_with = ROOT }
+				}
+				add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
+				damage_building = { type = infrastructure damage = 2 }
+			}
+		}
+		else = {
+			random_enemy_country = {
+				every_controlled_state = {
+					limit = {
+						OR = {
+							is_capital = yes
+							check_variable = { building_level@arms_factory > 3 }
+						}
+					}
+					add_dynamic_modifier = { modifier = can_lfr_commando_chaos days = 60 }
+					damage_building = { type = infrastructure damage = 2 }
+				}
+			}
 		}
 	}
 	army_experience = 25
@@ -336,7 +393,7 @@ can_desk_detonate_campx_effect = {
 }
 
 ###########################################################################
-# Canadian Veteran Division Spawners (100% Verified LFR Subunits!)
+# Canadian Veteran Division Spawners (100% Verified LFR Subunits + Safe Fallbacks!)
 ###########################################################################
 can_spawn_reinforcement_corps_effect = {
 	custom_effect_tooltip = CAN_spawn_reinforcement_corps_tt
@@ -378,6 +435,12 @@ can_spawn_reinforcement_corps_effect = {
 				create_unit = { division = "name = \"Ontario Expeditionary Division\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
+		else = {
+			capital_scope = {
+				create_unit = { division = "name = \"Canadian Overseas Brigade\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+				create_unit = { division = "name = \"Dominion Expeditionary Division\" division_template = \"Canadian Overseas Infantry\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
 	}
 }
 
@@ -405,6 +468,11 @@ can_spawn_1st_parachute_effect = {
 		if = {
 			limit = { 377 = { is_controlled_by = ROOT } }
 			377 = {
+				create_unit = { division = "name = \"1st Canadian Parachute Battalion\" division_template = \"1st Canadian Parachute\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"1st Canadian Parachute Battalion\" division_template = \"1st Canadian Parachute\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
@@ -436,6 +504,11 @@ can_spawn_devils_brigade_effect = {
 		if = {
 			limit = { 1 = { is_controlled_by = ROOT } }
 			1 = {
+				create_unit = { division = "name = \"The Devil's Brigade (1st SSF)\" division_template = \"First Special Service Force\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"The Devil's Brigade (1st SSF)\" division_template = \"First Special Service Force\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}
@@ -471,6 +544,11 @@ can_spawn_5th_armoured_effect = {
 		if = {
 			limit = { 377 = { is_controlled_by = ROOT } }
 			377 = {
+				create_unit = { division = "name = \"5th Canadian (Armoured) Division\" division_template = \"Canadian Armoured Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
+			}
+		}
+		else = {
+			capital_scope = {
 				create_unit = { division = "name = \"5th Canadian (Armoured) Division\" division_template = \"Canadian Armoured Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = ROOT }
 			}
 		}

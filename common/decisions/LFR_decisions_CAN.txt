@@ -66,7 +66,7 @@ can_lfr_parliament_category = {
 
 	can_dec_victory_loan_drive = {
 		icon = can_dec_industry
-		cost = 30
+		cost = 40
 		days_re_enable = 150
 		allowed = { original_tag = CAN }
 		visible = {
@@ -77,11 +77,9 @@ can_lfr_parliament_category = {
 		}
 		available = { has_war = yes }
 		complete_effect = {
-			add_political_power = 60
 			add_war_support = 0.04
 			can_lfr_munitions_up_1_effect = yes
-			custom_effect_tooltip = can_lfr_eco_change_tt
-			add_to_variable = { can_eco_consumer = -0.01 tooltip = consumer_goods_factor_tt }
+			add_timed_idea = { idea = can_victory_loan_bonds_idea days = 120 }
 		}
 		ai_will_do = { factor = 5 }
 	}
@@ -187,14 +185,34 @@ can_lfr_dms_category = {
 			}
 		}
 		complete_effect = {
-			add_offsite_building = { type = arms_factory level = 5 }
-			1 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			add_offsite_building = { type = arms_factory level = 4 }
+			if = {
+				limit = { 1 = { is_controlled_by = ROOT } }
+				1 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
 			}
-			377 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			if = {
+				limit = { 377 = { is_controlled_by = ROOT } }
+				377 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 312 = { is_controlled_by = ROOT } }
+				312 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 376 = { is_controlled_by = ROOT } }
+				376 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
 			}
 			can_lfr_munitions_up_2_effect = yes
 		}
@@ -248,13 +266,39 @@ can_lfr_dms_category = {
 		cost = 45
 		days_re_enable = 180
 		allowed = { original_tag = CAN }
-		visible = { has_completed_focus = CAN_polymer_corporation_sarnia }
-		available = { 377 = { is_controlled_by = ROOT } }
+		visible = {
+			has_completed_focus = CAN_polymer_corporation_sarnia
+			check_variable = { can_sarnia_expansions < 3 }
+		}
+		available = {
+			OR = {
+				377 = { is_controlled_by = ROOT }
+				376 = { is_controlled_by = ROOT }
+				1 = { is_controlled_by = ROOT }
+			}
+		}
 		complete_effect = {
-			377 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
-				add_resource = { type = rubber amount = 18 }
+			hidden_effect = { add_to_variable = { can_sarnia_expansions = 1 } }
+			if = {
+				limit = { 377 = { is_controlled_by = ROOT } }
+				377 = { add_resource = { type = rubber amount = 18 } }
+			}
+			add_fuel = 25000
+			if = {
+				limit = { 377 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
+				377 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			else_if = {
+				limit = { 376 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
+				376 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			else_if = {
+				limit = { 1 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
+				1 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			else_if = {
+				limit = { 312 = { is_controlled_by = ROOT free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } } }
+				312 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
 			}
 		}
 		ai_will_do = { factor = 5 }
@@ -345,9 +389,8 @@ can_lfr_mutual_aid_category = {
 				add_timed_idea = { idea = can_lfr_mutual_aid_recipient_idea days = 120 }
 				add_opinion_modifier = { target = CAN modifier = can_lfr_mutual_aid_partner }
 			}
-			add_political_power = 50
-			add_war_support = 0.03
-			army_experience = 20
+			add_war_support = 0.04
+			army_experience = 25
 			can_lfr_munitions_up_1_effect = yes
 		}
 		ai_will_do = { factor = 4 }
@@ -391,7 +434,7 @@ can_lfr_mutual_aid_category = {
 				add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = CAN }
 				add_opinion_modifier = { target = CAN modifier = can_lfr_soviet_arctic_aid }
 			}
-			add_political_power = 40
+			add_war_support = 0.03
 			army_experience = 25
 			mio:can_angus_shops_heavy_organization = { add_mio_funds = 450 }
 		}
