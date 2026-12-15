@@ -105,27 +105,45 @@ on_actions = {
 
 	on_weekly_HUN = {
 		effect = {
-			# Cleanly restore default Stance 1 when a 60d Crown Surge expires
+			# Cleanly restore previous stance when a 60d Crown Surge expires
 			if = {
 				limit = {
 					check_variable = { hun_chancery_stance = 3 }
 					NOT = { has_country_flag = hun_chancery_surge_active }
 				}
-				hun_desk_apply_chancery_civic = yes
+				if = {
+					limit = { check_variable = { hun_chancery_prev_stance = 2 } }
+					hun_desk_apply_chancery_diplomacy = yes
+				}
+				else = {
+					hun_desk_apply_chancery_civic = yes
+				}
 			}
 			if = {
 				limit = {
 					check_variable = { hun_armaments_stance = 3 }
 					NOT = { has_country_flag = hun_armaments_surge_active }
 				}
-				hun_desk_apply_armaments_civil = yes
+				if = {
+					limit = { check_variable = { hun_armaments_prev_stance = 2 } }
+					hun_desk_apply_armaments_munitions = yes
+				}
+				else = {
+					hun_desk_apply_armaments_civil = yes
+				}
 			}
 			if = {
 				limit = {
 					check_variable = { hun_staff_stance = 3 }
 					NOT = { has_country_flag = hun_staff_surge_active }
 				}
-				hun_desk_apply_staff_defense = yes
+				if = {
+					limit = { check_variable = { hun_staff_prev_stance = 2 } }
+					hun_desk_apply_staff_offensive = yes
+				}
+				else = {
+					hun_desk_apply_staff_defense = yes
+				}
 			}
 		}
 	}

@@ -15,7 +15,7 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 1480 }
+	continuous_focus_position = { x = 300 y = 1750 }
 
 	inlay_window = {
 		id = hun_crown_council_inlay_window
@@ -634,7 +634,10 @@ focus_tree = {
 		prerequisite = { focus = HUN_war_economy_legislation focus = HUN_regent_consensus_front }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			254 = { if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			254 = {
+				if = { limit = { is_controlled_by = HUN anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+				else_if = { limit = { is_controlled_by = HUN anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
 			custom_effect_tooltip = hun_lfr_eco_change_tt
 			add_to_variable = { hun_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
 		}
@@ -3300,11 +3303,11 @@ focus_tree = {
 			}
 			}
 			if = {
-			limit = { controls_state = 163 }
+			limit = { controls_state = 163 NOT = { 163 = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } }
 			163 = { add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } }
 			}
 			else = {
-			427 = { if = { limit = { is_controlled_by = HUN } add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } }
+			427 = { if = { limit = { is_controlled_by = HUN NOT = { has_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } } add_dynamic_modifier = { modifier = hun_lfr_arpad_bastion } } }
 			}
 		}
 	}
