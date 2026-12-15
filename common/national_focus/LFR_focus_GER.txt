@@ -53,9 +53,9 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 7
 		y = 0
-		cost = 35
+		cost = 28
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			add_political_power = 80
@@ -89,7 +89,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 2
 		y = 1
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_rhineland }
 		mutually_exclusive = {
 			focus = GER_heed_von_neuraths_concerns
@@ -115,7 +115,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 4
 		y = 1
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_rhineland }
 		mutually_exclusive = {
 			focus = GER_reorganize_the_wehrmacht_pol
@@ -142,7 +142,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 8
 		y = 1
-		cost = 30
+		cost = 21
 		prerequisite = { focus = GER_rhineland }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -204,7 +204,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 0
 		y = 2
-		cost = 25
+		cost = 21
 		prerequisite = {
 			focus = GER_heed_von_neuraths_concerns
 			focus = GER_reorganize_the_wehrmacht_pol
@@ -228,7 +228,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 2
 		y = 2
-		cost = 25
+		cost = 21
 		prerequisite = {
 			focus = GER_reorganize_the_wehrmacht_pol
 			focus = GER_fuhrerprinzip_regime
@@ -241,7 +241,6 @@ focus_tree = {
 			add_to_variable = { GER_reichsapparat_resistance_damage_to_garrison = -0.15 tooltip = resistance_damage_to_garrison_tt }
 			add_to_variable = { GER_reichsapparat_enemy_operative_detection_chance_factor = 0.25 tooltip = enemy_operative_detection_chance_factor_tt }
 			add_to_variable = { GER_reichsapparat_intelligence_agency_defense = 1.0 tooltip = intelligence_agency_defense_tt }
-			add_to_variable = { GER_reichsapparat_decryption_power_factor = 0.10 tooltip = decryption_power_factor_tt }
 			add_to_variable = { GER_reichsapparat_resistance_target = -0.05 tooltip = resistance_target_tt }
 			add_tech_bonus = {
 				name = GER_expand_gestapo_abwehr
@@ -267,8 +266,20 @@ focus_tree = {
 		available = {
 			date > 1937.5.1
 		}
+		bypass = {
+			197 = { NOT = { is_owned_by = DMZ } }
+			198 = { NOT = { is_owned_by = DMZ } }
+			199 = { NOT = { is_owned_by = DMZ } }
+			407 = { NOT = { is_owned_by = DMZ } }
+			408 = { NOT = { is_owned_by = DMZ } }
+			409 = { NOT = { is_owned_by = DMZ } }
+			410 = { NOT = { is_owned_by = DMZ } }
+			411 = { NOT = { is_owned_by = DMZ } }
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			every_state = {
@@ -314,7 +325,6 @@ focus_tree = {
 			country_event = { id = lfr_ger.53 hours = 6 }
 			custom_effect_tooltip = lfr_ger_53_event_tt
 			GER_reichsapparat_dynamic_modifier_tt = yes
-			add_to_variable = { GER_reichsapparat_decryption_power_factor = 0.10 tooltip = decryption_power_factor_tt }
 			custom_effect_tooltip = GER_reichsapparat_anti_comintern_tt
 			hidden_effect = {
 				add_ideas = GER_hidden_anti_comintern
@@ -362,7 +372,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 0
 		y = 3
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_empower_goebbels_propaganda }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -380,7 +390,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 2
 		y = 3
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_expand_gestapo_abwehr }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -402,11 +412,17 @@ focus_tree = {
 		cost = 14
 		prerequisite = { focus = GER_anschluss }
 		available = {
-			has_completed_focus = GER_anschluss
 			date > 1938.2.1
 		}
+		bypass = {
+			120 = { NOT = { is_owned_by = DMZ } }
+			122 = { NOT = { is_owned_by = DMZ } }
+			413 = { NOT = { is_owned_by = DMZ } }
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			every_state = {
@@ -441,6 +457,8 @@ focus_tree = {
 		cost = 14
 		prerequisite = { focus = GER_anschluss }
 		available = { date > 1937.6.1 }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			add_named_threat = {
@@ -473,8 +491,16 @@ focus_tree = {
 		cost = 14
 		prerequisite = { focus = GER_anschluss }
 		available = {
-			has_completed_focus = GER_anschluss
+			OR = {
+				date > 1938.6.1
+				has_war = yes
+			}
 		}
+		bypass = {
+			251 = { NOT = { is_owned_by = DMZ } }
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -531,7 +557,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 1
 		y = 4
-		cost = 25
+		cost = 21
 		prerequisite = {
 			focus = GER_demonstration_of_military_achievements
 			focus = GER_hegemony_of_the_ss_pol
@@ -551,13 +577,26 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 4
 		y = 4
-		cost = 20
+		cost = 14
 		prerequisite = { focus = GER_demand_sudetenland }
 		available = {
-			has_completed_focus = GER_demand_sudetenland
+			country_exists = HUN
+			NOT = { has_war_with = HUN }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = HUN }
+				has_war_with = HUN
+				130 = {
+					OR = {
+						is_owned_by = HUN
+						is_owned_by = GER
+					}
+				}
+			}
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			HUN = {
@@ -581,16 +620,27 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 6
 		y = 4
-		cost = 20
+		cost = 21
 		prerequisite = {
 			focus = GER_demand_sudetenland
 			focus = GER_reassert_eastern_claims
 		}
 		available = {
 			has_completed_focus = GER_first_vienna_award
+			OR = {
+				date > 1938.8.1
+				has_war = yes
+			}
 		}
+		bypass = {
+			119 = { NOT = { is_owned_by = DMZ } }
+			121 = { NOT = { is_owned_by = DMZ } }
+			412 = { NOT = { is_owned_by = DMZ } }
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			every_state = {
@@ -641,16 +691,39 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 8
 		y = 4
-		cost = 20
+		cost = 14
 		prerequisite = {
 			focus = GER_demand_memel
 			focus = GER_reassert_eastern_claims
 		}
 		available = {
-			has_completed_focus = GER_first_vienna_award
+			has_completed_focus = GER_end_of_czechoslovakia
+			OR = {
+				date > 1940.5.1
+				FRA = { has_capitulated = yes }
+			}
+			country_exists = HUN
+			NOT = { has_war_with = HUN }
+			country_exists = ROM
+			NOT = { has_war_with = ROM }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = HUN }
+				has_war_with = HUN
+				NOT = { country_exists = ROM }
+				has_war_with = ROM
+				AND = {
+					154 = { NOT = { is_owned_by = ROM } }
+					155 = { NOT = { is_owned_by = ROM } }
+					156 = { NOT = { is_owned_by = ROM } }
+					301 = { NOT = { is_owned_by = ROM } }
+					429 = { NOT = { is_owned_by = ROM } }
+				}
+			}
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 40
 		}
 		completion_reward = {
 			HUN = {
@@ -683,7 +756,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 14
 		y = 4
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_condor_spanien_pakt }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -706,7 +779,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 1
 		y = 5
-		cost = 30
+		cost = 21
 		prerequisite = { focus = GER_hitlerjugend_mobilization }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -727,10 +800,32 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 6
 		y = 5
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_end_of_czechoslovakia }
+		available = {
+			OR = {
+				date > 1939.5.1
+				has_war = yes
+			}
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+		}
+		bypass = {
+			OR = {
+				has_war_with = SOV
+				NOT = { country_exists = SOV }
+			}
+		}
+		bypass_effect = {
+			every_state = {
+				limit = {
+					has_state_flag = PRUSSIA
+				}
+				add_core_of = GER
+			}
+		}
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -796,7 +891,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 0
 		y = 6
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_total_domestic_control }
 		mutually_exclusive = {
 			focus = GER_loyalty_to_the_fuhrer
@@ -824,7 +919,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 2
 		y = 6
-		cost = 25
+		cost = 21
 		prerequisite = { focus = GER_total_domestic_control }
 		mutually_exclusive = {
 			focus = GER_a_strong_successor
@@ -848,8 +943,19 @@ focus_tree = {
 		y = 6
 		cost = 14
 		prerequisite = { focus = GER_molotov_ribbentrop_pact }
+		available = {
+			OR = {
+				date > 1939.8.17
+				has_war_with = POL
+				has_war_with = FRA
+				has_war_with = ENG
+				has_war_with = SOV
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 80
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
@@ -868,9 +974,8 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 11
 		y = 6
-		cost = 20
+		cost = 14
 		prerequisite = { focus = GER_second_vienna_award }
-		available = { date > 1939.1.1 }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			add_political_power = 35
@@ -917,7 +1022,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 52
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_rasputiza
 			focus = GER_camouflage_mastery
@@ -941,6 +1046,8 @@ focus_tree = {
 			focus = GER_doctrine_vernichtungsgedanke
 			focus = GER_doctrine_stellungskrieg
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			GER_wehrmacht_dynamic_modifier_tt = yes
@@ -957,11 +1064,12 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 54
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_rasputiza
 			focus = GER_conversion_programm
 			focus = GER_koenigstiger
+			focus = GER_gehaerteter_panzerstahl
 		}
 		available = {
 			custom_trigger_tooltip = {
@@ -981,6 +1089,8 @@ focus_tree = {
 			focus = GER_doctrine_vernichtungsgedanke
 			focus = GER_doctrine_stellungskrieg
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			GER_wehrmacht_dynamic_modifier_tt = yes
@@ -996,7 +1106,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 56
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_conversion_programm
 			focus = GER_army_cohesion
@@ -1020,6 +1130,8 @@ focus_tree = {
 			focus = GER_doctrine_schwerpunkt
 			focus = GER_doctrine_stellungskrieg
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			GER_wehrmacht_dynamic_modifier_tt = yes
@@ -1036,7 +1148,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 58
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_army_cohesion
 			focus = GER_guns_for_everyone
@@ -1060,6 +1172,8 @@ focus_tree = {
 			focus = GER_doctrine_schwerpunkt
 			focus = GER_doctrine_vernichtungsgedanke
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			GER_wehrmacht_dynamic_modifier_tt = yes
@@ -1079,8 +1193,24 @@ focus_tree = {
 		y = 7
 		cost = 14
 		prerequisite = { focus = GER_fall_weiss }
+		available = {
+			OR = {
+				POL = { has_capitulated = yes }
+				NOT = { country_exists = POL }
+				AND = {
+					OR = {
+						has_war_with = FRA
+						has_war_with = ENG
+					}
+					date > 1939.11.1
+				}
+				date > 1940.2.1
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 70
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
@@ -1104,10 +1234,19 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 7
 		y = 7
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_fall_weiss }
+		available = {
+			OR = {
+				date > 1940.9.1
+				FRA = { has_capitulated = yes }
+				has_war_with = SOV
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 40
 		}
 		completion_reward = {
 			add_timed_idea = {
@@ -1125,8 +1264,24 @@ focus_tree = {
 		y = 7
 		cost = 14
 		prerequisite = { focus = GER_fall_weiss }
+		available = {
+			OR = {
+				AND = {
+					OR = {
+						POL = { has_capitulated = yes }
+						NOT = { country_exists = POL }
+						has_war_with = ENG
+						has_war_with = FRA
+					}
+					date > 1940.1.1
+				}
+				date > 1940.3.1
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 50
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
@@ -1150,16 +1305,22 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 11
 		y = 7
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_fall_weiss
 			focus = GER_balkan_pressure_diplomacy
 		}
 		available = {
-			date > 1940.6.1
+			OR = {
+				date > 1940.6.1
+				has_war_with = YUG
+				has_war_with = GRE
+			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 8
+			factor = 50
 		}
 		completion_reward = {
 			set_country_flag = GER_balkan_directive_ready
@@ -1183,7 +1344,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 3
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_fall_gelb }
 		available = {
 			OR = {
@@ -1191,6 +1352,8 @@ focus_tree = {
 				166 = { is_controlled_by_ROOT_or_ally = yes }
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -1222,11 +1385,14 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 5
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_fall_gelb }
 		available = {
 			FRA = { has_capitulated = yes }
 			126 = { is_owned_by = DMZ }
+		}
+		bypass = {
+			NOT = { 126 = { is_owned_by = DMZ } }
 		}
 		ai_will_do = {
 			factor = 2
@@ -1258,9 +1424,11 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 7
 		y = 8
-		cost = 20
+		cost = 14
 		prerequisite = { focus = GER_fall_gelb }
 		available = { FRA = { has_capitulated = yes } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			country_event = { id = lfr_ger.58 hours = 6 }
@@ -1280,8 +1448,16 @@ focus_tree = {
 		cost = 14
 		prerequisite = { focus = GER_prepare_the_final_blow }
 		prerequisite = { focus = GER_balkan_directive }
+		available = {
+			OR = {
+				date > 1941.6.7
+				has_war_with = SOV
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 80
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_second_world_war_tooltip
@@ -1294,7 +1470,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 11
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_operation_weseruebung }
 		available = {
 			OR = {
@@ -1337,7 +1513,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 13
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_balkan_directive }
 		available = {
 			157 = { is_controlled_by_ROOT_or_ally = yes }
@@ -1367,15 +1543,24 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 54
 		y = 8
-		cost = 30
+		cost = 14
 		prerequisite = {
 			focus = GER_doctrine_bewegungskrieg
 			focus = GER_doctrine_schwerpunkt
 			focus = GER_doctrine_vernichtungsgedanke
 			focus = GER_doctrine_stellungskrieg
 		}
-		available = { has_war_with = SOV has_completed_focus = GER_unternehmen_barbarossa }
-		ai_will_do = { factor = 8 }
+		available = {
+			has_war_with = SOV
+			has_completed_focus = GER_unternehmen_barbarossa
+			OR = {
+				date > 1941.11.1
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		ai_will_do = { factor = 80 }
 		completion_reward = {
 			country_event = { id = lfr_ger.63 hours = 6 }
 			custom_effect_tooltip = lfr_ger_63_event_tt
@@ -1397,9 +1582,11 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 7
 		y = 9
-		cost = 30
+		cost = 21
 		prerequisite = { focus = GER_case_anton_vichy }
 		available = { OR = { has_war_with = ENG controls_state = 36 controls_state = 39 } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			custom_effect_tooltip = GER_atlantikwall_fortress_tt
@@ -1431,7 +1618,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 9
 		y = 9
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_unternehmen_barbarossa }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
@@ -1449,10 +1636,16 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 11
 		y = 9
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_secure_swedish_trade }
 		available = {
 			FIN = { exists = yes NOT = { has_war_with = GER } }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = FIN }
+				has_war_with = FIN
+			}
 		}
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -1479,6 +1672,8 @@ focus_tree = {
 			focus = GER_ploiesti_flak_shield
 		}
 		available = { OR = { has_war_with = ENG has_war_with = FRA } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			country_event = { id = lfr_ger.59 hours = 6 }
@@ -1499,11 +1694,13 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 46
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -1533,7 +1730,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 48
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		ai_will_do = {
 			factor = 10
@@ -1563,7 +1760,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 52
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		mutually_exclusive = {
 			focus = GER_winterkrise_elastische_verteidigung
@@ -1571,6 +1768,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			GER_bop_shift_party_medium = yes
@@ -1589,7 +1788,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 54
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		mutually_exclusive = {
 			focus = GER_winterkrise_fester_platz_haltebefehl
@@ -1597,6 +1796,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			GER_bop_shift_wehrmacht_medium = yes
@@ -1613,7 +1814,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 56
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		mutually_exclusive = {
 			focus = GER_generalplan_ost
@@ -1621,6 +1822,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -1660,7 +1863,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 58
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		mutually_exclusive = {
 			focus = GER_osttruppen
@@ -1668,6 +1871,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 5
 		}
@@ -1704,7 +1909,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 62
 		y = 9
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winter_of_1941_oak }
 		available = {
 			215 = { is_controlled_by_ROOT_or_ally = yes }
@@ -1738,7 +1943,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 2
 		y = 10
-		cost = 30
+		cost = 21
 		prerequisite = {
 			focus = GER_atlantikwall_fortress
 			focus = GER_a_strong_successor
@@ -1762,7 +1967,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 10
 		y = 10
-		cost = 25
+		cost = 21
 		prerequisite = {
 			focus = GER_abteilung_fremde_heere_ost
 			focus = GER_nordic_finland_brotherhood
@@ -1786,7 +1991,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 48
 		y = 10
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_expand_the_ss }
 		ai_will_do = {
 			factor = 10
@@ -1822,7 +2027,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 54
 		y = 10
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_winterkrise_elastische_verteidigung }
 		mutually_exclusive = {
 			focus = GER_schwerpunkt_kaukasus_fall_blau
@@ -1830,6 +2035,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 					country_event = { id = lfr_ger.39 days = 3 }
@@ -1848,14 +2055,20 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 56
 		y = 10
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_winterkrise_elastische_verteidigung }
 		mutually_exclusive = {
 			focus = GER_schwerpunkt_moskau_taifun
 		}
 		available = {
 			has_war_with = SOV
+			OR = {
+				date > 1942.3.1
+				surrender_progress > 0.05
+			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			GER_bop_shift_party_small = yes
@@ -1873,7 +2086,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 59
 		y = 10
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_osttruppen
 			focus = GER_generalplan_ost
@@ -1881,6 +2094,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 7 }
 		completion_reward = {
 			GER_barbarossa_dynamic_modifier_tt = yes
@@ -1897,7 +2112,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 62
 		y = 10
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_integrate_poland }
 		ai_will_do = {
 			factor = 10
@@ -1930,7 +2145,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 6
 		y = 11
-		cost = 30
+		cost = 28
 		prerequisite = {
 			focus = GER_new_european_order
 			focus = GER_crusade_against_bolshevism
@@ -1955,12 +2170,14 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 58
 		y = 11
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_bandenbekaempfung_rueckwaertig }
 		mutually_exclusive = {
 			focus = GER_ostpolitik_ruthless_exploitation
 		}
 		available = { has_war_with = SOV }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			country_event = { id = lfr_ger.42 days = 2 }
@@ -1981,12 +2198,14 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 60
 		y = 11
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_bandenbekaempfung_rueckwaertig }
 		mutually_exclusive = {
 			focus = GER_ostpolitik_pragmatic_auxiliaries
 		}
 		available = { has_war_with = SOV }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 9 }
 		completion_reward = {
 			country_event = { id = lfr_ger.42 days = 2 }
@@ -2007,7 +2226,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 56
 		y = 12
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_reichsbahn_breitspur_umbau
 			focus = GER_beutewirtschaft_westrussland
@@ -2034,7 +2253,7 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 58
 		y = 12
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_ostpolitik_pragmatic_auxiliaries
 			focus = GER_ostpolitik_ruthless_exploitation
@@ -2063,14 +2282,20 @@ focus_tree = {
 		text_icon = LFR_axis_iron_focus_style
 		x = 57
 		y = 13
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_heer_primacy
 			focus = GER_waffen_ss_primacy
 		}
 		available = {
 			has_war_with = SOV
+			OR = {
+				date > 1943.1.1
+				surrender_progress > 0.05
+			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			GER_economy_dynamic_modifier_tt = yes
@@ -2093,9 +2318,9 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 0
-		cost = 35
+		cost = 28
 		ai_will_do = {
-			factor = 10
+			factor = 80
 		}
 		completion_reward = {
 			custom_effect_tooltip = GER_four_year_plan_advisors_tt
@@ -2143,13 +2368,13 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 20
 		y = 1
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_four_year_plan }
 		mutually_exclusive = {
 			focus = GER_long_term
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 80
 		}
 		completion_reward = {
 			add_to_variable = { GER_days_till_plunder = -15 }
@@ -2185,13 +2410,13 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 32
 		y = 1
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_four_year_plan }
 		mutually_exclusive = {
 			focus = GER_short_term
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 80
 		}
 		completion_reward = {
 			add_to_variable = { GER_days_till_plunder = 15 }
@@ -2228,7 +2453,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 18
 		y = 2
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_short_term }
 		available = {
 			OR = {
@@ -2237,6 +2462,8 @@ focus_tree = {
 				date > 1937.6.1
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -2281,7 +2508,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 22
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_short_term
 			focus = GER_long_term
@@ -2306,7 +2533,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_short_term
 			focus = GER_long_term
@@ -2345,7 +2572,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_short_term
 			focus = GER_long_term
@@ -2390,7 +2617,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_long_term }
 		ai_will_do = {
 			factor = 10
@@ -2453,7 +2680,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 17
 		y = 3
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_war_economy }
 		ai_will_do = {
 			factor = 10
@@ -2501,7 +2728,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 19
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_war_economy }
 		ai_will_do = {
 			factor = 10
@@ -2531,7 +2758,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 22
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_coal_liquidization }
 		ai_will_do = {
 			factor = 10
@@ -2547,7 +2774,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 3
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_economical_dependency }
 		ai_will_do = {
 			factor = 10
@@ -2566,7 +2793,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 3
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_economical_integration }
 		ai_will_do = {
 			factor = 10
@@ -2608,7 +2835,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 33
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_reichsautobahn }
 		ai_will_do = {
 			factor = 10
@@ -2644,7 +2871,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 35
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_reichsautobahn }
 		ai_will_do = {
 			factor = 10
@@ -2684,7 +2911,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 17
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_rheinmetall_merger }
 		ai_will_do = {
 			factor = 10
@@ -2718,7 +2945,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 19
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_autarky }
 		ai_will_do = {
 			factor = 10
@@ -2743,7 +2970,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 21
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_ig_farben }
 		ai_will_do = {
 			factor = 10
@@ -2766,7 +2993,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 23
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_ig_farben }
 		ai_will_do = {
 			factor = 10
@@ -2797,7 +3024,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 25
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_trade_deal }
 		ai_will_do = {
 			factor = 10
@@ -2818,7 +3045,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 27
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_trade_deal }
 		ai_will_do = {
 			factor = 10
@@ -2839,7 +3066,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 29
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_substitute_trade }
 		ai_will_do = {
 			factor = 10
@@ -2875,7 +3102,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 31
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_substitute_trade }
 		ai_will_do = {
 			factor = 10
@@ -2904,7 +3131,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 33
 		y = 4
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_schlattmann_programm }
 		ai_will_do = {
 			factor = 10
@@ -2942,7 +3169,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 35
 		y = 4
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_kdf_wagen }
 		ai_will_do = {
 			factor = 10
@@ -2986,7 +3213,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 18
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_expand_mefo_bills
 			focus = GER_deutscher_stahl
@@ -3025,7 +3252,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 22
 		y = 5
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_secure_the_lifeline }
 		prerequisite = { focus = GER_kickstart_rubber_production }
 		ai_will_do = {
@@ -3068,7 +3295,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_hungarian_aluminium
 			focus = GER_bulgarian_chromium
@@ -3092,7 +3319,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_develop_hungary
 			focus = GER_develop_bulgaria
@@ -3123,7 +3350,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 34
 		y = 5
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_economic_investments
 			focus = GER_hermann_goring_werke
@@ -3134,6 +3361,8 @@ focus_tree = {
 				has_war = yes
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -3215,7 +3444,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 18
 		y = 6
-		cost = 70
+		cost = 28
 		prerequisite = { focus = GER_reichsarbeiterdienst }
 		ai_will_do = {
 			factor = 10
@@ -3253,13 +3482,17 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 21
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_improved_refinerys }
 		mutually_exclusive = {
 			focus = GER_roll_over_mefo_bills
 		}
 		available = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
+			OR = {
+				date > 1938.1.1
+				has_war = yes
+			}
 		}
 		ai_will_do = {
 			factor = 5
@@ -3305,13 +3538,17 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 23
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_improved_refinerys }
 		mutually_exclusive = {
 			focus = GER_redeem_mefo_bills
 		}
 		available = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
+			OR = {
+				date > 1938.1.1
+				has_war = yes
+			}
 		}
 		ai_will_do = {
 			factor = 10
@@ -3345,7 +3582,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 28
 		y = 6
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_romanian_oil
 			focus = GER_develop_romania
@@ -3371,7 +3608,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 6
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_romanian_oil
 			focus = GER_develop_romania
@@ -3402,7 +3639,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 34
 		y = 6
-		cost = 70
+		cost = 28
 		prerequisite = { focus = GER_deutsche_arbeitsfront }
 		ai_will_do = {
 			factor = 10
@@ -3435,7 +3672,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 17
 		y = 7
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_heeresversuchsanstalt_kummersdorf }
 		available = {
 			OR = {
@@ -3443,6 +3680,8 @@ focus_tree = {
 				has_completed_focus = GER_end_of_czechoslovakia
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			country_event = { id = lfr_ger.14 hours = 6 }
@@ -3469,7 +3708,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 19
 		y = 7
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_heeresversuchsanstalt_kummersdorf }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -3486,7 +3725,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 21
 		y = 7
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_redeem_mefo_bills
 			focus = GER_roll_over_mefo_bills
@@ -3518,7 +3757,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 20
 		y = 8
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_steel_autarky_drive }
 		mutually_exclusive = {
 			focus = GER_war_bonds_and_rationing
@@ -3542,7 +3781,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 22
 		y = 8
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_steel_autarky_drive }
 		mutually_exclusive = {
 			focus = GER_reichsbank_price_controls
@@ -3565,7 +3804,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 26
 		y = 7
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_redeem_mefo_bills
 			focus = GER_roll_over_mefo_bills
@@ -3590,7 +3829,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 24
 		y = 7
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_redeem_mefo_bills
 			focus = GER_roll_over_mefo_bills
@@ -3618,7 +3857,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 28
 		y = 7
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_soviet_economic_agreement
 			focus = GER_autarkic_oil_stockpiling
@@ -3627,6 +3866,8 @@ focus_tree = {
 			focus = GER_france_military_occupation
 		}
 		available = { FRA = { has_capitulated = yes } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			country_event = { id = lfr_ger.23 days = 1 }
@@ -3647,7 +3888,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 30
 		y = 7
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_soviet_economic_agreement
 			focus = GER_autarkic_oil_stockpiling
@@ -3656,6 +3897,8 @@ focus_tree = {
 			focus = GER_france_vichy_reparations
 		}
 		available = { FRA = { has_capitulated = yes } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			country_event = { id = lfr_ger.23 days = 1 }
@@ -3674,14 +3917,20 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 21
 		y = 9
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_reichsbank_price_controls
 			focus = GER_war_bonds_and_rationing
 		}
 		available = {
-			FRA = { has_capitulated = yes }
+			OR = {
+				FRA = { has_capitulated = yes }
+				date > 1941.1.1
+				has_war_with = SOV
+			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -3703,13 +3952,19 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 25
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_ruhr_underground_dispersal
 			focus = GER_forced_armaments_shifts
 		}
 		available = {
 			SPR = { exists = yes NOT = { has_war_with = GER } }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = SPR }
+				has_war_with = SPR
+			}
 		}
 		ai_will_do = { factor = 9 }
 		completion_reward = {
@@ -3729,7 +3984,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 54
 		y = 11
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_schwerpunkt_moskau_taifun
 			focus = GER_schwerpunkt_kaukasus_fall_blau
@@ -3737,6 +3992,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 9 }
 		completion_reward = {
 			if = {
@@ -3762,7 +4019,7 @@ focus_tree = {
 		text_icon = LFR_industry_focus_style
 		x = 56
 		y = 11
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_schwerpunkt_moskau_taifun
 			focus = GER_schwerpunkt_kaukasus_fall_blau
@@ -3770,6 +4027,8 @@ focus_tree = {
 		available = {
 			has_war_with = SOV
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			GER_barbarossa_dynamic_modifier_tt = yes
@@ -3796,13 +4055,16 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 29
 		y = 9
-		cost = 30
+		cost = 21
 		prerequisite = {
 			focus = GER_france_vichy_reparations
 			focus = GER_france_military_occupation
 			focus = GER_ruhr_underground_dispersal
+			focus = GER_iberian_tungsten_accord
 		}
 		available = { OR = { has_war = yes date > 1940.1.1 } }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			country_event = { id = lfr_ger.62 hours = 6 }
@@ -3821,7 +4083,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 25
 		y = 10
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_summon_fritz_todt }
 		prerequisite = {
 			focus = GER_the_swiss_gold
@@ -3829,13 +4091,18 @@ focus_tree = {
 		}
 		available = {
 			OR = {
-				has_war_with = SOV
-				date > 1941.10.1
+				AND = {
+					has_war_with = SOV
+					date > 1941.10.1
+				}
+				date > 1942.1.1
 				surrender_progress > 0.05
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
 			country_event = { id = lfr_ger.6 hours = 6 }
@@ -3854,7 +4121,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 19
 		y = 11
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_totaler_krieg }
 		ai_will_do = {
 			factor = 10
@@ -3887,7 +4154,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 23
 		y = 11
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_totaler_krieg }
 		mutually_exclusive = {
 			focus = GER_appoint_speer
@@ -3924,13 +4191,13 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 27
 		y = 11
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_totaler_krieg }
 		mutually_exclusive = {
 			focus = GER_himmlers_shadow_economy
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 40
 		}
 		completion_reward = {
 			country_event = { id = lfr_ger.32 days = 2 }
@@ -3961,7 +4228,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 18
 		y = 12
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_eastern_infrastructre }
 		ai_will_do = {
 			factor = 10
@@ -3992,7 +4259,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 21
 		y = 12
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_himmlers_shadow_economy }
 		ai_will_do = {
 			factor = 10
@@ -4022,7 +4289,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 24
 		y = 12
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_himmlers_shadow_economy
 			focus = GER_appoint_speer
@@ -4050,7 +4317,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 30
 		y = 12
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_appoint_speer }
 		ai_will_do = {
 			factor = 10
@@ -4072,7 +4339,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 17
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_balkan_railway_integration }
 		ai_will_do = {
 			factor = 10
@@ -4106,7 +4373,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 19
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_balkan_railway_integration }
 		ai_will_do = {
 			factor = 10
@@ -4135,7 +4402,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 21
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_open_the_wvha }
 		ai_will_do = {
 			factor = 10
@@ -4167,7 +4434,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 23
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_open_the_wvha }
 		ai_will_do = {
 			factor = 10
@@ -4191,7 +4458,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 25
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_goering_programm }
 		ai_will_do = {
 			factor = 10
@@ -4215,7 +4482,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 31
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_the_new_berlin }
 		ai_will_do = {
 			factor = 10
@@ -4244,7 +4511,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 33
 		y = 13
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_the_new_berlin }
 		ai_will_do = {
 			factor = 10
@@ -4270,7 +4537,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 18
 		y = 14
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_improve_the_logistics_system }
 		prerequisite = { focus = GER_kriegslokomotiven }
 		ai_will_do = {
@@ -4300,7 +4567,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 21
 		y = 14
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_forced_labor }
 		ai_will_do = {
 			factor = 10
@@ -4324,7 +4591,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 23
 		y = 14
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_integrate_eastern_territories }
 		ai_will_do = {
 			factor = 10
@@ -4349,7 +4616,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 25
 		y = 14
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_underground_production }
 		ai_will_do = {
 			factor = 10
@@ -4376,7 +4643,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 31
 		y = 14
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_optimize_reich_labour_service }
 		ai_will_do = {
 			factor = 10
@@ -4408,7 +4675,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 33
 		y = 14
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_zentrale_planung }
 		ai_will_do = {
 			factor = 10
@@ -4436,7 +4703,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 56
 		y = 14
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_panther_wotan_stellung }
 		prerequisite = { focus = GER_heer_primacy }
 		mutually_exclusive = {
@@ -4461,7 +4728,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 58
 		y = 14
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_panther_wotan_stellung }
 		prerequisite = { focus = GER_waffen_ss_primacy }
 		mutually_exclusive = {
@@ -4486,11 +4753,13 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 18
 		y = 15
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_impregnable_rails }
 		available = {
 			has_completed_focus = GER_appoint_the_okw
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -4518,7 +4787,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 21
 		y = 15
-		cost = 70
+		cost = 35
 		prerequisite = {
 			focus = GER_underground_factories
 			focus = GER_quantity_over_quality
@@ -4545,7 +4814,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 25
 		y = 15
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_production_outsourcing }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
@@ -4568,7 +4837,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 31
 		y = 15
-		cost = 70
+		cost = 28
 		prerequisite = {
 			focus = GER_organization_todt
 			focus = GER_ruestungsstab
@@ -4600,7 +4869,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 33
 		y = 15
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_ruestungsstab }
 		ai_will_do = { factor = 9 }
 		completion_reward = {
@@ -4617,7 +4886,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 17
 		y = 16
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_expand_okw_council }
 		available = {
 			OR = {
@@ -4626,6 +4895,8 @@ focus_tree = {
 				NOT = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -4647,7 +4918,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 19
 		y = 16
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_expand_okw_council }
 		ai_will_do = { factor = 9 }
 		completion_reward = {
@@ -4670,7 +4941,7 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 21
 		y = 16
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_expand_okw_council }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
@@ -4688,11 +4959,20 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 24
 		y = 16
-		cost = 70
+		cost = 35
 		prerequisite = {
 			focus = GER_rocket_production
 			focus = GER_mittelwerk_dora
 		}
+		available = {
+			OR = {
+				date > 1942.1.1
+				has_war_with = SOV
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -4722,14 +5002,20 @@ focus_tree = {
 		text_icon = LFR_council_focus_style
 		x = 31
 		y = 16
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_ministry_of_armaments_and_war_production }
 		available = {
 			OR = {
-				has_war_with = SOV
+				AND = {
+					has_war_with = SOV
+					date > 1942.6.1
+				}
+				date > 1942.10.1
 				surrender_progress > 0.05
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			country_event = { id = lfr_ger.18 hours = 6 }
@@ -4748,7 +5034,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 23
 		y = 17
-		cost = 70
+		cost = 35
 		prerequisite = {
 			focus = GER_wunderwaffe
 			focus = GER_volkssturm_directive
@@ -4762,6 +5048,8 @@ focus_tree = {
 				has_completed_focus = GER_experiments_with_turbojet_engines
 			}
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -4783,7 +5071,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 27
 		y = 17
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_panzerfaust_massenausgabe
 			focus = GER_flaktuerme_reichsverteidigung
@@ -4810,9 +5098,9 @@ focus_tree = {
 		text_icon = GER_inner_circle_focus_style
 		x = 61
 		y = 0
-		cost = 35
+		cost = 28
 		ai_will_do = {
-			factor = 10
+			factor = 40
 		}
 		completion_reward = {
 			country_event = { id = lfr_ger.1 days = 3 }
@@ -6036,7 +6324,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 1
-		cost = 30
+		cost = 21
 		prerequisite = { focus = GER_appoint_the_okw }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -6065,7 +6353,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 41
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_appoint_sepp_dietrich
 			focus = GER_wehrmacht_doctrine_base
@@ -6108,7 +6396,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 44
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_appoint_sepp_dietrich
 			focus = GER_appoint_heinz_guderian
@@ -6151,7 +6439,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 51
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_appoint_heinz_guderian
 			focus = GER_wehrmacht_doctrine_base
@@ -6193,7 +6481,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 55
 		y = 2
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_appoint_walter_model
 			focus = GER_wehrmacht_doctrine_base
@@ -6237,7 +6525,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 59
 		y = 3
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_3_7_cm_pak }
 		ai_will_do = {
 			factor = 10
@@ -6260,7 +6548,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 63
 		y = 2
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_appoint_guenther_von_kluge
 			focus = GER_wehrmacht_doctrine_base
@@ -6288,7 +6576,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 65
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_appoint_guenther_von_kluge
 			focus = GER_wehrmacht_doctrine_base
@@ -6329,7 +6617,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 40
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_schwere_panzer_abteilung }
 		ai_will_do = {
 			factor = 10
@@ -6350,7 +6638,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 42
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_schwere_panzer_abteilung }
 		ai_will_do = {
 			factor = 10
@@ -6370,7 +6658,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 44
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_mechanised_support }
 		ai_will_do = {
 			factor = 10
@@ -6391,7 +6679,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 49
 		y = 3
-		cost = 20
+		cost = 21
 		prerequisite = { focus = GER_mechanised_support }
 		prerequisite = { focus = GER_balance_of_tank_trinity }
 		ai_will_do = { factor = 8 }
@@ -6414,7 +6702,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 51
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_balance_of_tank_trinity }
 		mutually_exclusive = {
 			focus = GER_tank_quantity
@@ -6437,7 +6725,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_balance_of_tank_trinity }
 		mutually_exclusive = {
 			focus = GER_tank_quality
@@ -6460,7 +6748,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 55
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_3_7_cm_pak }
 		ai_will_do = {
 			factor = 10
@@ -6480,7 +6768,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 59
 		y = 4
-		cost = 20
+		cost = 21
 		prerequisite = { focus = GER_mp_40 }
 		prerequisite = { focus = GER_lessons_of_the_great_war }
 		ai_will_do = { factor = 8 }
@@ -6503,7 +6791,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 64
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_artillery_bombardment }
 		ai_will_do = {
 			factor = 10
@@ -6524,7 +6812,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 41
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_bigger_means_better }
 		prerequisite = { focus = GER_porschemotoren }
 		ai_will_do = {
@@ -6631,7 +6919,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 43
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_german_kwks }
 		ai_will_do = {
 			factor = 10
@@ -6652,7 +6940,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 45
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_german_kwks }
 		ai_will_do = {
 			factor = 10
@@ -6673,7 +6961,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 49
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_tank_quality }
 		ai_will_do = {
 			factor = 10
@@ -6693,7 +6981,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 51
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_tank_quality
 			focus = GER_tank_quantity
@@ -6718,7 +7006,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_tank_quantity }
 		ai_will_do = {
 			factor = 10
@@ -6738,7 +7026,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 55
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_quantity_has_its_own_quality }
 		ai_will_do = {
 			factor = 10
@@ -6761,7 +7049,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 64
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_lessons_of_the_great_war }
 		ai_will_do = {
 			factor = 10
@@ -6779,7 +7067,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 40
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_ss_uebermenschen }
 		ai_will_do = {
 			factor = 10
@@ -6799,8 +7087,16 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 42
 		y = 5
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_ss_uebermenschen }
+		available = {
+			OR = {
+				date > 1941.1.1
+				has_war_with = SOV
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -6822,7 +7118,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 45
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_specialized_tank_variants }
 		ai_will_do = {
 			factor = 10
@@ -6839,7 +7135,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 49
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_beyond_obstacles }
 		ai_will_do = {
 			factor = 10
@@ -6857,7 +7153,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 53
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_mobile_infantry }
 		prerequisite = { focus = GER_nebelwand }
 		ai_will_do = {
@@ -6880,7 +7176,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 55
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_7_5_cm_KwK_40 }
 		ai_will_do = {
 			factor = 10
@@ -6897,7 +7193,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 59
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_7_5_cm_KwK_40
 			focus = GER_mp_40
@@ -6918,7 +7214,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 63
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_stormtroopers }
 		ai_will_do = {
 			factor = 10
@@ -6939,7 +7235,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 65
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_stormtroopers }
 		ai_will_do = {
 			factor = 10
@@ -6959,8 +7255,16 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 43
 		y = 6
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_support_tanks }
+		available = {
+			OR = {
+				date > 1940.6.1
+				has_war_with = SOV
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -6981,7 +7285,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 10
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_winterkrise_fester_platz_haltebefehl }
 		mutually_exclusive = {
 			focus = GER_schwerpunkt_panzer_doktrin
@@ -7004,7 +7308,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 10
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_winterkrise_fester_platz_haltebefehl
 			focus = GER_winterkrise_elastische_verteidigung
@@ -7031,7 +7335,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 49
 		y = 11
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_sturmgeschuetz_massenfertigung
 			focus = GER_schwerpunkt_panzer_doktrin
@@ -7057,7 +7361,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 51
 		y = 11
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_sturmgeschuetz_massenfertigung
 			focus = GER_schwerpunkt_panzer_doktrin
@@ -7084,7 +7388,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 26
 		y = 12
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_himmlers_shadow_economy
 			focus = GER_appoint_speer
@@ -7123,7 +7427,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 50
 		y = 12
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_e_series_tank_standardization
 			focus = GER_superheavy_breakthrough_tanks
@@ -7146,7 +7450,7 @@ focus_tree = {
 		text_icon = LFR_army_focus_style
 		x = 52
 		y = 12
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_e_series_tank_standardization
 			focus = GER_superheavy_breakthrough_tanks
@@ -7176,8 +7480,16 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 27
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_counter_soviet_armor }
+		available = {
+			OR = {
+				date > 1942.6.1
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -7200,7 +7512,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 29
 		y = 13
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_counter_soviet_armor }
 		ai_will_do = {
 			factor = 10
@@ -7232,7 +7544,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 52
 		y = 13
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_schmallturm }
 		ai_will_do = {
 			factor = 10
@@ -7262,7 +7574,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 1
-		cost = 30
+		cost = 21
 		prerequisite = { focus = GER_appoint_the_okw }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
@@ -7291,7 +7603,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_air_innovation_oak
 			focus = GER_appoint_kurt_student
@@ -7319,7 +7631,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_air_innovation_oak
 			focus = GER_appoint_albert_kesselring
@@ -7349,7 +7661,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 79
 		y = 2
-		cost = 35
+		cost = 21
 		prerequisite = {
 			focus = GER_air_innovation_oak
 			focus = GER_appoint_erhard_milch
@@ -7383,7 +7695,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_combined_arms }
 		mutually_exclusive = {
 			focus = GER_flying_artillery
@@ -7417,7 +7729,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_gen_2_fighter }
 		mutually_exclusive = {
 			focus = GER_stukageschwader
@@ -7449,7 +7761,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 79
 		y = 3
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_big_machines }
 		ai_will_do = {
 			factor = 10
@@ -7473,7 +7785,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 4
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_stukageschwader }
 		ai_will_do = {
 			factor = 10
@@ -7497,7 +7809,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 73
 		y = 4
-		cost = 35
+		cost = 28
 		prerequisite = {
 			focus = GER_stukageschwader
 			focus = GER_flying_artillery
@@ -7526,7 +7838,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 79
 		y = 4
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_do_217 }
 		ai_will_do = {
 			factor = 10
@@ -7551,7 +7863,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_flak_vierling }
 		ai_will_do = {
 			factor = 10
@@ -7572,7 +7884,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 5
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_flying_artillery }
 		ai_will_do = {
 			factor = 10
@@ -7593,7 +7905,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 73
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_gen_3_fighter }
 		ai_will_do = {
 			factor = 10
@@ -7612,7 +7924,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 79
 		y = 5
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_gen_3_fighter }
 		ai_will_do = {
 			factor = 10
@@ -7661,7 +7973,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 81
 		y = 5
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_flaechenbombardement }
 		ai_will_do = {
 			factor = 10
@@ -7687,7 +7999,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 6
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_improved_coordination }
 		ai_will_do = {
 			factor = 10
@@ -7711,7 +8023,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 6
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_leuna_benzin }
 		ai_will_do = {
 			factor = 10
@@ -7736,7 +8048,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 73
 		y = 6
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_decisive_battle }
 		ai_will_do = {
 			factor = 10
@@ -7766,7 +8078,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 79
 		y = 6
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_NSFK }
 		ai_will_do = {
 			factor = 10
@@ -7815,8 +8127,16 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 81
 		y = 6
-		cost = 35
+		cost = 28
 		prerequisite = { focus = GER_heavy_escorts }
+		available = {
+			OR = {
+				date > 1942.1.1
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -7840,7 +8160,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 70
 		y = 7
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_junkers_ju_87_d
 			focus = GER_bf_110
@@ -7863,7 +8183,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 73
 		y = 7
-		cost = 28
+		cost = 21
 		prerequisite = { focus = GER_kammhuber_Linie }
 		ai_will_do = {
 			factor = 10
@@ -7886,7 +8206,7 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 81
 		y = 7
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_arado_ar_234 }
 		ai_will_do = {
 			factor = 10
@@ -7905,7 +8225,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 69
 		y = 8
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_stuka_tabletten }
 		mutually_exclusive = {
 			focus = GER_schlachtflieger_ostfront
@@ -7932,7 +8252,7 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 71
 		y = 8
-		cost = 35
+		cost = 21
 		prerequisite = { focus = GER_stuka_tabletten }
 		mutually_exclusive = {
 			focus = GER_ural_bomber_programm
@@ -7959,8 +8279,16 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 73
 		y = 8
-		cost = 70
+		cost = 35
 		prerequisite = { focus = GER_scraping_aluminium }
+		available = {
+			OR = {
+				date > 1941.6.1
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 10
 		}
@@ -7985,11 +8313,20 @@ focus_tree = {
 		text_icon = LFR_air_focus_style
 		x = 77
 		y = 8
-		cost = 28
+		cost = 21
 		prerequisite = {
 			focus = GER_fritz_x
 			focus = GER_scraping_aluminium
 		}
+		available = {
+			has_war = yes
+			OR = {
+				date > 1942.6.1
+				surrender_progress > 0.05
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			GER_luftwaffe_dynamic_modifier_tt = yes
@@ -8011,12 +8348,17 @@ focus_tree = {
 		text_icon = LFR_keystone_focus_style
 		x = 5
 		y = 9
-		cost = 35
-		prerequisite = { focus = GER_operation_tannenbaum }
+		cost = 28
+		prerequisite = {
+			focus = GER_case_anton_vichy
+			focus = GER_operation_tannenbaum
+		}
 		available = {
 			FRA = { has_capitulated = yes }
 			has_war_with = ENG
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 8
 		}
