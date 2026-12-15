@@ -127,7 +127,7 @@ ire_lfr_constitutional_state = {
 ### 5. State & Operational Modifiers
 ire_lfr_dublin_arsenal_hub = {
 	icon = GFX_ire_idea_state_economy
-	enable = { always = yes }
+	enable = { is_controlled_by = IRE }
 	state_production_speed_buildings_factor = 0.15
 	local_building_slots_factor = 0.20
 	local_resources_factor = 0.20
@@ -135,7 +135,7 @@ ire_lfr_dublin_arsenal_hub = {
 
 ire_lfr_shannon_corridor_hub = {
 	icon = GFX_ire_idea_air_corps
-	enable = { always = yes }
+	enable = { is_controlled_by = IRE }
 	state_production_speed_buildings_factor = 0.12
 	local_supplies = 0.25
 	state_repair_speed_infrastructure_factor = 0.20
@@ -144,15 +144,19 @@ ire_lfr_shannon_corridor_hub = {
 
 ire_lfr_emerald_fortress_state = {
 	icon = GFX_ire_idea_defence_forces
-	enable = { always = yes }
-	army_core_defence_factor = 0.12
+	enable = { is_controlled_by = IRE }
+	army_defence_factor = 0.12
 	state_production_speed_bunker_factor = 0.25
 	state_production_speed_anti_air_building_factor = 0.20
 }
 
 ire_lfr_g2_sabotage_chaos = {
 	icon = GFX_ire_idea_g2_intel
-	enable = { always = yes }
+	enable = {
+		controller = {
+			has_war_with = IRE
+		}
+	}
 	remove_trigger = {
 		controller = {
 			OR = {
@@ -165,13 +169,4 @@ ire_lfr_g2_sabotage_chaos = {
 	army_speed_factor_for_controller = -0.15
 	state_repair_speed_infrastructure_factor = -0.35
 	state_repair_speed_supply_node_factor = -0.35
-}
-
-ire_lfr_overseas_surge = {
-	icon = GFX_ire_idea_expedition
-	enable = { always = yes }
-	army_attack_factor = 0.08
-	breakthrough_factor = 0.08
-	planning_speed = 0.15
-	supply_consumption_factor = -0.10
 }

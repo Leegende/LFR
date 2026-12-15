@@ -200,7 +200,7 @@ focus_tree = {
 		completion_reward = {
 			286 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				if = { limit = { infrastructure < 10 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			}
 			custom_effect_tooltip = ire_lfr_state_change_tt
 			add_to_variable = { ire_state_pop_growth = 0.15 tooltip = monthly_population_tt }
@@ -222,7 +222,7 @@ focus_tree = {
 			custom_effect_tooltip = IRE_treaty_ports_event_tt
 			331 = {
 				add_building_construction = { type = coastal_bunker province = 11917 level = 2 instant_build = yes }
-				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
 			}
 			add_war_support = 0.05
 			custom_effect_tooltip = ire_lfr_army_change_tt
@@ -738,7 +738,7 @@ focus_tree = {
 			331 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				if = { limit = { energy_infrastructure < 3 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
+				if = { limit = { energy_infrastructure < 1 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
 				add_dynamic_modifier = { modifier = ire_lfr_shannon_corridor_hub }
 			}
 			custom_effect_tooltip = IRE_unlock_esb_concern_tt
@@ -797,7 +797,7 @@ focus_tree = {
 			304 = {
 				add_resource = { type = coal amount = 32 }
 				add_resource = { type = steel amount = 45 }
-				if = { limit = { energy_infrastructure < 3 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
+				if = { limit = { energy_infrastructure < 1 } add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
 			}
 			custom_effect_tooltip = ire_lfr_eco_change_tt
 			add_to_variable = { ire_eco_resources = 0.08 tooltip = local_resources_factor_tt }
@@ -836,7 +836,7 @@ focus_tree = {
 			331 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				if = { limit = { steel_refinery < 2 } add_building_construction = { type = steel_refinery level = 1 instant_build = yes } }
+				if = { limit = { steel_refinery < 1 } add_building_construction = { type = steel_refinery level = 1 instant_build = yes } }
 				add_resource = { type = steel amount = 80 }
 			}
 			mio:ire_haulbowline_steel_organization = { add_mio_funds = 600 }
@@ -896,7 +896,7 @@ focus_tree = {
 			country_event = { id = ire_lfr.14 }
 			custom_effect_tooltip = IRE_walton_event_tt
 			304 = {
-				if = { limit = { nuclear_facility < 1 } add_building_construction = { type = nuclear_facility province = 1524 level = 1 instant_build = yes } }
+				if = { limit = { nuclear_facility < 1 land_facility < 1 air_facility < 1 naval_facility < 1 } add_building_construction = { type = nuclear_facility province = 1524 level = 1 instant_build = yes } }
 			}
 			add_breakthrough_progress = { specialization = specialization_nuclear value = 0.50 }
 			custom_effect_tooltip = IRE_unlock_walton_sp_tt
@@ -914,7 +914,7 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			331 = {
-				if = { limit = { land_facility < 1 } add_building_construction = { type = land_facility province = 9875 level = 1 instant_build = yes } }
+				if = { limit = { land_facility < 1 nuclear_facility < 1 air_facility < 1 naval_facility < 1 } add_building_construction = { type = land_facility province = 9875 level = 1 instant_build = yes } }
 			}
 			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
 			add_tech_bonus = { name = IRE_munster_land_proving_grounds bonus = 1.0 uses = 2 category = industry }
@@ -932,7 +932,7 @@ focus_tree = {
 		ai_will_do = { factor = 14 }
 		completion_reward = {
 			286 = {
-				if = { limit = { air_facility < 1 } add_building_construction = { type = air_facility province = 8594 level = 1 instant_build = yes } }
+				if = { limit = { air_facility < 1 nuclear_facility < 1 land_facility < 1 naval_facility < 1 } add_building_construction = { type = air_facility province = 8594 level = 1 instant_build = yes } }
 				if = { limit = { radar_station < 3 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
 			}
 			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
@@ -2365,6 +2365,14 @@ focus_tree = {
 		ai_will_do = { factor = 14 }
 		completion_reward = {
 			add_manpower = 35000
+			if = {
+				limit = { country_exists = FRA }
+				FRA = { add_opinion_modifier = { target = IRE modifier = ire_lfr_allied_exile_solidarity } }
+			}
+			if = {
+				limit = { country_exists = POL }
+				POL = { add_opinion_modifier = { target = IRE modifier = ire_lfr_allied_exile_solidarity } }
+			}
 			custom_effect_tooltip = ire_lfr_army_change_tt
 			add_to_variable = { ire_army_xp_gain = 0.12 tooltip = experience_gain_army_factor_tt }
 		}
