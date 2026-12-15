@@ -129,7 +129,7 @@ hun_lfr_setup_effect = {
 hun_lfr_sync_crown_unity = {
 	clamp_variable = { var = hun_crown_unity min = 0 max = 100 }
 	if = {
-		limit = { check_variable = { hun_crown_unity >= 85 } }
+		limit = { check_variable = { var = hun_crown_unity value = 85 compare = greater_than_or_equals } }
 		set_variable = { hun_unity_pp = 0.14 }
 		set_variable = { hun_unity_stability = 0.12 }
 		set_variable = { hun_unity_ws = 0.10 }
@@ -138,7 +138,7 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_research = 0.04 }
 	}
 	else_if = {
-		limit = { check_variable = { hun_crown_unity >= 65 } }
+		limit = { check_variable = { var = hun_crown_unity value = 65 compare = greater_than_or_equals } }
 		set_variable = { hun_unity_pp = 0.09 }
 		set_variable = { hun_unity_stability = 0.08 }
 		set_variable = { hun_unity_ws = 0.06 }
@@ -147,7 +147,7 @@ hun_lfr_sync_crown_unity = {
 		set_variable = { hun_unity_research = 0.02 }
 	}
 	else_if = {
-		limit = { check_variable = { hun_crown_unity >= 45 } }
+		limit = { check_variable = { var = hun_crown_unity value = 45 compare = greater_than_or_equals } }
 		set_variable = { hun_unity_pp = 0.04 }
 		set_variable = { hun_unity_stability = 0.04 }
 		set_variable = { hun_unity_ws = 0.03 }
@@ -259,7 +259,10 @@ hun_desk_trigger_staff_surge = {
 	set_variable = { hun_surge_speed = 0.06 }
 	set_variable = { hun_surge_defence = 0.08 }
 	set_variable = { hun_surge_air = 0.10 }
-	add_dynamic_modifier = { modifier = hun_lfr_crown_surge days = 60 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = hun_lfr_crown_surge } } }
+		add_dynamic_modifier = { modifier = hun_lfr_crown_surge days = 60 }
+	}
 	add_command_power = 25
 }
 
