@@ -585,7 +585,7 @@ GER_balance_of_power_category = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = { original_tag = GER }
 		cost = 50
-		days_re_enable = 120
+		fire_only_once = yes
 		complete_effect = {
 			GER_bop_shift_wehrmacht_medium = yes
 			army_experience = 25
@@ -597,8 +597,8 @@ GER_balance_of_power_category = {
 		icon = GFX_decision_ger_military_buildup
 		allowed = { original_tag = GER }
 		cost = 75
+		fire_only_once = yes
 		days_remove = 90
-		days_re_enable = 180
 		modifier = {
 			consumer_goods_factor = 0.04
 			planning_speed = 0.10
@@ -610,11 +610,91 @@ GER_balance_of_power_category = {
 		ai_will_do = { base = 1 }
 	}
 
+	GER_bop_expand_kriegsakademie = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = GER }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			experience_gain_army_factor = 0.15
+			max_planning_factor = 0.08
+			political_power_factor = -0.05
+		}
+		complete_effect = {
+			GER_bop_shift_wehrmacht_medium = yes
+			add_command_power = 25
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_bop_abwehr_military_counterintel = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { original_tag = GER }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			intel_network_gain_factor = 0.15
+			encryption_factor = 0.10
+			decryption_factor = 0.10
+		}
+		complete_effect = {
+			GER_bop_shift_wehrmacht_medium = yes
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	GER_bop_okw_quartermaster_authority = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = GER }
+		available = {
+			has_war = yes
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			supply_consumption_factor = -0.08
+			attrition = -0.08
+			consumer_goods_factor = 0.03
+		}
+		complete_effect = {
+			GER_bop_shift_wehrmacht_medium = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_bop_codify_auftragstaktik_charter = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = GER }
+		available = {
+			power_balance_value = {
+				id = GER_power_balance
+				value < -0.15
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		days_remove = 150
+		modifier = {
+			army_org_factor = 0.06
+			coordination_bonus = 0.08
+			army_leader_cost_factor = -0.25
+			war_support_factor = -0.05
+		}
+		complete_effect = {
+			GER_bop_shift_wehrmacht_large = yes
+			army_experience = 35
+		}
+		ai_will_do = { base = 1 }
+	}
+
 	GER_bop_expand_ss_privileges = {
 		icon = GFX_decision_generic_political_rally
 		allowed = { original_tag = GER }
 		cost = 50
-		days_re_enable = 120
+		fire_only_once = yes
 		complete_effect = {
 			GER_bop_shift_party_medium = yes
 			add_war_support = 0.04
@@ -627,8 +707,8 @@ GER_balance_of_power_category = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		cost = 75
+		fire_only_once = yes
 		days_remove = 90
-		days_re_enable = 180
 		modifier = {
 			industrial_capacity_factory = 0.06
 			consumer_goods_factor = -0.04
@@ -636,6 +716,86 @@ GER_balance_of_power_category = {
 		}
 		complete_effect = {
 			GER_bop_shift_party_medium = yes
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	GER_bop_rsha_internal_security = {
+		icon = GFX_decision_oppression
+		allowed = { original_tag = GER }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			resistance_damage_to_garrison = -0.20
+			foreign_subversive_activites = -0.25
+			political_power_factor = 0.08
+			stability_factor = -0.04
+		}
+		complete_effect = {
+			GER_bop_shift_party_medium = yes
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	GER_bop_organisation_todt_mobilization = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			production_speed_buildings_factor = 0.10
+			production_speed_bunker_factor = 0.15
+			stability_factor = -0.03
+		}
+		complete_effect = {
+			GER_bop_shift_party_medium = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_bop_appoint_nsfo_officers = {
+		icon = GFX_decision_generic_speech
+		allowed = { original_tag = GER }
+		available = {
+			has_war = yes
+		}
+		cost = 75
+		fire_only_once = yes
+		days_remove = 120
+		modifier = {
+			army_morale_factor = 0.08
+			war_support_factor = 0.06
+			planning_speed = -0.08
+		}
+		complete_effect = {
+			GER_bop_shift_party_medium = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	GER_bop_ss_economic_empire = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = GER }
+		available = {
+			power_balance_value = {
+				id = GER_power_balance
+				value > 0.15
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		days_remove = 150
+		modifier = {
+			industrial_capacity_factory = 0.08
+			production_speed_arms_factory_factor = 0.10
+			special_forces_cap = 0.10
+			stability_factor = -0.06
+		}
+		complete_effect = {
+			GER_bop_shift_party_large = yes
+			add_manpower = 60000
 		}
 		ai_will_do = { base = 1 }
 	}
