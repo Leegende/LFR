@@ -5,7 +5,7 @@
 LFR_SOTA_init = {
 	if = {
 		limit = {
-			NOT = { has_global_flag = LFR_SOTA_initialized }
+			NOT = { has_global_flag = LFR_SOTA_initialized_v2 }
 			NOT = {
 				has_game_rule = {
 					rule = lfr_state_of_africa
@@ -13,23 +13,132 @@ LFR_SOTA_init = {
 				}
 			}
 		}
+		set_global_flag = LFR_SOTA_initialized_v2
 		set_global_flag = LFR_SOTA_initialized
-		set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
-		set_variable = { global.LFR_SOTA_TIME_DECAY = 0 }
+		set_variable = { global.LFR_SOTA_TOTAL_STATES = 85 }
+		if = {
+			limit = { NOT = { has_variable = global.LFR_SOTA_SOV_DECAY } }
+			set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = global.LFR_SOTA_TIME_DECAY } }
+			set_variable = { global.LFR_SOTA_TIME_DECAY = 0 }
+		}
 		set_variable = { global.LFR_SOTA_BASE_PENALTY = 0 }
 		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
+		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 
-		clear_array = global.LFR_SOTA_africa_bases
-		# 9 Africa / Middle East bases (West -> East)
-		add_to_array = { global.LFR_SOTA_africa_bases = 57 } # Casablanca
-		add_to_array = { global.LFR_SOTA_africa_bases = 42 } # Algiers
-		add_to_array = { global.LFR_SOTA_africa_bases = 36 } # Northern Tunisia
-		add_to_array = { global.LFR_SOTA_africa_bases = 91 } # Tripolitania
-		add_to_array = { global.LFR_SOTA_africa_bases = 77 } # Benghazi
-		add_to_array = { global.LFR_SOTA_africa_bases = 72 } # Alexandria
-		add_to_array = { global.LFR_SOTA_africa_bases = 87 } # Suez
-		add_to_array = { global.LFR_SOTA_africa_bases = 73 } # Israel
-		add_to_array = { global.LFR_SOTA_africa_bases = 64 } # Baghdad
+		# 8 Theater Regions (85 playable Africa & Middle East states total)
+		clear_array = global.LFR_SOTA_reg_morocco
+		add_to_array = { global.LFR_SOTA_reg_morocco = 51 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 56 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 57 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 213 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 446 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 545 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 546 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 547 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 548 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 549 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 550 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 551 }
+		add_to_array = { global.LFR_SOTA_reg_morocco = 552 }
+
+		clear_array = global.LFR_SOTA_reg_algeria
+		add_to_array = { global.LFR_SOTA_reg_algeria = 39 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 42 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 44 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 504 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 553 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 554 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 555 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 556 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 557 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 558 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 559 }
+		add_to_array = { global.LFR_SOTA_reg_algeria = 560 }
+
+		clear_array = global.LFR_SOTA_reg_tunisia
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 36 }
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 58 }
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 561 }
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 562 }
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 563 }
+		add_to_array = { global.LFR_SOTA_reg_tunisia = 564 }
+
+		clear_array = global.LFR_SOTA_reg_tripolitania
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 86 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 90 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 91 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 565 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 566 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 567 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 568 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 81 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 82 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 84 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 85 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 569 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 570 }
+		add_to_array = { global.LFR_SOTA_reg_tripolitania = 571 }
+
+		clear_array = global.LFR_SOTA_reg_cyrenaica
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 11 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 75 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 77 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 572 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 573 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 574 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 74 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 79 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 95 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 396 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 575 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 576 }
+		add_to_array = { global.LFR_SOTA_reg_cyrenaica = 577 }
+
+		clear_array = global.LFR_SOTA_reg_egypt
+		add_to_array = { global.LFR_SOTA_reg_egypt = 65 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 68 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 69 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 70 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 72 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 87 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 464 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 578 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 61 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 66 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 67 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 94 }
+		add_to_array = { global.LFR_SOTA_reg_egypt = 26 }
+
+		clear_array = global.LFR_SOTA_reg_levant
+		add_to_array = { global.LFR_SOTA_reg_levant = 71 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 88 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 43 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 62 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 73 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 460 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 461 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 462 }
+		add_to_array = { global.LFR_SOTA_reg_levant = 463 }
+
+		clear_array = global.LFR_SOTA_reg_iraq
+		add_to_array = { global.LFR_SOTA_reg_iraq = 64 }
+		add_to_array = { global.LFR_SOTA_reg_iraq = 247 }
+		add_to_array = { global.LFR_SOTA_reg_iraq = 457 }
+		add_to_array = { global.LFR_SOTA_reg_iraq = 458 }
+		add_to_array = { global.LFR_SOTA_reg_iraq = 459 }
+
+		clear_array = global.LFR_SOTA_africa_states
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_morocco      add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_algeria      add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_tunisia      add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_tripolitania add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_cyrenaica    add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_egypt        add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_levant       add_to_array = { global.LFR_SOTA_africa_states = THIS } }
+		for_each_scope_loop = { array = global.LFR_SOTA_reg_iraq         add_to_array = { global.LFR_SOTA_africa_states = THIS } }
 
 		clear_array = global.LFR_SOTA_europe_states
 
@@ -186,20 +295,22 @@ LFR_SOTA_init = {
 }
 
 LFR_SOTA_recalculate_penalty = {
-	set_variable = { global.LFR_SOTA_BASE_PENALTY = global.LFR_SOTA_AXIS_BASES }
-	multiply_variable = { global.LFR_SOTA_BASE_PENALTY = 0.05 }
+	set_variable = { global.LFR_SOTA_BASE_PENALTY = global.LFR_SOTA_AXIS_STATES }
+	multiply_variable = { global.LFR_SOTA_BASE_PENALTY = 0.45 }
+	divide_variable = { global.LFR_SOTA_BASE_PENALTY = 85 }
 
-	set_variable = { global.LFR_SOTA_ALLIES_BASES = 9 }
-	subtract_from_variable = { global.LFR_SOTA_ALLIES_BASES = global.LFR_SOTA_AXIS_BASES }
+	set_variable = { global.LFR_SOTA_ALLIES_STATES = 85 }
+	subtract_from_variable = { global.LFR_SOTA_ALLIES_STATES = global.LFR_SOTA_AXIS_STATES }
 
 	clamp_variable = { var = global.LFR_SOTA_SOV_DECAY min = 0 max = 0.45 }
 	clamp_variable = { var = global.LFR_SOTA_TIME_DECAY min = 0 max = 0.45 }
 
 	if = {
 		limit = {
-			check_variable = { global.LFR_SOTA_AXIS_BASES < 1 }
+			check_variable = { global.LFR_SOTA_AXIS_STATES < 1 }
 		}
 		set_variable = { global.LFR_SOTA_INVASION_PENALTY = -0.10 }
+		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 	}
 	else = {
 		set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_BASE_PENALTY }
@@ -211,24 +322,73 @@ LFR_SOTA_recalculate_penalty = {
 			}
 			set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
 		}
+
+		set_variable = { global.LFR_SOTA_BAR_FRAME = global.LFR_SOTA_AXIS_STATES }
+		multiply_variable = { global.LFR_SOTA_BAR_FRAME = 10 }
+		divide_variable = { global.LFR_SOTA_BAR_FRAME = 85 }
+		round_variable = global.LFR_SOTA_BAR_FRAME
+		add_to_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
+		clamp_variable = { var = global.LFR_SOTA_BAR_FRAME min = 2 max = 11 }
 	}
 }
 
 LFR_SOTA_recount_bases = {
-	set_variable = { global.LFR_SOTA_AXIS_BASES = 0 }
+	set_variable = { global.LFR_SOTA_AXIS_STATES = 0 }
 	for_each_scope_loop = {
-		array = global.LFR_SOTA_africa_bases
+		array = global.LFR_SOTA_africa_states
 		if = {
 			limit = { LFR_SOTA_is_axis_controlled = yes }
 			set_state_flag = LFR_SOTA_axis_held
 			clr_state_flag = LFR_SOTA_allies_held
-			add_to_variable = { global.LFR_SOTA_AXIS_BASES = 1 }
+			add_to_variable = { global.LFR_SOTA_AXIS_STATES = 1 }
 		}
 		else = {
 			set_state_flag = LFR_SOTA_allies_held
 			clr_state_flag = LFR_SOTA_axis_held
 		}
 	}
+
+	set_variable = { global.LFR_SOTA_reg_morocco_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_morocco
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_morocco_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_algeria_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_algeria
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_algeria_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_tunisia_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_tunisia
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_tunisia_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_tripolitania_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_tripolitania
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_tripolitania_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_cyrenaica_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_cyrenaica
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_cyrenaica_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_egypt_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_egypt
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_egypt_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_levant_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_levant
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_levant_axis = 1 } }
+	}
+	set_variable = { global.LFR_SOTA_reg_iraq_axis = 0 }
+	for_each_scope_loop = {
+		array = global.LFR_SOTA_reg_iraq
+		if = { limit = { LFR_SOTA_is_axis_controlled = yes } add_to_variable = { global.LFR_SOTA_reg_iraq_axis = 1 } }
+	}
+
 	LFR_SOTA_recalculate_penalty = yes
 }
 
