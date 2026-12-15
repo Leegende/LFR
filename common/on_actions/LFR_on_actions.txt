@@ -40,6 +40,91 @@ on_actions = {
 			}
 		}
 	}
+	on_war_relation_added = {
+		effect = {
+			# Axis and Comintern can trade freely until war breaks out between them
+			if = {
+				limit = {
+					NOT = { has_global_flag = LFR_axis_comintern_war_embargo }
+					OR = {
+						AND = {
+							LFR_is_axis_country = yes
+							FROM = { LFR_is_comintern_country = yes }
+						}
+						AND = {
+							LFR_is_comintern_country = yes
+							FROM = { LFR_is_axis_country = yes }
+						}
+					}
+				}
+				set_global_flag = LFR_axis_comintern_war_embargo
+				LFR_embargo_axis_comintern = yes
+			}
+		}
+	}
+	on_offer_join_faction = {
+		effect = {
+			if = {
+				limit = {
+					date > 1936.01.02
+				}
+				if = {
+					limit = {
+						LFR_is_comintern_country = yes
+					}
+					if = {
+						limit = {
+							has_global_flag = LFR_axis_comintern_war_embargo
+						}
+						FROM = {
+							LFR_apply_embargo_against_axis = yes
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								NOT = {
+									any_enemy_country = {
+										LFR_is_axis_country = yes
+									}
+								}
+							}
+						}
+						FROM = {
+							LFR_lift_embargo_against_axis = yes
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						LFR_is_axis_country = yes
+					}
+					if = {
+						limit = {
+							has_global_flag = LFR_axis_comintern_war_embargo
+						}
+						FROM = {
+							LFR_apply_embargo_against_comintern = yes
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								NOT = {
+									any_enemy_country = {
+										LFR_is_comintern_country = yes
+									}
+								}
+							}
+						}
+						FROM = {
+							LFR_lift_embargo_against_comintern = yes
+						}
+					}
+				}
+			}
+		}
+	}
 	on_monthly_GER = {
 		effect = {
 			# Westwall & Troops Morale Debate (late 1936)

@@ -149,6 +149,8 @@ LFR_faction_intel = {
 }
 
 LFR_embargoes = {
+	# Axis <-> Allies cross-faction embargoes at startup.
+	# Comintern (SOV) is intentionally excluded until war breaks out between Axis and Comintern.
 	every_country = {
 		limit = {
 			OR = {
@@ -169,7 +171,6 @@ LFR_embargoes = {
 				original_tag = ENG
 				original_tag = FRA
 				original_tag = CAN
-				original_tag = SOV
 				original_tag = UAC
 				original_tag = YUG
 				original_tag = GRE
@@ -188,8 +189,6 @@ anti_cross_faction_trade_allies = {
 	send_embargo = FRA
 	add_opinion_modifier = { target = CAN modifier = LFR_anti_cross_faction_trade }
 	send_embargo = CAN
-	add_opinion_modifier = { target = SOV modifier = LFR_anti_cross_faction_trade }
-	send_embargo = SOV
 	add_opinion_modifier = { target = UAC modifier = LFR_anti_cross_faction_trade }
 	send_embargo = UAC
 	add_opinion_modifier = { target = YUG modifier = LFR_anti_cross_faction_trade }
@@ -217,4 +216,140 @@ anti_cross_faction_trade_axis = {
 	send_embargo = SPR
 	add_opinion_modifier = { target = FIN modifier = LFR_anti_cross_faction_trade }
 	send_embargo = FIN
+}
+
+# Triggered on Axis <-> Comintern war outbreak (on_war_relation_added)
+LFR_embargo_axis_comintern = {
+	every_country = {
+		limit = {
+			LFR_is_axis_country = yes
+		}
+		every_other_country = {
+			limit = {
+				LFR_is_comintern_country = yes
+			}
+			add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = {
+					NOT = { is_embargoing = PREV }
+					NOT = { has_war_with = PREV }
+				}
+				send_embargo = PREV
+			}
+		}
+	}
+	every_country = {
+		limit = {
+			LFR_is_comintern_country = yes
+		}
+		every_other_country = {
+			limit = {
+				LFR_is_axis_country = yes
+			}
+			add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = {
+					NOT = { is_embargoing = PREV }
+					NOT = { has_war_with = PREV }
+				}
+				send_embargo = PREV
+			}
+		}
+	}
+}
+
+# Country scope: mutually embargo THIS and every Axis country
+LFR_apply_embargo_against_axis = {
+	every_other_country = {
+		limit = {
+			LFR_is_axis_country = yes
+		}
+		add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+		if = {
+			limit = {
+				NOT = { is_embargoing = PREV }
+				NOT = { has_war_with = PREV }
+			}
+			send_embargo = PREV
+		}
+		PREV = {
+			add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = {
+					NOT = { is_embargoing = PREV }
+					NOT = { has_war_with = PREV }
+				}
+				send_embargo = PREV
+			}
+		}
+	}
+}
+
+# Country scope: mutually embargo THIS and every Comintern country
+LFR_apply_embargo_against_comintern = {
+	every_other_country = {
+		limit = {
+			LFR_is_comintern_country = yes
+		}
+		add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+		if = {
+			limit = {
+				NOT = { is_embargoing = PREV }
+				NOT = { has_war_with = PREV }
+			}
+			send_embargo = PREV
+		}
+		PREV = {
+			add_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = {
+					NOT = { is_embargoing = PREV }
+					NOT = { has_war_with = PREV }
+				}
+				send_embargo = PREV
+			}
+		}
+	}
+}
+
+# Country scope: lift mutual cross-faction embargo between THIS and every Axis country
+LFR_lift_embargo_against_axis = {
+	every_other_country = {
+		limit = {
+			LFR_is_axis_country = yes
+		}
+		remove_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+		if = {
+			limit = { is_embargoing = PREV }
+			break_embargo = PREV
+		}
+		PREV = {
+			remove_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = { is_embargoing = PREV }
+				break_embargo = PREV
+			}
+		}
+	}
+}
+
+# Country scope: lift mutual cross-faction embargo between THIS and every Comintern country
+LFR_lift_embargo_against_comintern = {
+	every_other_country = {
+		limit = {
+			LFR_is_comintern_country = yes
+		}
+		remove_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+		if = {
+			limit = { is_embargoing = PREV }
+			break_embargo = PREV
+		}
+		PREV = {
+			remove_opinion_modifier = { target = PREV modifier = LFR_anti_cross_faction_trade }
+			if = {
+				limit = { is_embargoing = PREV }
+				break_embargo = PREV
+			}
+		}
+	}
 }
