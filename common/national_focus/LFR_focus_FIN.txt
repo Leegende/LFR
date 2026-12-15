@@ -18,7 +18,7 @@ focus_tree = {
 	reset_on_civilwar = no
 	continuous_focus_position = {
 		x = 300
-		y = 1280
+		y = 1520
 	}
 	inlay_window = {
 		id = fin_paamaja_inlay_window
@@ -894,17 +894,16 @@ focus_tree = {
 		y = 5
 		cost = 28
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		prerequisite = { focus = FIN_turku_vaasa_machine_shops }
-		prerequisite = { focus = FIN_synthetic_wood_gas_and_fuel }
+		prerequisite = { focus = FIN_turku_vaasa_machine_shops focus = FIN_synthetic_wood_gas_and_fuel }
 		mutually_exclusive = { focus = FIN_dispersed_forest_workshops }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			if = {
-				limit = { controls_state = 20 }
+				limit = { controls_state = 20 NOT = { 20 = { has_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } } } }
 				20 = { add_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } }
 			}
 			if = {
-				limit = { controls_state = 520 }
+				limit = { controls_state = 520 NOT = { 520 = { has_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } } } }
 				520 = { add_dynamic_modifier = { modifier = fin_lfr_arsenal_hub } }
 			}
 			custom_effect_tooltip = fin_lfr_eco_change_tt
@@ -1509,10 +1508,19 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = FIN_kaukopartio_long_range_patrols }
+		prerequisite = { focus = FIN_kaukopartio_long_range_patrols focus = FIN_lahti_anti_tank_rifles }
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			add_ideas = fin_lfr_hallamaa_sigint_idea
+			if = {
+				limit = { NOT = { has_country_flag = fin_kaukopartio_unlocked } }
+				custom_effect_tooltip = FIN_unlock_kaukopartio_system_tt
+				hidden_effect = {
+					set_country_flag = fin_kaukopartio_unlocked
+					add_to_variable = { fin_kaukopartio_readiness = 30 }
+					clamp_variable = { var = fin_kaukopartio_readiness min = 0 max = 100 }
+				}
+			}
 			add_tech_bonus = {
 				name = FIN_hallamaa_radio_intelligence
 				bonus = 1.25
@@ -1583,7 +1591,7 @@ focus_tree = {
 				type = medium_tank_panzer_3_ausf_f_chassis
 				variant_name = "StuG III Ausf. G Sturmi"
 				amount = 75
-				producer = GER
+				producer = FIN
 			}
 			custom_effect_tooltip = fin_lfr_army_change_tt
 			add_to_variable = { fin_army_armor_attack = 0.10 tooltip = army_armor_attack_factor_tt }
@@ -1745,8 +1753,7 @@ focus_tree = {
 		y = 6
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = FIN_sami_arctic_pathfinders }
-		prerequisite = { focus = FIN_parmis_devils_assault_unit }
+		prerequisite = { focus = FIN_sami_arctic_pathfinders focus = FIN_parmis_devils_assault_unit }
 		ai_will_do = { factor = 11 }
 		completion_reward = {
 			add_tech_bonus = {
@@ -1922,9 +1929,8 @@ focus_tree = {
 		y = 8
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = FIN_deep_taiga_encirclement }
 		prerequisite = { focus = FIN_combined_arms_motti }
-		prerequisite = { focus = FIN_panzerfaust_tank_hunters }
+		prerequisite = { focus = FIN_deep_taiga_encirclement focus = FIN_panzerfaust_tank_hunters }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
 			army_experience = 50
@@ -2198,8 +2204,7 @@ focus_tree = {
 		y = 4
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		prerequisite = { focus = FIN_stand_at_summa_and_taipale }
-		prerequisite = { focus = FIN_kainuu_border_strongpoints }
+		prerequisite = { focus = FIN_stand_at_summa_and_taipale focus = FIN_kainuu_border_strongpoints }
 		available = { OR = { has_war_with = SOV has_country_flag = fin_lfr_winter_war_started date > 1940.1.1 } }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
@@ -2260,7 +2265,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			if = {
-				limit = { controls_state = 49 }
+				limit = { controls_state = 49 NOT = { 49 = { has_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } } } }
 				49 = { add_dynamic_modifier = { modifier = fin_lfr_salpa_fortress_state } }
 			}
 			custom_effect_tooltip = fin_lfr_army_change_tt
@@ -2414,6 +2419,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = FIN_german_waffenbruderschaft }
 		available = { country_exists = GER NOT = { has_war_with = GER } }
+		bypass = { OR = { NOT = { country_exists = GER } has_war_with = GER } }
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			if = {
@@ -2438,6 +2444,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_german_waffenbruderschaft }
 		available = { country_exists = GER NOT = { has_war_with = GER } OR = { has_war = yes date > 1940.6.1 } }
+		bypass = { OR = { NOT = { country_exists = GER } has_war_with = GER } }
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			country_event = { id = fin_lfr.15 days = 1 }
@@ -2496,6 +2503,7 @@ focus_tree = {
 		prerequisite = { focus = FIN_lapland_transit_accord }
 		prerequisite = { focus = FIN_german_arms_shipments }
 		available = { country_exists = GER NOT = { has_war_with = GER } }
+		bypass = { OR = { NOT = { country_exists = GER } has_war_with = GER } }
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			army_experience = 35
@@ -2515,6 +2523,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = { focus = FIN_german_arms_shipments }
 		available = { country_exists = GER NOT = { has_war_with = GER } }
+		bypass = { OR = { NOT = { country_exists = GER } has_war_with = GER } }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_fuel = 65000
@@ -2567,14 +2576,28 @@ focus_tree = {
 						has_completed_focus = FIN_german_waffenbruderschaft
 					}
 				}
+				AND = {
+					date > 1941.6.1
+					has_completed_focus = FIN_the_lone_wolf_doctrine
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = SOV }
+				AND = { controls_state = 2 controls_state = 265 controls_state = 325 }
 			}
 		}
 		ai_will_do = { factor = 18 }
 		completion_reward = {
-			country_event = { id = fin_lfr.14 days = 1 }
-			custom_effect_tooltip = fin_lfr_14_event_tt
 			if = {
-				limit = { NOT = { has_war_with = SOV } }
+				limit = { NOT = { has_country_flag = fin_lfr_continuation_war_started } }
+				set_country_flag = fin_lfr_continuation_war_started
+				country_event = { id = fin_lfr.14 days = 1 }
+				custom_effect_tooltip = fin_lfr_14_event_tt
+			}
+			if = {
+				limit = { NOT = { has_war_with = SOV } country_exists = SOV }
 				create_wargoal = {
 					type = take_state_focus
 					target = SOV
@@ -2599,9 +2622,15 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = fin_lfr.17 days = 1 }
 			custom_effect_tooltip = fin_lfr_17_event_tt
-			2 = {
-				add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			if = {
+				limit = { controls_state = 2 }
+				2 = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } } }
+						add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state }
+					}
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
 			}
 		}
 	}
@@ -2614,7 +2643,7 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_liberate_karelian_isthmus }
-		available = { OR = { has_war_with = SOV controls_state = 265 } }
+		available = { OR = { has_war_with = SOV controls_state = 265 NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
 			army_experience = 35
@@ -2635,12 +2664,15 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_liberate_karelian_isthmus }
-		available = { controls_state = 180 }
+		available = { OR = { controls_state = 180 has_war_with = SOV NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			180 = {
-				add_building_construction = { type = bunker level = 2 instant_build = yes province = 2375 }
-				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			if = {
+				limit = { controls_state = 180 }
+				180 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 2375 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
 			}
 			custom_effect_tooltip = fin_lfr_army_change_tt
 			add_to_variable = { fin_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
@@ -2656,15 +2688,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_ANNEXATION }
 		prerequisite = { focus = FIN_reclaim_viipuri_bastion }
 		prerequisite = { focus = FIN_army_of_karelia_east_offensive }
-		available = { OR = { controls_state = 265 controls_state = 325 } }
+		available = { OR = { controls_state = 265 controls_state = 325 NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
 			if = {
-				limit = { controls_state = 265 }
+				limit = { controls_state = 265 NOT = { 265 = { has_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } } } }
 				265 = { add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } }
 			}
 			if = {
-				limit = { controls_state = 325 }
+				limit = { controls_state = 325 NOT = { 325 = { has_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } } } }
 				325 = { add_dynamic_modifier = { modifier = fin_lfr_karelian_shield_state } }
 			}
 			custom_effect_tooltip = fin_lfr_army_change_tt
@@ -2681,7 +2713,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		prerequisite = { focus = FIN_army_of_karelia_east_offensive }
 		prerequisite = { focus = FIN_salla_and_petsamo_security }
-		available = { has_war_with = SOV }
+		available = { OR = { has_war_with = SOV controls_state = 472 controls_state = 160 NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 14 }
 		completion_reward = {
 			472 = { add_claim_by = FIN }
@@ -2718,7 +2750,7 @@ focus_tree = {
 		cost = 28
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = { focus = FIN_three_isthmuses_line focus = FIN_cut_the_murmansk_railway }
-		available = { has_war = yes }
+		available = { OR = { has_war = yes date > 1943.6.1 NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
 			country_event = { id = fin_lfr.18 days = 1 }
@@ -2735,7 +2767,7 @@ focus_tree = {
 		cost = 21
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = { focus = FIN_cut_the_murmansk_railway }
-		available = { has_war = yes }
+		available = { OR = { has_war = yes date > 1943.6.1 NOT = { country_exists = SOV } } }
 		ai_will_do = { factor = 13 }
 		completion_reward = {
 			army_experience = 40
