@@ -1,0 +1,314 @@
+###########################################################################
+# LFR - Bulgaria (BUL) Flagship Overhaul - Decisions
+# Forgiving, high-agency decisions across 5 categories (0% Navy).
+###########################################################################
+
+### CATEGORY 1: ROYAL CROWN, BOP & DOMESTIC CONSOLIDATION
+bul_lfr_crown_category = {
+	bul_dec_royal_audience = {
+		icon = bul_dec_crown
+		cost = 35
+		days_re_enable = 90
+		allowed = { original_tag = BUL }
+		available = {
+			power_balance_value = { id = bul_lfr_power_balance value > -0.90 }
+		}
+		complete_effect = {
+			bul_lfr_bop_shift_crown_medium = yes
+			add_stability = 0.03
+			bul_lfr_authority_up_1 = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	bul_dec_empower_war_directorate = {
+		icon = bul_dec_theater
+		cost = 35
+		days_re_enable = 90
+		allowed = { original_tag = BUL }
+		available = {
+			power_balance_value = { id = bul_lfr_power_balance value < 0.90 }
+		}
+		complete_effect = {
+			bul_lfr_bop_shift_directorate_medium = yes
+			army_experience = 15
+			add_command_power = 20
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 3 has_war = yes }
+		}
+	}
+
+	bul_dec_bop_crown_war_push = {
+		icon = bul_dec_crown
+		cost = 0
+		days_re_enable = 120
+		allowed = { original_tag = BUL }
+		visible = { has_war = yes }
+		available = {
+			power_balance_value = { id = bul_lfr_power_balance value < -0.25 }
+		}
+		complete_effect = {
+			bul_lfr_bop_shift_directorate_medium = yes
+			add_war_support = 0.05
+			add_command_power = 25
+			add_timed_idea = { idea = bul_war_bonds_idea days = 90 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	bul_dec_tsar_tour_provinces = {
+		icon = bul_dec_crown
+		cost = 25
+		days_re_enable = 120
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_tsars_royal_dictatorship }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bul_lfr_has_regime_path_tt
+				bul_lfr_has_regime_path_trigger = yes
+			}
+		}
+		complete_effect = {
+			add_stability = 0.04
+			add_war_support = 0.03
+			bul_lfr_bop_shift_crown_small = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+
+### CATEGORY 2: ECONOMIC DIRECTORATE & AUTARKY
+bul_lfr_economy_category = {
+	bul_dec_pernik_coal_shift = {
+		icon = bul_dec_industry
+		cost = 35
+		days_re_enable = 150
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_pernik_coal_and_steel }
+		available = { controls_state = 149 controls_state = 150 }
+		complete_effect = {
+			add_timed_idea = { idea = bul_war_bonds_idea days = 120 }
+			bul_lfr_authority_up_1 = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	bul_dec_rhodope_chrome_drive = {
+		icon = bul_dec_industry
+		cost = 40
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_rhodope_mineral_extraction }
+		available = { controls_state = 150 }
+		complete_effect = {
+			150 = {
+				add_resource = { type = chromium amount = 24 }
+				add_resource = { type = coal amount = 16 }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_resources = 0.04 tooltip = bul_lfr_resources_tt }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	bul_dec_sofia_steel_expansion = {
+		icon = bul_dec_industry
+		cost = 40
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_pernik_coal_and_steel }
+		available = { controls_state = 149 }
+		complete_effect = {
+			149 = {
+				add_resource = { type = steel amount = 28 }
+				add_resource = { type = aluminium amount = 20 }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_output = 0.03 tooltip = bul_lfr_eco_output_tt }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	bul_dec_balkan_industrial_hub_plovdiv = {
+		icon = bul_dec_industry
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_plovdiv_industrial_belt }
+		available = { controls_state = 150 }
+		complete_effect = {
+			150 = {
+				add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+### CATEGORY 3: BALKAN ADMINISTRATION & IMRO INTEGRATION
+bul_lfr_balkan_admin_category = {
+	bul_dec_integrate_thrace = {
+		icon = bul_dec_balkan
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_claim_western_thrace }
+		available = {
+			controls_state = 146
+			146 = { NOT = { is_core_of = BUL } }
+		}
+		complete_effect = {
+			146 = {
+				add_core_of = BUL
+				add_compliance = 20
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	bul_dec_integrate_macedonia = {
+		icon = bul_dec_balkan
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_claim_western_thrace }
+		available = {
+			controls_state = 145
+			145 = { NOT = { is_core_of = BUL } }
+		}
+		complete_effect = {
+			145 = {
+				add_core_of = BUL
+				add_compliance = 20
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	bul_dec_integrate_north_macedonia = {
+		icon = bul_dec_balkan
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_claim_vardar_macedonia }
+		available = {
+			controls_state = 142
+			142 = { NOT = { is_core_of = BUL } }
+		}
+		complete_effect = {
+			142 = {
+				add_core_of = BUL
+				add_compliance = 20
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	bul_dec_integrate_nis = {
+		icon = bul_dec_balkan
+		cost = 50
+		fire_only_once = yes
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_morava_occupation_zone }
+		available = {
+			controls_state = 137
+			137 = { NOT = { is_core_of = BUL } }
+		}
+		complete_effect = {
+			137 = {
+				add_core_of = BUL
+				add_compliance = 15
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	bul_dec_imro_sabotage_operation = {
+		icon = bul_dec_balkan
+		cost = 30
+		days_re_enable = 120
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_coopt_imro_networks }
+		available = {
+			has_war = yes
+			check_variable = { bul_balkan_intel_meter > 49 }
+			custom_trigger_tooltip = {
+				tooltip = bul_lfr_hostile_balkan_state_tt
+				any_state = {
+					OR = {
+						state = 145
+						state = 146
+						state = 142
+						state = 137
+					}
+					controller = { has_war_with = BUL }
+				}
+			}
+		}
+		complete_effect = {
+			bul_lfr_imro_tactical_raid_effect = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+### CATEGORY 4: AXIS MATERIAL & WEHRMACHT COORDINATION
+bul_lfr_axis_arms_category = {
+	bul_dec_request_german_rifles_artillery = {
+		icon = bul_dec_axis
+		cost = 35
+		days_re_enable = 150
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_german_arms_clearing }
+		available = {
+			is_in_faction_with = GER
+			GER = { exists = yes NOT = { has_war_with = BUL } }
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1800 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 140 producer = GER }
+			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 80 producer = GER }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	bul_dec_request_german_armored_cars = {
+		icon = bul_dec_axis
+		cost = 40
+		days_re_enable = 180
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_panzer_brigade_advisors }
+		available = {
+			is_in_faction_with = GER
+			GER = { exists = yes NOT = { has_war_with = BUL } }
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 120 producer = GER }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 250 producer = GER }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	bul_dec_request_luftwaffe_fighters = {
+		icon = bul_dec_axis
+		cost = 45
+		days_re_enable = 180
+		allowed = { original_tag = BUL }
+		visible = { has_completed_focus = BUL_luftwaffe_bf109_licenses }
+		available = {
+			is_in_faction_with = GER
+			GER = { exists = yes NOT = { has_war_with = BUL } }
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 60 producer = GER }
+			air_experience = 20
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

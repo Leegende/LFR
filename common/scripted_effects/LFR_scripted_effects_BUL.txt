@@ -1,0 +1,543 @@
+###########################################################################
+# LFR - Bulgaria (BUL) Flagship Overhaul - Scripted Effects
+#   - bul_lfr_setup_effect (on_startup)
+#   - Balance of Power shift helpers (Crown <-> War Directorate)
+#   - Crown Council Inlay desk stance & 60d Royal Decree Surge effects
+#   - IMRO sabotage detonation & Elite Balkan Mountain/Shock Division Spawners
+###########################################################################
+
+bul_lfr_setup_effect = {
+	set_country_flag = bul_lfr_setup_done
+
+	### Starting Neuilly Treaty Rearmament Constraint (Cleared by Treaty of Thessaloniki)
+	add_ideas = bul_lfr_neuilly_restrictions_idea
+
+	### Balance of Power: Tsar Boris III & Royal Court <-> War Directorate & Legionnaires
+	set_power_balance = {
+		id = bul_lfr_power_balance
+		left_side = bul_lfr_bop_crown_side
+		right_side = bul_lfr_bop_directorate_side
+		set_value = -0.20
+	}
+
+	### Dynamic Modifier 1: Third Bulgarian Tsardom
+	set_variable = { bul_tsar_pp = 0 }
+	set_variable = { bul_tsar_stability = 0 }
+	set_variable = { bul_tsar_ws = 0 }
+	set_variable = { bul_tsar_conscription = 0 }
+	set_variable = { bul_tsar_conscription_factor = 0 }
+	set_variable = { bul_tsar_mob_speed = 0 }
+	set_variable = { bul_tsar_non_core_mp = 0 }
+	set_variable = { bul_tsar_compliance = 0 }
+	set_variable = { bul_tsar_res_dmg = 0 }
+	set_variable = { bul_tsar_garrison = 0 }
+	set_variable = { bul_tsar_cp_gain = 0 }
+	set_variable = { bul_tsar_drift_def = 0.15 }
+	set_variable = { bul_tsar_army_intel = 0 }
+	set_variable = { bul_tsar_air_intel = 0 }
+	set_variable = { bul_tsar_research = 0 }
+	add_dynamic_modifier = { modifier = bul_lfr_tsardom_dm }
+
+	### Dynamic Modifier 2: Directorate of Economy & Autarky
+	set_variable = { bul_eco_buildings_speed = 0 }
+	set_variable = { bul_eco_civ_speed = 0 }
+	set_variable = { bul_eco_mil_speed = -0.05 }
+	set_variable = { bul_eco_infra_speed = 0 }
+	set_variable = { bul_eco_rail_speed = 0 }
+	set_variable = { bul_eco_supply_node_speed = 0 }
+	set_variable = { bul_eco_synth_speed = 0 }
+	set_variable = { bul_eco_bunker_speed = 0 }
+	set_variable = { bul_eco_eff_cap = -0.05 }
+	set_variable = { bul_eco_eff_gain = -0.04 }
+	set_variable = { bul_eco_eff_start = 0 }
+	set_variable = { bul_eco_line_change = 0 }
+	set_variable = { bul_eco_output = 0 }
+	set_variable = { bul_eco_repair = 0 }
+	set_variable = { bul_eco_consumer = 0.04 }
+	set_variable = { bul_eco_resources = 0.05 }
+	set_variable = { bul_eco_fuel_gain = 0 }
+	set_variable = { bul_eco_max_fuel = 0 }
+	set_variable = { bul_eco_pop = 0 }
+	set_variable = { bul_eco_trade_cost = 0 }
+	set_variable = { bul_eco_research = 0 }
+	add_dynamic_modifier = { modifier = bul_lfr_economy_dm }
+
+	### Dynamic Modifier 3: Royal Bulgarian Army
+	set_variable = { bul_army_org = -0.03 }
+	set_variable = { bul_army_org_regain = 0 }
+	set_variable = { bul_army_attack = 0 }
+	set_variable = { bul_army_defence = 0 }
+	set_variable = { bul_army_core_attack = 0.04 }
+	set_variable = { bul_army_core_defence = 0.05 }
+	set_variable = { bul_army_inf_attack = 0 }
+	set_variable = { bul_army_inf_defence = 0 }
+	set_variable = { bul_army_art_attack = 0 }
+	set_variable = { bul_army_art_defence = 0 }
+	set_variable = { bul_army_speed = 0 }
+	set_variable = { bul_army_breakthrough = 0 }
+	set_variable = { bul_army_coordination = 0 }
+	set_variable = { bul_army_recon = 0 }
+	set_variable = { bul_army_org_loss_move = 0 }
+	set_variable = { bul_army_planning = 0 }
+	set_variable = { bul_army_max_planning = 0 }
+	set_variable = { bul_army_dig_in = 0 }
+	set_variable = { bul_army_dig_in_speed = 0 }
+	set_variable = { bul_army_training = 0 }
+	set_variable = { bul_army_reinforce = 0 }
+	set_variable = { bul_army_supply = 0 }
+	set_variable = { bul_army_out_of_supply = 0 }
+	set_variable = { bul_army_winter = 0 }
+	set_variable = { bul_army_cold_acclim = 0.05 }
+	set_variable = { bul_army_morale = 0 }
+	set_variable = { bul_army_sf_cap = 0 }
+	set_variable = { bul_army_sf_attack = 0 }
+	set_variable = { bul_army_sf_defence = 0 }
+	set_variable = { bul_army_sf_training = 0 }
+	set_variable = { bul_army_river = 0 }
+	set_variable = { bul_army_fort_dmg = 0 }
+	set_variable = { bul_army_cas_red = 0 }
+	set_variable = { bul_army_doc_cost = 0 }
+	set_variable = { bul_army_xp = -0.05 }
+	set_variable = { bul_army_vet_losses = 0 }
+	add_dynamic_modifier = { modifier = bul_lfr_army_dm }
+
+	### Dynamic Modifier 4: VNVV Royal Air Force
+	set_variable = { bul_air_superiority = 0 }
+	set_variable = { bul_air_cas = 0 }
+	set_variable = { bul_air_cas_present = 0 }
+	set_variable = { bul_air_intercept = 0 }
+	set_variable = { bul_air_mission = 0 }
+	set_variable = { bul_air_escort = 0 }
+	set_variable = { bul_air_training_xp = 0 }
+	set_variable = { bul_air_accidents = 0 }
+	set_variable = { bul_air_agility = 0 }
+	set_variable = { bul_air_defence = 0 }
+	set_variable = { bul_air_attack = 0 }
+	set_variable = { bul_air_range = 0 }
+	set_variable = { bul_air_aces = 0 }
+	set_variable = { bul_air_night = 0 }
+	set_variable = { bul_air_weather = 0 }
+	set_variable = { bul_air_airbase_speed = 0 }
+	set_variable = { bul_air_static_aa = 0 }
+	set_variable = { bul_air_xp = 0 }
+	add_dynamic_modifier = { modifier = bul_lfr_air_dm }
+
+	### Sofia Royal Crown Council Inlay Variables
+	set_variable = { bul_crown_authority = 3 }
+	set_variable = { bul_crown_authority_max = 10 }
+	set_variable = { bul_zveno_meter = 30 }
+	set_variable = { bul_legion_meter = 25 }
+	set_variable = { bul_imro_meter = 25 }
+	set_variable = { bul_balkan_intel_meter = 20 }
+	set_variable = { bul_zveno_stance = 1 }
+	set_variable = { bul_legion_stance = 1 }
+	set_variable = { bul_imro_stance = 1 }
+	set_variable = { bul_surge_attack = 0 }
+	set_variable = { bul_surge_defence = 0 }
+	set_variable = { bul_surge_breakthrough = 0 }
+	set_variable = { bul_surge_output = 0 }
+	set_variable = { bul_surge_air = 0 }
+}
+
+### Balance of Power Shift Helpers
+bul_lfr_bop_shift_crown_small = {
+	add_power_balance_value = {
+		id = bul_lfr_power_balance
+		value = -0.06
+		tooltip_side = bul_lfr_bop_crown_side
+	}
+}
+
+bul_lfr_bop_shift_crown_medium = {
+	add_power_balance_value = {
+		id = bul_lfr_power_balance
+		value = -0.12
+		tooltip_side = bul_lfr_bop_crown_side
+	}
+}
+
+bul_lfr_bop_shift_directorate_small = {
+	add_power_balance_value = {
+		id = bul_lfr_power_balance
+		value = 0.06
+		tooltip_side = bul_lfr_bop_directorate_side
+	}
+}
+
+bul_lfr_bop_shift_directorate_medium = {
+	add_power_balance_value = {
+		id = bul_lfr_power_balance
+		value = 0.12
+		tooltip_side = bul_lfr_bop_directorate_side
+	}
+}
+
+### Crown Authority Pool Helpers (0..10)
+bul_lfr_authority_up_1 = {
+	custom_effect_tooltip = bul_lfr_authority_up_1_tt
+	hidden_effect = {
+		add_to_variable = { bul_crown_authority = 1 }
+		clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
+	}
+}
+
+bul_lfr_authority_up_2 = {
+	custom_effect_tooltip = bul_lfr_authority_up_2_tt
+	hidden_effect = {
+		add_to_variable = { bul_crown_authority = 2 }
+		clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
+	}
+}
+
+### Crown Council Inlay: Zveno Technocrats Desk
+bul_desk_apply_zveno_coopt = {
+	set_variable = { bul_zveno_stance = 1 }
+	remove_ideas = bul_stance_zveno_mobilize_idea
+	add_ideas = bul_stance_zveno_coopt_idea
+}
+
+bul_desk_apply_zveno_mobilize = {
+	set_variable = { bul_zveno_stance = 2 }
+	remove_ideas = bul_stance_zveno_coopt_idea
+	add_ideas = bul_stance_zveno_mobilize_idea
+}
+
+bul_desk_activate_zveno_surge = {
+	set_variable = { bul_zveno_stance = 3 }
+	set_variable = { bul_zveno_meter = 0 }
+	add_to_variable = { bul_crown_authority = -1 }
+	clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
+	set_country_flag = { flag = bul_zveno_surge_active days = 60 value = 1 }
+	hidden_effect = {
+		set_variable = { bul_surge_attack = 0 }
+		set_variable = { bul_surge_defence = 0 }
+		set_variable = { bul_surge_breakthrough = 0 }
+		set_variable = { bul_surge_output = 0 }
+		set_variable = { bul_surge_air = 0 }
+	}
+	set_variable = { bul_surge_output = 0.12 }
+	set_variable = { bul_surge_defence = 0.06 }
+	add_dynamic_modifier = { modifier = bul_lfr_crown_surge days = 60 }
+	add_command_power = 20
+}
+
+### Crown Council Inlay: UBNL / Nationalist Legionnaires Desk
+bul_desk_apply_legion_coopt = {
+	set_variable = { bul_legion_stance = 1 }
+	remove_ideas = bul_stance_legion_mobilize_idea
+	add_ideas = bul_stance_legion_coopt_idea
+}
+
+bul_desk_apply_legion_mobilize = {
+	set_variable = { bul_legion_stance = 2 }
+	remove_ideas = bul_stance_legion_coopt_idea
+	add_ideas = bul_stance_legion_mobilize_idea
+}
+
+bul_desk_activate_legion_surge = {
+	set_variable = { bul_legion_stance = 3 }
+	set_variable = { bul_legion_meter = 0 }
+	add_to_variable = { bul_crown_authority = -1 }
+	clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
+	set_country_flag = { flag = bul_legion_surge_active days = 60 value = 1 }
+	hidden_effect = {
+		set_variable = { bul_surge_attack = 0 }
+		set_variable = { bul_surge_defence = 0 }
+		set_variable = { bul_surge_breakthrough = 0 }
+		set_variable = { bul_surge_output = 0 }
+		set_variable = { bul_surge_air = 0 }
+	}
+	set_variable = { bul_surge_attack = 0.08 }
+	set_variable = { bul_surge_breakthrough = 0.10 }
+	add_dynamic_modifier = { modifier = bul_lfr_crown_surge days = 60 }
+	army_experience = 25
+}
+
+### Crown Council Inlay: IMRO & Balkan Administration Desk
+bul_desk_apply_imro_coopt = {
+	set_variable = { bul_imro_stance = 1 }
+	remove_ideas = bul_stance_imro_mobilize_idea
+	add_ideas = bul_stance_imro_coopt_idea
+}
+
+bul_desk_apply_imro_mobilize = {
+	set_variable = { bul_imro_stance = 2 }
+	remove_ideas = bul_stance_imro_coopt_idea
+	add_ideas = bul_stance_imro_mobilize_idea
+}
+
+bul_desk_activate_imro_surge = {
+	set_variable = { bul_imro_stance = 3 }
+	set_variable = { bul_imro_meter = 0 }
+	add_to_variable = { bul_crown_authority = -1 }
+	clamp_variable = { var = bul_crown_authority min = 0 max = bul_crown_authority_max }
+	set_country_flag = { flag = bul_imro_surge_active days = 60 value = 1 }
+	hidden_effect = {
+		set_variable = { bul_surge_attack = 0 }
+		set_variable = { bul_surge_defence = 0 }
+		set_variable = { bul_surge_breakthrough = 0 }
+		set_variable = { bul_surge_output = 0 }
+		set_variable = { bul_surge_air = 0 }
+	}
+	set_variable = { bul_surge_attack = 0.06 }
+	set_variable = { bul_surge_air = 0.10 }
+	add_dynamic_modifier = { modifier = bul_lfr_crown_surge days = 60 }
+	add_war_support = 0.04
+}
+
+### IMRO Sabotage Activation on Enemy-Held Balkan States
+# 1. Full Coordinated Detonation (Crown Council Inlay at 100% Intel, 0 PP -> 90d across all 4 states + 25 CP + 20 Army XP)
+bul_lfr_imro_sabotage_strike_effect = {
+	set_variable = { bul_balkan_intel_meter = 0 }
+	add_command_power = 25
+	army_experience = 20
+	custom_effect_tooltip = bul_lfr_imro_sabotage_strike_tt
+	hidden_effect = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 145
+					state = 146
+					state = 142
+					state = 137
+				}
+				controller = { has_war_with = BUL }
+			}
+			add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 90 }
+		}
+	}
+}
+
+# 2. Tactical Single-State Rail Raid (Decision at 50%+ Intel + 30 PP -> spends 50 Intel, 30d on 1 enemy state + 15 CP)
+bul_lfr_imro_tactical_raid_effect = {
+	add_to_variable = { bul_balkan_intel_meter = -50 }
+	clamp_variable = { var = bul_balkan_intel_meter min = 0 max = 100 }
+	add_command_power = 15
+	custom_effect_tooltip = bul_lfr_imro_tactical_raid_tt
+	hidden_effect = {
+		random_state = {
+			limit = {
+				OR = {
+					state = 145
+					state = 146
+					state = 142
+					state = 137
+				}
+				controller = { has_war_with = BUL }
+			}
+			add_dynamic_modifier = { modifier = bul_lfr_imro_sabotage days = 30 }
+		}
+	}
+}
+
+### Elite Veteran Division Spawners (100% Verified LFR Battalions)
+bul_lfr_spawn_rhodope_jaegers_effect = {
+	custom_effect_tooltip = bul_lfr_spawn_rhodope_jaegers_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Rhodope Mountain Brigade" } }
+			division_template = {
+				name = "Rhodope Mountain Brigade"
+				priority = 2
+				regiments = {
+					mountaineer_battalion = { x = 0 y = 0 }
+					mountaineer_battalion = { x = 0 y = 1 }
+					mountaineer_battalion = { x = 0 y = 2 }
+					mountaineer_battalion = { x = 1 y = 0 }
+					mountaineer_battalion = { x = 1 y = 1 }
+					mountaineer_battalion = { x = 1 y = 2 }
+					pack_artillery_battalion = { x = 2 y = 0 }
+					pack_artillery_battalion = { x = 2 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { controls_state = 150 }
+			150 = {
+				create_unit = {
+					division = "name = \"1st Rhodope Mountain Brigade\" division_template = \"Rhodope Mountain Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+				create_unit = {
+					division = "name = \"2nd Pirin Mountain Brigade\" division_template = \"Rhodope Mountain Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+			}
+		}
+		else_if = {
+			limit = { controls_state = 149 }
+			149 = {
+				create_unit = {
+					division = "name = \"1st Rhodope Mountain Brigade\" division_template = \"Rhodope Mountain Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+				create_unit = {
+					division = "name = \"2nd Pirin Mountain Brigade\" division_template = \"Rhodope Mountain Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+			}
+		}
+	}
+}
+
+bul_lfr_spawn_royal_shock_corps_effect = {
+	custom_effect_tooltip = bul_lfr_spawn_royal_shock_corps_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_template = "Royal Guard Shock Division" } }
+			division_template = {
+				name = "Royal Guard Shock Division"
+				priority = 2
+				regiments = {
+					shocktrooper_battalion = { x = 0 y = 0 }
+					shocktrooper_battalion = { x = 0 y = 1 }
+					shocktrooper_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+					artillery_battalion = { x = 2 y = 1 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { controls_state = 149 }
+			149 = {
+				create_unit = {
+					division = "name = \"1st Sofia Royal Guard Division\" division_template = \"Royal Guard Shock Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+				create_unit = {
+					division = "name = \"2nd Thracian Assault Division\" division_template = \"Royal Guard Shock Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+					owner = BUL
+				}
+			}
+		}
+	}
+}
+
+###########################################################################
+# LFR Historical NSB Armored & Rocket Tank Variants (100% Legal Chassis/Slots)
+# Unlocks base chassis tech (BUL has no dedicated armor tech folder) and
+# creates historical variants with ahead-of-time modules (incl. Rocket Rails).
+###########################################################################
+
+### 1. Sopot-42 Pionier Armored Halftrack (Mechanized Assault Pioneers)
+bul_lfr_spawn_sopot_pioneer_mech_variant = {
+	custom_effect_tooltip = bul_lfr_spawn_sopot_pioneer_mech_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = mechanised_1_equipment_technology } }
+			set_technology = { mechanised_1_equipment_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_bul_sopot_pioneer_mech } }
+			set_country_flag = lfr_var_bul_sopot_pioneer_mech
+			create_equipment_variant = {
+				name = "Sopot-42 Pionier"
+				type = mechanised_1_equipment
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					main_armament_slot = mech_light_cannon_module
+					turret_type_slot = mech_troop_carrier_module
+					suspension_type_slot = mech_half_track_suspension_module
+					armor_type_slot = mech_welded_armor_module
+					engine_type_slot = diesel_engine_module
+					special_type_slot_1 = tank_radio_2_module
+					special_type_slot_2 = mech_armor_skirts_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = mechanised_1_equipment
+			variant_name = "Sopot-42 Pionier"
+			amount = 160
+			producer = BUL
+		}
+	}
+}
+
+### 2. Maybach T-IV (1st Bulgarian Armored Brigade / Bronirana Brigada)
+bul_lfr_spawn_maybach_t4_variant = {
+	custom_effect_tooltip = bul_lfr_spawn_maybach_t4_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_4_ausf_j_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_4_ausf_j_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_bul_maybach_t4 } }
+			set_country_flag = lfr_var_bul_maybach_t4
+			create_equipment_variant = {
+				name = "Maybach T-IV (Bronirana Brigada)"
+				type = medium_tank_panzer_4_ausf_j_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = ger_pz4_turret_improved_module
+					main_armament_slot = medium_hard_cannon_3_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = gasoline_engine_module
+					special_type_slot_1 = tank_radio_3_module
+					special_type_slot_2 = armor_skirts_module
+					special_type_slot_3 = panzergranate_module
+					special_type_slot_4 = stabilizer_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_panzer_4_ausf_j_chassis
+			variant_name = "Maybach T-IV (Bronirana Brigada)"
+			amount = 100
+			producer = BUL
+		}
+	}
+}
+
+### 3. T-III Shturm (Wurfrahmen) — Rocket-Rail Assault Tank Variant
+bul_lfr_spawn_balkan_salvo_rocket_variant = {
+	custom_effect_tooltip = bul_lfr_spawn_balkan_salvo_rocket_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_3_ausf_f_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_3_ausf_f_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_bul_balkan_salvo_rocket } }
+			set_country_flag = lfr_var_bul_balkan_salvo_rocket
+			create_equipment_variant = {
+				name = "T-III Shturm (Wurfrahmen)"
+				type = medium_tank_panzer_3_ausf_f_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = ger_pz4_turret_improved_module
+					main_armament_slot = medium_soft_cannon_3_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = diesel_engine_module
+					special_type_slot_1 = tank_radio_3_module
+					special_type_slot_2 = rocket_rails_module
+					special_type_slot_3 = sloped_armor_module
+					special_type_slot_4 = extra_ammo_storage_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_panzer_3_ausf_f_chassis
+			variant_name = "T-III Shturm (Wurfrahmen)"
+			amount = 90
+			producer = BUL
+		}
+	}
+}

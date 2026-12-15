@@ -1,0 +1,124 @@
+###########################################################################
+# LFR - Bulgaria (BUL) - Forgiving Dual-Positive Balance of Power
+# Left:  Tsar Boris III & Royal Court (Stability, PP, CIV, Diplomacy, Conservation)
+# Right: War Directorate & Legionnaires (MIL, Output, Command Power, Assault)
+###########################################################################
+bul_lfr_power_balance = {
+	initial_value = -0.20
+	left_side = bul_lfr_bop_crown_side
+	right_side = bul_lfr_bop_directorate_side
+	decision_category = bul_lfr_crown_category
+
+	### Center: Royal Equilibrium
+	range = {
+		id = bul_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Tsar Boris III & Royal Court (Stability, Diplomacy & Economy)
+	side = {
+		id = bul_lfr_bop_crown_side
+		icon = GFX_bop_BUL_crown_side
+
+		range = {
+			id = bul_lfr_bop_crown_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = bul_lfr_bop_crown_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+				compliance_gain = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = bul_lfr_bop_crown_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.20
+				stability_factor = 0.14
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+				compliance_gain = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: War Directorate & Legionnaires (War Industry & Frontline Assault)
+	side = {
+		id = bul_lfr_bop_directorate_side
+		icon = GFX_bop_BUL_directorate_side
+
+		range = {
+			id = bul_lfr_bop_directorate_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.10
+				production_speed_arms_factory_factor = 0.06
+				planning_speed = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = bul_lfr_bop_directorate_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				planning_speed = 0.12
+				army_org_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = bul_lfr_bop_directorate_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.28
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				industrial_capacity_factory = 0.08
+				breakthrough_factor = 0.05
+				army_org_factor = 0.05
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

@@ -1,0 +1,3074 @@
+###########################################################################
+# LFR - Bulgaria (BUL) Flagship Focus Tree — Prussia of the Balkans
+# 167 High-Impact Focuses | Organic 5 Pillars (x=0..68) | 0% Navy | FOCUS_POINT_DAYS = 1
+# Features: 5 Organic Diamond-Honeycomb Pillars, FFU-Style Rigid Path Choices
+# & Trade-Offs, Sofia Royal Crown Council Inlay (HOI4 1.20), 12-Button Balkan
+# High Command Board, Forgiving Dual-Positive BoP, 6 MIOs, 5 SPs, 5 Raids.
+###########################################################################
+focus_tree = {
+	id = BUL_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BUL
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1750
+	}
+	inlay_window = {
+		id = bul_crown_council_inlay_window
+		position = {
+			x = 7000
+			y = 200
+		}
+	}
+
+	###########################################################################
+	# PILLAR 1: THE CROWN & ROYAL STATECRAFT (x = 0..14, y = 0..11 — 39 Focuses)
+	###########################################################################
+
+	focus = {
+		id = BUL_tsars_royal_dictatorship
+		icon = GFX_bul_focus_tsar
+		x = 7
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = bul_lfr.1 days = 1 }
+			custom_effect_tooltip = bul_lfr_1_event_tt
+			add_political_power = 35
+			add_stability = 0.05
+			set_country_flag = bul_desk_zveno_unlocked
+			bul_desk_apply_zveno_coopt = yes
+			bul_lfr_authority_up_1 = yes
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_pp = 0.05 tooltip = bul_lfr_pp_tt }
+			add_to_variable = { bul_tsar_stability = 0.04 tooltip = bul_lfr_stability_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_tarnovo_royal_decree
+		icon = GFX_bul_focus_monarchy1
+		x = 4
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tsars_royal_dictatorship }
+		mutually_exclusive = { focus = BUL_royal_gendarmerie }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			bul_lfr_bop_shift_crown_small = yes
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_stability = 0.04 tooltip = bul_lfr_stability_tt }
+			add_to_variable = { bul_tsar_drift_def = 0.15 tooltip = bul_lfr_drift_def_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_subordinate_the_sobranie
+		icon = GFX_bul_focus_third_state
+		x = 1
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tsars_royal_dictatorship }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 30
+			bul_lfr_authority_up_1 = yes
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_pp = 0.05 tooltip = bul_lfr_pp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_royal_gendarmerie
+		icon = GFX_bul_focus_mil_dict
+		x = 11
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tsars_royal_dictatorship }
+		mutually_exclusive = { focus = BUL_tarnovo_royal_decree }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 25
+			bul_lfr_bop_shift_directorate_small = yes
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_res_dmg = -0.10 tooltip = bul_lfr_res_dmg_tt }
+			add_to_variable = { bul_tsar_ws = 0.04 tooltip = bul_lfr_ws_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_royal_unifier_cabinet
+		icon = GFX_bul_focus_rom_monarch
+		x = 2
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_tarnovo_royal_decree }
+		mutually_exclusive = { focus = BUL_zveno_technocratic_directorate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.2 days = 1 }
+			custom_effect_tooltip = bul_lfr_2_event_tt
+			add_ideas = bul_lfr_royal_unifier_idea
+			bul_lfr_bop_shift_crown_medium = yes
+			add_political_power = 30
+		}
+	}
+
+	focus = {
+		id = BUL_zveno_technocratic_directorate
+		icon = GFX_bul_focus_zveno_coop
+		x = 7
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_tarnovo_royal_decree }
+		mutually_exclusive = { focus = BUL_royal_unifier_cabinet }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = bul_lfr.3 days = 1 }
+			custom_effect_tooltip = bul_lfr_3_event_tt
+			add_ideas = bul_lfr_zveno_directorate_idea
+			custom_effect_tooltip = BUL_unlock_kimon_georgiev_tt
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = BUL_lukov_legionnaire_mandate
+		icon = GFX_bul_focus_nationalism
+		x = 12
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_royal_gendarmerie }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = bul_lfr.4 days = 1 }
+			custom_effect_tooltip = bul_lfr_4_event_tt
+			add_ideas = bul_lfr_ubnl_legion_idea
+			set_country_flag = bul_desk_legion_unlocked
+			bul_desk_apply_legion_coopt = yes
+			bul_lfr_bop_shift_directorate_medium = yes
+			custom_effect_tooltip = BUL_unlock_tsankov_tt
+		}
+	}
+
+	focus = {
+		id = BUL_kyoseivanov_diplomacy
+		icon = GFX_bul_focus_diplo_treaty
+		x = 0
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_royal_unifier_cabinet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_compliance = 0.06 tooltip = bul_lfr_compliance_tt }
+			add_to_variable = { bul_tsar_pp = 0.04 tooltip = bul_lfr_pp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_royal_civic_welfare
+		icon = GFX_bul_focus_pop_growth
+		x = 2
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_royal_unifier_cabinet }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_consumer = -0.03 tooltip = bul_lfr_consumer_tt }
+			add_to_variable = { bul_eco_pop = 0.12 tooltip = bul_lfr_pop_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_moderate_agrarian_pact
+		icon = GFX_bul_focus_land_rec
+		x = 4
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_royal_unifier_cabinet }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_stability = 0.04 tooltip = bul_lfr_stability_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_corporatist_chambers
+		icon = GFX_bul_focus_self_mgmt
+		x = 6
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_zveno_technocratic_directorate }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_eff_cap = 0.06 tooltip = bul_lfr_eff_cap_tt }
+			add_to_variable = { bul_eco_eff_gain = 0.06 tooltip = bul_lfr_eff_gain_tt }
+			bul_lfr_authority_up_1 = yes
+		}
+	}
+
+	focus = {
+		id = BUL_directorate_of_renewal
+		icon = GFX_bul_focus_mod_ind
+		x = 8
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_zveno_technocratic_directorate }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_research = 0.05 tooltip = bul_lfr_research_tt }
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_mil_speed = 0.06 tooltip = bul_lfr_mil_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_ratnik_vanguard
+		icon = GFX_bul_focus_fasc_troops
+		x = 10
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_lukov_legionnaire_mandate }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_conscription = 0.015 tooltip = bul_lfr_conscription_tt }
+			add_to_variable = { bul_tsar_mob_speed = 0.15 tooltip = bul_lfr_mob_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_ubnl_mobilization_act
+		icon = GFX_bul_focus_total_war
+		x = 12
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_lukov_legionnaire_mandate }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_command_power = 30
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_attack = 0.04 tooltip = bul_lfr_army_attack_tt }
+			add_to_variable = { bul_army_breakthrough = 0.04 tooltip = bul_lfr_breakthrough_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_nationalist_war_rallies
+		icon = GFX_bul_focus_fasc_prop
+		x = 14
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_lukov_legionnaire_mandate }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_tsar_peoples_monarch
+		icon = GFX_bul_focus_monarchy2
+		x = 2
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_kyoseivanov_diplomacy }
+		prerequisite = { focus = BUL_royal_civic_welfare }
+		prerequisite = { focus = BUL_moderate_agrarian_pact }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader_with_trait = bul_lfr_tsar_diplomat_trait }
+				swap_ruler_traits = { remove = bul_lfr_tsar_diplomat_trait add = bul_lfr_tsar_unifier_trait }
+			}
+			set_country_flag = bul_desk_legion_unlocked
+			bul_desk_apply_legion_coopt = yes
+			bul_lfr_authority_up_1 = yes
+		}
+	}
+
+	focus = {
+		id = BUL_state_planning_bureau
+		icon = GFX_bul_focus_zveno_crush
+		x = 7
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_corporatist_chambers }
+		prerequisite = { focus = BUL_directorate_of_renewal }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			set_country_flag = bul_desk_legion_unlocked
+			bul_desk_apply_legion_coopt = yes
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 500 }
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_output = 0.05 tooltip = bul_lfr_eco_output_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_marshal_of_the_legions
+		icon = GFX_bul_focus_guard
+		x = 12
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_ratnik_vanguard }
+		prerequisite = { focus = BUL_ubnl_mobilization_act }
+		prerequisite = { focus = BUL_nationalist_war_rallies }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader_with_trait = bul_lfr_tsar_diplomat_trait }
+				swap_ruler_traits = { remove = bul_lfr_tsar_diplomat_trait add = bul_lfr_tsar_commander_trait }
+			}
+			bul_lfr_authority_up_1 = yes
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = BUL_royal_press_bureau
+		icon = GFX_bul_focus_g_prop
+		x = 1
+		y = 5
+		cost = 14
+		prerequisite = { focus = BUL_tsar_peoples_monarch }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 20
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_stability = 0.04 tooltip = bul_lfr_stability_tt }
+			add_to_variable = { bul_tsar_ws = 0.04 tooltip = bul_lfr_ws_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_imro_question
+		icon = GFX_bul_focus_fate
+		x = 7
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_tsar_peoples_monarch focus = BUL_state_planning_bureau focus = BUL_marshal_of_the_legions }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.5 days = 1 }
+			custom_effect_tooltip = bul_lfr_5_event_tt
+			set_country_flag = bul_desk_imro_unlocked
+			bul_desk_apply_imro_coopt = yes
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = BUL_directorate_of_propaganda
+		icon = GFX_bul_focus_g_unity
+		x = 11
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_imro_question }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_ws = 0.05 tooltip = bul_lfr_ws_tt }
+			add_to_variable = { bul_tsar_pp = 0.04 tooltip = bul_lfr_pp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_state_security_ds
+		icon = GFX_bul_focus_g_press
+		x = 13
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_marshal_of_the_legions }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_army_intel = 0.12 tooltip = bul_lfr_army_intel_tt }
+			add_to_variable = { bul_tsar_res_dmg = -0.12 tooltip = bul_lfr_res_dmg_tt }
+			add_to_variable = { bul_tsar_garrison = -0.10 tooltip = bul_lfr_garrison_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_coopt_imro_networks
+		icon = GFX_bul_focus_imro_sup
+		x = 3
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_imro_question }
+		mutually_exclusive = { focus = BUL_dissolve_paramilitaries }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_imro_network_idea
+			set_country_flag = bul_imro_network_unlocked
+			custom_effect_tooltip = BUL_unlock_ivan_dochev_tt
+		}
+	}
+
+	focus = {
+		id = BUL_dissolve_paramilitaries
+		icon = GFX_bul_focus_imro_cond
+		x = 6
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_imro_question }
+		mutually_exclusive = { focus = BUL_coopt_imro_networks }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_dissolved_paramilitaries_idea
+			add_political_power = 25
+			bul_lfr_bop_shift_crown_small = yes
+		}
+	}
+
+	focus = {
+		id = BUL_restore_bulgarian_patriarchate
+		icon = GFX_bul_focus_patriarch
+		x = 9
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_imro_question }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = bul_lfr.6 days = 1 }
+			custom_effect_tooltip = bul_lfr_6_event_tt
+			add_ideas = bul_lfr_patriarchate_restored_idea
+		}
+	}
+
+	focus = {
+		id = BUL_national_radio_sofia
+		icon = GFX_bul_focus_g_radar
+		x = 13
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_state_security_ds }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_ws = 0.04 tooltip = bul_lfr_ws_tt }
+			add_to_variable = { bul_tsar_cp_gain = 0.10 tooltip = bul_lfr_cp_gain_tt }
+			add_tech_bonus = { name = BUL_national_radio_sofia bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = BUL_macedonian_intelligence_cells
+		icon = GFX_bul_focus_balkan_admin
+		x = 2
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_coopt_imro_networks }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_recon = 0.10 tooltip = bul_lfr_recon_tt }
+			add_to_variable = { bul_army_planning = 0.08 tooltip = bul_lfr_planning_tt }
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = BUL_found_the_brannik
+		icon = GFX_bul_focus_brannik
+		x = 5
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_coopt_imro_networks focus = BUL_dissolve_paramilitaries }
+		mutually_exclusive = { focus = BUL_sofia_technical_corps }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_brannik_youth_idea
+			add_manpower = 55000
+			bul_lfr_bop_shift_directorate_small = yes
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_technical_corps
+		icon = GFX_bul_focus_uni1
+		x = 8
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_dissolve_paramilitaries focus = BUL_restore_bulgarian_patriarchate }
+		mutually_exclusive = { focus = BUL_found_the_brannik }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_technical_corps_idea
+			add_tech_bonus = { name = BUL_sofia_technical_corps bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = BUL_orthodox_charity_hospitals
+		icon = GFX_bul_focus_g_unity
+		x = 11
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_restore_bulgarian_patriarchate focus = BUL_directorate_of_propaganda }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_pop = 0.15 tooltip = bul_lfr_pop_tt }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_vet_losses = -0.10 tooltip = bul_lfr_vet_losses_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_royal_labor_service
+		icon = GFX_bul_focus_pub_works
+		x = 3
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_macedonian_intelligence_cells focus = BUL_found_the_brannik }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_buildings_speed = 0.06 tooltip = bul_lfr_buildings_speed_tt }
+			add_to_variable = { bul_eco_infra_speed = 0.12 tooltip = bul_lfr_infra_speed_tt }
+			149 = {
+				if = {
+					limit = { infrastructure < 9 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_bulgarian_academy_of_sciences
+		icon = GFX_bul_focus_uni2
+		x = 6
+		y = 8
+		cost = 28
+		prerequisite = { focus = BUL_found_the_brannik focus = BUL_sofia_technical_corps }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = BUL_unlock_academy_concerns_tt
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_research = 0.04 tooltip = bul_lfr_research_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_total_home_front_act
+		icon = GFX_bul_focus_total_war
+		x = 10
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_sofia_technical_corps focus = BUL_orthodox_charity_hospitals }
+		available = { has_war = yes }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 65000
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_conscription = 0.02 tooltip = bul_lfr_conscription_tt }
+			add_to_variable = { bul_tsar_mob_speed = 0.15 tooltip = bul_lfr_mob_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_imperial_radio_censorship
+		icon = GFX_bul_focus_g_sec
+		x = 13
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_orthodox_charity_hospitals }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_air_intel = 0.12 tooltip = bul_lfr_air_intel_tt }
+			add_to_variable = { bul_tsar_drift_def = 0.20 tooltip = bul_lfr_drift_def_tt }
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = BUL_crown_of_tsar_simeon
+		icon = GFX_bul_focus_ferdinand
+		x = 4
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_royal_labor_service focus = BUL_bulgarian_academy_of_sciences }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.06
+			bul_lfr_authority_up_2 = yes
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_cultural_hegemony
+		icon = GFX_bul_focus_balkan_unify
+		x = 8
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_bulgarian_academy_of_sciences focus = BUL_total_home_front_act }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_compliance = 0.08 tooltip = bul_lfr_compliance_tt }
+			add_to_variable = { bul_tsar_non_core_mp = 0.08 tooltip = bul_lfr_non_core_mp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dynastic_guard_charter
+		icon = GFX_bul_focus_guard
+		x = 11
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_total_home_front_act }
+		prerequisite = { focus = BUL_imperial_radio_censorship }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 35
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_core_defence = 0.06 tooltip = bul_lfr_core_defence_tt }
+			add_to_variable = { bul_army_morale = 0.06 tooltip = bul_lfr_morale_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sovereign_balkan_monarchy
+		icon = GFX_bul_focus_third_state
+		x = 7
+		y = 10
+		cost = 28
+		prerequisite = { focus = BUL_crown_of_tsar_simeon focus = BUL_balkan_cultural_hegemony }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 35
+			add_stability = 0.06
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_pp = 0.08 tooltip = bul_lfr_pp_tt }
+			add_to_variable = { bul_tsar_cp_gain = 0.12 tooltip = bul_lfr_cp_gain_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_third_bulgarian_tsardom
+		icon = GFX_bul_focus_third_empire
+		x = 7
+		y = 11
+		cost = 35
+		prerequisite = { focus = BUL_sovereign_balkan_monarchy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader_with_trait = bul_lfr_tsar_unifier_trait }
+				swap_ruler_traits = { remove = bul_lfr_tsar_unifier_trait add = bul_lfr_tsar_three_seas_trait }
+			}
+			else_if = {
+				limit = { has_country_leader_with_trait = bul_lfr_tsar_commander_trait }
+				swap_ruler_traits = { remove = bul_lfr_tsar_commander_trait add = bul_lfr_tsar_three_seas_trait }
+			}
+			else_if = {
+				limit = { has_country_leader_with_trait = bul_lfr_tsar_diplomat_trait }
+				swap_ruler_traits = { remove = bul_lfr_tsar_diplomat_trait add = bul_lfr_tsar_three_seas_trait }
+			}
+			add_war_support = 0.08
+			add_stability = 0.08
+			bul_lfr_authority_up_2 = yes
+		}
+	}
+
+	###########################################################################
+	# PILLAR 2: BALKAN INDUSTRIALIZATION & AUTARKY (x = 16..30, y = 0..11 — 35 Focuses)
+	###########################################################################
+
+	focus = {
+		id = BUL_five_year_economic_charter
+		icon = GFX_bul_focus_ind1
+		x = 23
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = bul_lfr.7 days = 1 }
+			custom_effect_tooltip = bul_lfr_7_event_tt
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_buildings_speed = 0.05 tooltip = bul_lfr_buildings_speed_tt }
+			add_to_variable = { bul_eco_consumer = -0.02 tooltip = bul_lfr_consumer_tt }
+			add_tech_bonus = { name = BUL_five_year_economic_charter bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = BUL_national_bank_reforms
+		icon = GFX_bul_focus_bank
+		x = 19
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_five_year_economic_charter }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_unlock_dobri_bozhilov_tt
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_consumer = -0.03 tooltip = bul_lfr_consumer_tt }
+			add_to_variable = { bul_eco_civ_speed = 0.05 tooltip = bul_lfr_civ_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_pernik_coal_and_steel
+		icon = GFX_bul_focus_steel
+		x = 23
+		y = 1
+		cost = 28
+		prerequisite = { focus = BUL_five_year_economic_charter }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			149 = {
+				if = {
+					limit = { steel_refinery < 1 }
+					add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				}
+				add_resource = { type = steel amount = 20 }
+			}
+			150 = { add_resource = { type = coal amount = 18 } }
+			custom_effect_tooltip = BUL_unlock_pernik_concern_tt
+		}
+	}
+
+	focus = {
+		id = BUL_bdz_trans_balkan_railways
+		icon = GFX_bul_focus_rail
+		x = 27
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_five_year_economic_charter }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			150 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			152 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			custom_effect_tooltip = BUL_unlock_bdz_concern_tt
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_rail_speed = 0.15 tooltip = bul_lfr_rail_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_central_workshops
+		icon = GFX_bul_focus_g_civ
+		x = 16
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_national_bank_reforms }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_state_dirigisme_monopolies
+		icon = GFX_bul_focus_ind2
+		x = 20
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_national_bank_reforms }
+		prerequisite = { focus = BUL_pernik_coal_and_steel }
+		mutually_exclusive = { focus = BUL_german_clearing_syndicates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_state_dirigisme_idea
+			bul_lfr_bop_shift_directorate_small = yes
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = BUL_german_clearing_syndicates
+		icon = GFX_bul_focus_g_trade
+		x = 26
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_pernik_coal_and_steel }
+		prerequisite = { focus = BUL_bdz_trans_balkan_railways }
+		mutually_exclusive = { focus = BUL_state_dirigisme_monopolies }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_clearing_syndicates_idea
+			bul_lfr_bop_shift_crown_small = yes
+			add_opinion_modifier = { target = GER modifier = bul_lfr_balkan_trade_op }
+		}
+	}
+
+	focus = {
+		id = BUL_burgas_port_railhead
+		icon = GFX_bul_focus_g_inf2
+		x = 30
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_bdz_trans_balkan_railways }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			151 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_nationalize_heavy_foundries
+		icon = GFX_bul_focus_g_mil
+		x = 18
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_state_dirigisme_monopolies }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_mil_speed = 0.05 tooltip = bul_lfr_mil_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dvf_kazanlak_expansion
+		icon = GFX_bul_focus_g_arms
+		x = 21
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_state_dirigisme_monopolies }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			150 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_german_machine_tools
+		icon = GFX_bul_focus_g_prod1
+		x = 25
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_german_clearing_syndicates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = BUL_german_machine_tools bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = BUL_danube_trade_syndicates
+		icon = GFX_bul_focus_eco_rec
+		x = 28
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_german_clearing_syndicates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_trade_cost = -0.25 tooltip = bul_lfr_trade_cost_tt }
+			add_to_variable = { bul_eco_civ_speed = 0.05 tooltip = bul_lfr_civ_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dvf_sopot_ordnance_works
+		icon = GFX_bul_focus_g_art1
+		x = 19
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_nationalize_heavy_foundries }
+		prerequisite = { focus = BUL_dvf_kazanlak_expansion }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			150 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	focus = {
+		id = BUL_plovdiv_industrial_belt
+		icon = GFX_bul_focus_ind3
+		x = 23
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_dvf_kazanlak_expansion focus = BUL_german_machine_tools }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			150 = {
+				if = {
+					limit = { industrial_infrastructure < 1 }
+					add_building_construction = { type = industrial_infrastructure level = 1 instant_build = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_ruse_danube_industrial_zone
+		icon = GFX_bul_focus_g_con1
+		x = 27
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_german_machine_tools }
+		prerequisite = { focus = BUL_danube_trade_syndicates }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				if = {
+					limit = { industrial_district < 3 }
+					add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_rhodope_hydro_grid
+		icon = GFX_bul_focus_hydro
+		x = 17
+		y = 5
+		cost = 28
+		prerequisite = { focus = BUL_dvf_sopot_ordnance_works focus = BUL_plovdiv_industrial_belt }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				if = {
+					limit = { free_building_slots = { building = dam_mountain size > 0 include_locked = yes } }
+					add_building_construction = { type = dam_mountain level = 1 province = 3943 instant_build = yes }
+				}
+			}
+			149 = {
+				if = {
+					limit = { energy_infrastructure < 1 }
+					add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BUL_unlock_granitoid_concern_tt
+		}
+	}
+
+	focus = {
+		id = BUL_thracian_grain_cooperatives
+		icon = GFX_bul_focus_land_rec
+		x = 21
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_plovdiv_industrial_belt }
+		mutually_exclusive = { focus = BUL_tobacco_and_chrome_cartels }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_grain_cooperatives_idea
+			custom_effect_tooltip = BUL_unlock_muraviev_tt
+		}
+	}
+
+	focus = {
+		id = BUL_tobacco_and_chrome_cartels
+		icon = GFX_bul_focus_chrome
+		x = 25
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_plovdiv_industrial_belt }
+		mutually_exclusive = { focus = BUL_thracian_grain_cooperatives }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_chrome_export_cartel_idea
+			150 = { add_resource = { type = chromium amount = 16 } }
+		}
+	}
+
+	focus = {
+		id = BUL_rhodope_mineral_extraction
+		icon = GFX_bul_focus_mining
+		x = 29
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_plovdiv_industrial_belt focus = BUL_ruse_danube_industrial_zone }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				add_resource = { type = chromium amount = 24 }
+				add_resource = { type = coal amount = 18 }
+			}
+			149 = { add_resource = { type = aluminium amount = 24 } }
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_resources = 0.08 tooltip = bul_lfr_resources_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_land_research_center
+		icon = GFX_bul_focus_g_sci
+		x = 18
+		y = 6
+		cost = 28
+		prerequisite = { focus = BUL_rhodope_hydro_grid }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			149 = {
+				if = {
+					limit = { land_facility < 1 }
+					add_building_construction = { type = land_facility level = 1 province = 13705 instant_build = yes }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+		}
+	}
+
+	focus = {
+		id = BUL_maritsa_valley_irrigation
+		icon = GFX_bul_focus_elec
+		x = 21
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_thracian_grain_cooperatives }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_buildings_speed = 0.05 tooltip = bul_lfr_buildings_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_petrol_ad_refineries
+		icon = GFX_bul_focus_g_oil
+		x = 25
+		y = 6
+		cost = 28
+		prerequisite = { focus = BUL_tobacco_and_chrome_cartels }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				if = {
+					limit = { synthetic_refinery < 3 }
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = BUL_unlock_petrol_concern_tt
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_synth_speed = 0.15 tooltip = bul_lfr_synth_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_burgas_industrial_district
+		icon = GFX_bul_focus_g_con2
+		x = 28
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_rhodope_mineral_extraction }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			151 = {
+				if = {
+					limit = { industrial_district < 3 }
+					add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_concentrated_war_complexes
+		icon = GFX_bul_focus_g_prod2
+		x = 19
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_sofia_land_research_center focus = BUL_maritsa_valley_irrigation }
+		mutually_exclusive = { focus = BUL_dispersed_balkan_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_output = 0.08 tooltip = bul_lfr_eco_output_tt }
+			add_to_variable = { bul_eco_eff_cap = 0.06 tooltip = bul_lfr_eff_cap_tt }
+			add_to_variable = { bul_eco_line_change = -0.05 tooltip = bul_lfr_line_change_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dispersed_balkan_workshops
+		icon = GFX_bul_focus_industrialists
+		x = 23
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_maritsa_valley_irrigation focus = BUL_petrol_ad_refineries }
+		mutually_exclusive = { focus = BUL_concentrated_war_complexes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_eff_start = 0.10 tooltip = bul_lfr_eff_start_tt }
+			add_to_variable = { bul_eco_line_change = 0.12 tooltip = bul_lfr_line_change_tt }
+			add_to_variable = { bul_eco_repair = 0.15 tooltip = bul_lfr_repair_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_black_sea_fuel_depots
+		icon = GFX_bul_focus_g_oil
+		x = 27
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_petrol_ad_refineries focus = BUL_burgas_industrial_district }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			151 = {
+				if = {
+					limit = { synthetic_refinery < 3 }
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_max_fuel = 0.20 tooltip = bul_lfr_max_fuel_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_kazanlak_precision_machining
+		icon = GFX_bul_focus_g_mil
+		x = 17
+		y = 8
+		cost = 28
+		prerequisite = { focus = BUL_concentrated_war_complexes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_electrification_act
+		icon = GFX_bul_focus_elec
+		x = 21
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_concentrated_war_complexes focus = BUL_dispersed_balkan_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				if = {
+					limit = { industrial_district < 3 }
+					add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_output = 0.05 tooltip = bul_lfr_eco_output_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_war_economy_transition
+		icon = GFX_bul_focus_g_cmil
+		x = 25
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_dispersed_balkan_workshops focus = BUL_black_sea_fuel_depots }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			else = {
+				add_political_power = 30
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_mil_speed = 0.08 tooltip = bul_lfr_mil_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_danube_barge_network
+		icon = GFX_bul_focus_road_life
+		x = 29
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_black_sea_fuel_depots }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_supply_node_speed = 0.20 tooltip = bul_lfr_supply_node_speed_tt }
+			add_to_variable = { bul_eco_rail_speed = 0.15 tooltip = bul_lfr_rail_speed_tt }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 35 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_heavy_works
+		icon = GFX_bul_focus_truck
+		x = 19
+		y = 9
+		cost = 28
+		prerequisite = { focus = BUL_kazanlak_precision_machining focus = BUL_balkan_electrification_act }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			149 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			mio:bul_bdz_motor_organization = { add_mio_funds = 600 }
+		}
+	}
+
+	focus = {
+		id = BUL_total_industrial_autarky
+		icon = GFX_bul_focus_mod_ind
+		x = 23
+		y = 9
+		cost = 28
+		prerequisite = { focus = BUL_balkan_electrification_act focus = BUL_war_economy_transition }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_eff_cap = 0.06 tooltip = bul_lfr_eff_cap_tt }
+			add_to_variable = { bul_eco_output = 0.06 tooltip = bul_lfr_eco_output_tt }
+			add_to_variable = { bul_eco_consumer = -0.03 tooltip = bul_lfr_consumer_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_german_industrial_licenses
+		icon = GFX_bul_focus_g_sci
+		x = 27
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_war_economy_transition focus = BUL_danube_barge_network }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = BUL_german_industrial_licenses bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_economic_powerhouse
+		icon = GFX_bul_focus_ind3
+		x = 23
+		y = 10
+		cost = 28
+		prerequisite = { focus = BUL_sofia_heavy_works focus = BUL_total_industrial_autarky focus = BUL_german_industrial_licenses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+			}
+			151 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_arsenal_of_the_balkans
+		icon = GFX_bul_focus_uni3
+		x = 23
+		y = 11
+		cost = 35
+		prerequisite = { focus = BUL_balkan_economic_powerhouse }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_output = 0.08 tooltip = bul_lfr_eco_output_tt }
+			add_to_variable = { bul_eco_research = 0.05 tooltip = bul_lfr_research_tt }
+		}
+	}
+
+	###########################################################################
+	# PILLAR 3: PRUSSIA OF THE BALKANS — ROYAL ARMY (x = 32..46, y = 0..11 — 36 Focuses)
+	###########################################################################
+
+	focus = {
+		id = BUL_treaty_of_thessaloniki
+		icon = GFX_bul_focus_treaty
+		x = 39
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = bul_lfr.8 days = 1 }
+			custom_effect_tooltip = bul_lfr_8_event_tt
+			remove_ideas = bul_lfr_neuilly_restrictions_idea
+			army_experience = 30
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_org = 0.04 tooltip = bul_lfr_army_org_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_vasil_levsky_academy
+		icon = GFX_bul_focus_mil_acad
+		x = 35
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_treaty_of_thessaloniki }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_xp = 0.12 tooltip = bul_lfr_army_xp_tt }
+			add_to_variable = { bul_army_max_planning = 0.08 tooltip = bul_lfr_max_planning_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_reorganize_royal_divisions
+		icon = GFX_bul_focus_army_ref
+		x = 39
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_treaty_of_thessaloniki }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_org = 0.04 tooltip = bul_lfr_army_org_tt }
+			add_to_variable = { bul_army_reinforce = 0.03 tooltip = bul_lfr_reinforce_tt }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1200 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_general_staff_modernization
+		icon = GFX_bul_focus_g_doc
+		x = 43
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_treaty_of_thessaloniki }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 30
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_planning = 0.10 tooltip = bul_lfr_planning_tt }
+			add_to_variable = { bul_army_doc_cost = -0.10 tooltip = bul_lfr_doc_cost_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_mannlicher_rifle_modernization
+		icon = GFX_bul_focus_g_arms
+		x = 32
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_vasil_levsky_academy }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_mannlicher_rifle_modernization bonus = 1.25 uses = 2 category = infantry_weapons }
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = BUL_mountain_infantry_supremacy
+		icon = GFX_bul_focus_alpine
+		x = 36
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_vasil_levsky_academy }
+		prerequisite = { focus = BUL_reorganize_royal_divisions }
+		mutually_exclusive = { focus = BUL_mobile_shock_doctrine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = bul_lfr_mountain_supremacy_idea
+			bul_lfr_bop_shift_crown_small = yes
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = BUL_mobile_shock_doctrine
+		icon = GFX_bul_focus_g_mot
+		x = 42
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_reorganize_royal_divisions }
+		prerequisite = { focus = BUL_general_staff_modernization }
+		mutually_exclusive = { focus = BUL_mountain_infantry_supremacy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_mobile_shock_doctrine_idea
+			bul_lfr_bop_shift_directorate_small = yes
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = BUL_field_radio_signals
+		icon = GFX_bul_focus_g_radar
+		x = 46
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_general_staff_modernization }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_field_radio_signals bonus = 1.25 uses = 2 category = support_tech }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_coordination = 0.05 tooltip = bul_lfr_coordination_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_rhodope_jaeger_corps
+		icon = GFX_bul_focus_alpine
+		x = 34
+		y = 3
+		cost = 28
+		prerequisite = { focus = BUL_mountain_infantry_supremacy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			bul_lfr_spawn_rhodope_jaegers_effect = yes
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_sf_cap = 0.08 tooltip = bul_lfr_sf_cap_tt }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.35 }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_trench_engineering
+		icon = GFX_bul_focus_mtn_fort
+		x = 37
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_mountain_infantry_supremacy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_balkan_trench_engineering bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_dig_in = 0.08 tooltip = bul_lfr_dig_in_tt }
+			add_to_variable = { bul_army_dig_in_speed = 0.12 tooltip = bul_lfr_dig_in_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_motorized_cavalry_brigades
+		icon = GFX_bul_focus_cav
+		x = 41
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_mobile_shock_doctrine }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_motorized_cavalry_brigades bonus = 1.25 uses = 1 category = motorized_equipment }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = BUL }
+			mio:bul_bdz_motor_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = BUL_royal_shocktrooper_battalions
+		icon = GFX_bul_focus_bersag
+		x = 44
+		y = 3
+		cost = 28
+		prerequisite = { focus = BUL_mobile_shock_doctrine }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			bul_lfr_spawn_royal_shock_corps_effect = yes
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_sf_cap = 0.08 tooltip = bul_lfr_sf_cap_tt }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.35 }
+		}
+	}
+
+	focus = {
+		id = BUL_pirin_alpine_training
+		icon = GFX_bul_focus_g_sf
+		x = 33
+		y = 4
+		cost = 21
+		prerequisite = { focus = BUL_rhodope_jaeger_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_sf_attack = 0.06 tooltip = bul_lfr_sf_attack_tt }
+			add_to_variable = { bul_army_sf_defence = 0.06 tooltip = bul_lfr_sf_defence_tt }
+			add_to_variable = { bul_army_cold_acclim = 0.15 tooltip = bul_lfr_cold_acclim_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_infantry_schools
+		icon = GFX_bul_focus_g_inf
+		x = 36
+		y = 4
+		cost = 21
+		prerequisite = { focus = BUL_rhodope_jaeger_corps }
+		prerequisite = { focus = BUL_balkan_trench_engineering }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_inf_attack = 0.06 tooltip = bul_lfr_inf_attack_tt }
+			add_to_variable = { bul_army_inf_defence = 0.06 tooltip = bul_lfr_inf_defence_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_armored_car_recon_corps
+		icon = GFX_bul_focus_g_tank
+		x = 41
+		y = 4
+		cost = 21
+		prerequisite = { focus = BUL_motorized_cavalry_brigades }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_armored_car_recon_corps bonus = 1.5 uses = 2 category = armored_car }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 140 producer = BUL }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_recon = 0.12 tooltip = bul_lfr_recon_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_mechanized_assault_pioneers
+		icon = GFX_bul_focus_mech
+		x = 45
+		y = 4
+		cost = 21
+		prerequisite = { focus = BUL_royal_shocktrooper_battalions }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_mechanized_assault_pioneers bonus = 1.5 uses = 2 category = cat_mechanized_equipment }
+			bul_lfr_spawn_sopot_pioneer_mech_variant = yes
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_breakthrough = 0.06 tooltip = bul_lfr_breakthrough_tt }
+			add_to_variable = { bul_army_org_loss_move = -0.10 tooltip = bul_lfr_org_loss_move_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_mule_pack_logistics
+		icon = GFX_bul_focus_road_life
+		x = 33
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_pirin_alpine_training focus = BUL_sofia_infantry_schools }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_supply = -0.08 tooltip = bul_lfr_supply_tt }
+			add_to_variable = { bul_army_out_of_supply = -0.12 tooltip = bul_lfr_out_of_supply_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_artillery_directorate
+		icon = GFX_bul_focus_g_art1
+		x = 39
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_sofia_infantry_schools focus = BUL_armored_car_recon_corps }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.17 days = 1 }
+			custom_effect_tooltip = bul_lfr_17_event_tt
+			add_tech_bonus = { name = BUL_artillery_directorate bonus = 1.25 uses = 2 category = artillery }
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_panzer_brigade_advisors
+		icon = GFX_bul_focus_mil_miss
+		x = 45
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_armored_car_recon_corps focus = BUL_mechanized_assault_pioneers }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.15 days = 1 }
+			custom_effect_tooltip = bul_lfr_15_event_tt
+			bul_lfr_spawn_maybach_t4_variant = yes
+			add_tech_bonus = { name = BUL_panzer_brigade_advisors bonus = 1.25 uses = 2 category = cat_anti_tank }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_medical_corps
+		icon = GFX_bul_focus_g_def
+		x = 32
+		y = 6
+		cost = 14
+		prerequisite = { focus = BUL_mule_pack_logistics }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_vet_losses = -0.12 tooltip = bul_lfr_vet_losses_tt }
+			add_to_variable = { bul_army_org_regain = 0.08 tooltip = bul_lfr_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_alpine_pack_batteries
+		icon = GFX_bul_focus_g_art2
+		x = 36
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_artillery_directorate }
+		mutually_exclusive = { focus = BUL_heavy_siege_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_alpine_pack_batteries_idea
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 140 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_heavy_siege_batteries
+		icon = GFX_bul_focus_g_art1
+		x = 42
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_artillery_directorate }
+		mutually_exclusive = { focus = BUL_alpine_pack_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_heavy_siege_batteries_idea
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 140 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_anti_tank_pak_regiments
+		icon = GFX_bul_focus_g_msph
+		x = 46
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_panzer_brigade_advisors }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_anti_tank_pak_regiments bonus = 1.25 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 140 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_mountain_fortress_assault
+		icon = GFX_bul_focus_g_fort
+		x = 34
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_alpine_pack_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_fort_dmg = 0.15 tooltip = bul_lfr_fort_dmg_tt }
+			add_to_variable = { bul_army_sf_training = -0.15 tooltip = bul_lfr_sf_training_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sopot_shell_standardization
+		icon = GFX_bul_focus_g_art2
+		x = 39
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_alpine_pack_batteries focus = BUL_heavy_siege_batteries }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_art_attack = 0.06 tooltip = bul_lfr_art_attack_tt }
+			add_to_variable = { bul_army_art_defence = 0.06 tooltip = bul_lfr_art_defence_tt }
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_rocket_salvo_batteries
+		icon = GFX_bul_focus_g_sec
+		x = 42
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_heavy_siege_batteries }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_rocket_salvo_batteries bonus = 1.25 uses = 2 category = artillery }
+			bul_lfr_spawn_balkan_salvo_rocket_variant = yes
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_breakthrough = 0.05 tooltip = bul_lfr_breakthrough_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_mobile_flak_batteries
+		icon = GFX_bul_focus_air_def
+		x = 46
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_anti_tank_pak_regiments }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 120 producer = BUL }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_cas_red = 0.12 tooltip = bul_lfr_cas_red_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_danube_bridging_columns
+		icon = GFX_bul_focus_g_pos
+		x = 33
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_mountain_fortress_assault }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_river = -0.10 tooltip = bul_lfr_river_tt }
+			add_to_variable = { bul_army_speed = 0.04 tooltip = bul_lfr_army_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_universal_conscription_act
+		icon = GFX_bul_focus_manpower
+		x = 37
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_mountain_fortress_assault focus = BUL_sopot_shell_standardization }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 75000
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_training = -0.10 tooltip = bul_lfr_training_tt }
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_conscription_factor = 0.12 tooltip = bul_lfr_conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_officer_merit_commissions
+		icon = GFX_bul_focus_mil_acad
+		x = 41
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_sopot_shell_standardization focus = BUL_rocket_salvo_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_planning = 0.08 tooltip = bul_lfr_planning_tt }
+			add_to_variable = { bul_army_xp = 0.10 tooltip = bul_lfr_army_xp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_night_infiltration_tactics
+		icon = GFX_bul_focus_g_sf
+		x = 45
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_rocket_salvo_batteries focus = BUL_mobile_flak_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_recon = 0.10 tooltip = bul_lfr_recon_tt }
+			add_to_variable = { bul_army_breakthrough = 0.05 tooltip = bul_lfr_breakthrough_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_winter_balkan_conditioning
+		icon = GFX_bul_focus_alpine
+		x = 35
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_danube_bridging_columns focus = BUL_universal_conscription_act }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_winter = -0.15 tooltip = bul_lfr_winter_tt }
+			add_to_variable = { bul_army_cold_acclim = 0.15 tooltip = bul_lfr_cold_acclim_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_combined_arms_staff
+		icon = GFX_bul_focus_comb_arms
+		x = 39
+		y = 9
+		cost = 28
+		prerequisite = { focus = BUL_universal_conscription_act focus = BUL_officer_merit_commissions }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_coordination = 0.06 tooltip = bul_lfr_coordination_tt }
+			add_to_variable = { bul_army_org = 0.05 tooltip = bul_lfr_army_org_tt }
+			add_to_variable = { bul_army_doc_cost = -0.10 tooltip = bul_lfr_doc_cost_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_elite_guard_arsenals
+		icon = GFX_bul_focus_g_mil
+		x = 43
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_officer_merit_commissions focus = BUL_night_infiltration_tactics }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:bul_dvf_kazanlak_organization = { add_mio_funds = 450 }
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = BUL_iron_discipline_of_sofia
+		icon = GFX_bul_focus_army_ref
+		x = 39
+		y = 10
+		cost = 28
+		prerequisite = { focus = BUL_winter_balkan_conditioning focus = BUL_combined_arms_staff focus = BUL_elite_guard_arsenals }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.18 days = 1 }
+			custom_effect_tooltip = bul_lfr_18_event_tt
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_attack = 0.05 tooltip = bul_lfr_army_attack_tt }
+			add_to_variable = { bul_army_defence = 0.05 tooltip = bul_lfr_army_defence_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_prussia_of_the_balkans
+		icon = GFX_bul_focus_prussia
+		x = 39
+		y = 11
+		cost = 35
+		prerequisite = { focus = BUL_iron_discipline_of_sofia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			army_experience = 50
+			add_command_power = 40
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_org = 0.06 tooltip = bul_lfr_army_org_tt }
+			add_to_variable = { bul_army_attack = 0.06 tooltip = bul_lfr_army_attack_tt }
+			add_to_variable = { bul_army_defence = 0.06 tooltip = bul_lfr_army_defence_tt }
+			add_to_variable = { bul_army_morale = 0.08 tooltip = bul_lfr_morale_tt }
+		}
+	}
+
+	###########################################################################
+	# PILLAR 4: VNVV ROYAL AIR FORCE & SOFIA AIR SHIELD (x = 48..56, y = 0..11 — 26 Focuses)
+	###########################################################################
+
+	focus = {
+		id = BUL_royal_bulgarian_air_force
+		icon = GFX_bul_focus_g_bair
+		x = 52
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.9 days = 1 }
+			custom_effect_tooltip = bul_lfr_9_event_tt
+			air_experience = 30
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_mission = 0.05 tooltip = bul_lfr_air_mission_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_bozhurishte_air_command
+		icon = GFX_bul_focus_air_base
+		x = 50
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_royal_bulgarian_air_force }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				if = { limit = { air_base < 18 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_airbase_speed = 0.15 tooltip = bul_lfr_airbase_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_karlovo_flight_academy
+		icon = GFX_bul_focus_g_adoc
+		x = 54
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_royal_bulgarian_air_force }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 25
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_training_xp = 0.15 tooltip = bul_lfr_air_training_xp_tt }
+			add_to_variable = { bul_air_accidents = -0.12 tooltip = bul_lfr_air_accidents_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_interceptor_shield
+		icon = GFX_bul_focus_g_fgt1
+		x = 50
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_bozhurishte_air_command }
+		mutually_exclusive = { focus = BUL_balkan_tactical_wings }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = bul_lfr_sofia_interceptor_shield_idea
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_tactical_wings
+		icon = GFX_bul_focus_g_cas
+		x = 54
+		y = 2
+		cost = 28
+		prerequisite = { focus = BUL_karlovo_flight_academy }
+		mutually_exclusive = { focus = BUL_sofia_interceptor_shield }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_balkan_tactical_wings_idea
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = BUL_strela_interceptor_wings
+		icon = GFX_bul_focus_g_fgt2
+		x = 48
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_sofia_interceptor_shield }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_strela_interceptor_wings bonus = 1.5 uses = 2 category = light_fighter }
+			mio:bul_dsf_lovech_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_spisarevski_fighter_ethos
+		icon = GFX_bul_focus_g_fgt1
+		x = 51
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_sofia_interceptor_shield }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_aces = 0.25 tooltip = bul_lfr_air_aces_tt }
+			add_to_variable = { bul_air_agility = 0.08 tooltip = bul_lfr_air_agility_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dar10_bekas_dive_bombers
+		icon = GFX_bul_focus_g_cas
+		x = 53
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_balkan_tactical_wings }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_dar10_bekas_dive_bombers bonus = 1.5 uses = 2 category = cas_bomber }
+			mio:bul_dar_bozhurishte_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_kaproni_fazan_recon_wings
+		icon = GFX_bul_focus_g_bmb
+		x = 56
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_balkan_tactical_wings }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_kaproni_fazan_recon_wings bonus = 1.5 uses = 2 category = tactical_bomber }
+			mio:bul_kaproni_bulgarski_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_domestic_dar_dsf_lines
+		icon = GFX_bul_focus_air_prod
+		x = 50
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_sofia_flak_ring }
+		mutually_exclusive = { focus = BUL_luftwaffe_bf109_licenses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:bul_dar_bozhurishte_organization = { add_mio_funds = 500 }
+			mio:bul_dsf_lovech_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_luftwaffe_bf109_licenses
+		icon = GFX_bul_focus_g_mdeal
+		x = 54
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_sofia_flak_ring }
+		mutually_exclusive = { focus = BUL_domestic_dar_dsf_lines }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_luftwaffe_bf109_licenses bonus = 1.25 ahead_reduction = 1.0 uses = 1 category = light_fighter }
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 75 producer = GER }
+		}
+	}
+
+	focus = {
+		id = BUL_plovdiv_aero_facility
+		icon = GFX_bul_focus_g_sci
+		x = 48
+		y = 6
+		cost = 28
+		prerequisite = { focus = BUL_domestic_dar_dsf_lines }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			150 = {
+				if = {
+					limit = { air_facility < 1 }
+					add_building_construction = { type = air_facility level = 1 province = 14892 instant_build = yes }
+				}
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+		}
+	}
+
+	focus = {
+		id = BUL_sofia_flak_ring
+		icon = GFX_bul_focus_air_def
+		x = 52
+		y = 4
+		cost = 21
+		prerequisite = { focus = BUL_strela_interceptor_wings focus = BUL_spisarevski_fighter_ethos focus = BUL_dar10_bekas_dive_bombers focus = BUL_kaproni_fazan_recon_wings }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			150 = { if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } } }
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_static_aa = 0.12 tooltip = bul_lfr_static_aa_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_forward_airfields
+		icon = GFX_bul_focus_air_base
+		x = 56
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_luftwaffe_bf109_licenses }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = { if = { limit = { air_base < 18 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			151 = { if = { limit = { air_base < 18 } add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_range = 0.10 tooltip = bul_lfr_air_range_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_radar_belt
+		icon = GFX_bul_focus_g_radar
+		x = 49
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_plovdiv_aero_facility focus = BUL_airborne_transport_wing }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = { if = { limit = { radar_station < 4 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			151 = { if = { limit = { radar_station < 4 } add_building_construction = { type = radar_station level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = BUL_balkan_radar_belt bonus = 1.25 uses = 1 category = electronics }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+		}
+	}
+
+	focus = {
+		id = BUL_airborne_transport_wing
+		icon = GFX_bul_focus_g_bmb
+		x = 52
+		y = 6
+		cost = 21
+		prerequisite = { focus = BUL_domestic_dar_dsf_lines focus = BUL_luftwaffe_bf109_licenses }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_airborne_transport_wing bonus = 1.5 uses = 1 category = air_transport }
+			add_equipment_to_stockpile = { type = transport_plane_equipment amount = 30 producer = BUL }
+		}
+	}
+
+	focus = {
+		id = BUL_night_interceptor_squadrons
+		icon = GFX_bul_focus_g_fgt2
+		x = 55
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_airborne_transport_wing focus = BUL_balkan_forward_airfields }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_night = -0.15 tooltip = bul_lfr_air_night_tt }
+			add_to_variable = { bul_air_weather = -0.15 tooltip = bul_lfr_air_weather_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dsf_lovech_expansion
+		icon = GFX_bul_focus_air_prod
+		x = 52
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_airborne_transport_wing }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			mio:bul_dsf_lovech_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_ploiesti_air_corridor
+		icon = GFX_bul_focus_g_fgt1
+		x = 55
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_night_interceptor_squadrons }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_superiority = 0.08 tooltip = bul_lfr_air_superiority_tt }
+			add_to_variable = { bul_air_escort = 0.10 tooltip = bul_lfr_air_escort_tt }
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = BUL_ground_crew_automation
+		icon = GFX_bul_focus_g_adoc
+		x = 49
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_balkan_radar_belt }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_mission = 0.08 tooltip = bul_lfr_air_mission_tt }
+			add_to_variable = { bul_air_accidents = -0.15 tooltip = bul_lfr_air_accidents_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_air_ground_liaison
+		icon = GFX_bul_focus_g_cas
+		x = 52
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_balkan_radar_belt focus = BUL_dsf_lovech_expansion focus = BUL_night_interceptor_squadrons }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_cas_present = 0.10 tooltip = bul_lfr_air_cas_present_tt }
+			add_to_variable = { bul_air_xp = 0.12 tooltip = bul_lfr_air_xp_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_synthetic_aviation_fuel
+		icon = GFX_bul_focus_g_oil
+		x = 56
+		y = 10
+		cost = 21
+		prerequisite = { focus = BUL_fortress_sofia_air_grid }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 40000
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_range = 0.10 tooltip = bul_lfr_air_range_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_jet_propulsion_study
+		icon = GFX_bul_focus_g_sec
+		x = 50
+		y = 9
+		cost = 28
+		prerequisite = { focus = BUL_ground_crew_automation focus = BUL_balkan_air_ground_liaison }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = BUL_jet_propulsion_study bonus = 1.5 uses = 1 category = jet_technology }
+			add_breakthrough_progress = { specialization = specialization_air value = 0.65 }
+		}
+	}
+
+	focus = {
+		id = BUL_fortress_sofia_air_grid
+		icon = GFX_bul_focus_air_def
+		x = 54
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_balkan_air_ground_liaison focus = BUL_ploiesti_air_corridor }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			149 = {
+				if = { limit = { anti_air_building < 5 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+				if = { limit = { radar_station < 5 } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_defence = 0.08 tooltip = bul_lfr_air_defence_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_vnvv_elite_wings
+		icon = GFX_bul_focus_g_bair
+		x = 52
+		y = 10
+		cost = 28
+		prerequisite = { focus = BUL_jet_propulsion_study focus = BUL_fortress_sofia_air_grid }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_attack = 0.08 tooltip = bul_lfr_air_attack_tt }
+			add_to_variable = { bul_air_agility = 0.08 tooltip = bul_lfr_air_agility_tt }
+			air_experience = 40
+		}
+	}
+
+	focus = {
+		id = BUL_masters_of_the_balkan_sky
+		icon = GFX_bul_focus_g_fgt2
+		x = 52
+		y = 11
+		cost = 35
+		prerequisite = { focus = BUL_vnvv_elite_wings }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_air_change_tt
+			add_to_variable = { bul_air_superiority = 0.10 tooltip = bul_lfr_air_superiority_tt }
+			add_to_variable = { bul_air_intercept = 0.10 tooltip = bul_lfr_air_intercept_tt }
+			add_to_variable = { bul_air_cas = 0.10 tooltip = bul_lfr_air_cas_tt }
+			air_experience = 50
+		}
+	}
+
+	###########################################################################
+	# PILLAR 5: GREATER BULGARIA & AXIS BALKAN THEATER (x = 58..68, y = 0..11 — 31 Focuses)
+	###########################################################################
+
+	focus = {
+		id = BUL_tripartite_balkan_anchor
+		icon = GFX_bul_focus_g_trip
+		x = 63
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = bul_lfr.14 days = 1 }
+			custom_effect_tooltip = bul_lfr_14_event_tt
+			add_political_power = 25
+			add_command_power = 25
+			custom_effect_tooltip = BUL_unlock_theater_board_tt
+		}
+	}
+
+	focus = {
+		id = BUL_treaty_of_craiova
+		icon = GFX_bul_focus_diplo_treaty
+		x = 60
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tripartite_balkan_anchor }
+		bypass = { owns_state = 153 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { ROM = { owns_state = 153 exists = yes NOT = { has_war_with = BUL } } }
+				ROM = { country_event = { id = bul_lfr.10 days = 2 } }
+				custom_effect_tooltip = bul_lfr_10_event_tt
+			}
+			else = {
+				add_political_power = 25
+				add_war_support = 0.04
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_german_arms_clearing
+		icon = GFX_bul_focus_g_mdeal
+		x = 63
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tripartite_balkan_anchor }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1800 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 120 producer = GER }
+			custom_effect_tooltip = BUL_unlock_axis_arms_decisions_tt
+		}
+	}
+
+	focus = {
+		id = BUL_danube_logistics_corridor
+		icon = GFX_bul_focus_rail
+		x = 66
+		y = 1
+		cost = 21
+		prerequisite = { focus = BUL_tripartite_balkan_anchor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			151 = { if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_supply_node_speed = 0.15 tooltip = bul_lfr_supply_node_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_dobrogea_integration
+		icon = GFX_bul_focus_g_civ
+		x = 58
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_treaty_of_craiova }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 153 }
+				153 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				}
+			}
+			else = {
+				152 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_operation_marita_prep
+		icon = GFX_bul_focus_gre_meta
+		x = 61
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_treaty_of_craiova }
+		prerequisite = { focus = BUL_german_arms_clearing }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = bul_lfr.13 days = 1 }
+			custom_effect_tooltip = bul_lfr_13_event_tt
+			add_war_support = 0.05
+			add_command_power = 25
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_planning = 0.08 tooltip = bul_lfr_planning_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_italian_balkan_accord
+		icon = GFX_bul_focus_g_ally
+		x = 65
+		y = 2
+		cost = 14
+		prerequisite = { focus = BUL_german_arms_clearing }
+		prerequisite = { focus = BUL_danube_logistics_corridor }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { ITA = { exists = yes NOT = { has_war_with = BUL } } }
+				add_opinion_modifier = { target = ITA modifier = bul_lfr_axis_balkan_partner_op }
+				ITA = { add_opinion_modifier = { target = BUL modifier = bul_lfr_axis_balkan_partner_op } }
+			}
+			army_experience = 20
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_chrome_for_axis
+		icon = GFX_bul_focus_chrome
+		x = 68
+		y = 2
+		cost = 21
+		prerequisite = { focus = BUL_danube_logistics_corridor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = { add_resource = { type = chromium amount = 20 } }
+			149 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_claim_western_thrace
+		icon = GFX_bul_focus_g_claim
+		x = 59
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_operation_marita_prep }
+		bypass = {
+			owns_state = 146
+			owns_state = 145
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_state_claim = 146
+			add_state_claim = 145
+			add_war_support = 0.05
+			custom_effect_tooltip = BUL_unlock_thrace_integration_tt
+		}
+	}
+
+	focus = {
+		id = BUL_claim_vardar_macedonia
+		icon = GFX_bul_focus_balkan_unify
+		x = 63
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_operation_marita_prep }
+		prerequisite = { focus = BUL_italian_balkan_accord }
+		bypass = { owns_state = 142 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_state_claim = 142
+			add_war_support = 0.05
+			custom_effect_tooltip = BUL_unlock_vardar_integration_tt
+		}
+	}
+
+	focus = {
+		id = BUL_morava_occupation_zone
+		icon = GFX_bul_focus_balkan_admin
+		x = 67
+		y = 3
+		cost = 21
+		prerequisite = { focus = BUL_italian_balkan_accord }
+		bypass = { owns_state = 137 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_state_claim = 137
+			add_command_power = 25
+			custom_effect_tooltip = BUL_unlock_nis_integration_tt
+		}
+	}
+
+	focus = {
+		id = BUL_bulgarization_administration
+		icon = GFX_bul_focus_balkan_admin
+		x = 60
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_claim_western_thrace }
+		prerequisite = { focus = BUL_claim_vardar_macedonia }
+		mutually_exclusive = { focus = BUL_autonomous_balkan_protectorates }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_bulgarization_idea
+			bul_lfr_bop_shift_directorate_small = yes
+		}
+	}
+
+	focus = {
+		id = BUL_autonomous_balkan_protectorates
+		icon = GFX_bul_focus_free_balkan
+		x = 66
+		y = 4
+		cost = 28
+		prerequisite = { focus = BUL_claim_vardar_macedonia }
+		prerequisite = { focus = BUL_morava_occupation_zone }
+		mutually_exclusive = { focus = BUL_bulgarization_administration }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_balkan_protectorates_idea
+			bul_lfr_bop_shift_crown_small = yes
+		}
+	}
+
+	focus = {
+		id = BUL_aegean_rail_outlet
+		icon = GFX_bul_focus_bosporus
+		x = 58
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_bulgarization_administration }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 146 }
+				146 = {
+					if = { limit = { infrastructure < 9 } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				150 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_macedonian_chrome_mines
+		icon = GFX_bul_focus_alu
+		x = 61
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_bulgarization_administration }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 142 }
+				142 = {
+					add_resource = { type = chromium amount = 40 }
+					add_resource = { type = aluminium amount = 24 }
+				}
+			}
+			else = {
+				150 = { add_resource = { type = chromium amount = 24 } }
+				149 = { add_resource = { type = aluminium amount = 24 } }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_rhodope_struma_bastion
+		icon = GFX_bul_focus_mtn_fort
+		x = 64
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_bulgarization_administration focus = BUL_autonomous_balkan_protectorates }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			150 = {
+				add_dynamic_modifier = { modifier = bul_lfr_rhodope_bastion }
+				add_building_construction = { type = bunker level = 2 province = 14892 instant_build = yes }
+				add_building_construction = { type = bunker level = 2 province = 14870 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_danube_bridge_defenses
+		icon = GFX_bul_focus_g_fort
+		x = 68
+		y = 5
+		cost = 21
+		prerequisite = { focus = BUL_autonomous_balkan_protectorates }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			152 = {
+				add_building_construction = { type = bunker level = 2 province = 4965 instant_build = yes }
+				add_building_construction = { type = bunker level = 2 province = 13695 instant_build = yes }
+				if = { limit = { anti_air_building < 4 } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_aegean_defense_line
+		icon = GFX_bul_focus_g_def
+		x = 60
+		y = 6
+		cost = 28
+		prerequisite = { focus = BUL_aegean_rail_outlet focus = BUL_macedonian_chrome_mines focus = BUL_rhodope_struma_bastion }
+		mutually_exclusive = { focus = BUL_axis_expeditionary_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_aegean_fortress_idea
+			bul_lfr_bop_shift_crown_small = yes
+		}
+	}
+
+	focus = {
+		id = BUL_axis_expeditionary_corps
+		icon = GFX_bul_focus_bulwark_bolsh
+		x = 66
+		y = 6
+		cost = 28
+		prerequisite = { focus = BUL_rhodope_struma_bastion focus = BUL_danube_bridge_defenses }
+		mutually_exclusive = { focus = BUL_aegean_defense_line }
+		available = { has_war = yes }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = bul_lfr_axis_expeditionary_corps_idea
+			bul_lfr_bop_shift_directorate_small = yes
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = BUL_kavala_thracian_fortifications
+		icon = GFX_bul_focus_g_fort
+		x = 58
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_aegean_defense_line }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			151 = {
+				add_building_construction = { type = coastal_bunker level = 3 province = 14710 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 3 province = 13713 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_bunker_speed = 0.20 tooltip = bul_lfr_bunker_speed_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_coastal_watch
+		icon = GFX_bul_focus_guardians
+		x = 61
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_aegean_defense_line }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_core_defence = 0.08 tooltip = bul_lfr_core_defence_tt }
+			add_to_variable = { bul_army_dig_in = 0.08 tooltip = bul_lfr_dig_in_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_ostfront_mountain_legion
+		icon = GFX_bul_focus_alpine
+		x = 65
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_axis_expeditionary_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 40
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = GER }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_winter = -0.12 tooltip = bul_lfr_winter_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_joint_wehrmacht_doctrine
+		icon = GFX_bul_focus_mil_miss
+		x = 68
+		y = 7
+		cost = 21
+		prerequisite = { focus = BUL_axis_expeditionary_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_coordination = 0.06 tooltip = bul_lfr_coordination_tt }
+			add_to_variable = { bul_army_max_planning = 0.10 tooltip = bul_lfr_max_planning_tt }
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = BUL_krupp_heavy_contracts
+		icon = GFX_bul_focus_g_art2
+		x = 59
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_kavala_thracian_fortifications focus = BUL_balkan_coastal_watch }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = GER }
+			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 120 producer = GER }
+			mio:bul_dvf_sopot_organization = { add_mio_funds = 500 }
+		}
+	}
+
+	focus = {
+		id = BUL_balkan_grain_granary
+		icon = GFX_bul_focus_land_rec
+		x = 63
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_balkan_coastal_watch focus = BUL_ostfront_mountain_legion }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_consumer = -0.04 tooltip = bul_lfr_consumer_tt }
+			add_to_variable = { bul_eco_pop = 0.15 tooltip = bul_lfr_pop_tt }
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_supply = -0.06 tooltip = bul_lfr_supply_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_ploiesti_fuel_pipeline
+		icon = GFX_bul_focus_g_oil
+		x = 67
+		y = 8
+		cost = 21
+		prerequisite = { focus = BUL_ostfront_mountain_legion focus = BUL_joint_wehrmacht_doctrine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 60000
+			152 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = bul_lfr_eco_change_tt
+			add_to_variable = { bul_eco_fuel_gain = 0.15 tooltip = bul_lfr_fuel_gain_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_black_sea_bulwark
+		icon = GFX_bul_focus_g_cmil
+		x = 60
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_krupp_heavy_contracts focus = BUL_balkan_grain_granary }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			151 = {
+				add_dynamic_modifier = { modifier = bul_lfr_industrial_hub }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_greater_bulgarian_census
+		icon = GFX_bul_focus_manpower
+		x = 63
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_balkan_grain_granary }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 85000
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_non_core_mp = 0.10 tooltip = bul_lfr_non_core_mp_tt }
+			add_to_variable = { bul_tsar_compliance = 0.06 tooltip = bul_lfr_compliance_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_tripartite_command_liaison
+		icon = GFX_bul_focus_g_msph
+		x = 66
+		y = 9
+		cost = 21
+		prerequisite = { focus = BUL_balkan_grain_granary focus = BUL_ploiesti_fuel_pipeline }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 40
+			army_experience = 30
+			air_experience = 30
+			custom_effect_tooltip = bul_lfr_tsardom_change_tt
+			add_to_variable = { bul_tsar_cp_gain = 0.15 tooltip = bul_lfr_cp_gain_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_guardian_of_the_balkans
+		icon = GFX_bul_focus_guardians
+		x = 63
+		y = 10
+		cost = 28
+		prerequisite = { focus = BUL_black_sea_bulwark focus = BUL_greater_bulgarian_census focus = BUL_tripartite_command_liaison }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.06
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_core_attack = 0.08 tooltip = bul_lfr_core_attack_tt }
+			add_to_variable = { bul_army_core_defence = 0.08 tooltip = bul_lfr_core_defence_tt }
+		}
+	}
+
+	focus = {
+		id = BUL_bulgaria_on_the_three_seas
+		icon = GFX_bul_focus_three_seas
+		x = 63
+		y = 11
+		cost = 35
+		prerequisite = { focus = BUL_guardian_of_the_balkans }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = bul_lfr_controls_greater_bulgaria_tt
+				bul_lfr_controls_greater_bulgaria_trigger = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = bul_lfr.20 days = 1 }
+			custom_effect_tooltip = bul_lfr_20_event_tt
+			add_political_power = 45
+			add_war_support = 0.08
+			add_stability = 0.08
+			custom_effect_tooltip = bul_lfr_army_change_tt
+			add_to_variable = { bul_army_attack = 0.06 tooltip = bul_lfr_army_attack_tt }
+			add_to_variable = { bul_army_defence = 0.06 tooltip = bul_lfr_army_defence_tt }
+		}
+	}
+}

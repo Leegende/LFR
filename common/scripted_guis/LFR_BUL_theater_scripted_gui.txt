@@ -1,0 +1,164 @@
+###########################################################################
+# LFR - Bulgaria (BUL) - Balkan High Command 12-Operation Theater Board
+# Native 60x68 buttons (0 scale on buttonType) | Mirrors LFR_CAN_cmhq_scripted_gui
+###########################################################################
+scripted_gui = {
+	BUL_theater_board_decision_ui = {
+		context_type = decision_category
+		window_name = "BUL_theater_board_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			BUL_op_1_craiova_btn_click = {
+				set_country_flag = bul_op_1_done
+				add_timed_idea = { idea = bul_op_1_craiova_idea days = 120 }
+				add_political_power = 25
+				bul_lfr_bop_shift_crown_small = yes
+			}
+			BUL_op_2_marita_btn_click = {
+				set_country_flag = bul_op_2_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_2_marita_idea days = 120 }
+				army_experience = 30
+				add_command_power = 25
+				bul_lfr_bop_shift_directorate_small = yes
+			}
+			BUL_op_3_struma_btn_click = {
+				set_country_flag = bul_op_3_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_3_struma_idea days = 120 }
+				army_experience = 30
+			}
+			BUL_op_4_vardar_btn_click = {
+				set_country_flag = bul_op_4_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_4_vardar_idea days = 120 }
+				army_experience = 30
+				add_war_support = 0.04
+			}
+			BUL_op_5_morava_btn_click = {
+				set_country_flag = bul_op_5_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_5_morava_idea days = 120 }
+				add_stability = 0.03
+				bul_lfr_bop_shift_crown_small = yes
+			}
+			BUL_op_6_aegean_wall_btn_click = {
+				set_country_flag = bul_op_6_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_6_aegean_wall_idea days = 120 }
+				custom_effect_tooltip = bul_lfr_army_change_tt
+				add_to_variable = { bul_army_dig_in = 0.04 tooltip = bul_lfr_dig_in_tt }
+			}
+			BUL_op_7_sofia_shield_btn_click = {
+				set_country_flag = bul_op_7_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_7_sofia_shield_idea days = 120 }
+				air_experience = 35
+			}
+			BUL_op_8_ploiesti_guard_btn_click = {
+				set_country_flag = bul_op_8_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_8_ploiesti_guard_idea days = 120 }
+				add_fuel = 30000
+				air_experience = 25
+			}
+			BUL_op_9_danube_rail_btn_click = {
+				set_country_flag = bul_op_9_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_9_danube_rail_idea days = 120 }
+				custom_effect_tooltip = bul_lfr_army_change_tt
+				add_to_variable = { bul_army_supply = -0.03 tooltip = bul_lfr_supply_tt }
+			}
+			BUL_op_10_ostfront_volunteers_btn_click = {
+				set_country_flag = bul_op_10_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_10_ostfront_volunteers_idea days = 120 }
+				army_experience = 45
+				bul_lfr_bop_shift_directorate_small = yes
+			}
+			BUL_op_11_chrome_quota_btn_click = {
+				set_country_flag = bul_op_11_done
+				set_country_flag = { flag = bul_theater_op_cd days = 60 value = 1 }
+				add_timed_idea = { idea = bul_op_11_chrome_quota_idea days = 120 }
+				custom_effect_tooltip = bul_lfr_eco_change_tt
+				add_to_variable = { bul_eco_output = 0.03 tooltip = bul_lfr_eco_output_tt }
+			}
+			BUL_op_12_three_seas_btn_click = {
+				set_country_flag = bul_op_12_done
+				add_timed_idea = { idea = bul_op_12_three_seas_idea days = 180 }
+				add_war_support = 0.06
+				add_command_power = 40
+				bul_lfr_authority_up_1 = yes
+			}
+		}
+
+		triggers = {
+			BUL_op_1_craiova_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_1_done }
+				has_completed_focus = BUL_treaty_of_craiova
+			}
+			BUL_op_2_marita_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_2_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_operation_marita_prep
+				has_war = yes
+			}
+			BUL_op_3_struma_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_3_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_claim_western_thrace
+				has_war = yes
+			}
+			BUL_op_4_vardar_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_4_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_claim_vardar_macedonia
+				has_war = yes
+			}
+			BUL_op_5_morava_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_5_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_morava_occupation_zone
+			}
+			BUL_op_6_aegean_wall_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_6_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_aegean_defense_line
+			}
+			BUL_op_7_sofia_shield_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_7_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_royal_bulgarian_air_force
+				has_war = yes
+			}
+			BUL_op_8_ploiesti_guard_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_8_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_ploiesti_air_corridor
+				has_war = yes
+			}
+			BUL_op_9_danube_rail_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_9_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_danube_logistics_corridor
+			}
+			BUL_op_10_ostfront_volunteers_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_10_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_axis_expeditionary_corps
+				has_war = yes
+			}
+			BUL_op_11_chrome_quota_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_11_done }
+				NOT = { has_country_flag = bul_theater_op_cd }
+				has_completed_focus = BUL_balkan_chrome_for_axis
+			}
+			BUL_op_12_three_seas_btn_click_enabled = {
+				NOT = { has_country_flag = bul_op_12_done }
+				has_completed_focus = BUL_bulgaria_on_the_three_seas
+				has_war = yes
+			}
+		}
+	}
+}

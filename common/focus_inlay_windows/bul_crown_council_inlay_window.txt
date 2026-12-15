@@ -1,0 +1,327 @@
+###########################################################################
+# LFR - Bulgaria (BUL) - Sofia Royal Crown Council Inlay Window
+# HOI4 1.20 Focus-Tree Inlay (scripted_buttons + scripted_progressbars)
+# 3 Domestic & Balkan Faction Desks: Zveno | Legionnaires | IMRO Network
+###########################################################################
+bul_crown_council_inlay_window = {
+	window_name = bul_crown_council_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		bul_zveno_meter_bar = { progress = bul_zveno_meter }
+		bul_legion_meter_bar = { progress = bul_legion_meter }
+		bul_imro_meter_bar = { progress = bul_imro_meter }
+		bul_balkan_intel_bar = { progress = bul_balkan_intel_meter }
+	}
+
+	scripted_images = {
+		tsar_portrait = {
+			GFX_bul_inlay_portrait_boris = yes
+		}
+
+		# Zveno Technocrats Stance Pips
+		bul_zveno_coopt_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_zveno_unlocked
+				check_variable = { bul_zveno_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_zveno_mobilize_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_zveno_unlocked
+				check_variable = { bul_zveno_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_zveno_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_zveno_unlocked
+				check_variable = { bul_zveno_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# UBNL Legionnaires Stance Pips
+		bul_legion_coopt_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_legion_unlocked
+				check_variable = { bul_legion_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_legion_mobilize_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_legion_unlocked
+				check_variable = { bul_legion_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_legion_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_legion_unlocked
+				check_variable = { bul_legion_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# IMRO & Balkan Desk Stance Pips
+		bul_imro_coopt_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_imro_unlocked
+				check_variable = { bul_imro_stance = 1 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_imro_mobilize_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_imro_unlocked
+				check_variable = { bul_imro_stance = 2 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		bul_imro_surge_pip = {
+			GFX_trigger_yes = {
+				has_country_flag = bul_desk_imro_unlocked
+				check_variable = { bul_imro_stance = 3 }
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### DESK 1: ZVENO MILITARY UNION & TECHNOCRATS
+		bul_zveno_coopt_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_unlocked_tt
+					has_country_flag = bul_desk_zveno_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_coopt_tt
+					NOT = { check_variable = { bul_zveno_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_zveno_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_not_cd_tt
+					NOT = { has_country_flag = bul_zveno_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_zveno_coopt = yes
+				hidden_effect = { set_country_flag = { flag = bul_zveno_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_zveno_mobilize_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_unlocked_tt
+					has_country_flag = bul_desk_zveno_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_mobilize_tt
+					NOT = { check_variable = { bul_zveno_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_zveno_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_not_cd_tt
+					NOT = { has_country_flag = bul_zveno_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_zveno_mobilize = yes
+				hidden_effect = { set_country_flag = { flag = bul_zveno_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_zveno_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_unlocked_tt
+					has_country_flag = bul_desk_zveno_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_zveno_meter_100_tt
+					check_variable = { bul_zveno_meter > 99 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_authority_1_tt
+					check_variable = { bul_crown_authority > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_no_surge_active_tt
+					NOT = { has_dynamic_modifier = { modifier = bul_lfr_crown_surge } }
+				}
+			}
+			click_effect = {
+				bul_desk_activate_zveno_surge = yes
+			}
+		}
+
+		### DESK 2: UBNL NATIONALIST LEGIONNAIRES
+		bul_legion_coopt_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_unlocked_tt
+					has_country_flag = bul_desk_legion_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_coopt_tt
+					NOT = { check_variable = { bul_legion_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_legion_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_not_cd_tt
+					NOT = { has_country_flag = bul_legion_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_legion_coopt = yes
+				hidden_effect = { set_country_flag = { flag = bul_legion_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_legion_mobilize_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_unlocked_tt
+					has_country_flag = bul_desk_legion_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_mobilize_tt
+					NOT = { check_variable = { bul_legion_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_legion_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_not_cd_tt
+					NOT = { has_country_flag = bul_legion_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_legion_mobilize = yes
+				hidden_effect = { set_country_flag = { flag = bul_legion_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_legion_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_unlocked_tt
+					has_country_flag = bul_desk_legion_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_legion_meter_100_tt
+					check_variable = { bul_legion_meter > 99 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_authority_1_tt
+					check_variable = { bul_crown_authority > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_no_surge_active_tt
+					NOT = { has_dynamic_modifier = { modifier = bul_lfr_crown_surge } }
+				}
+			}
+			click_effect = {
+				bul_desk_activate_legion_surge = yes
+			}
+		}
+
+		### DESK 3: IMRO & BALKAN ADMINISTRATION
+		bul_imro_coopt_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_unlocked_tt
+					has_country_flag = bul_desk_imro_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_coopt_tt
+					NOT = { check_variable = { bul_imro_stance = 1 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_imro_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_not_cd_tt
+					NOT = { has_country_flag = bul_imro_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_imro_coopt = yes
+				hidden_effect = { set_country_flag = { flag = bul_imro_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_imro_mobilize_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_unlocked_tt
+					has_country_flag = bul_desk_imro_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_mobilize_tt
+					NOT = { check_variable = { bul_imro_stance = 2 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_not_already_surge_tt
+					NOT = { check_variable = { bul_imro_stance = 3 } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_not_cd_tt
+					NOT = { has_country_flag = bul_imro_stance_cd }
+				}
+			}
+			click_effect = {
+				bul_desk_apply_imro_mobilize = yes
+				hidden_effect = { set_country_flag = { flag = bul_imro_stance_cd days = 45 value = 1 } }
+			}
+		}
+		bul_imro_surge_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_unlocked_tt
+					has_country_flag = bul_desk_imro_unlocked
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_imro_meter_100_tt
+					check_variable = { bul_imro_meter > 99 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_authority_1_tt
+					check_variable = { bul_crown_authority > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_no_surge_active_tt
+					NOT = { has_dynamic_modifier = { modifier = bul_lfr_crown_surge } }
+				}
+			}
+			click_effect = {
+				bul_desk_activate_imro_surge = yes
+			}
+		}
+
+		### BOTTOM BAR: IMRO BALKAN SABOTAGE DETONATOR
+		bul_imro_sabotage_btn = {
+			available = {
+				has_war = yes
+				custom_trigger_tooltip = {
+					tooltip = BUL_trig_intel_100_tt
+					check_variable = { bul_balkan_intel_meter > 99 }
+				}
+			}
+			click_effect = {
+				bul_lfr_imro_sabotage_strike_effect = yes
+			}
+		}
+	}
+}
