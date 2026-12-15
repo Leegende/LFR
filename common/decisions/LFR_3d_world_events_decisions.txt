@@ -28,6 +28,7 @@ LFR_3d_world_events_category = {
 		icon = generic_operation
 		cost = 0
 		fire_only_once = no
+		days_remove = 6
 
 		visible = {
 			is_ai = no
@@ -41,7 +42,77 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_sahara_sandstorm_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.101 }
+				LFR_3d_start_sahara_sandstorm = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+					LFR_3d_advance_sahara_sandstorm_stage2 = yes
+					activate_decision = LFR_3d_sahara_sandstorm_stage2_timer
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	LFR_3d_sahara_sandstorm_stage2_timer = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+		days_remove = 6
+
+		visible = {
+			is_ai = no
+			has_global_flag = LFR_3d_sahara_sandstorm_stage2
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+					LFR_3d_advance_sahara_sandstorm_stage3 = yes
+					activate_decision = LFR_3d_sahara_sandstorm_stage3_timer
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	LFR_3d_sahara_sandstorm_stage3_timer = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+		days_remove = 6
+
+		visible = {
+			is_ai = no
+			has_global_flag = LFR_3d_sahara_sandstorm_stage3
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_sahara_sandstorm = yes
 			}
 		}
 
@@ -54,6 +125,7 @@ LFR_3d_world_events_category = {
 		icon = generic_operation
 		cost = 0
 		fire_only_once = no
+		days_remove = 14
 
 		visible = {
 			is_ai = no
@@ -67,7 +139,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_shamal_sandstorm_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.111 }
+				LFR_3d_start_shamal_sandstorm = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_shamal_sandstorm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_shamal_sandstorm = yes
 			}
 		}
 
@@ -80,6 +162,7 @@ LFR_3d_world_events_category = {
 		icon = generic_scorched_earth
 		cost = 0
 		fire_only_once = no
+		days_remove = 21
 
 		visible = {
 			is_ai = no
@@ -93,7 +176,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_vesuvius_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.121 }
+				LFR_3d_start_vesuvius_eruption = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_vesuvius_eruption_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_vesuvius_eruption = yes
 			}
 		}
 
@@ -106,6 +199,7 @@ LFR_3d_world_events_category = {
 		icon = generic_research
 		cost = 0
 		fire_only_once = no
+		days_remove = 20
 
 		visible = {
 			is_ai = no
@@ -119,7 +213,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_aurora_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.131 }
+				LFR_3d_start_aurora_borealis = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_aurora_borealis_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_aurora_borealis = yes
 			}
 		}
 
@@ -132,6 +236,7 @@ LFR_3d_world_events_category = {
 		icon = generic_prepare_civil_war
 		cost = 0
 		fire_only_once = no
+		days_remove = 25
 
 		visible = {
 			is_ai = no
@@ -145,7 +250,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_arctic_blizzard_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.141 }
+				LFR_3d_start_arctic_blizzard = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_arctic_blizzard_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_arctic_blizzard = yes
 			}
 		}
 
@@ -158,6 +273,7 @@ LFR_3d_world_events_category = {
 		icon = generic_construction
 		cost = 0
 		fire_only_once = no
+		days_remove = 20
 
 		visible = {
 			is_ai = no
@@ -171,7 +287,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_rasputitsa_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.151 }
+				LFR_3d_start_rasputitsa_storm = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_rasputitsa_storm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_rasputitsa_storm = yes
 			}
 		}
 
@@ -184,6 +310,7 @@ LFR_3d_world_events_category = {
 		icon = generic_naval
 		cost = 0
 		fire_only_once = no
+		days_remove = 15
 
 		visible = {
 			is_ai = no
@@ -197,7 +324,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_channel_hurricane_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.161 }
+				LFR_3d_start_channel_hurricane = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_channel_hurricane_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_channel_hurricane = yes
 			}
 		}
 
@@ -210,6 +347,7 @@ LFR_3d_world_events_category = {
 		icon = generic_ignite_civil_war
 		cost = 0
 		fire_only_once = no
+		days_remove = 25
 
 		visible = {
 			is_ai = no
@@ -223,7 +361,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_oil_inferno_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.171 }
+				LFR_3d_start_oil_inferno = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_oil_inferno_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_oil_inferno = yes
 			}
 		}
 
@@ -236,6 +384,7 @@ LFR_3d_world_events_category = {
 		icon = generic_scorched_earth
 		cost = 0
 		fire_only_once = no
+		days_remove = 18
 
 		visible = {
 			is_ai = no
@@ -249,7 +398,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_med_wildfire_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.181 }
+				LFR_3d_start_med_wildfire = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_med_wildfire_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_med_wildfire = yes
 			}
 		}
 
@@ -262,6 +421,7 @@ LFR_3d_world_events_category = {
 		icon = generic_air
 		cost = 0
 		fire_only_once = no
+		days_remove = 18
 
 		visible = {
 			is_ai = no
@@ -275,7 +435,17 @@ LFR_3d_world_events_category = {
 		complete_effect = {
 			custom_effect_tooltip = LFR_3d_trigger_air_raid_firestorm_tt
 			hidden_effect = {
-				country_event = { id = lfr_3d.191 }
+				LFR_3d_start_air_raid_firestorm = yes
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_global_flag = LFR_3d_air_raid_firestorm_active }
+		}
+
+		remove_effect = {
+			hidden_effect = {
+				LFR_3d_end_air_raid_firestorm = yes
 			}
 		}
 
