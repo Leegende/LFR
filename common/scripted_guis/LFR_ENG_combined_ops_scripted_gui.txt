@@ -11,14 +11,17 @@ scripted_gui = {
 		effects = {
 			ENG_op_1_dynamo_btn_click = {
 				set_country_flag = eng_op_1_done
+				set_country_flag = { flag = eng_support_op_cooldown days = 45 value = 1 }
+				add_command_power = -20
 				add_timed_idea = { idea = ENG_op_dynamo_idea days = 120 }
-				add_command_power = 30
-				army_experience = 25
+				army_experience = 35
 				add_war_support = 0.04
 				ENG_bop_shift_war_cabinet_small = yes
 			}
 			ENG_op_2_battle_britain_btn_click = {
 				set_country_flag = eng_op_2_done
+				set_country_flag = { flag = eng_support_op_cooldown days = 45 value = 1 }
+				add_command_power = -20
 				add_timed_idea = { idea = ENG_op_battle_of_britain_idea days = 120 }
 				air_experience = 35
 				add_war_support = 0.05
@@ -36,8 +39,10 @@ scripted_gui = {
 			}
 			ENG_op_4_pedestal_btn_click = {
 				set_country_flag = eng_op_4_done
+				set_country_flag = { flag = eng_support_op_cooldown days = 45 value = 1 }
+				add_command_power = -20
 				add_timed_idea = { idea = ENG_op_pedestal_idea days = 120 }
-				add_equipment_to_stockpile = { type = convoy amount = 60 producer = ENG }
+				add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = ENG }
 				add_fuel = 80000
 				if = {
 					limit = { 169 = { is_controlled_by = ENG NOT = { has_dynamic_modifier = { modifier = ENG_fortress_island_bastion } } } }
@@ -61,9 +66,10 @@ scripted_gui = {
 			}
 			ENG_op_7_fortitude_btn_click = {
 				set_country_flag = eng_op_7_done
+				set_country_flag = { flag = eng_support_op_cooldown days = 45 value = 1 }
+				add_command_power = -20
 				add_timed_idea = { idea = ENG_op_fortitude_idea days = 120 }
-				add_command_power = 30
-				add_to_variable = { eng_ultra_charge = 25 }
+				add_to_variable = { eng_ultra_charge = 30 }
 				clamp_variable = { var = eng_ultra_charge min = 0 max = 100 }
 			}
 			ENG_op_8_pointblank_btn_click = {
@@ -110,66 +116,110 @@ scripted_gui = {
 		triggers = {
 			ENG_op_1_dynamo_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_1_done }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_support_op_ready_tt
+					NOT = { has_country_flag = eng_support_op_cooldown }
+				}
+				command_power > 19
 				has_war = yes
 			}
 			ENG_op_2_battle_britain_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_2_done }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_support_op_ready_tt
+					NOT = { has_country_flag = eng_support_op_cooldown }
+				}
+				command_power > 19
 				has_war = yes
 			}
 			ENG_op_3_compass_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_3_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 			}
 			ENG_op_4_pedestal_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_4_done }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_support_op_ready_tt
+					NOT = { has_country_flag = eng_support_op_cooldown }
+				}
+				command_power > 19
 				has_war = yes
 				OR = { has_completed_focus = ENG_fortress_gibraltar_malta has_war_with = ITA }
 			}
 			ENG_op_5_el_alamein_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_5_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				OR = { has_completed_focus = ENG_never_surrender_finest_hour date > 1941.6.1 }
 			}
 			ENG_op_6_torch_husky_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_6_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				OR = { has_completed_focus = ENG_operation_torch_focus has_completed_focus = ENG_operation_husky_focus }
 			}
 			ENG_op_7_fortitude_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_7_done }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_support_op_ready_tt
+					NOT = { has_country_flag = eng_support_op_cooldown }
+				}
+				command_power > 19
 				has_war = yes
 				has_completed_focus = ENG_double_cross_committee
 			}
 			ENG_op_8_pointblank_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_8_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				OR = { has_completed_focus = ENG_bomber_command_primacy has_completed_focus = ENG_second_tactical_air_force has_completed_focus = ENG_fighter_command_primacy }
 			}
 			ENG_op_9_overlord_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_9_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				OR = { has_completed_focus = ENG_operation_overlord_focus has_completed_focus = ENG_establish_shaef }
 			}
 			ENG_op_10_falaise_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_10_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				has_country_flag = eng_op_9_done
 			}
 			ENG_op_11_market_garden_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_11_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				has_completed_focus = ENG_airborne_red_devils
 			}
 			ENG_op_12_plunder_rhine_btn_click_enabled = {
 				NOT = { has_country_flag = eng_op_12_done }
-				NOT = { has_country_flag = eng_combined_op_cooldown }
+				custom_trigger_tooltip = {
+					tooltip = ENG_trig_offensive_op_ready_tt
+					NOT = { has_country_flag = eng_combined_op_cooldown }
+				}
 				has_war = yes
 				OR = { has_completed_focus = ENG_crossing_the_rhine has_country_flag = eng_op_9_done }
 			}
