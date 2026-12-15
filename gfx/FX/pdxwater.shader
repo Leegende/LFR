@@ -288,18 +288,37 @@ PixelShader =
 			return 1.0f - smoothstep( 0.015f, 0.135f, edgeDist );
 		}
 
+		float SampleWaterHeightSmooth( float2 uv, float2 uvTexel )
+		{
+			float2 d = uvTexel * 0.65f;
+			float c  = tex2D( HeightTexture, uv ).x * 4.0f;
+			float e  = (
+				tex2D( HeightTexture, uv + float2(  d.x, 0.0f ) ).x +
+				tex2D( HeightTexture, uv + float2( -d.x, 0.0f ) ).x +
+				tex2D( HeightTexture, uv + float2( 0.0f,  d.y ) ).x +
+				tex2D( HeightTexture, uv + float2( 0.0f, -d.y ) ).x
+			) * 2.0f;
+			float k  = (
+				tex2D( HeightTexture, uv + float2(  d.x,  d.y ) ).x +
+				tex2D( HeightTexture, uv + float2( -d.x,  d.y ) ).x +
+				tex2D( HeightTexture, uv + float2(  d.x, -d.y ) ).x +
+				tex2D( HeightTexture, uv + float2( -d.x, -d.y ) ).x
+			);
+			return ( c + e + k ) * 0.0625f;
+		}
+
 		float SampleShoreRing( float2 uv, float2 uvTexel, float r, float hScale )
 		{
 			float d = r * 0.7071f;
 			float s = 0.0f;
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  r,  0.0f ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -r,  0.0f ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  0.0f,  r ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  0.0f, -r ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  d,  d ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -d,  d ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2(  d, -d ) * uvTexel ).x * hScale );
-			s += smoothstep( 0.920f, 0.985f, tex2D( HeightTexture, uv + float2( -d, -d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2(  r,  0.0f ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2( -r,  0.0f ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2(  0.0f,  r ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2(  0.0f, -r ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2(  d,  d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2( -d,  d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2(  d, -d ) * uvTexel ).x * hScale );
+			s += smoothstep( 0.955f, 0.995f, tex2D( HeightTexture, uv + float2( -d, -d ) * uvTexel ).x * hScale );
 			return s * 0.125f;
 		}
 
@@ -307,13 +326,15 @@ PixelShader =
 		{
 			float hNear = tex2D( HeightTexture, uv + dir * 16.0f * uvTexel ).x * hScale;
 			float hFar  = tex2D( HeightTexture, uv + dir * 40.0f * uvTexel ).x * hScale;
-			return smoothstep( 0.935f, 0.985f, max( hNear, hFar ) );
+			return smoothstep( 0.955f, 0.995f, max( hNear, hFar ) );
 		}
 
 		float4 main( VS_OUTPUT_WATER Input ) : PDX_COLOR
 		{
-			float waterHeight = tex2D( HeightTexture, Input.uv ).x * ( 255.0f / 95.6f );
-			float waterShore = smoothstep( 0.972f, 0.996f, waterHeight );
+			float2 uvTexel = float2( MAP_POW2_X / MAP_SIZE_X, MAP_POW2_Y / MAP_SIZE_Y );
+			float hScale = 255.0f / 95.6f;
+			float waterHeight = SampleWaterHeightSmooth( Input.uv, uvTexel ) * hScale;
+			float waterShore = smoothstep( 0.974f, 0.998f, waterHeight );
 
 			float3 normal;
 			SampleWaterNormal( Input.uv, vTime_HalfPixelOffset.x, normal, LeanTexture2 );
@@ -371,15 +392,12 @@ PixelShader =
 			float vIceFade = 0.0f;
 			if ( vWinter > 0.001f )
 			{
-				float2 uvTexel = float2( MAP_POW2_X / MAP_SIZE_X, MAP_POW2_Y / MAP_SIZE_Y );
-				float hScale = 255.0f / 95.6f;
-
 				// Smooth 3-ring radial coast proximity (rounds off blocky pixel corners)
 				float shoreRing1 = SampleShoreRing( Input.uv, uvTexel, 2.5f, hScale );
 				float shoreRing2 = SampleShoreRing( Input.uv, uvTexel, 6.0f, hScale );
 				float shoreRing3 = SampleShoreRing( Input.uv, uvTexel, 11.0f, hScale );
 
-				float vShoreSelf = smoothstep( 0.935f, 0.990f, waterHeight );
+				float vShoreSelf = smoothstep( 0.960f, 0.995f, waterHeight );
 				float vShoreProximity = saturate( vShoreSelf * 0.30f + shoreRing1 * 0.45f + shoreRing2 * 0.35f + shoreRing3 * 0.25f );
 
 				// Isotropic 8-direction enclosed lake detection (cardinals + diagonals)

@@ -382,7 +382,7 @@ PixelShader =
             float3 normal = SafeNormalize3( terrain_normal, float3( 0.0f, 1.0f, 0.0f ) );
 
             float4 TerrainColor = tex2D( TerrainColorTint, Input.uv2 );
-            float vWaterMask = smoothstep( 9.52f, 9.29f, Input.prepos.y );
+            float vWaterMask = smoothstep( 9.48f, 9.22f, Input.prepos.y );
 
             float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
             float vNightFactor = DayNightFactor( vGlobeNormal );
