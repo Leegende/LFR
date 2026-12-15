@@ -1,6 +1,6 @@
 #########################################################################
 # LFR 3D Sandstorms & 3D World/Map Events - Scripted Effects
-# Deterministic entity IDs: 81001 - 81094
+# Deterministic entity IDs: 81001 - 81094, 81101 - 81114 (storm dust devils)
 #########################################################################
 
 # Helper: apply state dynamic modifier only when game rule allows gameplay modifiers
@@ -62,6 +62,42 @@ LFR_3d_start_sahara_sandstorm = {
 		province = 16230
 		scale = 1.10
 	}
+	create_entity = {
+		entity = lfr_dust_devil_0_entity
+		id = 81101
+		province = 15902
+		scale = 1.65
+	}
+	create_entity = {
+		entity = lfr_dust_devil_1_entity
+		id = 81102
+		province = 16223
+		scale = 1.70
+	}
+	create_entity = {
+		entity = lfr_dust_devil_2_entity
+		id = 81103
+		province = 1532
+		scale = 1.60
+	}
+	create_entity = {
+		entity = lfr_dust_devil_3_entity
+		id = 81104
+		province = 16280
+		scale = 1.75
+	}
+	create_entity = {
+		entity = lfr_dust_devil_4_entity
+		id = 81105
+		province = 14977
+		scale = 1.65
+	}
+	create_entity = {
+		entity = lfr_dust_devil_5_entity
+		id = 81106
+		province = 15720
+		scale = 1.70
+	}
 	91 = { LFR_3d_apply_sandstorm_to_state = yes }
 	84 = { LFR_3d_apply_sandstorm_to_state = yes }
 	77 = { LFR_3d_apply_sandstorm_to_state = yes }
@@ -70,6 +106,8 @@ LFR_3d_start_sahara_sandstorm = {
 LFR_3d_advance_sahara_sandstorm_stage2 = {
 	if = {
 		limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		set_global_flag = LFR_3d_sahara_sandstorm_stage2
+		clr_global_flag = LFR_3d_sahara_sandstorm_stage3
 		91 = { LFR_3d_remove_sandstorm_from_state = yes }
 		84 = { LFR_3d_remove_sandstorm_from_state = yes }
 		77 = { LFR_3d_remove_sandstorm_from_state = yes }
@@ -79,6 +117,12 @@ LFR_3d_advance_sahara_sandstorm_stage2 = {
 		set_entity_position = { id = 81004 province = 3804 }
 		set_entity_position = { id = 81005 province = 9392 }
 		set_entity_position = { id = 81006 province = 2850 }
+		set_entity_position = { id = 81101 province = 16090 }
+		set_entity_position = { id = 81102 province = 4654 }
+		set_entity_position = { id = 81103 province = 16108 }
+		set_entity_position = { id = 81104 province = 9332 }
+		set_entity_position = { id = 81105 province = 15954 }
+		set_entity_position = { id = 81106 province = 15906 }
 		11 = { LFR_3d_apply_sandstorm_to_state = yes }
 		79 = { LFR_3d_apply_sandstorm_to_state = yes }
 		396 = { LFR_3d_apply_sandstorm_to_state = yes }
@@ -89,6 +133,8 @@ LFR_3d_advance_sahara_sandstorm_stage2 = {
 LFR_3d_advance_sahara_sandstorm_stage3 = {
 	if = {
 		limit = { has_global_flag = LFR_3d_sahara_sandstorm_active }
+		clr_global_flag = LFR_3d_sahara_sandstorm_stage2
+		set_global_flag = LFR_3d_sahara_sandstorm_stage3
 		11 = { LFR_3d_remove_sandstorm_from_state = yes }
 		79 = { LFR_3d_remove_sandstorm_from_state = yes }
 		396 = { LFR_3d_remove_sandstorm_from_state = yes }
@@ -99,6 +145,12 @@ LFR_3d_advance_sahara_sandstorm_stage3 = {
 		set_entity_position = { id = 81004 province = 16431 }
 		set_entity_position = { id = 81005 province = 16136 }
 		set_entity_position = { id = 81006 province = 3159 }
+		set_entity_position = { id = 81101 province = 15827 }
+		set_entity_position = { id = 81102 province = 16117 }
+		set_entity_position = { id = 81103 province = 16138 }
+		set_entity_position = { id = 81104 province = 16862 }
+		set_entity_position = { id = 81105 province = 8680 }
+		set_entity_position = { id = 81106 province = 15746 }
 		578 = { LFR_3d_apply_sandstorm_to_state = yes }
 		72 = { LFR_3d_apply_sandstorm_to_state = yes }
 		69 = { LFR_3d_apply_sandstorm_to_state = yes }
@@ -116,7 +168,15 @@ LFR_3d_end_sahara_sandstorm = {
 		destroy_entity = 81004
 		destroy_entity = 81005
 		destroy_entity = 81006
+		destroy_entity = 81101
+		destroy_entity = 81102
+		destroy_entity = 81103
+		destroy_entity = 81104
+		destroy_entity = 81105
+		destroy_entity = 81106
 		clr_global_flag = LFR_3d_sahara_sandstorm_active
+		clr_global_flag = LFR_3d_sahara_sandstorm_stage2
+		clr_global_flag = LFR_3d_sahara_sandstorm_stage3
 	}
 	91 = { LFR_3d_remove_sandstorm_from_state = yes }
 	84 = { LFR_3d_remove_sandstorm_from_state = yes }
@@ -161,6 +221,30 @@ LFR_3d_start_shamal_sandstorm = {
 		province = 6470
 		scale = 1.20
 	}
+	create_entity = {
+		entity = lfr_dust_devil_0_entity
+		id = 81111
+		province = 897
+		scale = 1.65
+	}
+	create_entity = {
+		entity = lfr_dust_devil_2_entity
+		id = 81112
+		province = 15653
+		scale = 1.70
+	}
+	create_entity = {
+		entity = lfr_dust_devil_4_entity
+		id = 81113
+		province = 4571
+		scale = 1.65
+	}
+	create_entity = {
+		entity = lfr_dust_devil_5_entity
+		id = 81114
+		province = 6879
+		scale = 1.75
+	}
 	43 = { LFR_3d_apply_sandstorm_to_state = yes }
 	64 = { LFR_3d_apply_sandstorm_to_state = yes }
 }
@@ -172,6 +256,10 @@ LFR_3d_end_shamal_sandstorm = {
 		destroy_entity = 81012
 		destroy_entity = 81013
 		destroy_entity = 81014
+		destroy_entity = 81111
+		destroy_entity = 81112
+		destroy_entity = 81113
+		destroy_entity = 81114
 		clr_global_flag = LFR_3d_shamal_sandstorm_active
 	}
 	43 = { LFR_3d_remove_sandstorm_from_state = yes }
