@@ -29,3 +29,359 @@ tactic_basic_defend = {
 	picture = defend
 	defender = 0.05
 }
+
+tactic_backhand_blow = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+		OR = {
+			skill > 3
+			AND = {
+				has_trait = defensive_doctrine
+				skill > 2
+			}
+			AND = {
+				has_trait = unyielding_defender
+				recon_advantage > 0
+			}
+		}
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = backhand_blow
+
+	attacker_movement_speed = -0.3
+	attacker = -0.15
+	defender = 0.15
+}
+
+tactic_barrage = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_barrage
+
+	attacker = 0.1
+	defender = -0.15
+}
+
+tactic_blitz = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		hardness > 0.5
+		phase = no
+		OR = {
+			skill > 2
+			has_trait = panzer_leader
+			skill_advantage > 0
+		}
+	}
+
+	active = no
+
+	base = {
+		factor = 4
+		modifier = {
+			add = 4
+			OR = {
+				has_trait = panzer_expert
+				has_trait = combined_arms_expert
+			}
+		}
+	}
+
+	picture = blitz
+	countered_by = tactic_elastic_defense
+
+	attacker_movement_speed = 0.5
+	attacker = 0.15
+	defender = -0.15
+}
+
+tactic_breakthrough = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+		OR = {
+			hardness > 0.5
+			skill_advantage > 0
+		}
+	}
+
+	active = no
+
+	base = {
+		factor = 2
+		modifier = {
+			add = 2
+			skill_advantage > 0
+		}
+		modifier = {
+			add = 1
+			hardness > 0.65
+		}
+		modifier = {
+			add = 1
+			hardness > 0.75
+		}
+		modifier = {
+			add = 1
+			has_trait = panzer_expert
+		}
+		modifier = {
+			add = 1
+			has_trait = combined_arms_expert
+		}
+	}
+	picture = breakthrough
+
+	countered_by = tactic_backhand_blow
+
+	attacker_movement_speed = 0.5
+	attacker = 0.15
+	defender = -0.15
+}
+
+tactic_delay = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = delay
+
+	attacker_movement_speed = -0.3
+	attacker = -0.15
+	defender = -0.10
+}
+
+tactic_elastic_defense = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+		OR = {
+			has_trait = defensive_doctrine
+			skill > 2
+		}
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = elastic_defence
+
+	attacker_movement_speed = -0.25
+	attacker = -0.15
+	defender = 0.10
+}
+
+tactic_guerrilla_tactics = {
+	is_attacker = no
+	trigger = {
+		hardness < 0.05
+		is_attacker = no
+		phase = no
+		OR = {
+			skill > 2
+			has_trait = trickster
+		}
+		NOT = { has_combat_modifier = shore_bombard }
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_guerrilla_tactics
+
+	countered_by = tactic_partisan_sweeps
+
+	combat_width = -0.5
+	attacker = -0.7
+	defender = -0.6
+}
+
+tactic_human_wave_tactics = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+		frontage_full = yes
+		has_reserves = yes
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_human_wave_tactics
+
+	combat_width = 0.5
+	attacker = 0.1
+	defender = 0.1
+}
+
+tactic_infantry_charge = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_infantry_charge
+
+	attacker = 0.1
+	defender = -0.05
+}
+
+tactic_masterful_blitz = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		hardness > 0.5
+		phase = no
+		OR = {
+			skill > 3
+			has_trait = panzer_leader
+			has_trait = panzer_expert
+		}
+	}
+
+	active = no
+
+	base = {
+		factor = 4
+		modifier = {
+			add = 4
+			OR = {
+				has_trait = panzer_expert
+				has_trait = combined_arms_expert
+			}
+		}
+	}
+
+	picture = SOV_tank_desant_blitz
+	countered_by = tactic_elastic_defense
+
+	attacker_movement_speed = 0.5
+	combat_width = 0.1
+	attacker = 0.15
+	defender = -0.15
+}
+
+tactic_overwhelming_fire = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 2 }
+	picture = tactic_overwhelming_fire
+
+	attacker = -0.1
+	defender = 0.1
+}
+
+tactic_partisan_sweeps = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 2 }
+	picture = assault
+
+	attacker = 0.05
+}
+
+tactic_planned_attack = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_planned_attack
+
+	attacker = 0.15
+}
+
+tactic_relentless_assault = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_relentless_assault
+
+	attacker_movement_speed = 0.15
+	attacker = 0.15
+	defender = 0.05
+}
+
+tactic_tactical_withdrawal = {
+	is_attacker = no
+	trigger = {
+		is_attacker = no
+		phase = no
+		OR = {
+			skill_advantage > 0
+			has_trait = trickster
+		}
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = withdraw
+
+	combat_width = -0.25
+	attacker = -0.15
+	defender = -0.05
+}
+
+tactic_unexpected_thrust = {
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+
+	active = no
+
+	base = { factor = 4 }
+	picture = tactic_unexpected_thrust
+
+	attacker_movement_speed = 0.15
+	attacker = 0.15
+}

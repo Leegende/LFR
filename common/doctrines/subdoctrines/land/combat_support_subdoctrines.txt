@@ -1,0 +1,1067 @@
+fire_concentration = {
+	track = combat_support
+	name = SUBDOCTRINE_FIRE_CONCENTRATION
+	description = SUBDOCTRINE_FIRE_CONCENTRATION_DESC
+	icon = GFX_doctrine_fire_concentration_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	# EFFECTS
+	effect = {
+		custom_effect_tooltip = fire_concentration_tech_tt
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = fire_concentration_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = FIRE_CONCENTRATION_MASTERY_GAIN
+				sub_doctrine = fire_concentration
+			}
+			set_country_flag = {
+				flag = fire_concentration_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		set_country_flag = fire_concentration_doctrine_check
+		hidden_effect = {
+			set_technology = {
+				fire_concentration = 1
+				popup = no
+			}
+
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+	enable_tactic = tactic_overwhelming_fire
+
+	coordination_bonus = 0.03
+	category_artillery = {
+		soft_attack = 0.03
+	}
+
+	rewards = {
+		standing_barrage = {
+			category_artillery = {
+				soft_attack = 0.02
+				breakthrough = 0.03
+				max_organisation = 3
+			}
+		}
+		predicted_fire = {
+			category_artillery = {
+				soft_attack = 0.01
+				supply_consumption = 0.1
+				max_organisation = 3
+			}
+		}
+		artillery_groups = {
+			category_artillery = {
+				breakthrough = 0.03
+				soft_attack = 0.03
+				max_organisation = 3
+			}
+		}
+		dedicated_air_support = {
+			recon_support = {
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.03
+				}
+			}
+			motorised_recon_support = {
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.03
+				}
+			}
+		}
+		weakpoint_studies = {
+			planning_speed = 0.03
+			category_artillery = {
+				breakthrough = 0.04
+				soft_attack = 0.03
+				max_strength = 2
+			}
+			coordination_bonus = 0.02
+		}
+	}
+}
+
+anti_tank_frontline = {
+	track = combat_support
+	name = SUBDOCTRINE_ANTI_TANK_FRONT
+	description = SUBDOCTRINE_ANTI_TANK_FRONT_DESC
+	icon = GFX_doctrine_antitank_frontline_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	ai_will_do = { base = 0 }
+
+	# EFFECTS
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = anti_tank_frontline_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = ANTI_TANK_FRONTLINE_MASTERY_GAIN
+				sub_doctrine = anti_tank_frontline
+			}
+			set_country_flag = {
+				flag = anti_tank_frontline_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+
+	category_artillery = {
+		defense = 0.03
+		hard_attack = 0.03
+	}
+	category_anti_tank = {
+		defense = 0.03
+		hard_attack = 0.03
+	}
+
+	rewards = {
+		pakfront = {
+			category_artillery = {
+				hard_attack = 0.02
+				max_organisation = 3
+			}
+			category_anti_tank = {
+				hard_attack = 0.02
+				max_organisation = 3
+			}
+		}
+		emplacement_rotation = {
+			category_artillery = {
+				defense = 0.05
+				ap_attack = 0.02
+			}
+			category_anti_tank = {
+				defense = 0.05
+				ap_attack = 0.02
+			}
+			heavy_anti_air_battalion = {
+				air_attack = 0.05
+			}
+			heavy_anti_air_line_battalion = {
+				air_attack = 0.05
+			}
+		}
+		weakpoint_studies = {
+			category_artillery = {
+				hard_attack = 0.02
+				defense = 0.05
+				entrenchment = 0.05
+			}
+			category_anti_tank = {
+				hard_attack = 0.02
+				defense = 0.05
+				entrenchment = 0.05
+			}
+		}
+		offensive_deployments = {
+			category_artillery = {
+				hard_attack = 0.05
+				max_organisation = 3
+			}
+			category_anti_tank = {
+				hard_attack = 0.05
+				max_organisation = 3
+			}
+			heavy_anti_air_battalion = {
+				ap_attack = 0.02
+				air_attack = 0.05
+			}
+			heavy_anti_air_line_battalion = {
+				ap_attack = 0.02
+				air_attack = 0.05
+			}
+		}
+		assault_anti_tank = {
+			category_artillery = {
+				hard_attack = 0.05
+				defense = 0.05
+				ap_attack = 0.03
+				entrenchment = 0.05
+				max_organisation = 3
+			}
+			category_anti_tank = {
+				hard_attack = 0.05
+				defense = 0.05
+				ap_attack = 0.03
+				entrenchment = 0.05
+				max_organisation = 3
+			}
+			heavy_anti_air_battalion = {
+				ap_attack = 0.03
+			}
+			heavy_anti_air_line_battalion = {
+				ap_attack = 0.03
+			}
+		}
+	}
+}
+
+pack_artillery = {
+	track = combat_support
+	name = SUBDOCTRINE_PACK_ARTILLERY
+	description = SUBDOCTRINE_PACK_ARTILLERY_DESC
+	icon = GFX_doctrine_dispersed_operations_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = pack_artillery_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = PACK_ARTILLERY_MASTERY_GAIN
+				sub_doctrine = pack_artillery
+			}
+			set_country_flag = {
+				flag = pack_artillery_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+
+		set_country_flag = pack_artillery_doctrine_check
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+		}
+	}
+
+	category_artillery = {
+		soft_attack = 0.02
+	}
+
+	rewards = {
+		hill_battery_management = {
+			pack_artillery_battalion = {
+				combat_width = -0.5
+			}
+			category_artillery = {
+				defense = 0.05
+			}
+		}
+
+		marsh_screening_fire = {
+			category_artillery = {
+				max_organisation = 6
+			}
+		}
+
+		cross_country_gun_mobility = {
+			category_artillery = {
+				max_organisation = 3
+				supply_consumption = -0.05
+			}
+		}
+
+		urban_support_vehicles = {
+			category_artillery = {
+				breakthrough = 0.05
+			}
+			category_anti_tank = {
+				hard_attack = 0.05
+				defense = 0.05
+			}
+		}
+
+		shoot_and_scoot_batteries = {
+			category_artillery = {
+				soft_attack = 0.05
+				breakthrough = 0.05
+			}
+			effect = {
+				custom_effect_tooltip = pack_artillery_general_tt
+
+				every_army_leader = {
+					limit = {
+						has_trait = fortress_buster
+						NOT = {
+							has_trait = panzer_leader
+							has_character_flag = pack_artillery_general
+						}
+					}
+					add_unit_leader_trait = adaptable
+					set_character_flag = pack_artillery_general
+				}
+				set_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+}
+
+heavy_artillery = {
+	track = combat_support
+	name = SUBDOCTRINE_HEAVY_ARTILLERY
+	description = SUBDOCTRINE_HEAVY_ARTILLERY_DESC
+	icon = GFX_doctrine_superior_firepower_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	# EFFECTS
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = heavy_artillery_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = HEAVY_ARTILLERY_MASTERY_GAIN
+				sub_doctrine = heavy_artillery
+			}
+			set_country_flag = {
+				flag = heavy_artillery_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+
+	heavy_artillery_battalion = {
+		soft_attack = 0.03
+	}
+	enable_tactic = tactic_overwhelming_fire
+
+	rewards = {
+		massed_heavy_batteries = {
+			heavy_artillery_battalion = {
+				soft_attack = 0.02
+				max_organisation = 3
+			}
+		}
+		counter_battery_surveys = {
+			heavy_anti_air_battalion = {
+				air_attack = 0.05
+				defense = 0.05
+			}
+			heavy_anti_air_line_battalion = {
+				air_attack = 0.05
+				defense = 0.05
+			}
+			heavy_artillery_battalion = {
+				hard_attack = 0.05
+				defense = 0.05
+			}
+		}
+		ammunition_columns = {
+			heavy_artillery_battalion = {
+				supply_consumption = -0.05
+				default_morale = 0.02
+			}
+		}
+		planned_destruction_fire = {
+			heavy_artillery_battalion = {
+				soft_attack = 0.03
+				max_organisation = 2
+				town = { attack = 0.10 }
+				urban_terrain = { attack = 0.10 }
+			}
+		}
+		rolling_heavy_barrages = {
+			heavy_artillery_battalion = {
+				soft_attack = 0.05
+				breakthrough = 0.05
+				max_organisation = 4
+				metropolis = { attack = 0.10 }
+			}
+		}
+	}
+}
+
+siege_artillery = {
+	track = combat_support
+	name = SUBDOCTRINE_SIEGE_ARTILLERY
+	description = SUBDOCTRINE_SIEGE_ARTILLERY_DESC
+	icon = GFX_doctrine_siege_artillery_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	# EFFECTS
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = siege_artillery_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = SIEGE_ARTILLERY_MASTERY_GAIN
+				sub_doctrine = siege_artillery
+			}
+			set_country_flag = {
+				flag = siege_artillery_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+
+	super_heavy_artillery_battalion = {
+		battalion_mult = {
+			category = category_artillery
+			soft_attack = 0.03
+			defense = 0.05
+		}
+	}
+	railway_gun_bombardment_factor = 0.15
+
+	rewards = {
+		fortress_busters = {
+			super_heavy_artillery_battalion = {
+				breakthrough = 0.03
+				fort = {
+					attack = 0.1
+				}
+			}
+			heavy_artillery_tank_battalion = {
+				breakthrough = 0.03
+				fort = {
+					attack = 0.1
+				}
+			}
+			heavy_amphibious_artillery_tank_battalion = {
+				breakthrough = 0.03
+				fort = {
+					attack = 0.1
+				}
+			}
+			heavy_tank_artillery_ss = {
+				breakthrough = 0.03
+				fort = {
+					attack = 0.1
+				}
+			}
+			heavy_tank_amphibious_artillery_ss = {
+				breakthrough = 0.03
+				fort = {
+					attack = 0.1
+				}
+			}
+		}
+		improved_transport_preparation = {
+			super_heavy_artillery_battalion = {
+				supply_consumption = -0.10
+				maximum_speed = 0.10
+			}
+			heavy_artillery_battalion = {
+				supply_consumption = -0.05
+			}
+		}
+		precomputed_firing_data = {
+			super_heavy_artillery_battalion = {
+				defense = 0.15
+				default_morale = 0.05
+			}
+			heavy_artillery_tank_battalion = {
+				max_organisation = 3
+				defense = 0.15
+				default_morale = 0.05
+			}
+			heavy_amphibious_artillery_tank_battalion = {
+				max_organisation = 3
+				defense = 0.15
+				default_morale = 0.05
+			}
+			heavy_tank_artillery_ss = {
+				max_organisation = 3
+				defense = 0.15
+				default_morale = 0.05
+			}
+			heavy_tank_amphibious_artillery_ss = {
+				max_organisation = 3
+				defense = 0.15
+				default_morale = 0.05
+			}
+			category_artillery = {
+				max_organisation = 3
+			}
+		}
+		urban_strongpoint_sieges = {
+			super_heavy_artillery_battalion = {
+				metropolis = {
+					attack = 0.1
+				}
+				urban_terrain = {
+					attack = 0.1
+				}
+				town = {
+					attack = 0.1
+				}
+			}
+			heavy_artillery_tank_battalion = {
+				metropolis = {
+					attack = 0.1
+				}
+				urban_terrain = {
+					attack = 0.1
+				}
+				town = {
+					attack = 0.1
+				}
+			}
+			heavy_amphibious_artillery_tank_battalion = {
+				metropolis = {
+					attack = 0.1
+				}
+				urban_terrain = {
+					attack = 0.1
+				}
+				town = {
+					attack = 0.1
+				}
+			}
+			heavy_tank_artillery_ss = {
+				metropolis = {
+					attack = 0.1
+				}
+				urban_terrain = {
+					attack = 0.1
+				}
+				town = {
+					attack = 0.1
+				}
+			}
+			heavy_tank_amphibious_artillery_ss = {
+				metropolis = {
+					attack = 0.1
+				}
+				urban_terrain = {
+					attack = 0.1
+				}
+				town = {
+					attack = 0.1
+				}
+			}
+			category_artillery = {
+				max_organisation = 3
+			}
+		}
+		mobile_artillery_command = {
+			heavy_artillery_tank_battalion = {
+				maximum_speed = 0.15
+				defense = 0.05
+			}
+			heavy_amphibious_artillery_tank_battalion = {
+				maximum_speed = 0.15
+				defense = 0.05
+			}
+			heavy_tank_artillery_ss = {
+				maximum_speed = 0.15
+				defense = 0.05
+			}
+			heavy_tank_amphibious_artillery_ss = {
+				maximum_speed = 0.15
+				defense = 0.05
+			}
+			railway_gun_bombardment_factor = 0.15
+			category_artillery = {
+				max_organisation = 3
+			}
+		}
+	}
+}
+
+field_engineering = {
+	track = combat_support
+	name = SUBDOCTRINE_FIELD_ENGINEERING
+	description = SUBDOCTRINE_FIELD_ENGINEERING_DESC
+	icon = GFX_doctrine_field_engineering_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	# EFFECTS
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = field_engineering_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = FIELD_ENGINEERING_MASTERY_GAIN
+				sub_doctrine = field_engineering
+			}
+			set_country_flag = {
+				flag = field_engineering_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+
+	category_assault_engineers_company = {
+		river = {
+			attack = 0.05
+			movement = 0.05
+		}
+	}
+	category_support_company = {
+		soft_attack = 0.05
+	}
+	category_armor_support_company = {
+		soft_attack = 0.05
+	}
+	category_mechanised_support_company = {
+		soft_attack = 0.05
+	}
+	category_amtrac_support_company = {
+		soft_attack = 0.05
+	}
+	category_helicopter_support_company = {
+		soft_attack = 0.05
+	}
+	category_amphibious_armor_support_company = {
+		soft_attack = 0.05
+	}
+	category_miscellaneous_support_company = {
+		soft_attack = 0.05
+	}
+
+	rewards = {
+		rapid_fire_lane_clearance = {
+			dig_in_speed_factor = 0.05
+			category_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_armor_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_mechanised_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_amtrac_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_helicopter_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_amphibious_armor_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+			category_miscellaneous_support_company = {
+				max_organisation = 2
+				soft_attack = 0.05
+			}
+		}
+		sapper_fieldcraft = {
+			dig_in_speed_factor = 0.05
+			max_dig_in = 0.5
+			category_support_company = {
+				defense = 0.03
+			}
+			category_armor_support_company = {
+				defense = 0.03
+			}
+			category_mechanised_support_company = {
+				defense = 0.03
+			}
+			category_amtrac_support_company = {
+				defense = 0.03
+			}
+			category_helicopter_support_company = {
+				defense = 0.03
+			}
+			category_amphibious_armor_support_company = {
+				defense = 0.03
+			}
+			category_miscellaneous_support_company = {
+				defense = 0.03
+			}
+		}
+		engineerdug_gun_emplacements = {
+			category_recon_company = {
+				recon = 1
+			}
+			armored_car_recon_support = {
+				max_organisation = 4
+			}
+			light_tank_recon_support = {
+				max_organisation = 4
+			}
+			light_tank_amphibious_recon_support = {
+				max_organisation = 4
+			}
+		}
+		smoke_projector_training = {
+			category_field_hospital_company = {
+				casualty_trickleback = 0.03
+				experience_loss_factor = -0.03
+			}
+		}
+		charge_and_flame = {
+			category_assault_engineers_company = {
+				river = {
+					attack = 0.15
+					movement = 0.05
+				}
+			}
+		}
+	}
+}
+
+self_propelled_support = {
+	track = combat_support
+	name = SUBDOCTRINE_SELF_PROPELLED_SUPPORT
+	description = SUBDOCTRINE_SELF_PROPELLED_SUPPORT_DESC
+	icon = GFX_doctrine_self_propelled_support_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	ai_will_do = { base = 0 }
+
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = self_propelled_support_doctrine_check
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = SELF_PROPELLED_SUPPORT_MASTERY_GAIN
+				sub_doctrine = self_propelled_support
+			}
+			set_country_flag = {
+				flag = self_propelled_support_doctrine_check
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_doctrine_check
+				}
+				set_technology = { all_terrain_arty_1 = 0 popup = no }
+				set_technology = { all_terrain_arty_2 = 0 popup = no }
+				set_technology = { all_terrain_arty_3 = 0 popup = no }
+				set_technology = { all_terrain_arty_4 = 0 popup = no }
+				set_technology = { all_terrain_arty_5 = 0 popup = no }
+				set_technology = { all_terrain_arty_6 = 0 popup = no }
+				clr_country_flag = pack_artillery_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = fire_concentration_doctrine_check
+				}
+				set_technology = { fire_concentration = 0 popup = no }
+				clr_country_flag = fire_concentration_doctrine_check
+			}
+			if = {
+				limit = {
+					has_country_flag = pack_artillery_general_check
+				}
+				every_army_leader = {
+					limit = { has_character_flag = pack_artillery_general }
+					remove_unit_leader_trait = adaptable
+					clr_character_flag = pack_artillery_general
+				}
+				clr_country_flag = pack_artillery_general_check
+			}
+		}
+	}
+
+	category_armor_artillery = {
+		defense = 0.05
+	}
+	category_amphibious_armor_artillery = {
+		defense = 0.05
+	}
+
+	category_armor_anti_air = {
+		air_attack = 0.05
+	}
+	category_amphibious_armor_anti_air = {
+		air_attack = 0.05
+	}
+
+	rewards = {
+		committed_operational_units = {
+			category_armor_artillery = {
+				max_organisation = 5
+				hard_attack = -0.1
+			}
+			category_amphibious_armor_artillery = {
+				max_organisation = 5
+				hard_attack = -0.1
+			}
+		}
+
+		armored_fire_support_sections = {
+			category_armor_artillery = {
+				defense = 0.05
+			}
+			category_amphibious_armor_artillery = {
+				defense = 0.05
+			}
+			light_tank_recon_support = {
+				battalion_mult = {
+					category = category_armor_artillery
+					soft_attack = 0.05
+				}
+			}
+			light_tank_amphibious_recon_support = {
+				battalion_mult = {
+					category = category_amphibious_armor_artillery
+					soft_attack = 0.05
+				}
+			}
+		}
+
+		independent_counterattacks = {
+			category_armor_artillery = {
+				soft_attack = 0.04
+				breakthrough = -0.05
+			}
+			category_amphibious_armor_artillery = {
+				soft_attack = 0.04
+				breakthrough = -0.05
+			}
+		}
+
+		assault_gun_coordination = {
+			category_armor_anti_air = {
+				air_attack = 0.05
+			}
+			category_amphibious_armor_anti_air = {
+				air_attack = 0.05
+			}
+			light_tank_recon_support = {
+				battalion_mult = {
+					category = category_armor_artillery
+					defense = 0.05
+				}
+			}
+			light_tank_amphibious_recon_support = {
+				battalion_mult = {
+					category = category_amphibious_armor_artillery
+					defense = 0.05
+				}
+			}
+		}
+
+		selfsufficient_battalion = {
+			category_armor_artillery = {
+				hard_attack = -0.05
+			}
+			category_amphibious_armor_artillery = {
+				hard_attack = -0.05
+			}
+			category_armor_anti_air = {
+				air_attack = 0.05
+				ap_attack = 0.05
+			}
+			category_amphibious_armor_anti_air = {
+				air_attack = 0.05
+				ap_attack = 0.05
+			}
+		}
+	}
+}

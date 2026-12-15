@@ -1,0 +1,894 @@
+armored_breakthrough = {
+	track = armor
+	name = SUBDOCTRINE_ARMORED_BREAKTHROUGH
+	description = SUBDOCTRINE_ARMORED_BREAKTHROUGH_DESC
+	icon = GFX_doctrine_armored_spearhead_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = armored_breakthrough_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = ARMORED_BREAKTHROUGH_MASTERY_GAIN
+				sub_doctrine = armored_breakthrough
+			}
+			set_country_flag = {
+				flag = armored_breakthrough_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armor = {
+		breakthrough = 0.04
+		hard_attack = 0.03
+	}
+
+	enable_tactic = tactic_backhand_blow
+
+	rewards = {
+		armored_force_concentration = {
+			category_armor = {
+				default_morale = 0.05
+				soft_attack = 0.02
+			}
+		}
+
+		breakthrough_exploitation = {
+			category_armor = {
+				breakthrough = 0.04
+			}
+		}
+
+		mobile_armored_reserves = {
+			category_armor = {
+				max_organisation = 3
+			}
+		}
+
+		armored_reconnaissance = {
+			category_armor = {
+				max_organisation = 2
+				breakthrough = 0.03
+			}
+		}
+
+		armored_assault_detachments = {
+			signal_company_support = {
+				initiative = 0.05
+			}
+			armored_signal_company_support = {
+				initiative = 0.05
+			}
+			category_armor = {
+				breakthrough = 0.03
+				soft_attack = 0.02
+			}
+		}
+	}
+}
+
+armored_standardization = {
+	track = armor
+	name = SUBDOCTRINE_ARMORED_STANDARDIZATION
+	description = SUBDOCTRINE_ARMORED_STANDARDIZATION_DESC
+	icon = GFX_doctrine_mobile_recon_assault_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = armored_standardization_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = ARMORED_STANDARDIZATION_MASTERY_GAIN
+				sub_doctrine = armored_standardization
+			}
+			set_country_flag = {
+				flag = armored_standardization_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		set_country_flag = armored_standardization_doctrine_check
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armor = {
+		soft_attack = 0.04
+		hard_attack = 0.04
+	}
+
+	rewards = {
+		standardized_tank_battalions = {
+			category_armor = {
+				breakthrough = 0.03
+			}
+			effect = {
+				custom_effect_tooltip = flexible_armored_battalions_equipment_req_tt
+				hidden_effect = {
+					set_technology = {
+						flexible_armored_battalions_equipment_req = 1
+						popup = no
+					}
+				}
+			}
+		}
+
+		unified_gunnery_training = {
+			category_armor = {
+				soft_attack = 0.02
+				hard_attack = 0.02
+				default_morale = 0.05
+			}
+		}
+
+		armored_repair_pools = {
+			category_armor = {
+				max_strength = 1
+				default_morale = 0.03
+			}
+		}
+
+		armored_scout_sections = {
+			category_armor = {
+				breakthrough = 0.03
+				default_morale = 0.05
+			}
+		}
+
+		standardized_assault_groups = {
+			category_armor = {
+				soft_attack = 0.04
+				hard_attack = 0.04
+				max_strength = 1
+			}
+		}
+	}
+}
+
+infantry_tank_support = {
+	track = armor
+	name = SUBDOCTRINE_INFANTRY_TANK_SUPPORT
+	description = SUBDOCTRINE_INFANTRY_TANK_SUPPORT_DESC
+	icon = GFX_doctrine_armored_infantry_support_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = infantry_tank_support_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = INFANTRY_TANK_SUPPORT_MASTERY_GAIN
+				sub_doctrine = infantry_tank_support
+			}
+			set_country_flag = {
+				flag = infantry_tank_support_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armor = {
+		default_morale = 0.1
+		hardness = 0.04
+		soft_attack = 0.02
+	}
+
+	enable_tactic = tactic_masterful_blitz
+
+	rewards = {
+		armored_reserve_groups = {
+			category_armor = {
+				armor_value = 0.02
+				fuel_consumption_factor = -0.03
+				hardness = 0.05
+				breakthrough = -0.05
+			}
+		}
+
+		infantry_tank_cohorts = {
+			category_armor = {
+				soft_attack = 0.04
+				fuel_consumption_factor = -0.03
+			}
+		}
+
+		armored_maintenance_drills = {
+			category_armor = {
+				armor_value = 0.02
+				fuel_consumption_factor = -0.03
+				hard_attack = 0.05
+			}
+			motorised_recon_support = {
+				battalion_mult = {
+					category = category_infantry
+					defense = 0.05
+					breakthrough = 0.05
+				}
+			}
+			armored_car_recon_support = {
+				battalion_mult = {
+					category = category_infantry
+					defense = 0.05
+					breakthrough = 0.05
+				}
+			}
+		}
+
+		fuel_allocation_protocols = {
+			category_armor = {
+				armor_value = 0.02
+				max_organisation = 5
+			}
+		}
+
+		mobile_armored_strongpoints = {
+			category_armor = {
+				armor_value = 0.02
+				breakthrough = -0.05
+				hardness = 0.05
+			}
+			light_tank_recon_support = {
+				battalion_mult = {
+					category = category_infantry
+					soft_attack = 0.05
+					hard_attack = 0.05
+				}
+			}
+			light_tank_amphibious_recon_support = {
+				battalion_mult = {
+					category = category_infantry
+					soft_attack = 0.05
+					hard_attack = 0.05
+				}
+			}
+		}
+	}
+}
+
+streamlined_deployment = {
+	track = armor
+	name = SUBDOCTRINE_STREAMLINED_DEPLOYMENT
+	description = SUBDOCTRINE_STREAMLINED_DEPLOYMENT_DESC
+	icon = GFX_doctrine_streamlined_deployment_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = streamlined_deployment_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = STREAMLINED_DEPLOYMENT_MASTERY_GAIN
+				sub_doctrine = streamlined_deployment
+			}
+			set_country_flag = {
+				flag = streamlined_deployment_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		set_country_flag = streamlined_deployment_doctrine_check
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+		}
+	}
+
+	category_armor = {
+		soft_attack = 0.02
+		hard_attack = 0.02
+	}
+
+	rewards = {
+		flexible_armored_battalions = {
+			category_armor = {
+				default_morale = 0.05
+				max_organisation = 2
+			}
+		}
+
+		mechanized_wave = {
+			motorised = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_marine = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_mountaineer = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_ranger = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_shocktrooper = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_sturmtruppe = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			motorised_red_guard = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_marine = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_mountaineer = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_ranger = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_shocktrooper = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_sturmtruppe = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_red_guard = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			mechanised_ss = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac_marine = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac_mountaineer = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac_ranger = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac_shocktrooper = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+			amtrac_sturmtruppe = { max_organisation = 2 default_morale = 0.1 breakthrough = -0.1 hardness = -0.05 max_strength = -0.1 }
+		}
+
+		tank_desant = {
+			category_armor = {
+				breakthrough = 0.03
+				max_organisation = 2
+				max_strength = -1
+			}
+			effect = {
+				custom_effect_tooltip = streamline_production_tank_tt
+				hidden_effect = {
+					set_technology = {
+						streamline_production_tank = 1
+						popup = no
+					}
+				}
+			}
+		}
+
+		full_front_deployment = {
+			training_time_factor = -0.05
+			category_armor = {
+				max_organisation = 2
+				default_morale = 0.1
+			}
+			enable_tactic = tactic_breakthrough
+		}
+
+		continuous_offensives = {
+			no_supply_grace = 8
+			category_armor = {
+				soft_attack = 0.04
+			}
+			mechanised = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_marine = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_mountaineer = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_ranger = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_shocktrooper = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_sturmtruppe = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_red_guard = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			mechanised_ss = { need = { mechanised_archetype = -5 } max_organisation = 3 breakthrough = 0.05 }
+			motorised = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_marine = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_mountaineer = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_ranger = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_shocktrooper = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_sturmtruppe = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			motorised_red_guard = { need = { motorised_archetype = -5 } max_organisation = 3 }
+			effect = {
+				custom_effect_tooltip = continuous_offensives_equipment_tt
+			}
+		}
+	}
+}
+
+tank_destroyer_force = {
+	track = armor
+	name = SUBDOCTRINE_TANK_DESTROYER_FORCE
+	description = SUBDOCTRINE_TANK_DESTROYER_FORCE_DESC
+	icon = GFX_doctrine_tank_destroyer_force_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = tank_destroyer_force_doctrine_check
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = TANK_DESTROYER_FORCE_MASTERY_GAIN
+				sub_doctrine = tank_destroyer_force
+			}
+			set_country_flag = {
+				flag = tank_destroyer_force_doctrine_check
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armor_destroyer = {
+		defense = 0.05
+		hard_attack = 0.05
+		ap_attack = 0.05
+	}
+	category_amphibious_armor_destroyer = {
+		defense = 0.05
+		hard_attack = 0.05
+		ap_attack = 0.05
+	}
+
+	category_armor_anti_air = {
+		air_attack = 0.05
+	}
+	category_amphibious_armor_anti_air = {
+		air_attack = 0.05
+	}
+
+	rewards = {
+		mobile_anti_tank = {
+			category_armor_destroyer = {
+				max_organisation = 3
+				soft_attack = -0.1
+				hard_attack = 0.05
+				ap_attack = 0.05
+				max_strength = 2
+			}
+			category_amphibious_armor_destroyer = {
+				max_organisation = 3
+				soft_attack = -0.1
+				hard_attack = 0.05
+				ap_attack = 0.05
+				max_strength = 2
+			}
+		}
+
+		committed_operational_units = {
+			category_armor_destroyer = {
+				max_organisation = 3
+				default_morale = 0.05
+			}
+			category_amphibious_armor_destroyer = {
+				max_organisation = 3
+				default_morale = 0.05
+			}
+			category_armor_battalion = {
+				hard_attack = 0.04
+			}
+			category_amphibious_armor_battalion = {
+				hard_attack = 0.04
+			}
+		}
+
+		redeployment_priority = {
+			category_armor_anti_air = {
+				air_attack = 0.05
+				ap_attack = 0.05
+				initiative = 0.02
+			}
+			category_amphibious_armor_anti_air = {
+				air_attack = 0.05
+				ap_attack = 0.05
+				initiative = 0.02
+			}
+		}
+
+		independent_counterattacks = {
+			category_armor_destroyer = {
+				max_organisation = 3
+				initiative = 0.02
+				hard_attack = 0.08
+			}
+			category_amphibious_armor_destroyer = {
+				max_organisation = 3
+				initiative = 0.02
+				hard_attack = 0.08
+			}
+		}
+
+		selfsufficient_battalion = {
+			category_armor_destroyer = {
+				max_organisation = 3
+				soft_attack = -0.1
+				ap_attack = 0.05
+				breakthrough = 0.1
+			}
+			category_amphibious_armor_destroyer = {
+				max_organisation = 3
+				soft_attack = -0.1
+				ap_attack = 0.05
+				breakthrough = 0.1
+			}
+			category_armor_anti_air = {
+				air_attack = 0.05
+				hard_attack = 0.05
+				ap_attack = 0.05
+				breakthrough = 0.1
+			}
+			category_amphibious_armor_anti_air = {
+				air_attack = 0.05
+				hard_attack = 0.05
+				ap_attack = 0.05
+				breakthrough = 0.1
+			}
+		}
+	}
+}
+
+assault_gun_warfare = {
+	track = armor
+	name = SUBDOCTRINE_ASSAULT_GUN_WARFARE
+	description = SUBDOCTRINE_ASSAULT_GUN_WARFARE_DESC
+	icon = GFX_doctrine_shock_and_awe_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	effect = {
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = assault_gun_warfare_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = ASSAULT_GUN_WARFARE_MASTERY_GAIN
+				sub_doctrine = assault_gun_warfare
+			}
+			set_country_flag = {
+				flag = assault_gun_warfare_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armor_artillery = {
+		soft_attack = 0.05
+		hard_attack = -0.1
+	}
+	category_amphibious_armor_artillery = {
+		soft_attack = 0.05
+		hard_attack = -0.1
+	}
+
+	rewards = {
+		direct_fire_training = {
+			category_armor_artillery = {
+				soft_attack = 0.04
+				max_organisation = 2
+			}
+			category_amphibious_armor_artillery = {
+				soft_attack = 0.04
+				max_organisation = 2
+			}
+		}
+		infantry_liaison = {
+			category_armor_artillery = {
+				breakthrough = 0.05
+				default_morale = 0.05
+			}
+			category_amphibious_armor_artillery = {
+				breakthrough = 0.05
+				default_morale = 0.05
+			}
+		}
+		forward_repair_sections = {
+			category_armor_artillery = {
+				reliability = 0.05
+				supply_consumption = -0.05
+			}
+			category_amphibious_armor_artillery = {
+				reliability = 0.05
+				supply_consumption = -0.05
+			}
+		}
+		strongpoint_reduction = {
+			light_artillery_tank_battalion = {
+				town = {
+					attack = 0.05
+				}
+			}
+			light_amphibious_artillery_tank_battalion = {
+				town = {
+					attack = 0.05
+				}
+			}
+			medium_artillery_tank_battalion = {
+				urban_terrain = {
+					attack = 0.05
+				}
+			}
+			medium_amphibious_artillery_tank_battalion = {
+				urban_terrain = {
+					attack = 0.05
+				}
+			}
+			heavy_artillery_tank_battalion = {
+				metropolis = {
+					attack = 0.05
+				}
+			}
+			heavy_amphibious_artillery_tank_battalion = {
+				metropolis = {
+					attack = 0.05
+				}
+			}
+			heavy_tank_artillery_ss = {
+				metropolis = {
+					attack = 0.05
+				}
+			}
+			heavy_tank_amphibious_artillery_ss = {
+				metropolis = {
+					attack = 0.05
+				}
+			}
+			category_armor_artillery = {
+				soft_attack = 0.04
+				hard_attack = -0.05
+			}
+			category_amphibious_armor_artillery = {
+				soft_attack = 0.04
+				hard_attack = -0.05
+			}
+		}
+		assault_gun_battlegroups = {
+			category_armor_artillery = {
+				fort = {
+					attack = 0.05
+				}
+				soft_attack = 0.06
+				breakthrough = 0.06
+				max_organisation = 4
+			}
+			category_amphibious_armor_artillery = {
+				fort = {
+					attack = 0.05
+				}
+				soft_attack = 0.06
+				breakthrough = 0.06
+				max_organisation = 4
+			}
+		}
+	}
+}
+
+armored_car_warfare = {
+	track = armor
+	name = SUBDOCTRINE_ARMORED_CAR_WARFARE
+	description = SUBDOCTRINE_ARMORED_CAR_WARFARE_DESC
+	icon = GFX_doctrine_armored_cavalry_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	ai_will_do = { base = 0 }
+
+	effect = {
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = armored_car_warfare_doctrine_selected
+				}
+			}
+			add_daily_mastery = {
+				amount = 0.4
+				days = 1250
+				name = ARMORED_CAR_WARFARE_MASTERY_GAIN
+				sub_doctrine = armored_car_warfare
+			}
+			set_country_flag = {
+				flag = armored_car_warfare_doctrine_selected
+				value = 1
+				days = 1250
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = armored_standardization_doctrine_check
+				}
+				set_technology = { flexible_armored_battalions_equipment_req = 0 popup = no }
+				clr_country_flag = armored_standardization_doctrine_check
+			}
+			else_if = {
+				limit = {
+					has_country_flag = streamlined_deployment_doctrine_check
+				}
+				set_technology = { streamline_production_tank = 0 popup = no }
+				clr_country_flag = streamlined_deployment_doctrine_check
+			}
+		}
+	}
+
+	category_armored_car = {
+		max_organisation = 2
+		default_morale = 0.05
+		soft_attack = 0.02
+		defense = 0.03
+		maximum_speed = -0.3
+	}
+
+	rewards = {
+		wheeled_patrol_routes = {
+			category_armored_car = {
+				max_organisation = 4
+				defense = 0.05
+			}
+			armored_car_recon_support = {
+				defense = 0.05
+			}
+		}
+		forward_screening = {
+			category_armored_car = {
+				defense = 0.08
+				default_morale = 0.05
+			}
+			armored_car_recon_support = {
+				defense = 0.08
+			}
+			armored_car_anti_air_battalion = {
+				air_attack = 0.05
+			}
+		}
+		open_terrain_tactics = {
+			category_armored_car = {
+				plains = {
+					attack = 0.05
+					defence = 0.05
+				}
+				desert = {
+					attack = 0.05
+					defence = 0.05
+				}
+			}
+			armored_car_recon_support = {
+				plains = {
+					defence = 0.02
+				}
+				desert = {
+					defence = 0.02
+				}
+			}
+		}
+		raiding_detachments = {
+			category_armored_car = {
+				soft_attack = 0.05
+				hard_attack = 0.05
+				breakthrough = 0.05
+			}
+			armored_car_recon_support = {
+				defense = 0.05
+			}
+		}
+		mechanized_cavalry_groups = {
+			category_armored_car = {
+				max_organisation = 2
+				hard_attack = 0.08
+				breakthrough = 0.03
+				defense = 0.05
+				default_morale = 0.05
+			}
+			mechanised = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_marine = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_mountaineer = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_ranger = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_shocktrooper = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_sturmtruppe = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_red_guard = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			mechanised_ss = { max_organisation = 2 defense = 0.05 breakthrough = 0.03 }
+			armored_car_anti_air_battalion = {
+				air_attack = 0.05
+			}
+		}
+	}
+}
