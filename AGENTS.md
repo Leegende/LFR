@@ -1,21 +1,43 @@
-# Projekt-Regeln: LFR HOI4 Germany Total Overhaul & Total-War Infantry
+# LFR HOI4 – Projekt- & KI-Leitregeln
 
-## Verbindliche Rahmenbedingungen
-- **Engine & Isolation**: HOI4 `1.20.*` Total-Conversion-Map-Mod (**LFR**); `descriptor.mod` nutzt vollständige `replace_path`-Isolation (18-Tag-Europa-Karte: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPR`, `SWE`, `UAC`, `YUG`).
-- **Sprache & Lokalisierung**: Alle UI-Texte, Fokusse, Techs, Events, Decisions, Missionen, Ideas, Dynamic Modifiers, Balance of Power und Tooltips müssen vollständig sowohl in `localisation/english/` (`l_english:`) als auch in `localisation/german/` (`l_german:`) gepflegt werden (**UTF-8 mit BOM**). Keine rohen Keys im Spiel.
-- **KEINE NEUEN GRAFIKEN**: Erstelle niemals neue `.dds`-, `.png`- oder `.tga`-Dateien und keine `spriteType`-Definitionen auf nicht existierende Bildpfade. Verwende ausschließlich verifizierte `spriteType`-Namen aus Vanilla `interface/*.gfx` oder bestehenden LFR-`interface/*.gfx`-Dateien.
-- **Keine Abkürzungen / Platzhalter**: Schreibe jede Datei vollständig aus. Verwende niemals `...`, `# TODO` oder verkürzte Auslassungen in HOI4-Skripten.
-- **Vanilla- & LFR-Abgleich vor Benutzung**: Jeder Modifikator, jede Subunit (`common/units/*.txt`, z. B. `infantry_battalion`, `motorised`, `mechanised`, `sturmtruppe_battalion`), jede Unit-Category (`common/unit_tags/00_categories.txt`), jeder Terrain-Key (`common/terrain/00_terrain.txt`: `town`, `metropolis`, `urban_terrain`, `forest`, `hills`, `mountain`, `plains`, `jungle`, `marsh`, `desert`, `deep_desert`, `desert_mountain`, `safari`, `safari_desert` + `amphibious`/`river`) und jedes Sprite muss vor Verwendung verifiziert werden. Niemals Modifikatoren oder Vanilla-Namen aus dem Gedächtnis raten, da HOI4 ungültige Modifikatoren in Tech- und Subunit-Blöcken lautlos verwirft.
-- **Aktive Zieldateien & keine Restkopien**: Niemals `*_fixed`, `*_backup` oder `*_new` im Repo belassen; Änderungen gehen direkt in die aktiven Dateien.
-- **Git- & Parallel-Session-Sicherheit**: Niemals fremde/parallele lokale Änderungen (`LFR_SOV*`, `history/states/*`, `common/buildings/*`, `gfx/*`, `divisiondesignerview.gui` usw.) verändern, stagen oder zurücksetzen. Niemals `git add .` oder `git add -A` ausführen — immer nur explizit selbst geänderte/erstellte Dateien committen und nach `origin main` pushen (niemals `--force`).
+## 1. Projekt-Kontext & Feste Pfade (nicht neu suchen)
+- **Projekt**: HOI4 `1.20.*` Total-Conversion-Map-Mod **LFR** (`replace_path`-Isolation, reine Europa-Karte).
+- **18 Spiel-Tags**: `BUL`, `CAN`, `DMZ`, `ENG`, `FIN`, `FRA`, `GER`, `GRE`, `HUN`, `IRE`, `ITA`, `POL`, `ROM`, `SOV`, `SPR`, `SWE`, `UAC`, `YUG`.
+- **Kartenumfang**: `17.122` Provinzen, `578` States, `112` Strategic Regions (`4096×3072`).
+- **Feste Pfade**:
+  - Mod-Root: `C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/mod/LFR`
+  - Vanilla HOI4: `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV`
+  - Error-Log: `C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`
+  - Steam Workshop (`C:/Program Files (x86)/Steam/steamapps/workshop/content/394360/`): `3765324616` (BFFU 2), `3819328016` (Total War Mod Patch), `2559317737` (TFB), `3703391598` (Italian TFB Addon), `3851402598` (Map Immersion Overhaul)
+  - Lokale Referenz-Mods (`E:/Paradox Interactive/Hearts of Iron IV/mod/`): `BFFU-DEV`, `Florian-Friends-United-FFU`, `Leegende-Micro-Mod`
+  - Repo-Tools: `.agents/scripts/lfr_quick_check.py`, `scripts/validate_hoi4.py`, `tools/sync_terrain_bmp.py` (`Terrain_Sync_Tool.bat`)
 
-## Pfade (Verifiziert)
-- **Mod-Root**: `.` (`C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/mod/LFR`)
-- **Vanilla HOI4 Basis**: `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV`
-- **HOI4 Logs**: `C:/Users/leegende/Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`
-- **Referenz-Mods (Workshop / Lokal)**: Siehe `CLAUDE.md` (`3765324616` BFFU 2, `3819328016` Total War Mod Patch, `2559317737` TFB, `BFFU-DEV`, `Florian-Friends-United-FFU`, `Leegende-Micro-Mod`).
+## 2. Verbindliche Regeln (ohne Ausnahme)
+- **Aktive Dateien direkt bearbeiten**: Niemals `*_fixed`, `*_backup` oder `*_new` im Repo belassen.
+- **Keine neuen Grafiken ohne Auftrag**: Keine neuen `.dds`/`.png`/`.tga` erstellen, sofern nicht explizit verlangt; Sprites vorab per `lfr_quick_check.py --find-sprite` prüfen.
+- **Verifiziertes Vokabular**: Modifikatoren, Subunits (`common/units/*.txt`), Categories (`common/unit_tags/00_categories.txt`) und Terrains (`common/terrain/00_terrain.txt`) vor Verwendung per `lfr_quick_check.py --check-mod` verifizieren — niemals raten (ungültige Keys verwirft HOI4 lautlos).
+- **Lokalisierung (UTF-8 mit BOM)**: Keine rohen Keys; `localisation/english/` immer vollständig pflegen und `localisation/german/` synchron halten, sofern gepflegt/angefordert. Keine Vanilla-Key-Kollisionen (sonst `replace/`).
+- **Keine Platzhalter**: Niemals `...`, `# TODO` oder Auslassungen in HOI4-Skripten.
+- **Git- & Parallel-Session-Sicherheit**: Der Nutzer editiert teils parallel (`LFR_SOV*`, `history/states/*`, `map/*`, `gfx/*`, `LFR_3d_world_events*`). Niemals fremde Änderungen überschreiben, stagen oder zurücksetzen. Niemals `git add .`/`-A` oder `git push --force`. Nach verifizierten eigenen Änderungen explizit nur eigene Dateien committen und nach `origin main` pushen.
+- **Windows PowerShell 5.1**: Kein `&&`/`||` (nutze `;`), keine POSIX-Flags (`grep`, `head -n`, `rm -rf`).
 
-## Autonomer Arbeitsmodus
-- Arbeite alle Punkte in `TASKS.md` streng der Reihe nach ab.
-- Nutze unter Windows PowerShell 5.1 niemals `&&`/`||` oder POSIX-Flags (`grep`, `head -n`, `rm -rf`).
-- Beende den Lauf erst, wenn alle Aufgaben in `TASKS.md` abgehakt (`[x]`) sind, `python scripts/validate_hoi4.py --check-log` mit Exit-Code `0` durchläuft und alle bekannten UI-, Tech-, Fokus- und Lokalisierungs-Bugs aus `SPECS/GER_OVERHAUL_SPEC.md` behoben sind.
+## 3. Effiziente KI-Arbeitsweise (Token- & Kontext-Disziplin)
+1. **Skill-First (Progressive Disclosure)**: Vor Arbeiten in einer Domäne zwingend zuerst die passende `SKILL.md` in `.agents/skills/` lesen.
+2. **Große Dateien nie komplett einlesen**: `map/buildings.txt`, `map/definition.csv`, `interface/countrytechtreeview.gui`, `common/technologies/*.txt` und `error.log` ausschließlich gezielt per Python oder `.agents/scripts/lfr_quick_check.py` auswerten.
+3. **Numerisch vor Visuell**: Koordinaten, UI-Bounds und Überlappungen zuerst rechnerisch in Python prüfen. Bilder nur bei Bedarf auf max. 1024 px JPEG skaliert und maximal einmal laden.
+4. **Operationen bündeln**: Analyse, Transformation und 0-Fehler-Validierung in kompakte Python-Läufe bündeln; kurze `stdout`-Zusammenfassungen ausgeben; `git log -n 5 --oneline` statt langer Logs.
+5. **Gezielte Delegation**:
+   - `research`-Subagent für breite Referenz-Mod- oder Codebase-Analysen über viele Dateien.
+   - `run_workflow` für Multi-Nation-/Multi-Datei-Fan-Outs (z. B. über alle 18 Tags).
+   - Direkte Bearbeitung für fokussierte Einzelmodule.
+
+## 4. Skill-Routing (`.agents/skills/`)
+| Aufgabe / Domäne | Skill | Wann laden |
+| :--- | :--- | :--- |
+| Validierung & `error.log`-Triage | `hoi4-overhaul-loop` | Nach jeder Code-, Tech-, Fokus-, UI- oder Loc-Änderung |
+| Fokusse, Länder, BoP, Balance | `lfr-focus-and-country` | Fokusbaum, Decisions, Events, Ideas, Charaktere, BFFU-Balance |
+| Tech-Trees, Subunits, Module | `lfr-tech-and-units` | `common/technologies/`, `common/units/`, Small-Techs, Modellnamen |
+| Karte, Provinzen, Häfen, Flüsse | `lfr-map-and-buildings` | `map/*`, `history/states/`, `buildings.txt`, `rivers.bmp`, `terrain.bmp` |
+| UI (`.gui`), `bgfx`, 3D & Sprites | `lfr-ui-3d-and-gfx` | `interface/*.gui`/`.gfx`, `ambient_object.txt`, `.mesh`, `bgfx`-Fehler |
+| Lokalisierung & EN/DE-Sync | `lfr-localisation` | `localisation/**/*.yml`, UTF-8 BOM, Key-Parität, `replace/` |
+| Sicherer Commit & Push | `lfr-git-safe-ship` | Abschluss jedes geprüften Arbeitspakets |

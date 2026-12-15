@@ -1,0 +1,39 @@
+{
+  "lfr-safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/pre_tool_safety.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "lfr-post-edit-lint": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/post_edit_lint.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "lfr-session-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python hooks/session_start.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
