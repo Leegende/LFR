@@ -12,3 +12,8 @@ NDefines.NDiplomacy.OPINION_FOR_DEMO_FROM_WT_GENERATION = 0.0
 NDefines.NDiplomacy.EMBARGO_COST = 6000
 NDefines.NDiplomacy.REVOKE_EMBARGO_COST = 6000
 NDefines.NDiplomacy.EMBARGO_THREAT_THRESHOLD = 0
+
+-- Disable naval blockade completely (defense-in-depth alongside scripted triggers)
+NDefines.NDiplomacy.NAVAL_BLOCKADE_BASE_COST = 9999
+NDefines.NDiplomacy.NAVAL_BLOCKADE_THREAT_THRESHOLD = 100
+NDefines.NAI.DIPLOMATIC_ACTION_NAVAL_BLOCKADE_BASE_SCORE = -9999
