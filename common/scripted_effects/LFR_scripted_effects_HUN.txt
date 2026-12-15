@@ -268,8 +268,21 @@ hun_desk_trigger_staff_surge = {
 
 ###########################################################################
 # LFR Elite Focus Tank Variants (NSB Tank Designer - HUN Armor Tree)
+# Variants are granted only once the corresponding chassis tech is unlocked;
+# otherwise a pending flag is set and fulfilled via on_research_complete.
 ###########################################################################
 lfr_hun_spawn_turan2_variant = {
+	if = {
+		limit = { has_tech = hun_medium_tank_41m_turan_2_chassis_technology }
+		lfr_hun_grant_turan2_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_hun_turan2_elite
+		custom_effect_tooltip = lfr_pending_hun_turan2_elite_tt
+	}
+}
+
+lfr_hun_grant_turan2_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_hun_turan2_elite } }
 		set_country_flag = lfr_var_hun_turan2_elite
@@ -301,6 +314,17 @@ lfr_hun_spawn_turan2_variant = {
 
 lfr_hun_spawn_zrinyi_variant = {
 	if = {
+		limit = { has_tech = hun_heavy_tank_zrinyi_chassis_technology }
+		lfr_hun_grant_zrinyi_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_hun_zrinyi_elite
+		custom_effect_tooltip = lfr_pending_hun_zrinyi_elite_tt
+	}
+}
+
+lfr_hun_grant_zrinyi_variant = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_hun_zrinyi_elite } }
 		set_country_flag = lfr_var_hun_zrinyi_elite
 		create_equipment_variant = {
@@ -330,6 +354,17 @@ lfr_hun_spawn_zrinyi_variant = {
 }
 
 lfr_hun_spawn_tas_rocket_variant = {
+	if = {
+		limit = { has_tech = hun_medium_tank_44m_chassis_technology }
+		lfr_hun_grant_tas_rocket_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_hun_tas_rocket
+		custom_effect_tooltip = lfr_pending_hun_tas_rocket_tt
+	}
+}
+
+lfr_hun_grant_tas_rocket_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_hun_tas_rocket } }
 		set_country_flag = lfr_var_hun_tas_rocket
@@ -361,6 +396,17 @@ lfr_hun_spawn_tas_rocket_variant = {
 }
 
 lfr_hun_spawn_tiger_honved_variant = {
+	if = {
+		limit = { has_tech = hun_heavy_tank_tiger_1_chassis_technology }
+		lfr_hun_grant_tiger_honved_variant = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_hun_tiger_honved
+		custom_effect_tooltip = lfr_pending_hun_tiger_honved_tt
+	}
+}
+
+lfr_hun_grant_tiger_honved_variant = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_hun_tiger_honved } }
 		set_country_flag = lfr_var_hun_tiger_honved

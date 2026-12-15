@@ -345,7 +345,7 @@ spr_spawn_civil_war_army_effect = {
 		}
 		if = {
 			limit = { controls_state = 13 }
-			13 = {
+			capital_scope = {
 				create_unit = { division = "name = \"Guarnición de Baleares\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
 			}
 		}
@@ -426,8 +426,19 @@ spr_spawn_spd_defenders_effect = {
 	}
 }
 
-### Elite Spanish Tank Variant Spawners (allow_without_tech = yes, strict slot compliance & Rocket Rails!)
+### Elite Spanish Tank Variant Spawners (gated on chassis tech; pending flag fulfilled via on_research_complete)
 spr_spawn_verdeja_1_variant_effect = {
+	if = {
+		limit = { has_tech = spr_light_tank_verdeja_1_chassis_technology }
+		spr_grant_verdeja_1_variant_effect = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_verdeja_1_explorador
+		custom_effect_tooltip = lfr_pending_spr_verdeja_1_explorador_tt
+	}
+}
+
+spr_grant_verdeja_1_variant_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_verdeja_1_explorador } }
 		set_country_flag = lfr_var_spr_verdeja_1_explorador
@@ -459,6 +470,17 @@ spr_spawn_verdeja_1_variant_effect = {
 
 spr_spawn_verdeja_2_variant_effect = {
 	if = {
+		limit = { has_tech = spr_medium_tank_verdeja_2_chassis_technology }
+		spr_grant_verdeja_2_variant_effect = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_verdeja_2_caudillo
+		custom_effect_tooltip = lfr_pending_spr_verdeja_2_caudillo_tt
+	}
+}
+
+spr_grant_verdeja_2_variant_effect = {
+	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_verdeja_2_caudillo } }
 		set_country_flag = lfr_var_spr_verdeja_2_caudillo
 		create_equipment_variant = {
@@ -488,6 +510,17 @@ spr_spawn_verdeja_2_variant_effect = {
 }
 
 spr_spawn_panther_iberia_variant_effect = {
+	if = {
+		limit = { has_tech = spr_medium_tank_panzer_5_ausf_a_chassis_technology }
+		spr_grant_panther_iberia_variant_effect = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_pantera_iberica
+		custom_effect_tooltip = lfr_pending_spr_pantera_iberica_tt
+	}
+}
+
+spr_grant_panther_iberia_variant_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_pantera_iberica } }
 		set_country_flag = lfr_var_spr_pantera_iberica
@@ -519,6 +552,17 @@ spr_spawn_panther_iberia_variant_effect = {
 }
 
 spr_spawn_tiger_alcazar_variant_effect = {
+	if = {
+		limit = { has_tech = spr_heavy_tank_tiger_1_chassis_technology }
+		spr_grant_tiger_alcazar_variant_effect = yes
+	}
+	else = {
+		set_country_flag = lfr_pending_spr_tigre_alcazar
+		custom_effect_tooltip = lfr_pending_spr_tigre_alcazar_tt
+	}
+}
+
+spr_grant_tiger_alcazar_variant_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = lfr_var_spr_tigre_alcazar } }
 		set_country_flag = lfr_var_spr_tigre_alcazar
