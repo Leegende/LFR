@@ -1,0 +1,572 @@
+@SOV_GKO_SLOT_POS_Y = 290
+@SOV_GKO_SLOT_WIDTH = 136
+@SOV_GKO_SLOT_HEIGHT = 120
+@SOV_GKO_TEXT_POS_X = -65
+@SOV_GKO_TEXT_POS_Y = 25
+@SOV_GKO_FRAME_POS_Y = -9
+@SOV_GKO_ROSTER_POS_Y = 492
+@SOV_GKO_ROSTER_ICON_Y = 8
+
+guiTypes = {
+
+	containerWindowType = {
+		name = "sov_gko_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 631 height = 583 }
+		clipping = no
+
+		background = {
+			name = "sov_gko_background"
+			quadTextureSprite = "GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		background = {
+			name = "sov_gko_spotlight"
+			position = { x = 23 y = 24 }
+			quadTextureSprite = "GFX_spotlight_overlay"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "sov_gko_title_name"
+			orientation = center_up
+			position = { x = -280 y = 18 }
+			font = "hoi_36header"
+			text = "SOV_gko_inlay_title_text"
+			format = center
+			maxWidth = 560
+		}
+
+		# Supreme Leader: Joseph Stalin (rectangular 156x210 scaled cleanly into gold/red frame)
+		containerWindowType = {
+			name = "sov_stalin_container"
+			orientation = center_up
+			position = { x = -100 y = 66 }
+			size = { width = 200 height = 161 }
+			clipping = no
+
+			containerWindowType = {
+				name = "sov_stalin_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 10 }
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				iconType = {
+					name = "sov_stalin_frame"
+					spriteType = "GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x = 0 y = -11 }
+					centerPosition = yes
+					context_aware_tooltip = SOV_gko_stalin_tooltip
+				}
+
+				iconType = {
+					name = "stalin_portrait"
+					spriteType = "GFX_sov_gko_portrait_stalin"
+					orientation = upper_left
+					position = { x = 7 y = 6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "sov_stalin_name_box"
+				spriteType = "GFX_fuhrer_name_ribbon"
+				orientation = center
+				position = { x = 0 y = 78 }
+				centerposition = yes
+				context_aware_tooltip = SOV_gko_stalin_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "sov_stalin_name"
+				orientation = center_down
+				position = { x = -76 y = -16 }
+				font = "hoi_20b"
+				context_aware_text = "SOV_gko_stalin_name_text"
+				format = center
+				maxWidth = 152
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_stalin_title_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x = 0 y = 101 }
+				centerposition = yes
+				context_aware_tooltip = SOV_gko_stalin_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "sov_stalin_title"
+				orientation = center_down
+				position = { x = -70 y = 9 }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSovStalinTitle]
+				format = center
+				maxWidth = 140
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		# Ascended Seat 1 (x = -278 .. -142)
+		containerWindowType = {
+			name = "sov_ascended_member_1_container"
+			orientation = center_up
+			position = { x = -278 y = @SOV_GKO_SLOT_POS_Y }
+			size = { width = @SOV_GKO_SLOT_WIDTH height = @SOV_GKO_SLOT_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "sov_ascended_member_1_portrait_container"
+				orientation = center_up
+				position = { x = -42 y = 0 }
+				size = { width = 84 height = 110 }
+				clipping = no
+
+				iconType = {
+					name = "sov_ascended_member_1_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @SOV_GKO_FRAME_POS_Y }
+					scale = 0.88
+					centerPosition = yes
+					context_aware_tooltip = [GetSovGkoMemberTooltip1]
+				}
+
+				iconType = {
+					name = "sov_ascended_member_1_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 8 y = 6 }
+					scale = 0.44
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "sov_ascended_member_1_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x = 0 y = 68 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip1]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_1_name"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = 0 }
+				font = "hoi_18mbs"
+				context_aware_text = "SOV_gko_member_1_name_text"
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_ascended_member_1_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x = 0 y = 98 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip1]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_1_trait"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = @SOV_GKO_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSovGkoMemberRole1]
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		# Ascended Seat 2 (x = -138 .. -2)
+		containerWindowType = {
+			name = "sov_ascended_member_2_container"
+			orientation = center_up
+			position = { x = -138 y = @SOV_GKO_SLOT_POS_Y }
+			size = { width = @SOV_GKO_SLOT_WIDTH height = @SOV_GKO_SLOT_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "sov_ascended_member_2_portrait_container"
+				orientation = center_up
+				position = { x = -42 y = 0 }
+				size = { width = 84 height = 110 }
+				clipping = no
+
+				iconType = {
+					name = "sov_ascended_member_2_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @SOV_GKO_FRAME_POS_Y }
+					scale = 0.88
+					centerPosition = yes
+					context_aware_tooltip = [GetSovGkoMemberTooltip2]
+				}
+
+				iconType = {
+					name = "sov_ascended_member_2_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 8 y = 6 }
+					scale = 0.44
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "sov_ascended_member_2_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x = 0 y = 68 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip2]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_2_name"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = 0 }
+				font = "hoi_18mbs"
+				context_aware_text = "SOV_gko_member_2_name_text"
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_ascended_member_2_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x = 0 y = 98 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip2]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_2_trait"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = @SOV_GKO_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSovGkoMemberRole2]
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		# Ascended Seat 3 (x = 2 .. 138)
+		containerWindowType = {
+			name = "sov_ascended_member_3_container"
+			orientation = center_up
+			position = { x = 2 y = @SOV_GKO_SLOT_POS_Y }
+			size = { width = @SOV_GKO_SLOT_WIDTH height = @SOV_GKO_SLOT_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "sov_ascended_member_3_portrait_container"
+				orientation = center_up
+				position = { x = -42 y = 0 }
+				size = { width = 84 height = 110 }
+				clipping = no
+
+				iconType = {
+					name = "sov_ascended_member_3_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @SOV_GKO_FRAME_POS_Y }
+					scale = 0.88
+					centerPosition = yes
+					context_aware_tooltip = [GetSovGkoMemberTooltip3]
+				}
+
+				iconType = {
+					name = "sov_ascended_member_3_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 8 y = 6 }
+					scale = 0.44
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "sov_ascended_member_3_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x = 0 y = 68 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip3]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_3_name"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = 0 }
+				font = "hoi_18mbs"
+				context_aware_text = "SOV_gko_member_3_name_text"
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_ascended_member_3_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x = 0 y = 98 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip3]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_3_trait"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = @SOV_GKO_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSovGkoMemberRole3]
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		# Ascended Seat 4 — Unlocked via Expand the GKO War Council (x = 142 .. 278)
+		containerWindowType = {
+			name = "sov_ascended_member_4_container"
+			orientation = center_up
+			position = { x = 142 y = @SOV_GKO_SLOT_POS_Y }
+			size = { width = @SOV_GKO_SLOT_WIDTH height = @SOV_GKO_SLOT_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "sov_ascended_member_4_portrait_container"
+				orientation = center_up
+				position = { x = -42 y = 0 }
+				size = { width = 84 height = 110 }
+				clipping = no
+
+				iconType = {
+					name = "sov_ascended_member_4_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @SOV_GKO_FRAME_POS_Y }
+					scale = 0.88
+					centerPosition = yes
+					context_aware_tooltip = [GetSovGkoMemberTooltip4]
+				}
+
+				iconType = {
+					name = "sov_ascended_member_4_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 8 y = 6 }
+					scale = 0.44
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "sov_ascended_member_4_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x = 0 y = 68 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip4]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_4_name"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = 0 }
+				font = "hoi_18mbs"
+				context_aware_text = "SOV_gko_member_4_name_text"
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_ascended_member_4_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x = 0 y = 98 }
+				scale = 0.90
+				centerposition = yes
+				context_aware_tooltip = [GetSovGkoMemberTooltip4]
+			}
+
+			instantTextBoxType = {
+				name = "sov_ascended_member_4_trait"
+				orientation = center_down
+				position = { x = @SOV_GKO_TEXT_POS_X y = @SOV_GKO_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSovGkoMemberRole4]
+				format = center
+				maxWidth = 130
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		# Bottom 7-Member Roster Bar (480x72; 7 icons of 65x67 @ scale 0.84 = 55x56, x=12..408 + dynamic status pips)
+		containerWindowType = {
+			name = "sov_gko_roster_container"
+			orientation = center_up
+			position = { x = -240 y = @SOV_GKO_ROSTER_POS_Y }
+			size = { width = 480 height = 72 }
+			clipping = no
+
+			background = {
+				name = "sov_gko_roster_bg"
+				quadTextureSprite = "GFX_tiled_plain_bg2"
+			}
+
+			iconType = {
+				name = "sov_gko_roster_zhukov_portrait"
+				spriteType = "GFX_sov_larp_ic_zhukov"
+				orientation = upper_left
+				position = { x = 12 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_zhukov_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_zhukov_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 50 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_rokossovsky_portrait"
+				spriteType = "GFX_sov_larp_ic_rokossovsky"
+				orientation = upper_left
+				position = { x = 78 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_rokossovsky_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_rokossovsky_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 116 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_vasilevsky_portrait"
+				spriteType = "GFX_sov_larp_ic_vasilevsky"
+				orientation = upper_left
+				position = { x = 144 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_vasilevsky_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_vasilevsky_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 182 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_konev_portrait"
+				spriteType = "GFX_sov_larp_ic_konev"
+				orientation = upper_left
+				position = { x = 210 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_konev_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_konev_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 248 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_chuikov_portrait"
+				spriteType = "GFX_sov_larp_ic_chuikov"
+				orientation = upper_left
+				position = { x = 276 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_chuikov_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_chuikov_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 314 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_beria_portrait"
+				spriteType = "GFX_sov_larp_ic_beria"
+				orientation = upper_left
+				position = { x = 342 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_beria_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_beria_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 380 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "sov_gko_roster_shaposhnikov_portrait"
+				spriteType = "GFX_sov_larp_ic_shaposhnikov"
+				orientation = upper_left
+				position = { x = 408 y = @SOV_GKO_ROSTER_ICON_Y }
+				scale = 0.84
+				context_aware_tooltip = SOV_gko_roster_shaposhnikov_tt
+			}
+			iconType = {
+				name = "sov_gko_roster_shaposhnikov_status"
+				spriteType = "GFX_blank_leader_portrait"
+				orientation = upper_left
+				position = { x = 446 y = 6 }
+				scale = 0.72
+				alwaystransparent = yes
+			}
+		}
+	}
+}

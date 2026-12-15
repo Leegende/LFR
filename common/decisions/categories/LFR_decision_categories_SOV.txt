@@ -92,3 +92,51 @@ sov_larp_gpw_category = {
 		}
 	}
 }
+
+sov_larp_stavka_directives_category = {
+	icon = sov_larp_gpw
+	priority = 23
+	visible_when_empty = yes
+	scripted_gui = SOV_stavka_directives_decision_ui
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		OR = {
+			has_completed_focus = sov_larp_convene_gko_stavka
+			has_completed_focus = sov_larp_great_patriotic_war
+			sov_larp_at_war_with_germany = yes
+		}
+	}
+}
+
+sov_larp_gosplan_quotas_category = {
+	icon = sov_larp_evacuation
+	priority = 18
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		OR = {
+			has_active_mission = sov_larp_mission_quota_civ
+			has_active_mission = sov_larp_mission_quota_mil
+			has_active_mission = sov_larp_mission_quota_autarky
+			has_active_mission = sov_larp_mission_quota_total_war
+		}
+	}
+}
+
+sov_larp_propaganda_category = {
+	icon = sov_larp_politburo
+	priority = 17
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		OR = {
+			has_completed_focus = sov_larp_cult_of_personality
+			has_completed_focus = sov_larp_pravda_agitprop
+			has_war = yes
+		}
+	}
+}

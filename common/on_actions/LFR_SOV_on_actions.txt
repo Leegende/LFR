@@ -117,4 +117,437 @@ on_actions = {
 			}
 		}
 	}
+
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = { has_completed_focus = sov_larp_convene_gko_stavka }
+
+				if = {
+					limit = { NOT = { check_variable = { sov_larp_gko_level_days = 90 } } }
+					set_variable = { sov_larp_gko_level_days = 90 }
+				}
+				if = {
+					limit = { NOT = { has_variable = sov_larp_gko_max_members } }
+					set_variable = { sov_larp_gko_max_members = 3 }
+				}
+				if = {
+					limit = { NOT = { has_variable = sov_larp_gko_remaining_days } }
+					set_variable = { sov_larp_gko_remaining_days = 0 }
+				}
+				if = {
+					limit = { NOT = { has_variable = sov_larp_ascended_member_4 } }
+					set_variable = { sov_larp_ascended_member_4 = 0 }
+				}
+
+				# Count appointed GKO/STAVKA members
+				set_variable = { sov_larp_gko_appointed = 0 }
+				if = { limit = { has_country_flag = sov_larp_zhukov_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_rokossovsky_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_vasilevsky_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_konev_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_chuikov_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_beria_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+				if = { limit = { has_country_flag = sov_larp_shaposhnikov_selected } add_to_variable = { sov_larp_gko_appointed = 1 } }
+
+				# Sync inlay window portrait slots when appointed count changes
+				if = {
+					limit = {
+						check_variable = { sov_larp_gko_appointed > 0 }
+						NOT = { check_variable = { sov_larp_gko_synced_count = sov_larp_gko_appointed } }
+					}
+					sov_larp_sync_gko_inlay_slots = yes
+					set_variable = { sov_larp_gko_synced_count = sov_larp_gko_appointed }
+				}
+
+				# Appointment cooldown & availability logic
+				if = {
+					limit = { has_country_flag = sov_larp_gko_appointment_pending }
+					if = {
+						limit = { NOT = { has_variable = sov_larp_gko_remaining_days } }
+						set_variable = { sov_larp_gko_remaining_days = 90 }
+					}
+					add_to_variable = { sov_larp_gko_remaining_days = -1 }
+					if = {
+						limit = { check_variable = { sov_larp_gko_remaining_days < 1 } }
+						clr_country_flag = sov_larp_gko_appointment_pending
+						set_variable = { sov_larp_gko_remaining_days = 0 }
+						if = {
+							limit = { check_variable = { sov_larp_gko_appointed < sov_larp_gko_max_members } }
+							set_country_flag = sov_larp_gko_appointment_available
+						}
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { var = sov_larp_gko_appointed value = sov_larp_gko_max_members compare = greater_than_or_equals }
+					}
+					clr_country_flag = sov_larp_gko_appointment_available
+					clr_country_flag = sov_larp_gko_appointment_pending
+				}
+				else_if = {
+					limit = {
+						NOT = { has_country_flag = sov_larp_gko_appointment_pending }
+						check_variable = { sov_larp_gko_remaining_days < 1 }
+					}
+					set_country_flag = sov_larp_gko_appointment_available
+				}
+
+				# Autonomous background progression (skipped if 0 members appointed)
+				if = {
+					limit = { check_variable = { sov_larp_gko_appointed > 0 } }
+
+					# 1. Georgy Zhukov
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_zhukov }
+						if = {
+							limit = { has_country_flag = sov_larp_zhukov_1 }
+							add_to_variable = { sov_larp_zhukov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_zhukov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_zhukov_1
+								set_country_flag = sov_larp_zhukov_2
+								complete_national_focus = sov_larp_zhukov_1
+								set_variable = { sov_larp_zhukov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_zhukov_2 }
+							add_to_variable = { sov_larp_zhukov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_zhukov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_zhukov_2
+								set_country_flag = sov_larp_zhukov_3
+								complete_national_focus = sov_larp_zhukov_2
+								country_event = { id = sov_larp.110 }
+								set_variable = { sov_larp_zhukov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_zhukov_3 }
+							add_to_variable = { sov_larp_zhukov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_zhukov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_zhukov_3
+								set_country_flag = sov_larp_zhukov_4
+								complete_national_focus = sov_larp_zhukov_3
+								set_variable = { sov_larp_zhukov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_zhukov_4 }
+							add_to_variable = { sov_larp_zhukov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_zhukov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_zhukov_4
+								complete_national_focus = sov_larp_zhukov_4
+								country_event = { id = sov_larp.111 }
+								set_variable = { sov_larp_zhukov_days = 0 }
+							}
+						}
+					}
+
+					# 2. Konstantin Rokossovsky
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_rokossovsky }
+						if = {
+							limit = { has_country_flag = sov_larp_rokossovsky_1 }
+							add_to_variable = { sov_larp_rokossovsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_rokossovsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_rokossovsky_1
+								set_country_flag = sov_larp_rokossovsky_2
+								complete_national_focus = sov_larp_rokossovsky_1
+								set_variable = { sov_larp_rokossovsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_rokossovsky_2 }
+							add_to_variable = { sov_larp_rokossovsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_rokossovsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_rokossovsky_2
+								set_country_flag = sov_larp_rokossovsky_3
+								complete_national_focus = sov_larp_rokossovsky_2
+								country_event = { id = sov_larp.112 }
+								set_variable = { sov_larp_rokossovsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_rokossovsky_3 }
+							add_to_variable = { sov_larp_rokossovsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_rokossovsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_rokossovsky_3
+								set_country_flag = sov_larp_rokossovsky_4
+								complete_national_focus = sov_larp_rokossovsky_3
+								set_variable = { sov_larp_rokossovsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_rokossovsky_4 }
+							add_to_variable = { sov_larp_rokossovsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_rokossovsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_rokossovsky_4
+								complete_national_focus = sov_larp_rokossovsky_4
+								country_event = { id = sov_larp.113 }
+								set_variable = { sov_larp_rokossovsky_days = 0 }
+							}
+						}
+					}
+
+					# 3. Aleksandr Vasilevsky
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_vasilevsky }
+						if = {
+							limit = { has_country_flag = sov_larp_vasilevsky_1 }
+							add_to_variable = { sov_larp_vasilevsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_vasilevsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_vasilevsky_1
+								set_country_flag = sov_larp_vasilevsky_2
+								complete_national_focus = sov_larp_vasilevsky_1
+								set_variable = { sov_larp_vasilevsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_vasilevsky_2 }
+							add_to_variable = { sov_larp_vasilevsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_vasilevsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_vasilevsky_2
+								set_country_flag = sov_larp_vasilevsky_3
+								complete_national_focus = sov_larp_vasilevsky_2
+								country_event = { id = sov_larp.114 }
+								set_variable = { sov_larp_vasilevsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_vasilevsky_3 }
+							add_to_variable = { sov_larp_vasilevsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_vasilevsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_vasilevsky_3
+								set_country_flag = sov_larp_vasilevsky_4
+								complete_national_focus = sov_larp_vasilevsky_3
+								set_variable = { sov_larp_vasilevsky_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_vasilevsky_4 }
+							add_to_variable = { sov_larp_vasilevsky_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_vasilevsky_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_vasilevsky_4
+								complete_national_focus = sov_larp_vasilevsky_4
+								country_event = { id = sov_larp.115 }
+								set_variable = { sov_larp_vasilevsky_days = 0 }
+							}
+						}
+					}
+
+					# 4. Ivan Konev
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_konev }
+						if = {
+							limit = { has_country_flag = sov_larp_konev_1 }
+							add_to_variable = { sov_larp_konev_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_konev_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_konev_1
+								set_country_flag = sov_larp_konev_2
+								complete_national_focus = sov_larp_konev_1
+								set_variable = { sov_larp_konev_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_konev_2 }
+							add_to_variable = { sov_larp_konev_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_konev_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_konev_2
+								set_country_flag = sov_larp_konev_3
+								complete_national_focus = sov_larp_konev_2
+								country_event = { id = sov_larp.116 }
+								set_variable = { sov_larp_konev_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_konev_3 }
+							add_to_variable = { sov_larp_konev_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_konev_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_konev_3
+								set_country_flag = sov_larp_konev_4
+								complete_national_focus = sov_larp_konev_3
+								set_variable = { sov_larp_konev_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_konev_4 }
+							add_to_variable = { sov_larp_konev_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_konev_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_konev_4
+								complete_national_focus = sov_larp_konev_4
+								country_event = { id = sov_larp.117 }
+								set_variable = { sov_larp_konev_days = 0 }
+							}
+						}
+					}
+
+					# 5. Vasily Chuikov
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_chuikov }
+						if = {
+							limit = { has_country_flag = sov_larp_chuikov_1 }
+							add_to_variable = { sov_larp_chuikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_chuikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_chuikov_1
+								set_country_flag = sov_larp_chuikov_2
+								complete_national_focus = sov_larp_chuikov_1
+								set_variable = { sov_larp_chuikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_chuikov_2 }
+							add_to_variable = { sov_larp_chuikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_chuikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_chuikov_2
+								set_country_flag = sov_larp_chuikov_3
+								complete_national_focus = sov_larp_chuikov_2
+								country_event = { id = sov_larp.118 }
+								set_variable = { sov_larp_chuikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_chuikov_3 }
+							add_to_variable = { sov_larp_chuikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_chuikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_chuikov_3
+								set_country_flag = sov_larp_chuikov_4
+								complete_national_focus = sov_larp_chuikov_3
+								set_variable = { sov_larp_chuikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_chuikov_4 }
+							add_to_variable = { sov_larp_chuikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_chuikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_chuikov_4
+								complete_national_focus = sov_larp_chuikov_4
+								country_event = { id = sov_larp.119 }
+								set_variable = { sov_larp_chuikov_days = 0 }
+							}
+						}
+					}
+
+					# 6. Lavrentiy Beria
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_beria }
+						if = {
+							limit = { has_country_flag = sov_larp_beria_1 }
+							add_to_variable = { sov_larp_beria_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_beria_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_beria_1
+								set_country_flag = sov_larp_beria_2
+								complete_national_focus = sov_larp_beria_1
+								set_variable = { sov_larp_beria_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_beria_2 }
+							add_to_variable = { sov_larp_beria_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_beria_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_beria_2
+								set_country_flag = sov_larp_beria_3
+								complete_national_focus = sov_larp_beria_2
+								country_event = { id = sov_larp.120 }
+								set_variable = { sov_larp_beria_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_beria_3 }
+							add_to_variable = { sov_larp_beria_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_beria_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_beria_3
+								set_country_flag = sov_larp_beria_4
+								complete_national_focus = sov_larp_beria_3
+								set_variable = { sov_larp_beria_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_beria_4 }
+							add_to_variable = { sov_larp_beria_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_beria_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_beria_4
+								complete_national_focus = sov_larp_beria_4
+								country_event = { id = sov_larp.121 }
+								set_variable = { sov_larp_beria_days = 0 }
+							}
+						}
+					}
+
+					# 7. Boris Shaposhnikov
+					if = {
+						limit = { has_completed_focus = sov_larp_appoint_shaposhnikov }
+						if = {
+							limit = { has_country_flag = sov_larp_shaposhnikov_1 }
+							add_to_variable = { sov_larp_shaposhnikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_shaposhnikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_shaposhnikov_1
+								set_country_flag = sov_larp_shaposhnikov_2
+								complete_national_focus = sov_larp_shaposhnikov_1
+								set_variable = { sov_larp_shaposhnikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_shaposhnikov_2 }
+							add_to_variable = { sov_larp_shaposhnikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_shaposhnikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_shaposhnikov_2
+								set_country_flag = sov_larp_shaposhnikov_3
+								complete_national_focus = sov_larp_shaposhnikov_2
+								country_event = { id = sov_larp.122 }
+								set_variable = { sov_larp_shaposhnikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_shaposhnikov_3 }
+							add_to_variable = { sov_larp_shaposhnikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_shaposhnikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_shaposhnikov_3
+								set_country_flag = sov_larp_shaposhnikov_4
+								complete_national_focus = sov_larp_shaposhnikov_3
+								set_variable = { sov_larp_shaposhnikov_days = 0 }
+							}
+						}
+						else_if = {
+							limit = { has_country_flag = sov_larp_shaposhnikov_4 }
+							add_to_variable = { sov_larp_shaposhnikov_days = 1 }
+							if = {
+								limit = { check_variable = { var = sov_larp_shaposhnikov_days value = sov_larp_gko_level_days compare = greater_than_or_equals } }
+								clr_country_flag = sov_larp_shaposhnikov_4
+								complete_national_focus = sov_larp_shaposhnikov_4
+								country_event = { id = sov_larp.123 }
+								set_variable = { sov_larp_shaposhnikov_days = 0 }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

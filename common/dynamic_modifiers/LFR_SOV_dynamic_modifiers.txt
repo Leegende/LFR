@@ -14,13 +14,18 @@ sov_larp_gosplan = {
 	production_speed_arms_factory_factor = sov_larp_plan_mil_speed
 	production_speed_infrastructure_factor = sov_larp_plan_infra_speed
 	production_speed_rail_way_factor = sov_larp_plan_rail_speed
+	production_speed_supply_node_factor = sov_larp_plan_supply_node_speed
 	production_speed_synthetic_refinery_factor = sov_larp_plan_synth_speed
 	production_speed_bunker_factor = sov_larp_plan_bunker_speed
+	production_speed_anti_air_building_factor = sov_larp_plan_aa_speed
 	production_factory_max_efficiency_factor = sov_larp_plan_eff_cap
 	production_factory_efficiency_gain_factor = sov_larp_plan_eff_gain
 	production_factory_start_efficiency_factor = sov_larp_plan_eff_start
 	line_change_production_efficiency_factor = sov_larp_plan_line_change
+	equipment_conversion_speed = sov_larp_plan_equip_conv
 	industrial_capacity_factory = sov_larp_plan_output
+	industry_repair_factor = sov_larp_plan_repair
+	industry_air_damage_factor = sov_larp_plan_air_dmg
 	consumer_goods_factor = sov_larp_plan_consumer
 	local_resources_factor = sov_larp_plan_resources
 	conversion_cost_civ_to_mil_factor = sov_larp_plan_conversion
@@ -35,18 +40,25 @@ sov_larp_red_army = {
 	enable = { always = yes }
 
 	army_org_factor = sov_larp_ra_org
+	army_org_regain = sov_larp_ra_org_regain
 	army_attack_factor = sov_larp_ra_attack
 	army_defence_factor = sov_larp_ra_defence
 	army_infantry_attack_factor = sov_larp_ra_inf_attack
 	army_infantry_defence_factor = sov_larp_ra_inf_defence
 	army_artillery_attack_factor = sov_larp_ra_art_attack
+	army_artillery_defence_factor = sov_larp_ra_art_defence
 	army_armor_attack_factor = sov_larp_ra_armor_attack
 	army_armor_defence_factor = sov_larp_ra_armor_defence
+	army_armor_speed_factor = sov_larp_ra_armor_speed
 	army_speed_factor = sov_larp_ra_speed
 	breakthrough_factor = sov_larp_ra_breakthrough
+	coordination_bonus = sov_larp_ra_coordination
+	recon_factor = sov_larp_ra_recon
+	org_loss_when_moving = sov_larp_ra_org_loss_move
 	planning_speed = sov_larp_ra_planning
 	max_planning = sov_larp_ra_max_planning
 	max_dig_in_factor = sov_larp_ra_dig_in
+	dig_in_speed_factor = sov_larp_ra_dig_in_speed
 	conscription_factor = sov_larp_ra_conscription
 	training_time_army_factor = sov_larp_ra_training
 	land_reinforce_rate = sov_larp_ra_reinforce
@@ -55,7 +67,10 @@ sov_larp_red_army = {
 	winter_attrition_factor = sov_larp_ra_winter
 	acclimatization_cold_climate_gain_factor = sov_larp_ra_cold_acclim
 	army_morale_factor = sov_larp_ra_morale
+	army_core_attack_factor = sov_larp_ra_core_attack
 	army_core_defence_factor = sov_larp_ra_core_defence
+	special_forces_cap = sov_larp_ra_sf_cap
+	river_crossing_factor = sov_larp_ra_river
 	command_power_gain_mult = sov_larp_ra_cp
 	experience_gain_army_factor = sov_larp_ra_xp
 	army_leader_cost_factor = sov_larp_ra_leader_cost
@@ -69,7 +84,11 @@ sov_larp_vvs = {
 
 	air_superiority_efficiency = sov_larp_vvs_superiority
 	air_cas_efficiency = sov_larp_vvs_cas
+	air_cas_present_factor = sov_larp_vvs_cas_present
+	air_intercept_efficiency = sov_larp_vvs_intercept
 	air_mission_efficiency = sov_larp_vvs_mission
+	air_strategic_bomber_bombing_factor = sov_larp_vvs_strat_bomb
+	air_escort_efficiency = sov_larp_vvs_escort
 	air_training_xp_gain_factor = sov_larp_vvs_training_xp
 	air_accidents_factor = sov_larp_vvs_accidents
 	air_agility_factor = sov_larp_vvs_agility
@@ -78,7 +97,9 @@ sov_larp_vvs = {
 	air_range_factor = sov_larp_vvs_range
 	air_ace_generation_chance_factor = sov_larp_vvs_aces
 	air_night_penalty = sov_larp_vvs_night
+	air_weather_penalty = sov_larp_vvs_weather
 	production_speed_air_base_factor = sov_larp_vvs_airbase_speed
+	static_anti_air_hit_chance_factor = sov_larp_vvs_static_aa
 	experience_gain_air_factor = sov_larp_vvs_xp
 }
 
@@ -140,9 +161,19 @@ sov_larp_winter_offensive = {
 ### State-Modifier: Heldenstadt-Verteidigung (Leningrad / Moskau / Stalingrad)
 sov_larp_city_fortress = {
 	icon = GFX_idea_sov_larp_city_fortress
-	enable = { always = yes }
+	enable = { is_controlled_by = SOV }
 
 	army_defence_factor = 0.15
 	max_dig_in_factor = 0.20
 	local_org_regain = 0.15
+}
+
+### State-Modifier: Tankograd / Urals-Ruestungszitadelle
+sov_larp_tankograd_hub = {
+	icon = GFX_idea_SOV_defense_industry
+	enable = { is_controlled_by = SOV }
+
+	local_building_slots_factor = 0.20
+	state_production_speed_arms_factory_factor = 0.15
+	state_resources_factor = 0.10
 }

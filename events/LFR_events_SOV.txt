@@ -184,12 +184,15 @@ country_event = {
 		}
 		add_power_balance_value = { id = sov_larp_power_balance value = -0.10 tooltip_side = sov_larp_bop_party_side }
 		add_war_support = 0.03
-		219 = {
-			add_building_construction = {
-				type = bunker
-				level = 1
-				instant_build = yes
-				province = { all_provinces = yes limit_to_border = yes }
+		if = {
+			limit = { controls_state = 219 }
+			219 = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes limit_to_victory_point > 0 }
+				}
 			}
 		}
 	}
@@ -1015,5 +1018,439 @@ country_event = {
 			retire_character = sov_larp_mikhail_koshkin
 		}
 		mio:sov_larp_kharkov_khpz_organization = { add_mio_funds = 250 }
+	}
+}
+
+###########################################################################
+# Red Army Gun Caliber Debate (Mirror to GER HEAT vs AP)
+###########################################################################
+country_event = {
+	id = sov_larp.90
+	title = sov_larp.90.t
+	desc = sov_larp.90.d
+	picture = GFX_sov_larp_event_soviet_tanks
+	is_triggered_only = yes
+
+	option = {
+		name = sov_larp.90.a
+		ai_chance = { base = 45 }
+		add_ideas = sov_larp_caliber_57mm_hv_idea
+		add_tech_bonus = {
+			name = sov_larp.90.a
+			bonus = 1.0
+			uses = 1
+			category = cat_anti_tank
+		}
+	}
+	option = {
+		name = sov_larp.90.b
+		ai_chance = { base = 55 }
+		add_ideas = sov_larp_caliber_122mm_he_idea
+		add_tech_bonus = {
+			name = sov_larp.90.b
+			bonus = 1.0
+			uses = 1
+			category = artillery
+		}
+	}
+}
+
+###########################################################################
+# Stalin at the Kuntsevo Dacha (June 1941 Crisis)
+###########################################################################
+country_event = {
+	id = sov_larp.91
+	title = sov_larp.91.t
+	desc = sov_larp.91.d
+	picture = GFX_sov_larp_event_stalin_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = sov_larp.91.a
+		ai_chance = { base = 65 }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = sov_larp_invasion_shock } }
+			remove_dynamic_modifier = { modifier = sov_larp_invasion_shock }
+		}
+		sov_larp_bop_shift_stavka_medium = yes
+		add_stability = 0.04
+	}
+	option = {
+		name = sov_larp.91.b
+		ai_chance = { base = 35 }
+		add_political_power = 100
+		add_war_support = 0.06
+		sov_larp_bop_shift_party_medium = yes
+		sov_larp_paranoia_up_5_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_larp.92
+	title = sov_larp.92.t
+	desc = sov_larp.92.d
+	picture = GFX_sov_larp_event_stalin
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.92.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = sov_larp.93
+	title = sov_larp.93.t
+	desc = sov_larp.93.d
+	picture = GFX_sov_larp_event_sign_treaty
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.93.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = sov_larp.94
+	title = sov_larp.94.t
+	desc = sov_larp.94.d
+	picture = GFX_sov_larp_event_tank_parade
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.94.a
+		ai_chance = { base = 100 }
+		army_experience = 50
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = sov_larp.95
+	title = sov_larp.95.t
+	desc = sov_larp.95.d
+	picture = GFX_sov_larp_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.95.a
+		ai_chance = { base = 100 }
+		add_stability = 0.02
+	}
+}
+
+###########################################################################
+# Kremlin GKO / STAVKA Inner Circle Events (100..123)
+###########################################################################
+country_event = {
+	id = sov_larp.100
+	title = sov_larp.100.t
+	desc = sov_larp.100.d
+	picture = GFX_sov_larp_event_stalin_meeting
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.100.a
+		ai_chance = { base = 100 }
+		add_command_power = 25
+	}
+}
+
+country_event = {
+	id = sov_larp.101
+	title = sov_larp.101.t
+	desc = sov_larp.101.d
+	picture = GFX_sov_larp_event_soviet_tanks
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.101.a
+		ai_chance = { base = 100 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = sov_larp.102
+	title = sov_larp.102.t
+	desc = sov_larp.102.d
+	picture = GFX_sov_larp_event_military_offensive
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.102.a
+		ai_chance = { base = 100 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = sov_larp.103
+	title = sov_larp.103.t
+	desc = sov_larp.103.d
+	picture = GFX_sov_larp_event_invasion_map
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.103.a
+		ai_chance = { base = 100 }
+		add_command_power = 20
+	}
+}
+
+country_event = {
+	id = sov_larp.104
+	title = sov_larp.104.t
+	desc = sov_larp.104.d
+	picture = GFX_sov_larp_event_soviet_soldiers
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.104.a
+		ai_chance = { base = 100 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = sov_larp.105
+	title = sov_larp.105.t
+	desc = sov_larp.105.d
+	picture = GFX_sov_larp_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.105.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = sov_larp.106
+	title = sov_larp.106.t
+	desc = sov_larp.106.d
+	picture = GFX_sov_larp_event_purge_admin
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.106.a
+		ai_chance = { base = 100 }
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = sov_larp.107
+	title = sov_larp.107.t
+	desc = sov_larp.107.d
+	picture = GFX_sov_larp_event_stalin_meeting
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.107.a
+		ai_chance = { base = 100 }
+		add_command_power = 20
+	}
+}
+
+# Autonomous Tier 2 & Tier 4 Breakthroughs (110..123)
+country_event = {
+	id = sov_larp.110
+	title = sov_larp.110.t
+	desc = sov_larp.110.d
+	picture = GFX_sov_larp_event_tank_column
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.110.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = sov_larp_red_army_change_tt
+		add_to_variable = { sov_larp_ra_armor_attack = 0.03 tooltip = army_armor_attack_factor_tt }
+	}
+	option = {
+		name = sov_larp.110.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = sov_larp_red_army_change_tt
+		add_to_variable = { sov_larp_ra_org_regain = 0.05 tooltip = army_org_regain_tt }
+	}
+}
+
+country_event = {
+	id = sov_larp.111
+	title = sov_larp.111.t
+	desc = sov_larp.111.d
+	picture = GFX_sov_larp_event_tank_parade
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.111.a
+		ai_chance = { base = 100 }
+		army_experience = 35
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = sov_larp.112
+	title = sov_larp.112.t
+	desc = sov_larp.112.d
+	picture = GFX_sov_larp_event_military_offensive
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.112.a
+		ai_chance = { base = 55 }
+		custom_effect_tooltip = sov_larp_red_army_change_tt
+		add_to_variable = { sov_larp_ra_recon = 0.05 tooltip = recon_factor_tt }
+	}
+	option = {
+		name = sov_larp.112.b
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = sov_larp_red_army_change_tt
+		add_to_variable = { sov_larp_ra_supply = -0.03 tooltip = supply_consumption_factor_tt }
+	}
+}
+
+country_event = {
+	id = sov_larp.113
+	title = sov_larp.113.t
+	desc = sov_larp.113.d
+	picture = GFX_sov_larp_event_soviet_tanks
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.113.a
+		ai_chance = { base = 100 }
+		army_experience = 35
+		add_command_power = 25
+	}
+}
+
+country_event = {
+	id = sov_larp.114
+	title = sov_larp.114.t
+	desc = sov_larp.114.d
+	picture = GFX_sov_larp_event_invasion_map
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.114.a
+		ai_chance = { base = 100 }
+		add_command_power = 30
+		add_equipment_to_stockpile = { type = train_1_equipment amount = 40 producer = SOV }
+	}
+}
+
+country_event = {
+	id = sov_larp.115
+	title = sov_larp.115.t
+	desc = sov_larp.115.d
+	picture = GFX_sov_larp_event_military_offensive
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.115.a
+		ai_chance = { base = 100 }
+		army_experience = 35
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = sov_larp.116
+	title = sov_larp.116.t
+	desc = sov_larp.116.d
+	picture = GFX_sov_larp_event_tanks_snow
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.116.a
+		ai_chance = { base = 100 }
+		mio:sov_larp_grabin_organization = { add_mio_funds = 300 }
+	}
+}
+
+country_event = {
+	id = sov_larp.117
+	title = sov_larp.117.t
+	desc = sov_larp.117.d
+	picture = GFX_sov_larp_event_soviet_soldiers
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.117.a
+		ai_chance = { base = 100 }
+		army_experience = 35
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = sov_larp.118
+	title = sov_larp.118.t
+	desc = sov_larp.118.d
+	picture = GFX_sov_larp_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.118.a
+		ai_chance = { base = 100 }
+		add_manpower = 100000
+	}
+}
+
+country_event = {
+	id = sov_larp.119
+	title = sov_larp.119.t
+	desc = sov_larp.119.d
+	picture = GFX_sov_larp_event_soviet_soldiers
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.119.a
+		ai_chance = { base = 100 }
+		army_experience = 35
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = sov_larp.120
+	title = sov_larp.120.t
+	desc = sov_larp.120.d
+	picture = GFX_sov_larp_event_atomic_caught
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.120.a
+		ai_chance = { base = 55 }
+		add_breakthrough_progress = { specialization = specialization_nuclear value = 0.5 }
+	}
+	option = {
+		name = sov_larp.120.b
+		ai_chance = { base = 45 }
+		add_breakthrough_progress = { specialization = specialization_air value = 0.5 }
+	}
+}
+
+country_event = {
+	id = sov_larp.121
+	title = sov_larp.121.t
+	desc = sov_larp.121.d
+	picture = GFX_sov_larp_event_atomic_caught
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.121.a
+		ai_chance = { base = 100 }
+		add_political_power = 75
+	}
+}
+
+country_event = {
+	id = sov_larp.122
+	title = sov_larp.122.t
+	desc = sov_larp.122.d
+	picture = GFX_sov_larp_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.122.a
+		ai_chance = { base = 100 }
+		air_experience = 30
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = sov_larp.123
+	title = sov_larp.123.t
+	desc = sov_larp.123.d
+	picture = GFX_sov_larp_event_stalin_meeting
+	is_triggered_only = yes
+	option = {
+		name = sov_larp.123.a
+		ai_chance = { base = 100 }
+		add_command_power = 40
+		add_political_power = 50
 	}
 }
