@@ -64,7 +64,6 @@ focus_tree = {
 		y = 2
 		cost = 35
 		prerequisite = { focus = ENG_national_government }
-		mutually_exclusive = { focus = ENG_blackshirt_march }
 		mutually_exclusive = { focus = ENG_call_general_election }
 		ai_will_do = {
 			factor = 30
@@ -92,7 +91,6 @@ focus_tree = {
 		y = 2
 		cost = 35
 		prerequisite = { focus = ENG_national_government }
-		mutually_exclusive = { focus = ENG_blackshirt_march }
 		mutually_exclusive = { focus = ENG_chamberlain_premiership }
 		ai_will_do = {
 			factor = 10
@@ -104,32 +102,6 @@ focus_tree = {
 			set_country_flag = ENG_general_election_held
 			country_event = { id = lfr_eng.3 days = 1 }
 			custom_effect_tooltip = lfr_eng_3_event_tt
-		}
-	}
-
-	# ========================================================================
-	# ENG_blackshirt_march - The Blackshirt March
-	# ========================================================================
-	focus = {
-		id = ENG_blackshirt_march
-		icon = GFX_goal_generic_special_forces
-		x = 11
-		y = 2
-		cost = 35
-		prerequisite = { focus = ENG_national_government }
-		mutually_exclusive = { focus = ENG_call_general_election }
-		mutually_exclusive = { focus = ENG_chamberlain_premiership }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_stability = -0.05
-			add_war_support = 0.05
-			add_political_power = -20
-			add_popularity = { ideology = fascism popularity = 10 }
-			set_country_flag = ENG_blackshirt_route
-			country_event = { id = lfr_eng.4 days = 1 }
-			custom_effect_tooltip = lfr_eng_4_event_tt
 		}
 	}
 
@@ -649,217 +621,6 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = 0.04
 			set_country_flag = ENG_labour_commonwealth
-		}
-	}
-
-	# ========================================================================
-	# ENG_mosley_ministry - The Mosley Ministry
-	# ========================================================================
-	focus = {
-		id = ENG_mosley_ministry
-		icon = GFX_goal_generic_political_pressure
-		x = 11
-		y = 3
-		cost = 35
-		prerequisite = { focus = ENG_blackshirt_march }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			retire_character = ENG_stanley_baldwin
-			retire_character = ENG_neville_chamberlain
-			retire_character = ENG_winston_churchill
-			remove_ideas = ENG_national_government_idea
-			add_popularity = { ideology = fascism popularity = 25 }
-			set_politics = {
-			    ruling_party = fascism
-			    elections_allowed = no
-			}
-			promote_character = ENG_oswald_mosley
-			add_ideas = ENG_mosley_ministry_idea
-			add_political_power = 25
-			add_stability = 0.03
-			set_country_flag = ENG_mosley_government
-			country_event = { id = lfr_eng.11 days = 1 }
-			custom_effect_tooltip = lfr_eng_11_event_tt
-		}
-	}
-
-	# ========================================================================
-	# ENG_blackshirt_paramilitaries - The Blackshirt Paramilitaries
-	# ========================================================================
-	focus = {
-		id = ENG_blackshirt_paramilitaries
-		icon = GFX_goal_generic_special_forces
-		x = 9
-		y = 4
-		cost = 35
-		prerequisite = { focus = ENG_mosley_ministry }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			add_manpower = 25000
-			add_command_power = 20
-			add_stability = -0.02
-		}
-	}
-
-	# ========================================================================
-	# ENG_corporate_state - The Corporate State
-	# ========================================================================
-	focus = {
-		id = ENG_corporate_state
-		icon = GFX_goal_generic_production2
-		x = 13
-		y = 4
-		cost = 35
-		prerequisite = { focus = ENG_mosley_ministry }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_ideas = ENG_fascist_state_idea
-			capital_scope = {
-			    add_extra_state_shared_building_slots = 2
-			    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	# ========================================================================
-	# ENG_british_union_youth - The British Union Youth
-	# ========================================================================
-	focus = {
-		id = ENG_british_union_youth
-		icon = GFX_goal_generic_propaganda
-		x = 8
-		y = 5
-		cost = 35
-		prerequisite = { focus = ENG_blackshirt_paramilitaries }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			add_political_power = 20
-			add_stability = 0.02
-		}
-	}
-
-	# ========================================================================
-	# ENG_national_corporatism - National Corporatism
-	# ========================================================================
-	focus = {
-		id = ENG_national_corporatism
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 14
-		y = 5
-		cost = 35
-		prerequisite = { focus = ENG_corporate_state }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			capital_scope = {
-			    add_extra_state_shared_building_slots = 2
-			    add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			add_tech_bonus = {
-			    name = ENG_national_corporatism
-			    bonus = 0.5
-			    uses = 1
-			    category = industry
-			}
-		}
-	}
-
-	# ========================================================================
-	# ENG_imperial_fascism - Imperial Fascism
-	# ========================================================================
-	focus = {
-		id = ENG_imperial_fascism
-		icon = GFX_goal_generic_demand_territory
-		x = 11
-		y = 6
-		cost = 35
-		prerequisite = { focus = ENG_blackshirt_paramilitaries }
-		prerequisite = { focus = ENG_national_corporatism }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			swap_ideas = { remove_idea = ENG_fascist_state_idea add_idea = ENG_imperial_fascism_idea }
-			add_war_support = 0.06
-			add_stability = 0.03
-			add_political_power = 25
-		}
-	}
-
-	# ========================================================================
-	# ENG_anglo_german_alignment - Alignment with Germany
-	# ========================================================================
-	focus = {
-		id = ENG_anglo_german_alignment
-		icon = GFX_goal_generic_positive_trade_relations
-		x = 9
-		y = 7
-		cost = 35
-		prerequisite = { focus = ENG_imperial_fascism }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_opinion_modifier = { target = GER modifier = ENG_anglo_german_rapprochement }
-			add_political_power = 20
-			add_war_support = 0.03
-			set_country_flag = ENG_axis_lean
-		}
-	}
-
-	# ========================================================================
-	# ENG_mediterranean_fascist_pact - The Mediterranean Fascist Pact
-	# ========================================================================
-	focus = {
-		id = ENG_mediterranean_fascist_pact
-		icon = GFX_goal_generic_political_pressure
-		x = 13
-		y = 7
-		cost = 35
-		prerequisite = { focus = ENG_imperial_fascism }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			add_opinion_modifier = { target = ITA modifier = ENG_anglo_italian_rapprochement }
-			add_political_power = 20
-			add_stability = 0.02
-		}
-	}
-
-	# ========================================================================
-	# ENG_mosley_manifesto - The Mosley Manifesto
-	# ========================================================================
-	focus = {
-		id = ENG_mosley_manifesto
-		icon = GFX_goal_generic_political_pressure
-		x = 11
-		y = 8
-		cost = 70
-		prerequisite = { focus = ENG_anglo_german_alignment }
-		prerequisite = { focus = ENG_mediterranean_fascist_pact }
-		ai_will_do = {
-			factor = 0
-		}
-		completion_reward = {
-			swap_ideas = { remove_idea = ENG_imperial_fascism_idea add_idea = ENG_mosley_manifesto_idea }
-			add_political_power = 50
-			add_war_support = 0.08
-			add_stability = 0.04
-			set_country_flag = ENG_mosley_manifesto
-			country_event = { id = lfr_eng.12 days = 1 }
-			custom_effect_tooltip = lfr_eng_12_event_tt
 		}
 	}
 
