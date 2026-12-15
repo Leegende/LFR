@@ -26,17 +26,24 @@ sov_larp_setup_effect = {
 	}
 
 	### Gosplan (Zweiter Fuenfjahresplan laeuft)
+	set_variable = { sov_larp_plan_buildings_speed = 0 }
 	set_variable = { sov_larp_plan_civ_speed = 0.05 }
 	set_variable = { sov_larp_plan_mil_speed = 0 }
 	set_variable = { sov_larp_plan_infra_speed = 0.05 }
+	set_variable = { sov_larp_plan_rail_speed = 0 }
+	set_variable = { sov_larp_plan_synth_speed = 0 }
+	set_variable = { sov_larp_plan_bunker_speed = 0 }
 	set_variable = { sov_larp_plan_eff_cap = -0.05 }
 	set_variable = { sov_larp_plan_eff_gain = -0.1 }
+	set_variable = { sov_larp_plan_eff_start = 0 }
+	set_variable = { sov_larp_plan_line_change = 0 }
 	set_variable = { sov_larp_plan_output = 0 }
 	set_variable = { sov_larp_plan_consumer = 0.05 }
 	set_variable = { sov_larp_plan_resources = 0 }
 	set_variable = { sov_larp_plan_conversion = 0 }
 	set_variable = { sov_larp_plan_research = 0 }
 	set_variable = { sov_larp_plan_stability = 0 }
+	set_variable = { sov_larp_plan_pp = 0 }
 	add_dynamic_modifier = { modifier = sov_larp_gosplan }
 
 	### Rote Armee (Start-Mali der Vorkriegsarmee, werden ueber Reformen abgebaut)
@@ -48,14 +55,18 @@ sov_larp_setup_effect = {
 	set_variable = { sov_larp_ra_art_attack = 0 }
 	set_variable = { sov_larp_ra_armor_attack = 0 }
 	set_variable = { sov_larp_ra_armor_defence = 0 }
+	set_variable = { sov_larp_ra_speed = 0 }
 	set_variable = { sov_larp_ra_breakthrough = 0 }
 	set_variable = { sov_larp_ra_planning = 0 }
 	set_variable = { sov_larp_ra_max_planning = 0 }
+	set_variable = { sov_larp_ra_dig_in = 0 }
 	set_variable = { sov_larp_ra_conscription = 0 }
 	set_variable = { sov_larp_ra_training = 0 }
 	set_variable = { sov_larp_ra_reinforce = 0 }
 	set_variable = { sov_larp_ra_supply = 0 }
+	set_variable = { sov_larp_ra_out_of_supply = 0 }
 	set_variable = { sov_larp_ra_winter = 0 }
+	set_variable = { sov_larp_ra_cold_acclim = 0 }
 	set_variable = { sov_larp_ra_morale = 0 }
 	set_variable = { sov_larp_ra_core_defence = 0 }
 	set_variable = { sov_larp_ra_cp = 0 }
@@ -73,6 +84,9 @@ sov_larp_setup_effect = {
 	set_variable = { sov_larp_vvs_agility = 0 }
 	set_variable = { sov_larp_vvs_defence = 0 }
 	set_variable = { sov_larp_vvs_attack = 0 }
+	set_variable = { sov_larp_vvs_range = 0 }
+	set_variable = { sov_larp_vvs_aces = 0 }
+	set_variable = { sov_larp_vvs_night = 0 }
 	set_variable = { sov_larp_vvs_airbase_speed = 0 }
 	set_variable = { sov_larp_vvs_xp = 0 }
 	add_dynamic_modifier = { modifier = sov_larp_vvs }
@@ -375,5 +389,56 @@ sov_larp_sign_pact_effect = {
 	GER = { add_opinion_modifier = { target = SOV modifier = sov_larp_mr_pact_opinion } }
 	hidden_effect = {
 		news_event = { id = sov_larp.33 hours = 12 }
+	}
+}
+
+###########################################################################
+# Balance of Power Helper Effects (analog LFR GER)
+###########################################################################
+sov_larp_bop_shift_party_small = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = -0.05
+		tooltip_side = sov_larp_bop_party_side
+	}
+}
+
+sov_larp_bop_shift_party_medium = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = -0.12
+		tooltip_side = sov_larp_bop_party_side
+	}
+}
+
+sov_larp_bop_shift_party_large = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = -0.20
+		tooltip_side = sov_larp_bop_party_side
+	}
+}
+
+sov_larp_bop_shift_stavka_small = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = 0.05
+		tooltip_side = sov_larp_bop_stavka_side
+	}
+}
+
+sov_larp_bop_shift_stavka_medium = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = 0.12
+		tooltip_side = sov_larp_bop_stavka_side
+	}
+}
+
+sov_larp_bop_shift_stavka_large = {
+	add_power_balance_value = {
+		id = sov_larp_power_balance
+		value = 0.20
+		tooltip_side = sov_larp_bop_stavka_side
 	}
 }
