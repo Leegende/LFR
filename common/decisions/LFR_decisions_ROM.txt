@@ -1,0 +1,299 @@
+###########################################################################
+# LFR - Romania (ROM) Flagship Overhaul - Decisions
+# Balanced, non-exploitable PP/Oil/BoP decisions across 5 categories.
+###########################################################################
+
+rom_lfr_crown_council_category = {
+	rom_bop_royal_audience = {
+		icon = rom_dec_crown
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			rom_lfr_bop_shift_crown_medium = yes
+			add_stability = 0.03
+			rom_lfr_unity_up_5_effect = yes
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	rom_bop_general_staff_briefing = {
+		icon = rom_dec_msm
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			rom_lfr_bop_shift_marshal_medium = yes
+			add_command_power = 20
+			army_experience = 10
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	rom_patriarchate_unity_blessing = {
+		icon = rom_dec_crown
+		visible = { has_completed_focus = ROM_orthodox_patriarchate_accord }
+		cost = 30
+		days_re_enable = 180
+		complete_effect = {
+			add_stability = 0.05
+			add_war_support = 0.04
+			rom_lfr_unity_up_5_effect = yes
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	rom_arcul_de_triumf_parade = {
+		icon = rom_dec_crown
+		visible = {
+			controls_state = 157
+			has_completed_focus = ROM_arcul_de_triumf_ceremony
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.06
+			add_war_support = 0.06
+			rom_lfr_unity_up_10_effect = yes
+		}
+		ai_will_do = { base = 5 }
+	}
+}
+
+rom_lfr_ploesti_oil_category = {
+	rom_ploesti_axis_equipment_barter = {
+		icon = rom_dec_oil
+		visible = {
+			GER = { exists = yes NOT = { has_war_with = ROM } }
+		}
+		available = {
+			controls_state = 157
+			custom_trigger_tooltip = {
+				tooltip = ROM_trig_oil_pool_2_tt
+				check_variable = { var = rom_oil_pool value = 2 compare = greater_than_or_equals }
+			}
+		}
+		cost = 15
+		days_re_enable = 120
+		complete_effect = {
+			subtract_from_variable = { rom_oil_pool = 2 }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 75 producer = ROM }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 60 producer = ROM }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 45 producer = ROM }
+			GER = { add_fuel = 30000 }
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	rom_ploesti_refinery_expansion_dec = {
+		icon = rom_dec_oil
+		available = {
+			controls_state = 157
+			157 = {
+				free_building_slots = {
+					building = synthetic_refinery
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		cost = 40
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			157 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				}
+			}
+			rom_lfr_oil_pool_up_2_effect = yes
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	rom_ploesti_flak_reinforcement_dec = {
+		icon = rom_dec_oil
+		visible = { has_completed_focus = ROM_ploesti_flak_ring }
+		available = {
+			controls_state = 157
+			157 = {
+				free_building_slots = {
+					building = anti_air_building
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		cost = 30
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			157 = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = anti_air_building
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	rom_ploesti_emergency_fuel_reserve = {
+		icon = rom_dec_oil
+		available = {
+			controls_state = 157
+			has_war = yes
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_fuel = 50000
+			add_timed_idea = { idea = rom_lfr_emergency_fuel_surge_idea days = 75 }
+		}
+		ai_will_do = { base = 4 }
+	}
+}
+
+rom_lfr_ssi_intel_category = {
+	rom_ssi_eastern_recon_sweep = {
+		icon = rom_dec_ssi
+		available = {
+			has_war = yes
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_timed_idea = { idea = rom_lfr_ssi_counter_op_idea days = 90 }
+			army_experience = 15
+			air_experience = 10
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	rom_ssi_ploesti_sabotage_sweep = {
+		icon = rom_dec_ssi
+		available = {
+			controls_state = 157
+		}
+		cost = 20
+		days_re_enable = 180
+		complete_effect = {
+			add_stability = 0.04
+			add_to_variable = { rom_ploesti_quota = 20 }
+			clamp_variable = { var = rom_ploesti_quota min = 0 max = 100 }
+		}
+		ai_will_do = { base = 3 }
+	}
+}
+
+rom_lfr_frontier_category = {
+	rom_fortify_fng_corridor_dec = {
+		icon = rom_dec_frontier
+		visible = { has_completed_focus = ROM_fng_fortification_line }
+		available = { controls_state = 430 }
+		cost = 30
+		days_remove = 50
+		fire_only_once = yes
+		remove_effect = {
+			430 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = rom_lfr_carpathian_redoubt } } }
+					add_dynamic_modifier = { modifier = rom_lfr_carpathian_redoubt }
+				}
+				add_building_construction = { type = bunker level = 2 province = 13977 instant_build = yes }
+				add_building_construction = { type = bunker level = 2 province = 13996 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	rom_fortify_prut_frontier_dec = {
+		icon = rom_dec_frontier
+		visible = { has_completed_focus = ROM_carpathian_redoubt_doctrine }
+		available = { controls_state = 159 }
+		cost = 30
+		days_remove = 50
+		fire_only_once = yes
+		remove_effect = {
+			159 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = rom_lfr_carpathian_redoubt } } }
+					add_dynamic_modifier = { modifier = rom_lfr_carpathian_redoubt }
+				}
+				add_building_construction = { type = bunker level = 2 province = 13814 instant_build = yes }
+				add_building_construction = { type = bunker level = 2 province = 13609 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 4 }
+	}
+
+	rom_administer_odessa_transnistria = {
+		icon = rom_dec_frontier
+		visible = { has_completed_focus = ROM_transnistria_governorate }
+		available = { controls_state = 233 }
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			233 = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = rom_lfr_transnistria_admin } } }
+					add_dynamic_modifier = { modifier = rom_lfr_transnistria_admin }
+				}
+			}
+			if = {
+				limit = { controls_state = 236 }
+				236 = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = rom_lfr_transnistria_admin } } }
+						add_dynamic_modifier = { modifier = rom_lfr_transnistria_admin }
+					}
+				}
+			}
+			add_political_power = 25
+			add_war_support = 0.05
+		}
+		ai_will_do = { base = 6 }
+	}
+
+	rom_evacuate_bessarabian_workshops = {
+		icon = rom_dec_frontier
+		visible = {
+			has_war_with = SOV
+			NOT = { controls_state = 162 }
+			controls_state = 157
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			157 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { controls_state = 156 }
+				156 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				157 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+}

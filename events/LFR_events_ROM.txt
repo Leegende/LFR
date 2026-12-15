@@ -1,0 +1,326 @@
+###########################################################################
+# LFR - Romania (ROM) Flagship Overhaul - 20 Historical Events
+# All event pictures mapped to disk-verified Vanilla ROM .dds textures.
+###########################################################################
+add_namespace = rom_lfr
+
+### 1. Opening Event: The Bucharest Regime (1936)
+country_event = {
+	id = rom_lfr.1
+	title = rom_lfr.1.t
+	desc = rom_lfr.1.d
+	picture = GFX_rom_event_throne
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.1.a
+		add_political_power = 20
+		rom_lfr_unity_up_5_effect = yes
+	}
+}
+
+### 2. Carol II's Royal Dictatorship & Frontul Renasterii Nationale
+country_event = {
+	id = rom_lfr.2
+	title = rom_lfr.2.t
+	desc = rom_lfr.2.d
+	picture = GFX_rom_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.2.a
+		add_stability = 0.04
+		rom_lfr_bop_shift_crown_medium = yes
+	}
+}
+
+### 3. Marshal Ion Antonescu Proclaimed Conducator
+country_event = {
+	id = rom_lfr.3
+	title = rom_lfr.3.t
+	desc = rom_lfr.3.d
+	picture = GFX_rom_event_generals
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.3.a
+		add_war_support = 0.05
+		rom_lfr_bop_shift_marshal_medium = yes
+	}
+}
+
+### 4. King Michael I & The Constitutional Crown Council
+country_event = {
+	id = rom_lfr.4
+	title = rom_lfr.4.t
+	desc = rom_lfr.4.d
+	picture = GFX_rom_event_throne
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.4.a
+		add_stability = 0.06
+		rom_lfr_bop_shift_crown_medium = yes
+	}
+}
+
+### 5. Iron Guard Crisis Resolved
+country_event = {
+	id = rom_lfr.5
+	title = rom_lfr.5.t
+	desc = rom_lfr.5.d
+	picture = GFX_rom_event_political_1
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.5.a
+		add_stability = 0.04
+		rom_lfr_unity_up_5_effect = yes
+	}
+}
+
+### 6. Orthodox Patriarchate National Accord
+country_event = {
+	id = rom_lfr.6
+	title = rom_lfr.6.t
+	desc = rom_lfr.6.d
+	picture = GFX_rom_event_patriarch
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.6.a
+		add_stability = 0.04
+		add_war_support = 0.03
+	}
+}
+
+### 7. The German-Romanian Wohlthat Oil Pact
+country_event = {
+	id = rom_lfr.7
+	title = rom_lfr.7.t
+	desc = rom_lfr.7.d
+	picture = GFX_rom_event_train
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.7.a
+		rom_lfr_oil_pool_up_2_effect = yes
+		if = {
+			limit = { GER = { exists = yes NOT = { has_war_with = ROM } } }
+			GER = { add_opinion_modifier = { target = ROM modifier = rom_lfr_axis_oil_partner } }
+		}
+	}
+}
+
+### 8. Sovereign Royal Oil Trust Established
+country_event = {
+	id = rom_lfr.8
+	title = rom_lfr.8.t
+	desc = rom_lfr.8.d
+	picture = GFX_rom_event_political_2
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.8.a
+		add_fuel = 40000
+		rom_lfr_oil_pool_up_2_effect = yes
+	}
+}
+
+### 9. Bessarabia & Bukovina Frontier Crisis
+country_event = {
+	id = rom_lfr.9
+	title = rom_lfr.9.t
+	desc = rom_lfr.9.d
+	picture = GFX_rom_event_two_romanias
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.9.a
+		add_war_support = 0.06
+		add_command_power = 20
+	}
+}
+
+### 10. Romania Enters Total War (Triggered by on_war_relation_added)
+country_event = {
+	id = rom_lfr.10
+	title = rom_lfr.10.t
+	desc = rom_lfr.10.d
+	picture = GFX_rom_event_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.10.a
+		add_war_support = 0.06
+		add_command_power = 25
+		set_country_flag = rom_desk_carpathian_unlocked
+		set_country_flag = rom_desk_east_unlocked
+		if = {
+			limit = { check_variable = { rom_carpathian_stance = 0 } }
+			rom_desk_apply_carpathian_fort = yes
+		}
+		if = {
+			limit = { check_variable = { rom_east_stance = 0 } }
+			rom_desk_apply_east_mobilize = yes
+		}
+	}
+}
+
+### 11. Operation Munchen: Crossing the Prut
+country_event = {
+	id = rom_lfr.11
+	title = rom_lfr.11.t
+	desc = rom_lfr.11.d
+	picture = GFX_rom_event_infantry
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.11.a
+		army_experience = 25
+		add_war_support = 0.04
+	}
+}
+
+### 12. Siege of Odessa & Transnistria
+country_event = {
+	id = rom_lfr.12
+	title = rom_lfr.12.t
+	desc = rom_lfr.12.d
+	picture = GFX_rom_event_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.12.a
+		army_experience = 25
+		add_command_power = 20
+	}
+}
+
+### 13. Romanians in Crimea & Sevastopol
+country_event = {
+	id = rom_lfr.13
+	title = rom_lfr.13.t
+	desc = rom_lfr.13.d
+	picture = GFX_rom_event_sevastopol
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.13.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+}
+
+### 14. The Vrancea Earthquake (November 1940)
+country_event = {
+	id = rom_lfr.14
+	title = rom_lfr.14.t
+	desc = rom_lfr.14.d
+	picture = GFX_rom_event_political_3
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.14.a
+		add_timed_idea = { idea = rom_lfr_vrancea_relief_idea days = 120 }
+		add_stability = 0.03
+		rom_lfr_unity_up_5_effect = yes
+	}
+	option = {
+		name = rom_lfr.14.b
+		add_political_power = -25
+		add_stability = 0.05
+		rom_lfr_bop_shift_crown_small = yes
+	}
+}
+
+### 15. Reșița 75mm M1943 Anti-Tank Gun Trials
+country_event = {
+	id = rom_lfr.15
+	title = rom_lfr.15.t
+	desc = rom_lfr.15.d
+	picture = GFX_rom_event_generals
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.15.a
+		army_experience = 20
+		mio:rom_resita_ordnance_organization = { add_mio_funds = 400 }
+	}
+}
+
+### 16. IAR-80 & IAR-81 Maiden Combat Flights
+country_event = {
+	id = rom_lfr.16
+	title = rom_lfr.16.t
+	desc = rom_lfr.16.d
+	picture = GFX_rom_event_ace
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.16.a
+		air_experience = 25
+		mio:rom_iar_brasov_organization = { add_mio_funds = 400 }
+	}
+}
+
+### 17. Operation Tidal Wave: Defense of Ploesti Skies
+country_event = {
+	id = rom_lfr.17
+	title = rom_lfr.17.t
+	desc = rom_lfr.17.d
+	picture = GFX_rom_event_ace
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.17.a
+		air_experience = 25
+		add_war_support = 0.05
+	}
+}
+
+### 18. Henri Coanda's Thermojet Propulsion Breakthrough
+country_event = {
+	id = rom_lfr.18
+	title = rom_lfr.18.t
+	desc = rom_lfr.18.d
+	picture = GFX_rom_event_political_4
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.18.a
+		air_experience = 30
+		add_breakthrough_progress = { specialization = specialization_air value = 0.50 }
+	}
+}
+
+### 19. Maresal Tank Destroyer Prototype Review
+country_event = {
+	id = rom_lfr.19
+	title = rom_lfr.19.t
+	desc = rom_lfr.19.d
+	picture = GFX_rom_event_infantry
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.19.a
+		army_experience = 25
+		add_breakthrough_progress = { specialization = specialization_land value = 0.50 }
+	}
+}
+
+### 20. Arcul de Triumf: The Carpathian Bastion Stands
+country_event = {
+	id = rom_lfr.20
+	title = rom_lfr.20.t
+	desc = rom_lfr.20.d
+	picture = GFX_rom_event_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = rom_lfr.20.a
+		add_stability = 0.06
+		add_war_support = 0.06
+		rom_lfr_unity_up_10_effect = yes
+	}
+}

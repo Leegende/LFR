@@ -1,16 +1,768 @@
+###########################################################################
+# LFR - Romania (ROM) - 34 Historical Characters
+# Country Leaders, Field Marshals, Generals, Advisors, High Command, Scientists
+# All portraits mapped to disk-verified Vanilla / LFR .dds textures (0 new .dds).
+###########################################################################
 characters = {
-	ROM_armand_calinescu = {
-		name = "Armand Calinescu"
+	###########################################################################
+	### COUNTRY LEADERS
+	###########################################################################
+	ROM_carol_ii = {
+		name = ROM_carol_ii
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/ROM/Portrait_Romania_Armand_Calinescu.dds"
-				small = GFX_idea_ROM_armand_calinescu
+				large = GFX_Portrait_romania_Carol_II
+				small = GFX_Portrait_romania_Carol_II_small
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { rom_lfr_carol_ii_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	ROM_ion_antonescu = {
+		name = ROM_ion_antonescu
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_ion_antonescu
+				small = GFX_rom_idea_ion_antonescu
+			}
+			army = {
+				large = GFX_rom_portrait_ion_antonescu
+				small = GFX_rom_idea_ion_antonescu
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { rom_lfr_antonescu_conducator_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		field_marshal = {
+			traits = { offensive_doctrine thorough_planner politically_connected career_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			visible = { NOT = { has_country_flag = rom_antonescu_sidelined } }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROM_ion_antonescu_army_chief
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { NOT = { has_country_flag = rom_antonescu_sidelined } }
+			traits = { rom_lfr_army_chief_antonescu_trait }
+			cost = 120
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ROM_king_michael = {
+		name = ROM_king_michael
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_romania_michael_i
+				small = GFX_Portrait_romania_michael_i_small
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			traits = { rom_lfr_king_michael_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	ROM_armand_calinescu = {
+		name = ROM_armand_calinescu
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_armand_calinescu
+				small = GFX_rom_idea_armand_calinescu
 			}
 		}
 		country_leader = {
 			ideology = conservatism
+			traits = { rom_lfr_calinescu_premier_trait }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_armand_calinescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_the_carol_question }
+			traits = { rom_lfr_calinescu_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	###########################################################################
+	### FIELD MARSHALS & CORPS COMMANDERS
+	###########################################################################
+	ROM_petre_dumitrescu = {
+		name = ROM_petre_dumitrescu
+		portraits = {
+			army = {
+				large = GFX_Portrait_romania_petre_dumitrescu
+				small = GFX_Portrait_romania_petre_dumitrescu_small
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine logistics_wizard career_officer infantry_leader }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROM_petre_dumitrescu_army_chief
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_royal_army_reorganization }
+			traits = { rom_lfr_army_chief_dumitrescu_trait }
+			cost = 120
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_ioan_mihail_racovita = {
+		name = ROM_ioan_mihail_racovita
+		portraits = {
+			army = {
+				large = GFX_Portrait_romania_ioan_mihail_racovita
+				small = GFX_Portrait_romania_ioan_mihail_racovita_small
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader hill_fighter fast_planner }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROM_ioan_mihail_racovita_hc
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_cavalry_mobile_corps }
+			traits = { rom_lfr_hc_racovita_cavalry_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_gheorghe_avramescu = {
+		name = ROM_gheorghe_avramescu
+		portraits = {
+			army = {
+				large = GFX_Portrait_romania_gheorghe_avramescu
+				small = GFX_Portrait_romania_gheorghe_avramescu_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer hill_fighter winter_specialist war_hero }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROM_gheorghe_avramescu_hc
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_vanatori_de_munte_corps }
+			traits = { rom_lfr_hc_avramescu_mountain_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ROM_constantin_sanatescu = {
+		name = ROM_constantin_sanatescu
+		portraits = {
+			army = {
+				large = GFX_portrait_romania_constantin_sanatescu
+				small = GFX_portrait_romania_constantin_sanatescu_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer thorough_planner infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROM_constantin_sanatescu_army_chief
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_royal_army_reorganization }
+			traits = { rom_lfr_army_chief_sanatescu_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ROM_nicolae_ciuperca = {
+		name = ROM_nicolae_ciuperca
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_generic_land_1
+				small = GFX_rom_idea_generic_land_1
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer fortress_buster trait_engineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	ROM_iosif_iacobici = {
+		name = ROM_iosif_iacobici
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_generic_land_2
+				small = GFX_rom_idea_generic_land_2
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	ROM_constantin_constantinescu_claps = {
+		name = ROM_constantin_constantinescu_claps
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_generic_land_3
+				small = GFX_rom_idea_generic_land_3
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	ROM_vasile_atanasiu = {
+		name = ROM_vasile_atanasiu
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_vasile_atanasiu
+				small = GFX_rom_idea_vasile_atanasiu
+			}
+		}
+		corps_commander = {
+			traits = { career_officer fortress_buster trait_engineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	ROM_nicolae_radescu = {
+		name = ROM_nicolae_radescu
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_generic_land_4
+				small = GFX_rom_idea_generic_land_4
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	ROM_petre_barbureanu = {
+		name = ROM_petre_barbureanu
+		portraits = {
+			army = {
+				large = GFX_rom_portrait_petre_barbureanu
+				small = GFX_rom_idea_petre_barbureanu
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	###########################################################################
+	### POLITICAL ADVISORS & TECHNOCRATS
+	###########################################################################
+	ROM_gheorghe_tatarescu = {
+		name = ROM_gheorghe_tatarescu
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_gheorghe_tatarescu
+				small = GFX_rom_idea_gheorghe_tatarescu
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_gheorghe_tatarescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_royal_dictatorship_path }
+			traits = { rom_lfr_tatarescu_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ROM_iuliu_maniu = {
+		name = ROM_iuliu_maniu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_generic_pol_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_iuliu_maniu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_constitutional_regency_path }
+			traits = { rom_lfr_maniu_advisor_trait }
+			cost = 100
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ROM_mihai_antonescu = {
+		name = ROM_mihai_antonescu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_generic_pol_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_mihai_antonescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_marshal_directorate_path }
+			traits = { rom_lfr_mihai_antonescu_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ROM_nicolae_malaxa = {
+		name = ROM_nicolae_malaxa
+		portraits = {
+			civilian = {
+				small = GFX_idea_ROM_malaxa
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_nicolae_malaxa_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_malaxa_heavy_works }
+			traits = { rom_lfr_malaxa_magnate_trait }
+			cost = 120
+			ai_will_do = { factor = 9 }
+		}
+	}
+
+	ROM_max_auschnitt = {
+		name = ROM_max_auschnitt
+		portraits = {
+			civilian = {
+				small = GFX_idea_ROM_resita
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_max_auschnitt_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_resita_metallurgical_basin }
+			traits = { rom_lfr_auschnitt_steel_trait }
+			cost = 110
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ROM_lazar_edeleanu = {
+		name = ROM_lazar_edeleanu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_oil_expert
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_lazar_edeleanu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_ploesti_extraction_drive }
+			traits = { rom_lfr_edeleanu_oil_trait }
+			cost = 100
+			ai_will_do = { factor = 8 }
+		}
+	}
+
+	ROM_grigore_gafencu = {
+		name = ROM_grigore_gafencu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_generic_pol_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_grigore_gafencu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_carpathian_diplomacy }
+			traits = { rom_lfr_gafencu_diplomat_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ROM_mihail_moruzov = {
+		name = ROM_mihail_moruzov
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_ssi_intel
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_mihail_moruzov_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_ssi_intelligence_service }
+			traits = { rom_lfr_moruzov_ssi_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ROM_eugen_cristescu = {
+		name = ROM_eugen_cristescu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_ssi_intel
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_eugen_cristescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_ssi_counterespionage }
+			traits = { rom_lfr_cristescu_ssi_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_miron_cristea = {
+		name = ROM_miron_cristea
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_orthodox_church
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_miron_cristea_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_orthodox_patriarchate_accord }
+			traits = { rom_lfr_patriarch_cristea_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_victor_slavescu = {
+		name = ROM_victor_slavescu
+		portraits = {
+			civilian = {
+				small = GFX_idea_ROM_tax_reforms
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_victor_slavescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_national_bank_gold_standard }
+			traits = { rom_lfr_slavescu_finance_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_mihail_manoilescu = {
+		name = ROM_mihail_manoilescu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_generic_pol_4
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_mihail_manoilescu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_state_industrial_syndicates }
+			traits = { rom_lfr_manoilescu_corporatist_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_gheorghe_alexianu = {
+		name = ROM_gheorghe_alexianu
+		portraits = {
+			civilian = {
+				small = GFX_rom_idea_generic_pol_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_gheorghe_alexianu_advisor
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_transnistria_governorate }
+			traits = { rom_lfr_alexianu_governor_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	###########################################################################
+	### MILITARY STAFF & THEORISTS
+	###########################################################################
+	ROM_ermil_gheorghiu = {
+		name = ROM_ermil_gheorghiu
+		portraits = {
+			army = {
+				small = GFX_rom_idea_air_chief_1
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ROM_ermil_gheorghiu_air_chief
+			ledger = air
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_farr_air_ministry }
+			traits = { rom_lfr_air_chief_gheorghiu_trait }
+			cost = 100
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ROM_gheorghe_jienescu = {
+		name = ROM_gheorghe_jienescu
+		portraits = {
+			army = {
+				small = GFX_rom_idea_air_chief_2
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ROM_gheorghe_jienescu_air_chief
+			ledger = air
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_farr_air_ministry }
+			traits = { rom_lfr_air_chief_jienescu_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_emanoil_ionescu = {
+		name = ROM_emanoil_ionescu
+		portraits = {
+			army = {
+				small = GFX_rom_idea_air_chief_3
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROM_emanoil_ionescu_hc
+			ledger = air
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_iar_80_interceptor_wings }
+			traits = { rom_lfr_hc_ionescu_air_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	ROM_constantin_pantazi = {
+		name = ROM_constantin_pantazi
+		portraits = {
+			army = {
+				small = GFX_rom_idea_generic_land_1
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROM_constantin_pantazi_hc
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_carpathian_logistics_corps }
+			traits = { rom_lfr_hc_pantazi_logistics_trait }
+			cost = 100
+			ai_will_do = { factor = 6 }
+		}
+	}
+
+	ROM_paul_teodorescu = {
+		name = ROM_paul_teodorescu
+		portraits = {
+			army = {
+				small = GFX_rom_idea_generic_land_2
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ROM_paul_teodorescu_hc
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_resita_ordnance_bureau }
+			traits = { rom_lfr_hc_teodorescu_artillery_trait }
+			cost = 100
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	ROM_constantin_prezan = {
+		name = ROM_constantin_prezan
+		portraits = {
+			army = {
+				small = GFX_rom_idea_generic_land_3
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ROM_constantin_prezan_theorist
+			ledger = army
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_bucharest_war_college }
+			traits = { rom_lfr_theorist_prezan_trait }
+			cost = 100
+			ai_will_do = { factor = 7 }
+		}
+	}
+
+	###########################################################################
+	### SPECIAL PROJECT SCIENTISTS
+	###########################################################################
+	ROM_henri_coanda = {
+		name = ROM_henri_coanda
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_scientist_air
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_air = 3
+			}
+		}
+	}
+
+	ROM_elie_carafoli = {
+		name = ROM_elie_carafoli
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_scientist_air
+				small = GFX_idea_ROM_iar
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ROM_elie_carafoli_theorist
+			ledger = air
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_iar_brasov_expansion }
+			traits = { rom_lfr_theorist_carafoli_trait }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	ROM_horia_hulubei = {
+		name = ROM_horia_hulubei
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_scientist_nuclear
+				small = GFX_rom_idea_generic_pol_3
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ROM_horia_hulubei_theorist
+			ledger = civilian
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_university_of_bucharest_physics }
+			traits = { rom_lfr_theorist_hulubei_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_nuclear = 2
+			}
+		}
+	}
+
+	ROM_constantin_ghiulai = {
+		name = ROM_constantin_ghiulai
+		portraits = {
+			civilian = {
+				large = GFX_rom_portrait_scientist_land
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 2
+			}
 		}
 	}
 }

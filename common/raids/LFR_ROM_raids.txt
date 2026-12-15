@@ -1,0 +1,431 @@
+###########################################################################
+# LFR - Romania (ROM) - 5 Historical Non-Naval Eastern Front Raids
+# All target states & provinces verified on LFR map (0% Navy).
+# 1. Odessa Harbor Night Air Raid (State 233 / Prov 14022)
+# 2. Sevastopol Mountain-Airborne Strike (State 232 / Prov 3523)
+# 3. Mykolaiv Rail & Bridge Interdiction (State 236 / Prov 2628)
+# 4. Dnipro Crossing Airborne Sabotage (State 237 / Prov 13406)
+# 5. Kuban Airfield Strike (State 267 / Prov 5527)
+###########################################################################
+
+types = {
+	### 1. Odessa Harbor Night Air Raid (State 233 / Prov 14022)
+	ROM_odessa_harbor_air_raid = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 15 }
+		command_power = 15
+
+		allowed = { original_tag = ROM }
+		fire_only_once = yes
+
+		show_target = {
+			233 = { controller = { has_war_with = ROM } }
+		}
+		available = {
+			has_completed_focus = ROM_siege_of_odessa
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 14022 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { tactical_bomber strategic_bomber }
+				amount = { min = 20 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 50 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 70 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 2. Sevastopol Mountain-Airborne Strike (State 232 / Prov 3523)
+	ROM_sevastopol_airborne_raid = {
+		days_to_prepare = 25
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 15 }
+		command_power = 20
+
+		allowed = { original_tag = ROM }
+		fire_only_once = yes
+
+		show_target = {
+			232 = { controller = { has_war_with = ROM } }
+		}
+		available = {
+			has_completed_focus = ROM_crimean_mountain_campaign
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 3523 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				mountaineer_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.75
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.25 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = bunker damage = 2 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 40 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 75 }
+						damage_building = { type = bunker damage = 3 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.35
+					var:actor_country = { army_experience = 55 add_war_support = 0.05 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 105 }
+						damage_building = { type = bunker damage = 4 province = var:ROOT.target_province }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 75 add_war_support = 0.08 }
+				}
+			}
+		}
+	}
+
+	### 3. Mykolaiv Rail & Bridge Interdiction (State 236 / Prov 2628)
+	ROM_mykolaiv_rail_raid = {
+		days_to_prepare = 20
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 12 }
+		command_power = 15
+
+		allowed = { original_tag = ROM }
+		fire_only_once = yes
+
+		show_target = {
+			236 = { controller = { has_war_with = ROM } }
+		}
+		available = {
+			has_completed_focus = ROM_iar_81_dive_bombers
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 2628 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { cas tactical_bomber }
+				amount = { min = 25 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.80
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 60 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 50 add_command_power = 20 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 90 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 65 add_command_power = 30 }
+				}
+			}
+		}
+	}
+
+	### 4. Dnipro Crossing Airborne Sabotage (State 237 / Prov 13406)
+	ROM_dnipro_crossing_raid = {
+		days_to_prepare = 25
+		category = paratrooper_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_land_facility
+		ai_will_do = { base = 12 }
+		command_power = 20
+
+		allowed = { original_tag = ROM }
+		fire_only_once = yes
+
+		show_target = {
+			237 = { controller = { has_war_with = ROM } }
+		}
+		available = {
+			has_completed_focus = ROM_carpathian_shock_detachments
+			has_tech = special_forces_equipment_technology
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 13406 }
+		target_icon = GFX_eben_emael_target_icon
+		launch_sound = raid_launch_paratrooper
+		arrow = { type = air }
+
+		unit_requirements = {
+			battalion_types = {
+				mountaineer_battalion = { min = 4 }
+			}
+		}
+		essential_equipment = { transport_plane_equipment = 5 }
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.76
+				air_superiority = { reference = 1 weight = 0.30 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.25 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					raid_add_unit_experience = 0.15
+					var:actor_country = { army_experience = 25 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = infrastructure damage = 2 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.25
+					var:actor_country = { army_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 75 }
+						damage_building = { type = infrastructure damage = 3 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.40
+					var:actor_country = { army_experience = 55 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 105 }
+						damage_building = { type = infrastructure damage = 4 }
+					}
+				}
+				actor_effects = {
+					raid_add_unit_experience = 0.50
+					var:actor_country = { army_experience = 75 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+
+	### 5. Kuban Airfield Strike (State 267 / Prov 5527)
+	ROM_kuban_airfield_raid = {
+		days_to_prepare = 22
+		category = air_raids
+		custom_map_icon = GFX_raid_type_icon_facility_raid_air_facility
+		ai_will_do = { base = 12 }
+		command_power = 15
+
+		allowed = { original_tag = ROM }
+		fire_only_once = yes
+
+		show_target = {
+			267 = { controller = { has_war_with = ROM } }
+		}
+		available = {
+			has_completed_focus = ROM_don_kuban_expedition
+		}
+		launchable = { has_war = yes }
+
+		target_type = { province = 5527 }
+		target_icon = GFX_air_target_icon
+		launch_sound = raid_launch_air
+		arrow = { type = air }
+
+		unit_requirements = {
+			equipment = {
+				type = { fighter tactical_bomber }
+				amount = { min = 30 }
+			}
+		}
+		starting_point = { types = { air_base } }
+
+		success_factors = {
+			success = {
+				base = 0.78
+				air_superiority = { reference = 1 weight = 0.35 start_weight = -0.20 }
+				intel = { reference = 100 weight = 0.20 }
+			}
+			critical = { base = 0.20 }
+		}
+
+		success_levels = {
+			failure = {
+				actor_effects = {
+					var:actor_country = { air_experience = 20 }
+				}
+			}
+			limited_success = {
+				victim_effects = {
+					var:target_state = {
+						damage_building = { type = air_base damage = 2 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 35 }
+				}
+			}
+			success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 60 }
+						damage_building = { type = air_base damage = 3 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 55 add_war_support = 0.04 }
+				}
+			}
+			critical_success = {
+				victim_effects = {
+					var:target_state = {
+						add_dynamic_modifier = { modifier = rom_lfr_raid_disruption days = 90 }
+						damage_building = { type = air_base damage = 4 }
+					}
+				}
+				actor_effects = {
+					var:actor_country = { air_experience = 75 add_war_support = 0.06 }
+				}
+			}
+		}
+	}
+}

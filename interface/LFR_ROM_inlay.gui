@@ -1,0 +1,420 @@
+###########################################################################
+# LFR - Romania (ROM) - Bucharest Crown Council & Ploesti Oil Command UI
+# Embedded directly inside the Focus Tree via focus_inlay_windows (HOI4 1.20)
+# bgfx-safe: fixed non-tiled background + fixed buttons + progressbartype
+###########################################################################
+guiTypes = {
+
+	containerWindowType = {
+		name = "rom_ploesti_crown_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 631 height = 583 }
+		clipping = no
+
+		background = {
+			name = "rom_crown_desk_bg"
+			quadTextureSprite = "GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		# Title Header
+		instantTextBoxType = {
+			name = "rom_desk_title"
+			orientation = upper_left
+			position = { x = 24 y = 18 }
+			font = "hoi_24header"
+			text = "ROM_desk_title_text"
+			format = center
+			maxWidth = 583
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+
+		# Top Command Bar: Active Ruler Portrait + Oil Reserve Pool + Ploesti Quota Gauge
+		iconType = {
+			name = "rom_ruler_portrait"
+			spriteType = "GFX_Portrait_romania_Carol_II"
+			position = { x = 34 y = 54 }
+			scale = 0.34
+			context_aware_tooltip = ROM_desk_ruler_tt
+		}
+
+		instantTextBoxType = {
+			name = "rom_ruler_header_name"
+			position = { x = 104 y = 52 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_desk_ruler_header_text"
+			format = left
+			maxWidth = 284
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_oil_pool_txt"
+			position = { x = 104 y = 98 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_desk_oil_pool_status_text"
+			format = left
+			maxWidth = 284
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_quota_label_txt"
+			position = { x = 396 y = 60 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_desk_quota_status_text"
+			format = left
+			maxWidth = 204
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rom_quota_meter_bar"
+			spriteType = "GFX_rom_quota_meter_bar"
+			position = { x = 396 y = 90 }
+			context_aware_tooltip = ROM_desk_quota_bar_tt
+		}
+
+		# =====================================================================
+		# SECTOR 1: PLOESTI OIL & AIR DEFENSE — x = 26..204
+		# =====================================================================
+		instantTextBoxType = {
+			name = "rom_ploesti_title"
+			position = { x = 26 y = 140 }
+			font = "hoi_18mbs"
+			text = "ROM_sector_ploesti_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_ploesti_meter_txt"
+			position = { x = 26 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_ploesti_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rom_ploesti_meter_bar"
+			spriteType = "GFX_rom_sector_meter_bar"
+			position = { x = 38 y = 184 }
+			context_aware_tooltip = ROM_ploesti_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "rom_ploesti_refinery_btn"
+			position = { x = 41 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_ploesti_refinery"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_ploesti_refinery_tt
+		}
+		iconType = {
+			name = "rom_ploesti_refinery_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_ploesti_flak_btn"
+			position = { x = 41 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_ploesti_flak"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_ploesti_flak_tt
+		}
+		iconType = {
+			name = "rom_ploesti_flak_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_ploesti_surge_btn"
+			position = { x = 41 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_ploesti_surge"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_ploesti_surge_tt
+		}
+		iconType = {
+			name = "rom_ploesti_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 188 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_ploesti_active_txt"
+			position = { x = 26 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_ploesti_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 2: CARPATHIAN & PRUT FRONTIER — x = 226..404
+		# =====================================================================
+		instantTextBoxType = {
+			name = "rom_carpathian_title"
+			position = { x = 226 y = 140 }
+			font = "hoi_18mbs"
+			text = "ROM_sector_carpathian_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_carpathian_meter_txt"
+			position = { x = 226 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_carpathian_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rom_carpathian_meter_bar"
+			spriteType = "GFX_rom_sector_meter_bar"
+			position = { x = 238 y = 184 }
+			context_aware_tooltip = ROM_carpathian_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "rom_carpathian_fort_btn"
+			position = { x = 241 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_carpathian_fort"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_carpathian_fort_tt
+		}
+		iconType = {
+			name = "rom_carpathian_fort_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_carpathian_mountain_btn"
+			position = { x = 241 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_carpathian_mountain"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_carpathian_mountain_tt
+		}
+		iconType = {
+			name = "rom_carpathian_mountain_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_carpathian_surge_btn"
+			position = { x = 241 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_carpathian_surge"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_carpathian_surge_tt
+		}
+		iconType = {
+			name = "rom_carpathian_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 388 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_carpathian_active_txt"
+			position = { x = 226 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_carpathian_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# SECTOR 3: EASTERN CRUSADE FRONT — x = 426..604
+		# =====================================================================
+		instantTextBoxType = {
+			name = "rom_east_title"
+			position = { x = 426 y = 140 }
+			font = "hoi_18mbs"
+			text = "ROM_sector_east_title"
+			format = center
+			maxWidth = 178
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_east_meter_txt"
+			position = { x = 426 y = 162 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_east_meter_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rom_east_meter_bar"
+			spriteType = "GFX_rom_sector_meter_bar"
+			position = { x = 438 y = 184 }
+			context_aware_tooltip = ROM_east_meter_bar_tt
+		}
+
+		buttonType = {
+			name = "rom_east_mobilize_btn"
+			position = { x = 441 y = 208 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_east_mobilize"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_east_mobilize_tt
+		}
+		iconType = {
+			name = "rom_east_mobilize_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 214 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_east_spearhead_btn"
+			position = { x = 441 y = 250 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_east_spearhead"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_east_spearhead_tt
+		}
+		iconType = {
+			name = "rom_east_spearhead_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 256 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_east_surge_btn"
+			position = { x = 441 y = 292 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_east_surge"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_east_surge_tt
+		}
+		iconType = {
+			name = "rom_east_surge_pip"
+			spriteType = "GFX_blank_leader_portrait"
+			position = { x = 588 y = 298 }
+			scale = 0.85
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rom_east_active_txt"
+			position = { x = 426 y = 336 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_east_active_text"
+			format = center
+			maxWidth = 178
+			maxHeight = 40
+			alwaystransparent = yes
+		}
+
+		# =====================================================================
+		# BOTTOM BAR: BUCHAREST OIL & CROWN DIRECTIVES — (y = 412..555)
+		# =====================================================================
+		instantTextBoxType = {
+			name = "rom_directives_header"
+			position = { x = 24 y = 412 }
+			font = "hoi_20b"
+			text = "ROM_directives_header_text"
+			format = center
+			maxWidth = 583
+			maxHeight = 26
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rom_dir_oil_barter_btn"
+			position = { x = 41 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_dir_oil_barter"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_dir_oil_barter_tt
+		}
+
+		buttonType = {
+			name = "rom_dir_fuel_surge_btn"
+			position = { x = 241 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_dir_fuel_surge"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_dir_fuel_surge_tt
+		}
+
+		buttonType = {
+			name = "rom_dir_quota_dispatch_btn"
+			position = { x = 441 y = 448 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROM_btn_dir_quota_dispatch"
+			clicksound = click_ok
+			context_aware_tooltip = ROM_dir_quota_dispatch_tt
+		}
+
+		instantTextBoxType = {
+			name = "rom_directives_footer"
+			position = { x = 30 y = 496 }
+			font = "hoi_16mbs"
+			context_aware_text = "ROM_directives_footer_text"
+			format = center
+			maxWidth = 571
+			maxHeight = 48
+			alwaystransparent = yes
+		}
+	}
+}

@@ -1,0 +1,141 @@
+###########################################################################
+# LFR - Romania (ROM) - on_actions
+# Lightweight startup, war-entry, Vrancea 1940 event & monthly Inlay heartbeat.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			ROM = {
+				if = {
+					limit = { NOT = { has_country_flag = rom_lfr_setup_done } }
+					rom_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = ROM
+						FROM = { original_tag = ROM }
+					}
+				}
+				ROM = {
+					if = {
+						limit = { NOT = { has_country_flag = rom_lfr_war_entered } }
+						set_country_flag = rom_lfr_war_entered
+						country_event = { id = rom_lfr.10 days = 2 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly_ROM = {
+		effect = {
+			# Sector 1: Ploesti Oil & Air Defense Readiness
+			if = {
+				limit = { has_country_flag = rom_desk_ploesti_unlocked }
+				if = {
+					limit = { check_variable = { rom_ploesti_stance = 2 } }
+					add_to_variable = { rom_ploesti_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { rom_ploesti_stance = 1 } }
+					add_to_variable = { rom_ploesti_meter = 8 }
+				}
+				clamp_variable = { var = rom_ploesti_meter min = 0 max = 100 }
+			}
+
+			# Sector 2: Carpathian & Prut Frontier Readiness
+			if = {
+				limit = { has_country_flag = rom_desk_carpathian_unlocked }
+				if = {
+					limit = { check_variable = { rom_carpathian_stance = 2 } }
+					add_to_variable = { rom_carpathian_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { rom_carpathian_stance = 1 } }
+					add_to_variable = { rom_carpathian_meter = 7 }
+				}
+				clamp_variable = { var = rom_carpathian_meter min = 0 max = 100 }
+			}
+
+			# Sector 3: Eastern Crusade Readiness
+			if = {
+				limit = { has_country_flag = rom_desk_east_unlocked }
+				if = {
+					limit = { check_variable = { rom_east_stance = 2 } }
+					add_to_variable = { rom_east_meter = 12 }
+				}
+				else_if = {
+					limit = { check_variable = { rom_east_stance = 1 } }
+					add_to_variable = { rom_east_meter = 7 }
+				}
+				clamp_variable = { var = rom_east_meter min = 0 max = 100 }
+			}
+
+			# Ploesti Oil Quota Gauge (+10/mo if controlling Muntenia 157, +14 at war)
+			if = {
+				limit = { controls_state = 157 }
+				if = {
+					limit = { has_war = yes }
+					add_to_variable = { rom_ploesti_quota = 14 }
+				}
+				else = {
+					add_to_variable = { rom_ploesti_quota = 9 }
+				}
+				clamp_variable = { var = rom_ploesti_quota min = 0 max = 100 }
+
+				# Oil Pool passive replenishment (+1 every 2 months)
+				add_to_variable = { rom_oil_quarter_counter = 1 }
+				if = {
+					limit = { check_variable = { var = rom_oil_quarter_counter value = 2 compare = greater_than_or_equals } }
+					set_variable = { rom_oil_quarter_counter = 0 }
+					add_to_variable = { rom_oil_pool = 1 }
+					clamp_variable = { var = rom_oil_pool min = 0 max = rom_oil_pool_max }
+				}
+			}
+
+			# Historical November 1940 Vrancea Earthquake Event
+			if = {
+				limit = {
+					NOT = { has_country_flag = rom_vrancea_earthquake_fired }
+					date > 1940.11.1
+				}
+				set_country_flag = rom_vrancea_earthquake_fired
+				country_event = { id = rom_lfr.14 days = 8 }
+			}
+		}
+	}
+
+	on_weekly_ROM = {
+		effect = {
+			# Cleanly restore default ongoing Stance 1 when a 60d Sector Surge expires
+			if = {
+				limit = {
+					check_variable = { rom_ploesti_stance = 3 }
+					NOT = { has_idea = rom_desk_ploesti_surge_idea }
+				}
+				rom_desk_apply_ploesti_refinery = yes
+			}
+			if = {
+				limit = {
+					check_variable = { rom_carpathian_stance = 3 }
+					NOT = { has_idea = rom_desk_carpathian_surge_idea }
+				}
+				rom_desk_apply_carpathian_fort = yes
+			}
+			if = {
+				limit = {
+					check_variable = { rom_east_stance = 3 }
+					NOT = { has_idea = rom_desk_east_surge_idea }
+				}
+				rom_desk_apply_east_mobilize = yes
+			}
+		}
+	}
+}

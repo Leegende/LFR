@@ -1,0 +1,457 @@
+###########################################################################
+# LFR - Romania (ROM) - Scripted Effects
+# Startup initialization, National Unity updater, BoP helpers,
+# and Bucharest Crown Council & Ploesti Oil Command Inlay Stance Effects.
+###########################################################################
+
+rom_lfr_setup_effect = {
+	set_country_flag = rom_lfr_setup_done
+
+	# Starting Spirits
+	add_ideas = rom_lfr_carol_camarilla_idea
+	add_ideas = rom_lfr_agrarian_bottleneck_idea
+
+	# Attach 4 Consolidated Dynamic Modifiers
+	add_dynamic_modifier = { modifier = rom_lfr_economy }
+	add_dynamic_modifier = { modifier = rom_lfr_army }
+	add_dynamic_modifier = { modifier = rom_lfr_farr }
+	add_dynamic_modifier = { modifier = rom_lfr_state_spirit }
+
+	# Attach Ploesti State Modifier on Muntenia (157)
+	157 = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = rom_lfr_ploesti_complex } } }
+			add_dynamic_modifier = { modifier = rom_lfr_ploesti_complex }
+		}
+	}
+
+	# Starting Dynamic Modifier Baselines (zero-clean)
+	set_variable = { rom_eco_buildings_speed = 0 }
+	set_variable = { rom_eco_civ_speed = 0 }
+	set_variable = { rom_eco_mil_speed = 0 }
+	set_variable = { rom_eco_infra_speed = 0 }
+	set_variable = { rom_eco_rail_speed = 0 }
+	set_variable = { rom_eco_supply_node_speed = 0 }
+	set_variable = { rom_eco_synth_speed = 0 }
+	set_variable = { rom_eco_aa_speed = 0 }
+	set_variable = { rom_eco_bunker_speed = 0 }
+	set_variable = { rom_eco_eff_cap = 0 }
+	set_variable = { rom_eco_eff_gain = 0 }
+	set_variable = { rom_eco_eff_start = 0 }
+	set_variable = { rom_eco_line_change = 0 }
+	set_variable = { rom_eco_equip_conv = 0 }
+	set_variable = { rom_eco_output = 0 }
+	set_variable = { rom_eco_repair = 0 }
+	set_variable = { rom_eco_consumer = 0 }
+	set_variable = { rom_eco_resources = 0.05 }
+	set_variable = { rom_eco_fuel_gain = 0.10 }
+	set_variable = { rom_eco_max_fuel = 0.10 }
+	set_variable = { rom_eco_conversion = 0 }
+	set_variable = { rom_eco_research = 0 }
+	set_variable = { rom_eco_stability = 0 }
+	set_variable = { rom_eco_pp = 0 }
+
+	set_variable = { rom_army_org = 0 }
+	set_variable = { rom_army_org_regain = 0 }
+	set_variable = { rom_army_attack = 0 }
+	set_variable = { rom_army_defence = 0 }
+	set_variable = { rom_army_core_def = 0.04 }
+	set_variable = { rom_army_inf_attack = 0 }
+	set_variable = { rom_army_inf_defence = 0 }
+	set_variable = { rom_army_art_attack = 0 }
+	set_variable = { rom_army_art_defence = 0 }
+	set_variable = { rom_army_cav_attack = 0.04 }
+	set_variable = { rom_army_cav_defence = 0 }
+	set_variable = { rom_army_mot_attack = 0 }
+	set_variable = { rom_army_mech_attack = 0 }
+	set_variable = { rom_army_speed = 0 }
+	set_variable = { rom_army_breakthrough = 0 }
+	set_variable = { rom_army_coordination = 0 }
+	set_variable = { rom_army_recon = 0 }
+	set_variable = { rom_army_org_loss_move = 0 }
+	set_variable = { rom_army_planning = 0 }
+	set_variable = { rom_army_max_planning = 0 }
+	set_variable = { rom_army_dig_in = 0 }
+	set_variable = { rom_army_dig_in_speed = 0 }
+	set_variable = { rom_army_conscription = 0 }
+	set_variable = { rom_army_training = 0 }
+	set_variable = { rom_army_reinforce = 0 }
+	set_variable = { rom_army_supply = 0 }
+	set_variable = { rom_army_out_of_supply = 0 }
+	set_variable = { rom_army_winter = 0 }
+	set_variable = { rom_army_cold_acclim = 0 }
+	set_variable = { rom_army_morale = 0 }
+	set_variable = { rom_army_sf_cap = 0.05 }
+	set_variable = { rom_army_sf_attack = 0.05 }
+	set_variable = { rom_army_sf_defence = 0.05 }
+	set_variable = { rom_army_river = 0 }
+	set_variable = { rom_army_cp = 0 }
+	set_variable = { rom_army_xp = 0 }
+	set_variable = { rom_army_capture = 0 }
+	set_variable = { rom_army_vet_losses = 0 }
+
+	set_variable = { rom_farr_superiority = 0 }
+	set_variable = { rom_farr_cas = 0 }
+	set_variable = { rom_farr_cas_present = 0 }
+	set_variable = { rom_farr_intercept = 0 }
+	set_variable = { rom_farr_mission = 0 }
+	set_variable = { rom_farr_escort = 0 }
+	set_variable = { rom_farr_training_xp = 0 }
+	set_variable = { rom_farr_accidents = 0 }
+	set_variable = { rom_farr_agility = 0 }
+	set_variable = { rom_farr_defence = 0 }
+	set_variable = { rom_farr_attack = 0 }
+	set_variable = { rom_farr_range = 0 }
+	set_variable = { rom_farr_aces = 0 }
+	set_variable = { rom_farr_night = 0 }
+	set_variable = { rom_farr_weather = 0 }
+	set_variable = { rom_farr_airbase_speed = 0 }
+	set_variable = { rom_farr_static_aa = 0.05 }
+	set_variable = { rom_farr_air_damage = 0 }
+	set_variable = { rom_farr_xp = 0 }
+
+	# National Unity & Inlay Variables
+	set_variable = { rom_unity = 55 }
+	rom_lfr_update_unity_effect = yes
+
+	set_variable = { rom_oil_pool = 3 }
+	set_variable = { rom_oil_pool_max = 12 }
+	set_variable = { rom_oil_quarter_counter = 0 }
+	set_variable = { rom_ploesti_quota = 35 }
+
+	set_variable = { rom_ploesti_meter = 20 }
+	set_variable = { rom_carpathian_meter = 15 }
+	set_variable = { rom_east_meter = 10 }
+
+	set_variable = { rom_ploesti_stance = 1 }
+	set_variable = { rom_carpathian_stance = 0 }
+	set_variable = { rom_east_stance = 0 }
+	set_country_flag = rom_desk_ploesti_unlocked
+	add_ideas = rom_desk_ploesti_refinery_idea
+
+	# Activate Dual-Positive BoP
+	set_power_balance = {
+		id = rom_lfr_power_balance
+		set_value = -0.10
+	}
+}
+
+### National Unity -> Dynamic Modifier Scaling (0..100, always forgiving!)
+rom_lfr_update_unity_effect = {
+	clamp_variable = { var = rom_unity min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { var = rom_unity value = 85 compare = greater_than_or_equals } }
+		set_variable = { rom_state_pp = 0.12 }
+		set_variable = { rom_state_stability = 0.10 }
+		set_variable = { rom_state_ws = 0.08 }
+		set_variable = { rom_state_conscription = 0.08 }
+		set_variable = { rom_state_output = 0.06 }
+		set_variable = { rom_state_research = 0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { var = rom_unity value = 65 compare = greater_than_or_equals } }
+		set_variable = { rom_state_pp = 0.08 }
+		set_variable = { rom_state_stability = 0.06 }
+		set_variable = { rom_state_ws = 0.05 }
+		set_variable = { rom_state_conscription = 0.05 }
+		set_variable = { rom_state_output = 0.03 }
+		set_variable = { rom_state_research = 0.02 }
+	}
+	else_if = {
+		limit = { check_variable = { var = rom_unity value = 40 compare = greater_than_or_equals } }
+		set_variable = { rom_state_pp = 0.04 }
+		set_variable = { rom_state_stability = 0.03 }
+		set_variable = { rom_state_ws = 0.02 }
+		set_variable = { rom_state_conscription = 0.02 }
+		set_variable = { rom_state_output = 0 }
+		set_variable = { rom_state_research = 0 }
+	}
+	else = {
+		set_variable = { rom_state_pp = 0 }
+		set_variable = { rom_state_stability = -0.02 }
+		set_variable = { rom_state_ws = 0 }
+		set_variable = { rom_state_conscription = 0 }
+		set_variable = { rom_state_output = 0 }
+		set_variable = { rom_state_research = 0 }
+	}
+}
+
+rom_lfr_unity_up_5_effect = {
+	custom_effect_tooltip = rom_lfr_unity_up_5_tt
+	hidden_effect = {
+		add_to_variable = { rom_unity = 5 }
+		rom_lfr_update_unity_effect = yes
+	}
+}
+
+rom_lfr_unity_up_10_effect = {
+	custom_effect_tooltip = rom_lfr_unity_up_10_tt
+	hidden_effect = {
+		add_to_variable = { rom_unity = 10 }
+		rom_lfr_update_unity_effect = yes
+	}
+}
+
+rom_lfr_oil_pool_up_1_effect = {
+	custom_effect_tooltip = rom_lfr_oil_pool_up_1_tt
+	hidden_effect = {
+		add_to_variable = { rom_oil_pool = 1 }
+		clamp_variable = { var = rom_oil_pool min = 0 max = rom_oil_pool_max }
+	}
+}
+
+rom_lfr_oil_pool_up_2_effect = {
+	custom_effect_tooltip = rom_lfr_oil_pool_up_2_tt
+	hidden_effect = {
+		add_to_variable = { rom_oil_pool = 2 }
+		clamp_variable = { var = rom_oil_pool min = 0 max = rom_oil_pool_max }
+	}
+}
+
+### Balance of Power Shift Helpers (Single-Line Tooltips)
+rom_lfr_bop_shift_crown_small = {
+	add_power_balance_value = {
+		id = rom_lfr_power_balance
+		value = -0.08
+	}
+}
+rom_lfr_bop_shift_crown_medium = {
+	add_power_balance_value = {
+		id = rom_lfr_power_balance
+		value = -0.15
+	}
+}
+rom_lfr_bop_shift_marshal_small = {
+	add_power_balance_value = {
+		id = rom_lfr_power_balance
+		value = 0.08
+	}
+}
+rom_lfr_bop_shift_marshal_medium = {
+	add_power_balance_value = {
+		id = rom_lfr_power_balance
+		value = 0.15
+	}
+}
+
+### Inlay Sector 1: Ploesti Oil & Flak Command
+rom_desk_apply_ploesti_refinery = {
+	set_variable = { rom_ploesti_stance = 1 }
+	remove_ideas = rom_desk_ploesti_flak_idea
+	remove_ideas = rom_desk_ploesti_surge_idea
+	add_ideas = rom_desk_ploesti_refinery_idea
+}
+rom_desk_apply_ploesti_flak = {
+	set_variable = { rom_ploesti_stance = 2 }
+	remove_ideas = rom_desk_ploesti_refinery_idea
+	remove_ideas = rom_desk_ploesti_surge_idea
+	add_ideas = rom_desk_ploesti_flak_idea
+}
+rom_desk_apply_ploesti_surge = {
+	set_variable = { rom_ploesti_stance = 3 }
+	set_variable = { rom_ploesti_meter = 0 }
+	remove_ideas = rom_desk_ploesti_refinery_idea
+	remove_ideas = rom_desk_ploesti_flak_idea
+	add_timed_idea = { idea = rom_desk_ploesti_surge_idea days = 60 }
+	add_fuel = 35000
+}
+
+### Inlay Sector 2: Carpathian & Prut Frontier
+rom_desk_apply_carpathian_fort = {
+	set_variable = { rom_carpathian_stance = 1 }
+	remove_ideas = rom_desk_carpathian_mountain_idea
+	remove_ideas = rom_desk_carpathian_surge_idea
+	add_ideas = rom_desk_carpathian_fort_idea
+}
+rom_desk_apply_carpathian_mountain = {
+	set_variable = { rom_carpathian_stance = 2 }
+	remove_ideas = rom_desk_carpathian_fort_idea
+	remove_ideas = rom_desk_carpathian_surge_idea
+	add_ideas = rom_desk_carpathian_mountain_idea
+}
+rom_desk_apply_carpathian_surge = {
+	set_variable = { rom_carpathian_stance = 3 }
+	set_variable = { rom_carpathian_meter = 0 }
+	remove_ideas = rom_desk_carpathian_fort_idea
+	remove_ideas = rom_desk_carpathian_mountain_idea
+	add_timed_idea = { idea = rom_desk_carpathian_surge_idea days = 60 }
+	add_command_power = 25
+}
+
+### Inlay Sector 3: Eastern Crusade Sector
+rom_desk_apply_east_mobilize = {
+	set_variable = { rom_east_stance = 1 }
+	remove_ideas = rom_desk_east_spearhead_idea
+	remove_ideas = rom_desk_east_surge_idea
+	add_ideas = rom_desk_east_mobilize_idea
+}
+rom_desk_apply_east_spearhead = {
+	set_variable = { rom_east_stance = 2 }
+	remove_ideas = rom_desk_east_mobilize_idea
+	remove_ideas = rom_desk_east_surge_idea
+	add_ideas = rom_desk_east_spearhead_idea
+}
+rom_desk_apply_east_surge = {
+	set_variable = { rom_east_stance = 3 }
+	set_variable = { rom_east_meter = 0 }
+	remove_ideas = rom_desk_east_mobilize_idea
+	remove_ideas = rom_desk_east_spearhead_idea
+	add_timed_idea = { idea = rom_desk_east_surge_idea days = 60 }
+	army_experience = 25
+}
+
+###########################################################################
+# LFR Elite Focus Tank Variants (NSB Tank Designer - ROM Armor & Rockets)
+# Unlocks base chassis tech (ROM has no dedicated armor tech folder) and
+# creates high-performance historical variants with partially unresearched
+# late-war modules (incl. Rocket Rails), delivering stockpile batches.
+###########################################################################
+
+lfr_rom_spawn_maresal_m05_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_maresal_m05_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_light_tank_hetzer_technology } }
+			set_technology = { ger_light_tank_hetzer_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_maresal_m05 } }
+			set_country_flag = lfr_var_rom_maresal_m05
+			create_equipment_variant = {
+				name = "Maresal M-05 (75mm Resita)"
+				type = light_tank_hetzer_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = light_turret_2_module
+					main_armament_slot = light_hard_cannon_2_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = diesel_engine_module
+					special_type_slot_1 = tank_radio_3_module
+					special_type_slot_2 = sloped_armor_module
+					special_type_slot_3 = panzergranate_module
+					special_type_slot_4 = stabilizer_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_hetzer_chassis
+			variant_name = "Maresal M-05 (75mm Resita)"
+			amount = 90
+			producer = ROM
+		}
+	}
+}
+
+lfr_rom_spawn_tacam_t60_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_tacam_t60_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = sov_light_tank_t70_chassis_technology } }
+			set_technology = { sov_light_tank_t70_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_tacam_t60 } }
+			set_country_flag = lfr_var_rom_tacam_t60
+			create_equipment_variant = {
+				name = "TACAM T-60 (76mm ZIS-3)"
+				type = light_tank_t70_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = light_turret_2_module
+					main_armament_slot = light_hard_cannon_2_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = gasoline_engine_module
+					special_type_slot_1 = tank_radio_2_module
+					special_type_slot_2 = armor_skirts_module
+					special_type_slot_3 = apcr_round_module
+					special_type_slot_4 = extra_ammo_storage_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_t70_chassis
+			variant_name = "TACAM T-60 (76mm ZIS-3)"
+			amount = 100
+			producer = ROM
+		}
+	}
+}
+
+lfr_rom_spawn_t4_grivita_rocket_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_t4_grivita_rocket_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = ger_medium_tank_panzer_4_ausf_j_chassis_technology } }
+			set_technology = { ger_medium_tank_panzer_4_ausf_j_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_t4_grivita_rocket } }
+			set_country_flag = lfr_var_rom_t4_grivita_rocket
+			create_equipment_variant = {
+				name = "T-4 Grivita (Rocket Salvo)"
+				type = medium_tank_panzer_4_ausf_j_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = ger_pz4_turret_improved_module
+					main_armament_slot = medium_soft_cannon_3_module
+					suspension_type_slot = torsion_bar_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = diesel_engine_module
+					special_type_slot_1 = tank_radio_3_module
+					special_type_slot_2 = rocket_rails_module
+					special_type_slot_3 = sloped_armor_module
+					special_type_slot_4 = stabilizer_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_panzer_4_ausf_j_chassis
+			variant_name = "T-4 Grivita (Rocket Salvo)"
+			amount = 90
+			producer = ROM
+		}
+	}
+}
+
+lfr_rom_spawn_tiger_regiment1_variant = {
+	custom_effect_tooltip = lfr_rom_spawn_tiger_regiment1_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_tech = hun_heavy_tank_tiger_1_chassis_technology } }
+			set_technology = { hun_heavy_tank_tiger_1_chassis_technology = 1 popup = no }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lfr_var_rom_tiger_regiment1 } }
+			set_country_flag = lfr_var_rom_tiger_regiment1
+			create_equipment_variant = {
+				name = "Tiger I (Divizia 1 Blindata)"
+				type = heavy_tank_tiger_1_chassis
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					turret_type_slot = ger_tiger_turret_refit_module
+					main_armament_slot = heavy_hard_cannon_3_module
+					suspension_type_slot = interleaved_suspension_module
+					armor_type_slot = welded_armor_module
+					engine_type_slot = petrol_electric_engine_module
+					special_type_slot_1 = tank_radio_3_module
+					special_type_slot_2 = sloped_armor_module
+					special_type_slot_3 = panzergranate_module
+					special_type_slot_4 = stabilizer_module
+					special_type_slot_5 = rocket_rails_module
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = heavy_tank_tiger_1_chassis
+			variant_name = "Tiger I (Divizia 1 Blindata)"
+			amount = 60
+			producer = ROM
+		}
+	}
+}

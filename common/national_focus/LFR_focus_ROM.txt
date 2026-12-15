@@ -1,0 +1,3113 @@
+###########################################################################
+# LFR - Romania (ROM) Flagship Focus Tree — Oil & Carpathian Bastion
+# 163 High-Impact Focuses | 5 Organic Diamond Pillars (x=0..70) | 0% Navy | FOCUS_POINT_DAYS = 1
+# Features: Bucharest Crown Council & Ploesti Oil Command Inlay (HOI4 1.20),
+# 10-Op Marele Stat Major Board, Dual-Positive BoP, 6 MIOs, 6 SPs, 5 Raids.
+###########################################################################
+focus_tree = {
+	id = ROM_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ROM
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 300
+		y = 1650
+	}
+	inlay_window = {
+		id = rom_ploesti_crown_inlay_window
+		position = {
+			x = 7168
+			y = 200
+		}
+	}
+
+	focus = {
+		id = ROM_the_carol_question
+		icon = GFX_rom_focus_game_pol
+		x = 7
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = rom_lfr.1 days = 1 }
+			custom_effect_tooltip = rom_lfr_1_event_tt
+			add_political_power = 40
+			add_stability = 0.04
+			rom_lfr_unity_up_5_effect = yes
+			custom_effect_tooltip = ROM_calinescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_national_bank_gold_standard
+		icon = GFX_rom_focus_tax_ref
+		x = 0
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_the_carol_question }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { rom_eco_pp = 0.05 tooltip = political_power_factor_tt }
+			custom_effect_tooltip = ROM_slavescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_royal_dictatorship_path
+		icon = GFX_rom_focus_carol_dict
+		x = 3
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_the_carol_question }
+		mutually_exclusive = { focus = ROM_marshal_directorate_path focus = ROM_constitutional_regency_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.2 days = 1 }
+			custom_effect_tooltip = rom_lfr_2_event_tt
+			add_ideas = rom_lfr_royal_front_idea
+			remove_ideas = rom_lfr_carol_camarilla_idea
+			add_political_power = 35
+			rom_lfr_bop_shift_crown_medium = yes
+			custom_effect_tooltip = ROM_tatarescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_marshal_directorate_path
+		icon = GFX_rom_focus_secure_pow
+		x = 7
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_the_carol_question }
+		mutually_exclusive = { focus = ROM_royal_dictatorship_path focus = ROM_constitutional_regency_path }
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = rom_lfr.3 days = 1 }
+			custom_effect_tooltip = rom_lfr_3_event_tt
+			set_country_flag = rom_ruler_antonescu
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.25 }
+			add_ideas = rom_lfr_marshal_directorate_idea
+			remove_ideas = rom_lfr_carol_camarilla_idea
+			add_war_support = 0.06
+			add_command_power = 25
+			rom_lfr_bop_shift_marshal_medium = yes
+			custom_effect_tooltip = ROM_mihai_antonescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_constitutional_regency_path
+		icon = GFX_rom_focus_monarchism
+		x = 11
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_the_carol_question }
+		mutually_exclusive = { focus = ROM_royal_dictatorship_path focus = ROM_marshal_directorate_path }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = rom_lfr.4 days = 1 }
+			custom_effect_tooltip = rom_lfr_4_event_tt
+			set_country_flag = rom_ruler_michael
+			retire_character = ROM_carol_ii
+			promote_character = ROM_king_michael
+			add_ideas = rom_lfr_crown_council_idea
+			remove_ideas = rom_lfr_carol_camarilla_idea
+			add_stability = 0.06
+			rom_lfr_bop_shift_crown_medium = yes
+			custom_effect_tooltip = ROM_maniu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_ssi_intelligence_service
+		icon = GFX_rom_focus_gen_spy
+		x = 14
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_the_carol_question }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_recon = 0.06 tooltip = recon_factor_tt }
+			add_to_variable = { rom_army_planning = 0.05 tooltip = planning_speed_tt }
+			custom_effect_tooltip = ROM_moruzov_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_frontul_renasterii
+		icon = GFX_rom_focus_parties_end
+		x = 2
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_dictatorship_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			add_stability = 0.05
+			rom_lfr_unity_up_5_effect = yes
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ROM_reform_royal_court
+		icon = GFX_rom_focus_limit_carol
+		x = 4
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_dictatorship_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_country_leader = { character = ROM_carol_ii ruling_only = yes } }
+				swap_ruler_traits = { remove = rom_lfr_carol_ii_trait add = rom_lfr_carol_reformed_trait }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { rom_eco_resources = 0.05 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_conducator_war_decrees
+		icon = GFX_rom_focus_divert_army
+		x = 6
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_marshal_directorate_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 30
+			add_war_support = 0.05
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_mil_speed = 0.06 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { rom_eco_conversion = -0.15 tooltip = conversion_cost_civ_to_mil_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_military_prefectures
+		icon = GFX_rom_focus_palace_coup
+		x = 8
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_marshal_directorate_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_conscription = 0.06 tooltip = conscription_factor_tt }
+			add_to_variable = { rom_army_org = 0.03 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_crown_council_charter
+		icon = GFX_rom_focus_new_const
+		x = 10
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_constitutional_regency_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			rom_lfr_unity_up_10_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { rom_eco_eff_cap = 0.04 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_parliamentary_war_budget
+		icon = GFX_rom_focus_const_ref
+		x = 12
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_constitutional_regency_path }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ssi_counterespionage
+		icon = GFX_rom_focus_bucharest_sec
+		x = 14
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_ssi_intelligence_service }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 25
+			custom_effect_tooltip = ROM_cristescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_orthodox_patriarchate_accord
+		icon = GFX_rom_focus_appease_church
+		x = 0
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_palace_guard_expansion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.6 days = 1 }
+			custom_effect_tooltip = rom_lfr_6_event_tt
+			add_stability = 0.05
+			rom_lfr_unity_up_5_effect = yes
+			custom_effect_tooltip = ROM_cristea_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_royal_gendarmerie_order
+		icon = GFX_rom_focus_dissolve_para
+		x = 7
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_frontul_renasterii focus = ROM_reform_royal_court focus = ROM_conducator_war_decrees focus = ROM_military_prefectures focus = ROM_crown_council_charter focus = ROM_parliamentary_war_budget }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_state_industrial_syndicates
+		icon = GFX_rom_focus_nat_effort
+		x = 14
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ssi_counterespionage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_output = 0.04 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { rom_eco_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			custom_effect_tooltip = ROM_manoilescu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_rural_literacy_campaign
+		icon = GFX_rom_focus_literacy
+		x = 0
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_orthodox_patriarchate_accord }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.04
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_straja_tarii_youth
+		icon = GFX_rom_focus_sentinels
+		x = 2
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = ROM_orthodox_patriarchate_accord focus = ROM_balkan_broadcasting_network }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 35000
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_conscription = 0.05 tooltip = conscription_factor_tt }
+			add_to_variable = { rom_army_training = -0.06 tooltip = rom_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_suppress_iron_guard
+		icon = GFX_rom_focus_combat_ig
+		x = 5
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_gendarmerie_order }
+		mutually_exclusive = { focus = ROM_coopt_legionary_labor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.5 days = 1 }
+			custom_effect_tooltip = rom_lfr_5_event_tt
+			add_ideas = rom_lfr_iron_guard_suppressed_idea
+			add_stability = 0.06
+			rom_lfr_unity_up_5_effect = yes
+			rom_lfr_bop_shift_crown_small = yes
+		}
+	}
+
+	focus = {
+		id = ROM_coopt_legionary_labor
+		icon = GFX_rom_focus_legion_state
+		x = 9
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_gendarmerie_order }
+		mutually_exclusive = { focus = ROM_suppress_iron_guard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.5 days = 1 }
+			custom_effect_tooltip = rom_lfr_5_event_tt
+			add_ideas = rom_lfr_legionary_labor_corps_idea
+			add_manpower = 40000
+			rom_lfr_bop_shift_marshal_small = yes
+		}
+	}
+
+	focus = {
+		id = ROM_national_mobilization_act
+		icon = GFX_rom_focus_ig_recruit
+		x = 12
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = ROM_bucharest_police_prefecture focus = ROM_state_industrial_syndicates }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_manpower = 50000
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_reinforce = 0.02 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_foundations_academies
+		icon = GFX_rom_focus_academies
+		x = 2
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_rural_literacy_campaign focus = ROM_straja_tarii_youth }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = ROM_expand_rural_municipalities
+		icon = GFX_rom_focus_rural_towns
+		x = 6
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_suppress_iron_guard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			256 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			159 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ROM_tariff_customs_reform
+		icon = GFX_rom_focus_tariffs
+		x = 10
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_coopt_legionary_labor focus = ROM_national_mobilization_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { rom_eco_buildings_speed = 0.04 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_wartime_censorship_bureau
+		icon = GFX_rom_focus_nation_faith
+		x = 14
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_scouts_cadets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_stability = 0.04
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_bucharest_polytechnic
+		icon = GFX_rom_focus_engineering
+		x = 1
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_royal_foundations_academies }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_bucharest_polytechnic bonus = 1.0 uses = 2 category = electronics }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_arcul_de_triumf_ceremony
+		icon = GFX_rom_focus_cap_balkans
+		x = 5
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_royal_foundations_academies focus = ROM_expand_rural_municipalities }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.20 days = 1 }
+			custom_effect_tooltip = rom_lfr_20_event_tt
+			add_stability = 0.05
+			add_war_support = 0.05
+			rom_lfr_unity_up_10_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_peasant_credit_cooperatives
+		icon = GFX_rom_focus_rural_comm
+		x = 9
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_expand_rural_municipalities focus = ROM_tariff_customs_reform }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			301 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			429 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_emergency_civil_defense
+		icon = GFX_rom_focus_gen_aa
+		x = 13
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_tariff_customs_reform focus = ROM_wartime_censorship_bureau }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_repair = 0.12 tooltip = industry_repair_factor_tt }
+			add_to_variable = { rom_eco_aa_speed = 0.12 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_university_of_bucharest_physics
+		icon = GFX_rom_focus_gen_nuke
+		x = 3
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_bucharest_polytechnic focus = ROM_arcul_de_triumf_ceremony }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+			if = {
+			limit = {
+			controls_state = 157
+			157 = { free_building_slots = { building = nuclear_facility size > 0 include_locked = yes } }
+			}
+			157 = { add_building_construction = { type = nuclear_facility level = 1 province = 14398 instant_build = yes } }
+			}
+			custom_effect_tooltip = ROM_hulubei_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_greater_romania_civic_pride
+		icon = GFX_rom_focus_new_kingdom
+		x = 7
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_arcul_de_triumf_ceremony focus = ROM_peasant_credit_cooperatives }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			rom_lfr_unity_up_10_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_pp = 0.08 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_wartime_women_auxiliaries
+		icon = GFX_rom_focus_farmers
+		x = 11
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_peasant_credit_cooperatives focus = ROM_emergency_civil_defense }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 65000
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_eternal_carpathian_state
+		icon = GFX_rom_focus_corner_balkans
+		x = 7
+		y = 8
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_university_of_bucharest_physics focus = ROM_greater_romania_civic_pride focus = ROM_wartime_women_auxiliaries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.08
+			rom_lfr_unity_up_10_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { rom_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ploesti_extraction_drive
+		icon = GFX_rom_focus_rom_oil
+		x = 23
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 157 }
+				157 = {
+					add_resource = { type = oil amount = 80 }
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = fuel_silo size > 1 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = fuel_silo size > 0 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+					}
+				}
+			}
+			rom_lfr_oil_pool_up_2_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_fuel_gain = 0.12 tooltip = fuel_gain_factor_tt }
+			custom_effect_tooltip = ROM_edeleanu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_danube_rail_network
+		icon = GFX_rom_focus_iron_road
+		x = 16
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_extraction_drive }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 159 159 = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } }
+				159 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 430 430 = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } }
+				430 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = ROM }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_rail_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+			custom_effect_tooltip = ROM_cfr_concern_tt
+		}
+	}
+
+	focus = {
+		id = ROM_wohlthat_oil_pact
+		icon = GFX_rom_focus_oil_coop
+		x = 20
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_extraction_drive }
+		mutually_exclusive = { focus = ROM_sovereign_oil_trust }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = rom_lfr.7 days = 1 }
+			custom_effect_tooltip = rom_lfr_7_event_tt
+			add_ideas = rom_lfr_wohlthat_oil_pact_idea
+			157 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = ROM_wohlthat_oil_pact bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = ROM_sovereign_oil_trust
+		icon = GFX_rom_focus_oil_nat
+		x = 26
+		y = 1
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_extraction_drive }
+		mutually_exclusive = { focus = ROM_wohlthat_oil_pact }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = rom_lfr.8 days = 1 }
+			custom_effect_tooltip = rom_lfr_8_event_tt
+			add_ideas = rom_lfr_sovereign_oil_trust_idea
+			157 = { add_resource = { type = oil amount = 100 } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_max_fuel = 0.20 tooltip = max_fuel_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ten_year_modernization
+		icon = GFX_rom_focus_ten_yp
+		x = 30
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_extraction_drive }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_ten_year_modernization bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { rom_eco_civ_speed = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ploesti_cracking_towers
+		icon = GFX_rom_focus_oil_extract
+		x = 18
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_rail_network focus = ROM_wohlthat_oil_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 157 157 = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = yes } } }
+			157 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			rom_lfr_oil_pool_up_2_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_synth_speed = 0.12 tooltip = production_speed_synthetic_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_german_machine_imports
+		icon = GFX_rom_focus_ger_4yp
+		x = 21
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_wohlthat_oil_pact }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_eff_start = 0.08 tooltip = production_factory_start_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_constanta_oil_pipelines
+		icon = GFX_rom_focus_vein_nation
+		x = 25
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_sovereign_oil_trust }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 428 }
+				428 = {
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = fuel_silo size > 1 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = fuel_silo size > 0 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+					}
+					if = {
+						limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			add_fuel = 45000
+		}
+	}
+
+	focus = {
+		id = ROM_domestic_machine_tools
+		icon = GFX_rom_focus_machinery
+		x = 28
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_sovereign_oil_trust focus = ROM_ten_year_modernization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			256 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_malaxa_heavy_works
+		icon = GFX_rom_focus_arsenal_crown
+		x = 20
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_pipeline_guards }
+		mutually_exclusive = { focus = ROM_danube_breadbasket_model }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			remove_ideas = rom_lfr_agrarian_bottleneck_idea
+			157 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			if = {
+			limit = { free_building_slots = { building = industrial_district size > 0 include_locked = yes } }
+			add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+			}
+			}
+			mio:rom_malaxa_mobile_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = ROM_malaxa_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_danube_breadbasket_model
+		icon = GFX_rom_focus_breadbasket
+		x = 26
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_pipeline_guards }
+		mutually_exclusive = { focus = ROM_malaxa_heavy_works }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			remove_ideas = rom_lfr_agrarian_bottleneck_idea
+			256 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			301 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { rom_eco_civ_speed = 0.08 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_resita_metallurgical_basin
+		icon = GFX_rom_focus_resita
+		x = 16
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_malaxa_heavy_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			156 = {
+			add_resource = { type = steel amount = 32 }
+			if = {
+			limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = yes } }
+			add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+			}
+			}
+			154 = { add_resource = { type = aluminium amount = 24 } }
+			custom_effect_tooltip = ROM_auschnitt_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_bucharest_ford_conversion
+		icon = GFX_rom_focus_seize_ford
+		x = 19
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_malaxa_heavy_works }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = ROM }
+		}
+	}
+
+	focus = {
+		id = ROM_iasi_moldovan_industry
+		icon = GFX_rom_focus_iasi_zone
+		x = 23
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_malaxa_heavy_works focus = ROM_danube_breadbasket_model }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			159 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			add_resource = { type = coal amount = 25 }
+			}
+		}
+	}
+
+	focus = {
+		id = ROM_crisana_dobrudja_granaries
+		icon = GFX_rom_focus_crisana_gran
+		x = 27
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_breadbasket_model }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			301 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			if = {
+				limit = { controls_state = 153 }
+				153 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			else = {
+				428 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_forestry_timber
+		icon = GFX_rom_focus_forestry
+		x = 30
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_breadbasket_model }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			156 = { add_resource = { type = coal amount = 25 } }
+			346 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_resources = 0.06 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_hydroelectric
+		icon = GFX_rom_focus_const_tools
+		x = 17
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_resita_metallurgical_basin focus = ROM_bucharest_ford_conversion }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 157 157 = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = yes } } }
+			157 = { add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+			limit = { controls_state = 156 156 = { free_building_slots = { building = dam_mountain size > 0 include_locked = yes } } }
+			156 = { add_building_construction = { type = dam_mountain level = 1 province = 14205 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_baita_bihor_mines
+		icon = GFX_rom_focus_excav
+		x = 21
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_bucharest_ford_conversion focus = ROM_iasi_moldovan_industry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			429 = {
+			add_resource = { type = steel amount = 20 }
+			add_resource = { type = aluminium amount = 22 }
+			add_resource = { type = tungsten amount = 16 }
+			}
+			add_tech_bonus = { name = ROM_baita_bihor_mines bonus = 1.0 uses = 2 technology = excavation_2_technology technology = excavation_3_technology technology = excavation_4_technology }
+		}
+	}
+
+	focus = {
+		id = ROM_synthetic_rubber_plants
+		icon = GFX_rom_focus_synth_rub
+		x = 25
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_iasi_moldovan_industry focus = ROM_crisana_dobrudja_granaries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 256 256 = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = yes } } }
+			256 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			if = {
+			limit = { controls_state = 154 154 = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = yes } } }
+			154 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_synth_speed = 0.12 tooltip = production_speed_synthetic_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_danube_export_barges
+		icon = GFX_rom_focus_inc_exports
+		x = 29
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_crisana_dobrudja_granaries focus = ROM_carpathian_forestry_timber }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			430 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			if = {
+				limit = { controls_state = 155 }
+				155 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			else = {
+				156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_banat_arms_complex
+		icon = GFX_rom_focus_repurpose_car
+		x = 18
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_carpathian_hydroelectric focus = ROM_baita_bihor_mines }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			154 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			if = {
+			limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = yes } }
+			add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = ROM_transylvanian_industrial_hub
+		icon = GFX_rom_focus_five_yp
+		x = 23
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_baita_bihor_mines focus = ROM_synthetic_rubber_plants }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			156 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			if = {
+			limit = { free_building_slots = { building = industrial_district size > 0 include_locked = yes } }
+			add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = ROM_oltenia_munitions_depots
+		icon = GFX_rom_focus_dev_rom
+		x = 28
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_synthetic_rubber_plants focus = ROM_danube_export_barges }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			256 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_mobilize_war_economy
+		icon = GFX_rom_focus_divert_army
+		x = 20
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_banat_arms_complex focus = ROM_transylvanian_industrial_hub }
+		available = { OR = { has_war = yes threat > 0.35 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { NOT = { has_idea = war_economy has_idea = tot_economic_mobilisation } }
+			add_ideas = war_economy
+			}
+			else = { add_political_power = 35 }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_dispersed_ploesti_storage
+		icon = GFX_rom_focus_oil_extract
+		x = 26
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_transylvanian_industrial_hub focus = ROM_oltenia_munitions_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 157 }
+				157 = {
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = fuel_silo size > 1 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = fuel_silo size > 0 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 156 }
+				156 = {
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = { free_building_slots = { building = fuel_silo size > 0 include_locked = no } }
+						add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+					}
+				}
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_max_fuel = 0.25 tooltip = max_fuel_factor_tt }
+			rom_lfr_oil_pool_up_2_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_oil_engine_of_axis
+		icon = GFX_rom_focus_rom_oil
+		x = 23
+		y = 9
+		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_mobilize_war_economy focus = ROM_dispersed_ploesti_storage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = {
+			add_resource = { type = oil amount = 120 }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { rom_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_diplomacy
+		icon = GFX_rom_focus_preserve
+		x = 38
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 35
+			add_war_support = 0.04
+			set_country_flag = rom_desk_carpathian_unlocked
+			if = { limit = { check_variable = { rom_carpathian_stance = 0 } } rom_desk_apply_carpathian_fort = yes }
+			custom_effect_tooltip = ROM_gafencu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_berlin_bucharest_oil_axis
+		icon = GFX_rom_focus_axis_mem
+		x = 34
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_carpathian_diplomacy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { GER = { exists = yes NOT = { has_war_with = ROM } } }
+			GER = { add_opinion_modifier = { target = ROM modifier = rom_lfr_axis_oil_partner } }
+			}
+			add_tech_bonus = { name = ROM_berlin_bucharest_oil_axis bonus = 1.0 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = ROM_danubian_frontier_accords
+		icon = GFX_rom_focus_invite_rom
+		x = 38
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_carpathian_diplomacy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			every_other_country = {
+			limit = { OR = { tag = HUN tag = BUL } exists = yes NOT = { has_war_with = ROM } }
+			add_opinion_modifier = { target = ROM modifier = rom_lfr_balkan_accord }
+			}
+			add_stability = 0.05
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_bessarabia_frontier_watch
+		icon = GFX_rom_focus_in_defense
+		x = 42
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_carpathian_diplomacy }
+		bypass = { OR = { has_war_with = SOV NOT = { controls_state = 162 } } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.9 days = 1 }
+			custom_effect_tooltip = rom_lfr_9_event_tt
+			if = {
+				limit = { controls_state = 162 }
+				162 = {
+					add_building_construction = { type = bunker level = 2 province = 13777 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 province = 8049 instant_build = yes }
+				}
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = ROM_german_military_mission
+		icon = GFX_rom_focus_ger_4yp
+		x = 32
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_berlin_bucharest_oil_axis }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			air_experience = 20
+			if = {
+			limit = { GER = { exists = yes NOT = { has_war_with = ROM } } }
+			GER = { add_opinion_modifier = { target = ROM modifier = rom_lfr_german_military_mission_op } }
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { rom_army_planning = 0.06 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_rome_bucharest_exchange
+		icon = GFX_rom_focus_foreign_inv
+		x = 36
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_berlin_bucharest_oil_axis focus = ROM_danubian_frontier_accords }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { ITA = { exists = yes NOT = { has_war_with = ROM } } }
+			ITA = { add_opinion_modifier = { target = ROM modifier = rom_lfr_italian_cooperation_op } }
+			}
+			add_tech_bonus = { name = ROM_rome_bucharest_exchange bonus = 1.0 uses = 1 category = air_equipment }
+			156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ROM_fng_fortification_line
+		icon = GFX_rom_focus_carol_line
+		x = 40
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_danubian_frontier_accords focus = ROM_bessarabia_frontier_watch }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 430 }
+			430 = {
+			add_building_construction = { type = bunker level = 3 province = 13977 instant_build = yes }
+			add_building_construction = { type = bunker level = 3 province = 13996 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_dig_in = 0.06 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_redoubt_doctrine
+		icon = GFX_rom_focus_transyl_red
+		x = 44
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_bessarabia_frontier_watch }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 155 }
+			155 = {
+			add_building_construction = { type = bunker level = 2 province = 13942 instant_build = yes }
+			add_building_construction = { type = bunker level = 2 province = 13926 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_axis_steel_for_oil
+		icon = GFX_rom_focus_rom_oil
+		x = 34
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_german_military_mission focus = ROM_rome_bucharest_exchange }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			156 = { add_resource = { type = steel amount = 28 } }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1800 producer = ROM }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 90 producer = ROM }
+			rom_lfr_oil_pool_up_2_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_prut_staging_depots
+		icon = GFX_rom_focus_gen_supply
+		x = 38
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_rome_bucharest_exchange focus = ROM_fng_fortification_line }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 159 159 = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } }
+				159 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 430 430 = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } }
+				430 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_traian_southern_line
+		icon = GFX_rom_focus_traian_line
+		x = 42
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_fng_fortification_line focus = ROM_carpathian_redoubt_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 157 }
+			157 = {
+			add_building_construction = { type = bunker level = 2 province = 5837 instant_build = yes }
+			add_building_construction = { type = bunker level = 2 province = 4554 instant_build = yes }
+			}
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_dig_in_speed = 0.10 tooltip = dig_in_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_operation_munchen
+		icon = GFX_rom_focus_agg_diplo
+		x = 38
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = ROM_axis_steel_for_oil focus = ROM_prut_staging_depots focus = ROM_traian_southern_line }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			country_event = { id = rom_lfr.11 days = 1 }
+			custom_effect_tooltip = rom_lfr_11_event_tt
+			set_country_flag = rom_desk_east_unlocked
+			if = { limit = { check_variable = { rom_east_stance = 0 } } rom_desk_apply_east_mobilize = yes }
+			add_war_support = 0.06
+			army_experience = 30
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_river = -0.06 tooltip = rom_lfr_river_crossing_tt }
+			add_to_variable = { rom_army_attack = 0.04 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_siege_of_odessa
+		icon = GFX_rom_focus_gen_fort
+		x = 34
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_operation_munchen }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.12 days = 1 }
+			custom_effect_tooltip = rom_lfr_12_event_tt
+			army_experience = 25
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { rom_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_crimean_mountain_campaign
+		icon = GFX_rom_focus_vanatori
+		x = 38
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_operation_munchen }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.13 days = 1 }
+			custom_effect_tooltip = rom_lfr_13_event_tt
+			army_experience = 30
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { rom_army_sf_defence = 0.05 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_defense_of_ploesti_heartland
+		icon = GFX_rom_focus_bitter_end
+		x = 42
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_operation_munchen }
+		available = { rom_lfr_homeland_threatened = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = anti_air_building size > 1 include_locked = yes } } }
+				157 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = anti_air_building size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_core_def = 0.08 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { rom_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_transnistria_governorate
+		icon = GFX_rom_focus_secure_gains
+		x = 33
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_siege_of_odessa }
+		available = { OR = { controls_state = 233 has_war_with = SOV } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 30
+			if = {
+			limit = { controls_state = 233 }
+			233 = { add_compliance = 20 }
+			}
+			custom_effect_tooltip = ROM_alexianu_advisor_tt
+		}
+	}
+
+	focus = {
+		id = ROM_don_kuban_expedition
+		icon = GFX_rom_focus_across_tisza
+		x = 38
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_siege_of_odessa focus = ROM_crimean_mountain_campaign }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_winter = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { rom_army_out_of_supply = -0.10 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_total_defense_carpathians
+		icon = GFX_rom_focus_in_defense
+		x = 43
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_defense_of_ploesti_heartland }
+		available = { rom_lfr_homeland_threatened = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 60000
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { rom_army_morale = 0.06 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_caucasus_oil_corridor
+		icon = GFX_rom_focus_rom_oil
+		x = 36
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_transnistria_governorate focus = ROM_don_kuban_expedition }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 50000
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { rom_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_victor_crown
+		icon = GFX_rom_focus_dacia
+		x = 40
+		y = 7
+		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_don_kuban_expedition focus = ROM_total_defense_carpathians }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.08
+			rom_lfr_unity_up_10_effect = yes
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { rom_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_army_reorganization
+		icon = GFX_rom_focus_mod_land
+		x = 53
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_org = 0.04 tooltip = army_org_factor_tt }
+			add_to_variable = { rom_army_xp = 0.10 tooltip = experience_gain_army_factor_tt }
+			custom_effect_tooltip = ROM_dumitrescu_sanatescu_tt
+		}
+	}
+
+	focus = {
+		id = ROM_vanatori_de_munte_corps
+		icon = GFX_rom_focus_vanatori
+		x = 47
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_royal_army_reorganization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_vanatori_de_munte_corps bonus = 1.5 uses = 2 technology = mountaineers_upgrade_2_technology technology = mountaineers_upgrade_3_technology }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { rom_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
+			custom_effect_tooltip = ROM_avramescu_hc_tt
+		}
+	}
+
+	focus = {
+		id = ROM_resita_ordnance_bureau
+		icon = GFX_rom_focus_gen_arty
+		x = 51
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_royal_army_reorganization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_resita_ordnance_bureau bonus = 1.0 uses = 2 category = artillery }
+			if = {
+			limit = { controls_state = 154 154 = { free_building_slots = { building = land_facility size > 0 include_locked = yes } } }
+			154 = { add_building_construction = { type = land_facility level = 1 province = 14213 instant_build = yes } }
+			}
+			mio:rom_resita_ordnance_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = ROM_teodorescu_resita_tt
+		}
+	}
+
+	focus = {
+		id = ROM_cavalry_mobile_corps
+		icon = GFX_rom_focus_gen_cav
+		x = 55
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_royal_army_reorganization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_cavalry_mobile_corps bonus = 1.0 uses = 2 category = motorized_equipment }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_cav_attack = 0.06 tooltip = cavalry_attack_factor_tt }
+			add_to_variable = { rom_army_speed = 0.04 tooltip = army_speed_factor_tt }
+			custom_effect_tooltip = ROM_racovita_hc_tt
+		}
+	}
+
+	focus = {
+		id = ROM_cugir_small_arms
+		icon = GFX_rom_focus_cugir
+		x = 59
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_royal_army_reorganization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_cugir_small_arms bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = ROM }
+			mio:rom_cugir_arsenal_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = ROM_cugir_concern_tt
+		}
+	}
+
+	focus = {
+		id = ROM_mountain_pack_artillery
+		icon = GFX_rom_focus_gen_at
+		x = 46
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_vanatori_de_munte_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_mountain_pack_artillery bonus = 1.5 uses = 2 technology = pack_artillery_2_equipment_technology technology = pack_artillery_3_equipment_technology }
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 120 producer = ROM }
+		}
+	}
+
+	focus = {
+		id = ROM_alpine_winter_training
+		icon = GFX_rom_focus_gen_winter
+		x = 48
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_vanatori_de_munte_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_winter = -0.10 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { rom_army_cold_acclim = 0.15 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { rom_army_sf_defence = 0.06 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_modern_anti_tank_doctrine
+		icon = GFX_rom_focus_gen_at
+		x = 50
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_resita_ordnance_bureau }
+		mutually_exclusive = { focus = ROM_heavy_siege_artillery }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_modern_anti_tank_doctrine bonus = 1.25 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 100 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_heavy_siege_artillery
+		icon = GFX_rom_focus_gen_arty
+		x = 52
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_resita_ordnance_bureau }
+		mutually_exclusive = { focus = ROM_modern_anti_tank_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_heavy_siege_artillery bonus = 1.25 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 100 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_art_attack = 0.07 tooltip = army_artillery_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_malaxa_armored_carriers
+		icon = GFX_rom_focus_mechanize
+		x = 54
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_cavalry_mobile_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_malaxa_armored_carriers bonus = 1.25 uses = 2 category = armored_car }
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 90 producer = ROM }
+			mio:rom_malaxa_mobile_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = ROM_leonida_concern_tt
+		}
+	}
+
+	focus = {
+		id = ROM_moto_mechanized_cavalry
+		icon = GFX_rom_focus_mobile_war
+		x = 56
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_cavalry_mobile_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_moto_mechanized_cavalry bonus = 1.25 uses = 2 category = cat_mechanized_equipment }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_mot_attack = 0.07 tooltip = motorized_attack_factor_tt }
+			add_to_variable = { rom_army_org_loss_move = -0.08 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_zb53_machine_guns
+		icon = GFX_rom_focus_queen_battle
+		x = 58
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_cugir_small_arms }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_inf_defence = 0.07 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { rom_army_inf_attack = 0.04 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_logistics_corps
+		icon = GFX_rom_focus_gen_supply
+		x = 60
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_cugir_small_arms }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_carpathian_logistics_corps bonus = 1.0 uses = 2 category = support_tech }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_supply = -0.07 tooltip = supply_consumption_factor_tt }
+			custom_effect_tooltip = ROM_pantazi_hc_tt
+		}
+	}
+
+	focus = {
+		id = ROM_elite_mountain_division
+		icon = GFX_rom_focus_vanatori
+		x = 47
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_mountain_pack_artillery focus = ROM_alpine_winter_training }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			division_template = {
+			name = "Divizia Vanatori de Munte"
+			regiments = {
+			mountaineer_battalion = { x = 0 y = 0 }
+			mountaineer_battalion = { x = 0 y = 1 }
+			mountaineer_battalion = { x = 0 y = 2 }
+			mountaineer_battalion = { x = 1 y = 0 }
+			mountaineer_battalion = { x = 1 y = 1 }
+			mountaineer_battalion = { x = 1 y = 2 }
+			pack_artillery_battalion = { x = 2 y = 0 }
+			pack_artillery_battalion = { x = 2 y = 1 }
+			}
+			support = {
+			engineers_support = { x = 0 y = 0 }
+			recon_support = { x = 0 y = 1 }
+			}
+			}
+			if = {
+				limit = { controls_state = 156 }
+				156 = {
+					create_unit = {
+						division = "name = \"Divizia 1 Vanatori de Munte\" division_template = \"Divizia Vanatori de Munte\" start_experience_factor = 0.55"
+						owner = ROM
+					}
+					create_unit = {
+						division = "name = \"Divizia 2 Vanatori de Munte\" division_template = \"Divizia Vanatori de Munte\" start_experience_factor = 0.55"
+						owner = ROM
+					}
+				}
+			}
+			else = {
+				capital_scope = {
+					create_unit = {
+						division = "name = \"Divizia 1 Vanatori de Munte\" division_template = \"Divizia Vanatori de Munte\" start_experience_factor = 0.55"
+						owner = ROM
+					}
+					create_unit = {
+						division = "name = \"Divizia 2 Vanatori de Munte\" division_template = \"Divizia Vanatori de Munte\" start_experience_factor = 0.55"
+						owner = ROM
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ROM_resita_75mm_m1943
+		icon = GFX_rom_focus_resita
+		x = 51
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_modern_anti_tank_doctrine focus = ROM_heavy_siege_artillery }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.15 days = 1 }
+			custom_effect_tooltip = rom_lfr_15_event_tt
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+			custom_effect_tooltip = ROM_sp_resita_75mm_tt
+		}
+	}
+
+	focus = {
+		id = ROM_maresal_destroyer_program
+		icon = GFX_rom_focus_dom_tank
+		x = 55
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_malaxa_armored_carriers focus = ROM_moto_mechanized_cavalry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.19 days = 1 }
+			custom_effect_tooltip = rom_lfr_19_event_tt
+			lfr_rom_spawn_maresal_m05_variant = yes
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			mio:rom_leonida_conversion_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = ROM_sp_maresal_tt
+		}
+	}
+
+	focus = {
+		id = ROM_orita_m1941_submachine_gun
+		icon = GFX_rom_focus_cugir
+		x = 59
+		y = 3
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_zb53_machine_guns focus = ROM_carpathian_logistics_corps }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_land value = 0.65 }
+			add_tech_bonus = { name = ROM_orita_m1941_submachine_gun bonus = 1.25 uses = 1 category = infantry_weapons }
+			mio:rom_cugir_arsenal_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = ROM_sp_orita_tt
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_shock_detachments
+		icon = GFX_rom_focus_combined_arms
+		x = 46
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_elite_mountain_division }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = special_forces_equipment amount = 450 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_sf_cap = 0.06 tooltip = special_forces_cap_tt }
+			add_to_variable = { rom_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_fortress_artillery_schools
+		icon = GFX_rom_focus_learn_past
+		x = 49
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_elite_mountain_division focus = ROM_resita_75mm_m1943 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { rom_army_art_defence = 0.05 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_tacam_conversion_depots
+		icon = GFX_rom_focus_repurpose_car
+		x = 53
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_resita_75mm_m1943 focus = ROM_maresal_destroyer_program }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			lfr_rom_spawn_tacam_t60_variant = yes
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_capture = 0.10 tooltip = equipment_capture_factor_tt }
+			add_to_variable = { rom_army_mech_attack = 0.06 tooltip = mechanized_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_guard_division
+		icon = GFX_rom_focus_royal_guard
+		x = 57
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_maresal_destroyer_program focus = ROM_orita_m1941_submachine_gun }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { rom_army_morale = 0.06 tooltip = army_morale_factor_tt }
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = ROM_bucharest_war_college
+		icon = GFX_rom_focus_look_past
+		x = 60
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_orita_m1941_submachine_gun }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_max_planning = 0.08 tooltip = rom_lfr_max_planning_tt }
+			add_to_variable = { rom_army_cp = 0.12 tooltip = command_power_gain_mult_tt }
+			custom_effect_tooltip = ROM_prezan_theorist_tt
+		}
+	}
+
+	focus = {
+		id = ROM_danube_assault_engineers
+		icon = GFX_rom_focus_gen_fort
+		x = 48
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_carpathian_shock_detachments focus = ROM_fortress_artillery_schools }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_danube_assault_engineers bonus = 1.0 uses = 2 category = support_tech }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_river = -0.06 tooltip = rom_lfr_river_crossing_tt }
+			add_to_variable = { rom_army_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_axis_combined_arms_corps
+		icon = GFX_rom_focus_combined_arms
+		x = 53
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_tacam_conversion_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { rom_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { rom_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_field_hospital_sanitary
+		icon = GFX_rom_focus_rural_comm
+		x = 58
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_royal_guard_division focus = ROM_bucharest_war_college }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_vet_losses = -0.12 tooltip = experience_loss_factor_tt }
+			add_to_variable = { rom_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_pinnacle_balkan_army
+		icon = GFX_rom_focus_pinnacle
+		x = 53
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_rocket_salvo_batteries focus = ROM_axis_combined_arms_corps focus = ROM_mechanized_recon_battalions }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 45
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { rom_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { rom_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_farr_air_ministry
+		icon = GFX_rom_focus_air_ministry
+		x = 66
+		y = 0
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 30
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = air_base size > 1 include_locked = yes } } }
+				157 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = air_base size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_xp = 0.12 tooltip = experience_gain_air_factor_tt }
+			add_to_variable = { rom_farr_airbase_speed = 0.15 tooltip = production_speed_air_base_factor_tt }
+			custom_effect_tooltip = ROM_air_chiefs_tt
+		}
+	}
+
+	focus = {
+		id = ROM_white_squadron_medevac
+		icon = GFX_rom_focus_nation_faith
+		x = 62
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_farr_air_ministry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = rom_lfr_white_squadron_idea
+			air_experience = 15
+		}
+	}
+
+	focus = {
+		id = ROM_iar_brasov_expansion
+		icon = GFX_rom_focus_iar_fac
+		x = 66
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_farr_air_ministry }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			156 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			if = {
+			limit = { free_building_slots = { building = air_facility size > 0 include_locked = yes } }
+			add_building_construction = { type = air_facility level = 1 province = 14237 instant_build = yes }
+			}
+			}
+			mio:rom_iar_brasov_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = ROM_carafoli_iar_tt
+		}
+	}
+
+	focus = {
+		id = ROM_icar_set_workshops
+		icon = GFX_rom_focus_icar_mil
+		x = 70
+		y = 1
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_farr_air_ministry }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_tech_bonus = { name = ROM_icar_set_workshops bonus = 1.0 uses = 2 category = tactical_bomber }
+			mio:rom_icar_set_organization = { add_mio_funds = 450 }
+		}
+	}
+
+	focus = {
+		id = ROM_iar_80_interceptor_wings
+		icon = GFX_rom_focus_iar_80_81
+		x = 64
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_white_squadron_medevac focus = ROM_iar_brasov_expansion }
+		mutually_exclusive = { focus = ROM_iar_81_dive_bombers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.16 days = 1 }
+			custom_effect_tooltip = rom_lfr_16_event_tt
+			add_tech_bonus = { name = ROM_iar_80_interceptor_wings bonus = 1.25 uses = 2 category = light_fighter }
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_intercept = 0.10 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { rom_farr_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
+			custom_effect_tooltip = ROM_ionescu_hc_tt
+		}
+	}
+
+	focus = {
+		id = ROM_iar_81_dive_bombers
+		icon = GFX_rom_focus_gen_cas
+		x = 68
+		y = 2
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_iar_brasov_expansion focus = ROM_icar_set_workshops }
+		mutually_exclusive = { focus = ROM_iar_80_interceptor_wings }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = rom_lfr.16 days = 1 }
+			custom_effect_tooltip = rom_lfr_16_event_tt
+			add_tech_bonus = { name = ROM_iar_81_dive_bombers bonus = 1.25 uses = 2 category = cas_bomber }
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_cas = 0.10 tooltip = air_cas_efficiency_tt }
+			add_to_variable = { rom_farr_cas_present = 0.08 tooltip = air_cas_present_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ploesti_flak_ring
+		icon = GFX_rom_focus_gen_radar
+		x = 62
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_iar_80_interceptor_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.17 days = 1 }
+			custom_effect_tooltip = rom_lfr_17_event_tt
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = anti_air_building size > 1 include_locked = yes } } }
+				157 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = anti_air_building size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = radar_station size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_static_aa = 0.15 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { rom_farr_air_damage = -0.15 tooltip = industry_air_damage_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_luftwaffenmission_pilots
+		icon = GFX_rom_focus_gen_fighter
+		x = 66
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_iar_80_interceptor_wings focus = ROM_iar_81_dive_bombers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_training_xp = 0.15 tooltip = air_training_xp_gain_factor_tt }
+			add_to_variable = { rom_farr_aces = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { rom_farr_accidents = -0.15 tooltip = air_accidents_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_iar79_bomber_groups
+		icon = GFX_rom_focus_gen_bomber
+		x = 70
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_iar_81_dive_bombers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_iar79_bomber_groups bonus = 1.25 uses = 2 category = tactical_bomber }
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_range = 0.10 tooltip = air_range_factor_tt }
+			add_to_variable = { rom_farr_mission = 0.08 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_ploesti_night_fighters
+		icon = GFX_rom_focus_gen_aa
+		x = 63
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_ploesti_flak_ring focus = ROM_luftwaffenmission_pilots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_ploesti_night_fighters bonus = 1.0 uses = 1 category = cat_heavy_fighter }
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_night = -0.15 tooltip = air_night_penalty_tt }
+			add_to_variable = { rom_farr_weather = -0.10 tooltip = air_weather_penalty_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_coanda_thermojet_trials
+		icon = GFX_rom_focus_coanda
+		x = 68
+		y = 4
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_luftwaffenmission_pilots focus = ROM_iar79_bomber_groups }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = rom_lfr.18 days = 1 }
+			custom_effect_tooltip = rom_lfr_18_event_tt
+			add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
+			add_tech_bonus = { name = ROM_coanda_thermojet_trials bonus = 1.5 uses = 1 category = jet_technology }
+			custom_effect_tooltip = ROM_sp_coanda_tt
+		}
+	}
+
+	focus = {
+		id = ROM_guardians_of_carpathian_skies
+		icon = GFX_rom_focus_iar_80_81
+		x = 66
+		y = 5
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_ploesti_night_fighters focus = ROM_coanda_thermojet_trials }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 45
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_agility = 0.08 tooltip = air_agility_factor_tt }
+			add_to_variable = { rom_farr_defence = 0.08 tooltip = air_defence_factor_tt }
+			add_to_variable = { rom_farr_attack = 0.08 tooltip = air_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_palace_guard_expansion
+		icon = GFX_rom_focus_royal_guard
+		x = 0
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_national_bank_gold_standard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.04
+			add_command_power = 20
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_core_def = 0.04 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_balkan_broadcasting_network
+		icon = GFX_rom_focus_nation_faith
+		x = 2
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_frontul_renasterii }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_bucharest_police_prefecture
+		icon = GFX_rom_focus_strike_rad
+		x = 12
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_parliamentary_war_budget }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = ROM_royal_scouts_cadets
+		icon = GFX_rom_focus_scouts
+		x = 14
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_state_industrial_syndicates }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 20
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_xp = 0.08 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { rom_army_planning = 0.05 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_national_treasury_bonds
+		icon = GFX_rom_focus_tax_ref
+		x = 4
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_straja_tarii_youth focus = ROM_suppress_iron_guard }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { rom_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_orthodox_military_chaplains
+		icon = GFX_rom_focus_orthodox
+		x = 8
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		prerequisite = { focus = ROM_suppress_iron_guard focus = ROM_coopt_legionary_labor }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_morale = 0.05 tooltip = army_morale_factor_tt }
+			add_to_variable = { rom_army_org_regain = 0.05 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_bucharest_administrative_reform
+		icon = GFX_rom_focus_flawed_dem
+		x = 12
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_national_mobilization_act }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 35
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_pp = 0.06 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_academy_sciences
+		icon = GFX_rom_focus_academies
+		x = 0
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_bucharest_polytechnic }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_royal_academy_sciences bonus = 1.0 uses = 2 category = electronics }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_total_homeland_unity
+		icon = GFX_rom_focus_preserve
+		x = 14
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = ROM_emergency_civil_defense }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_stability = 0.05
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_crown_industrial_commission
+		icon = GFX_rom_focus_nat_effort
+		x = 3
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_university_of_bucharest_physics }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_eff_gain = 0.06 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_national_defense_council
+		icon = GFX_rom_focus_bucharest_sec
+		x = 11
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_wartime_women_auxiliaries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_command_power = 30
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_cp = 0.12 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { rom_army_conscription = 0.05 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_galati_danube_ports
+		icon = GFX_rom_focus_vein_nation
+		x = 16
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_rail_network }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			430 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_infra_speed = 0.12 tooltip = production_speed_infrastructure_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_arad_astra_carriages
+		icon = GFX_rom_focus_iron_road
+		x = 30
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ten_year_modernization }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			301 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 30 producer = ROM }
+		}
+	}
+
+	focus = {
+		id = ROM_ploesti_pipeline_guards
+		icon = GFX_rom_focus_const_tools
+		x = 23
+		y = 3
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_ploesti_cracking_towers focus = ROM_german_machine_imports focus = ROM_constanta_oil_pipelines focus = ROM_domestic_machine_tools }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_repair = 0.15 tooltip = industry_repair_factor_tt }
+			rom_lfr_oil_pool_up_1_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_dobrudja_grain_elevators
+		icon = GFX_rom_focus_dobrudja_agri
+		x = 25
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_breadbasket_model }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			428 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_consumer = -0.02 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_traditional_crop_mechanization
+		icon = GFX_rom_focus_trad_crops
+		x = 30
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_danube_export_barges }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 45000
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_stability = 0.04 tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_muntenia_chemical_plants
+		icon = GFX_rom_focus_synth_rub
+		x = 16
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_carpathian_hydroelectric }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_fuel_gain = 0.10 tooltip = fuel_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_cluj_precision_optics
+		icon = GFX_rom_focus_machinery
+		x = 17
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_banat_arms_complex }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 155 }
+				155 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			else = {
+				156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_line_change = 0.12 tooltip = line_change_production_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_total_war_shifts
+		icon = GFX_rom_focus_arsenal_crown
+		x = 29
+		y = 8
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_oltenia_munitions_depots }
+		available = { has_war = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { rom_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_transylvanian_bauxite_smelters
+		icon = GFX_rom_focus_excav
+		x = 19
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_mobilize_war_economy }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			154 = { add_resource = { type = aluminium amount = 32 } }
+			154 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ROM_danube_fuel_barge_fleet
+		icon = GFX_rom_focus_oil_coop
+		x = 27
+		y = 9
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_dispersed_ploesti_storage }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_fuel = 50000
+			rom_lfr_oil_pool_up_2_effect = yes
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_fuel_gain = 0.10 tooltip = fuel_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_axis_tech_coordination
+		icon = GFX_rom_focus_axis_mem
+		x = 32
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = ROM_axis_steel_for_oil }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_axis_tech_coordination bonus = 1.0 uses = 2 category = artillery }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_tunnel_depots
+		icon = GFX_rom_focus_transyl_red
+		x = 44
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_traian_southern_line }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { rom_army_core_def = 0.05 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_dniester_pontoon_crossings
+		icon = GFX_rom_focus_gen_supply
+		x = 32
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_operation_munchen }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 300 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_river = -0.06 tooltip = rom_lfr_river_crossing_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_bessarabian_reconstruction
+		icon = GFX_rom_focus_dev_rom
+		x = 36
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_operation_munchen }
+		available = { controls_state = 162 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			162 = {
+				add_extra_state_shared_building_slots = 2
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			rom_lfr_unity_up_5_effect = yes
+		}
+	}
+
+	focus = {
+		id = ROM_black_sea_coastal_batteries
+		icon = GFX_rom_focus_gen_fort
+		x = 44
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_defense_of_ploesti_heartland }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+			limit = { controls_state = 428 }
+			428 = { add_building_construction = { type = coastal_bunker level = 3 province = 14572 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_defence = 0.04 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_odessa_rail_integration
+		icon = GFX_rom_focus_iron_road
+		x = 35
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = ROM_siege_of_odessa }
+		available = { OR = { controls_state = 233 controls_state = 162 } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 25 producer = ROM }
+			custom_effect_tooltip = rom_lfr_eco_change_tt
+			add_to_variable = { rom_eco_rail_speed = 0.12 tooltip = production_speed_rail_way_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_sevastopol_mountain_honors
+		icon = GFX_rom_focus_pinnacle
+		x = 40
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_crimean_mountain_campaign }
+		available = { rom_lfr_at_war_with_soviets = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_sf_attack = 0.05 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { rom_army_vet_losses = -0.10 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_danube_axis_logistics
+		icon = GFX_rom_focus_gen_supply
+		x = 33
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_transnistria_governorate }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { rom_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_muntenia_emergency_levies
+		icon = GFX_rom_focus_bitter_end
+		x = 43
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		prerequisite = { focus = ROM_total_defense_carpathians }
+		available = { rom_lfr_homeland_threatened = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 75000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2000 producer = ROM }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_mule_trains
+		icon = GFX_rom_focus_gen_supply
+		x = 46
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_carpathian_shock_detachments }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_out_of_supply = -0.10 tooltip = out_of_supply_factor_tt }
+			add_to_variable = { rom_army_sf_defence = 0.05 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_rocket_salvo_batteries
+		icon = GFX_rom_focus_gen_arty
+		x = 51
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_fortress_artillery_schools focus = ROM_tacam_conversion_depots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			lfr_rom_spawn_t4_grivita_rocket_variant = yes
+			add_tech_bonus = { name = ROM_rocket_salvo_batteries bonus = 1.25 uses = 2 category = artillery }
+			mio:rom_leonida_conversion_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = ROM_mechanized_recon_battalions
+		icon = GFX_rom_focus_mobile_war
+		x = 55
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_tacam_conversion_depots focus = ROM_royal_guard_division }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = armored_car_1_equipment amount = 80 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { rom_army_speed = 0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_radio_command_nets
+		icon = GFX_rom_focus_gen_radar
+		x = 60
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_bucharest_war_college }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_radio_command_nets bonus = 1.0 uses = 2 category = electronics }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { rom_army_planning = 0.06 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_carpathian_rangers_elite
+		icon = GFX_rom_focus_vanatori
+		x = 47
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_carpathian_mule_trains focus = ROM_danube_assault_engineers }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { rom_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_mobile_at_hunters
+		icon = GFX_rom_focus_dom_tank
+		x = 50
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_danube_assault_engineers focus = ROM_rocket_salvo_batteries }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = ROM }
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_mot_attack = 0.06 tooltip = motorized_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_steppe_cavalry_raiders
+		icon = GFX_rom_focus_gen_cav
+		x = 56
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_mechanized_recon_battalions focus = ROM_field_hospital_sanitary }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_cav_attack = 0.08 tooltip = cavalry_attack_factor_tt }
+			add_to_variable = { rom_army_cav_defence = 0.06 tooltip = cavalry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_infantry_assault_doctrine
+		icon = GFX_rom_focus_queen_battle
+		x = 59
+		y = 6
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_field_hospital_sanitary focus = ROM_radio_command_nets }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { rom_army_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_axis_panzer_liaison
+		icon = GFX_rom_focus_mechanize
+		x = 49
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_carpathian_rangers_elite focus = ROM_mobile_at_hunters focus = ROM_pinnacle_balkan_army }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			lfr_rom_spawn_tiger_regiment1_variant = yes
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_mech_attack = 0.08 tooltip = mechanized_attack_factor_tt }
+			add_to_variable = { rom_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_army_winter_kit
+		icon = GFX_rom_focus_gen_winter
+		x = 57
+		y = 7
+		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY }
+		prerequisite = { focus = ROM_pinnacle_balkan_army focus = ROM_steppe_cavalry_raiders focus = ROM_infantry_assault_doctrine }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_army_change_tt
+			add_to_variable = { rom_army_winter = -0.12 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { rom_army_cold_acclim = 0.20 tooltip = acclimatization_cold_climate_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_forward_steppe_airfields
+		icon = GFX_rom_focus_gen_fighter
+		x = 62
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_white_squadron_medevac }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 159 159 = { free_building_slots = { building = air_base size > 1 include_locked = yes } } }
+				159 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 159 159 = { free_building_slots = { building = air_base size > 0 include_locked = yes } } }
+				159 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 430 430 = { free_building_slots = { building = air_base size > 1 include_locked = yes } } }
+				430 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 430 430 = { free_building_slots = { building = air_base size > 0 include_locked = yes } } }
+				430 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_mission = 0.06 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_paratrooper_air_transport
+		icon = GFX_rom_focus_icar_mil
+		x = 70
+		y = 2
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_icar_set_workshops }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_1_equipment amount = 30 producer = ROM }
+			add_tech_bonus = { name = ROM_paratrooper_air_transport bonus = 1.0 uses = 1 category = air_transport }
+		}
+	}
+
+	focus = {
+		id = ROM_bf109g_brasov_licence
+		icon = GFX_rom_focus_iar_fac
+		x = 66
+		y = 4
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_luftwaffenmission_pilots }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ROM_bf109g_brasov_licence bonus = 1.25 uses = 1 category = light_fighter }
+			mio:rom_iar_brasov_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_superiority = 0.06 tooltip = air_superiority_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_tidal_wave_interception
+		icon = GFX_rom_focus_gen_radar
+		x = 63
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_ploesti_night_fighters }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = radar_station size > 1 include_locked = yes } } }
+				157 = { add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			}
+			else_if = {
+				limit = { controls_state = 157 157 = { free_building_slots = { building = radar_station size > 0 include_locked = yes } } }
+				157 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			}
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_static_aa = 0.12 tooltip = static_anti_air_hit_chance_factor_tt }
+			add_to_variable = { rom_farr_intercept = 0.08 tooltip = air_intercept_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_long_range_escort_wings
+		icon = GFX_rom_focus_gen_bomber
+		x = 69
+		y = 5
+		cost = 21
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_coanda_thermojet_trials }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_escort = 0.12 tooltip = air_escort_efficiency_tt }
+			add_to_variable = { rom_farr_range = 0.10 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ROM_royal_air_corps_supremacy
+		icon = GFX_rom_focus_coanda
+		x = 66
+		y = 6
+		cost = 28
+		search_filters = { FOCUS_FILTER_AIR }
+		prerequisite = { focus = ROM_tidal_wave_interception focus = ROM_guardians_of_carpathian_skies focus = ROM_long_range_escort_wings }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 50
+			custom_effect_tooltip = rom_lfr_farr_change_tt
+			add_to_variable = { rom_farr_superiority = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { rom_farr_cas = 0.08 tooltip = air_cas_efficiency_tt }
+		}
+	}
+
+}

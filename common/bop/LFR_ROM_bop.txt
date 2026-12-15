@@ -1,0 +1,123 @@
+###########################################################################
+# LFR - Romania (ROM) - Forgiving Dual-Positive Balance of Power
+# Left:  Coroana & Parlament (Crown & Civil State — Stability, PP, CIV, Research)
+# Right: Marele Stat Major (Marshal & Military State — MIL, Org, CP, Assault)
+###########################################################################
+rom_lfr_power_balance = {
+	initial_value = -0.10
+	left_side = rom_lfr_bop_crown_side
+	right_side = rom_lfr_bop_marshal_side
+	decision_category = rom_lfr_crown_council_category
+
+	### Center: Constitutional Equilibrium
+	range = {
+		id = rom_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.05
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.06
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: Crown & Civil State (Purely Rewarding Stability, Economy & Research!)
+	side = {
+		id = rom_lfr_bop_crown_side
+		icon = GFX_bop_ROM_crown_side
+
+		range = {
+			id = rom_lfr_bop_crown_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = rom_lfr_bop_crown_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.14
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = rom_lfr_bop_crown_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.18
+				stability_factor = 0.14
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Marele Stat Major (Purely Rewarding War Industry & Combat!)
+	side = {
+		id = rom_lfr_bop_marshal_side
+		icon = GFX_bop_ROM_marshal_side
+
+		range = {
+			id = rom_lfr_bop_marshal_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.10
+				production_speed_arms_factory_factor = 0.06
+				planning_speed = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = rom_lfr_bop_marshal_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				planning_speed = 0.12
+				army_org_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = rom_lfr_bop_marshal_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.25
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				industrial_capacity_factory = 0.08
+				breakthrough_factor = 0.05
+				army_org_factor = 0.05
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

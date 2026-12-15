@@ -1,0 +1,147 @@
+###########################################################################
+# LFR - Romania (ROM) - Marele Stat Major 10-Operation Board Scripted GUI
+# Mirrors LFR_CAN_cmhq_scripted_gui.txt & LFR_ENG_combined_ops_scripted_gui.txt
+###########################################################################
+scripted_gui = {
+	ROM_msm_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "ROM_msm_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			ROM_op_1_munchen_btn_click = {
+				set_country_flag = rom_op_1_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_munchen_idea days = 120 }
+				army_experience = 25
+				add_war_support = 0.04
+				rom_lfr_bop_shift_marshal_small = yes
+			}
+			ROM_op_2_odessa_btn_click = {
+				set_country_flag = rom_op_2_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_odessa_idea days = 120 }
+				army_experience = 30
+				add_command_power = 20
+			}
+			ROM_op_3_crimea_btn_click = {
+				set_country_flag = rom_op_3_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_crimea_idea days = 120 }
+				custom_effect_tooltip = rom_lfr_army_change_tt
+				add_to_variable = { rom_army_sf_attack = 0.03 tooltip = special_forces_attack_factor_tt }
+			}
+			ROM_op_4_don_bend_btn_click = {
+				set_country_flag = rom_op_4_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_don_bend_idea days = 120 }
+				custom_effect_tooltip = rom_lfr_army_change_tt
+				add_to_variable = { rom_army_winter = -0.05 tooltip = winter_attrition_factor_tt }
+			}
+			ROM_op_5_kuban_btn_click = {
+				set_country_flag = rom_op_5_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_kuban_idea days = 120 }
+				army_experience = 30
+				add_command_power = 25
+			}
+			ROM_op_6_tidal_wave_btn_click = {
+				set_country_flag = rom_op_6_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_tidal_wave_idea days = 120 }
+				air_experience = 35
+				custom_effect_tooltip = rom_lfr_farr_change_tt
+				add_to_variable = { rom_farr_static_aa = 0.06 tooltip = static_anti_air_hit_chance_factor_tt }
+			}
+			ROM_op_7_fng_line_btn_click = {
+				set_country_flag = rom_op_7_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_fng_line_idea days = 120 }
+				custom_effect_tooltip = rom_lfr_army_change_tt
+				add_to_variable = { rom_army_dig_in = 0.05 tooltip = max_dig_in_factor_tt }
+			}
+			ROM_op_8_carpathian_watch_btn_click = {
+				set_country_flag = rom_op_8_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_carpathian_watch_idea days = 120 }
+				army_experience = 25
+				rom_lfr_unity_up_5_effect = yes
+			}
+			ROM_op_9_danube_corridor_btn_click = {
+				set_country_flag = rom_op_9_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_danube_corridor_idea days = 120 }
+				add_fuel = 40000
+				rom_lfr_oil_pool_up_2_effect = yes
+			}
+			ROM_op_10_muntenia_stand_btn_click = {
+				set_country_flag = rom_op_10_done
+				set_country_flag = { flag = rom_msm_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = rom_op_muntenia_stand_idea days = 150 }
+				add_war_support = 0.08
+				add_stability = 0.06
+				add_command_power = 35
+			}
+		}
+
+		triggers = {
+			ROM_op_1_munchen_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_1_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_operation_munchen
+				has_war = yes
+			}
+			ROM_op_2_odessa_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_2_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_siege_of_odessa
+				has_war = yes
+			}
+			ROM_op_3_crimea_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_3_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_crimean_mountain_campaign
+				has_war = yes
+			}
+			ROM_op_4_don_bend_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_4_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_don_kuban_expedition
+				has_war = yes
+			}
+			ROM_op_5_kuban_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_5_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_caucasus_oil_corridor
+				has_war = yes
+			}
+			ROM_op_6_tidal_wave_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_6_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_ploesti_flak_ring
+				has_war = yes
+			}
+			ROM_op_7_fng_line_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_7_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_fng_fortification_line
+			}
+			ROM_op_8_carpathian_watch_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_8_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_carpathian_redoubt_doctrine
+			}
+			ROM_op_9_danube_corridor_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_9_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_danube_rail_network
+			}
+			ROM_op_10_muntenia_stand_btn_click_enabled = {
+				NOT = { has_country_flag = rom_op_10_done }
+				NOT = { has_country_flag = rom_msm_op_cooldown }
+				has_completed_focus = ROM_defense_of_ploesti_heartland
+				has_war = yes
+			}
+		}
+	}
+}
