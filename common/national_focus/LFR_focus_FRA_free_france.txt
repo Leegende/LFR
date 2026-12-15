@@ -70,6 +70,7 @@ focus_tree = {
 			fra_spawn_legion_etrangere = yes
 			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 150 producer = FRA }
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FRA }
+			mio:FRA_puteaux_organization = { add_mio_funds = 300 }
 		}
 	}
 	focus = {
@@ -116,6 +117,7 @@ focus_tree = {
 			}
 			add_manpower = 120000
 			add_to_variable = { fra_gold = 350 tooltip = fra_gold_tt }
+			custom_effect_tooltip = FRA_gqg_dir_7_unlock_tt
 			hidden_effect = {
 				set_country_flag = fra_gqg_dir_7_unlocked
 				fra_refresh = yes
@@ -335,6 +337,8 @@ focus_tree = {
 		completion_reward = {
 			fra_spawn_tirailleurs_afrique = yes
 			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 3000 producer = FRA }
+			mio:FRA_mas_organization = { add_mio_funds = 350 }
 		}
 	}
 	focus = {
@@ -347,7 +351,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_research_slot = 1
+			if = {
+				limit = { amount_research_slots < 5 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = FRA_ff_exile_science_board bonus = 1.5 uses = 2 category = industry }
+			}
 			custom_effect_tooltip = fra_eco_tt
 			add_to_variable = { fra_e_rs = 0.08 tooltip = research_speed_factor_tt }
 			add_tech_bonus = { name = FRA_ff_exile_science_board bonus = 1.5 uses = 2 category = armor }
@@ -450,6 +460,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = infantry_weapon_2_equipment amount = 5000 producer = FRA }
 			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 400 producer = FRA }
 			add_equipment_to_stockpile = { type = cas_2_equipment amount = 80 producer = FRA }
+			mio:FRA_breguet_organization = { add_mio_funds = 400 }
 		}
 	}
 	focus = {
@@ -480,6 +491,8 @@ focus_tree = {
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 200 producer = FRA }
+			add_to_variable = { fra_network = 15 tooltip = fra_net_tt }
+			hidden_effect = { fra_refresh = yes }
 			custom_effect_tooltip = FRA_bcra_factory_sabotage_tt
 			hidden_effect = { every_enemy_country = { limit = { any_controlled_state = { is_core_of = FRA } NOT = { has_dynamic_modifier = { modifier = fra_factory_sabotage } } } add_dynamic_modifier = { modifier = fra_factory_sabotage days = 120 } } }
 		}
@@ -549,10 +562,13 @@ focus_tree = {
 		ai_will_do = { base = 10 }
 		completion_reward = {
 			hidden_effect = { set_country_flag = fra_gqg_dir_9_unlocked }
-			add_timed_idea = { idea = fra_gqg_dir_9_paris_idea days = 120 }
+			custom_effect_tooltip = FRA_gqg_dir_9_unlock_tt
+			add_command_power = 30
+			army_experience = 30
 			add_equipment_to_stockpile = { type = medium_tank_somua_s35_chassis variant_name = "SOMUA S35" amount = 80 producer = FRA }
 			custom_effect_tooltip = fra_army_tt
 			add_to_variable = { fra_a_coreatk = 0.10 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { fra_a_brk = 0.05 tooltip = breakthrough_factor_tt }
 		}
 	}
 	focus = {

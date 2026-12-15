@@ -49,10 +49,10 @@ FRA_republic_category = {
 		complete_effect = {
 			add_to_variable = { fra_decree_uses = 1 tooltip = fra_decree_uses_tt }
 			add_to_variable = { fra_confidence = -10 tooltip = fra_conf_tt }
-			hidden_effect = { fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
 			add_to_variable = { fra_e_mil = 0.03 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { fra_e_gain = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
+			hidden_effect = { fra_refresh = yes }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -156,11 +156,11 @@ FRA_bank_category = {
 		days_re_enable = 180
 		complete_effect = {
 			add_to_variable = { fra_machine_tools_uses = 1 tooltip = fra_machine_tools_uses_tt }
-			hidden_effect = { add_to_variable = { fra_gold = -350 } fra_refresh = yes }
 			custom_effect_tooltip = fra_eco_tt
 			add_to_variable = { fra_e_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 			add_to_variable = { fra_e_cap = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 			add_tech_bonus = { name = FRA_dec_machine_tools bonus = 0.75 uses = 1 category = industry }
+			hidden_effect = { add_to_variable = { fra_gold = -350 } fra_refresh = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -247,9 +247,13 @@ FRA_maginot_category = {
 		complete_effect = {
 			hidden_effect = { add_to_variable = { fra_gold = -200 } }
 			298 = {
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				}
 			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 100 producer = FRA }
 			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
@@ -266,9 +270,13 @@ FRA_maginot_category = {
 		complete_effect = {
 			hidden_effect = { add_to_variable = { fra_gold = -200 } }
 			441 = {
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
 			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 100 producer = FRA }
 			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
@@ -285,9 +293,13 @@ FRA_maginot_category = {
 		complete_effect = {
 			hidden_effect = { add_to_variable = { fra_gold = -250 } }
 			499 = {
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
 			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FRA }
 			add_to_variable = { fra_maginot_readiness = 20 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
@@ -304,9 +316,13 @@ FRA_maginot_category = {
 		complete_effect = {
 			hidden_effect = { add_to_variable = { fra_gold = -250 } }
 			97 = {
-				add_building_construction = { type = bunker level = 4 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
 			}
+			add_equipment_to_stockpile = { type = anti_tank_1_equipment amount = 120 producer = FRA }
 			add_to_variable = { fra_maginot_readiness = 20 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}
@@ -323,14 +339,18 @@ FRA_maginot_category = {
 		complete_effect = {
 			hidden_effect = { add_to_variable = { fra_gold = -200 } }
 			166 = {
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				if = {
+					limit = { is_controlled_by = FRA }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				}
 			}
 			443 = {
 				if = {
 					limit = { is_controlled_by = FRA }
-					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
 				}
 			}
+			add_equipment_to_stockpile = { type = pack_artillery_1_equipment amount = 100 producer = FRA }
 			add_to_variable = { fra_maginot_readiness = 15 tooltip = fra_maginot_readiness_tt }
 			hidden_effect = { fra_refresh = yes }
 		}

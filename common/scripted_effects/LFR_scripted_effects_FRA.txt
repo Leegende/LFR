@@ -466,24 +466,25 @@ fra_spawn_chasseurs_alpins = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
@@ -491,6 +492,7 @@ fra_spawn_chasseurs_alpins = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -498,11 +500,22 @@ fra_spawn_chasseurs_alpins = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"27e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"28e Division d'Infanterie Alpine\" division_template = \"Chasseurs Alpins\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -536,24 +549,25 @@ fra_spawn_division_cuirassee = {
 			}
 		}
 		if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
@@ -561,6 +575,7 @@ fra_spawn_division_cuirassee = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -568,11 +583,22 @@ fra_spawn_division_cuirassee = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1re Division Cuirassee\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"4e Division Cuirassee (De Gaulle)\" division_template = \"Division Cuirassee de Reserve\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -604,24 +630,25 @@ fra_spawn_corps_francs = {
 			}
 		}
 		if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
@@ -629,6 +656,7 @@ fra_spawn_corps_francs = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -636,11 +664,22 @@ fra_spawn_corps_francs = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1er Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Groupement Corps Francs\" division_template = \"Corps Francs d'Assaut\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -670,24 +709,25 @@ fra_spawn_airborne_gia = {
 			}
 		}
 		if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
@@ -695,6 +735,7 @@ fra_spawn_airborne_gia = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -702,11 +743,22 @@ fra_spawn_airborne_gia = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"601e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"602e Groupe d'Infanterie de l'Air\" division_template = \"Infanterie de l'Air (GIA)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -748,7 +800,7 @@ fra_spawn_tirailleurs_afrique = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
@@ -756,18 +808,19 @@ fra_spawn_tirailleurs_afrique = {
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"4e Division Marocaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
@@ -776,6 +829,7 @@ fra_spawn_tirailleurs_afrique = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"4e Division Marocaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
@@ -784,12 +838,24 @@ fra_spawn_tirailleurs_afrique = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"4e Division Marocaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"4e Division Marocaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1re Division Nord-Africaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"3e Division d'Infanterie Algerienne\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"4e Division Marocaine\" division_template = \"Tirailleurs Nord-Africains\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -827,24 +893,25 @@ fra_spawn_goumiers_marocains = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
@@ -852,6 +919,7 @@ fra_spawn_goumiers_marocains = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -859,11 +927,22 @@ fra_spawn_goumiers_marocains = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1er Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Groupement de Tabors Marocains\" division_template = \"Tabors de Goumiers\" start_experience_factor = 0.70 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -904,24 +983,25 @@ fra_spawn_legion_etrangere = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
@@ -929,6 +1009,7 @@ fra_spawn_legion_etrangere = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -936,11 +1017,22 @@ fra_spawn_legion_etrangere = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"13e Demi-Brigade de Legion Etrangere\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"Regiment de Marche de la Legion\" division_template = \"Legion Etrangere\" start_experience_factor = 0.80 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -979,24 +1071,25 @@ fra_spawn_colonial_emergency_corps = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
@@ -1004,6 +1097,7 @@ fra_spawn_colonial_emergency_corps = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -1011,11 +1105,22 @@ fra_spawn_colonial_emergency_corps = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1re Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Division Coloniale\" division_template = \"Corps Colonial d'Intervention\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -1049,7 +1154,7 @@ fra_spawn_motorised_reserve = {
 			}
 		}
 		if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
@@ -1063,17 +1168,18 @@ fra_spawn_motorised_reserve = {
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
@@ -1081,6 +1187,7 @@ fra_spawn_motorised_reserve = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -1088,11 +1195,22 @@ fra_spawn_motorised_reserve = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"3e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"15e Division d'Infanterie Motorisee\" division_template = \"Division d'Infanterie Motorisee\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -1131,24 +1249,25 @@ fra_spawn_garde_de_paris = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
@@ -1156,6 +1275,7 @@ fra_spawn_garde_de_paris = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -1163,11 +1283,22 @@ fra_spawn_garde_de_paris = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1re Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Division de la Garde de Paris\" division_template = \"Garde Republicaine de Paris\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -1208,24 +1339,25 @@ fra_spawn_2e_db_leclerc = {
 			}
 		}
 		else_if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
@@ -1233,6 +1365,7 @@ fra_spawn_2e_db_leclerc = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
 					}
@@ -1240,11 +1373,22 @@ fra_spawn_2e_db_leclerc = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"2e Division Blindee (Leclerc)\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.85 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"1re Division Blindee\" division_template = \"2e Division Blindee (Leclerc)\" start_experience_factor = 0.75 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
@@ -1274,7 +1418,7 @@ fra_spawn_ffi_maquis = {
 			}
 		}
 		if = {
-			limit = { capital_scope = { is_controlled_by = FRA } }
+			limit = { capital_scope = { is_controlled_by = FRA impassable = no } }
 			capital_scope = {
 				create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
@@ -1290,18 +1434,19 @@ fra_spawn_ffi_maquis = {
 			}
 		}
 		else_if = {
-			limit = { any_controlled_state = { always = yes } }
+			limit = { any_controlled_state = { impassable = no } }
 			random_controlled_state = {
+				limit = { impassable = no }
 				create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 				create_unit = { division = "name = \"3e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 			}
 		}
 		else_if = {
-			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { always = yes } } }
+			limit = { ENG = { exists = yes is_in_faction_with = FRA any_controlled_state = { impassable = no } } }
 			ENG = {
 				if = {
-					limit = { capital_scope = { is_controlled_by = ENG } }
+					limit = { capital_scope = { is_controlled_by = ENG impassable = no } }
 					capital_scope = {
 						create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
@@ -1310,6 +1455,7 @@ fra_spawn_ffi_maquis = {
 				}
 				else = {
 					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
 						create_unit = { division = "name = \"3e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
@@ -1318,12 +1464,24 @@ fra_spawn_ffi_maquis = {
 			}
 		}
 		else_if = {
-			limit = { any_allied_country = { any_controlled_state = { always = yes } } }
+			limit = { any_allied_country = { any_controlled_state = { impassable = no } } }
 			random_allied_country = {
-				random_controlled_state = {
-					create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
-					create_unit = { division = "name = \"3e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+				limit = { any_controlled_state = { impassable = no } }
+				if = {
+					limit = { capital_scope = { is_controlled_by = PREV impassable = no } }
+					capital_scope = {
+							create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"3e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { impassable = no }
+							create_unit = { division = "name = \"1re Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"2e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+							create_unit = { division = "name = \"3e Brigade FFI du Maquis\" division_template = \"Forces Francaises de l'Interieur\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = FRA }
+					}
 				}
 			}
 		}
