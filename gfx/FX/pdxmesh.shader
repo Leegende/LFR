@@ -406,12 +406,12 @@ VertexShader =
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
 			float localY = max( v.vPosition.y, 0.0f );
-			float hNorm = saturate( localY / 3.55f );
-			float swayPhase = vGlobalTime * 2.25f - hNorm * 3.60f;
-			float swayAmp = 0.065f * hNorm * hNorm;
+			float hNorm = saturate( localY / 3.60f );
+			float swayPhase = vGlobalTime * 0.38f;
+			float swayAmp = 0.075f * hNorm * hNorm;
 			float3 vLocalPos = v.vPosition.xyz;
 			vLocalPos.x += sin( swayPhase ) * swayAmp;
-			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
+			vLocalPos.z += cos( swayPhase * 0.78f + 1.1f ) * swayAmp * 0.75f;
 
 			float4 vPosition = float4( vLocalPos, 1.0f );
 			Out.vNormal = SafeNormalize( mul( CastTo3x3( WorldMatrix ), v.vNormal ), float3( 0.0f, 1.0f, 0.0f ) );
@@ -439,35 +439,46 @@ VertexShader =
 			VS_OUTPUT_PDXMESHSTANDARD Out;
 
 			float localY = max( v.vPosition.y, 0.0f );
-			float hNorm = saturate( localY / 3.55f );
-			float swayPhase = vGlobalTime * 2.25f - hNorm * 3.60f;
-			float swayAmp = 0.065f * hNorm * hNorm;
-			float3 vLocalPos = v.vPosition.xyz;
-			vLocalPos.x += sin( swayPhase ) * swayAmp;
-			vLocalPos.z += cos( swayPhase * 0.85f + 1.1f ) * swayAmp * 0.85f;
+			float hNorm = saturate( localY / 3.60f );
 
-			float4 vPosition = float4( vLocalPos, 1.0f );
-			float4 vSkinnedPosition = float4( 0, 0, 0, 0 );
-			float3 vSkinnedNormal = float3( 0, 0, 0 );
-			float3 vSkinnedTangent = float3( 0, 0, 0 );
-			float3 vSkinnedBitangent = float3( 0, 0, 0 );
+			// Use primary vortex bone: keep smooth desert drift & scale fade, but extract PURE
+			// vertical Y-spin so the tornado spins steadily without goofy wobbling tilt-precession!
+			int nIndex = clamp( int( v.vBoneIndex[0] ), 0, 49 );
+			float4x4 mat = matBones[nIndex];
+			float3 vBoneOrigin = mul( mat, float4( 0.0f, 0.0f, 0.0f, 1.0f ) ).xyz;
+			float3 vBoneX = mul( CastTo3x3( mat ), float3( 1.0f, 0.0f, 0.0f ) );
+			float fScale = length( vBoneX );
 
-			float4 vWeight = float4( v.vBoneWeight.xyz, 1.0f - v.vBoneWeight.x - v.vBoneWeight.y - v.vBoneWeight.z );
+			float2 vSpinXZ = float2( vBoneX.x, vBoneX.z );
+			float spinLen = length( vSpinXZ );
+			float2 vAxisX = ( spinLen > 1e-5f ) ? ( vSpinXZ / spinLen ) : float2( 1.0f, 0.0f );
+			float2 vAxisZ = float2( -vAxisX.y, vAxisX.x );
 
-			for( int i = 0; i < PDXMESH_MAX_INFLUENCE; ++i )
-			{
-				int nIndex = clamp( int( v.vBoneIndex[i] ), 0, 49 );
-				float4x4 mat = matBones[nIndex];
-				vSkinnedPosition += mul( mat, vPosition ) * vWeight[i];
+			// Pure Y-axis rotation of vertex position, normal, and tangent
+			float3 pRot;
+			pRot.x = v.vPosition.x * vAxisX.x + v.vPosition.z * vAxisZ.x;
+			pRot.y = v.vPosition.y;
+			pRot.z = v.vPosition.x * vAxisX.y + v.vPosition.z * vAxisZ.y;
 
-				float3 vNormal = mul( CastTo3x3( mat ), v.vNormal );
-				float3 vTangent = mul( CastTo3x3( mat ), v.vTangent.xyz );
-				float3 vBitangent = cross( vNormal, vTangent ) * v.vTangent.w;
+			// Calm, slow, dignified world-space wind lean AFTER spin (zero spinning-banana wobble!)
+			float swayPhase = vGlobalTime * 0.38f + vBoneOrigin.x * 0.05f;
+			float swayAmp = 0.075f * hNorm * hNorm;
+			pRot.x += sin( swayPhase ) * swayAmp;
+			pRot.z += cos( swayPhase * 0.78f + 1.1f ) * swayAmp * 0.75f;
 
-				vSkinnedNormal += vNormal * vWeight[i];
-				vSkinnedTangent += vTangent * vWeight[i];
-				vSkinnedBitangent += vBitangent * vWeight[i];
-			}
+			float4 vSkinnedPosition = float4( vBoneOrigin + pRot * fScale, 1.0f );
+
+			float3 vSkinnedNormal;
+			vSkinnedNormal.x = v.vNormal.x * vAxisX.x + v.vNormal.z * vAxisZ.x;
+			vSkinnedNormal.y = v.vNormal.y;
+			vSkinnedNormal.z = v.vNormal.x * vAxisX.y + v.vNormal.z * vAxisZ.y;
+
+			float3 vSkinnedTangent;
+			vSkinnedTangent.x = v.vTangent.x * vAxisX.x + v.vTangent.z * vAxisZ.x;
+			vSkinnedTangent.y = v.vTangent.y;
+			vSkinnedTangent.z = v.vTangent.x * vAxisX.y + v.vTangent.z * vAxisZ.y;
+
+			float3 vSkinnedBitangent = cross( vSkinnedNormal, vSkinnedTangent ) * v.vTangent.w;
 
 			Out.vPosition = mul( WorldMatrix, vSkinnedPosition );
 			Out.vPos_Height.xyz = Out.vPosition.xyz;
@@ -904,63 +915,38 @@ PixelShader =
 	]]
 
 
-	MainCode PixelPdxMeshTornado
+	MainCode PixelPdxMeshTornadoCore
 	[[
 		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
 		{
 			float2 uvBase = In.vUV0;
-			float layerId = floor( uvBase.y );
-			float layerT = saturate( ( frac( uvBase.y ) - 0.002f ) / 0.996f );
 			float hNorm = saturate( In.vUV1.x );
 
-			// Exact integer horizontal UV scales (1.0 and 2.0) guarantee ZERO vertical wrap seam!
-			// Fast swirling horizontal spin + upward spiral lift.
-			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.44f, uvBase.y - vGlobalTime * 0.28f );
-			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.72f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.46f + 0.19f );
+			// Smooth, calm, cohesive rising spiral flow (exact integer U scales -> zero seam/strobe!)
+			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.16f, uvBase.y - vGlobalTime * 0.26f );
+			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.24f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.38f + 0.19f );
 
 			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
 			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
-			float3 vAlbedo = lerp( vDiff1.rgb, vDiff2.rgb, 0.35f );
-			float swirlDensity = saturate( vDiff1.a * 0.62f + vDiff2.a * 0.48f );
+			float3 vAlbedo = lerp( vDiff1.rgb, vDiff2.rgb, 0.28f );
 
-			// Layer-specific clean warm Sahara sand grading (NO muddy dark grey!)
-			if ( layerId < 0.5f )
-			{
-				// Layer 0: Warm amber-ochre swirling upper vortex eye
-				vAlbedo *= lerp( 0.76f, 0.96f, layerT );
-			}
-			else if ( layerId < 1.5f )
-			{
-				// Layer 1: Bold sculpted 3D main funnel cone
-				vAlbedo *= lerp( 0.92f, 1.12f, hNorm );
-			}
-			else if ( layerId < 2.5f )
-			{
-				// Layer 2: Compact sleek ground touchdown swirl collar
-				vAlbedo *= lerp( 0.96f, 0.90f, layerT );
-			}
-			else if ( layerId < 3.5f )
-			{
-				// Layer 3: Sleek sunlit 3D helical wind-vortex ribbons
-				vAlbedo *= lerp( 1.04f, 1.18f, hNorm );
-			}
-			else
-			{
-				// Layer 4: Soft sunlit outer atmospheric dust halo
-				vAlbedo *= lerp( 1.00f, 1.12f, hNorm );
-			}
+			// Warm recessed vortex-eye depth shading inside buried upper funnel bowl (uvBase.y > 0.65)
+			float bowlFactor = smoothstep( 0.64f, 1.00f, uvBase.y );
+			float outerGrad = lerp( 0.88f, 1.04f, hNorm );
+			float eyeShade = lerp( 0.80f, 0.62f, saturate( ( uvBase.y - 0.68f ) / 0.72f ) );
+			vAlbedo *= lerp( outerGrad, eyeShade, bowlFactor );
 
 			float3 vPos = In.vPos_Height.xyz;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
 
 			float4 vProps1 = tex2D( SpecularMap, uv1 );
 			float4 vProps2 = tex2D( SpecularMap, uv2 );
-			float4 vProperties = lerp( vProps1, vProps2, 0.36f );
+			float4 vProperties = lerp( vProps1, vProps2, 0.30f );
 
 			float4 vNorm1 = tex2D( NormalMap, uv1 );
 			float4 vNorm2 = tex2D( NormalMap, uv2 );
-			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.36f ), float3( 0.0f, 0.0f, 1.0f ) );
-			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.40f ) );
+			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.30f ), float3( 0.0f, 0.0f, 1.0f ) );
+			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.35f ) );
 
 			float3x3 TBN = Create3x3( SafeNormalize( In.vTangent, float3( 1.0f, 0.0f, 0.0f ) ), SafeNormalize( In.vBitangent, float3( 0.0f, 0.0f, 1.0f ) ), vInNormal );
 			float3 vNormal = SafeNormalize( mul( vNormalSample, TBN ), vInNormal );
@@ -974,7 +960,7 @@ PixelShader =
 			lightingProperties._Glossiness = vProperties.a;
 			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
 
-			float SpecRemapped = vProperties.g * vProperties.g * 0.25f;
+			float SpecRemapped = vProperties.g * vProperties.g * 0.22f;
 			float MetalnessRemapped = 0.0f;
 			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vAlbedo );
 			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vAlbedo, SpecRemapped );
@@ -987,15 +973,115 @@ PixelShader =
 			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
 			float3 vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
 
-			// Warm desert-sand bounce keeps shaded side clean golden-ochre (never cold muddy grey!)
+			float3 warmBounce = vAlbedo * float3( 0.56f, 0.45f, 0.32f ) * vDayNightFactor;
+			vColor = max( vColor, warmBounce );
+
+			float sunLit = saturate( dot( diffuseLight, float3( 0.30f, 0.59f, 0.11f ) ) );
+			vColor += float3( 0.95f, 0.81f, 0.57f ) * ( 0.12f * vCrestHighlight * sunLit ) * vDayNightFactor;
+
+			float FogColorFactor = 0.0f;
+			float FogAlphaFactor = 0.0f;
+			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
+			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
+			vColor.rgb = DayNightCached( vColor.rgb, vDayNightFactor );
+
+			return float4( vColor, 1.0f );
+		}
+	]]
+
+
+	MainCode PixelPdxMeshTornado
+	[[
+		float4 main( VS_OUTPUT_PDXMESHSTANDARD In ) : PDX_COLOR
+		{
+			float2 uvBase = In.vUV0;
+			float layerId = floor( uvBase.y );
+			float layerT = saturate( ( frac( uvBase.y ) - 0.002f ) / 0.996f );
+			float hNorm = saturate( In.vUV1.x );
+
+			// Smooth, calm, cohesive rising spiral flow matching PdxMeshTornadoCore identically!
+			// Exact integer horizontal UV scales (1.0 and 2.0) guarantee ZERO vertical wrap seam!
+			float2 uv1 = float2( uvBase.x + vGlobalTime * 0.16f, uvBase.y - vGlobalTime * 0.26f );
+			float2 uv2 = float2( uvBase.x * 2.0f + vGlobalTime * 0.24f + 0.37f, uvBase.y * 2.0f - vGlobalTime * 0.38f + 0.19f );
+
+			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
+			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
+			float3 vAlbedo = lerp( vDiff1.rgb, vDiff2.rgb, 0.28f );
+			float swirlDensity = saturate( vDiff1.a * 0.66f + vDiff2.a * 0.44f );
+
+			// Clean warm Sahara sand grading per layer (NO muddy dark grey, NO glitchy ribbons!)
+			if ( layerId < 0.5f )
+			{
+				// Layer 0: Wide swirling upper funnel interior bowl
+				vAlbedo *= lerp( 0.72f, 0.98f, layerT );
+			}
+			else if ( layerId < 1.5f )
+			{
+				// Layer 1: Sculpted high-res main 3D funnel cone & wide trumpet crown
+				vAlbedo *= lerp( 0.93f, 1.12f, hNorm );
+			}
+			else if ( layerId < 2.5f )
+			{
+				// Layer 2: Compact velvety ground touchdown sand swirl
+				vAlbedo *= lerp( 0.96f, 0.91f, layerT );
+			}
+			else if ( layerId < 3.5f )
+			{
+				// Layer 3: Soft sunlit outer billowing dust veil
+				vAlbedo *= lerp( 1.00f, 1.14f, hNorm );
+			}
+			else
+			{
+				// Layer 4: Wide billowing swirling top-crown cloud deck (warm deep eye -> sunlit crown)
+				vAlbedo *= lerp( 0.78f, 1.14f, layerT );
+			}
+
+			float3 vPos = In.vPos_Height.xyz;
+			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
+
+			float4 vProps1 = tex2D( SpecularMap, uv1 );
+			float4 vProps2 = tex2D( SpecularMap, uv2 );
+			float4 vProperties = lerp( vProps1, vProps2, 0.30f );
+
+			float4 vNorm1 = tex2D( NormalMap, uv1 );
+			float4 vNorm2 = tex2D( NormalMap, uv2 );
+			float3 vNormalSample = SafeNormalize( lerp( UnpackRRxGNormal( vNorm1 ), UnpackRRxGNormal( vNorm2 ), 0.30f ), float3( 0.0f, 0.0f, 1.0f ) );
+			float vCrestHighlight = saturate( lerp( vNorm1.b, vNorm2.b, 0.35f ) );
+
+			float3x3 TBN = Create3x3( SafeNormalize( In.vTangent, float3( 1.0f, 0.0f, 0.0f ) ), SafeNormalize( In.vBitangent, float3( 0.0f, 0.0f, 1.0f ) ), vInNormal );
+			float3 vNormal = SafeNormalize( mul( vNormalSample, TBN ), vInNormal );
+
+			float3 vToCamDir = SafeNormalize( vCamPos - vPos, float3( 0.0f, 1.0f, 0.0f ) );
+
+			LightingProperties lightingProperties;
+			lightingProperties._WorldSpacePos = vPos;
+			lightingProperties._ToCameraDir = vToCamDir;
+			lightingProperties._Normal = vNormal;
+			lightingProperties._Glossiness = vProperties.a;
+			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
+
+			float SpecRemapped = vProperties.g * vProperties.g * 0.22f;
+			float MetalnessRemapped = 0.0f;
+			lightingProperties._Diffuse = MetalnessToDiffuse( MetalnessRemapped, vAlbedo );
+			lightingProperties._SpecularColor = MetalnessToSpec( MetalnessRemapped, vAlbedo, SpecRemapped );
+
+			float3 diffuseLight = vec3( 0.0 );
+			float3 specularLight = vec3( 0.0 );
+			float3 vGlobalNormal = CalcGlobeNormal( vPos.xz );
+			float vDayNightFactor = DayNightFactor( vGlobalNormal );
+
+			CalculateSunLightCached( lightingProperties, 1.0f, vGlobalNormal, vDayNightFactor, diffuseLight, specularLight );
+			float3 vColor = ComposeLightMeshCached( lightingProperties, diffuseLight, specularLight, 0.0f, vDayNightFactor );
+
+			// Warm desert-sand bounce keeps shaded side clean golden-ochre
 			float3 warmBounce = vAlbedo * float3( 0.56f, 0.45f, 0.32f ) * vDayNightFactor;
 			vColor = max( vColor, warmBounce );
 
 			// Sunlit golden-sand wind crest scatter ONLY on sunlit side (NO white neon glass rim!)
 			float sunLit = saturate( dot( diffuseLight, float3( 0.30f, 0.59f, 0.11f ) ) );
-			vColor += float3( 0.96f, 0.82f, 0.58f ) * ( 0.16f * vCrestHighlight * sunLit + 0.07f * hNorm * sunLit ) * vDayNightFactor;
+			vColor += float3( 0.96f, 0.82f, 0.58f ) * ( 0.15f * vCrestHighlight * sunLit + 0.06f * hNorm * sunLit ) * vDayNightFactor;
 
-			// Crisp, readable 3D tornado silhouette with clean anti-aliased atmospheric edges
+			// Solid-feeling core + silky soft outer silhouette & wide crown dissolve
 			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
 			float fadeBot = 1.0f;
 			float fadeTop = 1.0f;
@@ -1005,49 +1091,48 @@ PixelShader =
 
 			if ( layerId < 0.5f )
 			{
-				// Layer 0: Swirling inner vortex eye
-				fadeBot = smoothstep( 0.0f, 0.24f, layerT + ( swirlDensity - 0.5f ) * 0.12f );
-				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
-				silSoft = smoothstep( 0.06f, 0.34f, NdotV );
-				densityCore = lerp( 0.62f, 1.0f, swirlDensity );
-				layerOpacity = 0.86f;
+				// Layer 0: Wide swirling upper funnel interior bowl (zero see-through!)
+				fadeBot = smoothstep( 0.0f, 0.22f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.76f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.04f, 0.30f, NdotV );
+				densityCore = lerp( 0.78f, 1.0f, swirlDensity );
+				layerOpacity = 0.94f;
 			}
 			else if ( layerId < 1.5f )
 			{
-				// Layer 1: Bold sculpted 3D main funnel cone (unmistakable tornado silhouette!)
-				fadeBot = smoothstep( 0.0f, 0.06f, layerT );
-				fadeTop = smoothstep( 1.0f, 0.72f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				// Layer 1: Sculpted main 3D funnel cone (stays dense & wide all the way to 86% crown!)
+				fadeBot = smoothstep( 0.0f, 0.05f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.80f, layerT + ( 0.5f - swirlDensity ) * 0.14f );
 				silSoft = smoothstep( 0.02f, 0.20f, NdotV );
-				densityCore = lerp( 0.72f, 1.0f, swirlDensity );
-				layerOpacity = 0.96f;
+				densityCore = lerp( 0.84f, 1.0f, swirlDensity );
+				layerOpacity = 0.98f;
 			}
 			else if ( layerId < 2.5f )
 			{
 				// Layer 2: Compact velvety ground touchdown swirl collar
-				fadeBot = smoothstep( 0.0f, 0.36f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
-				fadeTop = smoothstep( 1.0f, 0.55f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				fadeBot = smoothstep( 0.0f, 0.34f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
+				fadeTop = smoothstep( 1.0f, 0.54f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
 				silSoft = smoothstep( 0.02f, 0.18f, NdotV );
-				densityCore = lerp( 0.48f, 1.0f, swirlDensity );
-				layerOpacity = 0.78f;
+				densityCore = lerp( 0.52f, 1.0f, swirlDensity );
+				layerOpacity = 0.80f;
 			}
 			else if ( layerId < 3.5f )
 			{
-				// Layer 3: 4 sleek 3D aerodynamic helical wind-vortex ribbons
-				float ribbonWidthFade = smoothstep( 0.0f, 0.34f, uvBase.x ) * smoothstep( 1.0f, 0.66f, uvBase.x );
-				fadeBot = smoothstep( 0.0f, 0.20f, layerT );
-				fadeTop = smoothstep( 1.0f, 0.68f, layerT );
-				silSoft = smoothstep( 0.04f, 0.26f, NdotV );
-				densityCore = lerp( 0.56f, 1.0f, swirlDensity ) * ribbonWidthFade;
-				layerOpacity = 0.86f;
+				// Layer 3: Soft sunlit outer billowing dust veil & crown haze
+				fadeBot = smoothstep( 0.0f, 0.24f, layerT + ( swirlDensity - 0.5f ) * 0.16f );
+				fadeTop = smoothstep( 1.0f, 0.70f, layerT + ( 0.5f - swirlDensity ) * 0.20f );
+				silSoft = smoothstep( 0.08f, 0.44f, NdotV );
+				densityCore = lerp( 0.44f, 1.0f, swirlDensity );
+				layerOpacity = 0.52f;
 			}
 			else
 			{
-				// Layer 4: Soft atmospheric outer sunlit dust halo
-				fadeBot = smoothstep( 0.0f, 0.22f, layerT + ( swirlDensity - 0.5f ) * 0.16f );
-				fadeTop = smoothstep( 1.0f, 0.62f, layerT + ( 0.5f - swirlDensity ) * 0.22f );
-				silSoft = smoothstep( 0.10f, 0.52f, NdotV );
-				densityCore = lerp( 0.30f, 1.0f, swirlDensity );
-				layerOpacity = 0.36f;
+				// Layer 4: Silky swirling top-crown mist bridging inner vortex mouth (soft outer dissolve!)
+				fadeBot = smoothstep( 0.0f, 0.14f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.42f, layerT + ( 0.5f - swirlDensity ) * 0.24f );
+				silSoft = smoothstep( 0.04f, 0.26f, NdotV );
+				densityCore = lerp( 0.72f, 1.0f, swirlDensity );
+				layerOpacity = 0.84f;
 			}
 
 			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * layerOpacity * 1.15f );
@@ -1950,6 +2035,36 @@ Effect PdxMeshInvisible
 Effect PdxMeshInvisibleShadow
 {
 	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshTornadoCore
+{
+	VertexShader = "VertexPdxMeshTornado"
+	PixelShader = "PixelPdxMeshTornadoCore"
+	BlendState = "BlendState"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTornadoCoreSkinned
+{
+	VertexShader = "VertexPdxMeshTornadoSkinned"
+	PixelShader = "PixelPdxMeshTornadoCore"
+	BlendState = "BlendState"
+	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
+}
+
+Effect PdxMeshTornadoCoreShadow
+{
+	VertexShader = "VertexPdxMeshStandardShadow"
+	PixelShader = "PixelPdxMeshNoShadow"
+}
+
+Effect PdxMeshTornadoCoreSkinnedShadow
+{
+	VertexShader = "VertexPdxMeshStandardSkinnedShadow"
 	PixelShader = "PixelPdxMeshNoShadow"
 }
 
