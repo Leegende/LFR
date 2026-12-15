@@ -1066,8 +1066,8 @@ PixelShader =
 
 		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX_Alpha.r ), 1.0f, vPulse );
 
-		float vFullWidth = 7.0f / 255.0f;
-		float vGradientWidth = 1.25f / 255.0f;
+		float vFullWidth = 8.0f / 255.0f;
+		float vGradientWidth = 2.5f / 255.0f;
 
 		// Lift country colors slightly for clearer readability
 		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
@@ -1095,12 +1095,13 @@ PixelShader =
 		float vMaxGradient = max( vColorOpacity, vOutline );
 		float vBlendMask = max( vMaxGradient, vThick );
 
-		// Adaptive border rim contrast: enrich hue separation and darken bright rims without crushing dark colors to black
+		// Adaptive border rim contrast: lift dark country rims and deepen bright rims cleanly against the dark border line
 		float vLandRim = vThick * saturate( vOutlineMult );
 		float vColorLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
-		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.22f ) );
-		float vRimDarken = lerp( 0.0f, 0.48f, smoothstep( 0.035f, 0.28f, vColorLum ) );
-		vRimColor *= 1.0f - vRimDarken;
+		float vColorVal = max( vColorLum, max( vGBDist.r, max( vGBDist.g, vGBDist.b ) ) * 0.65f );
+		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.16f ) );
+		float vRimScale = lerp( 1.85f, 0.54f, smoothstep( 0.04f, 0.38f, vColorVal ) );
+		vRimColor = saturate( vRimColor * vRimScale );
 
 		vCh = lerp( vCh, vGBDist.rgb, vBlendMask * vStrength );
 		vCh = lerp( vCh, vRimColor, vLandRim * vStrength );
@@ -1140,8 +1141,8 @@ PixelShader =
 
 		vStrength *= lerp( lerp( 0.45f, 1.0f, 1.0f - FX_Alpha.r ), 1.0f, vPulse );
 
-		float vFullWidth = 7.0f / 255.0f;
-		float vGradientWidth = 1.25f / 255.0f;
+		float vFullWidth = 8.0f / 255.0f;
+		float vGradientWidth = 2.5f / 255.0f;
 
 		float4 vGBDist = gradient_border_multisample_alpha_grad( tex2Dgrad( gbTex, uv, vDX, vDY ), gbTex, uv, vDX, vDY );
 		vGBDist.rgb = pow( max( vGBDist.rgb, vec3( 0.0f ) ), vec3( 1.14f ) ) * 0.85f;
@@ -1163,12 +1164,13 @@ PixelShader =
 		float vMaxGradient = max( vColorOpacity, vOutline );
 		float vBlendMask = max( vMaxGradient, vThick );
 
-		// Adaptive border rim contrast: enrich hue separation and darken bright rims without crushing dark colors to black
+		// Adaptive border rim contrast: lift dark country rims and deepen bright rims cleanly against the dark border line
 		float vLandRim = vThick * saturate( vOutlineMult );
 		float vColorLum = dot( vGBDist.rgb, LUMINANCE_VECTOR );
-		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.22f ) );
-		float vRimDarken = lerp( 0.0f, 0.48f, smoothstep( 0.035f, 0.28f, vColorLum ) );
-		vRimColor *= 1.0f - vRimDarken;
+		float vColorVal = max( vColorLum, max( vGBDist.r, max( vGBDist.g, vGBDist.b ) ) * 0.65f );
+		float3 vRimColor = saturate( lerp( vec3( vColorLum ), vGBDist.rgb, 1.16f ) );
+		float vRimScale = lerp( 1.85f, 0.54f, smoothstep( 0.04f, 0.38f, vColorVal ) );
+		vRimColor = saturate( vRimColor * vRimScale );
 
 		vCh = lerp( vCh, vGBDist.rgb, vBlendMask * vStrength );
 		vCh = lerp( vCh, vRimColor, vLandRim * vStrength );
@@ -1201,7 +1203,7 @@ PixelShader =
 		float2 vUV2 = float2( vUV.x, vUV.y + 0.5f );
 
 		float vGBOpacity = GB_OPACITY_NEAR + ( 1.0f - vGBCamDist ) * ( GB_OPACITY_FAR - GB_OPACITY_NEAR );
-		float vRimOpacity = max( vGBOpacity, 0.90f );
+		float vRimOpacity = max( vGBOpacity, 0.92f );
 		float vPulse = ( sin( vGlobalTime * 3.5f ) + 1.0f ) * 0.5f;
 
 		// Calculate color and transparency of both channels
