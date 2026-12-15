@@ -1,6 +1,6 @@
 ###########################################################################
 # LFR - Italy (ITA) — Scripted Effects
-# Powers: Four Pillars Inlay, Fabbriguerra Inlay, Dual-Positive BoP,
+# Powers: Fabbriguerra Inlay, Dual-Positive BoP,
 # Mare Nostrum 6-Anchor Scaling, 1-Click Libya Evacuation, DAK Co-op,
 # Elite Historical Division Spawns (Verified LFR Subunits, 0% Navy).
 ###########################################################################
@@ -98,27 +98,19 @@ ita_larp_setup_effect = {
 		set_variable = { ita_air_accidents = 0 }
 		set_variable = { ita_air_xp = 0 }
 
-		# 5. Initialize Four Pillars Inlay State
-		set_variable = { ita_pillar_savoia = 25 }
-		set_variable = { ita_pillar_pnf = 25 }
-		set_variable = { ita_pillar_iri = 25 }
-		set_variable = { ita_pillar_comando = 25 }
-		set_variable = { ita_patronage_points = 30 }
-
-		# 6. Initialize Fabbriguerra Inlay State
+		# 5. Initialize Fabbriguerra Inlay State
 		set_variable = { ita_fabbriguerra_mode = 4 }
 		set_variable = { ita_iri_contracts_done = 0 }
 		set_variable = { ita_iri_contracts_pct = 0 }
 
-		# 7. Initialize Mare Nostrum Anchor State
+		# 6. Initialize Mare Nostrum Anchor State
 		set_variable = { ita_mn_anchors = 1 }
 
-		# Attach all 7 consolidated dynamic modifiers
+		# Attach all 6 consolidated dynamic modifiers
 		add_dynamic_modifier = { modifier = ita_larp_regno_dm }
 		add_dynamic_modifier = { modifier = ita_larp_autarchia_dm }
 		add_dynamic_modifier = { modifier = ita_larp_esercito_dm }
 		add_dynamic_modifier = { modifier = ita_larp_aeronautica_dm }
-		add_dynamic_modifier = { modifier = ita_larp_four_pillars_dm }
 		add_dynamic_modifier = { modifier = ita_larp_fabbriguerra_dm }
 		add_dynamic_modifier = { modifier = ita_larp_mare_nostrum_dm }
 
@@ -130,80 +122,9 @@ ita_larp_setup_effect = {
 			set_value = -0.15
 		}
 
-		ita_larp_recompute_four_pillars_effect = yes
 		ita_larp_apply_fabbriguerra_mode_4 = yes
 		ita_larp_update_mare_nostrum_anchors_effect = yes
 	}
-}
-
-###########################################################################
-# SYSTEM 1: GRAN CONSIGLIO & THE FOUR PILLARS INLAY
-###########################################################################
-ita_larp_recompute_four_pillars_effect = {
-	clamp_variable = { var = ita_pillar_savoia min = 0 max = 100 }
-	clamp_variable = { var = ita_pillar_pnf min = 0 max = 100 }
-	clamp_variable = { var = ita_pillar_iri min = 0 max = 100 }
-	clamp_variable = { var = ita_pillar_comando min = 0 max = 100 }
-	clamp_variable = { var = ita_patronage_points min = 0 max = 100 }
-
-	# Casa Savoia -> Stability (max +6%) & Core Defence (max +5%)
-	set_variable = { ita_fp_stability = ita_pillar_savoia }
-	multiply_variable = { ita_fp_stability = 0.0006 }
-	set_variable = { ita_fp_core_defence = ita_pillar_savoia }
-	multiply_variable = { ita_fp_core_defence = 0.0005 }
-
-	# PNF -> War Support (max +8%) & PP Factor (max +8%)
-	set_variable = { ita_fp_war_support = ita_pillar_pnf }
-	multiply_variable = { ita_fp_war_support = 0.0008 }
-	set_variable = { ita_fp_pp_factor = ita_pillar_pnf }
-	multiply_variable = { ita_fp_pp_factor = 0.0008 }
-
-	# IRI -> Building Speed (max +6%) & Factory Output (max +4%)
-	set_variable = { ita_fp_build_speed = ita_pillar_iri }
-	multiply_variable = { ita_fp_build_speed = 0.0006 }
-	set_variable = { ita_fp_output = ita_pillar_iri }
-	multiply_variable = { ita_fp_output = 0.0004 }
-
-	# Comando Supremo -> Planning Speed (max +10%), CP Gain (max +12%), Org (max +3%)
-	set_variable = { ita_fp_planning = ita_pillar_comando }
-	multiply_variable = { ita_fp_planning = 0.0010 }
-	set_variable = { ita_fp_cp_gain = ita_pillar_comando }
-	multiply_variable = { ita_fp_cp_gain = 0.0012 }
-	set_variable = { ita_fp_org = ita_pillar_comando }
-	multiply_variable = { ita_fp_org = 0.0003 }
-}
-
-ita_larp_invest_savoia_effect = {
-	subtract_from_variable = { ita_patronage_points = 20 }
-	add_to_variable = { ita_pillar_savoia = 20 }
-	add_stability = 0.03
-	ita_larp_bop_shift_council_small = yes
-	ita_larp_recompute_four_pillars_effect = yes
-}
-
-ita_larp_invest_pnf_effect = {
-	subtract_from_variable = { ita_patronage_points = 20 }
-	add_to_variable = { ita_pillar_pnf = 20 }
-	add_war_support = 0.03
-	add_political_power = 30
-	ita_larp_bop_shift_duce_small = yes
-	ita_larp_recompute_four_pillars_effect = yes
-}
-
-ita_larp_invest_iri_effect = {
-	subtract_from_variable = { ita_patronage_points = 20 }
-	add_to_variable = { ita_pillar_iri = 20 }
-	add_political_power = 20
-	ita_larp_bop_shift_council_small = yes
-	ita_larp_recompute_four_pillars_effect = yes
-}
-
-ita_larp_invest_comando_effect = {
-	subtract_from_variable = { ita_patronage_points = 20 }
-	add_to_variable = { ita_pillar_comando = 20 }
-	army_experience = 15
-	add_command_power = 15
-	ita_larp_recompute_four_pillars_effect = yes
 }
 
 ### Dual-Positive BoP Shift Helpers
@@ -423,16 +344,6 @@ ita_larp_evacuate_libya_effect = {
 	add_timed_idea = {
 		idea = ita_larp_libya_evacuation_retooling
 		days = 180
-	}
-	add_equipment_to_stockpile = {
-		type = motorised_equipment
-		amount = 400
-		producer = ITA
-	}
-	add_equipment_to_stockpile = {
-		type = infantry_weapon_1_equipment
-		amount = 2500
-		producer = ITA
 	}
 }
 
