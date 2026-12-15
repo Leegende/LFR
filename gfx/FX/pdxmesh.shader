@@ -711,31 +711,31 @@ PixelShader =
 				return vColor;
 			}
 
-			float vSnowAmount = saturate( vIsSnow * 1.65f );
+			float vSnowAmount = smoothstep( 0.0f, 1.0f, vIsSnow );
 			float vUp = saturate( max( vNormal.y, vInNormal.y * 0.90f ) );
 
 #ifdef MIO_LIGHT_SNOW
-			// Light snow dusting on farm/rural roofs only; keep walls clean and colorful
-			float vRoofMask = smoothstep( 0.42f, 0.82f, vUp );
-			float vLedgeFrost = smoothstep( 0.22f, 0.58f, vUp ) * 0.10f;
-			float vWallFrost = 0.02f;
-			float vRoofStrength = 0.46f;
+			// Subtle snow dusting on farm/rural roofs only; keep walls clean and colorful
+			float vRoofMask = smoothstep( 0.52f, 0.90f, vUp );
+			float vLedgeFrost = smoothstep( 0.30f, 0.64f, vUp ) * 0.04f;
+			float vWallFrost = 0.0f;
+			float vRoofStrength = 0.24f;
 #else
-			// Thick snow on roofs, domes, ledges & flat tops; subtle winter frost on vertical walls
-			float vRoofMask = smoothstep( 0.26f, 0.72f, vUp );
-			float vLedgeFrost = smoothstep( 0.04f, 0.42f, vUp ) * 0.24f;
-			float vWallFrost = 0.07f;
-			float vRoofStrength = 0.84f;
+			// Harmonized LFR winter frost on upward-facing roofs/flat tops; keep facades & roof detail readable
+			float vRoofMask = smoothstep( 0.48f, 0.88f, vUp );
+			float vLedgeFrost = smoothstep( 0.26f, 0.60f, vUp ) * 0.06f;
+			float vWallFrost = 0.0f;
+			float vRoofStrength = 0.36f;
 #endif
 
-			float vDrift = 0.88f + 0.24f * SnowNoise2D( vPos.xz * 0.45f + float2( 5.1f, 13.7f ) );
-			float vCamSnowFade = lerp( 0.82f, 1.0f, cam_distance( 50.0f, 260.0f ) );
+			float vDrift = 0.90f + 0.20f * SnowNoise2D( vPos.xz * 0.45f + float2( 5.1f, 13.7f ) );
+			float vCamSnowFade = lerp( 0.72f, 1.0f, cam_distance( 50.0f, 260.0f ) );
 
 			float vCover = saturate( vSnowAmount * max( vRoofMask * vRoofStrength * vDrift, max( vLedgeFrost, vWallFrost ) ) ) * vCamSnowFade;
 
-			float3 vMeshSnowColor = float3( 0.80f, 0.85f, 0.92f );
+			float3 vMeshSnowColor = SNOW_COLOR * 0.70f;
 			vColor = lerp( vColor, vMeshSnowColor, vCover );
-			vNormal = SafeNormalize( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vCover * vRoofMask * 0.38f ), vNormal );
+			vNormal = SafeNormalize( lerp( vNormal, float3( 0.0f, 1.0f, 0.0f ), vCover * vRoofMask * 0.14f ), vNormal );
 
 			vSnowCover = vCover;
 			vSnowAlpha = vCover;
@@ -846,9 +846,9 @@ PixelShader =
 		#endif
 			float MetalnessRemapped = 1.0 - (1.0 - vProperties.b) * (1.0 - vProperties.b);
 		#ifdef PDX_SNOW
-			MetalnessRemapped *= ( 1.0f - vSnowCover * 0.85f );
-			SpecRemapped = lerp( SpecRemapped, 0.10f, vSnowCover );
-			lightingProperties._Glossiness = lerp( lightingProperties._Glossiness, 0.24f, vSnowCover );
+			MetalnessRemapped *= ( 1.0f - vSnowCover * 0.65f );
+			SpecRemapped = lerp( SpecRemapped, min( SpecRemapped, 0.025f ), vSnowCover );
+			lightingProperties._Glossiness = lerp( lightingProperties._Glossiness, min( lightingProperties._Glossiness, 0.12f ), vSnowCover );
 			lightingProperties._NonLinearGlossiness = GetNonLinearGlossiness( lightingProperties._Glossiness );
 		#endif
 			lightingProperties._Diffuse = MetalnessToDiffuse(MetalnessRemapped, vColor);
@@ -1996,7 +1996,7 @@ Effect MioMeshSnowSkinned
 {
 	VertexShader = "VertexPdxMeshStandardSkinned"
 	PixelShader = "PixelPdxMeshStandard"
-	Defines = { "PDX_SNOW" }
+	Defines = { "PDX_SNOW" "MIO_LIGHT_SNOW" }
 }
 
 Effect MioMeshSnowSkinnedShadow
