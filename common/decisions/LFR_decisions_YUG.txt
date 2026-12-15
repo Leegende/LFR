@@ -156,22 +156,68 @@ yug_lfr_resistance_category = {
 		complete_effect = {
 			add_to_variable = { yug_partisan_readiness = -50 tooltip = yug_lfr_partisan_readiness_tt }
 			clamp_variable = { var = yug_partisan_readiness min = 0 max = 100 }
-			random_enemy_country = {
-				limit = {
-					OR = {
-						original_tag = GER
-						original_tag = ITA
-						original_tag = BUL
-						original_tag = HUN
-						original_tag = ROM
+			if = {
+				limit = { yug_lfr_is_at_war_axis = yes }
+				random_enemy_country = {
+					limit = {
+						OR = {
+							original_tag = GER
+							original_tag = ITA
+							original_tag = BUL
+							original_tag = HUN
+							original_tag = ROM
+						}
+						any_controlled_state = { is_on_continent = europe }
+					}
+					if = {
+						limit = {
+							any_controlled_state = {
+								is_on_continent = europe
+								NOT = { has_dynamic_modifier = { modifier = yug_lfr_partisan_chaos } }
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								is_on_continent = europe
+								NOT = { has_dynamic_modifier = { modifier = yug_lfr_partisan_chaos } }
+							}
+							add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+							damage_building = { type = infrastructure damage = 2 }
+						}
+					}
+					else = {
+						random_controlled_state = {
+							limit = { is_on_continent = europe }
+							damage_building = { type = infrastructure damage = 2 }
+						}
 					}
 				}
-				random_controlled_state = {
-					limit = {
-						is_on_continent = europe
+			}
+			else = {
+				random_enemy_country = {
+					limit = { any_controlled_state = { is_on_continent = europe } }
+					if = {
+						limit = {
+							any_controlled_state = {
+								is_on_continent = europe
+								NOT = { has_dynamic_modifier = { modifier = yug_lfr_partisan_chaos } }
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								is_on_continent = europe
+								NOT = { has_dynamic_modifier = { modifier = yug_lfr_partisan_chaos } }
+							}
+							add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
+							damage_building = { type = infrastructure damage = 2 }
+						}
 					}
-					add_dynamic_modifier = { modifier = yug_lfr_partisan_chaos days = 60 }
-					damage_building = { type = infrastructure damage = 2 }
+					else = {
+						random_controlled_state = {
+							limit = { is_on_continent = europe }
+							damage_building = { type = infrastructure damage = 2 }
+						}
+					}
 				}
 			}
 			army_experience = 20
