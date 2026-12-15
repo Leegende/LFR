@@ -155,16 +155,32 @@ spr_lfr_ini_wolfram_category = {
 			controls_state = 450
 			has_completed_focus = SPR_altos_hornos_vizcaya
 		}
+		cancel_trigger = {
+			NOT = { controls_state = 450 }
+		}
 		cost = 35
 		fire_only_once = yes
 		days_remove = 45
 		remove_effect = {
-			450 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			if = {
+				limit = { controls_state = 450 }
+				450 = {
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				add_resource = { type = steel amount = 24 state = 450 }
 			}
-			add_resource = { type = steel amount = 24 state = 450 }
 		}
 		ai_will_do = { factor = 10 }
 	}
@@ -175,14 +191,26 @@ spr_lfr_ini_wolfram_category = {
 			controls_state = 359
 			has_completed_focus = SPR_asturias_mining_complex
 		}
+		cancel_trigger = {
+			NOT = { controls_state = 359 }
+		}
 		cost = 35
 		fire_only_once = yes
 		days_remove = 45
 		remove_effect = {
-			359 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			if = {
+				limit = { controls_state = 359 }
+				359 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -194,13 +222,26 @@ spr_lfr_ini_wolfram_category = {
 			controls_state = 515
 			has_completed_focus = SPR_campsa_synthetic_fuels
 		}
+		cancel_trigger = {
+			NOT = { controls_state = 515 }
+		}
 		cost = 40
 		fire_only_once = yes
 		days_remove = 50
 		remove_effect = {
-			515 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			if = {
+				limit = { controls_state = 515 }
+				515 = {
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+				}
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -231,14 +272,26 @@ spr_lfr_ini_wolfram_category = {
 			controls_state = 167
 			has_completed_focus = SPR_catalan_industrial_integration
 		}
+		cancel_trigger = {
+			NOT = { controls_state = 167 }
+		}
 		cost = 40
 		fire_only_once = yes
 		days_remove = 50
 		remove_effect = {
-			167 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_extra_state_shared_building_slots = 2
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -250,11 +303,13 @@ spr_lfr_foreign_expeditions_category = {
 		icon = GFX_decision_spr_military
 		available = {
 			has_completed_focus = SPR_la_division_azul
+			has_manpower > 14999
 			GER = { exists = yes has_war_with = SOV NOT = { has_war_with = SPR } }
 		}
 		cost = 25
 		days_re_enable = 180
 		complete_effect = {
+			add_manpower = -15000
 			army_experience = 35
 			add_war_support = 0.03
 			GER = {
@@ -270,12 +325,13 @@ spr_lfr_foreign_expeditions_category = {
 		available = {
 			has_completed_focus = SPR_operation_felix_gibraltar
 			has_war = yes
+			command_power > 24
 			363 = { controller = { has_war_with = SPR } }
 		}
 		cost = 20
-		command_power = 25
 		days_re_enable = 120
 		complete_effect = {
+			add_command_power = -25
 			363 = {
 				add_dynamic_modifier = { modifier = spr_lfr_gibraltar_siege_dm days = 60 }
 				damage_building = { type = bunker damage = 2 }
@@ -297,9 +353,18 @@ spr_lfr_foreign_expeditions_category = {
 		fire_only_once = yes
 		days_remove = 45
 		remove_effect = {
-			360 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
-			255 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
-			453 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			if = {
+				limit = { controls_state = 360 }
+				360 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			}
+			if = {
+				limit = { controls_state = 255 }
+				255 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			}
+			if = {
+				limit = { controls_state = 453 }
+				453 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			}
 		}
 		ai_will_do = { factor = 6 }
 	}

@@ -26,8 +26,8 @@ focus_tree = {
 	inlay_window = {
 		id = spr_junta_inlay_window
 		position = {
-			x = 4900
-			y = 1150
+			x = 7168
+			y = 200
 		}
 	}
 
@@ -37,6 +37,7 @@ focus_tree = {
 		x = 7
 		y = 0
 		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { factor = 30 }
 		completion_reward = {
 			country_event = { id = spr_lfr.1 days = 1 }
@@ -57,6 +58,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_junta_de_defensa_nacional
 		}
@@ -78,6 +80,7 @@ focus_tree = {
 		x = 7
 		y = 1
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		prerequisite = {
 			focus = SPR_junta_de_defensa_nacional
 		}
@@ -102,6 +105,7 @@ focus_tree = {
 		x = 11
 		y = 1
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_junta_de_defensa_nacional
 		}
@@ -124,6 +128,7 @@ focus_tree = {
 		x = 1
 		y = 2
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_army_of_africa_airlift
 		}
@@ -144,6 +149,7 @@ focus_tree = {
 		x = 5
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_army_of_africa_airlift
 			focus = SPR_launch_the_crusade
@@ -169,6 +175,7 @@ focus_tree = {
 		x = 9
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_launch_the_crusade
 			focus = SPR_mobilize_requetes_falange
@@ -193,6 +200,7 @@ focus_tree = {
 		x = 13
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_mobilize_requetes_falange
 		}
@@ -212,6 +220,7 @@ focus_tree = {
 		x = 2
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_relieve_the_alcazar
 			focus = SPR_legion_condor_advisors
@@ -232,6 +241,7 @@ focus_tree = {
 		x = 6
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = {
 			focus = SPR_legion_condor_advisors
 			focus = SPR_corpo_truppe_volontarie
@@ -253,6 +263,7 @@ focus_tree = {
 		x = 10
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_corpo_truppe_volontarie
 			focus = SPR_northern_industrial_campaign
@@ -273,6 +284,7 @@ focus_tree = {
 		x = 14
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_northern_industrial_campaign
 		}
@@ -292,6 +304,7 @@ focus_tree = {
 		x = 3
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_aragon_breakthrough
 			focus = SPR_decree_of_unification
@@ -313,6 +326,7 @@ focus_tree = {
 		x = 7
 		y = 4
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_decree_of_unification
 		}
@@ -321,7 +335,14 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 30 }
 		completion_reward = {
-			remove_ideas = spr_lfr_civil_war_mobilization_idea
+			if = {
+				limit = { has_idea = spr_lfr_civil_war_mobilization_idea }
+				remove_ideas = spr_lfr_civil_war_mobilization_idea
+			}
+			if = {
+				limit = { owns_state = 364 controls_state = 364 }
+				set_capital = { state = 364 }
+			}
 			add_research_slot = 1
 			add_political_power = 45
 			add_to_variable = { spr_patronage_pool = 1 }
@@ -338,6 +359,7 @@ focus_tree = {
 		x = 11
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_ebro_counteroffensive
 			focus = SPR_march_on_madrid
@@ -357,6 +379,7 @@ focus_tree = {
 		x = 2
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_triumph_of_the_crusade
 		}
@@ -383,6 +406,7 @@ focus_tree = {
 		x = 7
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = {
 			focus = SPR_triumph_of_the_crusade
 		}
@@ -412,6 +436,7 @@ focus_tree = {
 		x = 12
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_triumph_of_the_crusade
 		}
@@ -438,6 +463,7 @@ focus_tree = {
 		x = 0
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_phalanx_ascendant
 		}
@@ -454,6 +480,7 @@ focus_tree = {
 		x = 3
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_phalanx_ascendant
 		}
@@ -473,6 +500,7 @@ focus_tree = {
 		x = 6
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = {
 			focus = SPR_caudillo_of_spain
 		}
@@ -492,6 +520,7 @@ focus_tree = {
 		x = 9
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = {
 			focus = SPR_caudillo_of_spain
 		}
@@ -511,6 +540,7 @@ focus_tree = {
 		x = 11
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_traditionalist_communion
 		}
@@ -527,6 +557,7 @@ focus_tree = {
 		x = 14
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_traditionalist_communion
 		}
@@ -545,6 +576,7 @@ focus_tree = {
 		x = 1
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_twenty_six_points
 			focus = SPR_secciones_de_asalto
@@ -563,6 +595,7 @@ focus_tree = {
 		x = 4
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = {
 			focus = SPR_secciones_de_asalto
 			focus = SPR_cortes_espanolas
@@ -582,6 +615,7 @@ focus_tree = {
 		x = 7
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_cortes_espanolas
 			focus = SPR_law_of_succession
@@ -601,6 +635,7 @@ focus_tree = {
 		x = 10
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_law_of_succession
 			focus = SPR_restoration_of_fueros
@@ -620,6 +655,7 @@ focus_tree = {
 		x = 13
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_restoration_of_fueros
 			focus = SPR_catholic_concordat
@@ -640,6 +676,7 @@ focus_tree = {
 		x = 2
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_vertical_syndicates
 			focus = SPR_national_propaganda_ministry
@@ -660,6 +697,7 @@ focus_tree = {
 		x = 6
 		y = 8
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = {
 			focus = SPR_national_propaganda_ministry
 			focus = SPR_fuero_del_trabajo
@@ -680,6 +718,7 @@ focus_tree = {
 		x = 10
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_fuero_del_trabajo
 			focus = SPR_traditional_military_orders
@@ -699,6 +738,7 @@ focus_tree = {
 		x = 14
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_traditional_military_orders
 			focus = SPR_requete_tercios_permanentes
@@ -717,6 +757,7 @@ focus_tree = {
 		x = 3
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_syndicalist_war_mobilization
 			focus = SPR_council_of_the_realm
@@ -735,6 +776,7 @@ focus_tree = {
 		x = 7
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		prerequisite = {
 			focus = SPR_council_of_the_realm
 			focus = SPR_csic_scientific_council
@@ -754,6 +796,7 @@ focus_tree = {
 		x = 11
 		y = 9
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_csic_scientific_council
 			focus = SPR_sacred_defense_of_spain
@@ -773,6 +816,7 @@ focus_tree = {
 		x = 5
 		y = 10
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_total_state_direction
 			focus = SPR_el_nuevo_estado_consolidated
@@ -783,11 +827,18 @@ focus_tree = {
 			custom_effect_tooltip = spr_lfr_24_event_tt
 			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
 			if = {
-				limit = { controls_state = 364 }
-				364 = { construct_building_in_random_province = { nuclear_facility = 1 } }
+				limit = { 364 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				364 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 15120 } }
+			}
+			else_if = {
+				limit = { 365 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				365 = { add_building_construction = { type = nuclear_facility level = 1 instant_build = yes province = 11313 } }
 			}
 			else = {
-				362 = { construct_building_in_random_province = { nuclear_facility = 1 } }
+				random_controlled_state = {
+					limit = { air_facility < 1 land_facility < 1 nuclear_facility < 1 }
+					construct_building_in_random_province = { nuclear_facility = 1 }
+				}
 			}
 			custom_effect_tooltip = SPR_unlock_nuclear_sp_tt
 		}
@@ -799,6 +850,7 @@ focus_tree = {
 		x = 9
 		y = 10
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_el_nuevo_estado_consolidated
 			focus = SPR_hispanidad_cultural_institute
@@ -819,6 +871,7 @@ focus_tree = {
 		x = 7
 		y = 11
 		cost = 35
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_junta_energia_nuclear_focus
 		}
@@ -843,6 +896,7 @@ focus_tree = {
 		x = 23
 		y = 0
 		cost = 14
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 25 }
 		completion_reward = {
 			if = {
@@ -872,26 +926,39 @@ focus_tree = {
 		x = 19
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_war_economy_burgos_treasury
 		}
 		ai_will_do = { factor = 20 }
 		completion_reward = {
-			add_resource = { type = tungsten amount = 32 state = 365 }
-			add_resource = { type = tungsten amount = 24 state = 358 }
+			if = {
+				limit = { controls_state = 365 }
+				add_resource = { type = tungsten amount = 32 state = 365 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = tungsten amount = 32 } }
+			}
+			if = {
+				limit = { controls_state = 358 }
+				add_resource = { type = tungsten amount = 24 state = 358 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = tungsten amount = 24 } }
+			}
 			add_to_variable = { spr_wolfram_reserve = 20 }
 			clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
 			if = {
 				limit = { controls_state = 365 }
 				365 = {
 					add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 		}
@@ -903,6 +970,7 @@ focus_tree = {
 		x = 23
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_war_economy_burgos_treasury
 		}
@@ -925,6 +993,7 @@ focus_tree = {
 		x = 27
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_war_economy_burgos_treasury
 		}
@@ -956,6 +1025,7 @@ focus_tree = {
 		x = 17
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_galician_wolfram_extraction
 		}
@@ -964,8 +1034,20 @@ focus_tree = {
 			country_event = { id = spr_lfr.12 days = 1 }
 			custom_effect_tooltip = spr_lfr_12_event_tt
 			add_ideas = spr_lfr_wolfram_export_boom_idea
-			add_resource = { type = tungsten amount = 28 state = 452 }
-			add_resource = { type = tungsten amount = 20 state = 22 }
+			if = {
+				limit = { controls_state = 452 }
+				add_resource = { type = tungsten amount = 28 state = 452 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = tungsten amount = 28 } }
+			}
+			if = {
+				limit = { controls_state = 22 }
+				add_resource = { type = tungsten amount = 20 state = 22 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = tungsten amount = 20 } }
+			}
 		}
 	}
 
@@ -975,6 +1057,7 @@ focus_tree = {
 		x = 21
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_galician_wolfram_extraction
 			focus = SPR_national_reconstruction_plan
@@ -985,15 +1068,27 @@ focus_tree = {
 				limit = { controls_state = 362 }
 				362 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			else = {
 				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
@@ -1007,6 +1102,7 @@ focus_tree = {
 		x = 25
 		y = 2
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_national_reconstruction_plan
 			focus = SPR_seize_northern_foundries
@@ -1017,18 +1113,31 @@ focus_tree = {
 				limit = { controls_state = 450 }
 				450 = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
+				add_resource = { type = steel amount = 28 state = 450 }
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_resource = { type = steel amount = 28 }
 				}
 			}
-			add_resource = { type = steel amount = 28 state = 450 }
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
 			add_to_variable = { spr_eco_steel_speed = 0.12 tooltip = production_speed_steel_refinery_factor_tt }
 		}
@@ -1040,6 +1149,7 @@ focus_tree = {
 		x = 29
 		y = 2
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_seize_northern_foundries
 		}
@@ -1049,16 +1159,17 @@ focus_tree = {
 				limit = { controls_state = 359 }
 				359 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
+				add_resource = { type = steel amount = 24 state = 359 }
 			}
 			else = {
-				361 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_resource = { type = steel amount = 24 }
 				}
 			}
-			add_resource = { type = steel amount = 24 state = 359 }
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
 			add_to_variable = { spr_eco_resources = 0.08 tooltip = local_resources_factor_tt }
 		}
@@ -1070,6 +1181,7 @@ focus_tree = {
 		x = 16
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_wolfram_mining_boom
 		}
@@ -1079,18 +1191,19 @@ focus_tree = {
 				limit = { controls_state = 51 }
 				51 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
 				}
+				add_resource = { type = steel amount = 30 state = 51 }
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_resource = { type = steel amount = 30 }
 				}
 			}
-			add_resource = { type = steel amount = 30 state = 51 }
 		}
 	}
 
@@ -1100,6 +1213,7 @@ focus_tree = {
 		x = 20
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_duero_ebro_hydroelectric
 			focus = SPR_wolfram_mining_boom
@@ -1125,6 +1239,7 @@ focus_tree = {
 		x = 26
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_altos_hornos_vizcaya
 			focus = SPR_duero_ebro_hydroelectric
@@ -1149,6 +1264,7 @@ focus_tree = {
 		x = 30
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_asturias_mining_complex
 		}
@@ -1158,18 +1274,31 @@ focus_tree = {
 				limit = { controls_state = 8 }
 				8 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
+				add_resource = { type = steel amount = 22 state = 8 }
 			}
 			else = {
-				255 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_resource = { type = steel amount = 22 }
 				}
 			}
-			add_resource = { type = steel amount = 22 state = 8 }
 		}
 	}
 
@@ -1179,6 +1308,7 @@ focus_tree = {
 		x = 18
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_rif_iron_mines
 			focus = SPR_instituto_nacional_industria
@@ -1189,13 +1319,30 @@ focus_tree = {
 				limit = { controls_state = 515 }
 				515 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					}
 				}
 			}
 			else = {
-				361 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					}
 				}
 			}
 			add_fuel = 35000
@@ -1209,6 +1356,7 @@ focus_tree = {
 		x = 22
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_instituto_nacional_industria
 			focus = SPR_wolfram_industrial_exchange
@@ -1228,6 +1376,7 @@ focus_tree = {
 		x = 26
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_wolfram_industrial_exchange
 		}
@@ -1258,6 +1407,7 @@ focus_tree = {
 		x = 30
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_sagunto_steelworks
 		}
@@ -1267,15 +1417,27 @@ focus_tree = {
 				limit = { controls_state = 167 }
 				167 = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 			else = {
-				358 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 		}
@@ -1287,6 +1449,7 @@ focus_tree = {
 		x = 17
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_campsa_synthetic_fuels
 		}
@@ -1296,15 +1459,27 @@ focus_tree = {
 				limit = { controls_state = 361 }
 				361 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
@@ -1318,6 +1493,7 @@ focus_tree = {
 		x = 21
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_campsa_synthetic_fuels
 			focus = SPR_renfe_national_railways
@@ -1348,6 +1524,7 @@ focus_tree = {
 		x = 25
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_renfe_national_railways
 			focus = SPR_german_machine_tool_imports
@@ -1368,6 +1545,7 @@ focus_tree = {
 		x = 29
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_german_machine_tool_imports
 			focus = SPR_barcelona_textiles_machinery
@@ -1399,6 +1577,7 @@ focus_tree = {
 		x = 18
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_endesa_power_grid
 			focus = SPR_catalan_industrial_integration
@@ -1409,21 +1588,28 @@ focus_tree = {
 				limit = { controls_state = 359 }
 				359 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
 			if = {
-				limit = { controls_state = 359 }
-				359 = { construct_building_in_random_province = { land_facility = 1 } }
+				limit = { 359 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				359 = { add_building_construction = { type = land_facility level = 1 instant_build = yes province = 3667 } }
+			}
+			else_if = {
+				limit = { 362 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				362 = { add_building_construction = { type = land_facility level = 1 instant_build = yes province = 11355 } }
 			}
 			else = {
-				362 = { construct_building_in_random_province = { land_facility = 1 } }
+				random_controlled_state = {
+					limit = { air_facility < 1 land_facility < 1 nuclear_facility < 1 }
+					construct_building_in_random_province = { land_facility = 1 }
+				}
 			}
 			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
 			mio:spr_trubia_verdeja_organization = { add_mio_funds = 400 }
@@ -1436,27 +1622,34 @@ focus_tree = {
 		x = 22
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_catalan_industrial_integration
 			focus = SPR_axis_gold_clearing_house
 		}
 		ai_will_do = { factor = 22 }
 		completion_reward = {
-			remove_ideas = spr_lfr_postwar_scars_idea
-			remove_ideas = spr_lfr_postwar_recovery_idea
+			if = {
+				limit = { has_idea = spr_lfr_postwar_scars_idea }
+				remove_ideas = spr_lfr_postwar_scars_idea
+			}
+			if = {
+				limit = { has_idea = spr_lfr_postwar_recovery_idea }
+				remove_ideas = spr_lfr_postwar_recovery_idea
+			}
 			if = {
 				limit = { controls_state = 364 }
 				364 = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
 		}
@@ -1468,6 +1661,7 @@ focus_tree = {
 		x = 26
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_axis_gold_clearing_house
 			focus = SPR_andalusian_agricultural_reform
@@ -1499,6 +1693,7 @@ focus_tree = {
 		x = 30
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_andalusian_agricultural_reform
 		}
@@ -1541,6 +1736,7 @@ focus_tree = {
 		x = 16
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_trubia_arsenal_expansion
 		}
@@ -1550,16 +1746,34 @@ focus_tree = {
 				limit = { controls_state = 513 }
 				513 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+					else_if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					}
 				}
+				add_resource = { type = rubber amount = 24 state = 513 }
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = synthetic_refinery size > 1 include_locked = no } }
+						add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					}
+					add_resource = { type = rubber amount = 24 }
 				}
 			}
-			add_resource = { type = rubber amount = 24 state = 513 }
 		}
 	}
 
@@ -1569,14 +1783,27 @@ focus_tree = {
 		x = 20
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_trubia_arsenal_expansion
 			focus = SPR_madrid_industrial_belt
 		}
 		ai_will_do = { factor = 18 }
 		completion_reward = {
-			add_resource = { type = steel amount = 30 state = 450 }
-			add_resource = { type = steel amount = 24 state = 359 }
+			if = {
+				limit = { controls_state = 450 }
+				add_resource = { type = steel amount = 30 state = 450 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = steel amount = 30 } }
+			}
+			if = {
+				limit = { controls_state = 359 }
+				add_resource = { type = steel amount = 24 state = 359 }
+			}
+			else = {
+				capital_scope = { add_resource = { type = steel amount = 24 } }
+			}
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
 			add_to_variable = { spr_eco_steel_speed = 0.15 tooltip = production_speed_steel_refinery_factor_tt }
 			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
@@ -1589,6 +1816,7 @@ focus_tree = {
 		x = 24
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_madrid_industrial_belt
 			focus = SPR_sevilla_pyrotechnics_ordnance
@@ -1620,6 +1848,7 @@ focus_tree = {
 		x = 28
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_sevilla_pyrotechnics_ordnance
 			focus = SPR_galician_industrial_corridor
@@ -1630,15 +1859,27 @@ focus_tree = {
 				limit = { controls_state = 450 }
 				450 = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = industrial_district size > 0 include_locked = no } }
+						add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 			add_tech_bonus = { name = SPR_hispanic_heavy_engineering bonus = 1.0 uses = 2 category = industry }
@@ -1651,6 +1892,7 @@ focus_tree = {
 		x = 19
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_synthetic_rubber_calvo_sotelo
 			focus = SPR_autarkic_steel_self_sufficiency
@@ -1681,6 +1923,7 @@ focus_tree = {
 		x = 23
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_autarkic_steel_self_sufficiency
 			focus = SPR_dispersed_meseta_armaments
@@ -1703,6 +1946,7 @@ focus_tree = {
 		x = 27
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_dispersed_meseta_armaments
 			focus = SPR_hispanic_heavy_engineering
@@ -1740,6 +1984,7 @@ focus_tree = {
 		x = 21
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_seat_enasa_vehicle_plants
 			focus = SPR_spanish_industrial_miracle
@@ -1750,15 +1995,39 @@ focus_tree = {
 				limit = { controls_state = 255 }
 				255 = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 			else = {
-				362 = {
+				capital_scope = {
 					add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
-				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					if = {
+						limit = { free_building_slots = { building = energy_infrastructure size > 0 include_locked = no } }
+						add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					if = {
+						limit = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } }
+						add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+					}
+					else = {
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
 				}
 			}
 			custom_effect_tooltip = spr_lfr_autarquia_change_tt
@@ -1772,6 +2041,7 @@ focus_tree = {
 		x = 25
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_spanish_industrial_miracle
 			focus = SPR_total_war_armaments_decree
@@ -1790,6 +2060,7 @@ focus_tree = {
 		x = 23
 		y = 10
 		cost = 35
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_iberic_hydro_steel_network
 		}
@@ -1825,6 +2096,7 @@ focus_tree = {
 		x = 39
 		y = 0
 		cost = 14
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 24 }
 		completion_reward = {
 			army_experience = 30
@@ -1841,6 +2113,7 @@ focus_tree = {
 		x = 33
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_ejercito_nacional_reorganization
 		}
@@ -1860,6 +2133,7 @@ focus_tree = {
 		x = 37
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_ejercito_nacional_reorganization
 		}
@@ -1877,6 +2151,7 @@ focus_tree = {
 		x = 41
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_ejercito_nacional_reorganization
 		}
@@ -1894,6 +2169,7 @@ focus_tree = {
 		x = 45
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_ejercito_nacional_reorganization
 		}
@@ -1912,6 +2188,7 @@ focus_tree = {
 		x = 32
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tercios_de_la_legion
 		}
@@ -1930,6 +2207,7 @@ focus_tree = {
 		x = 35
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tercios_de_la_legion
 			focus = SPR_eibar_oviedo_small_arms
@@ -1949,6 +2227,7 @@ focus_tree = {
 		x = 39
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_eibar_oviedo_small_arms
 			focus = SPR_field_artillery_modernization
@@ -1967,6 +2246,7 @@ focus_tree = {
 		x = 43
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_field_artillery_modernization
 			focus = SPR_general_staff_academy_zaragoza
@@ -1984,6 +2264,7 @@ focus_tree = {
 		x = 46
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_general_staff_academy_zaragoza
 		}
@@ -2002,6 +2283,7 @@ focus_tree = {
 		x = 34
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_regulares_marroquies
 			focus = SPR_mountain_requete_corps
@@ -2027,6 +2309,7 @@ focus_tree = {
 		x = 39
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_infantry_firepower_reforms
 		}
@@ -2050,6 +2333,7 @@ focus_tree = {
 		x = 44
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_flak_88_anti_tank_batteries
 			focus = SPR_signal_logistics_corps
@@ -2074,6 +2358,7 @@ focus_tree = {
 		x = 32
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tercio_assault_doctrine
 		}
@@ -2091,6 +2376,7 @@ focus_tree = {
 		x = 35
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tercio_assault_doctrine
 		}
@@ -2109,6 +2395,7 @@ focus_tree = {
 		x = 38
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_iberian_armored_spearhead
 		}
@@ -2126,6 +2413,7 @@ focus_tree = {
 		x = 40
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_iberian_armored_spearhead
 		}
@@ -2143,6 +2431,7 @@ focus_tree = {
 		x = 43
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_firepower_fortress_doctrine
 		}
@@ -2161,6 +2450,7 @@ focus_tree = {
 		x = 46
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_firepower_fortress_doctrine
 		}
@@ -2179,6 +2469,7 @@ focus_tree = {
 		x = 33
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_urban_assault_banderas
 			focus = SPR_airborne_cazadores_paracaidistas
@@ -2197,6 +2488,7 @@ focus_tree = {
 		x = 37
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_airborne_cazadores_paracaidistas
 			focus = SPR_hispano_suiza_motorization
@@ -2216,6 +2508,7 @@ focus_tree = {
 		x = 41
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_mechanized_caballeria
 			focus = SPR_esperanza_rocket_artillery
@@ -2234,6 +2527,7 @@ focus_tree = {
 		x = 45
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_esperanza_rocket_artillery
 			focus = SPR_heavy_siege_artillery_corps
@@ -2254,6 +2548,7 @@ focus_tree = {
 		x = 32
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_commando_infiltration_schools
 		}
@@ -2272,6 +2567,7 @@ focus_tree = {
 		x = 35
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_commando_infiltration_schools
 			focus = SPR_combined_arms_staff_college
@@ -2291,6 +2587,7 @@ focus_tree = {
 		x = 39
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_combined_arms_staff_college
 			focus = SPR_anti_tank_tank_destroyers
@@ -2310,6 +2607,7 @@ focus_tree = {
 		x = 43
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_anti_tank_tank_destroyers
 			focus = SPR_pyrenees_mountain_fortifications
@@ -2328,6 +2626,7 @@ focus_tree = {
 		x = 46
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_pyrenees_mountain_fortifications
 		}
@@ -2346,6 +2645,7 @@ focus_tree = {
 		x = 33
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_assault_engineer_battalions
 			focus = SPR_cetme_automatic_weapons
@@ -2365,6 +2665,7 @@ focus_tree = {
 		x = 37
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_cetme_automatic_weapons
 			focus = SPR_veteran_nco_corps
@@ -2384,6 +2685,7 @@ focus_tree = {
 		x = 41
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_veteran_nco_corps
 			focus = SPR_heavy_mortar_howitzer_groups
@@ -2404,6 +2706,7 @@ focus_tree = {
 		x = 45
 		y = 7
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_heavy_mortar_howitzer_groups
 			focus = SPR_field_hospital_sanidad
@@ -2423,6 +2726,7 @@ focus_tree = {
 		x = 35
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_african_desert_warfare_corps
 			focus = SPR_winter_warfare_blue_lessons
@@ -2447,6 +2751,7 @@ focus_tree = {
 		x = 39
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_winter_warfare_blue_lessons
 			focus = SPR_mechanized_logistics_trains
@@ -2466,6 +2771,7 @@ focus_tree = {
 		x = 43
 		y = 8
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_mechanized_logistics_trains
 			focus = SPR_anti_air_umbrella_batteries
@@ -2485,6 +2791,7 @@ focus_tree = {
 		x = 37
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_elite_legion_shock_corps
 			focus = SPR_modern_spanish_infantry_army
@@ -2504,6 +2811,7 @@ focus_tree = {
 		x = 41
 		y = 9
 		cost = 28
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_modern_spanish_infantry_army
 			focus = SPR_integrated_fire_control_radar
@@ -2524,6 +2832,7 @@ focus_tree = {
 		x = 39
 		y = 10
 		cost = 35
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_expeditionary_corps_readiness
 		}
@@ -2547,6 +2856,7 @@ focus_tree = {
 		x = 51
 		y = 0
 		cost = 14
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 22 }
 		completion_reward = {
 			army_experience = 25
@@ -2561,15 +2871,23 @@ focus_tree = {
 		x = 57
 		y = 0
 		cost = 14
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			air_experience = 25
 			if = {
-				limit = { controls_state = 364 }
-				364 = { construct_building_in_random_province = { air_facility = 1 } }
+				limit = { 255 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				255 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 14921 } }
+			}
+			else_if = {
+				limit = { 451 = { is_controlled_by = SPR air_facility < 1 land_facility < 1 nuclear_facility < 1 } }
+				451 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 11339 } }
 			}
 			else = {
-				362 = { construct_building_in_random_province = { air_facility = 1 } }
+				random_controlled_state = {
+					limit = { air_facility < 1 land_facility < 1 nuclear_facility < 1 }
+					construct_building_in_random_province = { air_facility = 1 }
+				}
 			}
 			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
 			custom_effect_tooltip = spr_lfr_aviacion_change_tt
@@ -2584,6 +2902,7 @@ focus_tree = {
 		x = 49
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_brigada_blindada_espanola
 		}
@@ -2601,6 +2920,7 @@ focus_tree = {
 		x = 52
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_brigada_blindada_espanola
 		}
@@ -2617,6 +2937,7 @@ focus_tree = {
 		x = 55
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_ejercito_del_aire
 		}
@@ -2635,6 +2956,7 @@ focus_tree = {
 		x = 58
 		y = 1
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_ejercito_del_aire
 		}
@@ -2653,6 +2975,7 @@ focus_tree = {
 		x = 48
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_panzer_ii_field_lessons
 		}
@@ -2671,6 +2994,7 @@ focus_tree = {
 		x = 51
 		y = 2
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_panzer_ii_field_lessons
 			focus = SPR_verdeja_light_prototype
@@ -2690,6 +3014,7 @@ focus_tree = {
 		x = 55
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_garcia_morato_fighter_school
 		}
@@ -2719,6 +3044,7 @@ focus_tree = {
 		x = 58
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_condor_cas_tactics
 		}
@@ -2736,6 +3062,7 @@ focus_tree = {
 		x = 49
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_verdeja_medium_tank_program
 		}
@@ -2756,6 +3083,7 @@ focus_tree = {
 		x = 52
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_verdeja_medium_tank_program
 		}
@@ -2776,6 +3104,7 @@ focus_tree = {
 		x = 55
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_casa_getafe_aircraft_works
 		}
@@ -2796,6 +3125,7 @@ focus_tree = {
 		x = 58
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_casa_getafe_aircraft_works
 			focus = SPR_hispano_aviacion_bombers
@@ -2835,6 +3165,7 @@ focus_tree = {
 		x = 48
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_trubia_tank_proving_grounds
 			focus = SPR_verdeja_75mm_gun_refit
@@ -2854,6 +3185,7 @@ focus_tree = {
 		x = 51
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_verdeja_75mm_gun_refit
 			focus = SPR_verdeja_heavy_welded_refit
@@ -2875,6 +3207,7 @@ focus_tree = {
 		x = 55
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_escuadrilla_azul_volunteers
 		}
@@ -2893,6 +3226,7 @@ focus_tree = {
 		x = 58
 		y = 4
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_iberian_airbase_network
 		}
@@ -2911,6 +3245,7 @@ focus_tree = {
 		x = 49
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tank_rocket_rails_program
 			focus = SPR_brunete_armored_division
@@ -2931,6 +3266,7 @@ focus_tree = {
 		x = 53
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_brunete_armored_division
 		}
@@ -2953,6 +3289,7 @@ focus_tree = {
 		x = 57
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_ha1112_buchon_production
 			focus = SPR_pedro_tactical_bombardment
@@ -2992,6 +3329,7 @@ focus_tree = {
 		x = 48
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tiger_heavy_brigade
 		}
@@ -3012,6 +3350,7 @@ focus_tree = {
 		x = 51
 		y = 6
 		cost = 21
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tiger_heavy_brigade
 		}
@@ -3033,6 +3372,7 @@ focus_tree = {
 		x = 56
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_iberian_air_defense_radar
 		}
@@ -3052,6 +3392,7 @@ focus_tree = {
 		x = 49
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_panther_iberian_license
 			focus = SPR_tiger_heavy_at_turret_focus
@@ -3070,6 +3411,7 @@ focus_tree = {
 		x = 53
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_tiger_heavy_at_turret_focus
 			focus = SPR_tiger_iberian_armor_focus
@@ -3089,6 +3431,7 @@ focus_tree = {
 		x = 51
 		y = 8
 		cost = 35
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_panther_ausf_g_modernization
 		}
@@ -3112,6 +3455,7 @@ focus_tree = {
 		x = 65
 		y = 0
 		cost = 14
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			OR = {
 			spr_civil_war_won = yes
@@ -3132,6 +3476,7 @@ focus_tree = {
 		x = 61
 		y = 1
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_foreign_ministry_realignment
 		}
@@ -3168,6 +3513,7 @@ focus_tree = {
 		x = 65
 		y = 1
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = {
 			focus = SPR_foreign_ministry_realignment
 		}
@@ -3190,6 +3536,7 @@ focus_tree = {
 		x = 69
 		y = 1
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		prerequisite = {
 			focus = SPR_foreign_ministry_realignment
 		}
@@ -3212,6 +3559,7 @@ focus_tree = {
 		x = 60
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_hendaye_axis_entry
 		}
@@ -3230,6 +3578,7 @@ focus_tree = {
 		x = 63
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_hendaye_axis_entry
 			focus = SPR_armed_neutrality_division_azul
@@ -3250,6 +3599,7 @@ focus_tree = {
 		x = 66
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_armed_neutrality_division_azul
 		}
@@ -3269,6 +3619,7 @@ focus_tree = {
 		x = 70
 		y = 2
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_iberian_bastion_doctrine
 			focus = SPR_armed_neutrality_division_azul
@@ -3295,6 +3646,7 @@ focus_tree = {
 		x = 60
 		y = 3
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		prerequisite = {
 			focus = SPR_axis_military_staff_exchange
 		}
@@ -3316,6 +3668,7 @@ focus_tree = {
 		x = 63
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		prerequisite = {
 			focus = SPR_axis_military_staff_exchange
 			focus = SPR_la_division_azul
@@ -3348,6 +3701,7 @@ focus_tree = {
 		x = 66
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_la_division_azul
 			focus = SPR_dual_wolfram_diplomacy
@@ -3367,6 +3721,7 @@ focus_tree = {
 		x = 69
 		y = 3
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_pyrenees_fortress_line
 		}
@@ -3392,6 +3747,7 @@ focus_tree = {
 		x = 60
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		prerequisite = {
 			focus = SPR_operation_felix_gibraltar
 		}
@@ -3415,6 +3771,7 @@ focus_tree = {
 		x = 63
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_operation_felix_gibraltar
 			focus = SPR_maghreb_protectorate_claims
@@ -3434,6 +3791,7 @@ focus_tree = {
 		x = 66
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_eastern_front_veterans_cadre
 		}
@@ -3454,6 +3812,7 @@ focus_tree = {
 		x = 70
 		y = 4
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_strait_of_gibraltar_batteries
 		}
@@ -3479,6 +3838,7 @@ focus_tree = {
 		x = 60
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_reclaim_the_rock_of_gibraltar
 			focus = SPR_german_italian_armor_missions
@@ -3518,6 +3878,7 @@ focus_tree = {
 		x = 63
 		y = 5
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_german_italian_armor_missions
 		}
@@ -3552,6 +3913,7 @@ focus_tree = {
 		x = 66
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		prerequisite = {
 			focus = SPR_iberian_neutrality_shield
 		}
@@ -3571,6 +3933,7 @@ focus_tree = {
 		x = 70
 		y = 5
 		cost = 21
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_baleares_galicia_coastal_wall
 		}
@@ -3600,6 +3963,7 @@ focus_tree = {
 		x = 61
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_mediterranean_axis_corridor
 			focus = SPR_integrate_spanish_morocco
@@ -3638,6 +4002,7 @@ focus_tree = {
 		x = 65
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		prerequisite = {
 			focus = SPR_sovereign_deterrence_army
 		}
@@ -3659,6 +4024,7 @@ focus_tree = {
 		x = 69
 		y = 6
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_underground_command_bunkers
 		}
@@ -3677,6 +4043,7 @@ focus_tree = {
 		x = 63
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		prerequisite = {
 			focus = SPR_axis_war_effort_integration
 			focus = SPR_armed_diplomatic_arbiter
@@ -3696,6 +4063,7 @@ focus_tree = {
 		x = 67
 		y = 7
 		cost = 28
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_AIR_XP }
 		prerequisite = {
 			focus = SPR_armed_diplomatic_arbiter
 			focus = SPR_impregnable_iberia
@@ -3716,6 +4084,7 @@ focus_tree = {
 		x = 65
 		y = 8
 		cost = 35
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		prerequisite = {
 			focus = SPR_crusade_for_europe
 			focus = SPR_guardian_of_the_strait

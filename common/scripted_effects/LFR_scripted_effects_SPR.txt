@@ -195,10 +195,10 @@ spr_junta_invest_ejercito_effect = {
 
 ### 4 Live Rotatable Junta Directives (90d timer, clean mutually exclusive swap)
 spr_junta_clear_directives = {
-	remove_ideas = spr_junta_dir_autarquia_idea
-	remove_ideas = spr_junta_dir_tercio_idea
-	remove_ideas = spr_junta_dir_wolfram_idea
-	remove_ideas = spr_junta_dir_falange_labor_idea
+	if = { limit = { has_idea = spr_junta_dir_autarquia_idea } remove_ideas = spr_junta_dir_autarquia_idea }
+	if = { limit = { has_idea = spr_junta_dir_tercio_idea } remove_ideas = spr_junta_dir_tercio_idea }
+	if = { limit = { has_idea = spr_junta_dir_wolfram_idea } remove_ideas = spr_junta_dir_wolfram_idea }
+	if = { limit = { has_idea = spr_junta_dir_falange_labor_idea } remove_ideas = spr_junta_dir_falange_labor_idea }
 }
 
 spr_junta_activate_dir_1 = {
@@ -426,27 +426,27 @@ spr_spawn_spd_defenders_effect = {
 	}
 }
 
-### Elite Spanish Tank Variant Spawners (with Early / Advanced Modules & Rocket Rails!)
+### Elite Spanish Tank Variant Spawners (allow_without_tech = yes, strict slot compliance & Rocket Rails!)
 spr_spawn_verdeja_1_variant_effect = {
 	if = {
-		limit = { NOT = { has_tech = spr_light_tank_verdeja_1_chassis_technology } }
-		set_technology = { spr_light_tank_verdeja_1_chassis_technology = 1 }
-	}
-	create_equipment_variant = {
-		name = "Verdeja 1 Explorador"
-		type = light_tank_verdeja_1_chassis
-		parent_version = 0
-		allow_without_tech = yes
-		modules = {
-			turret_type_slot = light_turret_3_module
-			main_armament_slot = light_hard_cannon_3_module
-			suspension_type_slot = torsion_bar_suspension_module
-			armor_type_slot = welded_armor_module
-			engine_type_slot = diesel_engine_module
-			special_type_slot_1 = tank_radio_1_module
-			special_type_slot_2 = smoke_launchers_module
-			special_type_slot_3 = extra_ammo_storage_module
-			special_type_slot_4 = additional_machine_guns_module
+		limit = { NOT = { has_country_flag = lfr_var_spr_verdeja_1_explorador } }
+		set_country_flag = lfr_var_spr_verdeja_1_explorador
+		create_equipment_variant = {
+			name = "Verdeja 1 Explorador"
+			type = light_tank_verdeja_1_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = light_turret_3_module
+				main_armament_slot = light_hard_cannon_3_module
+				suspension_type_slot = torsion_bar_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_1_module
+				special_type_slot_2 = smoke_launchers_module
+				special_type_slot_3 = extra_ammo_storage_module
+				special_type_slot_4 = additional_machine_guns_module
+			}
 		}
 	}
 	add_equipment_to_stockpile = {
@@ -459,24 +459,24 @@ spr_spawn_verdeja_1_variant_effect = {
 
 spr_spawn_verdeja_2_variant_effect = {
 	if = {
-		limit = { NOT = { has_tech = spr_medium_tank_verdeja_2_chassis_technology } }
-		set_technology = { spr_medium_tank_verdeja_2_chassis_technology = 1 }
-	}
-	create_equipment_variant = {
-		name = "Verdeja 2 Caudillo 75mm"
-		type = medium_tank_verdeja_2_chassis
-		parent_version = 0
-		allow_without_tech = yes
-		modules = {
-			turret_type_slot = spr_verdeja_75mm_turret_module
-			main_armament_slot = medium_hard_cannon_2_module
-			suspension_type_slot = torsion_bar_suspension_module
-			armor_type_slot = welded_armor_module
-			engine_type_slot = diesel_engine_module
-			special_type_slot_1 = spr_verdeja_welded_armor_module
-			special_type_slot_2 = stabilizer_module
-			special_type_slot_3 = add_on_rockets_module
-			special_type_slot_4 = tank_radio_2_module
+		limit = { NOT = { has_country_flag = lfr_var_spr_verdeja_2_caudillo } }
+		set_country_flag = lfr_var_spr_verdeja_2_caudillo
+		create_equipment_variant = {
+			name = "Verdeja 2 Caudillo 75mm"
+			type = medium_tank_verdeja_2_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = spr_verdeja_75mm_turret_module
+				main_armament_slot = medium_hard_cannon_2_module
+				suspension_type_slot = torsion_bar_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = spr_verdeja_welded_armor_module
+				special_type_slot_3 = rocket_rails_module
+				special_type_slot_4 = stabilizer_module
+			}
 		}
 	}
 	add_equipment_to_stockpile = {
@@ -489,24 +489,25 @@ spr_spawn_verdeja_2_variant_effect = {
 
 spr_spawn_panther_iberia_variant_effect = {
 	if = {
-		limit = { NOT = { has_tech = spr_medium_tank_panzer_5_ausf_a_chassis_technology } }
-		set_technology = { spr_medium_tank_panzer_5_ausf_a_chassis_technology = 1 }
-	}
-	create_equipment_variant = {
-		name = "Pantera Ibérica Ausf A"
-		type = medium_tank_panzer_5_ausf_a_chassis
-		parent_version = 0
-		allow_without_tech = yes
-		modules = {
-			turret_type_slot = medium_turret_3_module
-			main_armament_slot = medium_hard_cannon_3_module
-			suspension_type_slot = torsion_bar_suspension_module
-			armor_type_slot = sloped_armor_module
-			engine_type_slot = diesel_engine_module
-			special_type_slot_1 = add_on_rockets_module
-			special_type_slot_2 = panzergranate_module
-			special_type_slot_3 = stabilizer_module
-			special_type_slot_4 = tank_radio_3_module
+		limit = { NOT = { has_country_flag = lfr_var_spr_pantera_iberica } }
+		set_country_flag = lfr_var_spr_pantera_iberica
+		create_equipment_variant = {
+			name = "Pantera Ibérica Ausf A"
+			type = medium_tank_panzer_5_ausf_a_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = medium_turret_3_module
+				main_armament_slot = medium_hard_cannon_3_module
+				suspension_type_slot = torsion_bar_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = diesel_engine_module
+				special_type_slot_1 = tank_radio_3_module
+				special_type_slot_2 = sloped_armor_module
+				special_type_slot_3 = rocket_rails_module
+				special_type_slot_4 = panzergranate_module
+				special_type_slot_5 = stabilizer_module
+			}
 		}
 	}
 	add_equipment_to_stockpile = {
@@ -519,24 +520,25 @@ spr_spawn_panther_iberia_variant_effect = {
 
 spr_spawn_tiger_alcazar_variant_effect = {
 	if = {
-		limit = { NOT = { has_tech = spr_heavy_tank_tiger_1_chassis_technology } }
-		set_technology = { spr_heavy_tank_tiger_1_chassis_technology = 1 }
-	}
-	create_equipment_variant = {
-		name = "Tigre Alcázar Pesado"
-		type = heavy_tank_tiger_1_chassis
-		parent_version = 0
-		allow_without_tech = yes
-		modules = {
-			turret_type_slot = spr_heavy_at_turret_module
-			main_armament_slot = heavy_hard_cannon_2_module
-			suspension_type_slot = interleaved_suspension_module
-			armor_type_slot = sloped_armor_module
-			engine_type_slot = petrol_electric_engine_module
-			special_type_slot_1 = spr_iberian_heavy_armor_module
-			special_type_slot_2 = add_on_rockets_module
-			special_type_slot_3 = stabilizer_module
-			special_type_slot_4 = tank_radio_2_module
+		limit = { NOT = { has_country_flag = lfr_var_spr_tigre_alcazar } }
+		set_country_flag = lfr_var_spr_tigre_alcazar
+		create_equipment_variant = {
+			name = "Tigre Alcázar Pesado"
+			type = heavy_tank_tiger_1_chassis
+			parent_version = 0
+			allow_without_tech = yes
+			modules = {
+				turret_type_slot = spr_heavy_at_turret_module
+				main_armament_slot = heavy_hard_cannon_2_module
+				suspension_type_slot = interleaved_suspension_module
+				armor_type_slot = welded_armor_module
+				engine_type_slot = petrol_electric_engine_module
+				special_type_slot_1 = tank_radio_2_module
+				special_type_slot_2 = spr_iberian_heavy_armor_module
+				special_type_slot_3 = sloped_armor_module
+				special_type_slot_4 = rocket_rails_module
+				special_type_slot_5 = stabilizer_module
+			}
 		}
 	}
 	add_equipment_to_stockpile = {

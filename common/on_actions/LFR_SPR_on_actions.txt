@@ -65,13 +65,16 @@ on_actions = {
 					}
 				}
 				set_country_flag = spr_civil_war_victorious
-				remove_ideas = spr_lfr_civil_war_mobilization_idea
+				if = {
+					limit = { has_idea = spr_lfr_civil_war_mobilization_idea }
+					remove_ideas = spr_lfr_civil_war_mobilization_idea
+				}
 				if = {
 					limit = { NOT = { has_completed_focus = SPR_national_reconstruction_plan } }
 					add_ideas = spr_lfr_postwar_scars_idea
 				}
 				if = {
-					limit = { controls_state = 364 }
+					limit = { owns_state = 364 controls_state = 364 }
 					set_capital = { state = 364 }
 				}
 				country_event = { id = spr_lfr.7 days = 2 }
