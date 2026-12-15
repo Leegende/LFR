@@ -1,0 +1,306 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Overhaul - Decisions
+# 0-PP Tactical BoP Decrees, Civil War Offensives, INI Contracts (Slot-Capped),
+# Wolfram Exchanges (Cooldown-Guarded, 0 PP Loops), & Foreign Expeditions.
+###########################################################################
+
+spr_lfr_movimiento_category = {
+	### 0-PP Tactical BoP Decrees (Forgiving Dual-Positive BoP Currency)
+	spr_bop_decree_war_output = {
+		icon = GFX_decision_generic_industry
+		available = {
+			power_balance_value = { id = spr_lfr_power_balance value < -0.15 }
+		}
+		cost = 0
+		days_re_enable = 150
+		complete_effect = {
+			spr_lfr_bop_shift_ejercito_medium = yes
+			add_timed_idea = { idea = spr_bop_surge_war_output_idea days = 90 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	spr_bop_decree_falange_mobilization = {
+		icon = GFX_decision_generic_construction
+		available = {
+			power_balance_value = { id = spr_lfr_power_balance value > 0.15 }
+		}
+		cost = 0
+		days_re_enable = 150
+		complete_effect = {
+			spr_lfr_bop_shift_falange_medium = yes
+			add_timed_idea = { idea = spr_bop_surge_falange_mobilization_idea days = 90 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	spr_bop_decree_africanista_assault = {
+		icon = GFX_decision_spr_military
+		available = {
+			has_war = yes
+			power_balance_value = { id = spr_lfr_power_balance value > 0.25 }
+		}
+		cost = 0
+		days_re_enable = 150
+		complete_effect = {
+			spr_lfr_bop_shift_falange_small = yes
+			add_timed_idea = { idea = spr_bop_surge_africanista_assault_idea days = 90 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	spr_junta_grant_patronage_decision = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			check_variable = { spr_patronage_pool < spr_patronage_pool_max }
+		}
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}
+
+spr_lfr_operations_category = {
+	### Civil War Frontline Tactical Push Decisions
+	spr_cw_offensive_alcazar = {
+		icon = GFX_decision_spr_military
+		visible = { spr_in_civil_war = yes }
+		available = { has_war_with = SPD }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			if = {
+				limit = { controls_state = 365 }
+				365 = { add_dynamic_modifier = { modifier = spr_lfr_civil_war_push days = 45 } }
+			}
+			army_experience = 15
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	spr_cw_offensive_bilbao_asturias = {
+		icon = GFX_decision_spr_military
+		visible = { spr_in_civil_war = yes }
+		available = { has_war_with = SPD }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			if = {
+				limit = { controls_state = 362 }
+				362 = { add_dynamic_modifier = { modifier = spr_lfr_civil_war_push days = 45 } }
+			}
+			if = {
+				limit = { controls_state = 360 }
+				360 = { add_dynamic_modifier = { modifier = spr_lfr_civil_war_push days = 45 } }
+			}
+			army_experience = 15
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	spr_cw_offensive_aragon_catalonia = {
+		icon = GFX_decision_spr_military
+		visible = { spr_in_civil_war = yes }
+		available = { has_war_with = SPD }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 45
+		complete_effect = {
+			if = {
+				limit = { controls_state = 255 }
+				255 = { add_dynamic_modifier = { modifier = spr_lfr_civil_war_push days = 45 } }
+			}
+			army_experience = 20
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	spr_cw_final_assault_madrid = {
+		icon = GFX_decision_spr_military
+		visible = { spr_in_civil_war = yes }
+		available = {
+			has_war_with = SPD
+			OR = {
+				controls_state = 450
+				controls_state = 453
+				controls_state = 452
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 60
+		complete_effect = {
+			if = {
+				limit = { controls_state = 451 }
+				451 = { add_dynamic_modifier = { modifier = spr_lfr_civil_war_push days = 60 } }
+			}
+			add_war_support = 0.05
+			army_experience = 25
+		}
+		ai_will_do = { factor = 15 }
+	}
+}
+
+spr_lfr_ini_wolfram_category = {
+	### INI State Contracts (Strict Slot-Cap Guards & Single-Use!)
+	spr_ini_bilbao_steel_contract = {
+		icon = GFX_decision_generic_industry
+		available = {
+			controls_state = 450
+			has_completed_focus = SPR_altos_hornos_vizcaya
+		}
+		cost = 35
+		fire_only_once = yes
+		days_remove = 45
+		remove_effect = {
+			450 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_resource = { type = steel amount = 24 state = 450 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	spr_ini_asturias_coal_power_contract = {
+		icon = GFX_decision_generic_construction
+		available = {
+			controls_state = 359
+			has_completed_focus = SPR_asturias_mining_complex
+		}
+		cost = 35
+		fire_only_once = yes
+		days_remove = 45
+		remove_effect = {
+			359 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	spr_ini_tarragona_refinery_contract = {
+		icon = GFX_decision_generic_industry
+		available = {
+			controls_state = 515
+			has_completed_focus = SPR_campsa_synthetic_fuels
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 50
+		remove_effect = {
+			515 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	spr_ini_wolfram_shipment_axis = {
+		icon = GFX_decision_generic_industry
+		available = {
+			has_completed_focus = SPR_wolfram_mining_boom
+			check_variable = { spr_wolfram_reserve > 39 }
+			GER = { exists = yes NOT = { has_war_with = SPR } }
+		}
+		cost = 15
+		days_re_enable = 180
+		complete_effect = {
+			subtract_from_variable = { spr_wolfram_reserve = 40 }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 80 producer = GER }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 120 producer = GER }
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 300 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	spr_ini_barcelona_district_contract = {
+		icon = GFX_decision_generic_construction
+		available = {
+			controls_state = 167
+			has_completed_focus = SPR_catalan_industrial_integration
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 50
+		remove_effect = {
+			167 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}
+
+spr_lfr_foreign_expeditions_category = {
+	spr_send_division_azul_reinforcements = {
+		icon = GFX_decision_spr_military
+		available = {
+			has_completed_focus = SPR_la_division_azul
+			GER = { exists = yes has_war_with = SOV NOT = { has_war_with = SPR } }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			army_experience = 35
+			add_war_support = 0.03
+			GER = {
+				add_manpower = 15000
+				add_opinion_modifier = { target = SPR modifier = spr_lfr_hendaye_pact_op }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	spr_gibraltar_heavy_bombardment = {
+		icon = GFX_decision_spr_military
+		available = {
+			has_completed_focus = SPR_operation_felix_gibraltar
+			has_war = yes
+			363 = { controller = { has_war_with = SPR } }
+		}
+		cost = 20
+		command_power = 25
+		days_re_enable = 120
+		complete_effect = {
+			363 = {
+				add_dynamic_modifier = { modifier = spr_lfr_gibraltar_siege_dm days = 60 }
+				damage_building = { type = bunker damage = 2 }
+				damage_building = { type = coastal_bunker damage = 2 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	spr_fortify_pyrenees_sector = {
+		icon = GFX_decision_generic_construction
+		available = {
+			has_completed_focus = SPR_pyrenees_fortress_line
+			controls_state = 360
+			controls_state = 255
+			controls_state = 453
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 45
+		remove_effect = {
+			360 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			255 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+			453 = { add_dynamic_modifier = { modifier = spr_lfr_pyrenees_bastion_dm days = 365 } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+}

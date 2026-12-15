@@ -1,0 +1,123 @@
+###########################################################################
+# LFR - Spain (SPR) - Dual-Positive Balance of Power
+# Left:  FET y de las JONS (Falange & Syndicalist State — Industry, CIV, PP)
+# Center: Arbitraje del Caudillo (Balanced Stability & Command Equilibrium)
+# Right: Ejército & Comunión Tradicionalista (Military, Org, Breakthrough, CP)
+###########################################################################
+spr_lfr_power_balance = {
+	initial_value = 0.05
+	left_side = spr_lfr_bop_falange_side
+	right_side = spr_lfr_bop_ejercito_side
+	decision_category = spr_lfr_movimiento_category
+
+	### Center: Arbitraje del Caudillo
+	range = {
+		id = spr_lfr_bop_center_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			political_power_factor = 0.06
+			stability_factor = 0.06
+			production_speed_buildings_factor = 0.05
+			command_power_gain_mult = 0.08
+		}
+		on_activate = {}
+		on_deactivate = {}
+	}
+
+	### Left Side: FET y de las JONS (Syndicalist Mobilization & State Industry)
+	side = {
+		id = spr_lfr_bop_falange_side
+		icon = GFX_bop_SPR_falange_side
+
+		range = {
+			id = spr_lfr_bop_falange_low_range
+			min = -0.45
+			max = -0.15
+			modifier = {
+				political_power_factor = 0.08
+				production_speed_industrial_complex_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = spr_lfr_bop_falange_medium_range
+			min = -0.75
+			max = -0.45
+			modifier = {
+				political_power_factor = 0.12
+				production_speed_buildings_factor = 0.08
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = spr_lfr_bop_falange_high_range
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.16
+				production_speed_buildings_factor = 0.12
+				industrial_capacity_factory = 0.08
+				consumer_goods_factor = -0.05
+				conscription_factor = 0.06
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+
+	### Right Side: Ejército & Comunión Tradicionalista (Officer Corps & Martial Order)
+	side = {
+		id = spr_lfr_bop_ejercito_side
+		icon = GFX_bop_SPR_ejercito_side
+
+		range = {
+			id = spr_lfr_bop_ejercito_low_range
+			min = 0.15
+			max = 0.45
+			modifier = {
+				command_power_gain_mult = 0.12
+				production_speed_arms_factory_factor = 0.06
+				army_org_factor = 0.03
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = spr_lfr_bop_ejercito_medium_range
+			min = 0.45
+			max = 0.75
+			modifier = {
+				command_power_gain_mult = 0.18
+				max_command_power = 25
+				production_speed_arms_factory_factor = 0.10
+				army_org_factor = 0.05
+				planning_speed = 0.10
+				stability_factor = 0.05
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+		range = {
+			id = spr_lfr_bop_ejercito_high_range
+			min = 0.75
+			max = 1
+			modifier = {
+				command_power_gain_mult = 0.25
+				max_command_power = 40
+				production_speed_arms_factory_factor = 0.14
+				army_org_factor = 0.07
+				breakthrough_factor = 0.06
+				army_defence_factor = 0.05
+				war_support_factor = 0.08
+			}
+			on_activate = {}
+			on_deactivate = {}
+		}
+	}
+}

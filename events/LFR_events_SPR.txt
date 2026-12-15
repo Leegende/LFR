@@ -1,0 +1,382 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Overhaul - 24 Historical Events (spr_lfr.1-24)
+###########################################################################
+add_namespace = spr_lfr
+
+### 1. Alzamiento Nacional — The Junta de Defensa in Burgos
+country_event = {
+	id = spr_lfr.1
+	title = spr_lfr.1.t
+	desc = spr_lfr.1.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.1.a
+		add_war_support = 0.05
+		add_command_power = 20
+		spr_lfr_bop_shift_ejercito_small = yes
+	}
+}
+
+### 2. Puente Aéreo del Estrecho — Army of Africa Airlift
+country_event = {
+	id = spr_lfr.2
+	title = spr_lfr.2.t
+	desc = spr_lfr.2.d
+	picture = GFX_report_event_spain_civil_war_volunteers_01
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.2.a
+		army_experience = 20
+		air_experience = 15
+	}
+}
+
+### 3. Relief of the Alcázar of Toledo
+country_event = {
+	id = spr_lfr.3
+	title = spr_lfr.3.t
+	desc = spr_lfr.3.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.3.a
+		add_stability = 0.05
+		add_war_support = 0.05
+		if = {
+			limit = { controls_state = 452 }
+			452 = { add_dynamic_modifier = { modifier = spr_lfr_alcazar_bastion days = 180 } }
+		}
+	}
+}
+
+### 4. Arrival of the Condor Legion
+country_event = {
+	id = spr_lfr.4
+	title = spr_lfr.4.t
+	desc = spr_lfr.4.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.4.a
+		air_experience = 25
+		army_experience = 15
+	}
+}
+
+### 5. Corpo Truppe Volontarie Aid Arrives
+country_event = {
+	id = spr_lfr.5
+	title = spr_lfr.5.t
+	desc = spr_lfr.5.d
+	picture = GFX_report_event_spain_civil_war_volunteers_01
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.5.a
+		army_experience = 20
+		add_equipment_to_stockpile = { type = artillery_0_equipment amount = 120 producer = ITA }
+	}
+}
+
+### 6. The Unification Decree of Salamanca (FET y de las JONS)
+country_event = {
+	id = spr_lfr.6
+	title = spr_lfr.6.t
+	desc = spr_lfr.6.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.6.a
+		add_stability = 0.06
+		add_to_variable = { spr_patronage_pool = 1 }
+		clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+	}
+}
+
+### 7. Victory Parade in Madrid — End of the Spanish Civil War
+country_event = {
+	id = spr_lfr.7
+	title = spr_lfr.7.t
+	desc = spr_lfr.7.d
+	picture = GFX_news_event_spr_francoist_civil_war_victory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.7.a
+		add_stability = 0.08
+		add_war_support = 0.05
+		add_political_power = 40
+		army_experience = 35
+	}
+}
+
+### 8. Caudillo de España — Franco's Arbitration Regime
+country_event = {
+	id = spr_lfr.8
+	title = spr_lfr.8.t
+	desc = spr_lfr.8.d
+	picture = GFX_news_event_spr_francoist_civil_war_victory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.8.a
+		add_stability = 0.06
+		add_to_variable = { spr_patronage_pool = 1 }
+		clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+	}
+}
+
+### 9. La Falange Ascendant — Syndicalist State Revolution
+country_event = {
+	id = spr_lfr.9
+	title = spr_lfr.9.t
+	desc = spr_lfr.9.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.9.a
+		spr_lfr_bop_shift_falange_large = yes
+		add_war_support = 0.06
+	}
+}
+
+### 10. Traditionalist Communion — Restoration of the Catholic Monarchy
+country_event = {
+	id = spr_lfr.10
+	title = spr_lfr.10.t
+	desc = spr_lfr.10.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.10.a
+		spr_lfr_bop_shift_ejercito_large = yes
+		add_stability = 0.08
+	}
+	option = {
+		name = spr_lfr.10.b
+		set_country_flag = spr_carlist_king_enthroned
+		promote_character = SPR_xavier_de_borbon
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_popularity = { ideology = neutrality popularity = 0.45 }
+		spr_lfr_bop_shift_ejercito_large = yes
+		add_stability = 0.10
+	}
+}
+
+### 11. Founding of the Instituto Nacional de Industria (INI)
+country_event = {
+	id = spr_lfr.11
+	title = spr_lfr.11.t
+	desc = spr_lfr.11.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.11.a
+		spr_lfr_bop_shift_falange_small = yes
+		add_tech_bonus = { name = SPR_instituto_nacional_industria bonus = 1.0 uses = 1 category = industry }
+	}
+}
+
+### 12. The Iberian Wolfram Boom
+country_event = {
+	id = spr_lfr.12
+	title = spr_lfr.12.t
+	desc = spr_lfr.12.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.12.a
+		add_to_variable = { spr_wolfram_reserve = 30 }
+		clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
+	}
+}
+
+### 13. Verdeja No. 2 Medium Tank Trials at Carabanchel
+country_event = {
+	id = spr_lfr.13
+	title = spr_lfr.13.t
+	desc = spr_lfr.13.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.13.a
+		army_experience = 25
+		mio:spr_trubia_verdeja_organization = { add_mio_funds = 400 }
+	}
+}
+
+### 14. Tiger Heavy Armor Refit Trials
+country_event = {
+	id = spr_lfr.14
+	title = spr_lfr.14.t
+	desc = spr_lfr.14.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.14.a
+		army_experience = 25
+		mio:spr_seplac_heavy_armor_organization = { add_mio_funds = 400 }
+	}
+}
+
+### 15. The Hendaye Conference — Spain Enters the Axis
+country_event = {
+	id = spr_lfr.15
+	title = spr_lfr.15.t
+	desc = spr_lfr.15.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.15.a
+		add_war_support = 0.06
+		add_command_power = 30
+	}
+}
+
+### 16. Departure of the 250th Blue Division (División Azul)
+country_event = {
+	id = spr_lfr.16
+	title = spr_lfr.16.t
+	desc = spr_lfr.16.d
+	picture = GFX_report_event_spain_civil_war_volunteers_01
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.16.a
+		army_experience = 30
+		add_war_support = 0.05
+	}
+}
+
+### 17. Operation Félix — The Assault on Gibraltar
+country_event = {
+	id = spr_lfr.17
+	title = spr_lfr.17.t
+	desc = spr_lfr.17.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.17.a
+		add_war_support = 0.06
+		add_command_power = 35
+	}
+}
+
+### 18. Spain Enters the European War
+country_event = {
+	id = spr_lfr.18
+	title = spr_lfr.18.t
+	desc = spr_lfr.18.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.18.a
+		add_war_support = 0.08
+		add_command_power = 40
+		add_to_variable = { spr_patronage_pool = 1 }
+		clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+	}
+}
+
+### 19. The Spanish Miracle — Post-War Industrial Recovery
+country_event = {
+	id = spr_lfr.19
+	title = spr_lfr.19.t
+	desc = spr_lfr.19.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.19.a
+		add_stability = 0.06
+		add_political_power = 30
+	}
+}
+
+### 20. Escuadrilla Azul — Aces Over the Front
+country_event = {
+	id = spr_lfr.20
+	title = spr_lfr.20.t
+	desc = spr_lfr.20.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.20.a
+		air_experience = 35
+		mio:spr_casa_aircraft_organization = { add_mio_funds = 400 }
+	}
+}
+
+### 21. Formation of the 1st Armored Division 'Brunete'
+country_event = {
+	id = spr_lfr.21
+	title = spr_lfr.21.t
+	desc = spr_lfr.21.d
+	picture = GFX_report_event_spain_civil_war_volunteers_02
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.21.a
+		army_experience = 25
+		spr_lfr_bop_shift_ejercito_small = yes
+	}
+}
+
+### 22. Armed Neutrality & Sovereign Iberia
+country_event = {
+	id = spr_lfr.22
+	title = spr_lfr.22.t
+	desc = spr_lfr.22.d
+	picture = GFX_news_event_spr_francoist_civil_war_victory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.22.a
+		add_stability = 0.08
+	}
+}
+
+### 23. The Iberian Fortress — Pyrenees & Strait Defenses
+country_event = {
+	id = spr_lfr.23
+	title = spr_lfr.23.t
+	desc = spr_lfr.23.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.23.a
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+### 24. Junta de Energía Nuclear Established in Madrid
+country_event = {
+	id = spr_lfr.24
+	title = spr_lfr.24.t
+	desc = spr_lfr.24.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = spr_lfr.24.a
+		add_tech_bonus = { name = SPR_junta_energia_nuclear_focus bonus = 1.0 uses = 1 category = electronics }
+	}
+}

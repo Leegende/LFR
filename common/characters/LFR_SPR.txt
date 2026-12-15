@@ -1,15 +1,727 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Overhaul - Historical Characters (36 Total)
+# ALL recruited at startup in history/countries/SPR.txt (0 in-focus recruits).
+# 100% verified Vanilla / LaR portrait & advisor icons (0 new .dds files).
+###########################################################################
 characters = {
+	### COUNTRY LEADER
 	SPA_francisco_franco = {
 		name = SPA_francisco_franco
 		portraits = {
 			civilian = {
-				large = GFX_portrait_spain_francisco_franco
+				large = GFX_spr_portrait_francisco_franco
+				small = GFX_spr_idea_francisco_franco
+			}
+			army = {
+				large = GFX_spr_portrait_francisco_franco
+				small = GFX_spr_idea_francisco_franco
 			}
 		}
 		country_leader = {
 			ideology = fascism_ideology
-			expire = "1965.1.1.1"
+			traits = { spr_generalissimo_trait }
+			expire = "1975.11.20.1"
 			id = -1
+		}
+		field_marshal = {
+			traits = { career_officer organisational_leader logistics_wizard trait_cautious }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+
+	### ALTERNATE CARLIST MONARCH (Unlocked ONLY on Carlist Restoration Path)
+	SPR_xavier_de_borbon = {
+		name = SPR_xavier_de_borbon
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_xavier_borbon
+				small = GFX_spr_idea_xavier_borbon
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { spr_carlist_king_trait }
+			expire = "1977.5.7.1"
+			id = -1
+		}
+	}
+
+	### FIELD MARSHALS & CORPS COMMANDERS (12 Historical Nationalist Generals)
+	SPR_emilio_mola = {
+		name = SPR_emilio_mola
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_emilio_mola
+				small = GFX_spr_idea_emilio_mola
+			}
+		}
+		field_marshal = {
+			traits = { brilliant_strategist thorough_planner offensive_doctrine }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SPR_emilio_mola_chief
+			allowed = { original_tag = SPR }
+			traits = { spr_chief_el_director_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_gonzalo_queipo_de_llano = {
+		name = SPR_gonzalo_queipo_de_llano
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_queipo_de_llano
+				small = GFX_spr_idea_queipo_de_llano
+			}
+		}
+		field_marshal = {
+			traits = { media_personality infantry_officer aggressive_assaulter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	SPR_juan_yague = {
+		name = SPR_juan_yague
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_juan_yague
+				small = GFX_spr_idea_juan_yague
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist trait_reckless urban_assault_specialist infantry_leader }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_juan_yague_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_yague_legion_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_agustin_munoz_grandes = {
+		name = SPR_agustin_munoz_grandes
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_munoz_grandes
+				small = GFX_spr_idea_munoz_grandes
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist adaptable commando }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_agustin_munoz_grandes_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_munoz_grandes_azul_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_jose_enrique_varela = {
+		name = SPR_jose_enrique_varela
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_jose_varela
+				small = GFX_spr_idea_jose_varela
+			}
+		}
+		corps_commander = {
+			traits = { war_hero infantry_leader organizer hill_fighter }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SPR_jose_enrique_varela_chief
+			allowed = { original_tag = SPR }
+			traits = { spr_chief_varela_assault_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_miguel_cabanellas = {
+		name = SPR_miguel_cabanellas
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_miguel_cabanellas
+				small = GFX_spr_idea_miguel_cabanellas
+			}
+		}
+		corps_commander = {
+			traits = { old_guard cavalry_officer cavalry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	SPR_jose_millan_astray = {
+		name = SPR_jose_millan_astray
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_millan_astray
+				small = GFX_spr_idea_millan_astray
+			}
+		}
+		corps_commander = {
+			traits = { war_hero brave trait_reckless commando }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_jose_millan_astray_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_millan_astray_shock_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_mohamed_meziane = {
+		name = SPR_mohamed_meziane
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_mohamed_meziane
+				small = GFX_spr_idea_mohamed_meziane
+			}
+		}
+		corps_commander = {
+			traits = { career_officer desert_fox hill_fighter infantry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	SPR_rafael_garcia_valino = {
+		name = SPR_rafael_garcia_valino
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_military_junta
+				small = GFX_spr_idea_garcia_valino
+			}
+		}
+		corps_commander = {
+			traits = { career_officer bearer_of_artillery trait_mountaineer skilled_staffer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_rafael_garcia_valino_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_garcia_valino_artillery_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_emilio_esteban_infantes = {
+		name = SPR_emilio_esteban_infantes
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_jose_sanjurjo
+				small = GFX_spr_idea_esteban_infantes
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist unyielding_defender }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	SPR_miguel_ponte = {
+		name = SPR_miguel_ponte
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_alfonso_xiii
+				small = GFX_spr_idea_miguel_ponte
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	SPR_jose_moscardo = {
+		name = SPR_jose_moscardo
+		portraits = {
+			army = {
+				large = GFX_spr_portrait_infante_alfonso
+				small = GFX_spr_idea_heli_tella
+			}
+		}
+		corps_commander = {
+			traits = { war_hero unyielding_defender fortress_buster }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	### POLITICAL ADVISORS (11 Historical Ministers)
+	SPR_ramon_serrano_suner = {
+		name = SPR_ramon_serrano_suner
+		portraits = {
+			civilian = { small = GFX_spr_idea_serrano_suner }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_ramon_serrano_suner_adv
+			allowed = { original_tag = SPR }
+			available = {
+				NOT = { has_completed_focus = SPR_traditionalist_communion }
+			}
+			traits = { spr_cunadissimo_diplomat_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_juan_antonio_suanzes = {
+		name = SPR_juan_antonio_suanzes
+		portraits = {
+			civilian = { small = GFX_spr_idea_jose_giron }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_juan_antonio_suanzes_adv
+			allowed = { original_tag = SPR }
+			available = {
+				has_completed_focus = SPR_instituto_nacional_industria
+			}
+			traits = { spr_ini_architect_trait }
+			cost = 150
+			ai_will_do = { factor = 4 }
+		}
+	}
+
+	SPR_manuel_fal_conde = {
+		name = SPR_manuel_fal_conde
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_fal_conde
+				small = GFX_spr_idea_fal_conde
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_manuel_fal_conde_adv
+			allowed = { original_tag = SPR }
+			available = {
+				NOT = { has_completed_focus = SPR_phalanx_ascendant }
+			}
+			traits = { spr_carlist_patriarch_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_luis_carrero_blanco = {
+		name = SPR_luis_carrero_blanco
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_carrero_blanco
+				small = GFX_spr_idea_carrero_blanco
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_luis_carrero_blanco_adv
+			allowed = { original_tag = SPR }
+			available = {
+				has_completed_focus = SPR_caudillo_of_spain
+			}
+			traits = { spr_naval_admin_strategist_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_juan_vigon = {
+		name = SPR_juan_vigon
+		portraits = {
+			civilian = { small = GFX_spr_idea_diego_hidalgo }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_juan_vigon_adv
+			allowed = { original_tag = SPR }
+			traits = { spr_air_ministry_organizer_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_juan_luis_beigbeder = {
+		name = SPR_juan_luis_beigbeder
+		portraits = {
+			civilian = { small = GFX_spr_idea_martin_riquer }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_juan_luis_beigbeder_adv
+			allowed = { original_tag = SPR }
+			traits = { spr_africanista_diplomat_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_francisco_gomez_jordana = {
+		name = SPR_francisco_gomez_jordana
+		portraits = {
+			civilian = { small = GFX_spr_idea_dominguez_arevalo }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_francisco_gomez_jordana_adv
+			allowed = { original_tag = SPR }
+			traits = { spr_cautious_chancellor_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_jose_larraz = {
+		name = SPR_jose_larraz
+		portraits = {
+			civilian = { small = GFX_spr_idea_hernando_larramendi }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_jose_larraz_adv
+			allowed = { original_tag = SPR }
+			traits = { spr_treasury_rebuilder_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_raimundo_fernandez_cuesta = {
+		name = SPR_raimundo_fernandez_cuesta
+		portraits = {
+			civilian = { small = GFX_spr_idea_fernandez_cuesta }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_raimundo_fernandez_cuesta_adv
+			allowed = { original_tag = SPR }
+			available = {
+				has_completed_focus = SPR_decree_of_unification
+			}
+			traits = { spr_falange_syndicalist_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_esteban_bilbao = {
+		name = SPR_esteban_bilbao
+		portraits = {
+			civilian = { small = GFX_spr_idea_esteban_bilbao }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_esteban_bilbao_adv
+			allowed = { original_tag = SPR }
+			traits = { spr_cortes_jurist_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_jose_ungria_jimenez = {
+		name = SPR_jose_ungria_jimenez
+		portraits = {
+			civilian = { small = GFX_spr_idea_juan_pujol }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPR_jose_ungria_jimenez_adv
+			allowed = { original_tag = SPR }
+			available = {
+				has_completed_focus = SPR_sipm_military_intelligence
+			}
+			traits = { spr_sipm_intelligence_chief_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	### ADDITIONAL MILITARY CHIEFS, HIGH COMMAND & THEORISTS (8 Characters)
+	SPR_fidel_davila_arrondo = {
+		name = SPR_fidel_davila_arrondo
+		portraits = {
+			army = { small = GFX_spr_idea_manuel_hedilla }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SPR_fidel_davila_chief
+			allowed = { original_tag = SPR }
+			traits = { spr_chief_davila_staff_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_alfredo_kindelan = {
+		name = SPR_alfredo_kindelan
+		portraits = {
+			army = { small = GFX_spr_idea_comin_sagues }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SPR_alfredo_kindelan_chief
+			allowed = { original_tag = SPR }
+			traits = { spr_air_chief_kindelan_trait }
+			cost = 150
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_angel_salas_larrazabal = {
+		name = SPR_angel_salas_larrazabal
+		portraits = {
+			army = { small = GFX_spr_idea_mauricio_sivatte }
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SPR_angel_salas_chief
+			allowed = { original_tag = SPR }
+			available = { has_completed_focus = SPR_ejercito_del_aire }
+			traits = { spr_air_chief_salas_trait }
+			cost = 150
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_joaquin_garcia_morato = {
+		name = SPR_joaquin_garcia_morato
+		portraits = {
+			army = { small = GFX_spr_idea_garcia_morato }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_joaquin_garcia_morato_hc
+			ledger = air
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_garcia_morato_ace_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_ricardo_rada = {
+		name = SPR_ricardo_rada
+		portraits = {
+			army = { small = GFX_spr_idea_infante_alfonso }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_ricardo_rada_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_rada_requete_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_carlos_asensio = {
+		name = SPR_carlos_asensio
+		portraits = {
+			army = { small = GFX_spr_idea_jose_sanjurjo }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_carlos_asensio_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_asensio_logistics_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_enrique_canovas_lacruz = {
+		name = SPR_enrique_canovas_lacruz
+		portraits = {
+			army = { small = GFX_spr_idea_canovas_lacruz }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPR_enrique_canovas_hc
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_hc_canovas_fortress_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	SPR_wilhelm_von_thoma = {
+		name = SPR_wilhelm_von_thoma
+		portraits = {
+			army = { small = GFX_spr_idea_von_thoma }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPR_wilhelm_von_thoma_theorist
+			ledger = army
+			allowed = { original_tag = SPR }
+			available = {
+				has_completed_focus = SPR_legion_condor_advisors
+				NOT = { has_war_with = GER }
+			}
+			traits = { spr_theorist_von_thoma_panzer_trait }
+			cost = 100
+			ai_will_do = { factor = 3 }
+		}
+	}
+
+	SPR_antonio_barroso = {
+		name = SPR_antonio_barroso
+		portraits = {
+			army = { small = GFX_spr_idea_alfonso_xiii }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPR_antonio_barroso_theorist
+			ledger = army
+			allowed = { original_tag = SPR }
+			traits = { spr_theorist_barroso_staff_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+	}
+
+	### SCIENTISTS (3 Specialists: Land/Armor, Air, Nuclear — 0% Navy)
+	SPR_felix_verdeja = {
+		name = SPR_felix_verdeja
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_jose_sanjurjo
+				small = GFX_spr_idea_miguel_ponte
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	SPR_emilio_herrera = {
+		name = SPR_emilio_herrera
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_juan_pujol
+				small = GFX_spr_idea_garcia_morato
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPR_emilio_herrera_theorist
+			ledger = air
+			allowed = { original_tag = SPR }
+			available = { has_completed_focus = SPR_ejercito_del_aire }
+			traits = { spr_theorist_herrera_air_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	SPR_jose_otero_navascues = {
+		name = SPR_jose_otero_navascues
+		portraits = {
+			civilian = {
+				large = GFX_spr_portrait_carrero_blanco
+				small = GFX_spr_idea_esteban_bilbao
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPR_jose_otero_theorist
+			ledger = civilian
+			allowed = { original_tag = SPR }
+			available = { has_completed_focus = SPR_junta_energia_nuclear_focus }
+			traits = { spr_theorist_otero_nuclear_trait }
+			cost = 100
+			ai_will_do = { factor = 2 }
+		}
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_brilliant_theorist }
+			skills = {
+				specialization_nuclear = 2
+			}
 		}
 	}
 }

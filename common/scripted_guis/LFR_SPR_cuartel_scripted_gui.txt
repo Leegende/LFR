@@ -1,0 +1,179 @@
+###########################################################################
+# LFR - Spain (SPR) - Cuartel General del Generalísimo (12-Op Board GUI)
+# Row 1: 6 Spanish Civil War Campaigns (1936-1939)
+# Row 2: 6 WW2 / Iberian & Mediterranean Operations (1940-1945, war-gated!)
+###########################################################################
+scripted_gui = {
+	SPR_cuartel_operations_decision_ui = {
+		context_type = decision_category
+		window_name = "SPR_cuartel_operations_ui"
+		ai_enabled = { always = no }
+
+		effects = {
+			### Row 1: Civil War Operations
+			SPR_op_1_airlift_btn_click = {
+				set_country_flag = spr_op_1_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_1_airlift_idea days = 120 }
+				army_experience = 20
+				air_experience = 15
+				spr_lfr_bop_shift_ejercito_small = yes
+			}
+			SPR_op_2_alcazar_btn_click = {
+				set_country_flag = spr_op_2_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_2_alcazar_idea days = 120 }
+				add_war_support = 0.04
+				army_experience = 25
+			}
+			SPR_op_3_north_btn_click = {
+				set_country_flag = spr_op_3_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_3_north_idea days = 120 }
+				add_command_power = 25
+				army_experience = 25
+			}
+			SPR_op_4_aragon_btn_click = {
+				set_country_flag = spr_op_4_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_4_aragon_idea days = 120 }
+				custom_effect_tooltip = spr_lfr_ejercito_change_tt
+				add_to_variable = { spr_army_speed = 0.03 tooltip = army_speed_factor_tt }
+			}
+			SPR_op_5_ebro_btn_click = {
+				set_country_flag = spr_op_5_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_5_ebro_idea days = 120 }
+				custom_effect_tooltip = spr_lfr_ejercito_change_tt
+				add_to_variable = { spr_army_river = -0.05 tooltip = spr_lfr_river_crossing_tt }
+			}
+			SPR_op_6_madrid_btn_click = {
+				set_country_flag = spr_op_6_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 45 value = 1 }
+				add_timed_idea = { idea = spr_op_6_madrid_idea days = 120 }
+				add_war_support = 0.05
+				army_experience = 35
+			}
+
+			### Row 2: WW2 / Iberian & Mediterranean Operations
+			SPR_op_7_felix_btn_click = {
+				set_country_flag = spr_op_7_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_7_felix_idea days = 120 }
+				if = {
+					limit = { 363 = { controller = { has_war_with = SPR } } }
+					363 = { add_dynamic_modifier = { modifier = spr_lfr_gibraltar_siege_dm days = 60 } }
+				}
+				army_experience = 35
+			}
+			SPR_op_8_azul_east_btn_click = {
+				set_country_flag = spr_op_8_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_8_azul_east_idea days = 150 }
+				custom_effect_tooltip = spr_lfr_ejercito_change_tt
+				add_to_variable = { spr_army_winter = -0.05 tooltip = winter_attrition_factor_tt }
+				army_experience = 40
+			}
+			SPR_op_9_morocco_btn_click = {
+				set_country_flag = spr_op_9_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_9_morocco_idea days = 120 }
+				add_fuel = 30000
+				army_experience = 30
+			}
+			SPR_op_10_escuadrilla_btn_click = {
+				set_country_flag = spr_op_10_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_10_escuadrilla_idea days = 120 }
+				air_experience = 45
+			}
+			SPR_op_11_pyrenees_btn_click = {
+				set_country_flag = spr_op_11_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_11_pyrenees_idea days = 120 }
+				custom_effect_tooltip = spr_lfr_ejercito_change_tt
+				add_to_variable = { spr_army_dig_in = 0.04 tooltip = max_dig_in_factor_tt }
+			}
+			SPR_op_12_mediterranean_btn_click = {
+				set_country_flag = spr_op_12_done
+				set_country_flag = { flag = spr_cuartel_op_cooldown days = 60 value = 1 }
+				add_timed_idea = { idea = spr_op_12_mediterranean_idea days = 150 }
+				custom_effect_tooltip = spr_lfr_ejercito_change_tt
+				add_to_variable = { spr_army_armor_attack = 0.04 tooltip = army_armor_attack_factor_tt }
+				add_to_variable = { spr_army_breakthrough = 0.04 tooltip = breakthrough_factor_tt }
+			}
+		}
+
+		triggers = {
+			SPR_op_1_airlift_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_1_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_army_of_africa_airlift
+			}
+			SPR_op_2_alcazar_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_2_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_relieve_the_alcazar
+				has_war = yes
+			}
+			SPR_op_3_north_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_3_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_northern_industrial_campaign
+				has_war = yes
+			}
+			SPR_op_4_aragon_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_4_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_aragon_breakthrough
+				has_war = yes
+			}
+			SPR_op_5_ebro_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_5_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_ebro_counteroffensive
+				has_war = yes
+			}
+			SPR_op_6_madrid_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_6_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_march_on_madrid
+				has_war = yes
+			}
+			SPR_op_7_felix_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_7_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_operation_felix_gibraltar
+				has_war = yes
+			}
+			SPR_op_8_azul_east_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_8_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_la_division_azul
+			}
+			SPR_op_9_morocco_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_9_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_maghreb_protectorate_claims
+				has_war = yes
+			}
+			SPR_op_10_escuadrilla_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_10_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_escuadrilla_azul_volunteers
+			}
+			SPR_op_11_pyrenees_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_11_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_pyrenees_fortress_line
+			}
+			SPR_op_12_mediterranean_btn_click_enabled = {
+				NOT = { has_country_flag = spr_op_12_done }
+				NOT = { has_country_flag = spr_cuartel_op_cooldown }
+				has_completed_focus = SPR_brunete_armored_division
+				spr_civil_war_won = yes
+				has_war = yes
+			}
+		}
+	}
+}

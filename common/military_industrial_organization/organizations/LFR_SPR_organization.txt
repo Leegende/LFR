@@ -1,0 +1,628 @@
+###########################################################################
+# LFR - Spain (SPR) - Custom Military Industrial Organizations (7 MIOs)
+# 0% Navy | Each MIO features 2 mutually-exclusive Quality vs. Mass forks.
+# 1. Fábrica de Armas de Trubia (Light & Medium Tanks: Trubia A4 / Verdeja / Panther)
+# 2. SEPLAC Blindados Pesados (Heavy Tanks & Refits: Tiger I / Tiger II)
+# 3. Hispano-Suiza Automóviles (Motorized, Mechanized, Amtrac, Armored Cars, Trains)
+# 4. Star Bonifacio Echeverría & Oviedo (Infantry Weapons, Special Forces & Support)
+# 5. Esperanza y Cía & Fábrica de Sevilla (Artillery, AT, AA & Rocket Artillery)
+# 6. CASA — Construcciones Aeronáuticas S.A. (Fighters, CAS, Fighter-Bombers)
+# 7. Hispano Aviación (Heavy Fighters, Tactical Bombers, Strategic Bombers, Transports)
+###########################################################################
+
+### 1. Fábrica de Armas de Trubia — Light & Medium Armor (Verdeja)
+spr_trubia_verdeja_organization = {
+	icon = GFX_spr_mio_trubia
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		light_tank_chassis_archetype
+		medium_tank_chassis_archetype
+		light_tank_amphibious_chassis_archetype
+	}
+	initial_trait = {
+		name = spr_trubia_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			maximum_speed = 0.04
+		}
+	}
+	trait = {
+		token = spr_trubia_low_profile_hull
+		name = spr_trubia_low_profile_hull
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			armor_value = 0.06
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = spr_trubia_verdeja_75mm_gun
+		name = spr_trubia_verdeja_75mm_gun
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_trubia_low_profile_hull
+		all_parents = { spr_trubia_low_profile_hull }
+		mutually_exclusive = { spr_trubia_standardized_plates }
+		equipment_bonus = {
+			hard_attack = 0.09
+			ap_attack = 0.09
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = spr_trubia_standardized_plates
+		name = spr_trubia_standardized_plates
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_trubia_low_profile_hull
+		all_parents = { spr_trubia_low_profile_hull }
+		mutually_exclusive = { spr_trubia_verdeja_75mm_gun }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+			reliability = -0.02
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.07
+		}
+	}
+	trait = {
+		token = spr_trubia_mountain_suspension
+		name = spr_trubia_mountain_suspension
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_trubia_verdeja_75mm_gun
+		any_parent = { spr_trubia_verdeja_75mm_gun spr_trubia_standardized_plates }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = spr_trubia_german_optics
+		name = spr_trubia_german_optics
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = 5 y = 0 }
+		equipment_bonus = {
+			breakthrough = 0.06
+			soft_attack = 0.04
+		}
+	}
+	trait = {
+		token = spr_trubia_sloped_panther_line
+		name = spr_trubia_sloped_panther_line
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_trubia_german_optics
+		all_parents = { spr_trubia_german_optics }
+		mutually_exclusive = { spr_trubia_mass_chassis_assembly }
+		equipment_bonus = {
+			armor_value = 0.10
+			breakthrough = 0.08
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = spr_trubia_mass_chassis_assembly
+		name = spr_trubia_mass_chassis_assembly
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_trubia_german_optics
+		all_parents = { spr_trubia_german_optics }
+		mutually_exclusive = { spr_trubia_sloped_panther_line }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+	trait = {
+		token = spr_trubia_asturian_steel_foundry
+		name = spr_trubia_asturian_steel_foundry
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_trubia_sloped_panther_line
+		any_parent = { spr_trubia_sloped_panther_line spr_trubia_mass_chassis_assembly }
+		available = {
+			FROM = { has_completed_focus = SPR_verdeja_medium_tank_program }
+		}
+		equipment_bonus = {
+			breakthrough = 0.06
+			reliability = 0.06
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+}
+
+### 2. SEPLAC Blindados Pesados — Heavy Tanks & Fortification Breakers
+spr_seplac_heavy_armor_organization = {
+	icon = GFX_spr_mio_seplac
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		heavy_tank_chassis_archetype
+		heavy_tank_amphibious_chassis_archetype
+		medium_tank_amphibious_chassis_archetype
+	}
+	initial_trait = {
+		name = spr_seplac_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.06
+			hardness = 0.04
+		}
+	}
+	trait = {
+		token = spr_seplac_vizcaya_cast_turret
+		name = spr_seplac_vizcaya_cast_turret
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			armor_value = 0.08
+			defense = 0.06
+		}
+	}
+	trait = {
+		token = spr_seplac_heavy_at_breech
+		name = spr_seplac_heavy_at_breech
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_seplac_vizcaya_cast_turret
+		all_parents = { spr_seplac_vizcaya_cast_turret }
+		mutually_exclusive = { spr_seplac_simplified_heavy_hull }
+		equipment_bonus = {
+			hard_attack = 0.12
+			ap_attack = 0.12
+			build_cost_ic = 0.04
+		}
+	}
+	trait = {
+		token = spr_seplac_simplified_heavy_hull
+		name = spr_seplac_simplified_heavy_hull
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_seplac_vizcaya_cast_turret
+		all_parents = { spr_seplac_vizcaya_cast_turret }
+		mutually_exclusive = { spr_seplac_heavy_at_breech }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+			reliability = 0.05
+		}
+		production_bonus = {
+			production_capacity_factor = 0.06
+		}
+	}
+	trait = {
+		token = spr_seplac_iberian_tiger_refit
+		name = spr_seplac_iberian_tiger_refit
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_seplac_heavy_at_breech
+		any_parent = { spr_seplac_heavy_at_breech spr_seplac_simplified_heavy_hull }
+		available = {
+			FROM = { has_completed_focus = SPR_tiger_heavy_brigade }
+		}
+		equipment_bonus = {
+			breakthrough = 0.10
+			soft_attack = 0.06
+			armor_value = 0.08
+		}
+	}
+}
+
+### 3. Hispano-Suiza Automóviles — Motorized, Mechanized & Armored Cars
+spr_hispano_suiza_motor_organization = {
+	icon = GFX_spr_mio_hispano_suiza
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		motorised_archetype
+		mechanised_archetype
+		amtrac_archetype
+		armored_car_archetype
+		motorbike_equipment_archetype
+		armored_support_vehicle_chassis_archetype
+		train_archetype
+	}
+	initial_trait = {
+		name = spr_hispano_motor_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			maximum_speed = 0.05
+			reliability = 0.06
+		}
+	}
+	trait = {
+		token = spr_hs_barcelona_engines
+		name = spr_hs_barcelona_engines
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			fuel_consumption = -0.06
+		}
+	}
+	trait = {
+		token = spr_hs_armored_halftracks
+		name = spr_hs_armored_halftracks
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_hs_barcelona_engines
+		all_parents = { spr_hs_barcelona_engines }
+		mutually_exclusive = { spr_hs_guadalajara_trucks }
+		equipment_bonus = {
+			armor_value = 0.10
+			hardness = 0.08
+			breakthrough = 0.08
+		}
+	}
+	trait = {
+		token = spr_hs_guadalajara_trucks
+		name = spr_hs_guadalajara_trucks
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_hs_barcelona_engines
+		all_parents = { spr_hs_barcelona_engines }
+		mutually_exclusive = { spr_hs_armored_halftracks }
+		equipment_bonus = {
+			build_cost_ic = -0.08
+		}
+		production_bonus = {
+			production_capacity_factor = 0.10
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+	trait = {
+		token = spr_hs_pegaso_standard
+		name = spr_hs_pegaso_standard
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_hs_armored_halftracks
+		any_parent = { spr_hs_armored_halftracks spr_hs_guadalajara_trucks }
+		available = {
+			FROM = { has_completed_focus = SPR_hispano_suiza_motorization }
+		}
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.08
+		}
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+}
+
+### 4. Star Bonifacio Echeverría & Oviedo — Infantry Weapons & Support
+spr_star_echeverria_organization = {
+	icon = GFX_spr_mio_star
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		infantry_weapon_archetype
+		special_forces_equipment_archetype
+		support_equipment_archetype
+	}
+	initial_trait = {
+		name = spr_star_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			reliability = 0.04
+		}
+	}
+	trait = {
+		token = spr_star_eibar_gunsmiths
+		name = spr_star_eibar_gunsmiths
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			defense = 0.04
+		}
+	}
+	trait = {
+		token = spr_star_z45_submachine
+		name = spr_star_z45_submachine
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_star_eibar_gunsmiths
+		all_parents = { spr_star_eibar_gunsmiths }
+		mutually_exclusive = { spr_star_mauser_mass_rifles }
+		equipment_bonus = {
+			soft_attack = 0.07
+			breakthrough = 0.07
+			defense = 0.05
+		}
+	}
+	trait = {
+		token = spr_star_mauser_mass_rifles
+		name = spr_star_mauser_mass_rifles
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_star_eibar_gunsmiths
+		all_parents = { spr_star_eibar_gunsmiths }
+		mutually_exclusive = { spr_star_z45_submachine }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_capacity_factor = 0.09
+		}
+	}
+	trait = {
+		token = spr_star_cetme_precursor
+		name = spr_star_cetme_precursor
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_star_z45_submachine
+		any_parent = { spr_star_z45_submachine spr_star_mauser_mass_rifles }
+		available = {
+			FROM = { has_completed_focus = SPR_eibar_oviedo_small_arms }
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.05
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+}
+
+### 5. Esperanza y Cía & Fábrica de Sevilla — Artillery, AT, AA & Rockets
+spr_esperanza_artillery_organization = {
+	icon = GFX_spr_mio_esperanza
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		artillery_archetype
+		heavy_artillery_archetype
+		pack_artillery_archetype
+		anti_tank_archetype
+		heavy_anti_tank_archetype
+		pack_anti_tank_archetype
+		anti_air_archetype
+		heavy_anti_air_archetype
+		pack_anti_air_archetype
+		rocket_artillery_archetype
+		motorised_rocket_artillery_archetype
+	}
+	initial_trait = {
+		name = spr_esperanza_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			reliability = 0.04
+		}
+	}
+	trait = {
+		token = spr_esperanza_valero_mortars
+		name = spr_esperanza_valero_mortars
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.05
+		}
+	}
+	trait = {
+		token = spr_esperanza_flak88_license
+		name = spr_esperanza_flak88_license
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_esperanza_valero_mortars
+		all_parents = { spr_esperanza_valero_mortars }
+		mutually_exclusive = { spr_esperanza_mass_howitzers }
+		equipment_bonus = {
+			hard_attack = 0.11
+			ap_attack = 0.11
+			air_attack = 0.08
+		}
+	}
+	trait = {
+		token = spr_esperanza_mass_howitzers
+		name = spr_esperanza_mass_howitzers
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_esperanza_valero_mortars
+		all_parents = { spr_esperanza_valero_mortars }
+		mutually_exclusive = { spr_esperanza_flak88_license }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+	trait = {
+		token = spr_esperanza_rocket_batteries
+		name = spr_esperanza_rocket_batteries
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_esperanza_flak88_license
+		any_parent = { spr_esperanza_flak88_license spr_esperanza_mass_howitzers }
+		available = {
+			FROM = { has_completed_focus = SPR_esperanza_rocket_artillery }
+		}
+		equipment_bonus = {
+			soft_attack = 0.08
+			defense = 0.05
+		}
+	}
+}
+
+### 6. CASA — Fighters, CAS & Fighter-Bombers
+spr_casa_aircraft_organization = {
+	icon = GFX_spr_mio_casa
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		fighter_equipment
+		cas_equipment
+		fighter_bomber_equipment
+		jet_fighter_equipment
+	}
+	initial_trait = {
+		name = spr_casa_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_agility = 0.05
+			air_range = 0.05
+		}
+	}
+	trait = {
+		token = spr_casa_getafe_wind_tunnel
+		name = spr_casa_getafe_wind_tunnel
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			air_agility = 0.05
+		}
+	}
+	trait = {
+		token = spr_casa_buchon_interceptor
+		name = spr_casa_buchon_interceptor
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_casa_getafe_wind_tunnel
+		all_parents = { spr_casa_getafe_wind_tunnel }
+		mutually_exclusive = { spr_casa_ground_support_wings }
+		equipment_bonus = {
+			air_agility = 0.09
+			air_attack = 0.07
+		}
+	}
+	trait = {
+		token = spr_casa_ground_support_wings
+		name = spr_casa_ground_support_wings
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_casa_getafe_wind_tunnel
+		all_parents = { spr_casa_getafe_wind_tunnel }
+		mutually_exclusive = { spr_casa_buchon_interceptor }
+		equipment_bonus = {
+			air_ground_attack = 0.12
+			air_defence = 0.06
+		}
+	}
+	trait = {
+		token = spr_casa_cadiz_getafe_lines
+		name = spr_casa_cadiz_getafe_lines
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_casa_buchon_interceptor
+		any_parent = { spr_casa_buchon_interceptor spr_casa_ground_support_wings }
+		available = {
+			FROM = { has_completed_focus = SPR_casa_getafe_aircraft_works }
+		}
+		equipment_bonus = {
+			air_attack = 0.06
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+}
+
+### 7. Hispano Aviación — Heavy Fighters, Tactical Bombers & Transports
+spr_hispano_aviacion_organization = {
+	icon = GFX_spr_mio_hispano_aviacion
+	allowed = { original_tag = SPR }
+	visible = { FROM = { original_tag = SPR } }
+	equipment_type = {
+		heavy_fighter_equipment
+		tac_bomber_equipment
+		strat_bomber_equipment
+		jet_tac_bomber_equipment
+		transport_plane_equipment
+	}
+	initial_trait = {
+		name = spr_ha_init
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_bombing = 0.06
+			air_range = 0.06
+		}
+	}
+	trait = {
+		token = spr_ha_triana_airframes
+		name = spr_ha_triana_airframes
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x = 1 y = 0 }
+		equipment_bonus = {
+			air_range = 0.10
+			air_defence = 0.06
+		}
+	}
+	trait = {
+		token = spr_ha_pedro_heavy_bombload
+		name = spr_ha_pedro_heavy_bombload
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x = -1 y = 1 }
+		relative_position_id = spr_ha_triana_airframes
+		all_parents = { spr_ha_triana_airframes }
+		mutually_exclusive = { spr_ha_standardized_airframes }
+		equipment_bonus = {
+			air_bombing = 0.12
+			air_defence = 0.06
+			build_cost_ic = 0.03
+		}
+	}
+	trait = {
+		token = spr_ha_standardized_airframes
+		name = spr_ha_standardized_airframes
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_ha_triana_airframes
+		all_parents = { spr_ha_triana_airframes }
+		mutually_exclusive = { spr_ha_pedro_heavy_bombload }
+		equipment_bonus = {
+			build_cost_ic = -0.07
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+	trait = {
+		token = spr_ha_mediterranean_bombers
+		name = spr_ha_mediterranean_bombers
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		position = { x = 1 y = 1 }
+		relative_position_id = spr_ha_pedro_heavy_bombload
+		any_parent = { spr_ha_pedro_heavy_bombload spr_ha_standardized_airframes }
+		available = {
+			FROM = { has_completed_focus = SPR_hispano_aviacion_bombers }
+		}
+		equipment_bonus = {
+			air_range = 0.08
+			air_bombing = 0.06
+		}
+	}
+}

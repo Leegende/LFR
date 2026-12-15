@@ -1,0 +1,115 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Overhaul - on_actions
+# Handles startup initialization, Civil War outbreak/victory, WW2 war-entry,
+# and lightweight monthly Junta Patronage / Wolfram replenishment.
+###########################################################################
+on_actions = {
+	on_startup = {
+		effect = {
+			SPR = {
+				if = {
+					limit = { NOT = { has_country_flag = spr_lfr_setup_done } }
+					spr_lfr_setup_effect = yes
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			# Trigger SPD Republican defenders when Spanish Civil War erupts
+			if = {
+				limit = {
+					OR = {
+						AND = { original_tag = SPR FROM = { original_tag = SPD } }
+						AND = { original_tag = SPD FROM = { original_tag = SPR } }
+					}
+				}
+				SPR = {
+					set_country_flag = spr_civil_war_started
+					spr_spawn_civil_war_army_effect = yes
+				}
+				spr_spawn_spd_defenders_effect = yes
+			}
+
+			# Major European War entry event for unified Spain
+			if = {
+				limit = {
+					OR = {
+						original_tag = SPR
+						FROM = { original_tag = SPR }
+					}
+					SPR = {
+						spr_civil_war_won = yes
+						NOT = { has_country_flag = spr_ww2_war_entry_fired }
+					}
+				}
+				SPR = {
+					set_country_flag = spr_ww2_war_entry_fired
+					country_event = { id = spr_lfr.18 days = 2 }
+				}
+			}
+		}
+	}
+
+	on_monthly_SPR = {
+		effect = {
+			# Auto-detect Spanish Civil War Victory cleanly (Anti-Softlock)
+			if = {
+				limit = {
+					has_country_flag = spr_civil_war_started
+					NOT = { has_country_flag = spr_civil_war_victorious }
+					OR = {
+						NOT = { country_exists = SPD }
+						SPD = { has_capitulated = yes }
+					}
+				}
+				set_country_flag = spr_civil_war_victorious
+				remove_ideas = spr_lfr_civil_war_mobilization_idea
+				if = {
+					limit = { NOT = { has_completed_focus = SPR_national_reconstruction_plan } }
+					add_ideas = spr_lfr_postwar_scars_idea
+				}
+				if = {
+					limit = { controls_state = 364 }
+					set_capital = { state = 364 }
+				}
+				country_event = { id = spr_lfr.7 days = 2 }
+			}
+
+			# Monthly Junta Patronage (+1 every 3 months) & Wolfram Reserve growth
+			add_to_variable = { spr_junta_month_counter = 1 }
+			if = {
+				limit = { check_variable = { spr_junta_month_counter > 2 } }
+				set_variable = { spr_junta_month_counter = 0 }
+				add_to_variable = { spr_patronage_pool = 1 }
+				clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			}
+
+			if = {
+				limit = {
+					OR = {
+						controls_state = 365
+						controls_state = 452
+						controls_state = 22
+					}
+				}
+				add_to_variable = { spr_wolfram_reserve = 5 }
+				clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
+			}
+
+			# Reset active directive display when timed idea expires
+			if = {
+				limit = {
+					NOT = {
+						has_idea = spr_junta_dir_autarquia_idea
+						has_idea = spr_junta_dir_tercio_idea
+						has_idea = spr_junta_dir_wolfram_idea
+						has_idea = spr_junta_dir_falange_labor_idea
+					}
+				}
+				set_variable = { spr_active_directive = 0 }
+			}
+		}
+	}
+}

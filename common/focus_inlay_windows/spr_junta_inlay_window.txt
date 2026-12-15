@@ -1,0 +1,148 @@
+###########################################################################
+# LFR - Spain (SPR) - Junta de Defensa Nacional Focus-Tree Inlay Window
+# HOI4 1.20 Focus-Tree Inlay (3 Nationalist Faction Gauges + Wolfram Reserve
+# + 3 Patronage Invest Buttons + 4 Rotatable 90d Live Directives)
+###########################################################################
+spr_junta_inlay_window = {
+	window_name = spr_junta_ui_window
+	internal = yes
+	visible = { always = yes }
+
+	scripted_progressbars = {
+		spr_falange_bar = { progress = spr_pillar_falange }
+		spr_requetes_bar = { progress = spr_pillar_requetes }
+		spr_ejercito_bar = { progress = spr_pillar_ejercito }
+		spr_wolfram_bar = { progress = spr_wolfram_reserve }
+	}
+
+	scripted_images = {
+		spr_leader_portrait = {
+			GFX_spr_portrait_xavier_borbon = {
+				has_country_flag = spr_carlist_king_enthroned
+			}
+			GFX_spr_portrait_francisco_franco = yes
+		}
+
+		spr_dir_1_pip = {
+			GFX_trigger_yes = { check_variable = { spr_active_directive = 1 } }
+			GFX_blank_leader_portrait = yes
+		}
+		spr_dir_2_pip = {
+			GFX_trigger_yes = { check_variable = { spr_active_directive = 2 } }
+			GFX_blank_leader_portrait = yes
+		}
+		spr_dir_3_pip = {
+			GFX_trigger_yes = { check_variable = { spr_active_directive = 3 } }
+			GFX_blank_leader_portrait = yes
+		}
+		spr_dir_4_pip = {
+			GFX_trigger_yes = { check_variable = { spr_active_directive = 4 } }
+			GFX_blank_leader_portrait = yes
+		}
+	}
+
+	scripted_buttons = {
+		### Pillar Patronage Investments
+		spr_invest_falange_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_has_patronage_tt
+					check_variable = { spr_patronage_pool > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_pillar_under_100_tt
+					check_variable = { spr_pillar_falange < 100 }
+				}
+			}
+			click_effect = {
+				spr_junta_invest_falange_effect = yes
+			}
+		}
+
+		spr_invest_requetes_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_has_patronage_tt
+					check_variable = { spr_patronage_pool > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_pillar_under_100_tt
+					check_variable = { spr_pillar_requetes < 100 }
+				}
+			}
+			click_effect = {
+				spr_junta_invest_requetes_effect = yes
+			}
+		}
+
+		spr_invest_ejercito_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_has_patronage_tt
+					check_variable = { spr_patronage_pool > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_pillar_under_100_tt
+					check_variable = { spr_pillar_ejercito < 100 }
+				}
+			}
+			click_effect = {
+				spr_junta_invest_ejercito_effect = yes
+			}
+		}
+
+		### 4 Rotatable 90-Day Live Directives
+		spr_dir_1_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_dir_ready_tt
+					NOT = { has_country_flag = spr_junta_dir_cooldown }
+				}
+			}
+			click_effect = {
+				spr_junta_activate_dir_1 = yes
+			}
+		}
+
+		spr_dir_2_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_dir_ready_tt
+					NOT = { has_country_flag = spr_junta_dir_cooldown }
+				}
+			}
+			click_effect = {
+				spr_junta_activate_dir_2 = yes
+			}
+		}
+
+		spr_dir_3_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_dir_ready_tt
+					NOT = { has_country_flag = spr_junta_dir_cooldown }
+				}
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_wolfram_25_tt
+					check_variable = { spr_wolfram_reserve > 24 }
+				}
+			}
+			click_effect = {
+				subtract_from_variable = { spr_wolfram_reserve = 25 }
+				spr_junta_activate_dir_3 = yes
+			}
+		}
+
+		spr_dir_4_btn = {
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = SPR_trig_dir_ready_tt
+					NOT = { has_country_flag = spr_junta_dir_cooldown }
+				}
+			}
+			click_effect = {
+				spr_junta_activate_dir_4 = yes
+			}
+		}
+	}
+}

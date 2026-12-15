@@ -1,261 +1,3737 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Focus Tree — El Nuevo Estado (164 Focuses)
+# Compact 5-Pillar Organic Honeycomb (x=0..70, y=0..11) | 0% Navy | 0 New .dds
+# 5 Original HOI4 1.20 Spanish Systems:
+#   1. Junta de Defensa Nacional Focus-Tree Inlay (3 Pillars + Wolfram + 4 Live Directives)
+#   2. Cuartel General del Generalísimo 12-Operation Board (6 Civil War + 6 WW2 Ops)
+#   3. Dual-Positive Balance of Power (FET y de las JONS <-> Ejército & Comunión)
+#   4. 4 Consolidated Dynamic Modifiers + 7 Custom MIOs + 6 Special Projects
+#   5. 6 Non-Naval Raids + Elite Tank Variant Spawners (Verdeja/Panther/Tiger + Rockets)
+###########################################################################
 focus_tree = {
 	id = SPR_focus
 	country = {
 		factor = 0
 		modifier = {
-			add = 10
+			add = 20
 			tag = SPR
 		}
 	}
 	default = no
 	reset_on_civilwar = no
 	continuous_focus_position = {
-		x = 5000
-		y = 5000
+		x = 1600
+		y = 1520
 	}
+	inlay_window = {
+		id = spr_junta_inlay_window
+		position = {
+			x = 4900
+			y = 1150
+		}
+	}
+
 	focus = {
-		id = SPR_politic_1
-		icon = GFX_goal_unknown
-		x = 0
+		id = SPR_junta_de_defensa_nacional
+		icon = GFX_spr_focus_junta
+		x = 7
 		y = 0
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
+		cost = 7
+		ai_will_do = { factor = 30 }
 		completion_reward = {
+			country_event = { id = spr_lfr.1 days = 1 }
+			custom_effect_tooltip = spr_lfr_1_event_tt
+			add_political_power = 35
+			add_command_power = 25
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_cp = 0.08 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { spr_pol_war_support = 0.05 tooltip = war_support_factor_tt }
 		}
 	}
+
 	focus = {
-		id = SPR_politic_2
-		icon = GFX_goal_unknown
-		x = -2
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_1
-		prerequisite = {
-			focus = SPR_politic_1
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_3
-		icon = GFX_goal_unknown
-		x = 2
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_1
-		prerequisite = {
-			focus = SPR_politic_1
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_4
-		icon = GFX_goal_unknown
-		x = 0
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_1
-		prerequisite = {
-			focus = SPR_politic_1
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_5
-		icon = GFX_goal_unknown
-		x = 0
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_4
-		prerequisite = {
-			focus = SPR_politic_4
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_6
-		icon = GFX_goal_unknown
-		x = 0
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_2
-		prerequisite = {
-			focus = SPR_politic_2
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_7
-		icon = GFX_goal_unknown
-		x = 0
-		y = 1
-		cost = 35
-		relative_position_id = SPR_politic_3
-		prerequisite = {
-			focus = SPR_politic_3
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_politic_8
-		icon = GFX_goal_unknown
-		x = 0
-		y = 3
-		cost = 35
-		relative_position_id = SPR_politic_1
-		prerequisite = {
-			focus = SPR_politic_6
-			focus = SPR_politic_5
-			focus = SPR_politic_7
-		}
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-			lfr_spr_spawn_verdeja_cohete_variant = yes
-		}
-	}
-	focus = {
-		id = SPR_civilwar
-		icon = GFX_goal_unknown
-		x = -4
-		y = 3
-		relative_position_id = SPR_politic_2
-		prerequisite = {
-			focus = SPR_politic_2
-		}
-		mutually_exclusive = {
-			focus = SPR_peace
-		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-		}
-	}
-	focus = {
-		id = SPR_nationalist
-		icon = GFX_goal_unknown
-		x = -2
-		y = 1
-		relative_position_id = SPR_civilwar
-		prerequisite = {
-			focus = SPR_civilwar
-		}
-		mutually_exclusive = {
-			focus = SPR_carlist
-		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
-		completion_reward = {
-			lfr_spr_spawn_tigre_iberico_variant = yes
-		}
-	}
-	focus = {
-		id = SPR_carlist
-		icon = GFX_goal_unknown
+		id = SPR_army_of_africa_airlift
+		icon = GFX_spr_focus_airlift
 		x = 3
 		y = 1
-		relative_position_id = SPR_civilwar
+		cost = 14
 		prerequisite = {
-			focus = SPR_civilwar
+			focus = SPR_junta_de_defensa_nacional
 		}
-		mutually_exclusive = {
-			focus = SPR_nationalist
-		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			lfr_spr_spawn_tigre_iberico_variant = yes
+			country_event = { id = spr_lfr.2 days = 1 }
+			custom_effect_tooltip = spr_lfr_2_event_tt
+			spr_spawn_civil_war_army_effect = yes
+			custom_effect_tooltip = SPR_unlock_cuartel_op_1_tt
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { spr_army_morale = 0.05 tooltip = army_morale_factor_tt }
 		}
 	}
+
 	focus = {
-		id = SPR_peace
-		icon = GFX_goal_unknown
-		x = 4
-		y = 3
-		relative_position_id = SPR_politic_3
-		mutually_exclusive = {
-			focus = SPR_civilwar
-		}
+		id = SPR_launch_the_crusade
+		icon = GFX_spr_focus_crusade
+		x = 7
+		y = 1
+		cost = 14
 		prerequisite = {
-			focus = SPR_politic_3
+			focus = SPR_junta_de_defensa_nacional
 		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
+		bypass = {
+			OR = {
+			NOT = { country_exists = SPD }
+			has_war_with = SPD
 		}
+		}
+		ai_will_do = { factor = 30 }
 		completion_reward = {
+			spr_spawn_civil_war_army_effect = yes
+			declare_war_on = { target = SPD type = annex_everything }
+			add_war_support = 0.08
+			army_experience = 20
 		}
 	}
+
 	focus = {
-		id = SPR_peace_nationalist
-		icon = GFX_goal_unknown
+		id = SPR_mobilize_requetes_falange
+		icon = GFX_spr_focus_requetes
+		x = 11
+		y = 1
+		cost = 14
+		prerequisite = {
+			focus = SPR_junta_de_defensa_nacional
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_manpower = 65000
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 3000 producer = SPR }
+			add_to_variable = { spr_pillar_falange = 10 }
+			add_to_variable = { spr_pillar_requetes = 10 }
+			clamp_variable = { var = spr_pillar_falange min = 0 max = 100 }
+			clamp_variable = { var = spr_pillar_requetes min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_conscription = 0.08 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_relieve_the_alcazar
+		icon = GFX_spr_focus_alcazar
+		x = 1
+		y = 2
+		cost = 14
+		prerequisite = {
+			focus = SPR_army_of_africa_airlift
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = spr_lfr.3 days = 1 }
+			custom_effect_tooltip = spr_lfr_3_event_tt
+			custom_effect_tooltip = SPR_unlock_cuartel_op_2_tt
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { spr_army_core_attack = 0.04 tooltip = army_core_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_legion_condor_advisors
+		icon = GFX_spr_focus_condor
+		x = 5
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_army_of_africa_airlift
+			focus = SPR_launch_the_crusade
+		}
+		bypass = {
+			GER = { OR = { exists = no has_war_with = SPR } }
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			country_event = { id = spr_lfr.4 days = 1 }
+			custom_effect_tooltip = spr_lfr_4_event_tt
+			add_ideas = spr_lfr_condor_legion_idea
+			add_opinion_modifier = { target = GER modifier = spr_lfr_condor_brotherhood_op }
+			GER = { add_opinion_modifier = { target = SPR modifier = spr_lfr_condor_brotherhood_op } }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = GER }
+			custom_effect_tooltip = SPR_unlock_cw_air_raids_tt
+		}
+	}
+
+	focus = {
+		id = SPR_corpo_truppe_volontarie
+		icon = GFX_spr_focus_ctv
+		x = 9
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_launch_the_crusade
+			focus = SPR_mobilize_requetes_falange
+		}
+		bypass = {
+			ITA = { OR = { exists = no has_war_with = SPR } }
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = spr_lfr.5 days = 1 }
+			custom_effect_tooltip = spr_lfr_5_event_tt
+			add_ideas = spr_lfr_ctv_veterans_idea
+			add_opinion_modifier = { target = ITA modifier = spr_lfr_ctv_gratitude_op }
+			ITA = { add_opinion_modifier = { target = SPR modifier = spr_lfr_ctv_gratitude_op } }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 180 producer = ITA }
+		}
+	}
+
+	focus = {
+		id = SPR_northern_industrial_campaign
+		icon = GFX_spr_focus_north
+		x = 13
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_mobilize_requetes_falange
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = SPR_unlock_cuartel_op_3_tt
+			army_experience = 25
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.05 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_planning = 0.08 tooltip = planning_speed_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_aragon_breakthrough
+		icon = GFX_spr_focus_aragon
 		x = 2
-		y = 1
-		relative_position_id = SPR_peace
+		y = 3
+		cost = 21
 		prerequisite = {
-			focus = SPR_peace
+			focus = SPR_relieve_the_alcazar
+			focus = SPR_legion_condor_advisors
 		}
-		mutually_exclusive = {
-			focus = SPR_king
-		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
+		ai_will_do = { factor = 18 }
 		completion_reward = {
-			lfr_spr_spawn_tigre_iberico_variant = yes
+			custom_effect_tooltip = SPR_unlock_cuartel_op_4_tt
+			army_experience = 25
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_speed = 0.06 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { spr_army_coordination = 0.05 tooltip = coordination_bonus_tt }
 		}
 	}
+
 	focus = {
-		id = SPR_king
-		icon = GFX_goal_unknown
-		x = -3
-		y = 1
-		relative_position_id = SPR_peace
+		id = SPR_decree_of_unification
+		icon = GFX_spr_focus_unification
+		x = 6
+		y = 3
+		cost = 21
 		prerequisite = {
-			focus = SPR_peace
+			focus = SPR_legion_condor_advisors
+			focus = SPR_corpo_truppe_volontarie
 		}
-		mutually_exclusive = {
-			focus = SPR_peace_nationalist
-		}
-		cost = 35
-		ai_will_do = {
-			factor = -99999
-		}
+		ai_will_do = { factor = 24 }
 		completion_reward = {
-			lfr_spr_spawn_tigre_iberico_variant = yes
+			country_event = { id = spr_lfr.6 days = 1 }
+			custom_effect_tooltip = spr_lfr_6_event_tt
+			add_political_power = 40
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_pp = 0.06 tooltip = political_power_factor_tt }
 		}
 	}
+
+	focus = {
+		id = SPR_ebro_counteroffensive
+		icon = GFX_spr_focus_ebro
+		x = 10
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_corpo_truppe_volontarie
+			focus = SPR_northern_industrial_campaign
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = SPR_unlock_cuartel_op_5_tt
+			army_experience = 30
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org_regain = 0.06 tooltip = army_org_regain_tt }
+			add_to_variable = { spr_army_river = -0.06 tooltip = spr_lfr_river_crossing_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_march_on_madrid
+		icon = GFX_spr_focus_madrid
+		x = 14
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_northern_industrial_campaign
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = SPR_unlock_cuartel_op_6_tt
+			add_war_support = 0.05
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_attack = 0.05 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_sipm_military_intelligence
+		icon = GFX_spr_focus_sipm
+		x = 3
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_aragon_breakthrough
+			focus = SPR_decree_of_unification
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = SPR_unlock_ungria_advisor_tt
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_res_dmg = -0.15 tooltip = resistance_damage_to_garrison_tt }
+			add_to_variable = { spr_pol_compliance = 0.04 tooltip = spr_lfr_compliance_gain_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_recon = 0.08 tooltip = recon_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_triumph_of_the_crusade
+		icon = GFX_spr_focus_triumph
+		x = 7
+		y = 4
+		cost = 14
+		prerequisite = {
+			focus = SPR_decree_of_unification
+		}
+		available = {
+			spr_civil_war_won = yes
+		}
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			remove_ideas = spr_lfr_civil_war_mobilization_idea
+			add_research_slot = 1
+			add_political_power = 45
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_compliance = 0.06 tooltip = spr_lfr_compliance_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_martyrs_of_the_crusade
+		icon = GFX_spr_focus_martyrs
+		x = 11
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_ebro_counteroffensive
+			focus = SPR_march_on_madrid
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_stability = 0.04
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_recruitable_pop = 0.01 tooltip = conscription_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_phalanx_ascendant
+		icon = GFX_spr_focus_falange
+		x = 2
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_triumph_of_the_crusade
+		}
+		mutually_exclusive = {
+			focus = SPR_caudillo_of_spain
+			focus = SPR_traditionalist_communion
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = spr_lfr.9 days = 1 }
+			custom_effect_tooltip = spr_lfr_9_event_tt
+			swap_ruler_traits = { remove = spr_generalissimo_trait add = spr_supreme_falange_caudillo_trait }
+			add_to_variable = { spr_pillar_falange = 25 }
+			clamp_variable = { var = spr_pillar_falange min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { spr_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_caudillo_of_spain
+		icon = GFX_spr_focus_caudillo
+		x = 7
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_triumph_of_the_crusade
+		}
+		mutually_exclusive = {
+			focus = SPR_phalanx_ascendant
+			focus = SPR_traditionalist_communion
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = spr_lfr.8 days = 1 }
+			custom_effect_tooltip = spr_lfr_8_event_tt
+			swap_ruler_traits = { remove = spr_generalissimo_trait add = spr_caudillo_of_spain_trait }
+			add_political_power = 45
+			add_to_variable = { spr_pillar_ejercito = 15 }
+			add_to_variable = { spr_pillar_falange = 10 }
+			clamp_variable = { var = spr_pillar_ejercito min = 0 max = 100 }
+			clamp_variable = { var = spr_pillar_falange min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_cp = 0.10 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_traditionalist_communion
+		icon = GFX_spr_focus_carlist
+		x = 12
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_triumph_of_the_crusade
+		}
+		mutually_exclusive = {
+			focus = SPR_phalanx_ascendant
+			focus = SPR_caudillo_of_spain
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = spr_lfr.10 days = 1 }
+			custom_effect_tooltip = spr_lfr_10_event_tt
+			swap_ruler_traits = { remove = spr_generalissimo_trait add = spr_regent_of_the_kingdom_trait }
+			add_to_variable = { spr_pillar_requetes = 25 }
+			clamp_variable = { var = spr_pillar_requetes min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { spr_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_twenty_six_points
+		icon = GFX_spr_focus_syndicates
+		x = 0
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_phalanx_ascendant
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = spr_lfr_syndicalist_charter_idea
+			spr_lfr_bop_shift_falange_medium = yes
+		}
+	}
+
+	focus = {
+		id = SPR_secciones_de_asalto
+		icon = GFX_spr_focus_manpower
+		x = 3
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_phalanx_ascendant
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_manpower = 80000
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_recruitable_pop = 0.015 tooltip = conscription_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_training = -0.12 tooltip = spr_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_cortes_espanolas
+		icon = GFX_spr_focus_cortes
+		x = 6
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_caudillo_of_spain
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_political_power = 40
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_pp = 0.08 tooltip = political_power_factor_tt }
+			add_to_variable = { spr_pol_compliance = 0.05 tooltip = spr_lfr_compliance_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_law_of_succession
+		icon = GFX_spr_focus_caudillo
+		x = 9
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_caudillo_of_spain
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_cp = 0.10 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { spr_pol_war_support = 0.05 tooltip = war_support_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_restoration_of_fueros
+		icon = GFX_spr_focus_requetes
+		x = 11
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_traditionalist_communion
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_ideas = spr_lfr_carlist_fueros_idea
+			spr_lfr_bop_shift_ejercito_medium = yes
+		}
+	}
+
+	focus = {
+		id = SPR_catholic_concordat
+		icon = GFX_spr_focus_church
+		x = 14
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_traditionalist_communion
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_stability = 0.06
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { spr_pol_compliance = 0.06 tooltip = spr_lfr_compliance_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_vertical_syndicates
+		icon = GFX_spr_focus_syndicates
+		x = 1
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_twenty_six_points
+			focus = SPR_secciones_de_asalto
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { spr_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_national_propaganda_ministry
+		icon = GFX_spr_focus_propaganda
+		x = 4
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_secciones_de_asalto
+			focus = SPR_cortes_espanolas
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 35
+			add_war_support = 0.05
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_pp_gain = 0.15 tooltip = political_power_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_fuero_del_trabajo
+		icon = GFX_spr_focus_eco_recovery
+		x = 7
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_cortes_espanolas
+			focus = SPR_law_of_succession
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { spr_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_traditional_military_orders
+		icon = GFX_spr_focus_staff
+		x = 10
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_law_of_succession
+			focus = SPR_restoration_of_fueros
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_morale = 0.06 tooltip = army_morale_factor_tt }
+			add_to_variable = { spr_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_requete_tercios_permanentes
+		icon = GFX_spr_focus_mountain
+		x = 13
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_restoration_of_fueros
+			focus = SPR_catholic_concordat
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_inf_defence = 0.08 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { spr_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_conscription = 0.08 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_syndicalist_war_mobilization
+		icon = GFX_spr_focus_mil_factory
+		x = 2
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_vertical_syndicates
+			focus = SPR_national_propaganda_ministry
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_mil_speed = 0.08 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_conscription = 0.08 tooltip = conscription_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_council_of_the_realm
+		icon = GFX_spr_focus_cortes
+		x = 6
+		y = 8
+		cost = 21
+		prerequisite = {
+			focus = SPR_national_propaganda_ministry
+			focus = SPR_fuero_del_trabajo
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_cp = 0.10 tooltip = command_power_gain_mult_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_csic_scientific_council
+		icon = GFX_spr_focus_research
+		x = 10
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_fuero_del_trabajo
+			focus = SPR_traditional_military_orders
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = SPR_csic_scientific_council bonus = 1.0 uses = 2 category = electronics }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_research = 0.05 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_sacred_defense_of_spain
+		icon = GFX_spr_focus_defense
+		x = 14
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_traditional_military_orders
+			focus = SPR_requete_tercios_permanentes
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { spr_army_dig_in = 0.08 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_total_state_direction
+		icon = GFX_spr_focus_falange
+		x = 3
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_syndicalist_war_mobilization
+			focus = SPR_council_of_the_realm
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { spr_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_el_nuevo_estado_consolidated
+		icon = GFX_spr_focus_junta
+		x = 7
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_council_of_the_realm
+			focus = SPR_csic_scientific_council
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_political_power = 45
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_pp = 0.08 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_hispanidad_cultural_institute
+		icon = GFX_spr_focus_diplomacy
+		x = 11
+		y = 9
+		cost = 21
+		prerequisite = {
+			focus = SPR_csic_scientific_council
+			focus = SPR_sacred_defense_of_spain
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_research = 0.04 tooltip = research_speed_factor_tt }
+			add_to_variable = { spr_pol_compliance = 0.06 tooltip = spr_lfr_compliance_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_junta_energia_nuclear_focus
+		icon = GFX_spr_focus_nuclear
+		x = 5
+		y = 10
+		cost = 28
+		prerequisite = {
+			focus = SPR_total_state_direction
+			focus = SPR_el_nuevo_estado_consolidated
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			country_event = { id = spr_lfr.24 days = 1 }
+			custom_effect_tooltip = spr_lfr_24_event_tt
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1.0 }
+			if = {
+				limit = { controls_state = 364 }
+				364 = { construct_building_in_random_province = { nuclear_facility = 1 } }
+			}
+			else = {
+				362 = { construct_building_in_random_province = { nuclear_facility = 1 } }
+			}
+			custom_effect_tooltip = SPR_unlock_nuclear_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_una_grande_y_libre
+		icon = GFX_spr_focus_madrid
+		x = 9
+		y = 10
+		cost = 28
+		prerequisite = {
+			focus = SPR_el_nuevo_estado_consolidated
+			focus = SPR_hispanidad_cultural_institute
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_war_support = 0.06 tooltip = war_support_factor_tt }
+			add_to_variable = { spr_pol_recruitable_pop = 0.015 tooltip = conscription_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_imperial_destiny_of_spain
+		icon = GFX_spr_focus_triumph
+		x = 7
+		y = 11
+		cost = 35
+		prerequisite = {
+			focus = SPR_junta_energia_nuclear_focus
+		}
+		prerequisite = {
+			focus = SPR_una_grande_y_libre
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.06
+			add_war_support = 0.06
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_cp = 0.15 tooltip = command_power_gain_mult_tt }
+			add_to_variable = { spr_pol_research = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { spr_pol_pp = 0.08 tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_war_economy_burgos_treasury
+		icon = GFX_spr_focus_gold
+		x = 23
+		y = 0
+		cost = 14
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 362 }
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_buildings_speed = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { spr_eco_mil_speed = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_galician_wolfram_extraction
+		icon = GFX_spr_focus_tungsten
+		x = 19
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_war_economy_burgos_treasury
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_resource = { type = tungsten amount = 32 state = 365 }
+			add_resource = { type = tungsten amount = 24 state = 358 }
+			add_to_variable = { spr_wolfram_reserve = 20 }
+			clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
+			if = {
+				limit = { controls_state = 365 }
+				365 = {
+					add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_national_reconstruction_plan
+		icon = GFX_spr_focus_eco_recovery
+		x = 23
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_war_economy_burgos_treasury
+		}
+		ai_will_do = { factor = 24 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = spr_lfr_postwar_scars_idea }
+				swap_ideas = { remove_idea = spr_lfr_postwar_scars_idea add_idea = spr_lfr_postwar_recovery_idea }
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_repair = 0.20 tooltip = industry_repair_factor_tt }
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { spr_eco_civ_speed = 0.06 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_seize_northern_foundries
+		icon = GFX_spr_focus_mil_factory
+		x = 27
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_war_economy_burgos_treasury
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 255 }
+				255 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_eff_cap = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_wolfram_mining_boom
+		icon = GFX_spr_focus_tungsten
+		x = 17
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_galician_wolfram_extraction
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = spr_lfr.12 days = 1 }
+			custom_effect_tooltip = spr_lfr_12_event_tt
+			add_ideas = spr_lfr_wolfram_export_boom_idea
+			add_resource = { type = tungsten amount = 28 state = 452 }
+			add_resource = { type = tungsten amount = 20 state = 22 }
+		}
+	}
+
+	focus = {
+		id = SPR_duero_ebro_hydroelectric
+		icon = GFX_spr_focus_hydro
+		x = 21
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_galician_wolfram_extraction
+			focus = SPR_national_reconstruction_plan
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 362 }
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_altos_hornos_vizcaya
+		icon = GFX_spr_focus_steel
+		x = 25
+		y = 2
+		cost = 28
+		prerequisite = {
+			focus = SPR_national_reconstruction_plan
+			focus = SPR_seize_northern_foundries
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 450 }
+				450 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 28 state = 450 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_steel_speed = 0.12 tooltip = production_speed_steel_refinery_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_asturias_mining_complex
+		icon = GFX_spr_focus_steel
+		x = 29
+		y = 2
+		cost = 28
+		prerequisite = {
+			focus = SPR_seize_northern_foundries
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 359 }
+				359 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				361 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 24 state = 359 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_resources = 0.08 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_rif_iron_mines
+		icon = GFX_spr_focus_morocco
+		x = 16
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_wolfram_mining_boom
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 51 }
+				51 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 30 state = 51 }
+		}
+	}
+
+	focus = {
+		id = SPR_instituto_nacional_industria
+		icon = GFX_spr_focus_industry
+		x = 20
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_duero_ebro_hydroelectric
+			focus = SPR_wolfram_mining_boom
+		}
+		mutually_exclusive = {
+			focus = SPR_wolfram_industrial_exchange
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = spr_lfr.11 days = 1 }
+			custom_effect_tooltip = spr_lfr_11_event_tt
+			custom_effect_tooltip = SPR_unlock_suanzes_ini_tt
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_civ_speed = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { spr_eco_synth_speed = 0.15 tooltip = production_speed_synthetic_refinery_factor_tt }
+			add_to_variable = { spr_eco_resources = 0.10 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_wolfram_industrial_exchange
+		icon = GFX_spr_focus_gold
+		x = 26
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_altos_hornos_vizcaya
+			focus = SPR_duero_ebro_hydroelectric
+		}
+		mutually_exclusive = {
+			focus = SPR_instituto_nacional_industria
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_tech_bonus = { name = SPR_wolfram_industrial_exchange bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_mil_speed = 0.10 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { spr_eco_research = 0.04 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_sagunto_steelworks
+		icon = GFX_spr_focus_steel
+		x = 30
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_asturias_mining_complex
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 8 }
+				8 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				255 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 22 state = 8 }
+		}
+	}
+
+	focus = {
+		id = SPR_campsa_synthetic_fuels
+		icon = GFX_spr_focus_synth
+		x = 18
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_rif_iron_mines
+			focus = SPR_instituto_nacional_industria
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 515 }
+				515 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				361 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			add_fuel = 35000
+			add_tech_bonus = { name = SPR_campsa_synthetic_fuels bonus = 1.0 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SPR_renfe_national_railways
+		icon = GFX_spr_focus_railway
+		x = 22
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_instituto_nacional_industria
+			focus = SPR_wolfram_industrial_exchange
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 60 producer = SPR }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_rail_speed = 0.20 tooltip = production_speed_rail_way_factor_tt }
+			add_to_variable = { spr_eco_supply_node_speed = 0.15 tooltip = production_speed_supply_node_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_german_machine_tool_imports
+		icon = GFX_spr_focus_mil_factory
+		x = 26
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_wolfram_industrial_exchange
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 451 }
+				451 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { spr_eco_eff_gain = 0.08 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_barcelona_textiles_machinery
+		icon = GFX_spr_focus_industry
+		x = 30
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_sagunto_steelworks
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				358 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_endesa_power_grid
+		icon = GFX_spr_focus_hydro
+		x = 17
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_campsa_synthetic_fuels
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 361 }
+				361 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_catalan_industrial_integration
+		icon = GFX_spr_focus_mil_factory
+		x = 21
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_campsa_synthetic_fuels
+			focus = SPR_renfe_national_railways
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_eff_start = 0.08 tooltip = production_factory_start_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_axis_gold_clearing_house
+		icon = GFX_spr_focus_gold
+		x = 25
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_renfe_national_railways
+			focus = SPR_german_machine_tool_imports
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_ideas = spr_lfr_axis_gold_trade_idea
+			add_to_variable = { spr_wolfram_reserve = 30 }
+			clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_andalusian_agricultural_reform
+		icon = GFX_spr_focus_eco_recovery
+		x = 29
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_german_machine_tool_imports
+			focus = SPR_barcelona_textiles_machinery
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 30 }
+				30 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				514 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_manpower = 45000
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_consumer = -0.03 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_trubia_arsenal_expansion
+		icon = GFX_spr_focus_artillery
+		x = 18
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_endesa_power_grid
+			focus = SPR_catalan_industrial_integration
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 359 }
+				359 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 359 }
+				359 = { construct_building_in_random_province = { land_facility = 1 } }
+			}
+			else = {
+				362 = { construct_building_in_random_province = { land_facility = 1 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_madrid_industrial_belt
+		icon = GFX_spr_focus_industry
+		x = 22
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_catalan_industrial_integration
+			focus = SPR_axis_gold_clearing_house
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			remove_ideas = spr_lfr_postwar_scars_idea
+			remove_ideas = spr_lfr_postwar_recovery_idea
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_sevilla_pyrotechnics_ordnance
+		icon = GFX_spr_focus_mil_factory
+		x = 26
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_axis_gold_clearing_house
+			focus = SPR_andalusian_agricultural_reform
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 30 }
+				30 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				451 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			mio:spr_esperanza_artillery_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_equip_conv = 0.15 tooltip = equipment_conversion_speed_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_galician_industrial_corridor
+		icon = GFX_spr_focus_infra
+		x = 30
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_andalusian_agricultural_reform
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 358 }
+				358 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 514 }
+				514 = {
+					add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				451 = {
+					add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_synthetic_rubber_calvo_sotelo
+		icon = GFX_spr_focus_rubber
+		x = 16
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_trubia_arsenal_expansion
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 513 }
+				513 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = rubber amount = 24 state = 513 }
+		}
+	}
+
+	focus = {
+		id = SPR_autarkic_steel_self_sufficiency
+		icon = GFX_spr_focus_steel
+		x = 20
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_trubia_arsenal_expansion
+			focus = SPR_madrid_industrial_belt
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_resource = { type = steel amount = 30 state = 450 }
+			add_resource = { type = steel amount = 24 state = 359 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_steel_speed = 0.15 tooltip = production_speed_steel_refinery_factor_tt }
+			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_dispersed_meseta_armaments
+		icon = GFX_spr_focus_mil_factory
+		x = 24
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_madrid_industrial_belt
+			focus = SPR_sevilla_pyrotechnics_ordnance
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 452 }
+				452 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				451 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_line_change = 0.12 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { spr_eco_aa_speed = 0.15 tooltip = production_speed_anti_air_building_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_hispanic_heavy_engineering
+		icon = GFX_spr_focus_industry
+		x = 28
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_sevilla_pyrotechnics_ordnance
+			focus = SPR_galician_industrial_corridor
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 450 }
+				450 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_district level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SPR_hispanic_heavy_engineering bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = SPR_seat_enasa_vehicle_plants
+		icon = GFX_spr_focus_motorized
+		x = 19
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_synthetic_rubber_calvo_sotelo
+			focus = SPR_autarkic_steel_self_sufficiency
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			mio:spr_hispano_suiza_motor_organization = { add_mio_funds = 500 }
+			add_tech_bonus = { name = SPR_seat_enasa_vehicle_plants bonus = 1.0 uses = 1 category = motorized_equipment category = cat_mechanized_equipment }
+		}
+	}
+
+	focus = {
+		id = SPR_spanish_industrial_miracle
+		icon = GFX_spr_focus_triumph
+		x = 23
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_autarkic_steel_self_sufficiency
+			focus = SPR_dispersed_meseta_armaments
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			country_event = { id = spr_lfr.19 days = 1 }
+			custom_effect_tooltip = spr_lfr_19_event_tt
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.06 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { spr_eco_buildings_speed = 0.08 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { spr_eco_consumer = -0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { spr_eco_eff_cap = 0.06 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_total_war_armaments_decree
+		icon = GFX_spr_focus_mil_factory
+		x = 27
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_dispersed_meseta_armaments
+			focus = SPR_hispanic_heavy_engineering
+		}
+		available = {
+			OR = {
+			has_war = yes
+			date > 1940.1.1
+		}
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_mil_speed = 0.12 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { spr_eco_conversion = -0.30 tooltip = conversion_cost_civ_to_mil_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_iberic_hydro_steel_network
+		icon = GFX_spr_focus_hydro
+		x = 21
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_seat_enasa_vehicle_plants
+			focus = SPR_spanish_industrial_miracle
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 255 }
+				255 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = energy_infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_resources = 0.12 tooltip = local_resources_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_polytechnic_engineering_schools
+		icon = GFX_spr_focus_research
+		x = 25
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_spanish_industrial_miracle
+			focus = SPR_total_war_armaments_decree
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_polytechnic_engineering_schools bonus = 1.0 uses = 2 category = industry category = electronics }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_research = 0.06 tooltip = research_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_arsenal_of_the_mediterranean
+		icon = GFX_spr_focus_syndicates
+		x = 23
+		y = 10
+		cost = 35
+		prerequisite = {
+			focus = SPR_iberic_hydro_steel_network
+		}
+		prerequisite = {
+			focus = SPR_polytechnic_engineering_schools
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { spr_eco_eff_cap = 0.08 tooltip = production_factory_max_efficiency_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_ejercito_nacional_reorganization
+		icon = GFX_spr_focus_army
+		x = 39
+		y = 0
+		cost = 14
+		ai_will_do = { factor = 24 }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 20
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { spr_army_xp = 0.08 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tercios_de_la_legion
+		icon = GFX_spr_focus_special_forces
+		x = 33
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_nacional_reorganization
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_tercios_de_la_legion bonus = 1.0 uses = 1 category = infantry_weapons }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_sf_cap = 0.10 tooltip = special_forces_cap_tt }
+			add_to_variable = { spr_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { spr_army_morale = 0.05 tooltip = army_morale_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_eibar_oviedo_small_arms
+		icon = GFX_spr_focus_rifles
+		x = 37
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_nacional_reorganization
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 2500 producer = SPR }
+			add_tech_bonus = { name = SPR_eibar_oviedo_small_arms bonus = 1.0 uses = 2 category = infantry_weapons }
+			mio:spr_star_echeverria_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_field_artillery_modernization
+		icon = GFX_spr_focus_artillery
+		x = 41
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_nacional_reorganization
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = SPR }
+			add_tech_bonus = { name = SPR_field_artillery_modernization bonus = 1.0 uses = 2 category = artillery }
+			mio:spr_esperanza_artillery_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_general_staff_academy_zaragoza
+		icon = GFX_spr_focus_staff
+		x = 45
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_nacional_reorganization
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_planning = 0.10 tooltip = planning_speed_tt }
+			add_to_variable = { spr_army_max_planning = 0.06 tooltip = spr_lfr_max_planning_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_regulares_marroquies
+		icon = GFX_spr_focus_morocco
+		x = 32
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_tercios_de_la_legion
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_hot_acclim = 0.20 tooltip = acclimatization_hot_climate_gain_factor_tt }
+			add_to_variable = { spr_army_speed = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { spr_army_heat = -0.12 tooltip = heat_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_mountain_requete_corps
+		icon = GFX_spr_focus_mountain
+		x = 35
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_tercios_de_la_legion
+			focus = SPR_eibar_oviedo_small_arms
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_mountain_requete_corps bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { spr_army_inf_defence = 0.05 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_infantry_firepower_reforms
+		icon = GFX_spr_focus_rifles
+		x = 39
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_eibar_oviedo_small_arms
+			focus = SPR_field_artillery_modernization
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { spr_army_inf_defence = 0.04 tooltip = army_infantry_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_flak_88_anti_tank_batteries
+		icon = GFX_spr_focus_at
+		x = 43
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_field_artillery_modernization
+			focus = SPR_general_staff_academy_zaragoza
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_flak_88_anti_tank_batteries bonus = 1.0 uses = 2 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_0_equipment amount = 140 producer = SPR }
+		}
+	}
+
+	focus = {
+		id = SPR_signal_logistics_corps
+		icon = GFX_spr_focus_staff
+		x = 46
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_general_staff_academy_zaragoza
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_signal_logistics_corps bonus = 1.0 uses = 2 category = support_tech }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { spr_army_coordination = 0.05 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tercio_assault_doctrine
+		icon = GFX_spr_focus_special_forces
+		x = 34
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_regulares_marroquies
+			focus = SPR_mountain_requete_corps
+		}
+		mutually_exclusive = {
+			focus = SPR_iberian_armored_spearhead
+			focus = SPR_firepower_fortress_doctrine
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_sf_cap = 0.15 tooltip = special_forces_cap_tt }
+			add_to_variable = { spr_army_sf_attack = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { spr_army_speed = 0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_armored_spearhead
+		icon = GFX_spr_focus_aragon
+		x = 39
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_infantry_firepower_reforms
+		}
+		mutually_exclusive = {
+			focus = SPR_tercio_assault_doctrine
+			focus = SPR_firepower_fortress_doctrine
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { spr_army_armor_speed = 0.08 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { spr_army_org_loss_move = -0.10 tooltip = org_loss_when_moving_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_firepower_fortress_doctrine
+		icon = GFX_spr_focus_artillery
+		x = 44
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_flak_88_anti_tank_batteries
+			focus = SPR_signal_logistics_corps
+		}
+		mutually_exclusive = {
+			focus = SPR_tercio_assault_doctrine
+			focus = SPR_iberian_armored_spearhead
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 30
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.10 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_defence = 0.08 tooltip = army_defence_factor_tt }
+			add_to_variable = { spr_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_urban_assault_banderas
+		icon = GFX_spr_focus_crusade
+		x = 32
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_tercio_assault_doctrine
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_airborne_cazadores_paracaidistas
+		icon = GFX_spr_focus_airlift
+		x = 35
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_tercio_assault_doctrine
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = transport_plane_equipment amount = 25 producer = SPR }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_sf_cap = 0.08 tooltip = special_forces_cap_tt }
+			add_to_variable = { spr_army_sf_attack = 0.06 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_hispano_suiza_motorization
+		icon = GFX_spr_focus_motorized
+		x = 38
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_iberian_armored_spearhead
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 350 producer = SPR }
+			add_tech_bonus = { name = SPR_hispano_suiza_motorization bonus = 1.0 uses = 2 category = motorized_equipment category = cat_mechanized_equipment }
+			mio:spr_hispano_suiza_motor_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_mechanized_caballeria
+		icon = GFX_spr_focus_tank_light
+		x = 40
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_iberian_armored_spearhead
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_mechanized_caballeria bonus = 1.0 uses = 2 category = cat_mechanized_equipment category = armored_car }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_speed = 0.06 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_esperanza_rocket_artillery
+		icon = GFX_spr_focus_rockets
+		x = 43
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_firepower_fortress_doctrine
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_esperanza_rocket_artillery bonus = 1.25 uses = 2 category = artillery }
+			add_breakthrough_progress = { specialization = specialization_land value = 0.75 }
+			mio:spr_esperanza_artillery_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = SPR_unlock_rockets_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_heavy_siege_artillery_corps
+		icon = GFX_spr_focus_artillery
+		x = 46
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_firepower_fortress_doctrine
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_heavy_siege_artillery_corps bonus = 1.0 uses = 2 category = artillery }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_art_defence = 0.06 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_commando_infiltration_schools
+		icon = GFX_spr_focus_special_forces
+		x = 33
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_urban_assault_banderas
+			focus = SPR_airborne_cazadores_paracaidistas
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_recon = 0.08 tooltip = recon_factor_tt }
+			add_to_variable = { spr_army_sf_defence = 0.08 tooltip = special_forces_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_combined_arms_staff_college
+		icon = GFX_spr_focus_staff
+		x = 37
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_airborne_cazadores_paracaidistas
+			focus = SPR_hispano_suiza_motorization
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+			add_to_variable = { spr_army_planning = 0.10 tooltip = planning_speed_tt }
+			add_to_variable = { spr_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_anti_tank_tank_destroyers
+		icon = GFX_spr_focus_at
+		x = 41
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_mechanized_caballeria
+			focus = SPR_esperanza_rocket_artillery
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_anti_tank_tank_destroyers bonus = 1.0 uses = 2 category = cat_anti_tank }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_pyrenees_mountain_fortifications
+		icon = GFX_spr_focus_fort
+		x = 45
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_esperanza_rocket_artillery
+			focus = SPR_heavy_siege_artillery_corps
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_dig_in_speed = 0.12 tooltip = dig_in_speed_factor_tt }
+			add_to_variable = { spr_army_core_defence = 0.05 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_assault_engineer_battalions
+		icon = GFX_spr_focus_fort
+		x = 32
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_commando_infiltration_schools
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_assault_engineer_battalions bonus = 1.0 uses = 1 category = support_tech }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_river = -0.08 tooltip = spr_lfr_river_crossing_tt }
+			add_to_variable = { spr_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_cetme_automatic_weapons
+		icon = GFX_spr_focus_rifles
+		x = 35
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_commando_infiltration_schools
+			focus = SPR_combined_arms_staff_college
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_cetme_automatic_weapons bonus = 1.25 ahead_reduction = 1.0 uses = 1 category = infantry_weapons }
+			mio:spr_star_echeverria_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_inf_attack = 0.06 tooltip = army_infantry_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_veteran_nco_corps
+		icon = GFX_spr_focus_army
+		x = 39
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_combined_arms_staff_college
+			focus = SPR_anti_tank_tank_destroyers
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { spr_army_org_regain = 0.08 tooltip = army_org_regain_tt }
+			add_to_variable = { spr_army_vet_losses = -0.12 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_heavy_mortar_howitzer_groups
+		icon = GFX_spr_focus_artillery
+		x = 43
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_anti_tank_tank_destroyers
+			focus = SPR_pyrenees_mountain_fortifications
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.06 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_art_defence = 0.05 tooltip = army_artillery_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_field_hospital_sanidad
+		icon = GFX_spr_focus_eco_recovery
+		x = 46
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_pyrenees_mountain_fortifications
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_vet_losses = -0.15 tooltip = experience_loss_factor_tt }
+			add_to_variable = { spr_army_reinforce = 0.03 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { spr_army_supply = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_african_desert_warfare_corps
+		icon = GFX_spr_focus_morocco
+		x = 33
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_assault_engineer_battalions
+			focus = SPR_cetme_automatic_weapons
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_heat = -0.15 tooltip = heat_attrition_factor_tt }
+			add_to_variable = { spr_army_hot_acclim = 0.25 tooltip = acclimatization_hot_climate_gain_factor_tt }
+			add_to_variable = { spr_army_out_of_supply = -0.10 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_winter_warfare_blue_lessons
+		icon = GFX_spr_focus_winter
+		x = 37
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_cetme_automatic_weapons
+			focus = SPR_veteran_nco_corps
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_winter = -0.18 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { spr_army_cold_acclim = 0.25 tooltip = acclimatization_cold_climate_gain_factor_tt }
+			add_to_variable = { spr_army_org = 0.04 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_mechanized_logistics_trains
+		icon = GFX_spr_focus_motorized
+		x = 41
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_veteran_nco_corps
+			focus = SPR_heavy_mortar_howitzer_groups
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 250 producer = SPR }
+			add_equipment_to_stockpile = { type = train_1_equipment amount = 40 producer = SPR }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { spr_army_speed = 0.05 tooltip = army_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_anti_air_umbrella_batteries
+		icon = GFX_spr_focus_radar
+		x = 45
+		y = 7
+		cost = 21
+		prerequisite = {
+			focus = SPR_heavy_mortar_howitzer_groups
+			focus = SPR_field_hospital_sanidad
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_air_1_equipment amount = 160 producer = SPR }
+			add_tech_bonus = { name = SPR_anti_air_umbrella_batteries bonus = 1.0 uses = 1 category = artillery }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_elite_legion_shock_corps
+		icon = GFX_spr_focus_special_forces
+		x = 35
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_african_desert_warfare_corps
+			focus = SPR_winter_warfare_blue_lessons
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { has_template = "Tercio de la Legión" }
+				capital_scope = {
+					create_unit = { division = "name = \"III Tercio 'Don Juan de Austria'\" division_template = \"Tercio de la Legión\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = SPR }
+					create_unit = { division = "name = \"IV Tercio 'Alejandro Farnesio'\" division_template = \"Tercio de la Legión\" start_experience_factor = 0.60 start_equipment_factor = 1.0" owner = SPR }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_sf_attack = 0.08 tooltip = special_forces_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_modern_spanish_infantry_army
+		icon = GFX_spr_focus_army
+		x = 39
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_winter_warfare_blue_lessons
+			focus = SPR_mechanized_logistics_trains
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { spr_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { spr_army_defence = 0.05 tooltip = army_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_integrated_fire_control_radar
+		icon = GFX_spr_focus_radar
+		x = 43
+		y = 8
+		cost = 28
+		prerequisite = {
+			focus = SPR_mechanized_logistics_trains
+			focus = SPR_anti_air_umbrella_batteries
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_integrated_fire_control_radar bonus = 1.0 uses = 1 category = electronics }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_coordination = 0.06 tooltip = coordination_bonus_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_expeditionary_corps_readiness
+		icon = GFX_spr_focus_staff
+		x = 37
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_elite_legion_shock_corps
+			focus = SPR_modern_spanish_infantry_army
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { spr_army_speed = 0.06 tooltip = army_speed_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_permanent_mobilization_reserves
+		icon = GFX_spr_focus_manpower
+		x = 41
+		y = 9
+		cost = 28
+		prerequisite = {
+			focus = SPR_modern_spanish_infantry_army
+			focus = SPR_integrated_fire_control_radar
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_recruitable_pop = 0.015 tooltip = conscription_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_training = -0.15 tooltip = spr_lfr_training_time_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_el_ejercito_invencible
+		icon = GFX_spr_focus_crusade
+		x = 39
+		y = 10
+		cost = 35
+		prerequisite = {
+			focus = SPR_expeditionary_corps_readiness
+		}
+		prerequisite = {
+			focus = SPR_permanent_mobilization_reserves
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { spr_army_defence = 0.06 tooltip = army_defence_factor_tt }
+			add_to_variable = { spr_army_org = 0.06 tooltip = army_org_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_brigada_blindada_espanola
+		icon = GFX_spr_focus_tank_light
+		x = 51
+		y = 0
+		cost = 14
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			army_experience = 25
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 350 }
+			add_tech_bonus = { name = SPR_brigada_blindada_espanola bonus = 1.0 uses = 1 category = cat_light_armor }
+		}
+	}
+
+	focus = {
+		id = SPR_ejercito_del_aire
+		icon = GFX_spr_focus_air_force
+		x = 57
+		y = 0
+		cost = 14
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			air_experience = 25
+			if = {
+				limit = { controls_state = 364 }
+				364 = { construct_building_in_random_province = { air_facility = 1 } }
+			}
+			else = {
+				362 = { construct_building_in_random_province = { air_facility = 1 } }
+			}
+			add_breakthrough_progress = { specialization = specialization_air value = 0.75 }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_xp = 0.10 tooltip = experience_gain_air_factor_tt }
+			add_to_variable = { spr_air_accidents = -0.12 tooltip = air_accidents_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_panzer_ii_field_lessons
+		icon = GFX_spr_focus_tank_light
+		x = 49
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_brigada_blindada_espanola
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_panzer_ii_field_lessons bonus = 1.25 uses = 1 technology = spr_light_tank_panzer_2_chassis_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_speed = 0.05 tooltip = army_armor_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_verdeja_light_prototype
+		icon = GFX_spr_focus_tank_medium
+		x = 52
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_brigada_blindada_espanola
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			spr_spawn_verdeja_1_variant_effect = yes
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_garcia_morato_fighter_school
+		icon = GFX_spr_focus_fighter
+		x = 55
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_del_aire
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_garcia_morato_fighter_school bonus = 1.0 uses = 2 category = light_fighter }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_sup = 0.08 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { spr_air_agility = 0.06 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_condor_cas_tactics
+		icon = GFX_spr_focus_cas
+		x = 58
+		y = 1
+		cost = 21
+		prerequisite = {
+			focus = SPR_ejercito_del_aire
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_condor_cas_tactics bonus = 1.0 uses = 2 category = cas_bomber }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_cas = 0.10 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { spr_air_ground = 0.08 tooltip = ground_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_trubia_tank_proving_grounds
+		icon = GFX_spr_focus_tank_light
+		x = 48
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_panzer_ii_field_lessons
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_breakthrough_progress = { specialization = specialization_land value = 1.0 }
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 450 }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_verdeja_medium_tank_program
+		icon = GFX_spr_focus_tank_medium
+		x = 51
+		y = 2
+		cost = 28
+		prerequisite = {
+			focus = SPR_panzer_ii_field_lessons
+			focus = SPR_verdeja_light_prototype
+		}
+		ai_will_do = { factor = 24 }
+		completion_reward = {
+			country_event = { id = spr_lfr.13 days = 1 }
+			custom_effect_tooltip = spr_lfr_13_event_tt
+			spr_spawn_verdeja_2_variant_effect = yes
+			custom_effect_tooltip = SPR_unlock_verdeja_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_casa_getafe_aircraft_works
+		icon = GFX_spr_focus_fighter
+		x = 55
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_garcia_morato_fighter_school
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			mio:spr_casa_aircraft_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = SPR_unlock_buchon_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_hispano_aviacion_bombers
+		icon = GFX_spr_focus_bomber
+		x = 58
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_condor_cas_tactics
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_hispano_aviacion_bombers bonus = 1.0 uses = 2 category = tactical_bomber }
+			mio:spr_hispano_aviacion_organization = { add_mio_funds = 500 }
+			custom_effect_tooltip = SPR_unlock_pedro_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_verdeja_75mm_gun_refit
+		icon = GFX_spr_focus_tank_medium
+		x = 49
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_verdeja_medium_tank_program
+		}
+		mutually_exclusive = {
+			focus = SPR_verdeja_heavy_welded_refit
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_verdeja_75mm_gun_refit bonus = 1.5 uses = 1 technology = spr_verdeja_turret_refit_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_verdeja_heavy_welded_refit
+		icon = GFX_spr_focus_tank_heavy
+		x = 52
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_verdeja_medium_tank_program
+		}
+		mutually_exclusive = {
+			focus = SPR_verdeja_75mm_gun_refit
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_verdeja_heavy_welded_refit bonus = 1.5 uses = 1 technology = spr_verdeja_armor_refit_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_escuadrilla_azul_volunteers
+		icon = GFX_spr_focus_fighter
+		x = 55
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_casa_getafe_aircraft_works
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = spr_lfr.20 days = 1 }
+			custom_effect_tooltip = spr_lfr_20_event_tt
+			custom_effect_tooltip = SPR_unlock_cuartel_op_10_tt
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_ace = 0.20 tooltip = air_ace_generation_chance_factor_tt }
+			add_to_variable = { spr_air_attack = 0.06 tooltip = air_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_airbase_network
+		icon = GFX_spr_focus_air_doctrine
+		x = 58
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_casa_getafe_aircraft_works
+			focus = SPR_hispano_aviacion_bombers
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 362 }
+				362 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 13 }
+				13 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_mission = 0.08 tooltip = air_mission_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tank_rocket_rails_program
+		icon = GFX_spr_focus_rockets
+		x = 48
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_trubia_tank_proving_grounds
+			focus = SPR_verdeja_75mm_gun_refit
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 400 }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+			add_to_variable = { spr_army_armor_attack = 0.05 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_brunete_armored_division
+		icon = GFX_spr_focus_aragon
+		x = 51
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_verdeja_75mm_gun_refit
+			focus = SPR_verdeja_heavy_welded_refit
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			country_event = { id = spr_lfr.21 days = 1 }
+			custom_effect_tooltip = spr_lfr_21_event_tt
+			spr_spawn_brunete_armored_division = yes
+			custom_effect_tooltip = SPR_unlock_cuartel_op_12_tt
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_ha1112_buchon_production
+		icon = GFX_spr_focus_fighter
+		x = 55
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_escuadrilla_azul_volunteers
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_ha1112_buchon_production bonus = 1.25 ahead_reduction = 1.0 uses = 1 category = light_fighter }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_attack = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { spr_air_agility = 0.06 tooltip = air_agility_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_pedro_tactical_bombardment
+		icon = GFX_spr_focus_bomber
+		x = 58
+		y = 4
+		cost = 28
+		prerequisite = {
+			focus = SPR_iberian_airbase_network
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_pedro_tactical_bombardment bonus = 1.25 uses = 1 category = tactical_bomber }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_ground = 0.10 tooltip = ground_attack_factor_tt }
+			add_to_variable = { spr_air_range = 0.08 tooltip = air_range_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_panther_iberian_license
+		icon = GFX_spr_focus_tank_medium
+		x = 49
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_tank_rocket_rails_program
+			focus = SPR_brunete_armored_division
+		}
+		available = {
+			date > 1940.1.1
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_panther_iberian_license bonus = 1.5 ahead_reduction = 1.0 uses = 1 technology = spr_medium_tank_panzer_5_ausf_a_chassis_technology }
+			spr_spawn_panther_iberia_variant_effect = yes
+		}
+	}
+
+	focus = {
+		id = SPR_tiger_heavy_brigade
+		icon = GFX_spr_focus_tank_heavy
+		x = 53
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_brunete_armored_division
+		}
+		available = {
+			date > 1939.6.1
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			country_event = { id = spr_lfr.14 days = 1 }
+			custom_effect_tooltip = spr_lfr_14_event_tt
+			add_tech_bonus = { name = SPR_tiger_heavy_brigade bonus = 1.5 ahead_reduction = 1.0 uses = 1 technology = spr_heavy_tank_tiger_1_chassis_technology }
+			spr_spawn_tiger_alcazar_variant_effect = yes
+			custom_effect_tooltip = SPR_unlock_tiger_sp_tt
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_air_defense_radar
+		icon = GFX_spr_focus_radar
+		x = 57
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_ha1112_buchon_production
+			focus = SPR_pedro_tactical_bombardment
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				358 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_defence = 0.08 tooltip = air_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tiger_heavy_at_turret_focus
+		icon = GFX_spr_focus_at
+		x = 48
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_tiger_heavy_brigade
+		}
+		mutually_exclusive = {
+			focus = SPR_tiger_iberian_armor_focus
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_tiger_heavy_at_turret_focus bonus = 1.5 uses = 1 technology = spr_tiger_turret_refit_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tiger_iberian_armor_focus
+		icon = GFX_spr_focus_tank_heavy
+		x = 51
+		y = 6
+		cost = 21
+		prerequisite = {
+			focus = SPR_tiger_heavy_brigade
+		}
+		mutually_exclusive = {
+			focus = SPR_tiger_heavy_at_turret_focus
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_tiger_iberian_armor_focus bonus = 1.5 uses = 1 technology = spr_tiger_armor_refit_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.05 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_masters_of_the_iberian_skies
+		icon = GFX_spr_focus_air_force
+		x = 56
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_iberian_air_defense_radar
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_masters_of_the_iberian_skies bonus = 1.25 uses = 1 category = jet_technology category = light_fighter }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_sup = 0.10 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { spr_air_cas = 0.10 tooltip = air_cas_present_factor_tt }
+			add_to_variable = { spr_air_ace = 0.15 tooltip = air_ace_generation_chance_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_panther_ausf_g_modernization
+		icon = GFX_spr_focus_tank_medium
+		x = 49
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_panther_iberian_license
+			focus = SPR_tiger_heavy_at_turret_focus
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_panther_ausf_g_modernization bonus = 1.5 ahead_reduction = 1.0 uses = 1 technology = spr_medium_tank_panzer_5_ausf_g_chassis_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_speed = 0.08 tooltip = army_armor_speed_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_tiger_ii_iberian_colossus
+		icon = GFX_spr_focus_tank_heavy
+		x = 53
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_tiger_heavy_at_turret_focus
+			focus = SPR_tiger_iberian_armor_focus
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_tiger_ii_iberian_colossus bonus = 1.5 ahead_reduction = 1.0 uses = 1 technology = spr_heavy_tank_tiger_2_chassis_technology }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+			add_to_variable = { spr_army_armor_attack = 0.06 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_cuerpo_acorazado_de_espana
+		icon = GFX_spr_focus_aragon
+		x = 51
+		y = 8
+		cost = 35
+		prerequisite = {
+			focus = SPR_panther_ausf_g_modernization
+		}
+		prerequisite = {
+			focus = SPR_tiger_ii_iberian_colossus
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			mio:spr_trubia_verdeja_organization = { add_mio_funds = 600 }
+			mio:spr_seplac_heavy_armor_organization = { add_mio_funds = 600 }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_armor_attack = 0.08 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { spr_army_armor_defence = 0.08 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.08 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_foreign_ministry_realignment
+		icon = GFX_spr_focus_diplomacy
+		x = 65
+		y = 0
+		cost = 14
+		available = {
+			OR = {
+			spr_civil_war_won = yes
+			date > 1938.6.1
+		}
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_political_power = 35
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+		}
+	}
+
+	focus = {
+		id = SPR_hendaye_axis_entry
+		icon = GFX_spr_focus_axis
+		x = 61
+		y = 1
+		cost = 28
+		prerequisite = {
+			focus = SPR_foreign_ministry_realignment
+		}
+		mutually_exclusive = {
+			focus = SPR_armed_neutrality_division_azul
+			focus = SPR_iberian_bastion_doctrine
+		}
+		available = {
+			GER = {
+			exists = yes
+			NOT = { has_war_with = SPR }
+		}
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			country_event = { id = spr_lfr.15 days = 1 }
+			custom_effect_tooltip = spr_lfr_15_event_tt
+			if = {
+				limit = {
+					GER = { is_faction_leader = yes }
+					is_in_faction = no
+				}
+				GER = { add_to_faction = SPR }
+			}
+			add_to_tech_sharing_group = axis_research
+			add_opinion_modifier = { target = GER modifier = spr_lfr_hendaye_pact_op }
+			GER = { add_opinion_modifier = { target = SPR modifier = spr_lfr_hendaye_pact_op } }
+		}
+	}
+
+	focus = {
+		id = SPR_armed_neutrality_division_azul
+		icon = GFX_spr_focus_neutrality
+		x = 65
+		y = 1
+		cost = 28
+		prerequisite = {
+			focus = SPR_foreign_ministry_realignment
+		}
+		mutually_exclusive = {
+			focus = SPR_hendaye_axis_entry
+			focus = SPR_iberian_bastion_doctrine
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			country_event = { id = spr_lfr.22 days = 1 }
+			custom_effect_tooltip = spr_lfr_22_event_tt
+			add_ideas = spr_lfr_armed_neutrality_idea
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_bastion_doctrine
+		icon = GFX_spr_focus_fort
+		x = 69
+		y = 1
+		cost = 28
+		prerequisite = {
+			focus = SPR_foreign_ministry_realignment
+		}
+		mutually_exclusive = {
+			focus = SPR_hendaye_axis_entry
+			focus = SPR_armed_neutrality_division_azul
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			country_event = { id = spr_lfr.23 days = 1 }
+			custom_effect_tooltip = spr_lfr_23_event_tt
+			add_ideas = spr_lfr_iberian_wall_idea
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = SPR_axis_military_staff_exchange
+		icon = GFX_spr_focus_condor
+		x = 60
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_hendaye_axis_entry
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 30
+			air_experience = 25
+			add_tech_bonus = { name = SPR_axis_military_staff_exchange bonus = 1.0 uses = 1 category = armor }
+			add_tech_bonus = { name = SPR_axis_military_staff_exchange bonus = 1.0 uses = 1 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = SPR_la_division_azul
+		icon = GFX_spr_focus_winter
+		x = 63
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_hendaye_axis_entry
+			focus = SPR_armed_neutrality_division_azul
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			country_event = { id = spr_lfr.16 days = 1 }
+			custom_effect_tooltip = spr_lfr_16_event_tt
+			add_ideas = spr_lfr_division_azul_spirit
+			spr_spawn_division_azul_units = yes
+			custom_effect_tooltip = SPR_unlock_cuartel_op_8_tt
+		}
+	}
+
+	focus = {
+		id = SPR_dual_wolfram_diplomacy
+		icon = GFX_spr_focus_tungsten
+		x = 66
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_armed_neutrality_division_azul
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_to_variable = { spr_wolfram_reserve = 35 }
+			clamp_variable = { var = spr_wolfram_reserve min = 0 max = 100 }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_pyrenees_fortress_line
+		icon = GFX_spr_focus_fort
+		x = 70
+		y = 2
+		cost = 21
+		prerequisite = {
+			focus = SPR_iberian_bastion_doctrine
+			focus = SPR_armed_neutrality_division_azul
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = SPR_unlock_cuartel_op_11_tt
+			if = {
+				limit = { controls_state = 360 }
+				360 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 3956 } }
+			}
+			if = {
+				limit = { controls_state = 255 }
+				255 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = 14921 } }
+			}
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_operation_felix_gibraltar
+		icon = GFX_spr_focus_gibraltar
+		x = 60
+		y = 3
+		cost = 28
+		prerequisite = {
+			focus = SPR_axis_military_staff_exchange
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = spr_lfr.17 days = 1 }
+			custom_effect_tooltip = spr_lfr_17_event_tt
+			add_state_claim = 363
+			custom_effect_tooltip = SPR_unlock_felix_raids_tt
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_art_attack = 0.08 tooltip = army_artillery_attack_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_maghreb_protectorate_claims
+		icon = GFX_spr_focus_morocco
+		x = 63
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_axis_military_staff_exchange
+			focus = SPR_la_division_azul
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_state_claim = 545
+			add_state_claim = 57
+			add_state_claim = 554
+			custom_effect_tooltip = SPR_unlock_maghreb_raids_tt
+			if = {
+				limit = { controls_state = 51 }
+				51 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_eastern_front_veterans_cadre
+		icon = GFX_spr_focus_winter
+		x = 66
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_la_division_azul
+			focus = SPR_dual_wolfram_diplomacy
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 40
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_org = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { spr_army_winter = -0.12 tooltip = winter_attrition_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_strait_of_gibraltar_batteries
+		icon = GFX_spr_focus_coastal_fort
+		x = 69
+		y = 3
+		cost = 21
+		prerequisite = {
+			focus = SPR_pyrenees_fortress_line
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 30 }
+				30 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 11406 }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 51 }
+				51 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 15454 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_reclaim_the_rock_of_gibraltar
+		icon = GFX_spr_focus_madrid
+		x = 60
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_operation_felix_gibraltar
+		}
+		available = {
+			controls_state = 363
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_state_core = 363
+			add_political_power = 50
+			add_stability = 0.08
+			add_war_support = 0.08
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+		}
+	}
+
+	focus = {
+		id = SPR_german_italian_armor_missions
+		icon = GFX_spr_focus_tank_medium
+		x = 63
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_operation_felix_gibraltar
+			focus = SPR_maghreb_protectorate_claims
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_german_italian_armor_missions bonus = 1.0 uses = 1 category = armor }
+			add_equipment_to_stockpile = { type = motorised_equipment amount = 200 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_0_equipment amount = 180 producer = ITA }
+			mio:spr_seplac_heavy_armor_organization = { add_mio_funds = 400 }
+		}
+	}
+
+	focus = {
+		id = SPR_iberian_neutrality_shield
+		icon = GFX_spr_focus_neutrality
+		x = 66
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_eastern_front_veterans_cadre
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.06 tooltip = stability_factor_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_buildings_speed = 0.06 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_baleares_galicia_coastal_wall
+		icon = GFX_spr_focus_coastal_fort
+		x = 70
+		y = 4
+		cost = 21
+		prerequisite = {
+			focus = SPR_strait_of_gibraltar_batteries
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 13 }
+				13 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 15241 }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 358 }
+				358 = { add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 14694 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_mediterranean_axis_corridor
+		icon = GFX_spr_focus_infra
+		x = 60
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_reclaim_the_rock_of_gibraltar
+			focus = SPR_german_italian_armor_missions
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 8 }
+				8 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				255 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 13 }
+				13 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_supply = -0.06 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_integrate_spanish_morocco
+		icon = GFX_spr_focus_morocco
+		x = 63
+		y = 5
+		cost = 28
+		prerequisite = {
+			focus = SPR_german_italian_armor_missions
+		}
+		available = {
+			controls_state = 51
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 51 }
+				51 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_compliance = 0.06 tooltip = spr_lfr_compliance_gain_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_sovereign_deterrence_army
+		icon = GFX_spr_focus_defense
+		x = 66
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_iberian_neutrality_shield
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_recruitable_pop = 0.015 tooltip = conscription_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_attack = 0.06 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { spr_army_core_defence = 0.06 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_underground_command_bunkers
+		icon = GFX_spr_focus_radar
+		x = 70
+		y = 5
+		cost = 21
+		prerequisite = {
+			focus = SPR_baleares_galicia_coastal_wall
+		}
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_bunker_speed = 0.15 tooltip = production_speed_bunker_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_axis_war_effort_integration
+		icon = GFX_spr_focus_axis
+		x = 61
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_mediterranean_axis_corridor
+			focus = SPR_integrate_spanish_morocco
+		}
+		available = {
+			OR = {
+			is_in_faction_with = GER
+			has_war = yes
+		}
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				362 = {
+					add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.08 tooltip = industrial_capacity_factory_tt }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_armed_diplomatic_arbiter
+		icon = GFX_spr_focus_diplomacy
+		x = 65
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_sovereign_deterrence_army
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+			add_to_variable = { spr_pol_stability = 0.08 tooltip = stability_factor_tt }
+			add_to_variable = { spr_pol_research = 0.05 tooltip = research_speed_factor_tt }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_consumer = -0.04 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_impregnable_iberia
+		icon = GFX_spr_focus_fort
+		x = 69
+		y = 6
+		cost = 28
+		prerequisite = {
+			focus = SPR_underground_command_bunkers
+		}
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_defence = 0.10 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { spr_army_dig_in = 0.10 tooltip = max_dig_in_factor_tt }
+			add_to_variable = { spr_army_supply = -0.08 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_crusade_for_europe
+		icon = GFX_spr_focus_crusade
+		x = 63
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_axis_war_effort_integration
+			focus = SPR_armed_diplomatic_arbiter
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_attack = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { spr_army_breakthrough = 0.06 tooltip = breakthrough_factor_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_guardian_of_the_strait
+		icon = GFX_spr_focus_defense
+		x = 67
+		y = 7
+		cost = 28
+		prerequisite = {
+			focus = SPR_armed_diplomatic_arbiter
+			focus = SPR_impregnable_iberia
+		}
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_core_attack = 0.06 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { spr_army_core_defence = 0.08 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = spr_lfr_aviacion_change_tt
+			add_to_variable = { spr_air_sup = 0.08 tooltip = air_superiority_efficiency_tt }
+		}
+	}
+
+	focus = {
+		id = SPR_plus_ultra
+		icon = GFX_spr_focus_triumph
+		x = 65
+		y = 8
+		cost = 35
+		prerequisite = {
+			focus = SPR_crusade_for_europe
+			focus = SPR_guardian_of_the_strait
+		}
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.06
+			add_to_variable = { spr_patronage_pool = 1 }
+			clamp_variable = { var = spr_patronage_pool min = 0 max = spr_patronage_pool_max }
+			custom_effect_tooltip = spr_lfr_ejercito_change_tt
+			add_to_variable = { spr_army_attack = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { spr_army_defence = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = spr_lfr_autarquia_change_tt
+			add_to_variable = { spr_eco_output = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
 }

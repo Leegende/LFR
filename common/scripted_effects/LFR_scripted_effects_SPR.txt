@@ -1,0 +1,617 @@
+###########################################################################
+# LFR - Spain (SPR) Flagship Overhaul - Scripted Effects
+# Includes:
+#   - spr_lfr_setup_effect (on_startup)
+#   - Balance of Power shift helpers (Dual-Positive)
+#   - Junta de Defensa Nacional Inlay 3-Pillar & Live Directive logic
+#   - Spanish Civil War Nationalist & Republican Division Spawners
+#   - Elite Spanish Tank Variant Spawners (with advanced/early modules!)
+###########################################################################
+
+spr_lfr_setup_effect = {
+	set_country_flag = spr_lfr_setup_done
+
+	### Dual-Positive Balance of Power: Falange (FET y de las JONS) <-> Ejército & Comunión Tradicionalista
+	set_power_balance = {
+		id = spr_lfr_power_balance
+		left_side = spr_lfr_bop_falange_side
+		right_side = spr_lfr_bop_ejercito_side
+		set_value = 0.05
+	}
+
+	### Dynamic Modifier 1: El Nuevo Estado
+	set_variable = { spr_pol_stability = -0.04 }
+	set_variable = { spr_pol_war_support = 0.05 }
+	set_variable = { spr_pol_pp = 0 }
+	set_variable = { spr_pol_pp_gain = 0 }
+	set_variable = { spr_pol_conscription = 0 }
+	set_variable = { spr_pol_recruitable_pop = 0 }
+	set_variable = { spr_pol_compliance = 0 }
+	set_variable = { spr_pol_res_dmg = 0 }
+	set_variable = { spr_pol_research = 0 }
+	set_variable = { spr_pol_cp = 0.05 }
+	add_dynamic_modifier = { modifier = spr_lfr_nuevo_estado }
+
+	### Dynamic Modifier 2: INI & Autarquía Económica
+	set_variable = { spr_eco_buildings_speed = -0.05 }
+	set_variable = { spr_eco_civ_speed = 0 }
+	set_variable = { spr_eco_mil_speed = -0.05 }
+	set_variable = { spr_eco_infra_speed = 0 }
+	set_variable = { spr_eco_rail_speed = 0 }
+	set_variable = { spr_eco_supply_node_speed = 0 }
+	set_variable = { spr_eco_synth_speed = 0 }
+	set_variable = { spr_eco_steel_speed = 0 }
+	set_variable = { spr_eco_bunker_speed = 0 }
+	set_variable = { spr_eco_aa_speed = 0 }
+	set_variable = { spr_eco_eff_cap = -0.05 }
+	set_variable = { spr_eco_eff_gain = -0.05 }
+	set_variable = { spr_eco_eff_start = 0 }
+	set_variable = { spr_eco_line_change = 0 }
+	set_variable = { spr_eco_equip_conv = 0 }
+	set_variable = { spr_eco_output = 0 }
+	set_variable = { spr_eco_repair = 0 }
+	set_variable = { spr_eco_consumer = 0.05 }
+	set_variable = { spr_eco_resources = 0.05 }
+	set_variable = { spr_eco_conversion = 0 }
+	set_variable = { spr_eco_research = 0 }
+	add_dynamic_modifier = { modifier = spr_lfr_autarquia }
+
+	### Dynamic Modifier 3: Ejército Nacional
+	set_variable = { spr_army_org = -0.04 }
+	set_variable = { spr_army_org_regain = 0 }
+	set_variable = { spr_army_attack = 0 }
+	set_variable = { spr_army_defence = 0 }
+	set_variable = { spr_army_core_attack = 0.04 }
+	set_variable = { spr_army_core_defence = 0.04 }
+	set_variable = { spr_army_inf_attack = 0 }
+	set_variable = { spr_army_inf_defence = 0 }
+	set_variable = { spr_army_art_attack = 0 }
+	set_variable = { spr_army_art_defence = 0 }
+	set_variable = { spr_army_armor_attack = 0 }
+	set_variable = { spr_army_armor_defence = 0 }
+	set_variable = { spr_army_armor_speed = 0 }
+	set_variable = { spr_army_speed = 0 }
+	set_variable = { spr_army_breakthrough = 0 }
+	set_variable = { spr_army_coordination = 0 }
+	set_variable = { spr_army_recon = 0 }
+	set_variable = { spr_army_org_loss_move = 0 }
+	set_variable = { spr_army_planning = 0 }
+	set_variable = { spr_army_max_planning = 0 }
+	set_variable = { spr_army_dig_in = 0 }
+	set_variable = { spr_army_dig_in_speed = 0 }
+	set_variable = { spr_army_training = 0 }
+	set_variable = { spr_army_reinforce = 0 }
+	set_variable = { spr_army_supply = 0 }
+	set_variable = { spr_army_out_of_supply = 0 }
+	set_variable = { spr_army_winter = 0 }
+	set_variable = { spr_army_heat = -0.10 }
+	set_variable = { spr_army_cold_acclim = 0 }
+	set_variable = { spr_army_hot_acclim = 0.10 }
+	set_variable = { spr_army_morale = 0.04 }
+	set_variable = { spr_army_sf_cap = 0 }
+	set_variable = { spr_army_sf_attack = 0 }
+	set_variable = { spr_army_sf_defence = 0 }
+	set_variable = { spr_army_river = 0 }
+	set_variable = { spr_army_cp = 0 }
+	set_variable = { spr_army_xp = 0 }
+	set_variable = { spr_army_vet_losses = 0 }
+	add_dynamic_modifier = { modifier = spr_lfr_ejercito }
+
+	### Dynamic Modifier 4: Ejército del Aire
+	set_variable = { spr_air_sup = 0 }
+	set_variable = { spr_air_cas = 0 }
+	set_variable = { spr_air_attack = 0 }
+	set_variable = { spr_air_defence = 0 }
+	set_variable = { spr_air_agility = 0 }
+	set_variable = { spr_air_range = 0 }
+	set_variable = { spr_air_mission = 0 }
+	set_variable = { spr_air_accidents = 0 }
+	set_variable = { spr_air_ace = 0 }
+	set_variable = { spr_air_xp = 0 }
+	set_variable = { spr_air_ground = 0 }
+	add_dynamic_modifier = { modifier = spr_lfr_aviacion }
+
+	### Junta de Defensa Nacional Inlay State Variables
+	set_variable = { spr_pillar_falange = 25 }
+	set_variable = { spr_pillar_requetes = 25 }
+	set_variable = { spr_pillar_ejercito = 35 }
+	set_variable = { spr_wolfram_reserve = 30 }
+	set_variable = { spr_patronage_pool = 2 }
+	set_variable = { spr_patronage_pool_max = 6 }
+	set_variable = { spr_active_directive = 0 }
+	set_variable = { spr_junta_month_counter = 0 }
+
+	### Starting Mobilization Spirit
+	add_ideas = spr_lfr_civil_war_mobilization_idea
+
+	### Starting Trubia A4 Light Tank Variant so SPR can immediately produce light tanks
+	create_equipment_variant = {
+		name = "Trubia-Naval A4"
+		type = light_tank_trubia_a4_chassis
+		parent_version = 0
+		modules = {
+			turret_type_slot = light_turret_1_module
+			main_armament_slot = light_soft_cannon_1_module
+			suspension_type_slot = bogie_suspension_module
+			armor_type_slot = riveted_armor_module
+			engine_type_slot = gasoline_engine_module
+			special_type_slot_1 = tank_radio_1_module
+			special_type_slot_2 = additional_machine_guns_module
+		}
+	}
+}
+
+### Balance of Power Helpers
+spr_lfr_bop_shift_falange_small = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = -0.10 }
+}
+spr_lfr_bop_shift_falange_medium = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = -0.20 }
+}
+spr_lfr_bop_shift_falange_large = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = -0.30 }
+}
+spr_lfr_bop_shift_ejercito_small = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = 0.10 }
+}
+spr_lfr_bop_shift_ejercito_medium = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = 0.20 }
+}
+spr_lfr_bop_shift_ejercito_large = {
+	add_power_balance_value = { id = spr_lfr_power_balance value = 0.30 }
+}
+
+### Junta Inlay Patronage Investments (Each invest costs 1 Patronage, adds +15 to pillar, clamps 0..100)
+spr_junta_invest_falange_effect = {
+	subtract_from_variable = { spr_patronage_pool = 1 }
+	add_to_variable = { spr_pillar_falange = 15 }
+	clamp_variable = { var = spr_pillar_falange min = 0 max = 100 }
+	spr_lfr_bop_shift_falange_small = yes
+	custom_effect_tooltip = spr_lfr_autarquia_change_tt
+	add_to_variable = { spr_eco_output = 0.015 tooltip = industrial_capacity_factory_tt }
+	add_to_variable = { spr_eco_buildings_speed = 0.015 tooltip = production_speed_buildings_factor_tt }
+}
+
+spr_junta_invest_requetes_effect = {
+	subtract_from_variable = { spr_patronage_pool = 1 }
+	add_to_variable = { spr_pillar_requetes = 15 }
+	clamp_variable = { var = spr_pillar_requetes min = 0 max = 100 }
+	spr_lfr_bop_shift_ejercito_small = yes
+	custom_effect_tooltip = spr_lfr_nuevo_estado_change_tt
+	add_to_variable = { spr_pol_stability = 0.02 tooltip = stability_factor_tt }
+	custom_effect_tooltip = spr_lfr_ejercito_change_tt
+	add_to_variable = { spr_army_defence = 0.015 tooltip = army_defence_factor_tt }
+}
+
+spr_junta_invest_ejercito_effect = {
+	subtract_from_variable = { spr_patronage_pool = 1 }
+	add_to_variable = { spr_pillar_ejercito = 15 }
+	clamp_variable = { var = spr_pillar_ejercito min = 0 max = 100 }
+	spr_lfr_bop_shift_ejercito_small = yes
+	custom_effect_tooltip = spr_lfr_ejercito_change_tt
+	add_to_variable = { spr_army_org = 0.015 tooltip = army_org_factor_tt }
+	add_to_variable = { spr_army_breakthrough = 0.015 tooltip = breakthrough_factor_tt }
+}
+
+### 4 Live Rotatable Junta Directives (90d timer, clean mutually exclusive swap)
+spr_junta_clear_directives = {
+	remove_ideas = spr_junta_dir_autarquia_idea
+	remove_ideas = spr_junta_dir_tercio_idea
+	remove_ideas = spr_junta_dir_wolfram_idea
+	remove_ideas = spr_junta_dir_falange_labor_idea
+}
+
+spr_junta_activate_dir_1 = {
+	hidden_effect = { spr_junta_clear_directives = yes }
+	set_variable = { spr_active_directive = 1 }
+	set_country_flag = { flag = spr_junta_dir_cooldown days = 90 value = 1 }
+	add_timed_idea = { idea = spr_junta_dir_autarquia_idea days = 90 }
+}
+
+spr_junta_activate_dir_2 = {
+	hidden_effect = { spr_junta_clear_directives = yes }
+	set_variable = { spr_active_directive = 2 }
+	set_country_flag = { flag = spr_junta_dir_cooldown days = 90 value = 1 }
+	add_timed_idea = { idea = spr_junta_dir_tercio_idea days = 90 }
+}
+
+spr_junta_activate_dir_3 = {
+	hidden_effect = { spr_junta_clear_directives = yes }
+	set_variable = { spr_active_directive = 3 }
+	set_country_flag = { flag = spr_junta_dir_cooldown days = 90 value = 1 }
+	add_timed_idea = { idea = spr_junta_dir_wolfram_idea days = 90 }
+}
+
+spr_junta_activate_dir_4 = {
+	hidden_effect = { spr_junta_clear_directives = yes }
+	set_variable = { spr_active_directive = 4 }
+	set_country_flag = { flag = spr_junta_dir_cooldown days = 90 value = 1 }
+	add_timed_idea = { idea = spr_junta_dir_falange_labor_idea days = 90 }
+}
+
+### Spanish Civil War — Nationalist Uprising Army Spawner (14 Playable Historical Divisions!)
+spr_spawn_civil_war_army_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = spr_civil_war_army_spawned } }
+		set_country_flag = spr_civil_war_army_spawned
+
+		if = {
+			limit = { NOT = { has_template = "División de Infantería Nacional" } }
+			division_template = {
+				name = "División de Infantería Nacional"
+				regiments = {
+					infantry_battalion = { x = 0 y = 0 }
+					infantry_battalion = { x = 0 y = 1 }
+					infantry_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_template = "Tercio de la Legión" } }
+			division_template = {
+				name = "Tercio de la Legión"
+				regiments = {
+					shocktrooper_battalion = { x = 0 y = 0 }
+					shocktrooper_battalion = { x = 0 y = 1 }
+					shocktrooper_battalion = { x = 0 y = 2 }
+					infantry_battalion = { x = 1 y = 0 }
+					infantry_battalion = { x = 1 y = 1 }
+					infantry_battalion = { x = 1 y = 2 }
+					artillery_battalion = { x = 2 y = 0 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+					recon_support = { x = 0 y = 1 }
+				}
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_template = "Brigada de Requetés de Navarra" } }
+			division_template = {
+				name = "Brigada de Requetés de Navarra"
+				regiments = {
+					mountaineer_battalion = { x = 0 y = 0 }
+					mountaineer_battalion = { x = 0 y = 1 }
+					mountaineer_battalion = { x = 0 y = 2 }
+					mountaineer_battalion = { x = 1 y = 0 }
+					mountaineer_battalion = { x = 1 y = 1 }
+					mountaineer_battalion = { x = 1 y = 2 }
+				}
+				support = {
+					engineers_support = { x = 0 y = 0 }
+				}
+			}
+		}
+
+		# Army of Burgos & Castile (362, 451, 365)
+		if = {
+			limit = { controls_state = 362 }
+			362 = {
+				create_unit = { division = "name = \"1.ª División de Burgos\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"2.ª División de Castilla\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"3.ª División de León\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 451 }
+			451 = {
+				create_unit = { division = "name = \"División de Valladolid\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"Columna de Salamanca\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 255 }
+			255 = {
+				create_unit = { division = "name = \"5.ª División Orgánica (Zaragoza)\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"Columna del Ebro\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 360 }
+			360 = {
+				create_unit = { division = "name = \"1.ª Brigada de Navarra\" division_template = \"Brigada de Requetés de Navarra\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"2.ª Brigada de Navarra\" division_template = \"Brigada de Requetés de Navarra\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 358 }
+			358 = {
+				create_unit = { division = "name = \"8.ª División de Galicia\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		# Army of Africa (51 -> plus airlifted vanguard in Salamanca 365 / Burgos 362)
+		if = {
+			limit = { controls_state = 365 }
+			365 = {
+				create_unit = { division = "name = \"I Bandera de la Legión\" division_template = \"Tercio de la Legión\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"II Bandera de Regulares\" division_template = \"Tercio de la Legión\" start_experience_factor = 0.45 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 51 }
+			51 = {
+				create_unit = { division = "name = \"Tercio Gran Capitán (Melilla)\" division_template = \"Tercio de la Legión\" start_experience_factor = 0.40 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		if = {
+			limit = { controls_state = 13 }
+			13 = {
+				create_unit = { division = "name = \"Guarnición de Baleares\" division_template = \"División de Infantería Nacional\" start_experience_factor = 0.20 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+	}
+}
+
+### Republican Spain (SPD) Civil War Defender Spawner (Ensures an actual engaging Civil War!)
+spr_spawn_spd_defenders_effect = {
+	SPD = {
+		if = {
+			limit = { NOT = { has_country_flag = spd_civil_war_defenders_spawned } }
+			set_country_flag = spd_civil_war_defenders_spawned
+
+			if = {
+				limit = { NOT = { has_template = "Brigada Mixta Popular" } }
+				division_template = {
+					name = "Brigada Mixta Popular"
+					regiments = {
+						infantry_battalion = { x = 0 y = 0 }
+						infantry_battalion = { x = 0 y = 1 }
+						infantry_battalion = { x = 0 y = 2 }
+						infantry_battalion = { x = 1 y = 0 }
+						infantry_battalion = { x = 1 y = 1 }
+						infantry_battalion = { x = 1 y = 2 }
+					}
+					support = {
+						engineers_support = { x = 0 y = 0 }
+					}
+				}
+			}
+
+			if = {
+				limit = { controls_state = 364 }
+				364 = {
+					create_unit = { division = "name = \"1.ª Brigada Mixta (Madrid)\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.15 start_equipment_factor = 0.9" owner = SPD }
+					create_unit = { division = "name = \"XI Brigada Internacional\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPD }
+					create_unit = { division = "name = \"Quinto Regimiento\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.20 start_equipment_factor = 0.9" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 167 }
+				167 = {
+					create_unit = { division = "name = \"Columna de Cataluña\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SPD }
+					create_unit = { division = "name = \"Ejército del Ebro\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 450 }
+				450 = {
+					create_unit = { division = "name = \"Euzko Gudarostea\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.20 start_equipment_factor = 0.85" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 359 }
+				359 = {
+					create_unit = { division = "name = \"Milicias de Asturias\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.20 start_equipment_factor = 0.85" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 8 }
+				8 = {
+					create_unit = { division = "name = \"Ejército de Levante\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 30 }
+				30 = {
+					create_unit = { division = "name = \"Columna de Andalucía\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SPD }
+				}
+			}
+			if = {
+				limit = { controls_state = 22 }
+				22 = {
+					create_unit = { division = "name = \"Guarnición de Extremadura\" division_template = \"Brigada Mixta Popular\" start_experience_factor = 0.10 start_equipment_factor = 0.80" owner = SPD }
+				}
+			}
+		}
+	}
+}
+
+### Elite Spanish Tank Variant Spawners (with Early / Advanced Modules & Rocket Rails!)
+spr_spawn_verdeja_1_variant_effect = {
+	if = {
+		limit = { NOT = { has_tech = spr_light_tank_verdeja_1_chassis_technology } }
+		set_technology = { spr_light_tank_verdeja_1_chassis_technology = 1 }
+	}
+	create_equipment_variant = {
+		name = "Verdeja 1 Explorador"
+		type = light_tank_verdeja_1_chassis
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = light_turret_3_module
+			main_armament_slot = light_hard_cannon_3_module
+			suspension_type_slot = torsion_bar_suspension_module
+			armor_type_slot = welded_armor_module
+			engine_type_slot = diesel_engine_module
+			special_type_slot_1 = tank_radio_1_module
+			special_type_slot_2 = smoke_launchers_module
+			special_type_slot_3 = extra_ammo_storage_module
+			special_type_slot_4 = additional_machine_guns_module
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = light_tank_verdeja_1_chassis
+		variant_name = "Verdeja 1 Explorador"
+		amount = 180
+		producer = SPR
+	}
+}
+
+spr_spawn_verdeja_2_variant_effect = {
+	if = {
+		limit = { NOT = { has_tech = spr_medium_tank_verdeja_2_chassis_technology } }
+		set_technology = { spr_medium_tank_verdeja_2_chassis_technology = 1 }
+	}
+	create_equipment_variant = {
+		name = "Verdeja 2 Caudillo 75mm"
+		type = medium_tank_verdeja_2_chassis
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = spr_verdeja_75mm_turret_module
+			main_armament_slot = medium_hard_cannon_2_module
+			suspension_type_slot = torsion_bar_suspension_module
+			armor_type_slot = welded_armor_module
+			engine_type_slot = diesel_engine_module
+			special_type_slot_1 = spr_verdeja_welded_armor_module
+			special_type_slot_2 = stabilizer_module
+			special_type_slot_3 = add_on_rockets_module
+			special_type_slot_4 = tank_radio_2_module
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = medium_tank_verdeja_2_chassis
+		variant_name = "Verdeja 2 Caudillo 75mm"
+		amount = 220
+		producer = SPR
+	}
+}
+
+spr_spawn_panther_iberia_variant_effect = {
+	if = {
+		limit = { NOT = { has_tech = spr_medium_tank_panzer_5_ausf_a_chassis_technology } }
+		set_technology = { spr_medium_tank_panzer_5_ausf_a_chassis_technology = 1 }
+	}
+	create_equipment_variant = {
+		name = "Pantera Ibérica Ausf A"
+		type = medium_tank_panzer_5_ausf_a_chassis
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = medium_turret_3_module
+			main_armament_slot = medium_hard_cannon_3_module
+			suspension_type_slot = torsion_bar_suspension_module
+			armor_type_slot = sloped_armor_module
+			engine_type_slot = diesel_engine_module
+			special_type_slot_1 = add_on_rockets_module
+			special_type_slot_2 = panzergranate_module
+			special_type_slot_3 = stabilizer_module
+			special_type_slot_4 = tank_radio_3_module
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = medium_tank_panzer_5_ausf_a_chassis
+		variant_name = "Pantera Ibérica Ausf A"
+		amount = 180
+		producer = SPR
+	}
+}
+
+spr_spawn_tiger_alcazar_variant_effect = {
+	if = {
+		limit = { NOT = { has_tech = spr_heavy_tank_tiger_1_chassis_technology } }
+		set_technology = { spr_heavy_tank_tiger_1_chassis_technology = 1 }
+	}
+	create_equipment_variant = {
+		name = "Tigre Alcázar Pesado"
+		type = heavy_tank_tiger_1_chassis
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = spr_heavy_at_turret_module
+			main_armament_slot = heavy_hard_cannon_2_module
+			suspension_type_slot = interleaved_suspension_module
+			armor_type_slot = sloped_armor_module
+			engine_type_slot = petrol_electric_engine_module
+			special_type_slot_1 = spr_iberian_heavy_armor_module
+			special_type_slot_2 = add_on_rockets_module
+			special_type_slot_3 = stabilizer_module
+			special_type_slot_4 = tank_radio_2_module
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = heavy_tank_tiger_1_chassis
+		variant_name = "Tigre Alcázar Pesado"
+		amount = 120
+		producer = SPR
+	}
+}
+
+### Elite Division Spawners (División Acorazada Brunete & División Azul 250)
+spr_spawn_brunete_armored_division = {
+	if = {
+		limit = { NOT = { has_template = "División Acorazada Brunete" } }
+		division_template = {
+			name = "División Acorazada Brunete"
+			regiments = {
+				medium_tank_battalion = { x = 0 y = 0 }
+				medium_tank_battalion = { x = 0 y = 1 }
+				medium_tank_battalion = { x = 0 y = 2 }
+				medium_tank_battalion = { x = 1 y = 0 }
+				medium_tank_battalion = { x = 1 y = 1 }
+				motorised = { x = 2 y = 0 }
+				motorised = { x = 2 y = 1 }
+				motorised = { x = 2 y = 2 }
+				motorised = { x = 2 y = 3 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				armored_car_recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+				signal_company_support = { x = 0 y = 3 }
+			}
+		}
+	}
+	capital_scope = {
+		create_unit = {
+			division = "name = \"1.ª División Acorazada 'Brunete'\" division_template = \"División Acorazada Brunete\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+			owner = SPR
+		}
+	}
+}
+
+spr_spawn_division_azul_units = {
+	if = {
+		limit = { NOT = { has_template = "250.ª División Azul" } }
+		division_template = {
+			name = "250.ª División Azul"
+			regiments = {
+				shocktrooper_battalion = { x = 0 y = 0 }
+				shocktrooper_battalion = { x = 0 y = 1 }
+				shocktrooper_battalion = { x = 0 y = 2 }
+				infantry_battalion = { x = 1 y = 0 }
+				infantry_battalion = { x = 1 y = 1 }
+				infantry_battalion = { x = 1 y = 2 }
+				artillery_battalion = { x = 2 y = 0 }
+				artillery_battalion = { x = 2 y = 1 }
+				anti_tank_battalion = { x = 2 y = 2 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+				field_hospital_support = { x = 0 y = 3 }
+			}
+		}
+	}
+	capital_scope = {
+		create_unit = {
+			division = "name = \"250.ª División Española de Voluntarios 'Azul'\" division_template = \"250.ª División Azul\" start_experience_factor = 0.65 start_equipment_factor = 1.0"
+			owner = SPR
+		}
+		create_unit = {
+			division = "name = \"Regimiento de Asalto 'Muñoz Grandes'\" division_template = \"250.ª División Azul\" start_experience_factor = 0.55 start_equipment_factor = 1.0"
+			owner = SPR
+		}
+	}
+}
