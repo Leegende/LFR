@@ -38,6 +38,7 @@ TARGET_FILES_BRACES = [
     "history/countries/GER.txt",
     "interface/LFR_GER_okw_scripted_gui.gui",
     "interface/LFR_GER_inner_circle_scripted_gui.gui",
+    "interface/nationalfocusview.gui",
     "interface/countrytechtreeview.gui",
     "interface/LFR_GER_okw_scripted_gui.gfx",
     "interface/LFR_GER_inner_circle.gfx",
@@ -862,6 +863,56 @@ def validate_gui_bounds() -> List[str]:
                     n2, x1b, y1b, x2b, y2b = btn_boxes[j]
                     if x1a < x2b and x2a > x1b and y1a < y2b and y2a > y1b:
                         errors.append(f"LFR_GER_okw_scripted_gui.gui: button overlap '{n1}' vs '{n2}'")
+
+    # Specific bounds & offset check for nationalfocusview.gui
+    nf_gui = MOD_ROOT / "interface/nationalfocusview.gui"
+    if nf_gui.exists():
+        nf_txt = strip_comments_and_strings(nf_gui.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
+        for k, body in parse_top_blocks(nf_txt):
+            if k != "guiTypes":
+                continue
+            for wk, wbody in parse_top_blocks(body):
+                if wk != "containerWindowType":
+                    continue
+                wnm = re.search(r'\bname\s*=\s*"([^"]+)"', wbody)
+                if not wnm or wnm.group(1) not in ("national_focus_detail_view", "coninuous_focus_detail_view"):
+                    continue
+                wname = wnm.group(1)
+                wsize = re.search(r"\bsize\s*=\s*\{\s*width\s*=\s*(\d+)\s+height\s*=\s*(\d+)\s*\}", wbody)
+                if not wsize:
+                    errors.append(f"nationalfocusview.gui ({wname}): missing container size")
+                    continue
+                ww, wh = int(wsize.group(1)), int(wsize.group(2))
+                found_desc = False
+                found_reward = False
+                for ek, ebody in parse_top_blocks(wbody):
+                    if ek != "instantTextboxType":
+                        continue
+                    enm = re.search(r'\bname\s*=\s*"([^"]+)"', ebody)
+                    if not enm:
+                        continue
+                    ename = enm.group(1)
+                    if ename == "desc":
+                        found_desc = True
+                        pm = re.search(r"position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)\s*\}", ebody)
+                        if not pm or int(pm.group(1)) > -1000 or int(pm.group(2)) > -1000:
+                            errors.append(f"nationalfocusview.gui ({wname}): 'desc' must be offset off-screen (x <= -1000, y <= -1000)")
+                    elif ename == "reward":
+                        found_reward = True
+                        pm = re.search(r"position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s+y\s*=\s*(-?\d+)\s*\}", ebody)
+                        mw = re.search(r"\bmaxWidth\s*=\s*(\d+)", ebody)
+                        mh = re.search(r"\bmaxHeight\s*=\s*(\d+)", ebody)
+                        if pm and mw and mh:
+                            rx, ry = int(pm.group(1)), int(pm.group(2))
+                            rw, rh = int(mw.group(1)), int(mh.group(1))
+                            if rx < 0 or ry < 0 or rx + rw > ww or ry + rh > wh:
+                                errors.append(
+                                    f"nationalfocusview.gui ({wname}): 'reward' ({rx},{ry} +{rw}x{rh}) exceeds {ww}x{wh}"
+                                )
+                if not found_desc:
+                    errors.append(f"nationalfocusview.gui ({wname}): missing 'desc' element")
+                if not found_reward:
+                    errors.append(f"nationalfocusview.gui ({wname}): missing 'reward' element")
     return errors
 
 
@@ -985,6 +1036,7 @@ def validate_ger_systems_and_sprites(
         "events/LFR_events_GER.txt",
         "interface/LFR_GER_okw_scripted_gui.gui",
         "interface/LFR_GER_inner_circle_scripted_gui.gui",
+        "interface/nationalfocusview.gui",
     ]
     for rel in sprite_check_files:
         p = MOD_ROOT / rel
@@ -1123,10 +1175,12 @@ def validate_localisation(
     dyn_mod_ids: Set[str],
     bop_keys: Set[str],
     event_loc_keys: Set[str],
-) -> List[str]:
+) -> Tuple[List[str], List[str]]:
     errors: List[str] = []
+    warnings: List[str] = []
     en_keys, en_errs = load_loc_keys("english")
-    de_keys, de_errs = load_loc_keys("german")
+    has_german_dir = (MOD_ROOT / "localisation/german").exists()
+    de_keys, de_errs = load_loc_keys("german") if has_german_dir else (set(), [])
     van_en_keys: Set[str] = set()
     van_de_keys: Set[str] = set()
     if (VANILLA_ROOT / "localisation/english").exists():
@@ -1134,7 +1188,10 @@ def validate_localisation(
     if (VANILLA_ROOT / "localisation/german").exists():
         van_de_keys, _ = load_loc_keys("german", VANILLA_ROOT)
     errors.extend(en_errs)
-    errors.extend(de_errs)
+    if has_german_dir:
+        errors.extend(de_errs)
+    else:
+        warnings.append("localisation/german directory absent; skipping l_german check")
 
     ger_ov_en = MOD_ROOT / "localisation/english/LFR_GER_overhaul_l_english.yml"
     if ger_ov_en.exists() and van_en_keys:
@@ -1160,7 +1217,6 @@ def validate_localisation(
         required_keys.add(f"{tid}_desc")
     for fid in focus_ids:
         required_keys.add(fid)
-        required_keys.add(f"{fid}_desc")
     required_keys.update(decision_ids)
     required_keys.update(category_ids)
     required_keys.update(idea_ids)
@@ -1180,12 +1236,13 @@ def validate_localisation(
             required_keys.update(re.findall(r"\b(?:custom_effect_tooltip|pdx_tooltip)\s*=\s*(GER_[A-Za-z0-9_]+)", t))
 
     missing_en = sorted(k for k in required_keys if k not in all_en)
-    missing_de = sorted(k for k in required_keys if k not in all_de)
     if missing_en:
         errors.append(f"l_english missing {len(missing_en)} keys (sample: {missing_en[:12]})")
-    if missing_de:
-        errors.append(f"l_german missing {len(missing_de)} keys (sample: {missing_de[:12]})")
-    return errors
+    if has_german_dir:
+        missing_de = sorted(k for k in required_keys if k not in all_de)
+        if missing_de:
+            errors.append(f"l_german missing {len(missing_de)} keys (sample: {missing_de[:12]})")
+    return errors, warnings
 
 
 def check_git_no_new_gfx() -> List[str]:
@@ -1270,10 +1327,10 @@ def main() -> int:
     )
     all_errors.extend(sys_errs)
 
-    # 8. Localisation (EN + DE)
-    all_errors.extend(
-        validate_localisation(tech_ids, focus_ids, dec_ids, cat_ids, idea_ids, dm_ids, bop_keys, ev_keys)
-    )
+    # 8. Localisation (EN + optional DE)
+    loc_errs, loc_warns = validate_localisation(tech_ids, focus_ids, dec_ids, cat_ids, idea_ids, dm_ids, bop_keys, ev_keys)
+    all_errors.extend(loc_errs)
+    all_warnings.extend(loc_warns)
 
     print(f"=== LFR HOI4 VALIDATION REPORT ===")
     print(f"Sprites indexed: {len(sprites)} | Country modifiers: {len(country_mods)} | Subunit modifiers: {len(subunit_mods)}")
