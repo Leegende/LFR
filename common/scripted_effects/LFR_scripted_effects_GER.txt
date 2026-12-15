@@ -137,18 +137,22 @@ GER_start_armaments_miracle = {
 	}
 }
 
-### MEFO Bills Escalation Helper (BFFU 2 style rising rearmament debt, capped at tier 9)
+### MEFO Bills Escalation Helper (rising rearmament debt, capped at 100% consumer goods like vanilla)
 GER_mefo_escalate_effect = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
-			check_variable = { GER_mefo_bills_tier < 9 }
+			check_variable = { GER_mefo_bills_consumer_goods_factor < 1 }
 		}
 		add_to_variable = { GER_mefo_bills_tier = 1 }
 		GER_economy_dynamic_modifier_tt = yes
 		add_to_variable = {
-			GER_mefo_bills_consumer_goods_factor = 0.08
+			GER_mefo_bills_consumer_goods_factor = GER_mefo_escalation_cg
 			tooltip = consumer_goods_factor_tt
+		}
+		clamp_variable = {
+			var = GER_mefo_bills_consumer_goods_factor
+			max = 1
 		}
 		add_to_variable = {
 			GER_mefo_bills_political_power_cost = 0.08

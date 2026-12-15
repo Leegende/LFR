@@ -879,13 +879,13 @@ GER_mefo_bills_category = {
 
 		activation = {
 			NOT = { has_country_flag = GER_mefo_redeemed }
-			check_variable = { GER_mefo_bills_tier < 9 }
+			check_variable = { GER_mefo_bills_consumer_goods_factor < 1 }
 		}
 
 		available = {
 			OR = {
 				has_country_flag = GER_mefo_redeemed
-				check_variable = { GER_mefo_bills_tier > 8 }
+				NOT = { check_variable = { GER_mefo_bills_consumer_goods_factor < 1 } }
 			}
 		}
 
@@ -895,7 +895,7 @@ GER_mefo_bills_category = {
 				if = {
 					limit = {
 						NOT = { has_country_flag = GER_mefo_redeemed }
-						check_variable = { GER_mefo_bills_tier < 9 }
+						check_variable = { GER_mefo_bills_consumer_goods_factor < 1 }
 					}
 					activate_mission = GER_mefo_quarterly_interest
 				}
