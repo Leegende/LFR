@@ -508,15 +508,24 @@ PixelShader =
 			float vSnowAmount = saturate( vIsSnow * 1.65f );
 			float vUp = saturate( max( vNormal.y, vInNormal.y * 0.90f ) );
 
+#ifdef MIO_LIGHT_SNOW
+			// Light snow dusting on farm/rural roofs only; keep walls clean and colorful
+			float vRoofMask = smoothstep( 0.42f, 0.82f, vUp );
+			float vLedgeFrost = smoothstep( 0.22f, 0.58f, vUp ) * 0.10f;
+			float vWallFrost = 0.02f;
+			float vRoofStrength = 0.46f;
+#else
 			// Thick snow on roofs, domes, ledges & flat tops; subtle winter frost on vertical walls
 			float vRoofMask = smoothstep( 0.26f, 0.72f, vUp );
 			float vLedgeFrost = smoothstep( 0.04f, 0.42f, vUp ) * 0.24f;
 			float vWallFrost = 0.07f;
+			float vRoofStrength = 0.84f;
+#endif
 
 			float vDrift = 0.88f + 0.24f * SnowNoise2D( vPos.xz * 0.45f + float2( 5.1f, 13.7f ) );
 			float vCamSnowFade = lerp( 0.82f, 1.0f, cam_distance( 50.0f, 260.0f ) );
 
-			float vCover = saturate( vSnowAmount * max( vRoofMask * 0.84f * vDrift, max( vLedgeFrost, vWallFrost ) ) ) * vCamSnowFade;
+			float vCover = saturate( vSnowAmount * max( vRoofMask * vRoofStrength * vDrift, max( vLedgeFrost, vWallFrost ) ) ) * vCamSnowFade;
 
 			float3 vMeshSnowColor = float3( 0.80f, 0.85f, 0.92f );
 			vColor = lerp( vColor, vMeshSnowColor, vCover );
@@ -1423,7 +1432,7 @@ Effect MioMeshSnow
 	VertexShader = "VertexPdxMeshStandard"
 	PixelShader = "PixelPdxMeshStandard"
 	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
-	Defines = { "PDX_SNOW" "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" }
+	Defines = { "PDX_SNOW" "EMISSIVE" "PDX_IMPROVED_BLINN_PHONG" "RIM_LIGHT" "MIO_LIGHT_SNOW" }
 }
 
 Effect MioMeshSnowShadow
