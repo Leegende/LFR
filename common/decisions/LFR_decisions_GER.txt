@@ -7,7 +7,8 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_factory
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_okw_offer_crash_rearm_closed }
+			has_war = no
 		}
 		cancel_trigger = {
 			has_war = yes
@@ -42,7 +43,8 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_research
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_okw_offer_heereswaffenamt_closed }
+			has_war = no
 		}
 		cancel_trigger = {
 			has_war = yes
@@ -77,7 +79,9 @@ GER_reform_the_okw = {
 		icon = GFX_decision_oil
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_okw_offer_synth_drive_closed }
+			has_war = no
+			date > 1936.9.1
 		}
 		cancel_trigger = {
 			has_war = yes
@@ -112,7 +116,9 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_army_support
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_okw_offer_cadre_expansion_closed }
+			has_war = no
+			date > 1937.3.1
 		}
 		cancel_trigger = {
 			has_war = yes
@@ -151,7 +157,9 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_air
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_okw_offer_luftwaffe_freeze_closed }
+			has_war = no
+			date > 1937.9.1
 		}
 		cancel_trigger = {
 			has_war = yes
@@ -186,89 +194,17 @@ GER_reform_the_okw = {
 		ai_will_do = { base = 0 }
 	}
 
-	GER_okw_offer_westwall_frontier_logistics = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = GER }
-		activation = {
-			always = yes
-		}
-		cancel_trigger = {
-			has_war = yes
-		}
-		available = {
-			command_power > 29
-		}
-		days_mission_timeout = 180
-		is_good = yes
-		selectable_mission = yes
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = GER_okw_offer_frontier_logistics_closed
-			add_political_power = -60
-			add_command_power = -30
-			show_ideas_tooltip = GER_okw_offer_frontier_logistics_idea
-			custom_effect_tooltip = LFR_idea_duration_365_tt
-			hidden_effect = {
-				add_timed_idea = {
-					idea = GER_okw_offer_frontier_logistics_idea
-					days = 365
-				}
-			}
-			GER_bop_shift_party_small = yes
-		}
-		timeout_effect = {
-			custom_effect_tooltip = GER_okw_offer_expires_tt
-			hidden_effect = {
-				set_country_flag = GER_okw_offer_frontier_logistics_closed
-			}
-		}
-		ai_will_do = { base = 0 }
-	}
-
-	GER_okw_offer_non_core_blitz = {
-		icon = GFX_decision_generic_operation
-		allowed = { original_tag = GER }
-		activation = {
-			always = yes
-		}
-		cancel_trigger = {
-			has_war = no
-		}
-		available = {
-			command_power > 29
-		}
-		days_mission_timeout = 120
-		is_good = yes
-		selectable_mission = yes
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = GER_okw_offer_non_core_closed
-			add_political_power = -50
-			add_command_power = -30
-			show_ideas_tooltip = GER_okw_offer_non_core_idea
-			custom_effect_tooltip = LFR_idea_duration_365_tt
-			hidden_effect = {
-				add_timed_idea = {
-					idea = GER_okw_offer_non_core_idea
-					days = 365
-				}
-			}
-			GER_bop_shift_party_small = yes
-		}
-		timeout_effect = {
-			custom_effect_tooltip = GER_okw_offer_expires_tt
-			hidden_effect = {
-				set_country_flag = GER_okw_offer_non_core_closed
-			}
-		}
-		ai_will_do = { base = 0 }
-	}
-
 	GER_okw_offer_panzer_cannibalization = {
 		icon = GFX_decision_generic_tank
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			has_war = yes
+			OR = {
+				date > 1939.10.1
+				has_war_with = FRA
+				has_war_with = SOV
+			}
+			NOT = { has_country_flag = GER_okw_offer_panzer_cannibal_closed }
 		}
 		cancel_trigger = {
 			has_war = no
@@ -307,7 +243,12 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_air
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			has_war = yes
+			OR = {
+				has_war_with = ENG
+				has_war_with = SOV
+			}
+			NOT = { has_country_flag = GER_okw_offer_cas_gamble_closed }
 		}
 		cancel_trigger = {
 			has_war = no
@@ -345,7 +286,9 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			has_war = yes
+			date > 1940.6.1
+			NOT = { has_country_flag = GER_okw_offer_overdrive_closed }
 		}
 		cancel_trigger = {
 			has_war = no
@@ -380,49 +323,17 @@ GER_reform_the_okw = {
 		ai_will_do = { base = 0 }
 	}
 
-	GER_okw_offer_night_assault_sturmtruppen = {
-		icon = GFX_decision_hol_draw_up_staff_plans
-		allowed = { original_tag = GER }
-		activation = {
-			always = yes
-		}
-		cancel_trigger = {
-			has_war = no
-		}
-		available = {
-			command_power > 39
-		}
-		days_mission_timeout = 90
-		is_good = yes
-		selectable_mission = yes
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = GER_okw_offer_night_assault_closed
-			add_political_power = -40
-			add_command_power = -40
-			show_ideas_tooltip = GER_okw_offer_night_assault_idea
-			custom_effect_tooltip = LFR_idea_duration_180_tt
-			hidden_effect = {
-				add_timed_idea = {
-					idea = GER_okw_offer_night_assault_idea
-					days = 180
-				}
-			}
-		}
-		timeout_effect = {
-			custom_effect_tooltip = GER_okw_offer_expires_tt
-			hidden_effect = {
-				set_country_flag = GER_okw_offer_night_assault_closed
-			}
-		}
-		ai_will_do = { base = 0 }
-	}
-
 	GER_okw_offer_no_step_back_haltbefehl = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			has_war_with = SOV
+			OR = {
+				has_country_flag = GER_barbarossa_winter_shock_fired
+				surrender_progress > 0.02
+				date > 1941.10.1
+			}
+			NOT = { has_country_flag = GER_okw_offer_haltbefehl_closed }
 		}
 		cancel_trigger = {
 			NOT = { has_war_with = SOV }
@@ -457,47 +368,17 @@ GER_reform_the_okw = {
 		ai_will_do = { base = 0 }
 	}
 
-	GER_okw_offer_osttruppen_mass_levy = {
-		icon = GFX_decision_ger_military_buildup
-		allowed = { original_tag = GER }
-		activation = {
-			always = yes
-		}
-		cancel_trigger = {
-			NOT = { has_war_with = SOV }
-		}
-		days_mission_timeout = 120
-		is_good = yes
-		selectable_mission = yes
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = GER_okw_offer_osttruppen_closed
-			add_political_power = -75
-			add_manpower = 180000
-			show_ideas_tooltip = GER_okw_offer_osttruppen_idea
-			custom_effect_tooltip = LFR_idea_duration_365_tt
-			hidden_effect = {
-				add_timed_idea = {
-					idea = GER_okw_offer_osttruppen_idea
-					days = 365
-				}
-			}
-			GER_bop_shift_wehrmacht_small = yes
-		}
-		timeout_effect = {
-			custom_effect_tooltip = GER_okw_offer_expires_tt
-			hidden_effect = {
-				set_country_flag = GER_okw_offer_osttruppen_closed
-			}
-		}
-		ai_will_do = { base = 0 }
-	}
-
 	GER_okw_offer_endsieg_scorched_homeland = {
 		icon = GFX_decision_generic_scorched_earth
 		allowed = { original_tag = GER }
 		activation = {
-			always = yes
+			has_war = yes
+			OR = {
+				surrender_progress > 0.05
+				has_global_flag = GER_weisung_nr_63
+				date > 1943.6.1
+			}
+			NOT = { has_country_flag = GER_okw_offer_nerobefehl_closed }
 		}
 		cancel_trigger = {
 			has_war = no
@@ -534,9 +415,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 75
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			215 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -545,11 +424,17 @@ GER_reform_the_okw = {
 			add_war_support = 0.05
 			add_political_power = 50
 			GER_bop_shift_wehrmacht_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_planning_speed = 0.04 tooltip = planning_speed_tt }
+			add_to_variable = { GER_wehrmacht_breakthrough_factor = 0.03 tooltip = breakthrough_factor_tt }
 		}
 		timeout_effect = {
 			add_war_support = -0.05
 			add_political_power = -50
 			GER_bop_shift_party_small = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_planning_speed = -0.04 tooltip = planning_speed_tt }
+			add_to_variable = { GER_wehrmacht_army_org_factor = -0.03 tooltip = army_org_factor_tt }
 		}
 	}
 
@@ -559,9 +444,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 90
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			334 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -572,11 +455,17 @@ GER_reform_the_okw = {
 			add_stability = 0.05
 			add_political_power = 75
 			GER_bop_shift_wehrmacht_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_speed_factor = 0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_org_loss_when_moving = -0.05 tooltip = org_loss_when_moving_tt }
 		}
 		timeout_effect = {
 			add_war_support = -0.08
 			add_stability = -0.05
 			GER_bop_shift_party_medium = yes
+			GER_wehrmacht_dynamic_modifier_tt = yes
+			add_to_variable = { GER_wehrmacht_army_speed_factor = -0.04 tooltip = army_speed_factor_tt }
+			add_to_variable = { GER_wehrmacht_org_loss_when_moving = 0.05 tooltip = org_loss_when_moving_tt }
 		}
 	}
 
@@ -586,9 +475,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 60
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			185 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -596,7 +483,6 @@ GER_reform_the_okw = {
 			army_experience = 25
 			GER_barbarossa_dynamic_modifier_tt = yes
 			add_to_variable = { GER_barb_speed_factor = 0.04 tooltip = army_speed_factor_tt }
-			add_to_variable = { GER_barb_supply_consumption_factor = -0.04 tooltip = supply_consumption_factor_tt }
 		}
 		timeout_effect = {
 			GER_barbarossa_dynamic_modifier_tt = yes
@@ -611,21 +497,21 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 60
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			242 = { is_controlled_by_ROOT_or_ally = yes }
 		}
 		complete_effect = {
 			army_experience = 35
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_attack_factor = 0.04 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_barb_attack_factor = 0.04 tooltip = GER_barb_attack_against_sov_tt }
+			GER_sync_barbarossa_sov_attack = yes
 			add_to_variable = { GER_barb_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
 		}
 		timeout_effect = {
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_attack_factor = -0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_barb_attack_factor = -0.05 tooltip = GER_barb_attack_against_sov_tt }
+			GER_sync_barbarossa_sov_attack = yes
 			add_to_variable = { GER_barb_breakthrough_factor = -0.05 tooltip = breakthrough_factor_tt }
 		}
 	}
@@ -636,9 +522,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 95
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			219 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -662,9 +546,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 160
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			209 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -674,7 +556,8 @@ GER_reform_the_okw = {
 			add_stability = 0.08
 			add_political_power = 150
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_attack_factor = 0.08 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_barb_attack_factor = 0.08 tooltip = GER_barb_attack_against_sov_tt }
+			GER_sync_barbarossa_sov_attack = yes
 			add_to_variable = { GER_barb_winter_attrition_factor = -0.15 tooltip = winter_attrition_factor_tt }
 		}
 		timeout_effect = {
@@ -691,7 +574,8 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war_with = SOV
+			has_country_flag = GER_barbarossa_winter_shock_fired
 		}
 		cost = 75
 		fire_only_once = yes
@@ -703,7 +587,6 @@ GER_reform_the_okw = {
 			GER_barbarossa_dynamic_modifier_tt = yes
 			add_to_variable = { GER_barb_winter_attrition_factor = -0.18 tooltip = winter_attrition_factor_tt }
 			add_to_variable = { GER_barb_attrition = -0.08 tooltip = attrition_tt }
-			add_to_variable = { GER_barb_supply_consumption_factor = -0.08 tooltip = supply_consumption_factor_tt }
 		}
 		ai_will_do = { base = 25 }
 	}
@@ -711,17 +594,64 @@ GER_reform_the_okw = {
 	GER_build_oder_neisse_line = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_country_flag = GER_ostwall_decisions_unlocked }
 		cost = 50
 		fire_only_once = yes
 		days_remove = 70
 		modifier = { civilian_factory_use = 5 }
 		remove_effect = {
-			every_controlled_state = {
-				limit = { OR = { state = 171 state = 176 state = 177 state = 405 state = 406 } }
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes } }
+			custom_effect_tooltip = GER_build_oder_neisse_line_tt
+			hidden_effect = {
+				if = { # Neumark (6 provs)
+					limit = { 171 = { is_controlled_by = ROOT } }
+					171 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6502 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7438 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9069 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9334 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11732 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14446 }
+					}
+				}
+				if = { # Niederschlesien (8 provs)
+					limit = { 406 = { is_controlled_by = ROOT } }
+					406 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 332 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5425 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6045 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8620 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9461 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12071 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12086 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14703 }
+					}
+				}
+				if = { # Mittelschlesien (10 provs)
+					limit = { 176 = { is_controlled_by = ROOT } }
+					176 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7208 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7281 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7753 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8125 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9490 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9562 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12246 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12394 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14665 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14678 }
+					}
+				}
+				if = { # Oberschlesien (6 provs)
+					limit = { 177 = { is_controlled_by = ROOT } }
+					177 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 854 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6250 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7495 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8552 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12552 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14683 }
+					}
+				}
 			}
 		}
 		ai_will_do = { base = 5 }
@@ -730,18 +660,64 @@ GER_reform_the_okw = {
 	GER_build_weichsel_line = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_country_flag = GER_ostwall_decisions_unlocked }
 		available = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
 		cost = 50
 		fire_only_once = yes
 		days_remove = 70
 		modifier = { civilian_factory_use = 5 }
 		remove_effect = {
-			every_controlled_state = {
-				limit = { OR = { state = 215 state = 305 state = 335 state = 249 } }
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes } }
+			custom_effect_tooltip = GER_build_weichsel_line_tt
+			hidden_effect = {
+				if = { # Danzig (3 provs)
+					limit = { 305 = { is_controlled_by_ROOT_or_ally = yes } }
+					305 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4378 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10923 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10998 }
+					}
+				}
+				if = { # Warsaw (13 provs)
+					limit = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
+					215 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 775 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 895 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4856 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5243 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7055 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7307 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8086 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8534 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11774 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11800 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11855 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11881 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12027 }
+					}
+				}
+				if = { # Lodz (5 provs)
+					limit = { 335 = { is_controlled_by_ROOT_or_ally = yes } }
+					335 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4844 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9574 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11922 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11966 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12034 }
+					}
+				}
+				if = { # Katowice (8 provs)
+					limit = { 249 = { is_controlled_by_ROOT_or_ally = yes } }
+					249 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3930 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5266 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5322 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8816 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12711 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12718 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12818 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12829 }
+					}
+				}
 			}
 		}
 		ai_will_do = { base = 5 }
@@ -750,79 +726,206 @@ GER_reform_the_okw = {
 	GER_build_dnjepr_line = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
+		visible = { has_country_flag = GER_ostwall_decisions_unlocked }
+		available = {
+			OR = {
+				138 = { is_controlled_by_ROOT_or_ally = yes }
+				242 = { is_controlled_by_ROOT_or_ally = yes }
+				219 = { is_controlled_by_ROOT_or_ally = yes }
+				233 = { is_controlled_by_ROOT_or_ally = yes }
+			}
 		}
-		available = { 219 = { is_controlled_by_ROOT_or_ally = yes } }
 		cost = 50
 		fire_only_once = yes
 		days_remove = 70
 		modifier = { civilian_factory_use = 5 }
 		remove_effect = {
-			every_controlled_state = {
-				limit = { OR = { state = 219 state = 242 state = 243 } }
-				add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes } }
+			custom_effect_tooltip = GER_build_dnjepr_line_tt
+			hidden_effect = {
+				if = { # Leningrad (1 provs)
+					limit = { 55 = { is_controlled_by_ROOT_or_ally = yes } }
+					55 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10012 }
+					}
+				}
+				if = { # Ingermanland (12 provs)
+					limit = { 586 = { is_controlled_by_ROOT_or_ally = yes } }
+					586 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 221 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 606 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2334 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2808 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3234 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6857 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7254 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8426 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8894 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9984 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9988 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10071 }
+					}
+				}
+				if = { # Pskov (9 provs)
+					limit = { 138 = { is_controlled_by_ROOT_or_ally = yes } }
+					138 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2732 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6821 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7042 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8022 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8282 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8433 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8597 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10127 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10299 }
+					}
+				}
+				if = { # Nevel (12 provs)
+					limit = { 246 = { is_controlled_by_ROOT_or_ally = yes } }
+					246 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 753 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2010 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4438 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4465 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5148 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6632 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10293 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10364 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10382 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10446 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10528 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 15194 }
+					}
+				}
+				if = { # Vitebsk (14 provs)
+					limit = { 244 = { is_controlled_by_ROOT_or_ally = yes } }
+					244 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 178 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 248 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3484 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5495 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5585 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5723 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6652 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8114 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10594 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10639 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10682 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10746 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10815 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 10857 }
+					}
+				}
+				if = { # Minsk (6 provs)
+					limit = { 242 = { is_controlled_by_ROOT_or_ally = yes } }
+					242 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 40 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4031 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9021 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9346 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11020 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11163 }
+					}
+				}
+				if = { # Smolensk (2 provs)
+					limit = { 243 = { is_controlled_by_ROOT_or_ally = yes } }
+					243 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7242 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11485 }
+					}
+				}
+				if = { # Bobruysk (6 provs)
+					limit = { 330 = { is_controlled_by_ROOT_or_ally = yes } }
+					330 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 1080 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 1865 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8731 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9425 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11260 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11393 }
+					}
+				}
+				if = { # Gomel-Mozyr (11 provs)
+					limit = { 241 = { is_controlled_by_ROOT_or_ally = yes } }
+					241 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 250 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 1487 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3731 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4655 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8714 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11703 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 11949 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 14666 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 15107 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 15119 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 15710 }
+					}
+				}
+				if = { # Zhytomyr (6 provs)
+					limit = { 230 = { is_controlled_by_ROOT_or_ally = yes } }
+					230 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 1338 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5256 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 7453 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12174 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12633 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12703 }
+					}
+				}
+				if = { # Kiev (8 provs)
+					limit = { 219 = { is_controlled_by_ROOT_or_ally = yes } }
+					219 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 947 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2965 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4444 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4731 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8295 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9243 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12436 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 15029 }
+					}
+				}
+				if = { # Vinnytsia (10 provs)
+					limit = { 234 = { is_controlled_by_ROOT_or_ally = yes } }
+					234 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 510 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2143 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3215 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4105 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5249 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 6637 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8932 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 12860 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 13233 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 13411 }
+					}
+				}
+				if = { # Balta (6 provs)
+					limit = { 227 = { is_controlled_by_ROOT_or_ally = yes } }
+					227 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 549 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2783 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4149 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5245 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5717 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9014 }
+					}
+				}
+				if = { # Odessa (10 provs)
+					limit = { 233 = { is_controlled_by_ROOT_or_ally = yes } }
+					233 = {
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 114 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 378 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 2511 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 3519 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 4222 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 5474 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8521 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 8522 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 9242 }
+						add_building_construction = { type = bunker level = 3 instant_build = yes province = 13753 }
+					}
+				}
 			}
-		}
-		ai_will_do = { base = 5 }
-	}
-
-	GER_recruit_waffen_ss_nord = {
-		icon = GFX_decision_ger_military_buildup
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			294 = { is_controlled_by_ROOT_or_ally = yes }
-			353 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		cost = 40
-		fire_only_once = yes
-		complete_effect = {
-			GER_bop_shift_party_small = yes
-			add_manpower = 45000
-			army_experience = 15
-		}
-		ai_will_do = { base = 5 }
-	}
-
-	GER_recruit_waffen_ss_west = {
-		icon = GFX_decision_ger_military_buildup
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			333 = { is_controlled_by_ROOT_or_ally = yes }
-			317 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		cost = 40
-		fire_only_once = yes
-		complete_effect = {
-			GER_bop_shift_party_small = yes
-			add_manpower = 60000
-			army_experience = 15
-		}
-		ai_will_do = { base = 5 }
-	}
-
-	GER_recruit_waffen_ss_ost = {
-		icon = GFX_decision_ger_military_buildup
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			185 = { is_controlled_by_ROOT_or_ally = yes }
-			242 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		cost = 40
-		fire_only_once = yes
-		complete_effect = {
-			GER_bop_shift_party_small = yes
-			add_manpower = 75000
-			army_experience = 20
 		}
 		ai_will_do = { base = 5 }
 	}
@@ -830,9 +933,7 @@ GER_reform_the_okw = {
 	GER_panzer_maneuvers_grafenwoehr = {
 		icon = GFX_decision_generic_tank
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = no }
 		available = { has_manpower > 10000 }
 		cost = 40
 		days_remove = 60
@@ -864,9 +965,7 @@ GER_reform_the_okw = {
 	GER_luftwaffe_trials_rechlin = {
 		icon = GFX_decision_generic_air
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = no }
 		cost = 40
 		days_remove = 60
 		fire_only_once = yes
@@ -902,9 +1001,13 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			controls_state = 189
+			controls_state = 190
 		}
-		available = { has_war = no }
+		available = {
+			has_completed_focus = GER_rhineland
+			has_war = no
+		}
 		cost = 50
 		days_remove = 90
 		fire_only_once = yes
@@ -995,9 +1098,7 @@ GER_reform_the_okw = {
 	GER_kummersdorf_weapons_testing = {
 		icon = GFX_decision_generic_research
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = no }
 		cost = 40
 		days_remove = 60
 		fire_only_once = yes
@@ -1031,9 +1132,7 @@ GER_reform_the_okw = {
 	GER_kriegsakademie_staff_wargames = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = no }
 		cost = 40
 		days_remove = 60
 		fire_only_once = yes
@@ -1053,31 +1152,12 @@ GER_reform_the_okw = {
 		ai_will_do = { base = 8 }
 	}
 
-	GER_integrate_czech_beutepanzer = {
-		icon = GFX_decision_generic_tank
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			119 = { is_controlled_by_ROOT_or_ally = yes }
-		}
-		cost = 35
-		fire_only_once = yes
-		complete_effect = {
-			add_offsite_building = { type = arms_factory level = 1 }
-			army_experience = 25
-			mio:GER_porsche_organization = { add_mio_funds = 500 }
-			mio:GER_man_organization = { add_mio_funds = 500 }
-		}
-		ai_will_do = { base = 6 }
-	}
-
 	GER_fernbomber_ural_rail_interdiction = {
 		icon = GFX_decision_generic_air
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_ural_bomber_programm
+			has_war_with = SOV
 		}
 		cost = 50
 		days_remove = 60
@@ -1107,7 +1187,8 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_reichsbahn_breitspur_umbau
+			has_war_with = SOV
 		}
 		cost = 45
 		days_remove = 60
@@ -1126,7 +1207,7 @@ GER_reform_the_okw = {
 				}
 			}
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_supply_consumption_factor = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { GER_barb_supply_consumption_factor = -0.03 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { GER_barb_out_of_supply_factor = -0.10 tooltip = out_of_supply_factor_tt }
 		}
 		ai_will_do = { base = 8 }
@@ -1135,9 +1216,7 @@ GER_reform_the_okw = {
 	GER_heeresgruppe_fuel_rationing = {
 		icon = GFX_decision_oil
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war_with = SOV }
 		cost = 30
 		days_remove = 90
 		days_re_enable = 150
@@ -1155,9 +1234,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 120
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			55 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -1165,18 +1242,22 @@ GER_reform_the_okw = {
 			add_political_power = 60
 			add_war_support = 0.05
 			army_experience = 25
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
+			add_to_variable = { GER_barb_out_of_supply_factor = -0.06 tooltip = out_of_supply_factor_tt }
 		}
 		timeout_effect = {
 			add_political_power = -25
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_coordination_bonus = -0.04 tooltip = coordination_bonus_tt }
+			add_to_variable = { GER_barb_out_of_supply_factor = 0.06 tooltip = out_of_supply_factor_tt }
 		}
 	}
 
 	GER_directive_41_fall_blau = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war_with = SOV }
 		available = {
 			OR = {
 				has_completed_focus = GER_schwerpunkt_kaukasus_fall_blau
@@ -1200,9 +1281,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 120
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			271 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -1210,9 +1289,15 @@ GER_reform_the_okw = {
 			add_political_power = 75
 			add_war_support = 0.05
 			army_experience = 30
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
 		}
 		timeout_effect = {
 			add_war_support = -0.05
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_attack_factor = -0.05 tooltip = GER_barb_attack_against_sov_tt }
+			GER_sync_barbarossa_sov_attack = yes
+			add_to_variable = { GER_barb_attrition = 0.06 tooltip = attrition_tt }
 		}
 	}
 
@@ -1222,9 +1307,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 160
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			15 = { is_controlled_by_ROOT_or_ally = yes }
 		}
@@ -1233,9 +1316,14 @@ GER_reform_the_okw = {
 			add_political_power = 100
 			GER_economy_dynamic_modifier_tt = yes
 			add_to_variable = { GER_mefo_bills_fuel_gain_factor_from_states = 0.15 tooltip = fuel_gain_factor_from_states_tt }
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_fuel_consumption_factor = -0.08 tooltip = army_fuel_consumption_factor_tt }
 		}
 		timeout_effect = {
 			add_fuel = -15000
+			GER_barbarossa_dynamic_modifier_tt = yes
+			add_to_variable = { GER_barb_fuel_consumption_factor = 0.08 tooltip = army_fuel_consumption_factor_tt }
+			add_to_variable = { GER_barb_speed_factor = -0.04 tooltip = army_speed_factor_tt }
 		}
 	}
 
@@ -1245,9 +1333,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 180
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			has_global_flag = GER_weisung_nr_17
 			has_war_with = ENG
@@ -1273,9 +1359,7 @@ GER_reform_the_okw = {
 		is_good = no
 		days_mission_timeout = 180
 		selectable_mission = no
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = {
 			271 = { is_controlled_by_ROOT_or_ally = yes }
 			532 = { is_controlled_by_ROOT_or_ally = yes }
@@ -1285,7 +1369,8 @@ GER_reform_the_okw = {
 			add_political_power = 100
 			GER_barbarossa_dynamic_modifier_tt = yes
 			add_to_variable = { GER_barb_fuel_consumption_factor = -0.10 tooltip = army_fuel_consumption_factor_tt }
-			add_to_variable = { GER_barb_attack_factor = 0.06 tooltip = army_attack_factor_tt }
+			add_to_variable = { GER_barb_attack_factor = 0.06 tooltip = GER_barb_attack_against_sov_tt }
+			GER_sync_barbarossa_sov_attack = yes
 		}
 		timeout_effect = {
 			add_war_support = -0.05
@@ -1299,7 +1384,7 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_case_anton_vichy
 		}
 		available = {
 			OR = {
@@ -1339,7 +1424,7 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_fortification
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_atlantikwall_fortress
 		}
 		available = {
 			has_equipment = { infantry_weapon_archetype > 999 }
@@ -1386,10 +1471,12 @@ GER_reform_the_okw = {
 		icon = GFX_decision_generic_tank
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_fall_gelb
+			has_war_with = FRA
 		}
 		available = {
 			has_army_experience > 24
+			command_power > 24
 		}
 		cost = 50
 		fire_only_once = yes
@@ -1397,11 +1484,11 @@ GER_reform_the_okw = {
 		complete_effect = {
 			army_experience = -25
 			add_command_power = -25
-			show_ideas_tooltip = GER_panzer_lehr_surge_idea
+			show_ideas_tooltip = GER_wacht_am_rhein_surge_idea
 			custom_effect_tooltip = LFR_idea_duration_60_tt
 			hidden_effect = {
 				add_timed_idea = {
-					idea = GER_panzer_lehr_surge_idea
+					idea = GER_wacht_am_rhein_surge_idea
 					days = 60
 				}
 			}
@@ -1421,7 +1508,13 @@ GER_reform_the_okw = {
 		}
 		available = {
 			OR = {
-				is_in_faction_with = FIN
+				AND = {
+					is_in_faction_with = FIN
+					custom_trigger_tooltip = {
+						tooltip = GER_winter_war_fought_tt
+						SOV = { has_country_flag = sov_larp_winter_war_fought }
+					}
+				}
 				has_war_with = SOV
 			}
 		}
@@ -1438,9 +1531,7 @@ GER_reform_the_okw = {
 	GER_axis_joint_staff_drills = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = yes }
 		available = {
 			any_other_country = {
 				is_in_faction_with = GER
@@ -1472,44 +1563,6 @@ GER_reform_the_okw = {
 		}
 		ai_will_do = { base = 6 }
 	}
-
-	GER_operation_oak_rescue = {
-		icon = GFX_decision_generic_civil_support
-		allowed = { original_tag = GER }
-		visible = {
-			ITA = {
-				exists = yes
-				NOT = { has_war_with = GER }
-			}
-		}
-		available = {
-			has_equipment = { infantry_weapon_archetype > 1999 }
-			ITA = {
-				has_war = yes
-				has_capitulated = no
-				surrender_progress > 0.55
-			}
-		}
-		cost = 40
-		fire_only_once = yes
-		days_remove = 45
-		complete_effect = {
-			send_equipment = { equipment = infantry_weapon_archetype amount = 2000 target = ITA }
-			add_command_power = -20
-		}
-		remove_effect = {
-			add_war_support = 0.05
-			army_experience = 25
-			ITA = {
-				add_stability = 0.08
-				add_war_support = 0.08
-				army_experience = 25
-			}
-			GER_wehrmacht_dynamic_modifier_tt = yes
-			add_to_variable = { GER_wehrmacht_army_org_factor = 0.02 tooltip = army_org_factor_tt }
-		}
-		ai_will_do = { base = 8 }
-	}
 }
 
 GER_balance_of_power_category = {
@@ -1517,17 +1570,18 @@ GER_balance_of_power_category = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_power_balance = { id = GER_power_balance }
+			NOT = { has_country_flag = GER_bop_settled }
 		}
 		available = {
 			OR = {
 				power_balance_value = {
 					id = GER_power_balance
-					value < -0.60
+					value < -0.75
 				}
 				power_balance_value = {
 					id = GER_power_balance
-					value > 0.60
+					value > 0.75
 				}
 				has_completed_focus = GER_a_strong_successor
 				has_completed_focus = GER_loyalty_to_the_fuhrer
@@ -1540,7 +1594,7 @@ GER_balance_of_power_category = {
 				limit = {
 					power_balance_value = {
 						id = GER_power_balance
-						value < -0.15
+						value < -0.75
 					}
 				}
 				GER_settle_bop_wehrmacht = yes
@@ -1549,7 +1603,7 @@ GER_balance_of_power_category = {
 				limit = {
 					power_balance_value = {
 						id = GER_power_balance
-						value > 0.15
+						value > 0.75
 					}
 				}
 				GER_settle_bop_party = yes
@@ -1563,8 +1617,14 @@ GER_balance_of_power_category = {
 			modifier = {
 				add = 50
 				OR = {
-					has_completed_focus = GER_a_strong_successor
-					has_completed_focus = GER_loyalty_to_the_fuhrer
+					power_balance_value = {
+						id = GER_power_balance
+						value < -0.75
+					}
+					power_balance_value = {
+						id = GER_power_balance
+						value > 0.75
+					}
 				}
 			}
 		}
@@ -1643,7 +1703,7 @@ GER_balance_of_power_category = {
 		fire_only_once = yes
 		days_remove = 120
 		modifier = {
-			supply_consumption_factor = -0.08
+			supply_consumption_factor = -0.03
 			attrition = -0.08
 			consumer_goods_factor = 0.03
 		}
@@ -1778,7 +1838,6 @@ GER_balance_of_power_category = {
 		modifier = {
 			industrial_capacity_factory = 0.08
 			production_speed_arms_factory_factor = 0.05
-			special_forces_cap = 0.10
 			stability_factor = -0.06
 		}
 		complete_effect = {
@@ -1792,7 +1851,7 @@ GER_balance_of_power_category = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
 		}
 		cost = 100
 		fire_only_once = yes
@@ -1809,9 +1868,7 @@ GER_mefo_bills_category = {
 	GER_economic_direction_mission = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
-		activation = {
-			always = yes
-		}
+		activation = { always = no }
 		available = { always = no }
 		cancel_trigger = {
 			OR = {
@@ -1842,13 +1899,15 @@ GER_mefo_bills_category = {
 
 	GER_mefo_quarterly_interest = {
 		icon = GFX_decision_generic_industry
+		priority = 110
 		allowed = { original_tag = GER }
 		is_good = no
 		days_mission_timeout = 180
 		selectable_mission = no
 
 		activation = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			check_variable = { GER_mefo_bills_consumer_goods_factor < 1 }
 		}
 
 		available = {
@@ -1875,9 +1934,7 @@ GER_mefo_bills_category = {
 	GER_seize_austrian_gold = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_completed_focus = GER_anschluss }
 		available = { 199 = { is_controlled_by = GER } }
 		cost = 35
 		fire_only_once = yes
@@ -1889,32 +1946,10 @@ GER_mefo_bills_category = {
 		ai_will_do = { base = 20 }
 	}
 
-	GER_seize_czech_gold = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = { 119 = { is_controlled_by = GER } }
-		cost = 35
-		fire_only_once = yes
-		complete_effect = {
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.08 tooltip = consumer_goods_factor_tt }
-			119 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-		}
-		ai_will_do = { base = 20 }
-	}
-
 	GER_seize_polish_gold = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_completed_focus = GER_fall_weiss }
 		available = { 215 = { is_controlled_by_ROOT_or_ally = yes } }
 		cost = 35
 		fire_only_once = yes
@@ -1928,9 +1963,7 @@ GER_mefo_bills_category = {
 	GER_seize_benelux_gold = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_completed_focus = GER_fall_gelb }
 		available = {
 			333 = { is_controlled_by_ROOT_or_ally = yes }
 			317 = { is_controlled_by_ROOT_or_ally = yes }
@@ -1947,9 +1980,7 @@ GER_mefo_bills_category = {
 	GER_seize_french_gold = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_completed_focus = GER_fall_gelb }
 		available = { 334 = { is_controlled_by_ROOT_or_ally = yes } }
 		cost = 40
 		fire_only_once = yes
@@ -1964,9 +1995,7 @@ GER_mefo_bills_category = {
 	GER_enforce_price_controls = {
 		icon = GFX_decision_eng_trade_unions_support
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_country_flag = GER_price_controls_unlocked }
 		cost = 50
 		days_remove = 150
 		fire_only_once = yes
@@ -1982,7 +2011,8 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			has_completed_focus = GER_roll_over_mefo_bills
 		}
 		cost = 150
 		fire_only_once = yes
@@ -1990,11 +2020,11 @@ GER_mefo_bills_category = {
 			set_country_flag = GER_mefo_redeemed
 			GER_morph_to_wirtschaftswunder = yes
 			show_ideas_tooltip = GER_mefo_redemption_austerity
-			custom_effect_tooltip = LFR_idea_duration_240_tt
+			custom_effect_tooltip = LFR_idea_duration_360_tt
 			hidden_effect = {
 				add_timed_idea = {
 					idea = GER_mefo_redemption_austerity
-					days = 240
+					days = 360
 				}
 			}
 			GER_economy_dynamic_modifier_tt = yes
@@ -2010,7 +2040,7 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
 		cost = 55
 		days_remove = 90
@@ -2031,7 +2061,8 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			has_active_mission = GER_mefo_quarterly_interest
 		}
 		cost = 60
 		fire_only_once = yes
@@ -2051,7 +2082,8 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_fundraising
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			check_variable = { GER_mefo_bills_tier > 0 }
 		}
 		cost = 45
 		days_remove = 120
@@ -2076,7 +2108,7 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_factory
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
 		available = {
 			has_completed_focus = GER_four_year_plan
@@ -2097,7 +2129,8 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_consumer_goods
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
+			has_war = no
 		}
 		cost = 50
 		days_remove = 60
@@ -2115,7 +2148,7 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_break_treaty
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
 		available = {
 			OR = {
@@ -2138,7 +2171,7 @@ GER_mefo_bills_category = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_mefo_redeemed }
 		}
 		available = {
 			OR = {
@@ -2160,382 +2193,14 @@ GER_mefo_bills_category = {
 		}
 		ai_will_do = { base = 8 }
 	}
-}
 
-GER_plunder_economy_category = {
-	GER_enable_occupied_plunder = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		cost = 35
-		complete_effect = {
-			set_country_flag = GER_plunder_enabled
-			GER_bop_shift_party_small = yes
-			custom_effect_tooltip = GER_plunder_enabled_tt
-		}
-		ai_will_do = { base = 5 }
-	}
-
-	GER_halt_occupied_plunder = {
-		icon = GFX_decision_eng_trade_unions_support
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		cost = 25
-		complete_effect = {
-			clr_country_flag = GER_plunder_enabled
-			GER_bop_shift_wehrmacht_small = yes
-			custom_effect_tooltip = GER_plunder_halted_tt
-		}
-		ai_will_do = { base = 0 }
-	}
-
-	GER_french_reparations_increase = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_french_reparations_max_tt
-				check_variable = { GER_french_reparations_level < 5 }
-			}
-		}
-		cost = 35
-		days_re_enable = 180
-		complete_effect = {
-			add_to_variable = { GER_french_reparations_level = 1 }
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
-			every_controlled_state = {
-				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
-				add_compliance = -12
-				add_resistance = 8
-			}
-		}
-		ai_will_do = { base = 4 }
-	}
-
-	GER_french_reparations_ease = {
-		icon = GFX_decision_eng_trade_unions_support
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_french_reparations_min_tt
-				check_variable = { GER_french_reparations_level > 0 }
-			}
-		}
-		cost = 25
-		days_re_enable = 180
-		complete_effect = {
-			add_to_variable = { GER_french_reparations_level = -1 }
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.02 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = -0.02 tooltip = industrial_capacity_factory_tt }
-			every_controlled_state = {
-				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
-				add_compliance = 15
-				add_resistance = -10
-			}
-		}
-		ai_will_do = { base = 2 }
-	}
-
-	GER_plunder_of_poland = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = GER }
-		days_mission_timeout = GER_days_till_plunder
-		is_good = yes
-		selectable_mission = no
-		activation = {
-			always = yes
-		}
-		available = {
-			OR = {
-				NOT = { has_country_flag = GER_plunder_enabled }
-				all_controlled_state = {
-					OR = {
-						NOT = { is_core_of = POL }
-						is_core_of = GER
-						industrial_complex < 1
-					}
-				}
-			}
-		}
-		timeout_effect = {
-			random_controlled_state = {
-				limit = {
-					is_core_of = POL
-					NOT = { is_core_of = GER }
-					industrial_complex > 0
-				}
-				remove_building = { type = industrial_complex level = 1 }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				add_resistance = 8
-				add_compliance = -4
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						has_country_flag = GER_plunder_enabled
-						any_controlled_state = {
-							is_core_of = POL
-							NOT = { is_core_of = GER }
-							industrial_complex > 0
-						}
-					}
-					activate_mission = GER_plunder_of_poland
-				}
-			}
-		}
-	}
-
-	GER_plunder_of_france = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = GER }
-		days_mission_timeout = GER_days_till_plunder
-		is_good = yes
-		selectable_mission = no
-		activation = {
-			always = yes
-		}
-		available = {
-			OR = {
-				NOT = { has_country_flag = GER_plunder_enabled }
-				all_controlled_state = {
-					OR = {
-						NOT = { is_core_of = FRA }
-						is_core_of = GER
-						industrial_complex < 1
-					}
-				}
-			}
-		}
-		timeout_effect = {
-			random_controlled_state = {
-				limit = {
-					is_core_of = FRA
-					NOT = { is_core_of = GER }
-					industrial_complex > 0
-				}
-				remove_building = { type = industrial_complex level = 1 }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				add_resistance = 8
-				add_compliance = -4
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						has_country_flag = GER_plunder_enabled
-						any_controlled_state = {
-							is_core_of = FRA
-							NOT = { is_core_of = GER }
-							industrial_complex > 0
-						}
-					}
-					activate_mission = GER_plunder_of_france
-				}
-			}
-		}
-	}
-
-	GER_plunder_of_east = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = GER }
-		days_mission_timeout = GER_days_till_plunder
-		is_good = yes
-		selectable_mission = no
-		activation = {
-			always = yes
-		}
-		available = {
-			OR = {
-				NOT = { has_country_flag = GER_plunder_enabled }
-				all_controlled_state = {
-					OR = {
-						NOT = { is_core_of = SOV }
-						is_core_of = GER
-						industrial_complex < 1
-					}
-				}
-			}
-		}
-		timeout_effect = {
-			random_controlled_state = {
-				limit = {
-					is_core_of = SOV
-					NOT = { is_core_of = GER }
-					industrial_complex > 0
-				}
-				remove_building = { type = industrial_complex level = 1 }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				add_resistance = 10
-				add_compliance = -5
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						has_country_flag = GER_plunder_enabled
-						any_controlled_state = {
-							is_core_of = SOV
-							NOT = { is_core_of = GER }
-							industrial_complex > 0
-						}
-					}
-					activate_mission = GER_plunder_of_east
-				}
-			}
-		}
-	}
-
-	GER_capture_intact_kharkov_works = {
-		icon = GFX_decision_generic_factory
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			223 = {
-				is_controlled_by_ROOT_or_ally = yes
-				custom_trigger_tooltip = {
-					tooltip = GER_state_not_evacuated_tt
-					NOT = { has_state_flag = sov_larp_evacuated }
-				}
-			}
-		}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {
-			223 = { set_state_flag = sov_larp_evacuated }
-			add_offsite_building = { type = arms_factory level = 2 }
-			mio:GER_henschel_organization = { add_mio_funds = 800 }
-			mio:GER_man_organization = { add_mio_funds = 800 }
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	GER_capture_intact_ukraine_combinats = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			219 = { is_controlled_by_ROOT_or_ally = yes }
-			237 = {
-				is_controlled_by_ROOT_or_ally = yes
-				custom_trigger_tooltip = {
-					tooltip = GER_state_not_evacuated_tt
-					NOT = { has_state_flag = sov_larp_evacuated }
-				}
-			}
-		}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {
-			237 = { set_state_flag = sov_larp_evacuated }
-			add_offsite_building = { type = industrial_complex level = 2 }
-			add_offsite_building = { type = arms_factory level = 1 }
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_local_resources_factor = 0.08 tooltip = local_resources_factor_tt }
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	GER_capture_intact_leningrad_kirov = {
-		icon = GFX_decision_generic_factory
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		available = {
-			55 = {
-				is_controlled_by_ROOT_or_ally = yes
-				custom_trigger_tooltip = {
-					tooltip = GER_state_not_evacuated_tt
-					NOT = { has_state_flag = sov_larp_evacuated }
-				}
-			}
-		}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {
-			55 = { set_state_flag = sov_larp_evacuated }
-			add_offsite_building = { type = arms_factory level = 2 }
-			mio:GER_porsche_organization = { add_mio_funds = 800 }
-		}
-		ai_will_do = { base = 10 }
-	}
-
-	GER_dismantle_occupied_factories = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		cost = 40
-		days_re_enable = 180
-		complete_effect = {
-			GER_bop_shift_party_small = yes
-			random_controlled_state = {
-				limit = {
-					OR = { is_core_of = FRA is_core_of = POL }
-					NOT = { is_core_of = GER }
-					industrial_complex > 1
-				}
-				remove_building = { type = industrial_complex level = 1 }
-				add_resistance = 15
-				add_compliance = -10
-			}
-			random_owned_controlled_state = {
-				limit = { is_core_of = GER }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-		ai_will_do = { base = 3 }
-	}
-
-	GER_collaborative_industrial_contracts = {
-		icon = GFX_decision_eng_trade_unions_support
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		cost = 60
-		days_remove = 90
-		days_re_enable = 240
-		modifier = {
-			consumer_goods_factor = 0.03
-		}
-		remove_effect = {
-			GER_bop_shift_wehrmacht_small = yes
-			every_controlled_state = {
-				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
-				add_compliance = 10
-				add_resistance = -6
-			}
-			add_offsite_building = { type = industrial_complex level = 1 }
-		}
-		ai_will_do = { base = 3 }
-	}
-}
-
-GER_autarky_category = {
 	GER_drill_baby_drill = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
+		available = { has_completed_focus = GER_autarky }
 		cost = 100
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 5 }
@@ -2550,8 +2215,9 @@ GER_autarky_category = {
 		icon = GFX_decision_eng_trade_unions_support
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
+		available = { has_completed_focus = GER_autarky }
 		cost = 100
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 5 }
@@ -2566,7 +2232,7 @@ GER_autarky_category = {
 		icon = GFX_decision_steel
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
 		available = { has_completed_focus = GER_deutscher_stahl }
 		cost = 25
@@ -2582,7 +2248,7 @@ GER_autarky_category = {
 		icon = GFX_decision_steel
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
 		available = { has_completed_focus = GER_deutscher_stahl }
 		cost = 25
@@ -2598,9 +2264,12 @@ GER_autarky_category = {
 		icon = GFX_decision_oil
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { has_tech = excavation_3_technology }
+		available = {
+			has_completed_focus = GER_autarky
+			has_tech = excavation_3_technology
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2618,9 +2287,12 @@ GER_autarky_category = {
 		icon = GFX_decision_oil
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { has_completed_focus = GER_romanian_oil }
+		available = {
+			has_completed_focus = GER_romanian_oil
+			157 = { is_controlled_by_ROOT_or_ally = yes }
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2637,8 +2309,9 @@ GER_autarky_category = {
 		icon = GFX_decision_aluminium
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
+		available = { has_completed_focus = GER_autarky }
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2652,9 +2325,13 @@ GER_autarky_category = {
 		icon = GFX_decision_aluminium
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { has_completed_focus = GER_hungarian_aluminium }
+		available = {
+			has_completed_focus = GER_hungarian_aluminium
+			200 = { is_controlled_by_ROOT_or_ally = yes }
+			201 = { is_controlled_by_ROOT_or_ally = yes }
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2672,9 +2349,12 @@ GER_autarky_category = {
 		icon = GFX_decision_tungsten
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { has_tech = excavation_2_technology }
+		available = {
+			has_completed_focus = GER_autarky
+			has_tech = excavation_2_technology
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2688,9 +2368,12 @@ GER_autarky_category = {
 		icon = GFX_decision_tungsten
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { controls_state = 27 }
+		available = {
+			has_completed_focus = GER_autarky
+			controls_state = 27
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2704,9 +2387,12 @@ GER_autarky_category = {
 		icon = GFX_decision_chromium
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
-		available = { FIN = { controls_state = 350 } }
+		available = {
+			has_completed_focus = GER_autarky
+			FIN = { controls_state = 350 }
+		}
 		cost = 25
 		fire_only_once = yes
 		modifier = { civilian_factory_use = 3 }
@@ -2732,7 +2418,7 @@ GER_autarky_category = {
 		icon = GFX_decision_chromium
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_autarky
 		}
 		available = {
 			142 = { is_controlled_by_ROOT_or_ally = yes }
@@ -2752,118 +2438,370 @@ GER_autarky_category = {
 	}
 }
 
-GER_propaganda_campaigns_category = {
-	GER_prop_volksempfaenger_broadcasts = {
-		icon = GFX_decision_eng_propaganda_campaigns
-		priority = 80
+GER_plunder_economy_category = {
+	GER_plunder_of_occupied_europe = {
+		icon = GFX_decision_generic_construction
+		priority = 110
+		allowed = { original_tag = GER }
+		days_mission_timeout = GER_days_till_plunder
+		is_good = yes
+		selectable_mission = no
+		activation = {
+			has_country_flag = GER_plunder_enabled
+			any_controlled_state = {
+				OR = {
+					is_core_of = POL
+					is_core_of = FRA
+					is_core_of = SOV
+				}
+				NOT = { is_core_of = GER }
+				industrial_complex > 0
+			}
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				NOT = { has_country_flag = GER_plunder_enabled }
+				NOT = {
+					any_controlled_state = {
+						OR = {
+							is_core_of = POL
+							is_core_of = FRA
+							is_core_of = SOV
+						}
+						NOT = { is_core_of = GER }
+						industrial_complex > 0
+					}
+				}
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = GER_plunder_of_occupied_europe_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = POL
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = POL
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+						if = {
+							limit = { industrial_complex > 1 }
+							remove_building = { type = industrial_complex level = 2 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 2 }
+							}
+						}
+						else = {
+							remove_building = { type = industrial_complex level = 1 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 1 }
+							}
+						}
+						add_resistance = 12
+						add_compliance = -6
+					}
+				}
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = FRA
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = FRA
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+						if = {
+							limit = { industrial_complex > 1 }
+							remove_building = { type = industrial_complex level = 2 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 2 }
+							}
+						}
+						else = {
+							remove_building = { type = industrial_complex level = 1 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 1 }
+							}
+						}
+						add_resistance = 12
+						add_compliance = -6
+					}
+				}
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = SOV
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = SOV
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+						if = {
+							limit = { industrial_complex > 1 }
+							remove_building = { type = industrial_complex level = 2 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 2 }
+							}
+						}
+						else = {
+							remove_building = { type = industrial_complex level = 1 }
+							ROOT = {
+								add_offsite_building = { type = arms_factory level = 1 }
+							}
+						}
+						add_resistance = 15
+						add_compliance = -8
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = GER_plunder_enabled
+						any_controlled_state = {
+							OR = {
+								is_core_of = POL
+								is_core_of = FRA
+								is_core_of = SOV
+							}
+							NOT = { is_core_of = GER }
+							industrial_complex > 0
+						}
+					}
+					activate_mission = GER_plunder_of_occupied_europe
+				}
+			}
+		}
+	}
+
+	GER_enable_occupied_plunder = {
+		icon = GFX_decision_generic_construction
+		priority = 100
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			NOT = { has_country_flag = GER_plunder_enabled }
+			has_war = yes
+		}
+		cost = 35
+		complete_effect = {
+			set_country_flag = GER_plunder_enabled
+			GER_bop_shift_party_small = yes
+			custom_effect_tooltip = GER_plunder_enabled_tt
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	GER_halt_occupied_plunder = {
+		icon = GFX_decision_eng_trade_unions_support
+		priority = 95
+		allowed = { original_tag = GER }
+		visible = {
+			has_country_flag = GER_plunder_enabled
 		}
 		cost = 25
-		days_remove = 120
-		days_re_enable = 240
-		modifier = {
-			war_support_factor = 0.06
-			political_power_factor = 0.08
-			drift_defence_factor = 0.20
+		complete_effect = {
+			clr_country_flag = GER_plunder_enabled
+			GER_bop_shift_wehrmacht_small = yes
+			custom_effect_tooltip = GER_plunder_halted_tt
 		}
-		remove_effect = {
-			custom_effect_tooltip = GER_prop_long_term_strain_tt
-			GER_reichsapparat_dynamic_modifier_tt = yes
-			add_to_variable = { GER_reichsapparat_stability_factor = -0.01 tooltip = stability_factor_tt }
-			add_to_variable = { GER_reichsapparat_war_support_factor = -0.01 tooltip = war_support_factor_tt }
-		}
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 4
-				has_war_support < 0.70
-			}
-		}
+		ai_will_do = { base = 0 }
 	}
 
-	GER_prop_winterhilfswerk = {
-		icon = GFX_decision_eng_propaganda_campaigns
-		priority = 70
+	GER_french_reparations_increase = {
+		icon = GFX_decision_generic_industry
+		priority = 90
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			FRA = { has_capitulated = yes }
+			has_country_flag = GER_french_reparations_unlocked
 		}
-		cost = 30
-		days_remove = 120
-		days_re_enable = 240
-		modifier = {
-			stability_factor = 0.06
-			consumer_goods_factor = -0.03
-			political_power_gain = 0.08
+		available = {
+			any_controlled_state = {
+				is_core_of = FRA
+				NOT = { is_core_of = GER }
+			}
+			custom_trigger_tooltip = {
+				tooltip = GER_french_reparations_max_tt
+				check_variable = { GER_french_reparations_level < 3 }
+			}
 		}
-		remove_effect = {
-			custom_effect_tooltip = GER_prop_long_term_strain_tt
+		cost = 45
+		days_re_enable = 180
+		complete_effect = {
+			add_to_variable = { GER_french_reparations_level = 1 }
 			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.015 tooltip = consumer_goods_factor_tt }
-			GER_reichsapparat_dynamic_modifier_tt = yes
-			add_to_variable = { GER_reichsapparat_stability_factor = -0.01 tooltip = stability_factor_tt }
-		}
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 4
-				has_stability < 0.65
+			add_to_variable = { GER_mefo_bills_consumer_goods_factor = -0.03 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { GER_mefo_bills_industrial_capacity_factory = 0.03 tooltip = industrial_capacity_factory_tt }
+			every_controlled_state = {
+				limit = { is_core_of = FRA NOT = { is_core_of = GER } }
+				add_compliance = -15
+				add_resistance = 10
 			}
 		}
+		ai_will_do = { base = 4 }
 	}
 
-	GER_prop_die_deutsche_wochenschau = {
-		icon = GFX_decision_generic_political_rally
-		priority = 60
+	GER_capture_intact_soviet_industry = {
+		icon = GFX_decision_generic_factory
+		priority = 85
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war_with = SOV
+			OR = {
+				223 = { NOT = { has_state_flag = sov_larp_evacuated } }
+				237 = { NOT = { has_state_flag = sov_larp_evacuated } }
+				55 = { NOT = { has_state_flag = sov_larp_evacuated } }
+			}
 		}
+		available = {
+			OR = {
+				223 = {
+					is_controlled_by_ROOT_or_ally = yes
+					custom_trigger_tooltip = {
+						tooltip = GER_state_not_evacuated_tt
+						NOT = { has_state_flag = sov_larp_evacuated }
+					}
+				}
+				AND = {
+					219 = { is_controlled_by_ROOT_or_ally = yes }
+					237 = {
+						is_controlled_by_ROOT_or_ally = yes
+						custom_trigger_tooltip = {
+							tooltip = GER_state_not_evacuated_tt
+							NOT = { has_state_flag = sov_larp_evacuated }
+						}
+					}
+				}
+				55 = {
+					is_controlled_by_ROOT_or_ally = yes
+					custom_trigger_tooltip = {
+						tooltip = GER_state_not_evacuated_tt
+						NOT = { has_state_flag = sov_larp_evacuated }
+					}
+				}
+			}
+		}
+		cost = 25
+		complete_effect = {
+			if = {
+				limit = {
+					223 = {
+						is_controlled_by_ROOT_or_ally = yes
+						custom_trigger_tooltip = {
+							tooltip = GER_state_not_evacuated_tt
+							NOT = { has_state_flag = sov_larp_evacuated }
+						}
+					}
+				}
+				223 = { set_state_flag = sov_larp_evacuated }
+				add_offsite_building = { type = arms_factory level = 2 }
+				mio:GER_henschel_organization = { add_mio_funds = 800 }
+				mio:GER_man_organization = { add_mio_funds = 800 }
+			}
+			if = {
+				limit = {
+					219 = { is_controlled_by_ROOT_or_ally = yes }
+					237 = {
+						is_controlled_by_ROOT_or_ally = yes
+						custom_trigger_tooltip = {
+							tooltip = GER_state_not_evacuated_tt
+							NOT = { has_state_flag = sov_larp_evacuated }
+						}
+					}
+				}
+				237 = { set_state_flag = sov_larp_evacuated }
+				add_offsite_building = { type = industrial_complex level = 2 }
+				add_offsite_building = { type = arms_factory level = 1 }
+				GER_economy_dynamic_modifier_tt = yes
+				add_to_variable = { GER_mefo_bills_local_resources_factor = 0.08 tooltip = local_resources_factor_tt }
+			}
+			if = {
+				limit = {
+					55 = {
+						is_controlled_by_ROOT_or_ally = yes
+						custom_trigger_tooltip = {
+							tooltip = GER_state_not_evacuated_tt
+							NOT = { has_state_flag = sov_larp_evacuated }
+						}
+					}
+				}
+				55 = { set_state_flag = sov_larp_evacuated }
+				add_offsite_building = { type = arms_factory level = 2 }
+				mio:GER_porsche_organization = { add_mio_funds = 800 }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	GER_prop_volksempfaenger_broadcasts = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		priority = 50
+		allowed = { original_tag = GER }
+		visible = { has_war = yes }
 		cost = 30
 		days_remove = 150
 		days_re_enable = 240
 		modifier = {
-			war_support_weekly = 0.003
-			command_power_gain_mult = 0.12
+			stability_factor = 0.06
+			war_support_factor = 0.08
+			command_power_gain_mult = 0.10
 			army_morale_factor = 0.04
 		}
 		remove_effect = {
 			custom_effect_tooltip = GER_prop_long_term_strain_tt
 			GER_reichsapparat_dynamic_modifier_tt = yes
+			add_to_variable = { GER_reichsapparat_stability_factor = -0.015 tooltip = stability_factor_tt }
 			add_to_variable = { GER_reichsapparat_war_support_factor = -0.015 tooltip = war_support_factor_tt }
 			add_to_variable = { GER_reichsapparat_political_power_factor = -0.01 tooltip = political_power_factor_tt }
 		}
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 3
-				has_war_support < 0.65
+				add = 4
+				OR = {
+					has_war_support < 0.70
+					has_stability < 0.65
+				}
 			}
 		}
 	}
 
 	GER_prop_raeder_muessen_rollen = {
 		icon = GFX_decision_generic_construction
-		priority = 50
+		priority = 40
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = yes }
 		cost = 40
 		days_remove = 150
 		days_re_enable = 240
 		modifier = {
-			supply_consumption_factor = -0.10
+			supply_consumption_factor = -0.03
 			production_speed_rail_way_factor = 0.15
-			winter_attrition_factor = -0.10
+			fuel_gain_factor = 0.12
+			winter_attrition_factor = -0.08
 		}
 		remove_effect = {
 			custom_effect_tooltip = GER_prop_long_term_strain_tt
 			GER_economy_dynamic_modifier_tt = yes
 			add_to_variable = { GER_mefo_bills_consumer_goods_factor = 0.025 tooltip = consumer_goods_factor_tt }
 			add_to_variable = { GER_mefo_bills_production_speed_industrial_complex_factor = -0.02 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { GER_mefo_bills_fuel_gain_factor = -0.02 tooltip = fuel_gain_factor_tt }
 			GER_wehrmacht_dynamic_modifier_tt = yes
 			add_to_variable = { GER_wehrmacht_attrition = 0.02 tooltip = attrition_tt }
 		}
@@ -2876,45 +2814,11 @@ GER_propaganda_campaigns_category = {
 		}
 	}
 
-	GER_prop_kohlenklau_sparen = {
-		icon = GFX_decision_generic_industry
-		priority = 40
-		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
-		cost = 40
-		days_remove = 150
-		days_re_enable = 240
-		modifier = {
-			fuel_gain_factor = 0.15
-			industrial_capacity_factory = 0.06
-			stability_factor = -0.03
-		}
-		remove_effect = {
-			custom_effect_tooltip = GER_prop_long_term_strain_tt
-			GER_economy_dynamic_modifier_tt = yes
-			add_to_variable = { GER_mefo_bills_production_factory_max_efficiency_factor = -0.025 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { GER_mefo_bills_fuel_gain_factor = -0.025 tooltip = fuel_gain_factor_tt }
-			GER_reichsapparat_dynamic_modifier_tt = yes
-			add_to_variable = { GER_reichsapparat_stability_factor = -0.02 tooltip = stability_factor_tt }
-		}
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 3
-				fuel_ratio < 0.35
-			}
-		}
-	}
-
 	GER_prop_anti_bolshevik_crusade = {
 		icon = GFX_decision_generic_prepare_civil_war
 		priority = 30
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war_with = SOV }
 		cost = 50
 		days_remove = 180
 		days_re_enable = 300
@@ -2949,7 +2853,8 @@ GER_propaganda_campaigns_category = {
 		priority = 20
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war = yes
+			has_completed_focus = GER_totaler_krieg
 		}
 		cost = 60
 		days_remove = 180
@@ -2983,7 +2888,11 @@ GER_propaganda_campaigns_category = {
 		priority = 10
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war = yes
+			OR = {
+				has_completed_focus = GER_wunderwaffe
+				has_completed_focus = GER_endsieg_wunderwaffen
+			}
 		}
 		cost = 75
 		days_remove = 180
@@ -3028,7 +2937,10 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			OR = {
+				has_completed_focus = GER_appoint_speer
+				has_completed_focus = GER_totaler_krieg
+			}
 		}
 		cost = 60
 		days_remove = 180
@@ -3050,9 +2962,7 @@ GER_war_cabinet_crises_category = {
 	GER_fuel_rationing_decree = {
 		icon = GFX_decision_oil
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war = yes }
 		cost = 40
 		days_remove = 180
 		days_re_enable = 240
@@ -3073,9 +2983,7 @@ GER_war_cabinet_crises_category = {
 	GER_winter_coat_requisition = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war_with = SOV }
 		cost = 45
 		days_remove = 120
 		days_re_enable = 240
@@ -3096,7 +3004,11 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war = yes
+			OR = {
+				surrender_progress > 0.03
+				has_war_with = SOV
+			}
 		}
 		cost = 75
 		days_remove = 150
@@ -3120,7 +3032,8 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_oppression
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_war = yes
+			has_completed_focus = GER_abteilung_fremde_heere_ost
 		}
 		available = { has_manpower > 15000 }
 		cost = 45
@@ -3145,17 +3058,21 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			OR = {
+				has_completed_focus = GER_grossdeutschland_elite_corps
+				has_war_with = SOV
+			}
+			has_war = yes
 		}
 		available = {
-			has_equipment = { infantry_weapon_1_equipment > 4999 }
+			has_equipment = { infantry_weapon_archetype > 4999 }
 			has_equipment = { motorised_equipment > 249 }
 		}
 		cost = 65
 		days_remove = 120
 		days_re_enable = 240
 		complete_effect = {
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = -5000 producer = GER }
+			add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = -5000 producer = GER }
 			add_equipment_to_stockpile = { type = motorised_equipment amount = -250 producer = GER }
 			army_experience = 25
 			show_ideas_tooltip = GER_grossdeutschland_surge_idea
@@ -3175,18 +3092,22 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			OR = {
+				has_completed_focus = GER_expand_the_ss
+				has_completed_focus = GER_waffen_ss_primacy
+			}
+			has_war = yes
 		}
 		available = {
-			has_equipment = { infantry_weapon_1_equipment > 4999 }
-			has_equipment = { artillery_0_equipment > 149 }
+			has_equipment = { infantry_weapon_archetype > 4999 }
+			has_equipment = { artillery_archetype > 149 }
 		}
 		cost = 65
 		days_remove = 120
 		days_re_enable = 240
 		complete_effect = {
-			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = -5000 producer = GER }
-			add_equipment_to_stockpile = { type = artillery_0_equipment amount = -150 producer = GER }
+			add_equipment_to_stockpile = { type = infantry_weapon_archetype amount = -5000 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_archetype amount = -150 producer = GER }
 			add_stability = -0.03
 			show_ideas_tooltip = GER_leibstandarte_surge_idea
 			custom_effect_tooltip = LFR_idea_duration_120_tt
@@ -3205,7 +3126,8 @@ GER_war_cabinet_crises_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 		allowed = { original_tag = GER }
 		visible = {
-			always = yes
+			has_completed_focus = GER_schwerpunkt_panzer_doktrin
+			has_war = yes
 		}
 		available = {
 			has_army_experience > 24
@@ -3234,21 +3156,19 @@ GER_war_cabinet_crises_category = {
 	GER_rail_gauge_emergency_conversion = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = GER }
-		visible = {
-			always = yes
-		}
+		visible = { has_war_with = SOV }
 		available = {
-			has_equipment = { train_1_equipment > 79 }
+			has_equipment = { train_archetype > 79 }
 		}
 		cost = 50
 		fire_only_once = yes
 		days_remove = 75
 		complete_effect = {
-			add_equipment_to_stockpile = { type = train_1_equipment amount = -80 producer = GER }
+			add_equipment_to_stockpile = { type = train_archetype amount = -80 producer = GER }
 		}
 		remove_effect = {
 			GER_barbarossa_dynamic_modifier_tt = yes
-			add_to_variable = { GER_barb_supply_consumption_factor = -0.08 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { GER_barb_supply_consumption_factor = -0.03 tooltip = supply_consumption_factor_tt }
 			add_to_variable = { GER_barb_supply_node_range = 0.15 tooltip = supply_node_range_tt }
 			add_to_variable = { GER_barb_out_of_supply_factor = -0.08 tooltip = out_of_supply_factor_tt }
 		}

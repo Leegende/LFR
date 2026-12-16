@@ -24,6 +24,7 @@ description: >-
 - **Tech-Jahre**: Realistische `start_year` (1936–1944) und `research_cost` (1.0–2.0); Vorgänger nie mit späterem `start_year` als Nachfolger.
 - **Kollisionen rechnerisch prüfen**: Positionen (`x`, `y`) vor Commit numerisch gegen `interface/countrytechtreeview.gui` (`gridboxtype`, `slotsize`, `@year_1936..1944`) abgleichen.
 - **Historische Modellnamen**: Neue Ausrüstung/Fahrzeuge immer konsistent für **alle** relevanten Länder benennen (keine Vanilla-Fallback-Grafiken belassen).
+- **Tank-Design-Spawn-Ins ohne reguläre Tech-Freischaltung**: Fokus-/Event-/Scripted-Effect-Panzer-Spawn-Ins per `create_equipment_variant = { type = <chassis> allow_without_tech = yes modules = { ... } }` spawnen und **niemals** `set_technology` für reguläre Basis-Chassis oder unerforschte Module im Spawn-Effekt mitvergeben (unerforschte Teile dürfen nicht regulär für neue Designs freigeschaltet werden).
 
 ## 3. Pflicht-Check
 - `python .agents/scripts/lfr_quick_check.py --files common/technologies/<datei>.txt --sprites`

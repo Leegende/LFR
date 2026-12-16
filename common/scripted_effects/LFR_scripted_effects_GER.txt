@@ -140,16 +140,10 @@ GER_settle_bop_balanced = {
 		limit = {
 			has_power_balance = { id = GER_power_balance }
 		}
-		show_ideas_tooltip = GER_bop_balanced_unity_idea
-		custom_effect_tooltip = GER_bop_settled_tt
-		if = {
-			limit = { has_dynamic_modifier = { modifier = GER_failed_reform_the_okw } }
-			remove_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
-		}
+		custom_effect_tooltip = GER_bop_settled_no_reward_tt
 		remove_power_balance = { id = GER_power_balance }
 		hidden_effect = {
 			set_country_flag = GER_bop_settled
-			add_ideas = GER_bop_balanced_unity_idea
 		}
 	}
 }
@@ -249,6 +243,77 @@ GER_mefo_escalate_effect = {
 }
 
 ### Barbarossa Dynamic Campaign Activation & Decay
+GER_sync_barbarossa_sov_attack = {
+	hidden_effect = {
+		remove_ideas = {
+			GER_barb_sov_atk_p16
+			GER_barb_sov_atk_p08
+			GER_barb_sov_atk_p04
+			GER_barb_sov_atk_p02
+			GER_barb_sov_atk_p01
+			GER_barb_sov_atk_m08
+			GER_barb_sov_atk_m04
+			GER_barb_sov_atk_m02
+			GER_barb_sov_atk_m01
+		}
+		if = {
+			limit = { has_war_with = SOV }
+			set_temp_variable = { barb_rem = GER_barb_attack_factor }
+			if = {
+				limit = { check_variable = { barb_rem > 0.004 } }
+				if = {
+					limit = { check_variable = { barb_rem > 0.155 } }
+					add_ideas = GER_barb_sov_atk_p16
+					subtract_from_temp_variable = { barb_rem = 0.16 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem > 0.075 } }
+					add_ideas = GER_barb_sov_atk_p08
+					subtract_from_temp_variable = { barb_rem = 0.08 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem > 0.035 } }
+					add_ideas = GER_barb_sov_atk_p04
+					subtract_from_temp_variable = { barb_rem = 0.04 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem > 0.015 } }
+					add_ideas = GER_barb_sov_atk_p02
+					subtract_from_temp_variable = { barb_rem = 0.02 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem > 0.004 } }
+					add_ideas = GER_barb_sov_atk_p01
+					subtract_from_temp_variable = { barb_rem = 0.01 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { barb_rem < -0.004 } }
+				if = {
+					limit = { check_variable = { barb_rem < -0.075 } }
+					add_ideas = GER_barb_sov_atk_m08
+					add_to_temp_variable = { barb_rem = 0.08 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem < -0.035 } }
+					add_ideas = GER_barb_sov_atk_m04
+					add_to_temp_variable = { barb_rem = 0.04 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem < -0.015 } }
+					add_ideas = GER_barb_sov_atk_m02
+					add_to_temp_variable = { barb_rem = 0.02 }
+				}
+				if = {
+					limit = { check_variable = { barb_rem < -0.004 } }
+					add_ideas = GER_barb_sov_atk_m01
+					add_to_temp_variable = { barb_rem = 0.01 }
+				}
+			}
+		}
+	}
+}
+
 GER_initialize_barbarossa_campaign = {
 	set_variable = { GER_barb_speed_factor = 0.12 }
 	set_variable = { GER_barb_attack_factor = 0.10 }
@@ -256,7 +321,7 @@ GER_initialize_barbarossa_campaign = {
 	set_variable = { GER_barb_org_loss_when_moving = -0.15 }
 	set_variable = { GER_barb_coordination_bonus = 0.08 }
 	set_variable = { GER_barb_planning_speed = 0.20 }
-	set_variable = { GER_barb_supply_consumption_factor = -0.10 }
+	set_variable = { GER_barb_supply_consumption_factor = -0.04 }
 	set_variable = { GER_barb_out_of_supply_factor = -0.10 }
 	set_variable = { GER_barb_winter_attrition_factor = 0 }
 	set_variable = { GER_barb_attrition = 0 }
@@ -270,6 +335,7 @@ GER_initialize_barbarossa_campaign = {
 			modifier = GER_barbarossa_campaign_modifier
 		}
 	}
+	GER_sync_barbarossa_sov_attack = yes
 	set_country_flag = GER_barbarossa_active
 	activate_mission = GER_barbarossa_mission_riga
 	activate_mission = GER_barbarossa_mission_minsk
@@ -286,8 +352,9 @@ GER_barbarossa_winter_shock_effect = {
 	}
 	add_to_variable = {
 		GER_barb_attack_factor = -0.08
-		tooltip = army_attack_factor_tt
+		tooltip = GER_barb_attack_against_sov_tt
 	}
+	GER_sync_barbarossa_sov_attack = yes
 	add_to_variable = {
 		GER_barb_breakthrough_factor = -0.10
 		tooltip = breakthrough_factor_tt
@@ -386,5 +453,298 @@ GER_sync_okw_inlay_slots = {
 		limit = { has_country_flag = GER_milch_selected }
 		set_temp_variable = { okw_gen_id = 7 }
 		GER_assign_okw_slot = yes
+	}
+}
+
+### Waffen-SS Elite Division Spawn-In (GER_expand_the_ss)
+GER_spawn_waffen_ss_divisions = {
+	if = {
+		limit = {
+			custom_trigger_tooltip = {
+				tooltip = GER_requires_dietrich_tt
+				has_country_flag = GER_dietrich_selected
+			}
+		}
+		custom_effect_tooltip = GER_spawn_waffen_ss_dietrich_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_tech = mechanised_1_equipment_technology } }
+				set_technology = { mechanised_1_equipment_technology = 1 }
+			}
+			if = {
+				limit = { NOT = { has_template = "SS-Panzer-Division (Heavy)" } }
+				division_template = {
+					name = "SS-Panzer-Division (Heavy)"
+					is_locked = no
+					priority = 2
+					regiments = {
+						heavy_tank_ss = { x = 0 y = 0 }
+						heavy_tank_ss = { x = 0 y = 1 }
+						heavy_tank_ss = { x = 0 y = 2 }
+						heavy_tank_ss = { x = 0 y = 3 }
+						heavy_tank_ss = { x = 1 y = 0 }
+						heavy_tank_ss = { x = 1 y = 1 }
+						heavy_tank_ss = { x = 1 y = 2 }
+						heavy_tank_ss = { x = 1 y = 3 }
+						heavy_tank_ss = { x = 2 y = 0 }
+						heavy_tank_ss = { x = 2 y = 1 }
+						heavy_tank_ss = { x = 2 y = 2 }
+						heavy_tank_ss = { x = 2 y = 3 }
+						mechanised_ss = { x = 3 y = 0 }
+						mechanised_ss = { x = 3 y = 1 }
+						mechanised_ss = { x = 3 y = 2 }
+						mechanised_ss = { x = 3 y = 3 }
+						mechanised_ss = { x = 4 y = 0 }
+						mechanised_ss = { x = 4 y = 1 }
+						mechanised_ss = { x = 4 y = 2 }
+						mechanised_ss = { x = 4 y = 3 }
+					}
+					support = {
+						engineers_support = { x = 0 y = 0 }
+						armored_car_recon_support = { x = 0 y = 1 }
+						logistics_company_support = { x = 0 y = 2 }
+						signal_company_support = { x = 0 y = 3 }
+						maintenance_company_support = { x = 0 y = 4 }
+					}
+				}
+			}
+			if = {
+				limit = { 367 = { is_controlled_by = ROOT } }
+				367 = {
+					create_unit = {
+						division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+			else = {
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Heavy)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			custom_trigger_tooltip = {
+				tooltip = GER_requires_guderian_tt
+				has_country_flag = GER_guderian_selected
+			}
+		}
+		custom_effect_tooltip = GER_spawn_waffen_ss_guderian_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_tech = mechanised_1_equipment_technology } }
+				set_technology = { mechanised_1_equipment_technology = 1 }
+			}
+			if = {
+				limit = { NOT = { has_template = "SS-Panzer-Division (Variants)" } }
+				division_template = {
+					name = "SS-Panzer-Division (Variants)"
+					is_locked = no
+					priority = 2
+					regiments = {
+						medium_tank_battalion = { x = 0 y = 0 }
+						medium_tank_battalion = { x = 0 y = 1 }
+						medium_tank_battalion = { x = 0 y = 2 }
+						medium_tank_battalion = { x = 0 y = 3 }
+						medium_tank_battalion = { x = 1 y = 0 }
+						medium_tank_battalion = { x = 1 y = 1 }
+						medium_tank_battalion = { x = 1 y = 2 }
+						medium_tank_battalion = { x = 1 y = 3 }
+						medium_artillery_tank_battalion = { x = 2 y = 0 }
+						medium_artillery_tank_battalion = { x = 2 y = 1 }
+						medium_anti_tank_tank_battalion = { x = 2 y = 2 }
+						medium_anti_tank_tank_battalion = { x = 2 y = 3 }
+						mechanised_ss = { x = 3 y = 0 }
+						mechanised_ss = { x = 3 y = 1 }
+						mechanised_ss = { x = 3 y = 2 }
+						mechanised_ss = { x = 3 y = 3 }
+						mechanised_ss = { x = 4 y = 0 }
+						mechanised_ss = { x = 4 y = 1 }
+						mechanised_ss = { x = 4 y = 2 }
+						mechanised_ss = { x = 4 y = 3 }
+					}
+					support = {
+						engineers_support = { x = 0 y = 0 }
+						armored_car_recon_support = { x = 0 y = 1 }
+						logistics_company_support = { x = 0 y = 2 }
+						signal_company_support = { x = 0 y = 3 }
+						medium_anti_air_tank_battalion = { x = 0 y = 4 }
+					}
+				}
+			}
+			if = {
+				limit = { 367 = { is_controlled_by = ROOT } }
+				367 = {
+					create_unit = {
+						division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+			else = {
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Variants)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			custom_trigger_tooltip = {
+				tooltip = GER_requires_model_tt
+				has_country_flag = GER_model_selected
+			}
+		}
+		custom_effect_tooltip = GER_spawn_waffen_ss_model_tt
+		hidden_effect = {
+			GER_spawn_waffen_ss_medium_units = yes
+		}
+	}
+	else = {
+		custom_effect_tooltip = GER_spawn_waffen_ss_model_tt
+		hidden_effect = {
+			GER_spawn_waffen_ss_medium_units = yes
+		}
+	}
+}
+
+GER_spawn_waffen_ss_medium_units = {
+	if = {
+		limit = { NOT = { has_tech = mechanised_1_equipment_technology } }
+		set_technology = { mechanised_1_equipment_technology = 1 }
+	}
+	if = {
+		limit = { NOT = { has_template = "SS-Panzer-Division (Medium)" } }
+		division_template = {
+			name = "SS-Panzer-Division (Medium)"
+			is_locked = no
+			priority = 2
+			regiments = {
+				medium_tank_battalion = { x = 0 y = 0 }
+				medium_tank_battalion = { x = 0 y = 1 }
+				medium_tank_battalion = { x = 0 y = 2 }
+				medium_tank_battalion = { x = 0 y = 3 }
+				medium_tank_battalion = { x = 1 y = 0 }
+				medium_tank_battalion = { x = 1 y = 1 }
+				medium_tank_battalion = { x = 1 y = 2 }
+				medium_tank_battalion = { x = 1 y = 3 }
+				medium_tank_battalion = { x = 2 y = 0 }
+				medium_tank_battalion = { x = 2 y = 1 }
+				medium_tank_battalion = { x = 2 y = 2 }
+				medium_tank_battalion = { x = 2 y = 3 }
+				mechanised_ss = { x = 3 y = 0 }
+				mechanised_ss = { x = 3 y = 1 }
+				mechanised_ss = { x = 3 y = 2 }
+				mechanised_ss = { x = 3 y = 3 }
+				mechanised_ss = { x = 4 y = 0 }
+				mechanised_ss = { x = 4 y = 1 }
+				mechanised_ss = { x = 4 y = 2 }
+				mechanised_ss = { x = 4 y = 3 }
+			}
+			support = {
+				engineers_support = { x = 0 y = 0 }
+				armored_car_recon_support = { x = 0 y = 1 }
+				logistics_company_support = { x = 0 y = 2 }
+				signal_company_support = { x = 0 y = 3 }
+				maintenance_company_support = { x = 0 y = 4 }
+			}
+		}
+	}
+	if = {
+		limit = { 367 = { is_controlled_by = ROOT } }
+		367 = {
+			create_unit = {
+				division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1. SS-Panzer-Division 'Leibstandarte'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"2. SS-Panzer-Division 'Das Reich'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"3. SS-Panzer-Division 'Totenkopf'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"5. SS-Panzer-Division 'Wiking'\" division_template = \"SS-Panzer-Division (Medium)\" start_experience_factor = 0.75 start_equipment_factor = 1.0"
+				owner = ROOT
+			}
+		}
 	}
 }

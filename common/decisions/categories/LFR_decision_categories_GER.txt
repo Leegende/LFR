@@ -18,7 +18,7 @@ GER_balance_of_power_category = {
 		original_tag = GER
 	}
 	visible = {
-		always = yes
+		has_power_balance = { id = GER_power_balance }
 	}
 }
 
@@ -34,36 +34,21 @@ GER_mefo_bills_category = {
 }
 
 GER_plunder_economy_category = {
-	icon = generic_industry
-	priority = 8
-	allowed = {
-		original_tag = GER
-	}
-	visible = {
-		always = yes
-	}
-}
-
-GER_autarky_category = {
-	icon = generic_industry
-	priority = 7
-	visible_when_empty = yes
-	allowed = {
-		original_tag = GER
-	}
-	visible = {
-		always = yes
-	}
-}
-
-GER_propaganda_campaigns_category = {
 	icon = generic_propaganda
 	priority = 8
 	allowed = {
 		original_tag = GER
 	}
 	visible = {
-		always = yes
+		OR = {
+			has_war = yes
+			has_country_flag = GER_mefo_rollover_active
+			has_completed_focus = GER_exploit_foreign_workers
+			has_completed_focus = GER_economical_integration
+			has_completed_focus = GER_generalplan_ost
+			has_completed_focus = GER_new_european_order
+			has_country_flag = GER_french_reparations_unlocked
+		}
 	}
 }
 
@@ -74,6 +59,9 @@ GER_war_cabinet_crises_category = {
 		original_tag = GER
 	}
 	visible = {
-		always = yes
+		OR = {
+			has_war = yes
+			has_completed_focus = GER_four_year_plan
+		}
 	}
 }

@@ -176,6 +176,15 @@ technologies = {
 		enable_equipments = {
 			light_tank_leopard_chassis
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = lfr_pending_ger_leopard_recon }
+					clr_country_flag = lfr_pending_ger_leopard_recon
+					lfr_ger_leopard_recon_grant_variant = yes
+				}
+			}
+		}
 		enable_equipment_modules = {
 			light_turret_3_module
 			light_soft_cannon_3_module
@@ -285,14 +294,9 @@ technologies = {
 		on_research_complete = {
 			hidden_effect = {
 				if = {
-					limit = { has_country_flag = lfr_pending_ger_pz3_guderian }
-					clr_country_flag = lfr_pending_ger_pz3_guderian
-					lfr_ger_grant_pz3_guderian_variant = yes
-				}
-				if = {
-					limit = { has_country_flag = lfr_pending_ger_stug3_guderian }
-					clr_country_flag = lfr_pending_ger_stug3_guderian
-					lfr_ger_grant_stug3_guderian_variant = yes
+					limit = { has_country_flag = lfr_pending_ger_pz3_model }
+					clr_country_flag = lfr_pending_ger_pz3_model
+					lfr_ger_grant_pz3_model_variant = yes
 				}
 			}
 		}
@@ -312,6 +316,10 @@ technologies = {
 			apcr_round_module
 		}
 		path = {
+			leads_to_tech = ger_medium_tank_stug_3_chassis_technology
+			research_cost_coeff = 1
+		}
+		path = {
 			leads_to_tech = ger_p3_turret_refit_technology
 			research_cost_coeff = 1
 		}
@@ -326,6 +334,36 @@ technologies = {
 			position = {
 				x = 0
 				y = @1938
+			}
+		}
+		categories = {
+			armor
+			cat_medium_armor
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	ger_medium_tank_stug_3_chassis_technology = {
+		enable_equipments = {
+			medium_tank_stug_3_chassis
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = lfr_pending_ger_stug3_guderian }
+					clr_country_flag = lfr_pending_ger_stug3_guderian
+					lfr_ger_grant_stug3_guderian_variant = yes
+				}
+			}
+		}
+		research_cost = 1.5
+		start_year = 1939
+		folder = {
+			name = armour_ger_folder
+			position = {
+				x = -4
+				y = @1939
 			}
 		}
 		categories = {
@@ -455,6 +493,11 @@ technologies = {
 		on_research_complete = {
 			hidden_effect = {
 				if = {
+					limit = { has_country_flag = lfr_pending_ger_pz4_schmalturm }
+					clr_country_flag = lfr_pending_ger_pz4_schmalturm
+					lfr_ger_pz4_schmalturm_grant_variant = yes
+				}
+				if = {
 					limit = { has_country_flag = lfr_pending_ger_pz4_sturm }
 					clr_country_flag = lfr_pending_ger_pz4_sturm
 					lfr_ger_grant_pz4_sturm_variant = yes
@@ -551,6 +594,11 @@ technologies = {
 		on_research_complete = {
 			hidden_effect = {
 				if = {
+					limit = { has_country_flag = lfr_pending_ger_panther_ostfront }
+					clr_country_flag = lfr_pending_ger_panther_ostfront
+					lfr_ger_panther_ostfront_grant_variant = yes
+				}
+				if = {
 					limit = { has_country_flag = lfr_pending_ger_panther_wurfrahmen }
 					clr_country_flag = lfr_pending_ger_panther_wurfrahmen
 					lfr_ger_grant_panther_wurfrahmen_variant = yes
@@ -595,9 +643,6 @@ technologies = {
 		enable_equipments = {
 			medium_tank_panzer_5_ausf_g_chassis
 		}
-		enable_equipment_modules = {
-			rocket_rails_module
-		}
 		path = {
 			leads_to_tech = ger_medium_tank_e50_chassis_technology
 			research_cost_coeff = 1
@@ -622,6 +667,15 @@ technologies = {
 	ger_medium_tank_e50_chassis_technology = {
 		enable_equipments = {
 			medium_tank_e50_chassis
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = lfr_pending_ger_e50_standard }
+					clr_country_flag = lfr_pending_ger_e50_standard
+					lfr_ger_e50_standard_grant_variant = yes
+				}
+			}
 		}
 		research_cost = 2.5
 		start_year = 1945
@@ -808,7 +862,6 @@ technologies = {
 			heavy_anti_air_cannon_3_module
 			sloped_armor_module
 			panzergranate_module
-			rocket_rails_module
 		}
 		path = {
 			leads_to_tech = ger_heavy_tank_e100_chassis_technology
