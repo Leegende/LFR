@@ -25,45 +25,132 @@ ENG_airforce_dynamic_modifier_tt = {
 
 ### Balance of Power Helper Effects
 GER_bop_shift_wehrmacht_small = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = -0.05
-		tooltip_side = GER_bop_wehrmacht_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = -0.03
+			tooltip_side = GER_bop_wehrmacht_side
+		}
 	}
 }
 GER_bop_shift_wehrmacht_medium = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = -0.12
-		tooltip_side = GER_bop_wehrmacht_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = -0.07
+			tooltip_side = GER_bop_wehrmacht_side
+		}
 	}
 }
 GER_bop_shift_wehrmacht_large = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = -0.20
-		tooltip_side = GER_bop_wehrmacht_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = -0.12
+			tooltip_side = GER_bop_wehrmacht_side
+		}
 	}
 }
 GER_bop_shift_party_small = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = 0.05
-		tooltip_side = GER_bop_party_ss_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = 0.03
+			tooltip_side = GER_bop_party_ss_side
+		}
 	}
 }
 GER_bop_shift_party_medium = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = 0.12
-		tooltip_side = GER_bop_party_ss_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = 0.07
+			tooltip_side = GER_bop_party_ss_side
+		}
 	}
 }
 GER_bop_shift_party_large = {
-	add_power_balance_value = {
-		id = GER_power_balance
-		value = 0.20
-		tooltip_side = GER_bop_party_ss_side
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		add_power_balance_value = {
+			id = GER_power_balance
+			value = 0.12
+			tooltip_side = GER_bop_party_ss_side
+		}
+	}
+}
+
+GER_settle_bop_wehrmacht = {
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		show_ideas_tooltip = GER_bop_wehrmacht_primacy_idea
+		custom_effect_tooltip = GER_bop_settled_tt
+		if = {
+			limit = { has_dynamic_modifier = { modifier = GER_failed_reform_the_okw } }
+			remove_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
+		}
+		remove_power_balance = { id = GER_power_balance }
+		hidden_effect = {
+			set_country_flag = GER_bop_settled
+			add_ideas = GER_bop_wehrmacht_primacy_idea
+		}
+	}
+}
+
+GER_settle_bop_party = {
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		show_ideas_tooltip = GER_bop_party_primacy_idea
+		custom_effect_tooltip = GER_bop_settled_tt
+		if = {
+			limit = { has_dynamic_modifier = { modifier = GER_failed_reform_the_okw } }
+			remove_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
+		}
+		remove_power_balance = { id = GER_power_balance }
+		hidden_effect = {
+			set_country_flag = GER_bop_settled
+			add_ideas = GER_bop_party_primacy_idea
+		}
+	}
+}
+
+GER_settle_bop_balanced = {
+	if = {
+		limit = {
+			has_power_balance = { id = GER_power_balance }
+		}
+		show_ideas_tooltip = GER_bop_balanced_unity_idea
+		custom_effect_tooltip = GER_bop_settled_tt
+		if = {
+			limit = { has_dynamic_modifier = { modifier = GER_failed_reform_the_okw } }
+			remove_dynamic_modifier = { modifier = GER_failed_reform_the_okw }
+		}
+		remove_power_balance = { id = GER_power_balance }
+		hidden_effect = {
+			set_country_flag = GER_bop_settled
+			add_ideas = GER_bop_balanced_unity_idea
+		}
 	}
 }
 
