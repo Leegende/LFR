@@ -41,6 +41,7 @@
 | :--- | :--- | :--- |
 | Validierung & `error.log`-Triage | `hoi4-overhaul-loop` | Nach jeder Code-, Tech-, Fokus-, UI- oder Loc-Änderung |
 | Fokusse, Länder, BoP, Balance | `lfr-focus-and-country` | Fokusbaum, Decisions, Events, Ideas, Charaktere, BFFU-Balance |
+| Neue Fokusbäume / große Äste („/focus-tree TAG“) | `lfr-focus-generator` | Neuer Baum, großer Ast, Variation statt Durchschnitt (Würfel, Grundrisse, Linter) |
 | Tech-Trees, Subunits, Module | `lfr-tech-and-units` | `common/technologies/`, `common/units/`, Small-Techs, Modellnamen |
 | Karte, Provinzen, Häfen, Flüsse | `lfr-map-and-buildings` | `map/*`, `history/states/`, `buildings.txt`, `rivers.bmp`, `terrain.bmp` |
 | UI (`.gui`), `bgfx`, 3D & Sprites | `lfr-ui-3d-and-gfx` | `interface/*.gui`/`.gfx`, `ambient_object.txt`, `.mesh`, `bgfx`-Fehler |

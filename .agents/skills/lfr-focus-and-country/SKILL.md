@@ -9,6 +9,8 @@ description: >-
 
 # LFR Fokusbaum- & Länder-Workflow
 
+> **Neuer Fokusbaum oder großer Ast?** Zuerst Skill [`lfr-focus-generator`](../lfr-focus-generator/SKILL.md) laden; dieser Workflow hier gilt für Änderungen an Bestehendem.
+
 ## 1. Vor dem Editieren: Referenz & Sprites laden
 1. Prüfe bestehende Länder-Dateien in [references/lfr_countries.md](references/lfr_countries.md), statt `common/` komplett zu durchsuchen.
 2. Verifiziere alle neuen/geänderten Fokus- und Idea-Icons vorab:
