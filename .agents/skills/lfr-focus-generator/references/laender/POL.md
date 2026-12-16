@@ -1,9 +1,9 @@
-# Polen (POL) — kein LFR-Baum, Toppriorität
+# Polen (POL) — Baum vorhanden: LFR_focus_POL.txt (253 Fokusse; nur noch erweitern)
 
 ## Ausgangslage 1936
 Hauptstadt 215 Warschau. Ideologie: neutral 38, demokratisch 32, kommunistisch 19, faschistisch 11. 25 Kern-States, 45 Zivil, 25 Waffen; Stahl 477, Kohle 476, Alu 65, Öl 30.
 Schlüssel-States: 215 Warschau · 40 Kielce/Radom · 516 Subkarpaten (Rzeszów, Tarnów) · 32 Kraków · 249 Katowice (Stahl, Kohle) · 63 Lwów · 214 Pomerellen (Gdynia) · 46 Wilno · 60 Poznań.
-Charaktere: nur Mościcki und Sikorski. Neue Personen (Rydz-Śmigły, Kwiatkowski, Koc) bräuchten Porträts → vorher fragen.
+Charaktere: Start Mościcki und Sikorski; der Baum bringt Berater/Generäle mit Vanilla-Porträts (common/characters/LFR_POL_focus_characters.txt).
 Bestand: nur Vanilla-Decision `political_actions`.
 
 ## Vorbild-Ansätze

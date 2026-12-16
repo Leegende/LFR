@@ -21,21 +21,27 @@ SCRIPTS = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 from hoi4parse import MOD_ROOT, VANILLA, load_loc, load_trees  # noqa: E402
+import kurz  # noqa: E402
+from sprites import sprite_outputs  # noqa: E402
 from layout import check_layout, shape_metrics  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BLOCK_KEYS = {
-    "tree": {"header", "extra"},
+    "tree": {"header", "extra", "startup"},
     "focus": {"reward", "available", "bypass", "allow", "extra", "ai", "select", "icon"},
     "idea": {"modifier", "extra", "allowed"},
     "event": {"extra", "desc"},
+    "spirit": {"vars"},
+    "unit": set(),
 }
 LINE_KEYS = {
-    "tree": {"id", "tag", "prefix", "continuous", "name"},
+    "tree": {"id", "tag", "prefix", "continuous", "name", "bop", "compact"},
     "focus": {"pos", "days", "icon", "style", "filters", "req", "mutex", "ai"},
     "idea": {"picture", "category"},
     "event": {"picture", "namespace", "type", "desc"},
+    "spirit": {"icon", "start", "change"},
+    "unit": {"prio", "reg", "sup", "xp", "equip"},
 }
 KEY_RE = re.compile(r"^([a-z_]+):[ \t]*(.*)$")
 TILDE_RE = re.compile(r"~([A-Za-z0-9_]+)")
@@ -64,7 +70,7 @@ def parse_spec(path: pathlib.Path) -> list:
             head = INLINE_COMMENT.sub("", line[1:].strip())
             kind, _, rest = head.partition(" ")
             name, _, title = rest.partition("|")
-            if kind not in ("tree", "focus", "skizze", "idea", "event", "file", "loc"):
+            if kind not in ("tree", "focus", "skizze", "idea", "event", "file", "loc", "icons", "styles", "spirit", "unit"):
                 sys.exit(f"{path.name}:{no}: unbekannte Sektion %{kind}")
             cur = Section(kind, name.strip(), title.strip(), no)
             sections.append(cur)
@@ -77,7 +83,7 @@ def parse_spec(path: pathlib.Path) -> list:
             continue
         if cur.kind == "loc":
             continue
-        if cur.kind == "skizze":
+        if cur.kind in ("skizze", "icons", "styles"):
             if line.strip() and not line.strip().startswith("#"):
                 cur.raw.append((no, line.strip()))
             continue
@@ -150,7 +156,58 @@ def merge_sketch(sections: list) -> list:
                 target.fields.setdefault(k, v)
             if title and not target.title:
                 target.title = title
-    return [s for s in sections if s.kind != "skizze"] + extra
+    for block in (s for s in sections if s.kind == "icons"):
+        for no, line in block.raw:
+            name, sep, sprite = (x.strip() for x in line.partition("="))
+            target = by_name.get(name)
+            if not sep or target is None:
+                sys.exit(f"Zeile {no}: %icons erwartet 'fokus = GFX_…' für einen vorhandenen Fokus: {line[:60]}")
+            if "icon" not in target.blocks:
+                target.fields.setdefault("icon", sprite)
+    apply_styles([s for s in sections if s.kind == "styles"], by_name)
+    return [s for s in sections if s.kind not in ("skizze", "icons", "styles")] + extra
+
+
+def apply_styles(blocks: list, by_name: dict):
+    """%styles: 'fokus = industry' färbt den Fokus samt Nachfahren, 'keystone: a b' nur die genannten."""
+    direct, keystones = {}, []
+    for block in blocks:
+        for no, line in block.raw:
+            if line.startswith("keystone:"):
+                keystones += line.split(":", 1)[1].split()
+                continue
+            name, sep, style = (x.strip() for x in line.partition("="))
+            if not sep or name not in by_name:
+                sys.exit(f"Zeile {no}: %styles erwartet 'fokus = stil' oder 'keystone: fokus …': {line[:60]}")
+            direct[name] = style
+    if not (direct or keystones):
+        return
+    unknown = [k for k in keystones if k not in by_name]
+    if unknown:
+        sys.exit(f"%styles keystone: unbekannte Fokusse {unknown}")
+    known = set(re.findall(r"name\s*=\s*(\w+)", (MOD_ROOT / "common" / "national_focus" / "00_titlebar_styles.txt").read_text(encoding="utf-8-sig")))
+    memo: dict = {}
+
+    def inherit(name, seen=()):
+        if name in direct:
+            return direct[name]
+        if name not in memo:
+            found = None
+            for parent in re.split(r"[,|\s]+", by_name[name].fields.get("req", "")):
+                if parent in by_name and parent not in seen:
+                    found = inherit(parent, seen + (name,))
+                    if found:
+                        break
+            memo[name] = found
+        return memo[name]
+
+    for name, section in by_name.items():
+        style = "keystone" if name in keystones else inherit(name)
+        if style:
+            style = style if style.endswith("_focus_style") else f"LFR_{style}_focus_style"
+            if style not in known:
+                sys.exit(f"%styles: Stil '{style}' gibt es nicht (common/national_focus/00_titlebar_styles.txt)")
+            section.fields.setdefault("style", style)
 
 
 def dedent(lines: list) -> list:
@@ -192,6 +249,10 @@ class Builder:
         self.ideas = [s for s in self.sections if s.kind == "idea"]
         self.events = [s for s in self.sections if s.kind == "event"]
         self.files = [s for s in self.sections if s.kind == "file"]
+        self.spirits = {s.name: s for s in self.sections if s.kind == "spirit"}
+        self.units = {s.name: s for s in self.sections if s.kind == "unit"}
+        self.bop = self.tree.fields.get("bop", "").split()
+        self.current = "tree"
         self.ids = {}
         for s in self.focuses + self.ideas:
             if s.name in self.ids:
@@ -247,6 +308,8 @@ class Builder:
                         f"{ind}\t\tdays = {days}", f"{ind}\t}}", f"{ind}}}"]
             elif s.startswith("+"):
                 sys.exit(f"Unbekannte Direktive: {s}")
+            elif kurz.is_shorthand(s):
+                out += [self.sub(x) for x in kurz.expand(self, s, ind)]
             else:
                 out.append(self.sub(ln))
         return out
@@ -290,6 +353,81 @@ class Builder:
             visit(self.full(s.name), set())
         return out
 
+    def compact(self, gap: int):
+        """Äste (über req/mutex verbunden) nach links schieben, bis sie in gemeinsamen Zeilen 'gap' Schritte
+        Abstand haben. Äste, die erst weiter unten beginnen (z. B. Exil), werden mittig darunter gesetzt."""
+        pos = {}
+        for s in self.ordered():
+            x, y, rel = self.parse_pos(s)
+            base = pos.get(rel, (0, 0))
+            pos[self.full(s.name)] = (base[0] + x, base[1] + y)
+        parent = {f: f for f in pos}
+
+        def root(f):
+            while parent[f] != f:
+                parent[f] = parent[parent[f]]
+                f = parent[f]
+            return f
+
+        edges = []
+        for s in self.focuses:
+            fid = self.full(s.name)
+            for ref in re.split(r"[,|\s]+", s.fields.get("req", "")):
+                if ref and self.ref(ref) in pos:
+                    edges.append((self.ref(ref), fid))
+        for a, b in edges + [(a, b) for a, others in self.mutex_map().items() for b in others if a in pos and b in pos]:
+            parent[root(a)] = root(b)
+        comps: dict = {}
+        for f in pos:
+            comps.setdefault(root(f), []).append(f)
+
+        def occupied(members):
+            rows: dict = {}
+
+            def add(y, *xs):
+                lo, hi = rows.get(y, (min(xs), max(xs)))
+                rows[y] = (min(lo, *xs), max(hi, *xs))
+
+            inside = set(members)
+            for f in members:
+                add(pos[f][1], pos[f][0])
+            for a, b in edges:
+                if a in inside:  # Linienzeilen zwischen Eltern und Kind
+                    for y in range(pos[a][1] + 1, pos[b][1]):
+                        add(y, pos[a][0], pos[b][0])
+            return rows
+
+        top = min(y for _, y in pos.values())
+        ordered = sorted(comps.values(), key=lambda m: (min(pos[f][0] for f in m), min(pos[f][1] for f in m)))
+        contour: dict = {}
+        last_left = None
+        for members in [m for m in ordered if min(pos[f][1] for f in m) <= top + 3]:
+            rows = occupied(members)
+            left = min(lo for lo, _ in rows.values())
+            need = [contour[y] + gap - lo for y, (lo, _) in rows.items() if y in contour]
+            dx = max(need) if need else -left
+            if last_left is not None:
+                dx = max(dx, last_left + gap - left)
+            for f in members:
+                pos[f] = (pos[f][0] + dx, pos[f][1])
+            for y, (_, hi) in rows.items():
+                contour[y] = max(contour.get(y, hi + dx), hi + dx)
+            last_left = left + dx
+        upper = [f for m in ordered if min(pos[f][1] for f in m) <= top + 3 for f in m]
+        center = (min(pos[f][0] for f in upper) + max(pos[f][0] for f in upper)) / 2
+        for members in [m for m in ordered if min(pos[f][1] for f in m) > top + 3]:
+            rows = occupied(members)
+            dx = round(center - (min(lo for lo, _ in rows.values()) + max(hi for _, hi in rows.values())) / 2)
+            dy = 0
+            while any(y + dy in contour and lo + dx < contour[y + dy] + gap for y, (lo, _) in rows.items()):
+                dy += 1
+            for f in members:
+                pos[f] = (pos[f][0] + dx, pos[f][1] + dy)
+        low = min(x for x, _ in pos.values())
+        for s in self.focuses:
+            x, y = pos[self.full(s.name)]
+            s.fields["pos"] = f"{x - low} {y}"
+
     def mutex_map(self) -> dict:
         mm: dict = {}
         for s in self.focuses:
@@ -306,6 +444,7 @@ class Builder:
 
     def focus_text(self, s: Section, mutex: dict) -> list:
         fid = self.full(s.name)
+        self.current = s.name
         x, y, rel = self.parse_pos(s)
         icon = s.fields.get("icon")
         icon_block = s.blocks.get("icon")
@@ -354,6 +493,8 @@ class Builder:
         t = self.tree.fields
         if t.get("name"):
             self.add_loc(self.tree_id, t["name"])
+        if t.get("compact"):
+            self.compact(max(2, int(t["compact"])))
         mutex = self.mutex_map()
         rows = []
         for s in self.ordered():
@@ -403,6 +544,7 @@ class Builder:
         spaces = []
         chunks = []
         for s in self.events:
+            self.current = "event_" + s.name.replace(".", "_")
             eid = s.name
             if "." not in eid:
                 eid = f"{s.fields.get('namespace', self.namespace)}.{eid}"
@@ -453,8 +595,15 @@ class Builder:
                 sys.exit(f"%file: unzulässiger Pfad {rel}")
             body = "\n".join(self.sub(x) for x in s.raw).strip("\n") + "\n"
             out[rel] = (body, rel.endswith(".yml"))
+        out.update(kurz.spirit_files(self))
         for s in (x for x in self.sections if x.kind == "loc"):
             self.add_loc(self.sub(s.name), s.title)
+        out.update(sprite_outputs(self.tag, out))
+        vanilla = kurz.vanilla_loc()
+        clash = [k for k, v in self.loc.items() if (k in vanilla and vanilla[k] != v) or f"{k}_desc" in vanilla]
+        if clash and self.strict:
+            sys.exit("IDs/Keys kollidieren mit Vanilla-Loc (Beschreibung oder Name würde übernommen) – umbenennen: " + ", ".join(clash))
+        self.loc = {k: v for k, v in self.loc.items() if vanilla.get(k) != v}
         out[f"localisation/english/LFR_{self.tag}_focus_l_english.yml"] = (self.loc_text(), True)
         return out
 

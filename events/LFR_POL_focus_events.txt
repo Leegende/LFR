@@ -1,0 +1,517 @@
+# Events für den POL-Fokusbaum
+add_namespace = pol_focus
+
+country_event = {
+	id = pol_focus.1
+	title = pol_focus.1.t
+	desc = pol_focus.1.d
+	picture = GFX_report_event_poland_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.1.a
+		add_power_balance_value = { id = POL_sanation_bop value = -0.1 tooltip_side = POL_castle_side }
+		add_political_power = 25
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = pol_focus.1.b
+		add_power_balance_value = { id = POL_sanation_bop value = 0.1 tooltip_side = POL_marshal_side }
+		add_war_support = 0.02
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = pol_focus.2
+	title = pol_focus.2.t
+	desc = pol_focus.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.2.a
+		add_power_balance_value = { id = POL_sanation_bop value = -0.05 tooltip_side = POL_castle_side }
+		add_political_power = 25
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = pol_focus.2.b
+		add_power_balance_value = { id = POL_sanation_bop value = 0.05 tooltip_side = POL_marshal_side }
+		army_experience = 10
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = pol_focus.3
+	title = pol_focus.3.t
+	desc = pol_focus.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.3.a
+		add_stability = 0.03
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.4
+	title = pol_focus.4.t
+	desc = pol_focus.4.d
+	picture = GFX_report_event_fascist_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.4.a
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_country_leader_role = {
+			character = POL_edward_rydz_smigly
+			promote_leader = yes
+			country_leader = {
+				ideology = fascism_ideology
+				expire = "1965.1.1.1"
+			}
+		}
+		add_popularity = { ideology = fascism popularity = 0.1 }
+		add_stability = -0.05
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = pol_focus.4.b
+		add_war_support = 0.04
+		add_popularity = { ideology = fascism popularity = -0.03 }
+		ai_chance = { base = 90 }
+	}
+}
+
+country_event = {
+	id = pol_focus.5
+	title = pol_focus.5.t
+	desc = pol_focus.5.d
+	picture = GFX_report_event_polish_army
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.5.a
+		add_war_support = 0.03
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.6
+	title = pol_focus.6.t
+	desc = pol_focus.6.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.6.a
+		add_stability = 0.03
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = pol_focus.6.b
+		add_political_power = 50
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = pol_focus.10
+	title = pol_focus.10.t
+	desc = pol_focus.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.10.a
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		add_opinion_modifier = { target = FROM modifier = POL_friendly_overtures }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } }
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = pol_focus.10.b
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_rebuffed } }
+		ai_chance = { base = 20 }
+	}
+}
+
+country_event = {
+	id = pol_focus.11
+	title = pol_focus.11.t
+	desc = pol_focus.11.d
+	picture = GFX_report_event_germany_politician_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.11.a
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } }
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = pol_focus.11.b
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_rebuffed } }
+		ai_chance = { base = 20 }
+	}
+}
+
+country_event = {
+	id = pol_focus.12
+	title = pol_focus.12.t
+	desc = pol_focus.12.d
+	picture = GFX_report_event_romania_poland_visit
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.12.a
+		give_military_access = FROM
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } }
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = pol_focus.12.b
+		FROM = { add_political_power = -25 }
+		ai_chance = { base = 15 }
+	}
+}
+
+country_event = {
+	id = pol_focus.13
+	title = pol_focus.13.t
+	desc = pol_focus.13.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.13.a
+		add_opinion_modifier = { target = FROM modifier = POL_friendly_overtures }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } }
+		ai_chance = { base = 90 }
+	}
+
+	option = {
+		name = pol_focus.13.b
+		add_political_power = 10
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = pol_focus.14
+	title = pol_focus.14.t
+	desc = pol_focus.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.14.a
+		FROM = { add_to_faction = ROOT }
+		ai_chance = { base = 30
+			modifier = { factor = 2 has_government = neutrality }
+			modifier = { factor = 0 is_in_faction = yes }
+		}
+	}
+
+	option = {
+		name = pol_focus.14.b
+		ai_chance = { base = 70 }
+		FROM = { add_political_power = -15 }
+	}
+}
+
+country_event = {
+	id = pol_focus.15
+	title = pol_focus.15.t
+	desc = pol_focus.15.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.15.a
+		add_political_power = -50
+		FROM = {
+			add_equipment_to_stockpile = { type = artillery_1_equipment amount = 100 producer = FRA }
+			add_equipment_to_stockpile = { type = infantry_weapon_1_equipment amount = 1500 producer = FRA }
+			add_political_power = 75
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = pol_focus.15.b
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_rebuffed } }
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = pol_focus.16
+	title = pol_focus.16.t
+	desc = pol_focus.16.d
+	picture = GFX_report_event_chamberlain_announce
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.16.a
+		give_guarantee = FROM
+		ai_chance = { base = 80
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+	}
+
+	option = {
+		name = pol_focus.16.b
+		FROM = { add_war_support = -0.03 }
+		ai_chance = { base = 20 }
+	}
+}
+
+country_event = {
+	id = pol_focus.17
+	title = pol_focus.17.t
+	desc = pol_focus.17.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.17.a
+		add_to_faction = FROM
+		ai_chance = { base = 90 }
+	}
+
+	option = {
+		name = pol_focus.17.b
+		FROM = { add_political_power = -25 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = pol_focus.18
+	title = pol_focus.18.t
+	desc = pol_focus.18.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.18.a
+		add_war_support = 0.05
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.19
+	title = pol_focus.19.t
+	desc = pol_focus.19.d
+	picture = GFX_report_event_germany_politician_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.19.a
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } }
+		add_opinion_modifier = { target = FROM modifier = POL_friendly_overtures }
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = pol_focus.19.b
+		FROM = { add_war_support = 0.02 }
+		ai_chance = { base = 40 }
+	}
+}
+
+country_event = {
+	id = pol_focus.20
+	title = pol_focus.20.t
+	desc = pol_focus.20.d
+	picture = GFX_report_event_german_polish_border
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.20.a
+		transfer_state = 305
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = POL_friendly_overtures } add_political_power = 75 add_stability = -0.05 }
+		ai_chance = { base = 90 }
+	}
+
+	option = {
+		name = pol_focus.20.b
+		FROM = { add_political_power = -50 }
+		ai_chance = { base = 10 }
+	}
+}
+
+country_event = {
+	id = pol_focus.21
+	title = pol_focus.21.t
+	desc = pol_focus.21.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.21.a
+		add_to_faction = FROM
+		ai_chance = { base = 85 }
+	}
+
+	option = {
+		name = pol_focus.21.b
+		FROM = { add_political_power = -50 }
+		ai_chance = { base = 15 }
+	}
+}
+
+country_event = {
+	id = pol_focus.22
+	title = pol_focus.22.t
+	desc = pol_focus.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.22.a
+		add_tech_bonus = {
+			name = POL_bonus_enigma_gift
+			bonus = 1.0
+			uses = 1
+			category = electronics
+		}
+		add_political_power = 25
+		add_opinion_modifier = { target = FROM modifier = POL_friendly_overtures }
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.30
+	title = pol_focus.30.t
+	desc = pol_focus.30.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.30.a
+		add_stability = 0.02
+		add_political_power = 25
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.31
+	title = pol_focus.31.t
+	desc = pol_focus.31.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.31.a
+		add_political_power = 50
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.40
+	title = pol_focus.40.t
+	desc = pol_focus.40.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.40.a
+		add_manpower = 20000
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = pol_focus.40.b
+		add_war_support = 0.05
+		add_manpower = 40000
+		add_political_power = -50
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = pol_focus.50
+	title = pol_focus.50.t
+	desc = pol_focus.50.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.50.a
+		add_stability = 0.03
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = pol_focus.51
+	title = pol_focus.51.t
+	desc = pol_focus.51.d
+	picture = GFX_report_event_generic_polish_machinegunners
+	is_triggered_only = yes
+
+	option = {
+		name = pol_focus.51.a
+		every_state = {
+			limit = {
+				is_core_of = ROOT
+				NOT = { is_controlled_by = ROOT }
+			}
+			add_resistance = 40
+			damage_building = { type = infrastructure damage = 1 }
+			damage_building = { type = arms_factory damage = 1 }
+		}
+		215 = {
+			if = {
+				limit = { NOT = { is_controlled_by = ROOT } }
+				ROOT = {
+					if = {
+						limit = { NOT = { has_template = "Oddział Partyzancki AK" } }
+						division_template = {
+							name = "Oddział Partyzancki AK"
+							regiments = {
+								light_infantry_battalion = { x = 0 y = 0 }
+								light_infantry_battalion = { x = 0 y = 1 }
+								light_infantry_battalion = { x = 0 y = 2 }
+								light_infantry_battalion = { x = 0 y = 3 }
+							}
+						}
+					}
+				}
+				create_unit = {
+					division = "name = \"Zgrupowanie Radosław\" division_template = \"Oddział Partyzancki AK\" start_experience_factor = 0.6 start_equipment_factor = 0.8"
+					owner = ROOT
+					count = 4
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		add_war_support = 0.1
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = pol_focus.51.b
+		add_stability = 0.02
+		ai_chance = { base = 30 }
+	}
+}

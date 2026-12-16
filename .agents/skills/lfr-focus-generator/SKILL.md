@@ -11,6 +11,15 @@ description: >-
 
 **Ziel:** ein Baum, den man gern spielt, der zu genau diesem Land passt und **nicht wie der vorige aussieht**. Der Durchschnitt ist der Feind: Wenn man Land und Titel austauschen könnte, ohne dass es auffällt, ist der Entwurf falsch.
 
+## Kaliber (Mindeststandard, kein Wunschziel)
+Maßstab sind `common/national_focus/LFR_focus_GER.txt` und `LFR_focus_POL.txt`. Ein dünner, gleichförmiger Baum wird vom Nutzer abgelehnt.
+- **200–260 Fokusse** in 5–7 Ästen, die verschieden gebaut sind (Weichen-Ast, Säulen, Kommandeursleisten, Exil-/Kriegsphase). Kleiner nur auf ausdrücklichen Wunsch.
+- **3–6 wachsende Nationalgeister** (`%spirit`, starten mit Nachteilen), Machtbalance, eigene Decision-Kategorien, Events mit Szene.
+- **15+ Berater/Generäle** mit eigenen Traits, **Truppen** aus Fokussen (`%unit`), echte Orte mit echten Bauplätzen (`*arms 40 2`).
+- **Jeder Ast eigene Farbe** (`%styles`), Schlüsselfokusse golden; **jeder Fokus ein eigenes Icon**, von Hand geprüft.
+- **Dicht**: `compact: 3`; der Linter warnt unter 10 % Rasterbelegung.
+- Kurzbefehle und Sektionen: [spec-format.md](references/spec-format.md).
+
 `S` = `.agents/skills/lfr-focus-generator/scripts`. Vor Python in PowerShell: `$env:PYTHONIOENCODING='utf-8'`.
 
 ## Aufruf
@@ -51,14 +60,23 @@ Je Konzept ein Pitch nach Vorlage im Design-Handbuch (Titel, Kernfrage, 3–5 S�
 Fünf Dinge aufschreiben, die der Durchschnittsbaum hier täte (z. B. Industrie-Spalte mit „Expand“-Titeln, +10 % Forschung, drei Ideologie-Wege). Mindestens drei davon ersetzen.
 
 ### 5. Grundriss zeichnen
-`%skizze` in der Spec (Bausteine aus architekturen.md), dann
+`%skizze` in der Spec (Bausteine aus architekturen.md), mehrere Dateien sind gut (`00_skizze`, `10_politik`, …, zusammen an build.py). Dann
 ```
 python S/build.py <scratch>/tag.focus --preview <scratch>/tag.png
 ```
 Bild ansehen (höchstens 1–2×, klein) und ändern, bis 0 Layout-Fehler und die Form erkennbar ist. Spec und Bilder liegen im Scratchpad, nicht im Repo.
 
 ### 6. Inhalt
-Jede `%focus`-Sektion füllen: konkrete Titel, Belohnungen mit Geschichte, mindestens eine Mechanik (oder bewusst keine), Events mit Szene, `ai`, Stile, Icons via `python S/icons.py <wörter>`. Ideen/Events/Decisions/DynMods über `%idea`/`%event`/`%file`. Keine `*_desc` außer Event-Text.
+Jede `%focus`-Sektion füllen: konkrete Titel, Belohnungen mit Geschichte, mindestens eine Mechanik, Events mit Szene (Event-Aufruf immer als erste Zeile), `ai`-Gewichte mit Lage-Modifikatoren an jeder Weiche. Geister/Truppen/Gebäude über `%spirit`/`%unit`/Kurzbefehle, Decisions/Charaktere/Traits/BoP über `%file`. Keine `*_desc` außer Event-Text. Keine Panzer-Varianten auf normalen Chassis (nur `lfr_spawn_`, AGENTS.md).
+
+**Icons — zweistufig, nie der Automatik trauen:**
+```
+python S/iconpick.py liste.txt --country TAG --out icons.json      # Vorschlag
+python S/iconpick.py --cands "id=stichworte" ... --used 01_icons.focus --sheet k.jpg
+python S/iconpick.py --apply k.json id=3 --into 01_icons.focus
+python S/iconpick.py --check 01_icons.focus
+```
+Einen Bogen aller Icons mit IDs ansehen. Sofort ersetzen: fremde Flaggen, Porträts anderer Personen, Ideologie-Symbole, Marine-Motive, Schrift in fremder Sprache.
 
 ### 7. Prüfen
 ```
@@ -66,7 +84,11 @@ python S/build.py <scratch>/tag.focus --stage <scratch>/stage
 python S/lint.py --tag TAG --stage <scratch>/stage [--profile bffu|ffu|oak]
 ```
 Bis **0 Fehler**. Warnungen ernst nehmen (Füll-Fokusse, gleiche Belohnungen, Fabrik-Ketten, fehlende Weltreaktion, Balance) und entweder beheben oder begründen.
-Danach das Bild mit echten Titeln ansehen: `python S/render.py --file <scratch>/stage/common/national_focus/LFR_focus_TAG.txt --out <scratch>/tag_stage.png`
+Danach mit echten Spielgrafiken ansehen und neben GER halten:
+```
+python S/shot.py --file <scratch>/stage/common/national_focus/LFR_focus_TAG.txt --stage <scratch>/stage --out <scratch>/tag.jpg --width 2400 --state available
+python S/shot.py --mod lfr --tag GER --out <scratch>/ger.jpg --width 2400
+```
 
 ### 8. Zweiter Blick
 Mit frischen Augen: Rubrik erneut, den Baum als Spieler im Kopf durchspielen (historisch, alternativ, „alles falsch gemacht“): Gibt es Sackgassen, tote Zeiten, unerreichbare Fokusse? Alles unter 4 Punkten überarbeiten.
@@ -85,11 +107,9 @@ python S/roll.py --record TAG:architektur,mechanik,achse,wahl,rhythmus,stil,twis
 ```
 Commit + Push nach `lfr-git-safe-ship` (nur eigene Dateien, inklusive `assets/ledger.json`; nie `--force`). Bericht an den Nutzer: Kernidee, Säulen, Besonderheiten, Zahlen (Fokusse, Fokustage, Weichen), bewusste Abweichungen, Test im Spiel (Neustart; Konsole `tag TAG`, `focus.nochecks`) und was **nicht** im Spiel getestet ist.
 
-## Beispiel
-[beispiele/POL_gold.focus](beispiele/POL_gold.focus) ist die Ausgabe eines Testlaufs (73 Fokusse, 0 Fehler, 0 Warnungen, nicht eingebaut). Nur zum Nachschlagen des Formats — nicht kopieren, sonst wird jeder Baum ein Polen-Klon. Wenn der Nutzer „den Polen-Baum einbauen“ will: diese Datei mit `--install`.
-
 ## Definition of Done
-- [ ] 0 Lint-Fehler, 0 Layout-Fehler, `lfr_quick_check` ohne Fehler
+- [ ] 0 Lint-Fehler, 0 Layout-Fehler, `lfr_quick_check` ohne Fehler; Kaliber-Warnungen behoben
+- [ ] Icon-Bogen angesehen, Gesamtbild neben GER verglichen
 - [ ] Rubrik ≥ 4 in jedem Punkt, mindestens zwei Ideen, die keine Vorlage hat
 - [ ] Jede Säule mit Weiche oder eigenem Höhepunkt; Weltbezug (`available`/`bypass`/Events)
 - [ ] Loc vollständig (BOM), keine `*_desc`, keine neuen Grafiken ohne Auftrag

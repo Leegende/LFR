@@ -77,7 +77,7 @@ Dann jedes Konzept mit der Rubrik (Abschnitt 11) bewerten und das mutigste **koh
 ## 4. Aufbau
 
 ### 4.1 Umfang
-`roll.py` schlägt die Größe vor. Richtwerte: Großmacht 120–180, Mittelmacht 90–130, Kleinstaat 60–100, Mikro 35–60. Lieber 80 starke Fokusse als 180 Füller.
+LFR-Länderbäume haben **200–260 Fokusse** (auch Mittelmächte; siehe SKILL „Kaliber“). `roll.py` steuert Form und Mechanik; seine Größenangabe gilt nur, wenn der Nutzer kleiner wünscht. Jeder Fokus braucht trotzdem einen eigenen Grund — 250 starke, keine 250 Füller.
 
 ### 4.2 Wurzeln
 1–5. Eine Wurzel wirkt wie eine Erzählung, fünf wie ein Werkzeugkasten. Bei einer Wurzel muss sie innerhalb weniger Tage in mehrere Richtungen öffnen.

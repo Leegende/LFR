@@ -25,7 +25,8 @@ from hoi4parse import MOD_ROOT, VANILLA, get, getall, load_loc, load_trees, pars
 from layout import check_layout, edges, shape_metrics  # noqa: E402
 
 sys.path.insert(0, str(MOD_ROOT / ".agents" / "scripts"))
-from lfr_quick_check import check_braces, check_loc_file, collect_vocab, load_sprite_index  # noqa: E402
+from lfr_quick_check import check_braces, check_loc_file, collect_vocab  # noqa: E402
+from sprites import declared, effective_sprites  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -193,6 +194,8 @@ class Checker:
         return key in self.ix.characters
 
     def ref(self, where, kind, pool, val):
+        if kind == "State" and isinstance(val, str) and SCOPE_RE.match(val) and not val.isdigit():
+            return  # PREV, ROOT, capital_scope … sind Scopes, keine State-Nummern
         if isinstance(val, str) and not val.startswith(("var:", "event_target:")) and val not in pool:
             self.rep.err(f"{where}: {kind} '{val}' existiert nicht")
 
@@ -356,6 +359,18 @@ def quality(tree, idx: Index, rep: Report, q: dict):
         if f.one("bypass") not in (None, []) or f.one("available") not in (None, []):
             reactive += 1
     mutex_pairs = sum(len(f.mutex) for f in fs.values()) // 2
+    if n >= 40:
+        # Was einen LFR-Baum von einem generischen unterscheidet (gemessen am GER-Baum)
+        rewards = [{e for e, _ in effects(f.reward)} for f in fs.values()]
+        styled = sum(1 for f in fs.values() if f.one("text_icon")) / n
+        if styled < q["min_anteil_stil"]:
+            rep.warn(f"Nur {styled:.0%} der Fokusse mit Farb-Stil (LFR färbt jeden Ast: %styles)")
+        growing = sum(1 for r in rewards if "add_to_variable" in r) / n
+        if growing < q["min_anteil_geist"]:
+            rep.warn(f"Nur {growing:.0%} der Fokusse bauen Nationalgeister aus (%spirit + ^geist), Ziel ≥ {q['min_anteil_geist']:.0%}")
+        people = sum(1 for r in rewards if r & {"recruit_character", "add_country_leader_role", "promote_character", "add_corps_commander_role", "add_field_marshal_role"})
+        if people < n * q["min_rekruten_je_100"] / 100:
+            rep.warn(f"Nur {people} Fokusse bringen Berater, Generäle oder Führer (Ziel ≥ {round(n * q['min_rekruten_je_100'] / 100)})")
 
     def chain(fid, seen=()):
         if not factory.get(fid) or fid in seen:
@@ -609,7 +624,8 @@ def main():
         if isinstance(sel, list):
             checker.walk_effects(sel, f.id)
 
-    sprites = load_sprite_index()
+    tag = tree_file.stem.split("_")[-1]
+    sprites = effective_sprites(tag) | set(declared(MOD_ROOT)) | (set(declared(stage)) if stage else set())
     check_loc_coverage(tree, idx, rep, sprites)
     conventions(tree, idx, rep)
     new_files = stage_files(stage) if stage else [tree_file]
@@ -622,6 +638,13 @@ def main():
                 if k == "option" and isinstance(v, list):
                     checker.walk_effects([t for t in v if t[0] not in ("name", "ai_chance", "trigger", "original_recipient_only")], f"{p.name}:option")
     check_new_content(stage, new_files, idx, rep, sprites)
+    for p in new_files:
+        if p.suffix == ".txt" and "/history/" not in p.as_posix():
+            for _, k, _, v, _ in walk(parse_file(str(p))):
+                if k == "create_equipment_variant" and isinstance(v, list):
+                    kind = str(get(v, "type") or "")
+                    if "chassis" in kind and not kind.startswith("lfr_spawn_"):
+                        rep.err(f"{p.name}: Panzer-Variante auf '{kind}' wäre im Designer editierbar – nur lfr_spawn_-Chassis (AGENTS.md)")
 
     targets = json.loads((ASSETS / "targets.json").read_text(encoding="utf-8"))
     q = targets["qualitaet"]
@@ -646,6 +669,11 @@ def main():
             rep.warn(f"Balance ({args.profile}/{role}) je Fokusjahr außerhalb der Toleranz: " + "; ".join(balance_lines))
 
     n = len(tree.focuses)
+    density = n / max(1, shape["width"] * shape["height"])
+    if n >= 40 and density < q["min_dichte"]:
+        rep.warn(f"Baum wirkt leer: {density:.0%} des Rasters belegt (Ziel ≥ {q['min_dichte']:.0%}; 'compact: 3' in %tree, Äste verlängern)")
+    if args.profile == "lfr" and n < q["min_fokusse_lfr"]:
+        rep.warn(f"{n} Fokusse: LFR-Länderbäume haben {q['min_fokusse_lfr']}–260 (nur auf ausdrücklichen Wunsch kleiner)")
     print(f"== {tree.id} ({pathlib.Path(tree.file).name}) · {n} Fokusse · Rolle {role}")
     print(f"Form: Breite {shape['width']} · Höhe {shape['height']} · Symmetrie {shape['symmetry']:.0%} · max Reihe {shape['max_row']} · Kreuzungen {layout['crossings']}")
     print(f"Ein Durchlauf (Ø): {fmt_run(run)}")

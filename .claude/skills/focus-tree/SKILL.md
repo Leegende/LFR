@@ -9,5 +9,5 @@ argument-hint: "<TAG> [Wünsche: BFFU-Balance | groß | klein | nur Konzept | Au
 Auftrag: $ARGUMENTS
 
 1. Lies vollständig `.agents/skills/lfr-focus-generator/SKILL.md` und befolge den dort beschriebenen Ablauf für den Auftrag.
-2. Fehlt der TAG, frage kurz: „Für welches Land? (POL und SPD haben noch keinen Baum.)“
+2. Fehlt der TAG, frage kurz: „Für welches Land? (SPD hat noch keinen Baum.)“
 3. Halte dich an `CLAUDE.md` / `AGENTS.md` (keine `*_desc`, BOM-Loc, Commit + Push eigener Dateien).
