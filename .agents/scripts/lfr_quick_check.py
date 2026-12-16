@@ -4,7 +4,7 @@ LFR Quick Check & Lookup Utility
 Fast token-saving CLI for:
   1. --files / --changed : Brace balance, UTF-8 BOM + loc syntax, forbidden keys/filenames, optional sprite check
   2. --error-log          : Deduplicated, frequency-sorted error.log summary + bgfx tile calculation
-  3. --find-sprite        : Search LFR & Vanilla interface/*.gfx sprite names
+  3. --find-sprite        : Search LFR, Vanilla & DLC sprite names (REPLACED = not loaded in LFR)
   4. --check-mod          : Verify subunit, category, terrain, equipment, or modifier against LFR + Vanilla
 """
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import collections
 import pathlib
+import posixpath
 import re
 import subprocess
 import sys
@@ -147,39 +148,101 @@ def check_loc_file(path: pathlib.Path) -> List[str]:
     return errs
 
 
-def load_sprite_index() -> Dict[str, str]:
-    """Return mapping sprite_name -> source label ('LFR:...' or 'Vanilla:...')."""
-    sprites: Dict[str, str] = {}
+def load_sprite_sources() -> Tuple[Dict[str, str], Dict[str, str]]:
+    """(loaded, replaced): sprite name -> source file, the way the game loads them with LFR.
+
+    A mod file with the same relative path, or a replace_path in descriptor.mod, hides the
+    vanilla/DLC file: sprites defined only there do not exist in game.
+    """
     mod_iface = MOD_ROOT / "interface"
-    van_iface = VANILLA_ROOT / "interface"
-    strict_overridden = {"goals.gfx", "goals_shine.gfx", "decisions.gfx"}
-    sources: List[Tuple[str, pathlib.Path]] = []
+    mod_files = {f.relative_to(mod_iface).as_posix().lower(): f for f in mod_iface.rglob("*.gfx")}
+    descriptor = MOD_ROOT / "descriptor.mod"
+    replace_paths = set()
+    if descriptor.exists():
+        text = descriptor.read_text(encoding="utf-8-sig", errors="replace")
+        replace_paths = {p.strip("/").lower() for p in re.findall(r'^\s*replace_path\s*=\s*"([^"]+)"', text, re.M)}
 
-    if van_iface.exists():
-        for gf in sorted(van_iface.rglob("*.gfx")):
-            rel = gf.relative_to(van_iface).as_posix()
-            if rel.lower() in strict_overridden and (mod_iface / gf.name).exists():
-                continue
-            sources.append((f"Vanilla:{rel}", gf))
-    if mod_iface.exists():
-        for gf in sorted(mod_iface.rglob("*.gfx")):
-            rel = gf.relative_to(mod_iface).as_posix()
-            sources.append((f"LFR:{rel}", gf))
+    # Later entries win the label: DLC < base game (incl. integrated DLCs) < LFR
+    roots = [("DLC", r) for r in sorted(VANILLA_ROOT.glob("dlc/*/interface"))]
+    roots += [("Vanilla", r) for r in [VANILLA_ROOT / "interface", *sorted(VANILLA_ROOT.glob("integrated_dlc/*/interface"))]]
+    sources: List[Tuple[str, pathlib.Path, bool]] = []
+    for kind, root in roots:
+        for gf in sorted(root.rglob("*.gfx")):
+            rel = gf.relative_to(root).as_posix()
+            hidden = rel.lower() in mod_files or posixpath.dirname(f"interface/{rel.lower()}") in replace_paths
+            label = f"DLC:{root.parent.name}/{rel}" if kind == "DLC" else f"{kind}:{rel}"
+            sources.append((label, gf, hidden))
+    sources += [(f"LFR:{gf.relative_to(mod_iface).as_posix()}", gf, False) for gf in sorted(mod_files.values())]
 
+    loaded: Dict[str, str] = {}
+    replaced: Dict[str, str] = {}
     name_pat = re.compile(r'\bname\s*=\s*"([^"]+)"|\bname\s*=\s*([A-Za-z0-9_.:-]+)', re.I)
-    for label, gf in sources:
+    for label, gf, hidden in sources:
         txt = strip_comments_and_strings(gf.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
         for m in name_pat.finditer(txt):
-            sname = m.group(1) or m.group(2)
-            if sname and (sname.startswith("GFX_") or "sprite" in label.lower() or sname not in sprites):
-                sprites[sname] = label
-    return sprites
+            (replaced if hidden else loaded)[m.group(1) or m.group(2)] = label
+    return loaded, {name: src for name, src in replaced.items() if name not in loaded}
 
 
-def check_files_mode(paths: List[pathlib.Path], check_sprites: bool) -> int:
+def load_sprite_index(with_replaced: bool = False) -> Dict[str, str]:
+    """Sprite name -> 'LFR:…', 'Vanilla:…' or 'DLC:…'; with_replaced adds 'REPLACED:…' (not loaded in LFR)."""
+    loaded, replaced = load_sprite_sources()
+    if with_replaced:
+        return {**{name: f"REPLACED:{src}" for name, src in replaced.items()}, **loaded}
+    return loaded
+
+
+SPRITE_REF_RE = re.compile(r'\b(?:icon|quadTextureSprite|spriteType|picture|large|small)\s*=\s*"?(GFX_[^\s"{}#]+)')
+# Folders where the script may name a sprite without its prefix
+IMPLICIT_SPRITES = (
+    ("common/ideas/", "picture", "GFX_idea_"),
+    ("common/decisions/categories/", "icon", "GFX_decision_category_"),
+    ("common/decisions/", "icon", "GFX_decision_"),
+)
+
+
+def sprite_refs(rel: str, text: str) -> Set[str]:
+    """All sprite names a script or GUI file asks for (text without comments)."""
+    refs = set(SPRITE_REF_RE.findall(text))
+    for block in re.findall(r"\bicon\s*=\s*\{([^{}]*)\}", text):
+        refs.update(re.findall(r"GFX_[A-Za-z0-9_.-]+", block))
+    for folder, key, prefix in IMPLICIT_SPRITES:
+        if rel.startswith(folder):
+            values = re.findall(rf'\b{key}\s*=\s*"?([A-Za-z0-9_.-]+)', text)
+            refs.update(prefix + v for v in values if not v.startswith("GFX_"))
+            break
+    return {r for r in refs if "[" not in r and "$" not in r}  # skip dynamic names
+
+
+def check_sprite_refs(rel: str, path: pathlib.Path, sprites: Dict[str, str]) -> Tuple[List[str], List[str]]:
+    """(errors, warnings) for one file; sprites = load_sprite_index(with_replaced=True)."""
+    clean = strip_comments_and_strings(path.read_text(encoding="utf-8-sig", errors="replace"), keep_strings=True)
+    refs = sorted(sprite_refs(rel, clean))
+
+    def short(names: List[str]) -> str:
+        return f"{names[:10]}" + (f" (+{len(names) - 10} more)" if len(names) > 10 else "")
+
+    unknown = [n for n in refs if n not in sprites]
+    vanilla = VANILLA_ROOT / rel
+    if unknown and vanilla.is_file():  # vanilla's own copy asks for them too: engine-side or dead names
+        text = vanilla.read_text(encoding="utf-8-sig", errors="replace")
+        inherited = sprite_refs(rel, strip_comments_and_strings(text, keep_strings=True))
+        unknown = [n for n in unknown if n not in inherited]
+    replaced = [n for n in refs if sprites.get(n, "").startswith("REPLACED:")]
+    dlc = [n for n in refs if sprites.get(n, "").startswith("DLC:")]
+    errors = [f"{rel}: Unknown sprite(s): {short(unknown)}"] if unknown else []
+    if replaced:
+        errors.append(f"{rel}: Sprite(s) only in a vanilla file LFR replaces (blank in game), "
+                      f"declare them in interface/: {short(replaced)}")
+    warnings = [f"{rel}: Sprite(s) that only exist with a DLC: {short(dlc)}"] if dlc else []
+    return errors, warnings
+
+
+def check_files_mode(paths: List[pathlib.Path], check_sprites: bool, sprites: Optional[Dict[str, str]] = None) -> int:
     errors: List[str] = []
-    sprite_idx: Optional[Dict[str, str]] = load_sprite_index() if check_sprites else None
-    sprite_ref_re = re.compile(r'\b(?:icon|quadTextureSprite|spriteType)\s*=\s*"?(GFX_[A-Za-z0-9_.:-]+)"?')
+    warnings: List[str] = []
+    if check_sprites and sprites is None:
+        sprites = load_sprite_index(with_replaced=True)
 
     checked = 0
     for p in paths:
@@ -216,15 +279,16 @@ def check_files_mode(paths: List[pathlib.Path], check_sprites: bool) -> int:
                 if re.search(bad, clean):
                     errors.append(f"{rel}: Forbidden vanilla key ({hint})")
 
-        if sprite_idx is not None and ext in {".txt", ".gui"}:
-            clean = strip_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
-            missing = sorted({m.group(1) for m in sprite_ref_re.finditer(clean) if m.group(1) not in sprite_idx})
-            if missing:
-                errors.append(f"{rel}: Unknown sprite(s): {missing[:10]}")
+        if check_sprites and ext in {".txt", ".gui"}:
+            sprite_errors, sprite_warnings = check_sprite_refs(rel, p, sprites)
+            errors += sprite_errors
+            warnings += sprite_warnings
 
-    print(f"Checked {checked} file(s) | Errors: {len(errors)}")
+    print(f"Checked {checked} file(s) | Errors: {len(errors)}" + (f" | Warnings: {len(warnings)}" if warnings else ""))
     for e in errors:
         print(f"[ERROR] {e}")
+    for w in warnings:
+        print(f"[WARN] {w}")
     return 1 if errors else 0
 
 
@@ -283,7 +347,7 @@ def error_log_mode(regex_filter: Optional[str], top_n: int) -> int:
 
 
 def find_sprite_mode(query: str, limit: int) -> int:
-    sprites = load_sprite_index()
+    sprites = load_sprite_index(with_replaced=True)
     q_low = query.lower()
     exact = [(k, v) for k, v in sprites.items() if k.lower() == q_low]
     matches = [(k, v) for k, v in sorted(sprites.items()) if q_low in k.lower()]
@@ -361,7 +425,7 @@ def main() -> int:
     ap.add_argument("--files", nargs="+", help="One or more file paths to lint")
     ap.add_argument("--changed", action="store_true", help="Lint git-modified/untracked files")
     ap.add_argument("--prefix", help="Optional path prefix filter for --changed (e.g. common/national_focus/)")
-    ap.add_argument("--sprites", action="store_true", help="Also verify GFX sprite names when checking --files/--changed")
+    ap.add_argument("--sprites", action="store_true", help="Also verify that used GFX sprites are loaded in game (--files/--changed)")
     ap.add_argument("--error-log", action="store_true", help="Summarize HOI4 error.log grouped by message")
     ap.add_argument("--filter", help="Regex filter for --error-log")
     ap.add_argument("--top", type=int, default=20, help="Top N grouped errors to print (default 20)")

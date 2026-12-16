@@ -54,6 +54,8 @@ def main():
     tag = (args.country or "").lower()
     hits = []
     for name, src in sprites.items():
+        if src.startswith("DLC:"):  # build.py deklariert nur Grundspiel-Grafiken
+            continue
         low = name.lower()
         if not (low.startswith(("gfx_goal", "gfx_focus")) or "_focus_" in low) or low.endswith("_shine"):
             continue

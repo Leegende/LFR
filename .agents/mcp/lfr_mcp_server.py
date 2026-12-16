@@ -74,7 +74,7 @@ _VOCAB_CACHE: Optional[Tuple[Set[str], Set[str], Set[str], Set[str], Set[str]]] 
 def _get_sprites() -> Dict[str, str]:
     global _SPRITE_CACHE
     if _SPRITE_CACHE is None:
-        _SPRITE_CACHE = _qc.load_sprite_index()
+        _SPRITE_CACHE = _qc.load_sprite_index(with_replaced=True)
     return _SPRITE_CACHE
 
 
@@ -116,27 +116,13 @@ def lfr_quick_check(
     if not uniq:
         return "No matching files to check."
 
-    if check_sprites:
-        sprite_idx = _get_sprites()
-        sprite_ref_re = re.compile(r'\b(?:icon|quadTextureSprite|spriteType)\s*=\s*"?(GFX_[A-Za-z0-9_.:-]+)"?')
-        _, out = _capture(_qc.check_files_mode, uniq, False)
-        extra_errs: List[str] = []
-        for p in uniq:
-            if p.is_file() and p.suffix.lower() in {".txt", ".gui"}:
-                clean = _qc.strip_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"), keep_strings=True)
-                missing = sorted({m.group(1) for m in sprite_ref_re.finditer(clean) if m.group(1) not in sprite_idx})
-                if missing:
-                    rel = p.relative_to(MOD_ROOT).as_posix() if p.is_relative_to(MOD_ROOT) else str(p)
-                    extra_errs.append(f"[ERROR] {rel}: Unknown sprite(s): {missing[:10]}")
-        return "\n".join([out] + extra_errs) if extra_errs else out
-
-    _, out = _capture(_qc.check_files_mode, uniq, False)
+    _, out = _capture(_qc.check_files_mode, uniq, check_sprites, _get_sprites() if check_sprites else None)
     return out
 
 
 @mcp.tool()
 def lfr_find_sprite(query: str, limit: int = 25) -> str:
-    """Search cached LFR + Vanilla interface/*.gfx sprite names (case-insensitive substring)."""
+    """Search cached LFR, Vanilla and DLC sprite names (case-insensitive substring; REPLACED = not loaded in LFR)."""
     sprites = _get_sprites()
     q_low = query.lower()
     exact = [(k, v) for k, v in sprites.items() if k.lower() == q_low]
@@ -372,7 +358,7 @@ def lfr_run_cwtools(max_errors: int = 50, file_path: Optional[str] = None) -> st
 def lfr_refresh_cache() -> str:
     """Invalidate and reload RAM-cached sprite and vocabulary indices."""
     global _SPRITE_CACHE, _VOCAB_CACHE
-    _SPRITE_CACHE = _qc.load_sprite_index()
+    _SPRITE_CACHE = _qc.load_sprite_index(with_replaced=True)
     _VOCAB_CACHE = _qc.collect_vocab()
     subunits, categories, terrains, equipments, modifiers = _VOCAB_CACHE
     return (
