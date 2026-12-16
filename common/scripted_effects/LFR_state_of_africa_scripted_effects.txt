@@ -31,7 +31,10 @@ LFR_SOTA_init = {
 		set_variable = { global.LFR_SOTA_SOV_EFFORT = 0 }
 		set_variable = { global.LFR_SOTA_PENALTY_CAP = 1 }
 		set_variable = { global.LFR_SOTA_BASE_PENALTY = 0 }
-		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
+		set_variable = { global.LFR_SOTA_BARB_FLOOR = 1 }
+		set_variable = { global.LFR_SOTA_BARB_UNLOCK_DAY = 0 }
+		set_variable = { global.LFR_SOTA_BARB_DAYS_LEFT = 0 }
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 1 }
 		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 
 		# 8 Theater Regions (85 playable Africa & Middle East states total)
@@ -300,7 +303,58 @@ LFR_SOTA_init = {
 	}
 }
 
+LFR_SOTA_start_barbarossa_timer = {
+	if = {
+		limit = { NOT = { has_global_flag = LFR_SOTA_barbarossa_started } }
+		set_global_flag = LFR_SOTA_barbarossa_started
+		set_global_flag = { flag = LFR_SOTA_barbarossa_grace days = 90 value = 1 }
+		set_variable = { global.LFR_SOTA_BARB_FLOOR = 1 }
+		set_variable = { global.LFR_SOTA_BARB_UNLOCK_DAY = global.num_days }
+		add_to_variable = { global.LFR_SOTA_BARB_UNLOCK_DAY = 90 }
+		set_variable = { global.LFR_SOTA_BARB_DAYS_LEFT = 90 }
+	}
+}
+
+LFR_SOTA_weekly_tick = {
+	if = {
+		limit = {
+			has_global_flag = LFR_SOTA_barbarossa_started
+			NOT = { has_global_flag = LFR_SOTA_barbarossa_grace }
+			NOT = { has_global_flag = LFR_SOTA_barbarossa_unlocked }
+		}
+		subtract_from_variable = { global.LFR_SOTA_BARB_FLOOR = 0.10 }
+		if = {
+			limit = { check_variable = { global.LFR_SOTA_BARB_FLOOR < 0 } }
+			set_variable = { global.LFR_SOTA_BARB_FLOOR = 0 }
+		}
+	}
+}
+
 LFR_SOTA_recalculate_penalty = {
+	# Fallback: start Barbarossa 90-day timer if GER & SOV are already at war or SOV has fallen
+	if = {
+		limit = {
+			NOT = { has_global_flag = LFR_SOTA_barbarossa_started }
+			OR = {
+				GER = { has_war_with = SOV }
+				SOV = { has_capitulated = yes }
+				SOV = { exists = no }
+			}
+		}
+		LFR_SOTA_start_barbarossa_timer = yes
+	}
+
+	# Update remaining days in Barbarossa 3-month grace period
+	if = {
+		limit = { has_global_flag = LFR_SOTA_barbarossa_grace }
+		set_variable = { global.LFR_SOTA_BARB_DAYS_LEFT = global.LFR_SOTA_BARB_UNLOCK_DAY }
+		subtract_from_variable = { global.LFR_SOTA_BARB_DAYS_LEFT = global.num_days }
+		clamp_variable = { var = global.LFR_SOTA_BARB_DAYS_LEFT min = 0 max = 90 }
+	}
+	else = {
+		set_variable = { global.LFR_SOTA_BARB_DAYS_LEFT = 0 }
+	}
+
 	# Africa control scales from 0% to 100% across all 85 playable states
 	set_variable = { global.LFR_SOTA_BASE_PENALTY = global.LFR_SOTA_AXIS_STATES }
 	divide_variable = { global.LFR_SOTA_BASE_PENALTY = 85 }
@@ -338,23 +392,24 @@ LFR_SOTA_recalculate_penalty = {
 	subtract_from_variable = { global.LFR_SOTA_PENALTY_CAP = global.LFR_SOTA_TIME_DECAY }
 	clamp_variable = { var = global.LFR_SOTA_PENALTY_CAP min = 0 max = 1 }
 
+	# Compute normal target penalty & Africa balance bar frame
 	if = {
 		limit = {
 			check_variable = { global.LFR_SOTA_AXIS_STATES < 1 }
 		}
-		set_variable = { global.LFR_SOTA_INVASION_PENALTY = -0.10 }
+		set_temp_variable = { sota_target_penalty = -0.10 }
 		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 	}
 	else = {
-		# Effective Penalty = min(Africa Control %, Dynamic Cap)
-		set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_BASE_PENALTY }
+		# Normal Effective Penalty = min(Africa Control %, Dynamic Cap)
+		set_temp_variable = { sota_target_penalty = global.LFR_SOTA_BASE_PENALTY }
 		if = {
 			limit = {
-				check_variable = { global.LFR_SOTA_INVASION_PENALTY > global.LFR_SOTA_PENALTY_CAP }
+				check_variable = { sota_target_penalty > global.LFR_SOTA_PENALTY_CAP }
 			}
-			set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_PENALTY_CAP }
+			set_temp_variable = { sota_target_penalty = global.LFR_SOTA_PENALTY_CAP }
 		}
-		clamp_variable = { var = global.LFR_SOTA_INVASION_PENALTY min = 0 max = 1 }
+		clamp_temp_variable = { var = sota_target_penalty min = 0 max = 1 }
 
 		set_variable = { global.LFR_SOTA_BAR_FRAME = global.LFR_SOTA_AXIS_STATES }
 		multiply_variable = { global.LFR_SOTA_BAR_FRAME = 10 }
@@ -362,6 +417,37 @@ LFR_SOTA_recalculate_penalty = {
 		round_variable = global.LFR_SOTA_BAR_FRAME
 		add_to_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 		clamp_variable = { var = global.LFR_SOTA_BAR_FRAME min = 2 max = 11 }
+	}
+
+	# Locked at 100% until Barbarossa + 3 months (90 days), then drops -10%/week until reaching target, then fluctuates normally
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_global_flag = LFR_SOTA_barbarossa_started }
+				has_global_flag = LFR_SOTA_barbarossa_grace
+			}
+		}
+		set_variable = { global.LFR_SOTA_BARB_FLOOR = 1 }
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 1 }
+	}
+	else_if = {
+		limit = { NOT = { has_global_flag = LFR_SOTA_barbarossa_unlocked } }
+		if = {
+			limit = {
+				check_variable = { global.LFR_SOTA_BARB_FLOOR > sota_target_penalty }
+				check_variable = { global.LFR_SOTA_BARB_FLOOR > 0 }
+			}
+			set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_BARB_FLOOR }
+			clamp_variable = { var = global.LFR_SOTA_INVASION_PENALTY min = 0 max = 1 }
+		}
+		else = {
+			set_global_flag = LFR_SOTA_barbarossa_unlocked
+			set_variable = { global.LFR_SOTA_BARB_FLOOR = 0 }
+			set_variable = { global.LFR_SOTA_INVASION_PENALTY = sota_target_penalty }
+		}
+	}
+	else = {
+		set_variable = { global.LFR_SOTA_INVASION_PENALTY = sota_target_penalty }
 	}
 }
 
