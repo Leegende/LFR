@@ -17,6 +17,10 @@ LFR_SOTA_init = {
 		set_global_flag = LFR_SOTA_initialized
 		set_variable = { global.LFR_SOTA_TOTAL_STATES = 85 }
 		if = {
+			limit = { NOT = { has_variable = global.LFR_SOTA_SOV_COLLAPSE_DECAY } }
+			set_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY = 0 }
+		}
+		if = {
 			limit = { NOT = { has_variable = global.LFR_SOTA_SOV_DECAY } }
 			set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
 		}
@@ -24,6 +28,8 @@ LFR_SOTA_init = {
 			limit = { NOT = { has_variable = global.LFR_SOTA_TIME_DECAY } }
 			set_variable = { global.LFR_SOTA_TIME_DECAY = 0 }
 		}
+		set_variable = { global.LFR_SOTA_SOV_EFFORT = 0 }
+		set_variable = { global.LFR_SOTA_PENALTY_CAP = 1 }
 		set_variable = { global.LFR_SOTA_BASE_PENALTY = 0 }
 		set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
 		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
@@ -295,15 +301,42 @@ LFR_SOTA_init = {
 }
 
 LFR_SOTA_recalculate_penalty = {
+	# Africa control scales from 0% to 100% across all 85 playable states
 	set_variable = { global.LFR_SOTA_BASE_PENALTY = global.LFR_SOTA_AXIS_STATES }
-	multiply_variable = { global.LFR_SOTA_BASE_PENALTY = 0.45 }
 	divide_variable = { global.LFR_SOTA_BASE_PENALTY = 85 }
+	clamp_variable = { var = global.LFR_SOTA_BASE_PENALTY min = 0 max = 1 }
 
 	set_variable = { global.LFR_SOTA_ALLIES_STATES = 85 }
 	subtract_from_variable = { global.LFR_SOTA_ALLIES_STATES = global.LFR_SOTA_AXIS_STATES }
 
-	clamp_variable = { var = global.LFR_SOTA_SOV_DECAY min = 0 max = 0.45 }
-	clamp_variable = { var = global.LFR_SOTA_TIME_DECAY min = 0 max = 0.45 }
+	# Soviet Capitulation Effort: direct reduction up to -50% from surrender progress
+	if = {
+		limit = {
+			OR = {
+				SOV = { has_capitulated = yes }
+				SOV = { exists = no }
+			}
+		}
+		set_variable = { global.LFR_SOTA_SOV_EFFORT = 0.50 }
+	}
+	else = {
+		set_variable = { global.LFR_SOTA_SOV_EFFORT = SOV.surrender_progress }
+		multiply_variable = { global.LFR_SOTA_SOV_EFFORT = 0.50 }
+		clamp_variable = { var = global.LFR_SOTA_SOV_EFFORT min = 0 max = 0.50 }
+	}
+
+	clamp_variable = { var = global.LFR_SOTA_SOV_COLLAPSE_DECAY min = 0 max = 1 }
+	set_variable = { global.LFR_SOTA_SOV_DECAY = global.LFR_SOTA_SOV_EFFORT }
+	add_to_variable = { global.LFR_SOTA_SOV_DECAY = global.LFR_SOTA_SOV_COLLAPSE_DECAY }
+	clamp_variable = { var = global.LFR_SOTA_SOV_DECAY min = 0 max = 1 }
+
+	clamp_variable = { var = global.LFR_SOTA_TIME_DECAY min = 0 max = 1 }
+
+	# Dynamic Cap: starts at 100%, reduced by Soviet Capitulation Effort & Time Decay
+	set_variable = { global.LFR_SOTA_PENALTY_CAP = 1 }
+	subtract_from_variable = { global.LFR_SOTA_PENALTY_CAP = global.LFR_SOTA_SOV_DECAY }
+	subtract_from_variable = { global.LFR_SOTA_PENALTY_CAP = global.LFR_SOTA_TIME_DECAY }
+	clamp_variable = { var = global.LFR_SOTA_PENALTY_CAP min = 0 max = 1 }
 
 	if = {
 		limit = {
@@ -313,15 +346,15 @@ LFR_SOTA_recalculate_penalty = {
 		set_variable = { global.LFR_SOTA_BAR_FRAME = 1 }
 	}
 	else = {
+		# Effective Penalty = min(Africa Control %, Dynamic Cap)
 		set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_BASE_PENALTY }
-		subtract_from_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_SOV_DECAY }
-		subtract_from_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_TIME_DECAY }
 		if = {
 			limit = {
-				check_variable = { global.LFR_SOTA_INVASION_PENALTY < 0 }
+				check_variable = { global.LFR_SOTA_INVASION_PENALTY > global.LFR_SOTA_PENALTY_CAP }
 			}
-			set_variable = { global.LFR_SOTA_INVASION_PENALTY = 0 }
+			set_variable = { global.LFR_SOTA_INVASION_PENALTY = global.LFR_SOTA_PENALTY_CAP }
 		}
+		clamp_variable = { var = global.LFR_SOTA_INVASION_PENALTY min = 0 max = 1 }
 
 		set_variable = { global.LFR_SOTA_BAR_FRAME = global.LFR_SOTA_AXIS_STATES }
 		multiply_variable = { global.LFR_SOTA_BAR_FRAME = 10 }
@@ -417,29 +450,35 @@ LFR_SOTA_monthly_tick = {
 				LFR_SOTA_is_active = yes
 				GER = { has_war_with = SOV }
 				SOV = { has_capitulated = yes }
+				SOV = { exists = no }
 			}
 		}
 		if = {
-			limit = { SOV = { has_capitulated = yes } }
-			add_to_variable = { global.LFR_SOTA_SOV_DECAY = 0.05 }
+			limit = {
+				OR = {
+					SOV = { has_capitulated = yes }
+					SOV = { exists = no }
+				}
+			}
+			add_to_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY = 0.05 }
 		}
 		else_if = {
 			limit = { LFR_SOTA_sov_collapse_active = yes }
-			add_to_variable = { global.LFR_SOTA_SOV_DECAY = 0.025 }
+			add_to_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY = 0.025 }
 		}
 		else_if = {
-			limit = { check_variable = { global.LFR_SOTA_SOV_DECAY > 0 } }
-			subtract_from_variable = { global.LFR_SOTA_SOV_DECAY = 0.025 }
+			limit = { check_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY > 0 } }
+			subtract_from_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY = 0.025 }
 			if = {
-				limit = { check_variable = { global.LFR_SOTA_SOV_DECAY < 0 } }
-				set_variable = { global.LFR_SOTA_SOV_DECAY = 0 }
+				limit = { check_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY < 0 } }
+				set_variable = { global.LFR_SOTA_SOV_COLLAPSE_DECAY = 0 }
 			}
 		}
 	}
 
 	if = {
 		limit = { LFR_SOTA_time_decay_active = yes }
-		add_to_variable = { global.LFR_SOTA_TIME_DECAY = 0.025 }
+		add_to_variable = { global.LFR_SOTA_TIME_DECAY = 0.05 }
 	}
 
 	LFR_SOTA_count_sov_cities = yes
