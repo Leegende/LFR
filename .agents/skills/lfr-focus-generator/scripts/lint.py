@@ -91,6 +91,7 @@ class Index:
         self.techs, self.tech_cats, self.equipment, self.characters = set(), set(), set(), set()
         self.states, self.tags, self.opinions, self.bops = set(), set(), set(), set()
         self.buildings, self.ideologies, self.resources = set(), set(), set()
+        self.sub_units = set()
         for r in roots:
             self.scan(r)
         self.triggers |= self.buildings  # 'infrastructure > 3' ist ein gültiger State-Trigger
@@ -150,6 +151,9 @@ class Index:
         for k, v in top("common/technology_tags"):
             if k in ("technology_categories", "technology_folders"):
                 self.tech_cats |= set(values(v)) | {ck for ck, _, _, _ in v if ck}
+        for k, v in top("common/units"):
+            if k == "sub_units":
+                self.sub_units |= {sk for sk, _, sv, _ in v if sk and isinstance(sv, list)}
         for k, v in top("common/units/equipment"):
             if k == "equipments":
                 self.equipment |= {ek for ek, _, ev, _ in v if ek and isinstance(ev, list)}
@@ -435,7 +439,23 @@ def check_loc_coverage(tree, idx: Index, rep: Report, sprites: dict):
 
 
 def check_new_content(stage: pathlib.Path | None, files: list, idx: Index, rep: Report, sprites: dict):
-    """Syntax, BOM, Modifier, Sprites und Ideen-/Event-Loc für neue/geänderte Dateien."""
+    """Syntax, BOM, Modifier, Sprites, Divisionsvorlagen und Ideen-/Event-Loc für neue/geänderte Dateien."""
+    templates, used = set(), []
+    for p in files:
+        if p.suffix == ".txt":
+            for path, k, _, v, _ in walk(parse_file(str(p))):
+                if k == "division_template" and isinstance(v, list):
+                    templates.add(str(get(v, "name", "")).strip('"'))
+                    for part, _, units, _ in v:
+                        if part in ("regiments", "support") and isinstance(units, list):
+                            for uk, _, _, _ in units:
+                                if uk and uk not in idx.sub_units:
+                                    rep.err(f"{p.name}: Bataillon '{uk}' existiert nicht (division_template)")
+            text = p.read_text(encoding="utf-8-sig", errors="replace")
+            used += [(p.name, n) for n in re.findall(r'division_template\s*=\s*\\"([^"\\]+)\\"', text)]
+    for fname, name in used:
+        if name not in templates:
+            rep.warn(f"{fname}: create_unit nutzt Vorlage '{name}', die hier nirgends definiert wird")
     for p in files:
         if p.suffix == ".txt":
             msg = check_braces(p)
