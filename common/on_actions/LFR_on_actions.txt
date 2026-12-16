@@ -6,10 +6,10 @@ on_actions = {
 				LFR_init_startup_vp_names = yes
 				LFR_starting_scripted_effect = yes
 				set_variable = { GER_okw_max_generals = 3 }
-				set_variable = { level_one_days = 90 }
-				set_variable = { level_two_days = 90 }
-				set_variable = { level_three_days = 90 }
-				set_variable = { level_four_days = 90 }
+				set_variable = { level_one_days = 750 }
+				set_variable = { level_two_days = 250 }
+				set_variable = { level_three_days = 500 }
+				set_variable = { level_four_days = 500 }
 				set_variable = { GER_appointment_remaining_days = 0 }
 				set_variable = { GER_appointed_generals = 0 }
 				set_variable = { GER_okw_synced_count = 0 }
@@ -354,15 +354,16 @@ on_actions = {
 				limit = {
 					OR = {
 						NOT = { has_variable = level_one_days }
-						NOT = { check_variable = { level_two_days = 90 } }
-						NOT = { check_variable = { level_three_days = 90 } }
-						NOT = { check_variable = { level_four_days = 90 } }
+						NOT = { check_variable = { level_one_days = 750 } }
+						NOT = { check_variable = { level_two_days = 250 } }
+						NOT = { check_variable = { level_three_days = 500 } }
+						NOT = { check_variable = { level_four_days = 500 } }
 					}
 				}
-				set_variable = { level_one_days = 90 }
-				set_variable = { level_two_days = 90 }
-				set_variable = { level_three_days = 90 }
-				set_variable = { level_four_days = 90 }
+				set_variable = { level_one_days = 750 }
+				set_variable = { level_two_days = 250 }
+				set_variable = { level_three_days = 500 }
+				set_variable = { level_four_days = 500 }
 				if = {
 					limit = { NOT = { has_variable = GER_okw_max_generals } }
 					set_variable = { GER_okw_max_generals = 3 }
@@ -441,7 +442,7 @@ on_actions = {
 							limit = { has_country_flag = GER_dietrich_1 }
 							add_to_variable = { GER_dietrich_days = 1 }
 							if = {
-								limit = { check_variable = { GER_dietrich_days > level_one_days } }
+								limit = { check_variable = { var = GER_dietrich_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_dietrich_1
 								set_country_flag = GER_dietrich_2
 								complete_national_focus = GER_dietrich_1
@@ -453,7 +454,7 @@ on_actions = {
 							limit = { has_country_flag = GER_dietrich_2 }
 							add_to_variable = { GER_dietrich_days = 1 }
 							if = {
-								limit = { check_variable = { GER_dietrich_days > level_two_days } }
+								limit = { check_variable = { var = GER_dietrich_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_dietrich_2
 								set_country_flag = GER_dietrich_3
 								complete_national_focus = GER_dietrich_2
@@ -465,7 +466,7 @@ on_actions = {
 							limit = { has_country_flag = GER_dietrich_3 }
 							add_to_variable = { GER_dietrich_days = 1 }
 							if = {
-								limit = { check_variable = { GER_dietrich_days > level_three_days } }
+								limit = { check_variable = { var = GER_dietrich_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_dietrich_3
 								set_country_flag = GER_dietrich_4
 								complete_national_focus = GER_dietrich_3
@@ -477,7 +478,7 @@ on_actions = {
 							limit = { has_country_flag = GER_dietrich_4 }
 							add_to_variable = { GER_dietrich_days = 1 }
 							if = {
-								limit = { check_variable = { GER_dietrich_days > level_four_days } }
+								limit = { check_variable = { var = GER_dietrich_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_dietrich_4
 								complete_national_focus = GER_dietrich_4
 								set_variable = { GER_dietrich_days = 0 }
@@ -492,7 +493,7 @@ on_actions = {
 							limit = { has_country_flag = GER_guderian_1 }
 							add_to_variable = { GER_guderian_days = 1 }
 							if = {
-								limit = { check_variable = { GER_guderian_days > level_one_days } }
+								limit = { check_variable = { var = GER_guderian_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_guderian_1
 								set_country_flag = GER_guderian_2
 								complete_national_focus = GER_guderian_1
@@ -504,7 +505,7 @@ on_actions = {
 							limit = { has_country_flag = GER_guderian_2 }
 							add_to_variable = { GER_guderian_days = 1 }
 							if = {
-								limit = { check_variable = { GER_guderian_days > level_two_days } }
+								limit = { check_variable = { var = GER_guderian_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_guderian_2
 								set_country_flag = GER_guderian_3
 								complete_national_focus = GER_guderian_2
@@ -516,7 +517,7 @@ on_actions = {
 							limit = { has_country_flag = GER_guderian_3 }
 							add_to_variable = { GER_guderian_days = 1 }
 							if = {
-								limit = { check_variable = { GER_guderian_days > level_three_days } }
+								limit = { check_variable = { var = GER_guderian_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_guderian_3
 								set_country_flag = GER_guderian_4
 								complete_national_focus = GER_guderian_3
@@ -528,7 +529,7 @@ on_actions = {
 							limit = { has_country_flag = GER_guderian_4 }
 							add_to_variable = { GER_guderian_days = 1 }
 							if = {
-								limit = { check_variable = { GER_guderian_days > level_four_days } }
+								limit = { check_variable = { var = GER_guderian_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_guderian_4
 								complete_national_focus = GER_guderian_4
 								set_variable = { GER_guderian_days = 0 }
@@ -543,7 +544,7 @@ on_actions = {
 							limit = { has_country_flag = GER_model_1 }
 							add_to_variable = { GER_model_days = 1 }
 							if = {
-								limit = { check_variable = { GER_model_days > level_one_days } }
+								limit = { check_variable = { var = GER_model_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_model_1
 								set_country_flag = GER_model_2
 								complete_national_focus = GER_model_1
@@ -555,7 +556,7 @@ on_actions = {
 							limit = { has_country_flag = GER_model_2 }
 							add_to_variable = { GER_model_days = 1 }
 							if = {
-								limit = { check_variable = { GER_model_days > level_two_days } }
+								limit = { check_variable = { var = GER_model_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_model_2
 								set_country_flag = GER_model_3
 								complete_national_focus = GER_model_2
@@ -567,7 +568,7 @@ on_actions = {
 							limit = { has_country_flag = GER_model_3 }
 							add_to_variable = { GER_model_days = 1 }
 							if = {
-								limit = { check_variable = { GER_model_days > level_three_days } }
+								limit = { check_variable = { var = GER_model_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_model_3
 								set_country_flag = GER_model_4
 								complete_national_focus = GER_model_3
@@ -579,7 +580,7 @@ on_actions = {
 							limit = { has_country_flag = GER_model_4 }
 							add_to_variable = { GER_model_days = 1 }
 							if = {
-								limit = { check_variable = { GER_model_days > level_four_days } }
+								limit = { check_variable = { var = GER_model_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_model_4
 								complete_national_focus = GER_model_4
 								set_variable = { GER_model_days = 0 }
@@ -594,7 +595,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kluge_1 }
 							add_to_variable = { GER_kluge_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kluge_days > level_one_days } }
+								limit = { check_variable = { var = GER_kluge_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kluge_1
 								set_country_flag = GER_kluge_2
 								complete_national_focus = GER_kluge_1
@@ -606,7 +607,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kluge_2 }
 							add_to_variable = { GER_kluge_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kluge_days > level_two_days } }
+								limit = { check_variable = { var = GER_kluge_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kluge_2
 								set_country_flag = GER_kluge_3
 								complete_national_focus = GER_kluge_2
@@ -618,7 +619,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kluge_3 }
 							add_to_variable = { GER_kluge_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kluge_days > level_three_days } }
+								limit = { check_variable = { var = GER_kluge_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kluge_3
 								set_country_flag = GER_kluge_4
 								complete_national_focus = GER_kluge_3
@@ -630,7 +631,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kluge_4 }
 							add_to_variable = { GER_kluge_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kluge_days > level_four_days } }
+								limit = { check_variable = { var = GER_kluge_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kluge_4
 								complete_national_focus = GER_kluge_4
 								set_variable = { GER_kluge_days = 0 }
@@ -645,7 +646,7 @@ on_actions = {
 							limit = { has_country_flag = GER_student_1 }
 							add_to_variable = { GER_student_days = 1 }
 							if = {
-								limit = { check_variable = { GER_student_days > level_one_days } }
+								limit = { check_variable = { var = GER_student_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_student_1
 								set_country_flag = GER_student_2
 								complete_national_focus = GER_student_1
@@ -657,7 +658,7 @@ on_actions = {
 							limit = { has_country_flag = GER_student_2 }
 							add_to_variable = { GER_student_days = 1 }
 							if = {
-								limit = { check_variable = { GER_student_days > level_two_days } }
+								limit = { check_variable = { var = GER_student_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_student_2
 								set_country_flag = GER_student_3
 								complete_national_focus = GER_student_2
@@ -669,7 +670,7 @@ on_actions = {
 							limit = { has_country_flag = GER_student_3 }
 							add_to_variable = { GER_student_days = 1 }
 							if = {
-								limit = { check_variable = { GER_student_days > level_three_days } }
+								limit = { check_variable = { var = GER_student_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_student_3
 								set_country_flag = GER_student_4
 								complete_national_focus = GER_student_3
@@ -681,7 +682,7 @@ on_actions = {
 							limit = { has_country_flag = GER_student_4 }
 							add_to_variable = { GER_student_days = 1 }
 							if = {
-								limit = { check_variable = { GER_student_days > level_four_days } }
+								limit = { check_variable = { var = GER_student_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_student_4
 								complete_national_focus = GER_student_4
 								set_variable = { GER_student_days = 0 }
@@ -696,7 +697,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kesselring_1 }
 							add_to_variable = { GER_kesselring_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kesselring_days > level_one_days } }
+								limit = { check_variable = { var = GER_kesselring_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kesselring_1
 								set_country_flag = GER_kesselring_2
 								complete_national_focus = GER_kesselring_1
@@ -708,7 +709,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kesselring_2 }
 							add_to_variable = { GER_kesselring_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kesselring_days > level_two_days } }
+								limit = { check_variable = { var = GER_kesselring_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kesselring_2
 								set_country_flag = GER_kesselring_3
 								complete_national_focus = GER_kesselring_2
@@ -720,7 +721,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kesselring_3 }
 							add_to_variable = { GER_kesselring_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kesselring_days > level_three_days } }
+								limit = { check_variable = { var = GER_kesselring_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kesselring_3
 								set_country_flag = GER_kesselring_4
 								complete_national_focus = GER_kesselring_3
@@ -732,7 +733,7 @@ on_actions = {
 							limit = { has_country_flag = GER_kesselring_4 }
 							add_to_variable = { GER_kesselring_days = 1 }
 							if = {
-								limit = { check_variable = { GER_kesselring_days > level_four_days } }
+								limit = { check_variable = { var = GER_kesselring_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_kesselring_4
 								complete_national_focus = GER_kesselring_4
 								set_variable = { GER_kesselring_days = 0 }
@@ -747,7 +748,7 @@ on_actions = {
 							limit = { has_country_flag = GER_milch_1 }
 							add_to_variable = { GER_milch_days = 1 }
 							if = {
-								limit = { check_variable = { GER_milch_days > level_one_days } }
+								limit = { check_variable = { var = GER_milch_days value = level_one_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_milch_1
 								set_country_flag = GER_milch_2
 								complete_national_focus = GER_milch_1
@@ -759,7 +760,7 @@ on_actions = {
 							limit = { has_country_flag = GER_milch_2 }
 							add_to_variable = { GER_milch_days = 1 }
 							if = {
-								limit = { check_variable = { GER_milch_days > level_two_days } }
+								limit = { check_variable = { var = GER_milch_days value = level_two_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_milch_2
 								set_country_flag = GER_milch_3
 								complete_national_focus = GER_milch_2
@@ -771,7 +772,7 @@ on_actions = {
 							limit = { has_country_flag = GER_milch_3 }
 							add_to_variable = { GER_milch_days = 1 }
 							if = {
-								limit = { check_variable = { GER_milch_days > level_three_days } }
+								limit = { check_variable = { var = GER_milch_days value = level_three_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_milch_3
 								set_country_flag = GER_milch_4
 								complete_national_focus = GER_milch_3
@@ -783,7 +784,7 @@ on_actions = {
 							limit = { has_country_flag = GER_milch_4 }
 							add_to_variable = { GER_milch_days = 1 }
 							if = {
-								limit = { check_variable = { GER_milch_days > level_four_days } }
+								limit = { check_variable = { var = GER_milch_days value = level_four_days compare = greater_than_or_equals } }
 								clr_country_flag = GER_milch_4
 								complete_national_focus = GER_milch_4
 								set_variable = { GER_milch_days = 0 }
