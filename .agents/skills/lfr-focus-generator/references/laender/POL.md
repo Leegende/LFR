@@ -1,9 +1,9 @@
-# Polen (POL) — Baum vorhanden: LFR_focus_POL.txt (253 Fokusse; nur noch erweitern)
+# Polen (POL) — kein LFR-Baum, Toppriorität
 
 ## Ausgangslage 1936
 Hauptstadt 215 Warschau. Ideologie: neutral 38, demokratisch 32, kommunistisch 19, faschistisch 11. 25 Kern-States, 45 Zivil, 25 Waffen; Stahl 477, Kohle 476, Alu 65, Öl 30.
 Schlüssel-States: 215 Warschau · 40 Kielce/Radom · 516 Subkarpaten (Rzeszów, Tarnów) · 32 Kraków · 249 Katowice (Stahl, Kohle) · 63 Lwów · 214 Pomerellen (Gdynia) · 46 Wilno · 60 Poznań.
-Charaktere: Start Mościcki und Sikorski; der Baum bringt Berater/Generäle mit Vanilla-Porträts (common/characters/LFR_POL_focus_characters.txt).
+Charaktere: nur Mościcki und Sikorski. Neue Personen (Rydz-Śmigły, Kwiatkowski, Koc) bräuchten Porträts → vorher fragen.
 Bestand: nur Vanilla-Decision `political_actions`.
 
 ## Vorbild-Ansätze
@@ -29,6 +29,6 @@ April-Verfassung, Vierjahresplan, Danzig-Frage, Piłsudski-Nachfolge (OZN gegen 
 - Kleine Gags mit Herz: Bär Wojtek als Truppenmoral-Event im Exil.
 
 ## Stolpersteine
-Keine Marine in LFR (Gdynia = Handels-/Konvoi-Hafen). Teschen/Zaolzie-Ansprüche nur mit passenden States. Kein Panzer- und kein Luftfahrt-Forschungsordner: Panzer nur über die drei Designs in `common/scripted_effects/LFR_scripted_effects_POL.txt` (TKS, 7TP, 10TP), Flugzeuge nur als Lagerbestand.
+Keine Marine in LFR (Gdynia = Handels-/Konvoi-Hafen). Teschen/Zaolzie-Ansprüche nur mit passenden States. Kein Panzer- und kein Luftfahrt-Forschungsordner (Flugzeuge nur als Lagerbestand).
 
 **LFR-Besonderheit:** Danzig (State 305) gehört 1936 Polen (kein Freistaat). Die Danzig-Frage ist hier also eine deutsche Forderung gegen polnischen Besitz: Verteidigen, verhandeln oder gegen Garantien tauschen.
