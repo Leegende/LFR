@@ -6,6 +6,32 @@ scripted_gui = {
 		effects = {
 			GER_weisung_nr_1_button_click = {
 				set_global_flag = GER_weisung_nr_1
+				hidden_effect = {
+					if = {
+						limit = { country_exists = POL }
+						POL = {
+							set_rule = { can_join_factions = no }
+							if = {
+								limit = { is_in_faction_with = ENG }
+								leave_faction = yes
+							}
+						}
+						every_country = {
+							limit = {
+								OR = {
+									tag = ENG
+									is_in_faction_with = ENG
+								}
+								has_guaranteed = POL
+							}
+							diplomatic_relation = {
+								country = POL
+								relation = guarantee
+								active = no
+							}
+						}
+					}
+				}
 				if = {
 					limit = {
 						country_exists = POL
@@ -14,6 +40,29 @@ scripted_gui = {
 					declare_war_on = {
 						target = POL
 						type = annex_everything
+					}
+				}
+				if = {
+					limit = {
+						country_exists = ENG
+						NOT = { has_war_with = ENG }
+					}
+					declare_war_on = {
+						target = ENG
+						type = annex_everything
+					}
+					hidden_effect = {
+						every_other_country = {
+							limit = {
+								is_in_faction_with = ENG
+								NOT = { tag = ENG }
+								NOT = { has_war_with = GER }
+							}
+							add_to_war = {
+								targeted_alliance = ENG
+								enemy = GER
+							}
+						}
 					}
 				}
 				activate_mission = GER_mission_fall_weiss
