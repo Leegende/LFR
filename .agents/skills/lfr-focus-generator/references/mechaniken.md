@@ -182,7 +182,7 @@ Fallen: Mehr als vier Werte sind unlesbar.
 ## H. Konstrukteurs-Wettbewerb (prototypen)
 Zwei Fokusse (mutex) oder ein Event „Welcher Entwurf?“: Ergebnis ist eine **Fahrzeug-/Flugzeug-Variante** oder ein MIO-Bonus.
 ```
-create_equipment_variant = { name = "PZL Model" type = <equipment_1> modules = { ... } }
+create_equipment_variant = { name = "Modell" type = <chassis> allow_without_tech = yes modules = { ... } }
 mio:POL_org = { add_mio_funds = 500 }
 add_tech_bonus = { name = POL_prototype bonus = 1.0 uses = 1 category = cat_light_armor }
 ```

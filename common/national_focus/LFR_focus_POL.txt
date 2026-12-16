@@ -1576,7 +1576,7 @@ focus_tree = {
 				name = POL_bonus_french_convention
 				bonus = 0.5
 				uses = 1
-				category = cat_light_armor
+				category = artillery
 			}
 			32 = {
 				if = {
@@ -2112,12 +2112,7 @@ focus_tree = {
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_att value = 0.03 tooltip = air_attack_factor_tt }
 			force_update_dynamic_modifier = yes
-			add_tech_bonus = {
-				name = POL_bonus_mielec
-				bonus = 1.0
-				uses = 1
-				category = tactical_bomber
-			}
+			air_experience = 5
 			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 20 producer = POL }
 		}
 	}
@@ -2149,7 +2144,7 @@ focus_tree = {
 				name = POL_bonus_rzeszow
 				bonus = 1.0
 				uses = 1
-				category = light_fighter
+				category = industry
 			}
 		}
 	}
@@ -4805,6 +4800,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = POL }
+			pol_lfr_spawn_tks_variant = yes
 			custom_effect_tooltip = POL_unit_black_1_tt
 			hidden_effect = {
 				if = {
@@ -4816,6 +4812,7 @@ focus_tree = {
 							motorised = { x = 0 y = 1 }
 							motorised = { x = 0 y = 2 }
 							motorised_anti_tank_battalion = { x = 1 y = 0 }
+							light_tank_battalion = { x = 2 y = 0 }
 						}
 						support = {
 							motorised_recon_support = { x = 0 y = 0 }
@@ -4853,6 +4850,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = motorised_equipment amount = 300 producer = POL }
+			pol_lfr_spawn_tks_variant = yes
 			custom_effect_tooltip = POL_unit_warsaw_1_tt
 			hidden_effect = {
 				if = {
@@ -4865,6 +4863,7 @@ focus_tree = {
 							motorised = { x = 0 y = 2 }
 							motorised = { x = 0 y = 3 }
 							motorised_artillery_battalion = { x = 1 y = 0 }
+							light_tank_battalion = { x = 2 y = 0 }
 						}
 						support = {
 							motorised_recon_support = { x = 0 y = 0 }
@@ -4883,12 +4882,7 @@ focus_tree = {
 			custom_effect_tooltip = POL_army_change_tt
 			add_to_variable = { var = POL_army_armor value = 0.02 tooltip = army_armor_attack_factor_tt }
 			force_update_dynamic_modifier = yes
-			add_tech_bonus = {
-				name = POL_bonus_warsaw_brigade
-				bonus = 0.5
-				uses = 1
-				category = cat_light_armor
-			}
+			army_experience = 15
 		}
 	}
 
@@ -4948,22 +4942,14 @@ focus_tree = {
 		x = 78
 		y = 4
 		cost = 35
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 
 		prerequisite = { focus = POL_horse_art focus = POL_black_brigade }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			if = {
-				limit = { NOT = { has_tech = light_tank_l3_33_chassis_technology } }
-				set_technology = { light_tank_l3_33_chassis_technology = 1 popup = no }
-			}
-			army_experience = 10
-			add_tech_bonus = {
-				name = POL_bonus_tankettes
-				bonus = 0.5
-				uses = 1
-				category = cat_light_armor
-			}
+			pol_lfr_spawn_tks_variant = yes
+			add_equipment_to_stockpile = { type = light_tank_l3_33_chassis variant_name = "TKS (20 mm)" amount = 80 producer = POL }
+			army_experience = 15
 		}
 	}
 
@@ -4974,22 +4960,14 @@ focus_tree = {
 		x = 80
 		y = 4
 		cost = 35
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 
 		prerequisite = { focus = POL_black_brigade focus = POL_warsaw_brigade focus = POL_horse_art }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			if = {
-				limit = { NOT = { has_tech = sov_light_tank_t26_chassis_technology } }
-				set_technology = { sov_light_tank_t26_chassis_technology = 1 popup = no }
-			}
+			pol_lfr_spawn_7tp_variant = yes
+			add_equipment_to_stockpile = { type = light_tank_t26_chassis variant_name = "7TP jw" amount = 80 producer = POL }
 			army_experience = 25
-			add_tech_bonus = {
-				name = POL_bonus_seven_tp
-				bonus = 1.0
-				uses = 1
-				category = cat_light_armor
-			}
 			215 = {
 				if = {
 					limit = { is_owned_and_controlled_by = ROOT }
@@ -5007,22 +4985,14 @@ focus_tree = {
 		x = 84
 		y = 4
 		cost = 35
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 
 		prerequisite = { focus = POL_warsaw_brigade }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			if = {
-				limit = { NOT = { has_tech = sov_light_tank_bt7_chassis_technology } }
-				set_technology = { sov_light_tank_bt7_chassis_technology = 1 popup = no }
-			}
+			pol_lfr_spawn_10tp_variant = yes
+			add_equipment_to_stockpile = { type = light_tank_bt7_chassis variant_name = "10TP" amount = 40 producer = POL }
 			army_experience = 20
-			add_tech_bonus = {
-				name = POL_bonus_ten_tp
-				bonus = 1.0
-				uses = 1
-				category = cat_medium_armor
-			}
 			custom_effect_tooltip = POL_army_change_tt
 			add_to_variable = { var = POL_army_speed value = 0.02 tooltip = army_speed_factor_tt }
 			add_to_variable = { var = POL_army_armor value = 0.02 tooltip = army_armor_attack_factor_tt }
@@ -5089,13 +5059,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = support_equipment_1_equipment amount = 150 producer = POL }
-			army_experience = 15
-			add_tech_bonus = {
-				name = POL_bonus_french_tanks
-				bonus = 0.5
-				uses = 1
-				category = cat_light_armor
-			}
+			army_experience = 25
 			add_political_power = 10
 		}
 	}
@@ -5165,12 +5129,8 @@ focus_tree = {
 			add_to_variable = { var = POL_army_armor value = 0.05 tooltip = army_armor_attack_factor_tt }
 			add_to_variable = { var = POL_army_speed value = 0.03 tooltip = army_speed_factor_tt }
 			force_update_dynamic_modifier = yes
-			add_tech_bonus = {
-				name = POL_bonus_armour_command
-				bonus = 1.0
-				uses = 1
-				category = cat_medium_armor
-			}
+			pol_lfr_spawn_7tp_variant = yes
+			add_equipment_to_stockpile = { type = light_tank_t26_chassis variant_name = "7TP jw" amount = 50 producer = POL }
 			custom_effect_tooltip = POL_unit_warsaw_1_tt
 			hidden_effect = {
 				if = {
@@ -5183,6 +5143,7 @@ focus_tree = {
 							motorised = { x = 0 y = 2 }
 							motorised = { x = 0 y = 3 }
 							motorised_artillery_battalion = { x = 1 y = 0 }
+							light_tank_battalion = { x = 2 y = 0 }
 						}
 						support = {
 							motorised_recon_support = { x = 0 y = 0 }
@@ -5911,17 +5872,11 @@ focus_tree = {
 		x = 98
 		y = 1
 		cost = 35
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		prerequisite = { focus = POL_wings }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_tech_bonus = {
-				name = POL_bonus_pzl_bureau
-				bonus = 0.5
-				uses = 1
-				category = air_equipment
-			}
 			215 = {
 				if = {
 					limit = { is_owned_and_controlled_by = ROOT }
@@ -5929,7 +5884,7 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
-			air_experience = 10
+			air_experience = 15
 		}
 	}
 
@@ -5988,12 +5943,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = fighter_0_equipment amount = 80 producer = POL }
-			add_tech_bonus = {
-				name = POL_bonus_p11
-				bonus = 0.5
-				uses = 1
-				category = light_fighter
-			}
+			air_experience = 5
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_agi value = 0.03 tooltip = air_agility_factor_tt }
 			force_update_dynamic_modifier = yes
@@ -6013,12 +5963,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 60 producer = POL }
-			add_tech_bonus = {
-				name = POL_bonus_karas
-				bonus = 1.0
-				uses = 1
-				category = cas_bomber
-			}
+			air_experience = 5
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_cas value = 0.04 tooltip = air_cas_efficiency_tt }
 			force_update_dynamic_modifier = yes
@@ -6113,13 +6058,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_political_power = 35
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 40 producer = POL }
-			add_tech_bonus = {
-				name = POL_bonus_p24
-				bonus = 1.0
-				uses = 1
-				category = light_fighter
-			}
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 60 producer = POL }
+			air_experience = 5
 			custom_effect_tooltip = POL_economy_change_tt
 			add_to_variable = { var = POL_economy_mil value = 0.02 tooltip = production_speed_arms_factory_factor_tt }
 			force_update_dynamic_modifier = yes
@@ -6140,7 +6080,7 @@ focus_tree = {
 		x = 99
 		y = 3
 		cost = 35
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_AIR_XP }
 
 		prerequisite = { focus = POL_karas }
 		mutually_exclusive = { focus = POL_sum }
@@ -6149,13 +6089,8 @@ focus_tree = {
 			modifier = { factor = 2 has_war = no }
 		}
 		completion_reward = {
-			add_tech_bonus = {
-				name = POL_bonus_los
-				bonus = 1.0
-				uses = 2
-				category = tactical_bomber
-			}
-			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 40 producer = POL }
+			air_experience = 5
+			add_equipment_to_stockpile = { type = tac_bomber_1_equipment amount = 60 producer = POL }
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_eff value = 0.03 tooltip = air_mission_efficiency_tt }
 			force_update_dynamic_modifier = yes
@@ -6176,7 +6111,7 @@ focus_tree = {
 		x = 101
 		y = 3
 		cost = 35
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_AIR_XP }
 
 		prerequisite = { focus = POL_karas focus = POL_pursuit }
 		mutually_exclusive = { focus = POL_los }
@@ -6185,17 +6120,12 @@ focus_tree = {
 			modifier = { factor = 2 has_war = yes }
 		}
 		completion_reward = {
-			add_tech_bonus = {
-				name = POL_bonus_sum
-				bonus = 1.0
-				uses = 2
-				category = cas_bomber
-			}
+			air_experience = 10
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_cas value = 0.06 tooltip = air_cas_efficiency_tt }
 			add_to_variable = { var = POL_air_att value = 0.02 tooltip = air_attack_factor_tt }
 			force_update_dynamic_modifier = yes
-			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 30 producer = POL }
+			add_equipment_to_stockpile = { type = tac_bomber_0_equipment amount = 40 producer = POL }
 		}
 	}
 
@@ -6242,18 +6172,13 @@ focus_tree = {
 		x = 97
 		y = 4
 		cost = 35
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_AIR_XP }
 
 		prerequisite = { focus = POL_p24 }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_tech_bonus = {
-				name = POL_bonus_p50
-				bonus = 1.0
-				uses = 2
-				category = light_fighter
-			}
-			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 40 producer = POL }
+			air_experience = 10
+			add_equipment_to_stockpile = { type = fighter_1_equipment amount = 60 producer = POL }
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_att value = 0.03 tooltip = air_attack_factor_tt }
 			add_to_variable = { var = POL_air_agi value = 0.02 tooltip = air_agility_factor_tt }
@@ -6340,12 +6265,7 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
-			add_tech_bonus = {
-				name = POL_bonus_air_plan
-				bonus = 1.0
-				uses = 2
-				category = air_equipment
-			}
+			air_experience = 15
 			custom_effect_tooltip = POL_air_change_tt
 			add_to_variable = { var = POL_air_att value = 0.03 tooltip = air_attack_factor_tt }
 			add_to_variable = { var = POL_air_def value = 0.02 tooltip = air_defence_factor_tt }

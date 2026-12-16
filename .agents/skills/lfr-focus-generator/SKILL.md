@@ -67,7 +67,12 @@ python S/build.py <scratch>/tag.focus --preview <scratch>/tag.png
 Bild ansehen (höchstens 1–2×, klein) und ändern, bis 0 Layout-Fehler und die Form erkennbar ist. Spec und Bilder liegen im Scratchpad, nicht im Repo.
 
 ### 6. Inhalt
-Jede `%focus`-Sektion füllen: konkrete Titel, Belohnungen mit Geschichte, mindestens eine Mechanik, Events mit Szene (Event-Aufruf immer als erste Zeile), `ai`-Gewichte mit Lage-Modifikatoren an jeder Weiche. Geister/Truppen/Gebäude über `%spirit`/`%unit`/Kurzbefehle, Decisions/Charaktere/Traits/BoP über `%file`. Keine `*_desc` außer Event-Text. Keine Panzer-Varianten auf normalen Chassis (nur `lfr_spawn_`, AGENTS.md).
+Jede `%focus`-Sektion füllen: konkrete Titel, Belohnungen mit Geschichte, mindestens eine Mechanik, Events mit Szene (Event-Aufruf immer als erste Zeile), `ai`-Gewichte mit Lage-Modifikatoren an jeder Weiche. Geister/Truppen/Gebäude über `%spirit`/`%unit`/Kurzbefehle, Decisions/Charaktere/Traits/BoP über `%file`. Keine `*_desc` außer Event-Text.
+
+Drei LFR-Fallen, die der Linter prüft:
+- **Forschungsboni** nur auf Kategorien, die das Land erforschen kann: Panzer- und Flugzeug-Ordner haben nur wenige Länder (`common/technology_tags`). Sonst Designs, Lagerbestand oder XP geben.
+- **Panzer-Designs** als Scripted Effect mit Flag und `create_equipment_variant … allow_without_tech = yes`, nie `set_technology` für Chassis (AGENTS.md; Muster `common/scripted_effects/LFR_scripted_effects_POL.txt`).
+- **Figuren** in `history/countries` rekrutieren und im Fokus per Flag `<figur>_unlocked` freischalten, nie `recruit_character` zur Laufzeit.
 
 **Icons — zweistufig, nie der Automatik trauen:**
 ```

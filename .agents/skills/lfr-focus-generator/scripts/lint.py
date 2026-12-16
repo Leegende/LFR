@@ -368,7 +368,9 @@ def quality(tree, idx: Index, rep: Report, q: dict):
         growing = sum(1 for r in rewards if "add_to_variable" in r) / n
         if growing < q["min_anteil_geist"]:
             rep.warn(f"Nur {growing:.0%} der Fokusse bauen Nationalgeister aus (%spirit + ^geist), Ziel ≥ {q['min_anteil_geist']:.0%}")
-        people = sum(1 for r in rewards if r & {"recruit_character", "add_country_leader_role", "promote_character", "add_corps_commander_role", "add_field_marshal_role"})
+        roles = {"recruit_character", "add_country_leader_role", "promote_character", "add_corps_commander_role", "add_field_marshal_role"}
+        people = sum(1 for f in fs.values() if any(  # LFR schaltet meist per Flag frei (POL: <figur>_unlocked)
+            k in roles or (k == "set_country_flag" and str(v).endswith("_unlocked")) for _, k, _, v, _ in walk(f.reward)))
         if people < n * q["min_rekruten_je_100"] / 100:
             rep.warn(f"Nur {people} Fokusse bringen Berater, Generäle oder Führer (Ziel ≥ {round(n * q['min_rekruten_je_100'] / 100)})")
 
@@ -581,6 +583,47 @@ def grouped(items: list) -> list:
     return out
 
 
+def researchable(tag: str):
+    """Technologien und Kategorien in den Forschungsordnern, die das Land sehen kann."""
+    open_folders = set()
+    for p in (MOD_ROOT / "common" / "technology_tags").glob("*.txt"):
+        for block in getall(parse_file(str(p)), "technology_folders"):
+            for name, _, body, _ in block:
+                avail = get(body, "available") if isinstance(body, list) else None
+                if avail is None or any(k in ("tag", "original_tag") and v == tag for _, k, _, v, _ in walk(avail)):
+                    open_folders.add(name)
+    techs, cats = set(), set()
+    for p in (MOD_ROOT / "common" / "technologies").glob("*.txt"):
+        for block in getall(parse_file(str(p)), "technologies"):
+            for name, _, body, _ in block:
+                if isinstance(body, list) and any(get(f, "name") in open_folders for f in getall(body, "folder")):
+                    techs.add(name)
+                    for c in getall(body, "categories"):
+                        cats.update(values(c))
+    return techs, cats
+
+
+def check_lfr_rules(blocks: list, tag: str, rep: Report):
+    """LFR-Regeln, an denen Belohnungen im Spiel scheitern. blocks = [(Ort, Block)]"""
+    open_research = None
+    for where, block in blocks:
+        for _, k, _, v, _ in walk(block):
+            if k == "recruit_character":
+                rep.err(f"{where}: recruit_character zur Laufzeit wirft in LFR Fehler – in history/countries rekrutieren, per Flag freischalten")
+            elif k == "create_equipment_variant" and isinstance(v, list):
+                kind = str(get(v, "type") or "")
+                if "chassis" in kind and get(v, "allow_without_tech") != "yes":
+                    rep.err(f"{where}: Panzer-Design auf '{kind}' ohne allow_without_tech = yes (AGENTS.md)")
+            elif k == "set_technology" and isinstance(v, list):
+                for tech in (t[0] for t in v if t[0] and t[0].endswith("chassis_technology")):
+                    rep.err(f"{where}: set_technology auf '{tech}' öffnet das Chassis für eigene Designs – stattdessen Design vergeben (AGENTS.md)")
+            elif k == "add_tech_bonus" and isinstance(v, list) and re.fullmatch("[A-Z]{3}", tag):
+                open_research = open_research or researchable(tag)
+                for key, _, val, _ in v:
+                    if (key == "category" and val not in open_research[1]) or (key == "technology" and val not in open_research[0]):
+                        rep.err(f"{where}: Forschungsbonus auf '{val}' ist wirkungslos – {tag} kann dort nichts erforschen")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tag", required=True)
@@ -638,13 +681,12 @@ def main():
                 if k == "option" and isinstance(v, list):
                     checker.walk_effects([t for t in v if t[0] not in ("name", "ai_chance", "trigger", "original_recipient_only")], f"{p.name}:option")
     check_new_content(stage, new_files, idx, rep, sprites)
+    blocks = [(f.id, f.reward) for f in tree.focuses.values()]
+    blocks += [(f.id, f.one("select_effect")) for f in tree.focuses.values() if isinstance(f.one("select_effect"), list)]
     for p in new_files:
-        if p.suffix == ".txt" and "/history/" not in p.as_posix():
-            for _, k, _, v, _ in walk(parse_file(str(p))):
-                if k == "create_equipment_variant" and isinstance(v, list):
-                    kind = str(get(v, "type") or "")
-                    if "chassis" in kind and not kind.startswith("lfr_spawn_"):
-                        rep.err(f"{p.name}: Panzer-Variante auf '{kind}' wäre im Designer editierbar – nur lfr_spawn_-Chassis (AGENTS.md)")
+        if p.suffix == ".txt" and not any(x in p.as_posix() for x in ("/history/", "/national_focus/")):
+            blocks.append((p.name, parse_file(str(p))))
+    check_lfr_rules(blocks, tag, rep)
 
     targets = json.loads((ASSETS / "targets.json").read_text(encoding="utf-8"))
     q = targets["qualitaet"]

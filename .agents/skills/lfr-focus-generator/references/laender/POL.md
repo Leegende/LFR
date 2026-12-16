@@ -29,6 +29,6 @@ April-Verfassung, Vierjahresplan, Danzig-Frage, Piłsudski-Nachfolge (OZN gegen 
 - Kleine Gags mit Herz: Bär Wojtek als Truppenmoral-Event im Exil.
 
 ## Stolpersteine
-Keine Marine in LFR (Gdynia = Handels-/Konvoi-Hafen). Teschen/Zaolzie-Ansprüche nur mit passenden States.
+Keine Marine in LFR (Gdynia = Handels-/Konvoi-Hafen). Teschen/Zaolzie-Ansprüche nur mit passenden States. Kein Panzer- und kein Luftfahrt-Forschungsordner: Panzer nur über die drei Designs in `common/scripted_effects/LFR_scripted_effects_POL.txt` (TKS, 7TP, 10TP), Flugzeuge nur als Lagerbestand.
 
 **LFR-Besonderheit:** Danzig (State 305) gehört 1936 Polen (kein Freistaat). Die Danzig-Frage ist hier also eine deutsche Forderung gegen polnischen Besitz: Verteidigen, verhandeln oder gegen Garantien tauschen.
