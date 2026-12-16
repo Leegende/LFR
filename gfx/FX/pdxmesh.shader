@@ -930,12 +930,10 @@ PixelShader =
 			float4 vDiff1 = tex2D( DiffuseMap, uv1 );
 			float4 vDiff2 = tex2D( DiffuseMap, uv2 );
 			float3 vAlbedo = lerp( vDiff1.rgb, vDiff2.rgb, 0.28f );
+			float swirlDensity = saturate( vDiff1.a * 0.66f + vDiff2.a * 0.44f );
 
-			// Warm recessed vortex-eye depth shading inside buried upper funnel bowl (uvBase.y > 0.65)
-			float bowlFactor = smoothstep( 0.64f, 1.00f, uvBase.y );
-			float outerGrad = lerp( 0.88f, 1.04f, hNorm );
-			float eyeShade = lerp( 0.80f, 0.62f, saturate( ( uvBase.y - 0.68f ) / 0.72f ) );
-			vAlbedo *= lerp( outerGrad, eyeShade, bowlFactor );
+			// Match main funnel warm Sahara sand grading seamlessly (no hard dark inner rim)
+			vAlbedo *= lerp( 0.88f, 1.06f, hNorm );
 
 			float3 vPos = In.vPos_Height.xyz;
 			float3 vInNormal = SafeNormalize( In.vNormal, float3( 0.0f, 1.0f, 0.0f ) );
@@ -980,13 +978,21 @@ PixelShader =
 			float sunLit = saturate( dot( diffuseLight, float3( 0.30f, 0.59f, 0.11f ) ) );
 			vColor += float3( 0.95f, 0.81f, 0.57f ) * ( 0.12f * vCrestHighlight * sunLit ) * vDayNightFactor;
 
+			float NdotV = saturate( abs( dot( vInNormal, vToCamDir ) ) );
+			// Dissolve completely BEFORE the core rim lip at v = 0.584 so no hard circular overlap appears
+			float fadeBot = smoothstep( 0.0f, 0.06f, uvBase.y );
+			float fadeTop = smoothstep( 0.54f, 0.24f, uvBase.y + ( 0.5f - swirlDensity ) * 0.08f );
+			float silSoft = smoothstep( 0.06f, 0.36f, NdotV );
+			float densityCore = lerp( 0.72f, 1.0f, swirlDensity );
+			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * 0.90f );
+
 			float FogColorFactor = 0.0f;
 			float FogAlphaFactor = 0.0f;
 			GetFogFactors( FogColorFactor, FogAlphaFactor, vPos, 0.0f, FOWNoise, FOWHeight, IntelMap );
 			vColor = ApplyFOW( vColor, FogColorFactor, min( FogAlphaFactor, NegFogMultiplier ) );
 			vColor.rgb = DayNightCached( vColor.rgb, vDayNightFactor );
 
-			return float4( vColor, 1.0f );
+			return float4( vColor, finalAlpha );
 		}
 	]]
 
@@ -1092,30 +1098,30 @@ PixelShader =
 
 			if ( layerId < 0.5f )
 			{
-				// Layer 0: Wide swirling upper funnel interior bowl (zero see-through!)
-				fadeBot = smoothstep( 0.0f, 0.22f, layerT );
-				fadeTop = smoothstep( 1.0f, 0.76f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
-				silSoft = smoothstep( 0.04f, 0.30f, NdotV );
-				densityCore = lerp( 0.78f, 1.0f, swirlDensity );
-				layerOpacity = 0.94f;
+				// Layer 0: Wide swirling upper funnel interior bowl (soft feathered lower entry & silhouette)
+				fadeBot = smoothstep( 0.0f, 0.30f, layerT + ( swirlDensity - 0.5f ) * 0.14f );
+				fadeTop = smoothstep( 1.0f, 0.74f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.08f, 0.38f, NdotV );
+				densityCore = lerp( 0.76f, 1.0f, swirlDensity );
+				layerOpacity = 0.92f;
 			}
 			else if ( layerId < 1.5f )
 			{
 				// Layer 1: Sculpted main 3D funnel cone (stays dense & wide all the way to 86% crown!)
-				fadeBot = smoothstep( 0.0f, 0.05f, layerT );
-				fadeTop = smoothstep( 1.0f, 0.80f, layerT + ( 0.5f - swirlDensity ) * 0.14f );
-				silSoft = smoothstep( 0.02f, 0.20f, NdotV );
+				fadeBot = smoothstep( 0.0f, 0.08f, layerT );
+				fadeTop = smoothstep( 1.0f, 0.78f, layerT + ( 0.5f - swirlDensity ) * 0.14f );
+				silSoft = smoothstep( 0.04f, 0.26f, NdotV );
 				densityCore = lerp( 0.84f, 1.0f, swirlDensity );
-				layerOpacity = 0.98f;
+				layerOpacity = 0.96f;
 			}
 			else if ( layerId < 2.5f )
 			{
-				// Layer 2: Compact velvety ground touchdown swirl collar
-				fadeBot = smoothstep( 0.0f, 0.34f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
-				fadeTop = smoothstep( 1.0f, 0.54f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
-				silSoft = smoothstep( 0.02f, 0.18f, NdotV );
-				densityCore = lerp( 0.52f, 1.0f, swirlDensity );
-				layerOpacity = 0.80f;
+				// Layer 2: Compact velvety ground touchdown swirl collar (seamless merge into stem & ground)
+				fadeBot = smoothstep( 0.0f, 0.42f, layerT + ( swirlDensity - 0.5f ) * 0.18f );
+				fadeTop = smoothstep( 1.0f, 0.44f, layerT + ( 0.5f - swirlDensity ) * 0.16f );
+				silSoft = smoothstep( 0.08f, 0.36f, NdotV );
+				densityCore = lerp( 0.48f, 1.0f, swirlDensity );
+				layerOpacity = 0.76f;
 			}
 			else if ( layerId < 3.5f )
 			{
@@ -1128,12 +1134,12 @@ PixelShader =
 			}
 			else
 			{
-				// Layer 4: Silky swirling top-crown mist bridging inner vortex mouth (soft outer dissolve!)
-				fadeBot = smoothstep( 0.0f, 0.14f, layerT );
+				// Layer 4: Silky swirling top-crown mist bridging inner vortex mouth (soft inner & outer dissolve!)
+				fadeBot = smoothstep( 0.0f, 0.28f, layerT + ( swirlDensity - 0.5f ) * 0.14f );
 				fadeTop = smoothstep( 1.0f, 0.42f, layerT + ( 0.5f - swirlDensity ) * 0.24f );
-				silSoft = smoothstep( 0.04f, 0.26f, NdotV );
-				densityCore = lerp( 0.72f, 1.0f, swirlDensity );
-				layerOpacity = 0.84f;
+				silSoft = smoothstep( 0.08f, 0.34f, NdotV );
+				densityCore = lerp( 0.70f, 1.0f, swirlDensity );
+				layerOpacity = 0.82f;
 			}
 
 			float finalAlpha = saturate( densityCore * fadeBot * fadeTop * silSoft * layerOpacity * 1.15f );
@@ -2073,8 +2079,8 @@ Effect PdxMeshTornadoCore
 {
 	VertexShader = "VertexPdxMeshTornado"
 	PixelShader = "PixelPdxMeshTornadoCore"
-	BlendState = "BlendState"
-	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	BlendState = "BlendStateTornado"
+	DepthStencilState = "DepthStencilStateTornado"
 	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
 }
 
@@ -2082,8 +2088,8 @@ Effect PdxMeshTornadoCoreSkinned
 {
 	VertexShader = "VertexPdxMeshTornadoSkinned"
 	PixelShader = "PixelPdxMeshTornadoCore"
-	BlendState = "BlendState"
-	DepthStencilState = "DepthStencilStateDisableTransparencyPassthrough"
+	BlendState = "BlendStateTornado"
+	DepthStencilState = "DepthStencilStateTornado"
 	Defines = { "PDX_IMPROVED_BLINN_PHONG" }
 }
 
